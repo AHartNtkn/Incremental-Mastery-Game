@@ -21,7 +21,7 @@ export type DagItem = {
   params?: Record<string, unknown>;
   status?: "certified" | "provisional";
   /** The item's par in minutes (procedure/durations.py item_par; src/core/pace.ts). */
-  par?: { fast: number; careful: number; read?: [number, number]; commit?: Record<string, [number, number]> };
+  par?: { read?: number; commit?: Record<string, number> };
 };
 
 export type DagNode = {

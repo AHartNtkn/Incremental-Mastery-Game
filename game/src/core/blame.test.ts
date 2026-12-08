@@ -29,7 +29,7 @@ describe("blame follows the end state (decision 2026-12-01, playgrounds rule 5)"
     expect(outcomeOf(node, false, [entry("pv.ones", true)], undefined, { faulty: [], missing: [] }).units).toEqual({ "pv.ones": true, "col.add": false });
   });
   it("keeps a failed item's paces, so its right steps are graded by their own time", () => {
-    const pace = { "pv.ones": { minutes: 9, fast: 0.1, careful: 0.2 } };
+    const pace = { "pv.ones": { minutes: 9, par: 0.1 } };
     expect(outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", true)], pace, { faulty: ["add.fact"], missing: [] }).pace).toBe(pace);
   });
   it("credits the node's unit and the units a pass executed, nothing it skipped", () => {

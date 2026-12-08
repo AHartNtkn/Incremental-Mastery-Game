@@ -22,7 +22,7 @@ This file has two parts, one per rule:
    (procedure/durations.json), counts note 44's features on what each item
    displays and accepts, and writes procedure/durations.out.json: per item,
    unscaled minutes of its shortest and typical runs in each mode the game
-   runs it in, and its par (below).
+   runs it in. An item's par is `item_par` (below).
 2. `node_minutes(pool, table)`: the lesson and review protocols of note 42
    composed over a node's item pool.
 
@@ -99,7 +99,7 @@ def _acts(iid, problem, components):
 
 def item_row(iid, it, box, components):
     """Unscaled minutes for one skill's item: its `shortest` run in each mode the game runs it in (walk,
-    lesson, test, test_any), its `typical` run in each, and its `par` (see the module docstring)."""
+    lesson, test, test_any), and its `typical` run in each."""
     for f in ("sentences", "done"):
         if f not in box:
             raise DurationsError(f"durations.json: the box declares no cost range for {f!r}")
@@ -116,15 +116,7 @@ def item_row(iid, it, box, components):
     shortest = {"walk": cost(walk, 0) + dl + sl * lines, "lesson": fast + dl + sl * prompt, "test": fast + dl + sl * prompt,
                 "test_any": dl + sl * prompt}
     typical = {"walk": cost(walk, 1) + dh + sh * lines, "lesson": slow + dh + sh * prompt, "test": slow + dh + sh * prompt}
-    # one commit of each unit's step at both ends, and the prompt's lines (item_par; the game's per-unit pace)
-    per_unit = {}
-    for a in runs:
-        for st in a:
-            c = components[st["rule"]]
-            lo_hi = per_unit.setdefault(st["rule"], [0.0, 0.0])
-            lo_hi[0], lo_hi[1] = max(lo_hi[0], _step_cost(c, box, 0)), max(lo_hi[1], _step_cost(c, box, 1))
-    par = {"commit": per_unit, "read": [sl * prompt, sh * prompt]}
-    return {"shortest": shortest, "typical": typical, "par": par}
+    return {"shortest": shortest, "typical": typical}
 
 
 def table(items_record, decl):
@@ -145,17 +137,20 @@ def table(items_record, decl):
     return {"schema": "item-minutes/1", "box": box, "speed": speed, "items": rows}
 
 
-def item_par(row, tab):
-    """A scored item's par in minutes (decision 2026-12-01 "Lessons and reviews are graded by time against
-    par"; game/src/core/pace.ts), at the box's fast end (σ-, a-) and slow end (σ+, a+): `commit`, one commit
-    of each unit's step, by the step's own mode, template and options; `read`, the prompt's lines, which the
-    game adds to the first commit's unit; and the whole shortest correct run, `fast` and `careful` (the
-    careful run the game plans by)."""
-    s_lo, s_hi = tab["speed"]
-    p = row["par"]
-    return {"fast": s_lo * row["shortest"]["test"], "careful": s_hi * row["typical"]["test"],
-            "read": [s_lo * p["read"][0], s_hi * p["read"][1]],
-            "commit": {u: [s_lo * lo, s_hi * hi] for u, (lo, hi) in sorted(p["commit"].items())}}
+def item_par(it, klm, components):
+    """A scored item's par in minutes (note 155 §2; game/src/core/pace.ts): the Keystroke-Level Model's own
+    prediction, one standard time per feature (`klm`, the subject's durations.json, minutes), never a range.
+    `commit`: one commit of each unit's step, by its template and options; `read`: the prompt's sentences,
+    which the game adds to the first commit's unit."""
+    if "sentences" not in klm:
+        raise DurationsError("durations.json: klm declares no standard time for 'sentences'")
+    std = {f: [v, v] for f, v in klm.items()}
+    commit = {}
+    for p in it["problems"]:
+        for st in p["steps"]:
+            if st["rule"] in components:
+                commit[st["rule"]] = max(commit.get(st["rule"], 0.0), _step_cost(components[st["rule"]], std, 0))
+    return {"read": klm["sentences"] * _lines(it.get("prompt")), "commit": dict(sorted(commit.items()))}
 
 
 def node_minutes(pool, tab):

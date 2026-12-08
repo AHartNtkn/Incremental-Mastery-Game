@@ -7,23 +7,23 @@ import { mergeOutcomes } from "./lesson";
 import { DAY_MS, finishLesson, finishReview, newGame, latticeDay, nowMs } from "./game";
 import type { Node } from "../content/schema";
 
-// a drag at 2.4 s fast and 4.5 s careful; a prompt read in 0.3 s fast, 28 s careful (seconds / 60 = minutes)
+// a drag's KLM par 3.75 s, the prompt's reading 2 s (seconds / 60 = minutes); Easy up to 1.498 x par, Good to 2.202 x
 const m = (s: number) => s / 60;
-const par: ItemPar = { fast: m(10), careful: m(40), read: [m(0.3), m(28)], commit: { a: [m(2.4), m(4.5)], b: [m(2.4), m(4.5)] } };
+const par: ItemPar = { read: m(2), commit: { a: m(3.75), b: m(3.75) } };
 const commit = (unit: string, onset: number, release: number, accepted = true) =>
   ({ unit, step: unit, accepted, onset, release, verdict: { ok: true } } as unknown as LogEntry);
 const glue = (step: string, at: number) => ({ unit: "glue", step, accepted: true, onset: at, release: at, verdict: { ok: true } } as unknown as LogEntry);
 
-describe("grading each skill by its own time against its par (decision 2026-12-01)", () => {
+describe("grading each skill by its own time against its par (design.md 'How speed is rated', 'Where Good ends')", () => {
   it("gives each kept commit the time since the one before, the prompt to the first, and grades per unit", () => {
-    // a: read and commit in 20 s (box 2.7 to 32.5 s): Easy; b: 7 s (box 2.4 to 4.5, Good to 8.4 s): Good
-    const p = pacesOf([commit("a", 0, 20_000), commit("b", 20_000, 27_000), glue("submit", 30_000)], par)!;
+    // a: read and commit in 8 s against 5.75 s: Easy; b: 7 s against 3.75 s: Good
+    const p = pacesOf([commit("a", 0, 8_000), commit("b", 8_000, 15_000), glue("submit", 18_000)], par)!;
     expect(gradeOf(p.a)).toBe("easy");
     expect(gradeOf(p.b)).toBe("good");
   });
-  it("is Easy inside the box, Good one box-width further on a log scale, Hard past that", () => {
-    const g = (t: number) => gradeOf({ minutes: m(t), fast: m(2), careful: m(4) });
-    expect([g(1), g(4), g(4.1), g(8), g(8.1)]).toEqual(["easy", "easy", "good", "good", "hard"]);
+  it("is Easy up to PACE_EASY times par, Good up to PACE_GOOD times, Hard past that", () => {
+    const g = (t: number) => gradeOf({ minutes: m(t), par: m(2) });
+    expect([g(1), g(2.99), g(3.0), g(4.4), g(4.41)]).toEqual(["easy", "easy", "good", "good", "hard"]);
   });
   it("counts a slow step against its own skill only", () => {
     const p = pacesOf([commit("a", 0, 3_000), commit("b", 3_000, 30_000)], par)!;
@@ -31,10 +31,10 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     expect(gradeOf(p.b)).toBe("hard");
   });
   it("takes no time back on an undo: the undone commit's time stays and its par goes", () => {
-    // b committed in 4 s, undone, redone in 4 s: 8 s against one commit's 4.5 s, past the box: Good
+    // b committed in 4 s, undone, redone in 4 s: 8 s against one commit's 3.75 s: Good
     const p = pacesOf([commit("a", 0, 3_000), commit("b", 3_000, 7_000), glue("undo", 7_500), commit("b", 7_000, 11_000)], par)!;
     expect(p.b.minutes).toBeCloseTo(m(8));
-    expect(p.b.careful).toBeCloseTo(m(4.5));
+    expect(p.b.par).toBeCloseTo(m(3.75));
     expect(gradeOf(p.b)).toBe("good");
   });
   it("gives an item with no par no pace: Good", () => {
@@ -76,7 +76,7 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     expect(fast.mem.b.s).toBeLessThan(1); // a taught skill comes back the next day
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };
-    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 60_000)], par) }, [node]).g;
+    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 10_000)], par) }, [node]).g;
     const hard = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 900_000)], par) }, [node]).g;
     expect(hard.mem.b.s).toBeLessThan(good.mem.b.s);
   });

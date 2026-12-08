@@ -36,6 +36,18 @@ export const POOL_HORIZON_DAYS = 3650;
 /** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
+/** sourced: design.md 'How speed is rated': the cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time. Source: docs/design.md. */
+export const PACE_EASY_RATE = 0.9;
+
+/** sourced: design.md 'Where Good ends': a skilled player who makes no mistakes is rated Hard at most 1 time in 100. Source: docs/design.md. */
+export const PACE_HARD_RATE = 0.01;
+
+/** sourced: Card, Moran and Newell (1980): the coefficient of variation of individual observations of one task by skilled users is 0.31 (note 155 §3). Source: docs/theory/155-par-and-the-easy-multiple.md. */
+export const KLM_RUN_CV = 0.31;
+
+/** sourced: Card, Moran and Newell (1980): the KLM prediction's root-mean-square error is 21% of the predicted time for a single task (note 155 §3). Source: docs/theory/155-par-and-the-easy-multiple.md. */
+export const KLM_MODEL_ERROR = 0.21;
+
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). c, the coin unit: one building's share of a lesson's payment before upgrades and puzzles (161 section 7). Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule. Source: docs/theory/161-coin-prices-without-a-reference-player.md. */
 export const COIN_BASE_PRODUCTION = 240;
 
@@ -53,6 +65,12 @@ export const D_LESSON = 6.3909413235243795;
 
 /** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DECAY, LESSON_AGREEING_SCORED. */
 export const S_MASTERED = 2.1520782454047453;
+
+/** derived: note 155 §3: the multiple of par within which a skilled, error-free run falls with probability PACE_EASY_RATE (design.md 'How speed is rated'). From PACE_EASY_RATE, KLM_RUN_CV, KLM_MODEL_ERROR. */
+export const PACE_EASY = 1.4984595231016407;
+
+/** derived: note 155 §3: the multiple of par past which a skilled, error-free run falls with probability PACE_HARD_RATE (design.md 'Where Good ends'). From PACE_HARD_RATE, KLM_RUN_CV, KLM_MODEL_ERROR. */
+export const PACE_GOOD = 2.2023805341326206;
 
 /** derived: FSRS-6 first-Again stability w0. From W. */
 export const S0_AGAIN = 0.212;

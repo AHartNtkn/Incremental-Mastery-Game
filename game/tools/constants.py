@@ -172,6 +172,15 @@ def pool_problems(w, scored, hard, target, lesson, bound, fact, decay, horizon):
     return sum(1 for day in densest_schedule(w, scored, hard, target, lesson, t_star) if day < t_star)
 
 
+def pace_multiple(rate, cv, model_error):
+    """Note 155 §3: a skilled, error-free run's time t on an item with KLM prediction par is lognormal with mean
+    par and log-scale spread sigma = sqrt(model_error^2 + ln(1 + cv^2)); the multiple r with P(t <= r par) = rate
+    is e^(z_rate sigma - sigma^2 / 2). Irrational: the nearest double is written."""
+    from statistics import NormalDist
+    sigma = math.sqrt(float(model_error) ** 2 + math.log(1 + float(cv) ** 2))
+    return Decimal(repr(math.exp(NormalDist().inv_cdf(float(rate)) * sigma - sigma * sigma / 2)))
+
+
 def max_scored(agreeing):
     """Note 42 Q2: a items must agree; a split takes more until one side has a, so at most 2a - 1."""
     return 2 * agreeing - 1
@@ -216,6 +225,12 @@ def derive(v, kind):
                                          fsrs_fact(v["DECAY"]), v["DECAY"]),
         "design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0",
         ["W", "DECAY", "LESSON_AGREEING_SCORED"])
+    put("PACE_EASY", pace_multiple(v["PACE_EASY_RATE"], v["KLM_RUN_CV"], v["KLM_MODEL_ERROR"]),
+        "note 155 §3: the multiple of par within which a skilled, error-free run falls with probability PACE_EASY_RATE (design.md 'How speed is rated')",
+        ["PACE_EASY_RATE", "KLM_RUN_CV", "KLM_MODEL_ERROR"])
+    put("PACE_GOOD", pace_multiple(1 - v["PACE_HARD_RATE"], v["KLM_RUN_CV"], v["KLM_MODEL_ERROR"]),
+        "note 155 §3: the multiple of par past which a skilled, error-free run falls with probability PACE_HARD_RATE (design.md 'Where Good ends')",
+        ["PACE_HARD_RATE", "KLM_RUN_CV", "KLM_MODEL_ERROR"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
