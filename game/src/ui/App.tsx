@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { GROWTH_MAX } from "../content/canvas";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize, resolveItem } from "../content/schema";
