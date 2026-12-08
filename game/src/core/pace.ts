@@ -19,8 +19,10 @@
 // routine mental step per move, so it is Easy. Past it the time is extra effort. Times are compared on a log
 // scale (note 25 C7a takes log time as the response), and the next band has the same width: up to r^2 times
 // par is Good (medium), and past that is Hard.
-// A failed item has no pace (par prices a correct run), so its right commits are Good; so is a unit with
-// no commit, and every unit of an item with no par (the stub's).
+// A failed item's right commits are graded the same way, by their own commits' time against their own par
+// (design.md "Blame and credit go to the right skill": a quick, correct step counts for its skill, a slow one
+// against it, even inside a failed problem). A unit with no commit, and every unit of an item with no par
+// (the stub's), is Good.
 
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Grade } from "./memory";
@@ -39,9 +41,9 @@ export function gradeOf(p: Pace | undefined): Grade {
   return p.minutes * p.fast <= p.careful * p.careful ? "good" : "hard";
 }
 
-/** Each unit's pace in one passed scored item, from its session log; none when it failed or has no par. */
-export function pacesOf(pass: boolean, log: LogEntry[], par: ItemPar | undefined): Paces | undefined {
-  if (!pass || !par?.commit) return undefined;
+/** Each unit's pace in one scored item, from its session log; none when the item has no par. */
+export function pacesOf(log: LogEntry[], par: ItemPar | undefined): Paces | undefined {
+  if (!par?.commit) return undefined;
   const out: Paces = {};
   const add = (u: string, ms: number, fast: number, careful: number) => {
     const p = (out[u] ??= { minutes: 0, fast: 0, careful: 0 });

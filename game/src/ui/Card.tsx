@@ -67,7 +67,7 @@ export function Card(props: {
   // in a passed item, each skill's time against its par grades its success (src/core/pace.ts); a failed one
   // blames the units its end state names (src/core/blame.ts)
   const outcomeIn = (r: NonNullable<typeof scored>, id: string) => (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log,
-    pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
+    pacesOf(x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
   // Every problem posed is a stored one the player has not met, while the family has one left, then the one
   // least likely recalled (note 129 §3; instances.ts): the worked example, each practice instance, each scored
   // item and each review, today or on a later day. "Show me how" walks the problem just missed, on purpose.
