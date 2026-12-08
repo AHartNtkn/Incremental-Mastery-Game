@@ -1343,7 +1343,8 @@ PRODUCTIONS = {
     # where a shape stated to have k lines of symmetry has them (inputs: the shape, k)
     "geo.stated_symmetry": dict(role="recognize", arity=2, run=lambda v: _best_axes(v[0], v[1]), in_bounds=lambda v: isinstance(v[0], dict) and _int(v[1]) and v[1] >= 1),
     # the opposite sides of a parallelogram (two pairs of parallel sides) are equal (input: the shape)
-    "geo.opposite_equal": dict(role="recognize", arity=1, run=lambda v: [[0, 2], [1, 3]], in_bounds=lambda v: isinstance(v[0], dict) and len(v[0].get("polygon", [])) == 4),
+    "geo.opposite_equal": dict(role="recognize", arity=None, run=lambda v: (lambda o: [[o, o + 2], [o + 1, o + 3]])(0 if len(v) == 1 else sum(len(p) for p in v[0]["polygons"][:v[1]])),
+                               in_bounds=lambda v: isinstance(v[0], dict) and (len(v) == 1 and len(v[0].get("polygon", [])) == 4 or len(v) == 2 and len(v[0]["polygons"][v[1]]) == 4)),
     # sides of congruent shapes that match (input: the drawing)
     "geo.congruent_sides": dict(role="recognize", arity=1, run=lambda v: _same_length_pairs(v[0]), in_bounds=lambda v: isinstance(v[0], dict) and "congruent" in v[0]),
     # the sides on a drawing's outline (input: the drawing)

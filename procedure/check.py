@@ -242,14 +242,7 @@ class Checker:
                     # '#k': one displayed cell of a structured value (a digit in its column,
                     # a numerator). Reading a cell that is on display is a free reading (§7.16 rule 9).
                     v = vals[-1]
-                    if all(c.isdigit() for c in comp.split("#")):
-                        # a cell of a cell (a numerator of the second amount in a list): each index in turn
-                        for c in comp.split("#"):
-                            v = v[int(c)] if isinstance(v, list) and int(c) < len(v) else None
-                        if v is None:
-                            self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
-                        vals[-1] = v
-                    elif comp.isdigit() and isinstance(v, dict) and isinstance(v.get("facts"), list) \
+                    if comp.isdigit() and isinstance(v, dict) and isinstance(v.get("facts"), list) \
                             and int(comp) < len(v["facts"]):
                         # a construction's result: a new point with the facts it carries
                         vals[-1] = v["facts"][int(comp)]
@@ -257,6 +250,15 @@ class Checker:
                             and comp in v["points"]:
                         # a construction that makes several points: the point named
                         vals[-1] = {"pt": comp, "at": v["points"][comp]}
+                    elif all(c.isdigit() or isinstance(v, dict) for c in comp.split("#")[:1]):
+                        # a cell of a cell (a numerator of the second amount in a list, a named part of a
+                        # drawing): each index or name in turn
+                        for c in comp.split("#"):
+                            v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else \
+                                v[c] if isinstance(v, dict) and c in v else None
+                        if v is None:
+                            self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
+                        vals[-1] = v
                     else:
                         self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
                         vals[-1] = None
@@ -670,7 +672,8 @@ class Checker:
             kind, _, name = base_.partition(":")
             v = givens.get(name) if kind == "given" else res.get(name) if kind == "step" else None
             for c in comp.split("#") if comp else []:
-                v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else None
+                v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else \
+                    v[c] if isinstance(v, dict) and c in v else None
             return v
 
         def walk(qid, steps, givens, res):

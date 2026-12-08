@@ -300,9 +300,16 @@ def sides_prep(f):
                 labels[int(i)] = amount(v) if v != "?" else "?"
     out = {k: v for k, v in f.items() if k not in ("labels", "half_labels")}
     out["side_labels"] = labels
+    if "polygons" in f:
+        out["pieces"] = [{"polygon": poly} for poly in f["polygons"]]
     if "line" in f:
         out["lines"] = [f["line"]]
     return out
+
+
+def is_kind_poly(t, sh, k):
+    from collected_shapes import is_kind
+    return is_kind(t, sh["pieces"][k], "rectangle").value
 
 
 def side_lengths(t, sh):
@@ -322,6 +329,10 @@ def side_lengths(t, sh):
         pairs.append(e)
     if "congruent" in f:
         pairs += t.step("geo.congruent_sides", [sh], "the congruent shapes' matching sides are equal").value
+    for k, poly in enumerate(f.get("polygons", [])):
+        # a piece that is a rectangle (four square corners) has its opposite sides equal
+        if len(poly) == 4 and is_kind_poly(t, sh, k):
+            pairs += t.step("geo.opposite_equal", [sh, Ref(f"place:{k}", k)], f"piece {k + 1} is a rectangle: its opposite sides are equal").value
     n = len(f["side_labels"])
     got = [sh["side_labels"][i] if f["side_labels"][i] not in (None, "?") else None for i in range(n)]
     changed = True
@@ -361,4 +372,4 @@ def _side_from_perimeter_attributes(t):
             q, r = divide(t, rest, kk, "the unknown sides together")
             each = write_amount(t, q, r, kk)
     asked = [i for i, v in enumerate(sh.value["side_labels"]) if v == "?"]
-    return ans(t, [each] * len(asked), "the unknown sides")
+    return ans(t, [got[i] if got[i] is not None else each for i in asked], "the sides asked for")

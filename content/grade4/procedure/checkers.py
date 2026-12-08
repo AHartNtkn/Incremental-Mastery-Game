@@ -712,6 +712,11 @@ def _side_lengths(f):
     pairs += f.get("equal", [])
     if "congruent" in f:
         pairs += _same_length_pairs(f)
+    off = 0
+    for poly in f.get("polygons", []):
+        if len(poly) == 4 and _kind_of_shape(poly, "rectangle"):
+            pairs += [[off, off + 2], [off + 1, off + 3]]
+        off += len(poly)
     for _ in range(len(got)):
         for i, j in pairs:
             if got[i] is not None and got[j] is None:
@@ -736,7 +741,7 @@ def _side_attr(g, r):
     unknown = [i for i, x in enumerate(got) if x is None]
     each = (g["P"] - sum(x for x in got if x is not None)) / len(unknown)
     asked = [i for i, v in enumerate(f["side_labels"]) if v == "?"]
-    return [_amt(x) for x in _lst(r)] == [each] * len(asked)
+    return [_amt(x) for x in _lst(r)] == [got[i] if got[i] is not None else each for i in asked]
 
 
 CHECKERS.update({

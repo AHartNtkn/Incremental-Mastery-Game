@@ -127,5 +127,5 @@ def _value(ref, givens, res):
     kind, _, name = base.partition(":")
     v = givens.get(name) if kind == "given" else res.get(name) if kind == "step" else (int(name) if name.isdigit() else name)
     for c in comp.split("#") if comp else []:
-        v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else None
+        v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else v[c] if isinstance(v, dict) and c in v else None
     return v
