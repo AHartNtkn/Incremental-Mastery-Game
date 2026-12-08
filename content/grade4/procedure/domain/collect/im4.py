@@ -1498,3 +1498,93 @@ for s in ["triangle", "trapezoid", "rhombus", "hexagon"]:
     P(f"U7 PR C12 a {s}", "count_angles", shape=f"{s} (pattern block)")
 for k, n in zip("abcdef", [3, 6, 6, 3, 6, 3]):
     P(f"U7 PR C12 b {k}", "angle_missing_part", whole=360, known=[], n=n)
+
+# ============================================================= unit 8: properties of two-dimensional shapes
+C("U8 L1", "which one doesn't belong, card sorts and categories of the learner's own")
+for i, e in enumerate(["12 + 12 + 75", "12 1/2 + 12 1/2 + 75", "(2 × 12 1/2) + (4 × 12 1/2)", "7 × 12 1/2"]):
+    P(f"U8 L2 WU {i+1}", "expr_value", expr=e)
+C("U8 L2 A1", "triangle cards that are not in the source")
+for k, s in [("A", "3 sides, two equal, 3 acute angles"), ("B", "4 sides, 1 pair of parallel sides, 2 right angles"),
+             ("C", "3 sides, 1 right angle, 2 acute angles"), ("D", "3 sides, 2 equal, 1 right angle"),
+             ("E", "3 equal sides, 3 acute angles"), ("F", "4 sides, 1 pair of parallel sides, 2 acute and 2 obtuse angles"),
+             ("G", "3 sides, 1 right angle, 2 acute angles"), ("H", "3 sides, 3 acute angles")]:
+    P(f"U8 L2 A2 {k}", "shape_is", shape=s, of="right triangle")
+C("U8 L3 WU", "an undescribed photo")
+C("U8 L3 A1 hunt", "quadrilateral cards that are not in the source")
+for k, cond in [("a", "more than 2 acute angles"), ("b", "more than 2 obtuse angles"), ("c", "exactly 3 right angles")]:
+    P(f"U8 L3 A1 extra {k}", "shape_possible", shape="quadrilateral", condition=cond)
+C("U8 L3 A2-A3", "statements and attributes of the learner's own")
+C("U8 L4 WU", "notice and wonder")
+C("U8 L4 A1 a", "a definition in the learner's words")
+for k, s in [("A", "triangle with 2 equal sides"), ("B", "heart"), ("C", "right triangle with 2 equal sides"),
+             ("D", "double-headed arrow"), ("E", "6-sided shape like a capital L"), ("F", "rectangle")]:
+    P(f"U8 L4 A1 {k}", "symmetry_lines", figure=s)
+C("U8 L4 A2", "cards that are not in the source")
+C("U8 L4 A3", "folding paper as far as it will go")
+for i, xs in enumerate([[43, 57, 50, 7, 3, 40], [243, 57, 43, 257], [1043, 257, 57, 200, 43, 1000], [1943, 257, 1, 257, 1000, 943]]):
+    P(f"U8 L5 WU {i+1}", "sum_many", xs=xs)
+C("U8 L5 A1", "drawings on a grid the source does not give")
+for k, (half, line) in enumerate([("triangle", "along its horizontal side"), ("trapezoid", "along its horizontal side"), ("rhombus", "along one side, which is slanted"),
+                                  ("triangle on a grid", "along its vertical side"), ("trapezoid on a grid", "along its horizontal side"), ("half a star on a grid", "along its vertical side"),
+                                  ("7-sided figure", "along its vertical left side")]):
+    P(f"U8 L5 A2 {k+1}", "complete_symmetric", half=half, line=line)
+C("U8 L5 A3", "figures of the learner's own")
+P("U8 L6 WU", "sum_many", xs=[1, 2, 4, 6, 4, 2, 1])
+P("U8 L6 A1 a", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=1)
+P("U8 L6 A1 b", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=2)
+P("U8 L6 A1 c", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=0)
+P("U8 L6 A1 d", "complete_to_symmetry", segments="two vertical segments, 2 units and 4 units", k=1)
+P("U8 L6 A1 e", "complete_to_symmetry", segments="two vertical segments, each 4 units, one 2 units higher", k=1)
+for i, s in enumerate(["triangle with only one line of symmetry", "quadrilateral with only one line of symmetry", "quadrilateral with two pairs of parallel sides",
+                       "quadrilateral with one pair of perpendicular sides", "rectangle", "six-sided shape with only one line of symmetry"]):
+    P(f"U8 L6 A2 {i+1}", "draw_shape", shape=s)
+C("U8 L6 SS", "definitions, no problem")
+for i, (k, x) in enumerate([(6, "1/3"), (30, "1/3"), (60, "2/3"), (90, "2/3")]):
+    P(f"U8 L7 WU {i+1}", "whole_times_frac", k=k, x=x)
+P("U8 L7 A1 A", "polygon_perimeter_sides", sides=[18, 26, 13, 37], unit="feet")
+P("U8 L7 A1 B", "polygon_perimeter_sides", sides=["1/5", "4/5", "1/5", "4/5"], unit="miles")
+P("U8 L7 A1 C", "polygon_perimeter_sides", sides=[798] * 3, unit="inches")
+P("U8 L7 A1 D", "polygon_perimeter_sides", sides=["6 1/3"] * 4, unit="centimeters")
+C("U8 L7 A1 compare", "comparing expressions with a partner")
+P("U8 L7 A2 A", "perimeter_from_attributes", shape="quadrilateral, no parallel sides, no line of symmetry", known=[4, "7 1/2"])
+P("U8 L7 A2 B", "perimeter_from_attributes", shape="quadrilateral, 1 pair of parallel sides, 2 right angles, no line of symmetry", known=[4, "5 3/4", 7])
+P("U8 L7 A2 C", "perimeter_from_attributes", shape="quadrilateral, 2 pairs of parallel sides, no line of symmetry", known=[4, "7 1/2"])
+P("U8 L7 A2 D", "perimeter_from_attributes", shape="quadrilateral, 1 pair of parallel sides, 1 line of symmetry, the other two sides equal", known=[4, "5 3/4", "7 1/2"])
+C("U8 L7 A3", "shapes whose unlabeled sides the source shows only in pictures")
+for i, (l, r) in enumerate([("1 1/5 + 2 2/5 + 3 3/5 + 4 4/5", "12"), ("10 − 1/2 − 2/2 − 3/2 − 4/2", "5"),
+                            ("1 1/6 + 2 2/6 + 3 3/6 + 4 4/6 + 5 5/6", "15 3/6"), ("1/3 + 2/3 + 3/3", "3 × 2/3")]):
+    P(f"U8 L8 WU {i+1}", "expr_compare", left=l, right=r)
+P("U8 L8 A1 P", "side_from_perimeter_attributes", P=64, shape="triangle, 1 line of symmetry, the two sides it meets equal", known=[26])
+P("U8 L8 A1 Q", "side_from_perimeter_attributes", P=64, shape="quadrilateral with 4 lines of symmetry", known=[])
+P("U8 L8 A1 R", "side_from_perimeter_attributes", P=64, shape="pentagon, 1 vertical line of symmetry, bottom side across it", known={"bottom": 13, "bottom left": "9 1/2"})
+C("U8 L8 A1 S", "a 6-sided shape whose line of symmetry and sides the source does not describe consistently")
+C("U8 L8 A2", "which sides of the half design lie on the line the source does not say")
+P("U8 L8 SS A", "side_from_perimeter_attributes", "worked", P=48, shape="pentagon, 1 vertical line of symmetry through the top side", known={"top": 8, "left": 14})
+P("U8 L8 SS B", "side_from_perimeter_attributes", "worked", P=48, shape="quadrilateral, opposite sides parallel and equal", known={"bottom": 15})
+C("U8 L9-L10", "folded shapes the source shows only as pictures without descriptions")
+SHAPES_A1 = {"A": "3 equal sides and angles", "B": "3 sides of different lengths, one right angle", "C": "4 sides, opposite sides parallel and equal, 4 right angles",
+             "D": "4 equal sides, opposite sides parallel, opposite angles equal", "E": "4 equal sides, all right angles",
+             "F": "4 sides, opposite sides parallel and equal, 2 acute and 2 obtuse angles"}
+for k in ["quadrilateral", "rhombus", "rectangle"]:
+    P(f"U8 PR A1 {k}", "shapes_of_kind", "review", shapes=SHAPES_A1, of=k)
+P("U8 PR A2 perimeter", "rect_perimeter", "review", l=13, w=6)
+P("U8 PR A2 area", "rect_area_lw", "review", l=13, w=6)
+C("U8 PR A3", "pictures the source does not describe")
+C("U8 PR A4", "attributes of the learner's choosing: many answers")
+TRI = {"A": "3 different sides, 1 obtuse and 2 acute angles", "B": "3 different sides, 3 acute angles",
+       "C": "3 different sides, 1 right and 2 acute angles", "D": "3 different sides, 1 right and 2 acute angles"}
+for k in ["right triangle", "has an obtuse angle", "has 3 acute angles"]:
+    P(f"U8 PR A5 {k}", "shapes_of_kind", shapes=TRI, of=k)
+C("U8 PR A6", "attributes of the learner's choosing: many answers")
+for L in "ACGNOZ":
+    P(f"U8 PR A7 {L}", "symmetry_lines", figure=f"capital letter {L}")
+P("U8 PR A8 a", "complete_symmetric", half="triangle on a grid", line="along its horizontal side")
+P("U8 PR A8 b", "complete_symmetric", half="parallelogram", line="along its right side")
+P("U8 PR A9", "symmetry_lines", figure="snowflake with 6 equal parts")
+for s in ["rectangle", "rhombus", "square"]:
+    P(f"U8 PR A10 {s}", "symmetry_lines", figure=s)
+P("U8 PR B1 a", "perimeter_from_attributes", shape="rhombus", known=[13])
+P("U8 PR B1 b", "area_from_attributes", shape="rectangle", known={"top": 19, "bottom": 19})
+P("U8 PR B2", "perimeter_from_attributes", shape="5 rectangular blades around a pentagon, each blade covering one side of the pentagon with its short side", known={"blade length": 5, "blade width": "1 1/2"})
+C("U8 PR B2 lines", "an undescribed picture")
+C("U8 PR B3-B5", "pictures the source does not show in words, and designs of the learner's own")

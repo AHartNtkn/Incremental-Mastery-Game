@@ -247,7 +247,7 @@ form("repeat_pattern_meet", "two repeating patterns", "the next position where b
 form("part_plus_less", "an amount a and an amount d: a second amount is d less than a", "the two amounts together")
 
 # ------------------------------------------------------------- lines, angles and their measures
-form("draw_shape", "a kind of shape (and any required angle) and a grid of points", "a drawing of such a shape")
+form("draw_shape", "a kind of shape, any attributes it must have (angles, parallel or perpendicular sides, lines of symmetry), and a grid of points", "a drawing of such a shape")
 form("shape_is", "a shape's side lengths and angles, and a kind of shape", "whether the shape is of that kind")
 form("is_angle", "a figure made of lines, segments, rays or curves", "whether it shows an angle")
 form("sides_parallel", "a shape's sides and angles, and two of its sides", "whether the two sides are parallel")
@@ -272,3 +272,14 @@ form("clock_angle_compare", "two times", "at which time the hands make the large
 form("minute_turn", "a length of time, or a start and end time", "how many degrees the minute hand turns in it")
 form("hour_turn", "a start and end time", "how many degrees the hour hand turns between them")
 form("minutes_for_turn", "a start time and a measure d", "the times at which the minute hand has turned d° from where it started")
+
+# ------------------------------------------------------------- classifying shapes; symmetry; perimeter from attributes
+form("shapes_of_kind", "a list of shapes (sides, angles, parallel sides) and a kind or attribute", "the shapes of that kind or with that attribute")
+form("shape_possible", "a kind of shape and a condition on its angles", "whether a shape of that kind can meet it")
+form("symmetry_lines", "a figure", "its lines of symmetry")
+form("complete_symmetric", "half of a figure and a line", "the whole figure that has the line as a line of symmetry")
+form("complete_to_symmetry", "segments on a grid and a count k", "a figure containing them with exactly k lines of symmetry")
+form("polygon_perimeter_sides", "the lengths of all a polygon's sides (whole numbers, fractions or mixed numbers)", "its perimeter")
+form("perimeter_from_attributes", "a shape's attributes (equal or parallel sides, lines of symmetry) and some side lengths", "its perimeter, or that it can't be found")
+form("side_from_perimeter_attributes", "a shape's perimeter, attributes (lines of symmetry, equal sides) and some side lengths", "the unknown side lengths")
+form("area_from_attributes", "a shape's attributes and some side lengths", "its area, or that it can't be found")
