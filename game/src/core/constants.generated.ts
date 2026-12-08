@@ -78,8 +78,8 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** derived: theory/159: each problem an FSRS-6 card seen once at Hard (w1) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
-export const POOL_PROBLEMS = 22;
+/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+export const POOL_PROBLEMS = 15;
 
 export const TUNING = {
   /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */

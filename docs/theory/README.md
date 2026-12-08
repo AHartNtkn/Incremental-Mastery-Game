@@ -54,7 +54,7 @@ Next free number: **163**.
 | [156](156-edges-from-uses.md) | Rule (Claude) | Settled for grade 4 by its domain screen (§4) | procedure/dag.py edges read off uses (C5); P §7.13 item 2 |
 | [157](157-meetings-and-postulate-five.md) | Claude's research | In progress | rec.meets reads a meeting only on one of its two finite straight lines; a meeting beyond both is Postulate 5's (post.5), as in Euclid's I.44; Book I's Π holds Post. 5 and Def. I.23 |
 | [158](158-route-search-over-the-step-library.md) | Claude's research | Rule (P §7.15 item 12) | procedure/routes.py; node status in procedure/dag.py (P §7.15 items 7, 10, 12; §7.16 rule 11) |
-| [159](159-recall-of-a-solved-problem.md) | Claude's research | Applied | POOL_PROBLEMS = 22: each problem a card seen once at Hard, recall below 1/2 when it returns on the densest schedule |
+| [159](159-recall-of-a-solved-problem.md) | Claude's research | Applied | POOL_PROBLEMS = 15: each problem's answer a card first rated Again and never reviewed, recall below 1/2 when it returns on the densest schedule |
 | [163](163-hands-on-moves-for-values-and-choices.md) | Claude's research | Answered; its interfaces paragraph awaits approval | where a step's result goes: a digit at its place in the work, else a point on a full scale; a choice as the next move; never a field, a box made for the answer, or a menu from the answers (types stage templates) |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |
 | [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |

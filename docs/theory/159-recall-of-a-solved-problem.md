@@ -12,9 +12,15 @@ years. How many problems does a skill need?
 
 ## 1. The model
 
-Each problem is its own card in FSRS-6, unrelated to every other: seen
-once, rated Hard, and never reviewed. Its stability is FSRS-6's first-Hard
-stability S = w₁ = 1.2931 days, and its recall t days later is
+Each problem's answer is its own card in FSRS-6, unrelated to every
+other, and never reviewed. Its first rating is Again. The player didn't
+know the answer when first shown the problem: they worked it out, or
+were shown it. That is the same reason design.md's "What a lesson tells
+the memory model" records a skill's first sight as forgotten. How fast
+or easily the problem was solved rates the skill, not memory of this
+answer, so Hard, Good or Easy would describe something the player never
+did: recall an answer they already knew. Its stability is FSRS-6's
+first-Again stability S = w₀ = 0.212 days, and its recall t days later is
 R(t) = (1 + F·t/S)^(−w₂₀), with w₂₀ = 0.1542 and F = 0.9^(−1/w₂₀) − 1 ≈ 0.98035.
 
 The skill's reviews are a separate card. A problem comes back only after
@@ -27,15 +33,15 @@ soonest.
 
 ## 2. The arithmetic
 
-R(t) = 1/2 at t* = (2^(1/w₂₀) − 1)·S/F = 89.4 × 1.2931 / 0.98035 ≈ 116.8
+R(t) = 1/2 at t* = (2^(1/w₂₀) − 1)·S/F = 88.6 × 0.212 / 0.98035 ≈ 19.2
 days, inside ten years.
 
 The densest schedule's posings, in days: 0 (×7), 1.0, 2.0, 3.0, 4.2, 6.1,
-8.6, 12.1, 16.6, 22.3, 29.7, 38.8, 50.2, 64.2, 81.2, 101.9, then 126.8.
-That is 22 posings before day 116.8. With 22 problems, the first one
-comes back at the 23rd posing, on day 126.8, when its recall is below
-1/2. With 21 it would come back on day 101.9, when it is still above.
-So `POOL_PROBLEMS` = 22 (`game/tools/constants.py` `pool_problems`).
+8.6, 12.1, 16.6, then 22.3. That is 15 posings before day 19.2. With 15
+problems, the first one comes back at the 16th posing, on day 22.3, when
+its recall is below 1/2. With 14 it would come back on day 16.6, when it
+is still above. So `POOL_PROBLEMS` = 15 (`game/tools/constants.py`
+`pool_problems`).
 
 ## 3. What the model leaves out
 

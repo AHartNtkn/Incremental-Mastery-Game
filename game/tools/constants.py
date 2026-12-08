@@ -161,13 +161,14 @@ def densest_schedule(w, scored, hard, target, lesson, horizon):
 
 
 def pool_problems(w, scored, hard, target, lesson, bound, fact, decay, horizon):
-    """The problems a skill needs (P "Memory can't stand in for skill"; theory/159). Each problem is its own
-    FSRS-6 card, seen once, rated Hard (stability w[1]) and never reviewed; it comes back only after every
-    other problem of the skill has been posed. Its recall (1 + fact t / w1)^decay falls to `bound` at
-    t* = (bound^(1/decay) - 1) w1 / fact, capped at `horizon`. On the densest schedule the first problem posed
+    """The problems a skill needs (P "Memory can't stand in for skill"; theory/159). Each problem's answer is its
+    own FSRS-6 card, never reviewed. The player didn't know the answer when first shown the problem, so, as for
+    a lesson's first sight of a skill (design.md "What a lesson tells the memory model"), its first rating is
+    Again: stability w[0]. It comes back only after every other problem of the skill has been posed. Its recall
+    (1 + fact t / w0)^decay falls to `bound` at t* = (bound^(1/decay) - 1) w0 / fact, capped at `horizon`. On the densest schedule the first problem posed
     comes back soonest, so N is the number of posings made before t*: then its return, N posings on, is at
     or after t*."""
-    t_star = min((float(bound) ** (1 / float(decay)) - 1) * float(w[1]) / float(fact), float(horizon))
+    t_star = min((float(bound) ** (1 / float(decay)) - 1) * float(w[0]) / float(fact), float(horizon))
     return sum(1 for day in densest_schedule(w, scored, hard, target, lesson, t_star) if day < t_star)
 
 
@@ -229,7 +230,7 @@ def derive(v, kind):
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
     put("POOL_PROBLEMS", Fraction(pool_problems(v["W"], int(v["LESSON_AGREEING_SCORED"]), v["W"][15], FSRS_TARGET, lesson,
                                                 v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
-        "theory/159: each problem an FSRS-6 card seen once at Hard (w1) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS)",
+        "theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS)",
         ["W", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
