@@ -126,7 +126,6 @@ Next free number: **165**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Ready to send (rewritten 12-08) | a real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day (least ε); prices, gates and monuments on it (notes 161, 148) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
 | [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the project lead's choice (note 138 §5); replaces note 95 P2 |
 | [148](148-unreasonable-wait.md) | Claude's research | In progress | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |
@@ -213,3 +212,5 @@ Next free number: **165**.
 | [12](archive/12-economy-pacing-answer.md) | Answer | Applied | Decisions on income and completion. |
 | [13](archive/13-performance-currencies-harvest-answer.md) | Answer | Applied | Study-funded capped harvest. |
 | [49 resolution](archive/49-planner-certificates-and-quitting-answer.md) | Answer | Applied | High-budget planner continuation (`game/src/core/prefix.ts`), low-budget maintenance rule, quitting result; decision 2026-11-26 "Problem 49 answered". |
+| [126](archive/126-coin-prices-from-the-course-ask.md) | Question | Answered by 126 resolution | A real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day; prices, gates and monuments on it (notes 161, 148). |
+| [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Not yet read into note 161 | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |
