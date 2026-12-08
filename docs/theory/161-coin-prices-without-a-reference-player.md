@@ -203,21 +203,32 @@ a lesson), the paragraph requires, at every point a purchase is open:
 So under this reading the puzzles and upgrades together can move income by a few percent: coins would be
 nearly cosmetic.
 
-**The reading the text supports: study time.** The sentence's condition is "when a lesson or review is
-available", and its comparison is with "doing it": it ranks what the player does at that moment. The
-paragraph before it gives coins their job as "things to do between study sessions", so coins are what the
-player turns to when no study is available, and the sentence says they never draw the player away from
-study when it is. Buying is instant and takes no study time; what can draw a player away is time spent on
-what coins open, that is, puzzle play. The income reading would also empty the paragraphs around it: A8 has
-upgrades "raise the town's coin income" and weigh as much as the puzzles, and "Each puzzle has a home" gives
-puzzles "a lasting boost to coin income"; a boost bounded by 1/N of income is none. So the sentence bounds
-time, not purchases.
+**The reading: a lesson's value includes what it unlocks.** The project lead (2026-12-08): the rule "is
+supposed to stem from lessons being the only way to increase the number of buildings available, making more
+upgrades available ... The value is not in the lesson outcome alone; it's also in what that lesson further
+unlocks." So the comparison is of values, but a lesson's value is everything it makes possible: its
+building, that building's twelve upgrades, the lessons it opens, and their buildings and upgrades in turn.
+The income reading above counted only the lesson's own building and so understated it.
 
-**It holds by construction on lesson-tied income.** Before mastery every coin arrives through a lesson's
-payment, and a puzzle's bonus only enlarges later payments. A player who plays puzzles instead of an
-available lesson earns nothing from the puzzle until it takes the lesson, so the lesson is always worth at
-least as much as the puzzle session that delays it. After mastery no lesson is available, and the sentence
-sets no bound. So it does not bound F_max; F_max is set by another goal (§9).
+**Checking the design against it.**
+- Every upgrade belongs to a building and only a lesson makes a building, so no upgrade exists without the
+  lessons before it.
+- Before mastery every coin arrives through a lesson's payment. A purchase only enlarges the payments of
+  lessons not yet done, so its whole value is realised through later lessons.
+- Buying takes no study time, so a purchase never displaces a lesson; the player does both. What can
+  displace one is playing a puzzle. Here the design of §7 fails: the puzzle factor multiplies the payments of
+  later lessons only, so playing a puzzle before an available lesson enlarges that lesson's payment, and in
+  coins it pays to delay learning for puzzles. Delaying the lesson costs only calendar time, which coins in
+  lesson time do not count.
+- **Fix: the puzzle factor applies to every lesson's payment, past and future.** Keep B, the coins paid so
+  far before the puzzle factor; income is F·B. When F rises by ΔF, the town is paid ΔF·B more, as a payment
+  over the next day like a lesson's. Then when a puzzle is played makes no difference to the coins it
+  brings, so playing it instead of an available lesson gains nothing, while the lesson brings its building,
+  its upgrades and what it unlocks sooner. The rule then holds for every player without weighing coins
+  against calendar time. Upgrades keep acting on later payments only: buying one is instant and never
+  displaces a lesson.
+
+So the rule constrains the form of the puzzle factor, not its size: it does not bound F_max (§10).
 
 ## 9. Income after mastery cannot be a constant rate
 
@@ -260,3 +271,12 @@ sharper half falls, is the least that applies; a larger w only tightens what fol
 **Result.** P < 1 + 1/w = 6: a course has at most **5** puzzles whose boosts a player can notice, whatever
 F_max. For P = 1, 2, 3, 4, 5: F_max = 1.2, 1.5, 2.0, 3.0, 6.0. The count itself is note 142's; this caps it.
 Each upgrade's factor then follows from A8: Π k_ℓ = F_max over a building's twelve.
+
+## 11. What the backdated puzzle factor does to the wall and the window
+
+With F applied to all of B, a player missing puzzle p ends with (F_max − β_p)·B where the full player has
+F_max·B: short β_p·B whenever p's monument opened, so §9's late-monument problem goes away. The full player
+needs no income after mastery to finish: prices are set to total F_max·B at the end of its lessons, and the
+last purchases follow the last puzzle's catch-up payment within a day. The income after mastery only has
+to make the missing player's wait finite and long enough: a tail rate y_tail with β_min·B / y_tail equal to
+note 148 §6's wall. §9's mastery payment and window are not needed.
