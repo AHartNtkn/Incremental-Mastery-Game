@@ -195,3 +195,56 @@ U(S, 2022, {21: "all obtuse angles in a figure", 22: "word, expanded and standar
             32: "greatest decimal; compare; a decimal between two; the closest decimal", 33: "figure with three or more lines of symmetry",
             34: "unknown angle from two angles and the whole", 35: "fraction making a comparison true", 36: "composite numbers",
             37: "comparison problem and its equation", 38: "line plot for fraction data", 39: "express a larger metric unit as a smaller one in a word problem", 40: "name for an angle"})
+
+# ============================================================= MCAS 2023
+P(S, "2023 1", "times_as_many_find_small", b="an array of 4 rows of 6", k=2)
+P(S, "2023 2", "pattern_contains", start=10, step=5, v=35)
+P(S, "2023 3", "shapes_of_kind", shapes={"A": "triangle with two equal sides", "B": "half circle", "C": "parallelogram, no right angles", "D": "circle"}, of="more than one line of symmetry")
+P(S, "2023 4a", "frac_compare", x="7/8", y="5/6")
+P(S, "2023 4b", "frac_compare", x="5/6", y="1/2")
+P(S, "2023 4c", "same_fraction_different_wholes", x="5/6", wholes=["larger bucket", "smaller bucket"])
+P(S, "2023 4d", "frac_less_than", b="1/2")
+P(S, "2023 5", "count_angle_kind", shape="triangle with one obtuse angle", kind="acute")
+P(S, "2023 6", "nl_locate", x="91/100", line={"from": "0.8", "to": "1", "parts": 20})
+P(S, "2023 7", "shapes_of_kind", shapes={"A": "parallelogram, no right angles", "B": "square", "C": "pentagon shaped like a house, two right angles", "D": "kite, no right angles"}, of=["quadrilateral", "perpendicular sides"])
+P(S, "2023 8", "data_sum_greatest", plot={"1/4": 3, "2/4": 4, "3/4": 2, "1": 1}, k=3)
+P(S, "2023 9", "difference", a=372068, b=8329)
+P(S, "2023 10", "turn_fraction_angle", f="1/3")
+P(S, "2023 11", "comparison_sets_true", sets=[["0.54 > 0.65", "0.6 < 0.52", "0.76 > 0.78"], ["0.54 > 0.52", "0.6 < 0.78", "0.76 > 0.65"],
+                                              ["0.54 > 0.52", "0.6 < 0.65", "0.76 > 0.78"], ["0.54 > 0.78", "0.6 < 0.52", "0.76 > 0.65"]])
+P(S, "2023 12", "angle_whole_from_parts", parts=[41, 54, 29])
+P(S, "2023 13a", "groups_total", k=5, x=19)
+P(S, "2023 13b", "groups_total", k=48, x=95, note="x is the result of part a")
+P(S, "2023 13c", "groups_total", k=7, x=4560, note="x is the result of part b")
+P(S, "2023 14", "convert", q=5, unit="kg", to="g")
+P(S, "2023 15", "rect_perimeter", l=4, w=5)
+for u in [100, 1000, 10000]:
+    P(S, f"2023 16 {u}", "round", n=44285, u=u)
+P(S, "2023 17", "divides_among", k=7, ns=[62, 84, 93, 97])
+P(S, "2023 18a", "comparison_to_equation", a=14, k=7, b=2)
+P(S, "2023 18b", "equation_to_comparison", eq="30 = 6 × 5")
+P(S, "2023 19", "take_away_model", whole=1, parts=["2/8", "1/8"])
+P(S, "2023 20", "groups_total", k=8, x="3/4")
+U(S, 2023, {21: "obtuse angle among pictures", 22: "four-digit divided by one-digit", 23: "model equal to a hundredths fraction",
+            24: "angles on a protractor", 25: "compare two decimals to hundredths", 26: "addition expressions equal to a mixed-number sum",
+            27: "multi-step: add, multiply, divide; write and solve an equation", 28: "expression equal to a fraction times a whole number",
+            29: "expanded form to words; compare word form with standard form", 30: "statement for a comparison equation",
+            31: "equal fraction from a picture", 32: "shapes with right angles", 33: "relationship between digits",
+            34: "hundredths fraction as a decimal", 35: "measure to the nearest centimeter; multiply, add and convert meters to centimeters",
+            36: "name for a definition", 37: "fraction equal to a hundredths fraction", 38: "order four six-digit numbers",
+            39: "factor pairs of a two-digit number", 40: "tenths and hundredths models as an addition expression"})
+
+# ============================================================= MCAS 2024: no items released (descriptions of the computer-based form only)
+U(S, 2024, {1: "decimal equal to a hundredths fraction", 2: "equation for a comparison statement", 3: "four-digit divided by one-digit with remainder",
+            4: "unknown angle from two angles and the whole", 5: "missing addends with tenths and hundredths", 6: "difference of like fractions shown by models",
+            7: "word, expanded and standard forms; compare; critique an estimate", 8: "four-digit and one-digit factors of a product",
+            9: "five-digit number rounding to a given ten thousand", 10: "every name for a shape", 11: "whole number times a fraction less than one",
+            12: "rectangle area and perimeter; width from area; same area, different perimeter", 13: "line plot for fraction and mixed-number data",
+            14: "figure with a line of symmetry", 15: "model of an equal fraction with a given denominator", 16: "four-digit minus four-digit",
+            17: "figure with an obtuse angle and perpendicular sides; parallel sides", 18: "liters to milliliters", 19: "features of patterns from start and rule",
+            20: "angle of 180 degrees", 21: "right triangle", 22: "model of an equal fraction", 23: "figures with more than one line of symmetry",
+            24: "comparison word problems and equations", 25: "compare two models with different denominators", 26: "angle on a protractor",
+            27: "add and subtract fractions from a line plot", 28: "greatest decimal; compare; between; closest", 29: "plot a decimal on a zoomed number line",
+            30: "factors of a number", 31: "true comparison of unlike fractions", 32: "multi-step multiply and divide", 33: "five-digit plus six-digit",
+            34: "add and subtract mixed numbers", 35: "feature of a shape pattern", 36: "four-digit divided by one-digit", 37: "convert larger to smaller unit; add and multiply",
+            38: "relationships between digit values", 39: "expression equal to a whole number times a fraction", 40: "multi-step addition and estimation"})
