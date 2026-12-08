@@ -184,3 +184,23 @@ of its own course length: the relative wall of note 148 §2, which "Play time do
   as puzzles" makes F_max = 1, so upgrades would add nothing. Coins stay off until a course has puzzles.
 - ω, the wall: note 148, open.
 - b(ℓ): A8 says a building's 11th upgrade can cost more than a new building's first; how much more is free.
+
+## 8. What "Learning always comes first" does to F_max
+
+In lesson time a lesson adds one building, c·F to every later tick's payment (and the tick of its own).
+Upgrade ℓ of building i adds (k_ℓ − 1)·A_i·c·F to every later tick; monument p, solved to its best, adds
+β_p·c·Σ_i A_i. Read as a comparison of these gains ("nothing coins can buy is worth more to the player than"
+a lesson), the paragraph requires, at every point a purchase is open:
+
+- **Upgrades:** (k_ℓ − 1)·A_{ℓ−1} ≤ 1, i.e. A_ℓ ≤ A_{ℓ−1} + 1, so A_12 ≤ 13. The largest F_max it allows is
+  13, reached with k_ℓ = (ℓ + 1)/ℓ: each upgrade adds exactly one base building's production, and later ones
+  add less in proportion, as A8 "The last few upgrades of a building may add only a little" allows.
+- **Monuments:** β_p·n·Ā ≤ F at the tick n it opens, Ā the mean upgrade factor. Late in the course
+  (n near N, Ā and F near their maxima) this gives β_p ≲ 1/N, so Σ_p β_p = F_max − 1 ≲ P/N: with P = 10
+  puzzles on N = 285 skills, F_max ≲ 1.04, and A8 "Upgrades weigh as much as puzzles" then holds the
+  upgrades to the same 4%.
+
+So under this reading the puzzles and upgrades together can move income by a few percent: coins would be
+nearly cosmetic. Read instead as a rule about the player's time (only puzzle play takes study time; buying
+does not), it bounds only how much a puzzle session may earn per minute against a lesson, and F_max is then
+set by some other goal. Which reading the project lead meant is a question of meaning, asked once.
