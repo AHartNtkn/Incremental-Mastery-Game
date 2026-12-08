@@ -2,7 +2,13 @@
  "id": "words_compare_test.486b57f9",
  "family": "words_compare_test",
  "givens": {
-  "words": "thirteen thousand, eight hundred thirty-one",
+  "words": [
+   "thirteen",
+   "thousand",
+   "eight",
+   "hundred",
+   "thirty-one"
+  ],
   "op": ">",
   "b": 13084
  },
@@ -18,15 +24,16 @@
       "given:words"
      ],
      "result": [
-      "thirteen",
-      "eight hundred thirty-one"
+      [
+       "thirteen"
+      ],
+      [
+       "eight",
+       "hundred",
+       "thirty-one"
+      ]
      ],
-     "reason": "split the name at the word “thousand”",
-     "aux": [
-      {
-       "op": "name.periods"
-      }
-     ]
+     "reason": "split the name's words at “thousand”"
     },
     {
      "id": "s2",

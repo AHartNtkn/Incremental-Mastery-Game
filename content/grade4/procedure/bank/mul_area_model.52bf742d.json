@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s26",
+   "answer": "step:s24",
    "steps": [
     {
      "id": "s1",
@@ -295,54 +295,18 @@
     },
     {
      "id": "s19",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s18"
      ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds"
     },
     {
      "id": "s20",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the tens",
-     "after": [
-      "step:s19"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s21",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the hundreds as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s22",
      "rule": "add.fact",
      "inputs": [
       "step:s13#2",
@@ -358,11 +322,11 @@
      ]
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "add.fact",
      "inputs": [
-      "step:s22",
-      "step:s21"
+      "step:s20",
+      "step:s19#1"
      ],
      "result": 5,
      "reason": "and the 1 carried into the hundreds: 4 + 1",
@@ -374,10 +338,10 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s23"
+      "step:s21"
      ],
      "result": "no carry",
      "reason": "5 is less than 10: it stays in the hundreds",
@@ -389,7 +353,7 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "copy",
      "inputs": [
       "step:s13#3"
@@ -397,7 +361,7 @@
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s24"
+      "step:s22"
      ],
      "aux": [
       {
@@ -407,12 +371,12 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s25",
       "step:s23",
-      "step:s20",
+      "step:s21",
+      "step:s19#0",
       "step:s17"
      ],
      "result": 1505,

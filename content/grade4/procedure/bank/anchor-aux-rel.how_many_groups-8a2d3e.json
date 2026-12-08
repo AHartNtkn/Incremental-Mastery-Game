@@ -1,12 +1,12 @@
 {
  "id": "anchor-aux-rel.how_many_groups-8a2d3e",
  "family": "step:aux:rel.how_many_groups",
- "numbers": "sampled (the work of add_then_div.984e00d7 before step s12)",
+ "numbers": "sampled (the work of add_then_div.984e00d7 before step s10)",
  "params": {
   "inputs": [
    "given:story#1",
    "given:story#0",
-   "given:s11"
+   "given:s9"
   ],
   "rule": "rel.how_many_groups"
  },
@@ -16,7 +16,6 @@
   "size": 4,
   "story": [
    {
-    "text": "One box has 16 pins and another has 17 pins.",
     "asks": [
      {
       "situation": "join",
@@ -28,12 +27,13 @@
     ]
    },
    {
-    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       33,
+       {
+        "found": true
+       },
        4
       ],
       "leftover": "drop"
@@ -55,13 +55,14 @@
    1
   ],
   "s4": 13,
-  "s5": "carry",
-  "s6": 3,
-  "s7": 1,
-  "s8": 2,
-  "s9": 3,
-  "s10": "no carry",
-  "s11": 33
+  "s5": [
+   3,
+   1
+  ],
+  "s6": 2,
+  "s7": 3,
+  "s8": "no carry",
+  "s9": 33
  },
  "traces": [
   {
@@ -74,7 +75,7 @@
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "given:s11"
+      "given:s9"
      ],
      "result": [
       "÷",

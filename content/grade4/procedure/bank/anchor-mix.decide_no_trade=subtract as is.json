@@ -1,0 +1,35 @@
+{
+ "id": "anchor-mix.decide_no_trade=subtract as is",
+ "family": "step:mix.decide_no_trade=subtract as is",
+ "numbers": "written (the inputs of mixed_add_sub.fdf5f89c step s7)",
+ "params": {},
+ "givens": {
+  "in0": 7,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "subtract as is",
+     "reason": "7 parts are enough to take 4 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "mix.decide_no_trade=subtract as is"
+}

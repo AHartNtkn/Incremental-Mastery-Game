@@ -120,8 +120,11 @@ def _run_all(solve, g, *a):
 
 
 def Pt(text, *asks):
-    """A part of a story: a clause of the displayed text and the relations it states (productions.py, stories)."""
-    return {"text": text, "asks": list(asks)}
+    """A part of a problem a source told as a story: the relations the clause states, each with its situation and
+    its quantities (productions.py, stories). The clause's wording is the source's presentation and is not
+    stored (P "A source's story is presentation"); `text` stays in the call as the solution writer's note of
+    which clause the part stands for."""
+    return {"asks": list(asks)}
 
 
 def tenths_as_hundredths(t, n, ten, hundred):
@@ -162,8 +165,13 @@ def rel_mul(t, a, b, why, wa, wb):
     return multiply(t, xs[0], xs[1], wa, wb)
 
 
+class F(int):
+    """A quantity of a relation that the problem does not state but an earlier step finds (another relation's
+    result, a rounded number, a known fact): stored as an empty place (productions._blank), never its value."""
+
+
 def A(situation, q, **kw):
-    return {"situation": situation, "q": list(q), **kw}
+    return {"situation": situation, "q": [{"found": True} if isinstance(x, F) else x for x in q], **kw}
 
 
 # the givens that are pictures, by name, and how each is drawn from the numbers the sampled record gives
@@ -173,8 +181,12 @@ DRAWN = {"model": _SHAPE, "models": lambda v: [_SHAPE(x) for x in v], "shapes": 
 
 
 def draw(g):
-    """The givens with each picture drawn (a shape, a protractor reading); a picture already drawn is kept."""
+    """The givens with each picture drawn (a shape, a protractor reading); a picture already drawn is kept. A
+    number name is shown as its words, one tile each ("forty-two", "thousand", ...), not as a sentence (P
+    "Every skill can be done with pieces")."""
     out = dict(g)
+    if isinstance(out.get("words"), str):
+        out["words"] = [w.strip(",") for w in out["words"].split()]
     for k, f in DRAWN.items():
         v = out.get(k)
         if isinstance(v, list) and v and not any(isinstance(x, dict) for x in v):
@@ -606,7 +618,7 @@ class FracFromWholeStory:
     def tell(g):
         d, ns = g["d"], g["nums"]
         return {**g, "story": [Pt(f"A bag holds 1 pound of flour. A baker uses {ns[0]}/{d} pound and then {ns[1]}/{d} pound. How much flour is left?",
-                                  A("take_away", [d, *ns]))]}      # amounts removed from what is there (LOG item 50; review 17 M-2)
+                                  A("take_away", [F(d), *ns]))]}      # amounts removed from what is there (LOG item 50; review 17 M-2)
 
     def solve(t):
         d = t.givens["d"]
@@ -876,7 +888,7 @@ class SumTimes:
         return {**g, "story": [Pt(f"Each day a runner runs {runs}.", A("join", ns)),
                                # the clause read whole (days × one day's run) or, by the method that multiplies
                                # each run, once per run (days × that run): review 8 M-2
-                               Pt(f"How many miles does the runner run in {g['days']} days?", A("equal_groups_total", [g["days"], sum(ns)]),
+                               Pt(f"How many miles does the runner run in {g['days']} days?", A("equal_groups_total", [g["days"], F(sum(ns))]),
                                   *[A("equal_groups_total", [g["days"], n]) for n in ns])]}
 
     def solve(t):
@@ -1165,7 +1177,7 @@ class ConvertCompound:
     def tell(g):
         m = g["q"] * {("h", "min"): 60, ("min", "s"): 60}[(g["from"], g["to"])]
         big, small = {"h": "hours", "min": "minutes"}[g["from"]], {"min": "minutes", "s": "seconds"}[g["to"]]
-        return {**g, "story": [Pt(f"A race takes {g['q']} {big} and {g['extra']} {small}. How many {small} long is the race?", A("join", [m, g["extra"]]))]}
+        return {**g, "story": [Pt(f"A race takes {g['q']} {big} and {g['extra']} {small}. How many {small} long is the race?", A("join", [F(m), g["extra"]]))]}
 
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], f"how many {t.givens['to']} in one {t.givens['from']}?")
@@ -1312,7 +1324,7 @@ class SideFromArea:
 @family("square_side", ["P", "shape", "story"], "the side of a square with perimeter P", "square_side", fixed={"shape": "square"})
 class SquareSide:
     def tell(g):
-        return {**g, "story": [Pt(f"A square is {g['P']} units around. How many units long is each side?", A("square_side", [g["P"], 4]))]}
+        return {**g, "story": [Pt(f"A square is {g['P']} units around. How many units long is each side?", A("square_side", [g["P"], F(4)]))]}
 
     def solve(t):
         four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
@@ -1329,7 +1341,7 @@ class LargerPerimeter:
             Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and square B covers {A2} square units.",
                A("area_side", [A1, s1]), A("square_area", [A2])),
             Pt("What is the perimeter of each shape, and which perimeter is greater?",
-               A("perimeter", [s1, o1, s1, o1]), A("square_perimeter", [4, sq]))]}
+               A("perimeter", [s1, F(o1), s1, F(o1)]), A("square_perimeter", [F(4), F(sq)]))]}
 
     def solve(t):
         out = []
@@ -1500,7 +1512,7 @@ class AngleEquationStraight:
     def tell(g):
         return {**g, "story": [Pt(f"A ray splits a straight angle into two angles, and one of them measures {g['known'][0]}°. "
                                   f"Write an equation, with {g['letter']} for the measure of the other angle, that finds it.",
-                                  A("missing_part", [180, g["known"][0]], named="straight"))]}
+                                  A("missing_part", [F(180), g["known"][0]], named="straight"))]}
 
     def solve(t):
         # the 180 is not shown: a straight angle is known to measure 180° (review 9 S-1)
@@ -1523,11 +1535,12 @@ class AngleSum:
 @family("angle_measure", ["base", "ray"], "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`", "angle_measure")
 class AngleMeasure:
     def solve(t):
-        opts = (["inner scale", "outer scale"], "which scale reads 0 where the base ray lies")
+        # choosing the scale and reading it are one step: neither is ever done without the other (P "One step,
+        # however it is written"); reading each scale is its own step, named by the scale (naming rule 3)
         inner = t.givens["base"] == "right"
-        sc = t.step("ang.decide_inner" if inner else "ang.decide_inner", [t.g("base")],
-                    f"the base ray points {t.givens['base']}, where the {'inner' if inner else 'outer'} scale reads 0", opts)
-        return ans(t, [t.step("ang.read", [t.g("ray"), sc], "read that scale where the other ray crosses it")])
+        return ans(t, [t.step("ang.read_inner" if inner else "ang.read_outer", [t.g("ray"), t.g("base")],
+                              f"the base ray points {t.givens['base']}, where the {'inner' if inner else 'outer'} scale reads 0: "
+                              "read that scale where the other ray crosses it")])
 
 
 CIRCLE = {"turn": "circle"}
@@ -1592,7 +1605,7 @@ class MulThenDiv:
         a, b, c = g["a"], g["b"], g["c"]
         return {**g, "story": [Pt(f"There are {a} boxes with {b} pencils in each,", A("equal_groups_total", [a, b])),
                                Pt(f"and the pencils are shared equally among {c} classes. How many pencils does each class get?",
-                                  A("share_equally", [a * b, c]))]}
+                                  A("share_equally", [F(a * b), c]))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1607,7 +1620,7 @@ class EquationsMulDiv:
         a, b, c, L = g["a"], g["b"], g["c"], g["letter"]
         return {**g, "story": [Pt(f"Sam buys {a} packs with {b} cards in each,", A("equal_groups_total", [a, b])),
                                Pt(f"and shares all the cards equally among {c} friends. Write an equation for the number of cards, "
-                                  f"and an equation with the letter {L} for the cards each friend gets.", A("share_equally", [a * b, c]))]}
+                                  f"and an equation with the letter {L} for the cards each friend gets.", A("share_equally", [F(a * b), c]))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1626,7 +1639,7 @@ class MulThenAdd:
         n, p1, p2 = g["n"], g["p1"], g["p2"]
         return {**g, "story": [Pt(f"A club buys {n} pens at ${p1} each", A("equal_groups_total", [n, p1])),
                                Pt(f"and {n} notebooks at ${p2} each.", A("equal_groups_total", [n, p2])),
-                               Pt("How many dollars does it spend in all?", A("join", [n * p1, n * p2]))]}
+                               Pt("How many dollars does it spend in all?", A("join", [F(n * p1), F(n * p2)]))]}
 
     def solve(t):
         """Multiply each and add, or add the prices and multiply once, whichever the skill bag keeps."""
@@ -1657,7 +1670,7 @@ class MulThenGroup:
                else f"How many trays of {c} plants can be filled?")
         return {"rows": a, "per_row": b, "size": c,
                 "story": [Pt(f"A garden has {a} rows of {b} plants.", A("equal_groups_total", [a, b])),
-                          Pt(ask, A("how_many_groups", [a * b, c], leftover=kind))]}
+                          Pt(ask, A("how_many_groups", [F(a * b), c], leftover=kind))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1676,7 +1689,7 @@ class SubThenDiv:
                else f"How many bags of {c} can be filled with the apples that are left?")
         return {"total": tot, "used": used, "size": c,
                 "story": [Pt(f"A farm picks {tot} apples and sells {used} of them.", A("take_away", [tot, used])),
-                          Pt(ask, A("how_many_groups", [tot - used, c], leftover=kind))]}
+                          Pt(ask, A("how_many_groups", [F(tot - used), c], leftover=kind))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1710,7 +1723,7 @@ class EstimateTotal:
         listed = ", ".join(str(n) for n in ns[:-1]) + f" and {ns[-1]}"
         months = {2: "two", 3: "three"}[len(ns)]
         return {**g, "story": [Pt(f"A store sells {listed} books in {months} months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-                                  A("join", [(n + 50) // 100 * 100 for n in ns]))]}
+                                  A("join", [F((n + 50) // 100 * 100) for n in ns]))]}
 
     def solve(t):
         rs = [round_to(t, x, t.g("unit"), "the number of books") for x in items(t, "nums")]
@@ -1768,13 +1781,13 @@ class ClosestLeft:
 
 # ============================================================ number names, scales, cards
 def from_words(t, w):
-    per = t.step("name.periods", [w], "split the name at the word “thousand”")
+    per = t.step("name.periods", [w], "split the name's words at “thousand”")
     parts = []
     if per.value[0]:
-        th = t.step("name.read", [per[0]], f"read the thousands: “{per.value[0]}”")
+        th = t.step("name.read", [per[0]], f"read the thousands: “{' '.join(per.value[0])}”")
         parts.append(t.step("name.thousand", [th], f"{th.value} thousand is {th.value * 1000:,}"))
     if per.value[1]:
-        parts.append(t.step("name.read", [per[1]], f"read the rest: “{per.value[1]}”"))
+        parts.append(t.step("name.read", [per[1]], f"read the rest: “{' '.join(per.value[1])}”"))
     return parts[0] if len(parts) == 1 else add_any(t, parts[0], parts[1], "the thousands", "the rest")
 
 
@@ -1877,7 +1890,9 @@ class RoundCards:
                     # the last card left is the only one that can go here: no rival, no step (LOG items 26, 81)
                     return [cref]
                 lrefs = [t.g("cards")[cards.index(x)] for x in left]
-                d = t.step("card.put", [cref, *lrefs, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
+                d = t.step("card.put", [cref, *lrefs], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
+                # the checks here, and the decisions that freed the bounds, are what the card waits on, not pieces it takes
+                t.steps[-1]["after"] = list(dict.fromkeys(t.steps[-1].get("after", []) + [x.ref.partition("#")[0] for x in [*lic, *free]]))
                 # does each bound still bind the places below? only while the digits so far equal its digits (LOG item 48)
                 bopts = (["still binds", "no longer binds"], "the card equals the bound's digit in this place")
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
@@ -1949,8 +1964,8 @@ class CompareSumGroup:
     def tell(g):
         a, k, c = g["a"], g["k"], g["size"]
         return {**g, "story": [Pt(f"Ana buys {a} pretzels, and Ben buys {k} times as many as Ana.", A("times_as_many", [k, a])),
-                               Pt("They put all their pretzels together.", A("join", [a, k * a])),
-                               Pt(f"How many bags of {c} do they need to hold every pretzel?", A("how_many_groups", [a + k * a, c], leftover="must_fit"))]}
+                               Pt("They put all their pretzels together.", A("join", [a, F(k * a)])),
+                               Pt(f"How many bags of {c} do they need to hold every pretzel?", A("how_many_groups", [F(a + k * a), c], leftover="must_fit"))]}
 
     def solve(t):
         st = t.g("story")
@@ -1971,7 +1986,7 @@ class AddThenDiv:
                else f"Each poster takes {c} pins. How many posters can be hung with the pins?")
         return {"a": a, "b": b, "size": c,
                 "story": [Pt(f"One box has {a} pins and another has {b} pins.", A("join", [a, b])),
-                          Pt(ask, A("how_many_groups", [a + b, c], leftover=kind))]}
+                          Pt(ask, A("how_many_groups", [F(a + b), c], leftover=kind))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1987,7 +2002,7 @@ class AddSubStory:
     def tell(g):
         a, b, c = g["nums"]
         return {**g, "story": [Pt(f"A library has {a:,} books, a second has {b:,}, and a third has {c:,}.", A("join", [a, b, c])),
-                               Pt(f"They give away {g['used']:,} books. How many books do they have left?", A("take_away", [a + b + c, g["used"]]))]}
+                               Pt(f"They give away {g['used']:,} books. How many books do they have left?", A("take_away", [F(a + b + c), g["used"]]))]}
 
     def solve(t):
         st = t.g("story")
@@ -2160,7 +2175,7 @@ class EquationProduct:
 class WholeMinusTimes:
     def tell(g):
         return {**g, "story": [Pt(f"A cook uses {g['a_n']}/{g['a_d']} pound of meat for each burger and makes {g['k']} burgers.", A("equal_groups_total", [g["k"], g["a_n"]])),
-                               Pt(f"The cook had {g['whole']} pounds of meat. How many pounds are left?", A("take_away", [g["whole"] * g["a_d"], g["k"] * g["a_n"]]))]}
+                               Pt(f"The cook had {g['whole']} pounds of meat. How many pounds are left?", A("take_away", [F(g["whole"] * g["a_d"]), F(g["k"] * g["a_n"])]))]}
 
     def solve(t):
         d = t.g("a_d")

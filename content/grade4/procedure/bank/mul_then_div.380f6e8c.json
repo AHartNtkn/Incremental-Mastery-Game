@@ -7,7 +7,6 @@
   "c": 6,
   "story": [
    {
-    "text": "There are 8 boxes with 15 pencils in each,",
     "asks": [
      {
       "situation": "equal_groups_total",
@@ -19,12 +18,13 @@
     ]
    },
    {
-    "text": "and the pencils are shared equally among 6 classes. How many pencils does each class get?",
     "asks": [
      {
       "situation": "share_equally",
       "q": [
-       120,
+       {
+        "found": true
+       },
        6
       ]
      }
@@ -35,7 +35,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s25",
+   "answer": "step:s23",
    "steps": [
     {
      "id": "s1",
@@ -74,8 +74,8 @@
          "step:s1#1",
          "step:s1#2"
         ],
-        "out": "step:s14",
-        "span": 13
+        "out": "step:s12",
+        "span": 11
        }
       }
      ]
@@ -196,67 +196,37 @@
     },
     {
      "id": "s10",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s9"
      ],
-     "result": "carry",
-     "reason": "12 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      2,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds"
     },
     {
      "id": "s11",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s9"
+      "step:s10#1"
      ],
-     "result": 2,
-     "reason": "keep the 2 in the tens",
-     "after": [
-      "step:s10"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 12 goes to the hundreds as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
-    },
-    {
-     "id": "s14",
      "rule": "pv.compose",
      "inputs": [
-      "step:s13",
       "step:s11",
+      "step:s10#0",
       "step:s8"
      ],
      "result": 120,
@@ -269,12 +239,12 @@
      ]
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "rel.share_equally",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s14"
+      "step:s12"
      ],
      "result": [
       "÷",
@@ -289,10 +259,10 @@
      ]
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s15#1"
+      "step:s13#1"
      ],
      "result": [
       0,
@@ -305,10 +275,10 @@
        "op": "div.fact",
        "call": {
         "inputs": [
-         "step:s15#1",
-         "step:s15#2"
+         "step:s13#1",
+         "step:s13#2"
         ],
-        "out": "step:s25",
+        "out": "step:s23",
         "span": 10
        }
       },
@@ -319,11 +289,11 @@
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s16#2",
-      "step:s15#2"
+      "step:s14#2",
+      "step:s13#2"
      ],
      "result": "zero in this place",
      "reason": "1 hundred is less than 6: no group of 6 hundreds",
@@ -341,16 +311,16 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s16",
      "rule": "pv.compose",
      "inputs": [
-      "step:s16#2",
-      "step:s16#1"
+      "step:s14#2",
+      "step:s14#1"
      ],
      "result": 12,
      "reason": "1 hundred left and 2 tens make 12 tens",
      "after": [
-      "step:s17"
+      "step:s15"
      ],
      "aux": [
       {
@@ -360,11 +330,11 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s18",
-      "step:s15#2"
+      "step:s16",
+      "step:s13#2"
      ],
      "result": "divide",
      "reason": "12 tens is at least 6: make groups of 6",
@@ -382,16 +352,16 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "div.fact",
      "inputs": [
-      "step:s18",
-      "step:s15#2"
+      "step:s16",
+      "step:s13#2"
      ],
      "result": 2,
      "reason": "how many 6s fit in 12 tens? 2, so 2 in the tens of the quotient",
      "after": [
-      "step:s19"
+      "step:s17"
      ],
      "aux": [
       {
@@ -401,11 +371,11 @@
      ]
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "mul.fact",
      "inputs": [
-      "step:s20",
-      "step:s15#2"
+      "step:s18",
+      "step:s13#2"
      ],
      "result": 12,
      "reason": "2 × 6 = 12 tens used",
@@ -415,21 +385,21 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s20",
-         "step:s15#2"
+         "step:s18",
+         "step:s13#2"
         ],
-        "out": "step:s21",
+        "out": "step:s19",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s22",
+     "id": "s20",
      "rule": "sub.self",
      "inputs": [
-      "step:s18",
-      "step:s21"
+      "step:s16",
+      "step:s19"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
@@ -439,21 +409,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s18",
-         "step:s21"
+         "step:s16",
+         "step:s19"
         ],
-        "out": "step:s22",
+        "out": "step:s20",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s22",
-      "step:s16#0"
+      "step:s20",
+      "step:s14#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -465,11 +435,11 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "div.zero",
      "inputs": [
-      "step:s23",
-      "step:s15#2"
+      "step:s21",
+      "step:s13#2"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient",
@@ -481,11 +451,11 @@
      ]
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s20",
-      "step:s24"
+      "step:s18",
+      "step:s22"
      ],
      "result": 20,
      "reason": "read the quotient: the groups from each place off the chart: 20",

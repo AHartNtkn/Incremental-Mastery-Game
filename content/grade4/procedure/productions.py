@@ -110,6 +110,10 @@ def _words999(n):
 
 
 def _read999(w):
+    """The number 1 to 999 a number name's words (a list, one word each) name, or None."""
+    if not (isinstance(w, list) and w and all(isinstance(x, str) for x in w)):
+        return None
+    w = " ".join(w)
     total, hund = 0, 0
     parts = w.replace("-", " ").split()
     i = 0
@@ -127,10 +131,11 @@ def _read999(w):
     return n if 1 <= n <= 999 and _words999(n) == w else None
 
 def _periods(w):
-    th, sep, rest = w.partition(" thousand")
-    if not sep:
-        return ["", w]
-    return [th, rest.lstrip(", ").strip()]
+    """A number name's words split at "thousand": the words before it and the words after (either may be empty)."""
+    if "thousand" not in w:
+        return [[], list(w)]
+    i = w.index("thousand")
+    return [list(w[:i]), list(w[i + 1:])]
 
 
 
@@ -272,10 +277,11 @@ def _add_fact(a, b):
     return _int(a, b) and 0 <= a <= 9 and 0 <= b <= 9
 
 
-# ---- stories (LOG item 27). A story is a list of parts: each part is a clause of the displayed text
-# with the quantities in it, and the relations it states ("asks"), each with its situation and its
-# operands `q` (values, in the order the inverse operation takes them: whole first, then the part
-# or the divisor). The learner reads the text; the asks are what the checker knows.
+# ---- relations a source told as a story. A source's story is presentation (P "A source's story is presentation"),
+# so a problem stores the things it describes: a list of parts, each the relations one clause states ("asks"),
+# each with its situation and its quantities `q` (in the order the inverse operation takes them: whole first,
+# then the part or the divisor). A quantity the problem does not state, found by an earlier step, is an empty
+# place ({"found": True}, `_blank`) that the step reading the relation fills from what it takes in.
 # Each situation is its own recognition (§7.15 items 9 and 10; LOG item 45): what the clause describes
 # and which of its quantities is sought. Its pattern says which relation the known quantities fill:
 # a product of known factors, a sum of known parts, a factor of a known product, or a part of a known whole.
@@ -300,9 +306,9 @@ def _missing_add(k, total):
     return _int(k, total) and 1 <= k < total and _add_fact(k, total - k)
 
 def _part(x):
-    return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
+    return isinstance(x, dict) and isinstance(x.get("asks"), list)
 
-def _matches(ask, sit, r):
+def _matches(ask, sit, r, found=()):
     """The relation as the recognition writes it: the operation that finds its unknown (INVERSE of its
     pattern), then its known quantities: a product's factors and a sum's parts in any order; a factor's
     product then the known factor; a part's whole then the known parts. The operation is what the reading
@@ -310,24 +316,64 @@ def _matches(ask, sit, r):
     if ask["situation"] != sit or not isinstance(r, list) or not r:
         return False
     pat = PATTERN[sit]
-    q = ask["q"]
     if r[0] != INVERSE[pat]:
         return False
-    r = r[1:]
-    return sorted(r) == sorted(q) if pat in ("product", "sum") else r == list(q)
+    return _qfit(ask["q"], r[1:], found, pat in ("product", "sum"))
+
+
+def _blank(x):
+    """A quantity a relation holds that the problem does not state: one found by an earlier step (another
+    relation's result, a rounded number, a fact such as a straight angle's 180). It is shown as an empty place,
+    never as its value, which would give the earlier step away (P "A source's story is presentation")."""
+    return isinstance(x, dict) and x.get("found") is True
+
+
+def _found(v):
+    """The quantities a step's inputs after the first bring in, a list's items included: what fills a relation's
+    empty places."""
+    out = []
+    for x in v[1:]:
+        if _part(x):
+            continue
+        out.extend(x if isinstance(x, list) else [x])
+    return out
+
+
+def _qfit(q, r, found, any_order):
+    """Does r put the relation's quantities in place: each stated one as stated, and each empty place filled by one
+    of the quantities found (any order for a sum's parts and a product's factors)?"""
+    if not isinstance(r, list) or len(r) != len(q):
+        return False
+    if not any_order:
+        return all((ri in found) if _blank(qi) else ri == qi for qi, ri in zip(q, r))
+    rest = list(r)
+    for qi in q:
+        if not _blank(qi):
+            if qi not in rest:
+                return False
+            rest.remove(qi)
+    return all(x in found for x in rest)
+
+
+def _fills(q, found):
+    """Each way to fill the relation's empty places with the quantities found, in order."""
+    k = sum(1 for x in q if _blank(x))
+    for pick in itertools.permutations(found, k):
+        it = iter(pick)
+        yield [next(it) if _blank(x) else x for x in q]
 
 def _relation(sit):
     """Reading a clause as a relation with one quantity unknown, and putting its known quantities in their
     places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
     clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
     def check(v, r):
-        return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r[1:] or x == r[1:] for x in v[1:])
+        return any(_matches(a, sit, r, _found(v)) for a in v[0]["asks"]) and all(_part(x) or x in r[1:] or x == r[1:] for x in v[1:])
 
     def options(v):
         # every result the check accepts: the operation, then the clause's known quantities in each order it takes
         pat = PATTERN[sit]
-        out = [[INVERSE[pat], *o] for a in v[0]["asks"] if a["situation"] == sit
-               for o in (itertools.permutations(a["q"]) if pat in ("product", "sum") else [a["q"]])]
+        out = [[INVERSE[pat], *o] for a in v[0]["asks"] if a["situation"] == sit for f in _fills(a["q"], _found(v))
+               for o in (itertools.permutations(f) if pat in ("product", "sum") else [f])]
         return [r for r in out if check(v, r)]
     return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check, options=options)
 
@@ -399,7 +445,7 @@ def _rect_sides(v, r):
     a clause, or from a length and width already found (review 12 M-3)."""
     if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
         return False
-    return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
+    return any(PATTERN[a["situation"]] == "sum" and _qfit(a["q"], r, _found(v), True) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
 
 def _same_count(v):
     a, b = v[0]["asks"], v[1]["asks"]
@@ -566,6 +612,8 @@ PRODUCTIONS = {
     # ---- column algorithms: carrying, regrouping, place by place
     "add.decide_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 99),
     "add.decide_no_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "no carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 99),
+    # carrying: a column's sum of 10 or more, its ones kept in the column and its tens carried to the next
+    "add.carry": dict(role="execute", arity=1, run=lambda v: [v[0] % 10, v[0] // 10], in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
     "sub.decide_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "regroup", 2, lambda v: _digit(*v)),
     "sub.decide_no_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "no regroup", 2, lambda v: _digit(*v)),
     "sub.decide_look_further": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "look further left", 1, lambda v: _digit(v[0])),
@@ -686,10 +734,12 @@ PRODUCTIONS = {
     "unit.compare": dict(role="infer", arity=2, run=lambda v: _rel(*[{"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}[u] for u in v]),
                          in_bounds=lambda v: all(u in ("mm", "cm", "m", "km") for u in v)),
     "ang.full_turn": dict(role="recognize", arity=1, run=lambda v: 360, in_bounds=lambda v: v[0] == "circle"),
-    "ang.decide_inner": _decision(lambda v: "inner scale" if v[0] == "right" else "outer scale", "inner scale", 1, lambda v: v[0] in ("right", "left")),
-    "ang.decide_outer": _decision(lambda v: "inner scale" if v[0] == "right" else "outer scale", "outer scale", 1, lambda v: v[0] in ("right", "left")),
-    "ang.read": dict(role="execute", arity=2, run=lambda v: v[0]["inner"] if v[1] == "inner scale" else v[0]["outer"],
-                     in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] in ("inner scale", "outer scale")),
+    # a protractor read on the scale that is 0 where the base ray points: the inner scale for a base ray pointing
+    # right, the outer for one pointing left (inputs: the reading where the other ray crosses, the base's side)
+    "ang.read_inner": dict(role="execute", arity=2, run=lambda v: v[0]["inner"],
+                           in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] == "right"),
+    "ang.read_outer": dict(role="execute", arity=2, run=lambda v: v[0]["outer"],
+                           in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] == "left"),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0]["rays"][0] - v[0]["rays"][1]) == 180,
                             in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[0].get("rays"), list) and len(v[0]["rays"]) == 2),
     # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
@@ -705,8 +755,8 @@ PRODUCTIONS = {
     "pv.hundredths_as_tenths": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999_990 and v[0] % 10 == 0),
 
     # ---- number names
-    "name.periods": dict(role="execute", arity=1, run=lambda v: _periods(v[0]), in_bounds=lambda v: isinstance(v[0], str)),
-    "name.read": dict(role="execute", arity=1, run=lambda v: _read999(v[0]), in_bounds=lambda v: isinstance(v[0], str) and _read999(v[0]) is not None),
+    "name.periods": dict(role="execute", arity=1, run=lambda v: _periods(v[0]), in_bounds=lambda v: isinstance(v[0], list) and v[0] and all(isinstance(x, str) for x in v[0])),
+    "name.read": dict(role="execute", arity=1, run=lambda v: _read999(v[0]), in_bounds=lambda v: _read999(v[0]) is not None),
 
     # ---- factors
     "fac.one": dict(role="execute", arity=1, run=lambda v: [1, v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
@@ -781,16 +831,17 @@ PRODUCTIONS = {
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
     "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0]["shaded"], v[0]["parts"]], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] in (10, 100) and 0 <= v[0]["shaded"] <= v[0]["parts"]),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
-    # inputs: the card, the cards not yet placed (it among them), then the checks or decisions that let it go
-    # here; the result is the card and its place, counted from the ones (cards fill the places from the
+    # inputs: the card and the cards not yet placed (it among them); the checks or decisions that let it go here
+    # are steps it waits on (`after`), not inputs; the result is the card and its place, counted from the ones (cards fill the places from the
     # highest down, so the place is one less than the number of cards not yet placed, whatever the number of
     # cards; review 24 M-3). Up to seven cards, the places pv.split writes.
     "card.put": dict(role="execute", arity=None, run=lambda v: [v[0], len(_card_left(v)) - 1],
                      in_bounds=lambda v: _digit(v[0]) and 2 <= len(_card_left(v)) <= 7 and v[0] in _card_left(v)
-                     and all(x in ("it fits", "no longer binds") for x in v[1 + len(_card_left(v)):])),
-    # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit
+                     and len(v) == 1 + len(_card_left(v))),
+    # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit; an area's
+    # unit is the square of the length unit, one piece ({"square": unit}), not the words "square inches"
     "unit.perimeter": dict(role="recognize", arity=1, run=lambda v: v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
-    "unit.area": dict(role="recognize", arity=1, run=lambda v: "square " + v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
+    "unit.area": dict(role="recognize", arity=1, run=lambda v: {"square": v[0]["unit"]}, in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
 }
 
 for _sit in PATTERN:
@@ -832,8 +883,8 @@ PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line th
 PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
                                       check=lambda v, r: r == "insert them one by one")
 PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides,
-                                     options=lambda v: [list(o) for a in v[0]["asks"] for o in itertools.permutations(a["q"])
-                                                        if _rect_sides(v, list(o))])
+                                     options=lambda v: [list(o) for a in v[0]["asks"] for f in _fills(a["q"], _found(v))
+                                                        for o in itertools.permutations(f) if _rect_sides(v, list(o))])
 # a rectangle's four sides from a length and a width already found (review 12 M-3): two of each
 PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
                                           run=lambda v: [v[0], v[1], v[0], v[1]])
@@ -968,7 +1019,12 @@ def where_ok(rule, vals, r):
 class _Checkers(dict):
     """The checkers by name; a where-step's is made from its name (its keys come from the traces)."""
     def get(self, k, d=None):
-        return _where_step(k) if k.startswith("step:aux:") else super().get(k, d)
+        if k.startswith("step:aux:"):
+            return _where_step(k)
+        # a choice's problem is named by the option it picks (P naming rule 3); it is checked by its decision
+        if k.startswith("step:") and "=" in k and k not in self:
+            return super().get(k.partition("=")[0], d)
+        return super().get(k, d)
 
 
 CHECKERS = _Checkers(CHECKERS)
@@ -982,7 +1038,6 @@ ONE_DECISION = {
     'card.decide_places_free': ['card.decide_places_free'],
     'dist.decide_from_candidate': ['dist.decide_from_candidate', 'dist.decide_from_number'],
     'add.decide_carry': ['add.decide_carry', 'add.decide_no_carry'],
-    'ang.decide_inner': ['ang.decide_inner', 'ang.decide_outer'],
     'card.decide_fits_high': ['card.decide_fits_high', 'card.decide_too_big'],
     'card.decide_fits_low': ['card.decide_fits_low', 'card.decide_too_small'],
     'card.decide_binds': ['card.decide_binds', 'card.decide_free'],
@@ -1030,7 +1085,7 @@ for _rule, (_carrier, _arity) in {
         "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1), "mix.decide_wholes_differ": ("sign", 1),
         "rnd.decide_down_half": ("sign", 1),
         "test.relation": ("sign", 2), "fac.decide_go_on": ("truth", 1),
-        "logic.and": ("truth", 2), "logic.and_not": ("truth", 2), "ang.decide_inner": ("side", 1),
+        "logic.and": ("truth", 2), "logic.and_not": ("truth", 2),
         "pv.decide_no_term": ("digit", 1), "sub.decide_lend_here": ("digit", 1), "test.ends_0_or_5": ("digit", 1)}.items():
     _p = PRODUCTIONS[_rule]
     PRODUCTIONS[_rule]["domain"] = [list(t) for t in itertools.product(_CARRIERS[_carrier], repeat=_arity)
@@ -1078,21 +1133,23 @@ SORTS = {
     'numbers': lambda x: isinstance(x, (list, tuple)) and all(isinstance(y, int) and not isinstance(y, bool) for y in x),
     'words': lambda x: isinstance(x, (list, tuple)) and len(x) > 0 and all(isinstance(y, str) for y in x),
     'table': lambda x: isinstance(x, (list, tuple)) and len(x) > 0 and not all(isinstance(y, (int, str)) and not isinstance(y, bool) for y in x),
-    'clause': lambda x: isinstance(x, dict) and 'text' in x,
-    'figure': lambda x: isinstance(x, dict) and 'text' not in x,
+    'clause': lambda x: isinstance(x, dict) and 'asks' in x,
+    'figure': lambda x: isinstance(x, dict) and 'asks' not in x and set(x) != {'square'},
+    # a square unit of area, the square of a length unit (unit.area)
+    'area_unit': lambda x: isinstance(x, dict) and set(x) == {'square'} and isinstance(x['square'], str),
 }
 PORTS = {
     'add.decide_carry': [["number"]],
     'add.decide_no_carry': [["number"]],
+    'add.carry': [["number"]],
     'add.digit_on': [["number", "number"]],
     'add.fact': [["number", "number"]],
-    'ang.decide_inner': [["word"]],
-    'ang.decide_outer': [["word"]],
     'ang.full_turn': [["word"]],
     'ang.is_straight': [["figure"]],
-    'ang.read': [["figure", "word"]],
+    'ang.read_inner': [["figure", "word"]],
+    'ang.read_outer': [["figure", "word"]],
     'ang.straight': [["clause"]],
-    'ans.state': [["decimal*"], ["number", "number", "word*"], ["number", "numbers", "word*"], ["number", "numbers*"], ["number", "word*"], ["number*"], ["numbers", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers*"], ["word", "number*"], ["word*"]],
+    'ans.state': [["number", "area_unit"], ["decimal*"], ["number", "number", "word*"], ["number", "numbers", "word*"], ["number", "numbers*"], ["number", "word*"], ["number*"], ["numbers", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers*"], ["word", "number*"], ["word*"]],
     'card.decide_fits_high': [["word"]],
     'card.decide_fits_low': [["word"]],
     'card.decide_binds': [["word"]],
@@ -1101,7 +1158,7 @@ PORTS = {
     'card.decide_too_big': [["word"]],
     'card.decide_too_small': [["word"]],
     'card.largest_left': [["number*"]],
-    'card.put': [["number", "number", "number", "number", "number", "word*"], ["number", "number", "number", "number", "word*"], ["number", "number", "number", "word*"]],
+    'card.put': [["number", "number*"]],
     'card.smallest_left': [["number*"]],
     'cmp.decide_keep': [["word"]],
     'cmp.decide_more_places': [["word"]],
@@ -1203,8 +1260,8 @@ PORTS = {
     'mul.zero': [["number", "number"]],
     'div.zero': [["number", "number"]],
     'mul.square_fact': [["number"]],
-    'name.periods': [["word"]],
-    'name.read': [["word"]],
+    'name.periods': [["words"]],
+    'name.read': [["words"]],
     'ord.by_digit': [["number*"]],
     'ord.by_places': [["number*"]],
     'ord.decide_next_place': [["numbers"]],
@@ -1297,3 +1354,54 @@ for _k, _sigs in PORTS.items():
 # in a kernel file, so that a declaration needs a decision (review dag-builder-review-3 R3-1).
 # None declared: under ruling 10 no family is a node, so no containment cycle between families calls for one.
 SAME_TASK = {}
+
+
+# ---- steps only one collected problem uses (P "A skill isn't one problem's quirk"; procedure/check.py, Quirk). Each is
+# declared taught (where the material teaches it in its own right) or one problem's quirk (what is unusual about the
+# problem; such a step is no skill and its lines count for nothing). The verdicts were made by a reader of the material
+# that reports only where, so the skill side never sees the sources (CLAUDE.md "Keep out of view").
+ONE_PROBLEM = {
+    "ang.is_straight": {"taught": "the items of family straight_test"},
+    "ang.straight": {"taught": "the items of family angle_equation_straight"},
+    "aux:cmp.decide_keep": {"taught": "the items of families dec_closest and closest_left"},
+    "aux:cnt.prev": {"taught": "the items of family dec_less_model"},
+    "aux:compare_mixed:x[0],y[0]": {"taught": "the items of family between_test"},
+    "aux:dist.decide_from_candidate": {"taught": "the items of families dec_closest and closest_left"},
+    "aux:eq.write_total": {"taught": "the items of families equation_product, equation_div and equations_mul_div"},
+    "aux:fac.one": {"taught": "the items of families factors, factors_story, prime_test and other_rectangle"},
+    "aux:fac.recall_pair": {"taught": "the items of families factors, factors_story and other_rectangle"},
+    "aux:geo.rect_sides_from": {"taught": "the items of families rect_perimeter_units, area_perimeter and larger_perimeter"},
+    "aux:logic.and_not": {"quirk": "multiple_factor_test.0d044295 joins two tests (a multiple, a factor) in one claim and negates the second; no other problem negates a joined condition and the material teaches no such method"},
+    "aux:mix.decide_keep": {"taught": "the items of families mixed_add, mixed_add_story, mixed_sub and mixed_sum_test"},
+    "aux:mixed_add:w": {"taught": "the items of families mixed_add, mixed_add_story and mixed_sum_test"},
+    "aux:mul.square_fact": {"taught": "the items of family larger_perimeter"},
+    "aux:rel.area": {"taught": "the items of families rect_area_units and area_perimeter"},
+    "aux:rel.area_side": {"taught": "the items of families side_from_area and larger_perimeter"},
+    "aux:rel.square_area": {"taught": "the items of family larger_perimeter"},
+    "aux:rel.square_perimeter": {"taught": "the items of families larger_perimeter and square_side"},
+    "aux:rel.times_as_many": {"taught": "the items of family compare_sum_group, and the material's multiplicative-comparison items"},
+    "aux:test.zero": {"taught": "the items of families factor_test, factors, factors_story and prime_test"},
+    "card.decide_fits_high=too big": {"taught": "the items of family round_cards"},
+    "card.decide_fits_low=too small": {"taught": "the items of family round_cards"},
+    "cnt.level": {"taught": "the items of family scale_read"},
+    "eq.write_total": {"taught": "the items of families equation_product, equation_div and equations_mul_div"},
+    "fac.pick_side": {"taught": "the items of families factors, factors_story and other_rectangle"},
+    "fac.recall_pair": {"taught": "the items of families factors, factors_story and other_rectangle"},
+    "frac.decide_num_scale_first=scale the second": {"taught": "the items of families frac_compare_test, frac_compare_model, equiv_test and equiv_test_model"},
+    "geo.is_square": {"quirk": "only the 6 by 6 routes of other_rectangle.9d84c0cf need it, because that area is a square number; no problem in the material asks for a square to be recognised from its equal length and width"},
+    "geo.name_figure": {"taught": "the items of family name_figure"},
+    "geo.rect_sides_from": {"taught": "the items of families rect_perimeter_units, area_perimeter and larger_perimeter"},
+    "logic.and_not": {"quirk": "multiple_factor_test.0d044295 joins two tests (a multiple, a factor) in one claim and negates the second; no other problem negates a joined condition and the material teaches no such method"},
+    "mix.decide_wholes_differ=compare the fractions": {"taught": "the items of family between_test"},
+    "mix.decide_wholes_differ=the wholes settle it": {"taught": "the items of family between_test"},
+    "mul.square_fact": {"taught": "the items of family larger_perimeter"},
+    "pv.tens_count": {"taught": "the items of families regroup_units and expanded"},
+    "aux:rel.missing_part": {"taught": "the items of family angle_equation_straight (the relation the reader found taught there, ang.straight's 180 in its place)"},
+    "aux:rel.square_side": {"taught": "the items of family square_side (as rel.square_side)"},
+    "rel.add_to_make": {"taught": "the items of family to_whole"},
+    "rel.square_area": {"taught": "the items of family larger_perimeter"},
+    "rel.square_perimeter": {"taught": "the items of families larger_perimeter and square_side"},
+    "rel.square_side": {"taught": "the items of family square_side"},
+    "rel.times_as_many": {"taught": "the items of family compare_sum_group, and the material's multiplicative-comparison items"},
+    "unit.compare": {"taught": "the items of families order_units and order_lengths"},
+}

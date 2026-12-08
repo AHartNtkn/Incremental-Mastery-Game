@@ -1,11 +1,11 @@
 {
  "id": "anchor-aux-mul.fact-63bdf4",
  "family": "step:aux:mul.fact",
- "numbers": "sampled (the work of order_lengths.c150836f before step s20)",
+ "numbers": "sampled (the work of order_lengths.c150836f before step s18)",
  "params": {
   "inputs": [
-   "given:s19#1",
-   "given:s19#2"
+   "given:s17#1",
+   "given:s17#2"
   ],
   "rule": "mul.fact"
  },
@@ -54,12 +54,13 @@
   ],
   "s12": 8,
   "s13": 10,
-  "s14": "carry",
-  "s15": 0,
-  "s16": 1,
-  "s17": 1,
-  "s18": 108,
-  "s19": [
+  "s14": [
+   0,
+   1
+  ],
+  "s15": 1,
+  "s16": 108,
+  "s17": [
    "×",
    8,
    12
@@ -74,7 +75,7 @@
      "id": "s1",
      "rule": "pv.split",
      "inputs": [
-      "given:s19#2"
+      "given:s17#2"
      ],
      "result": [
       2,
@@ -91,7 +92,7 @@
      "id": "s2",
      "rule": "mul.one",
      "inputs": [
-      "given:s19#1",
+      "given:s17#1",
       "step:s1#1"
      ],
      "result": 8,
@@ -118,7 +119,7 @@
      "rule": "mul.fact",
      "inputs": [
       "step:s1#0",
-      "given:s19#1"
+      "given:s17#1"
      ],
      "result": 16,
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 8 = 16",

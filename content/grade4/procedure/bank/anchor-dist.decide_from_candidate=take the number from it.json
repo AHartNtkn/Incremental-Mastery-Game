@@ -1,0 +1,33 @@
+{
+ "id": "anchor-dist.decide_from_candidate=take the number from it",
+ "family": "step:dist.decide_from_candidate=take the number from it",
+ "numbers": "written (the inputs of dec_closest.45a3c9a0 step s12)",
+ "params": {},
+ "givens": {
+  "in0": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dist.decide_from_candidate",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "take the number from it",
+     "reason": "the candidate is above the number: take the number from the candidate",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "dist.decide_from_candidate=take the number from it"
+}

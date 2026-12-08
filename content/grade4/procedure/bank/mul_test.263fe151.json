@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -32,8 +32,8 @@
          "given:a",
          "given:b"
         ],
-        "out": "step:s18",
-        "span": 18
+        "out": "step:s16",
+        "span": 16
        }
       }
      ]
@@ -238,67 +238,37 @@
     },
     {
      "id": "s14",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s13"
      ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the ten-thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands"
     },
     {
      "id": "s15",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s13"
+      "step:s14#1"
      ],
-     "result": 0,
-     "reason": "keep the 0 in the thousands",
-     "after": [
-      "step:s14"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the ten-thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s16",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the ten-thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "copy",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the ten-thousands"
-    },
-    {
-     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
       "step:s15",
+      "step:s14#0",
       "step:s12",
       "step:s11",
       "step:s10"
@@ -313,10 +283,10 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "test.equal",
      "inputs": [
-      "step:s18",
+      "step:s16",
       "given:c"
      ],
      "result": true,

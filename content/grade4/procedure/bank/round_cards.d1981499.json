@@ -583,15 +583,17 @@
       "given:cards#0",
       "given:cards#1",
       "given:cards#2",
-      "given:cards#3",
-      "step:s31",
-      "step:s33"
+      "given:cards#3"
      ],
      "result": [
       3,
       3
      ],
      "reason": "put the 3 in the thousands",
+     "after": [
+      "step:s33",
+      "step:s31"
+     ],
      "aux": [
       {
        "op": "card.put"
@@ -697,15 +699,17 @@
       "given:cards#0",
       "given:cards#0",
       "given:cards#2",
-      "given:cards#3",
-      "step:s39",
-      "step:s36"
+      "given:cards#3"
      ],
      "result": [
       9,
       2
      ],
      "reason": "put the 9 in the hundreds",
+     "after": [
+      "step:s39",
+      "step:s36"
+     ],
      "aux": [
       {
        "op": "card.put"
@@ -756,9 +760,7 @@
      "inputs": [
       "given:cards#2",
       "given:cards#2",
-      "given:cards#3",
-      "step:s36",
-      "step:s41"
+      "given:cards#3"
      ],
      "result": [
       8,
@@ -769,6 +771,10 @@
       {
        "op": "card.put"
       }
+     ],
+     "after": [
+      "step:s36",
+      "step:s41"
      ]
     },
     {

@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s13",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -106,58 +106,22 @@
     },
     {
      "id": "s7",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s6"
      ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the ten-thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands"
     },
     {
      "id": "s8",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the thousands",
-     "after": [
-      "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the ten-thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s10",
      "rule": "add.fact",
      "inputs": [
       "step:s1#4",
-      "step:s9"
+      "step:s7#1"
      ],
      "result": 7,
      "reason": "and the 1 carried into the ten-thousands: 6 + 1",
@@ -169,10 +133,10 @@
      ]
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s10"
+      "step:s8"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the ten-thousands",
@@ -184,7 +148,7 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "copy",
      "inputs": [
       "step:s1#5"
@@ -192,7 +156,7 @@
      "result": 1,
      "reason": "nothing else in the hundred-thousands: bring the 1 down",
      "after": [
-      "step:s11"
+      "step:s9"
      ],
      "aux": [
       {
@@ -202,12 +166,12 @@
      ]
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "pv.compose",
      "inputs": [
-      "step:s12",
       "step:s10",
       "step:s8",
+      "step:s7#0",
       "step:s5",
       "step:s4",
       "step:s3"

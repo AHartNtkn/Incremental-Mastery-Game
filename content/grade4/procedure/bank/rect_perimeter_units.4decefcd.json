@@ -7,7 +7,6 @@
   "unit": "meters",
   "story": [
    {
-    "text": "A rectangle is 12 meters long and 7 meters wide. What is its perimeter, and in what unit?",
     "asks": [
      {
       "situation": "perimeter",
@@ -26,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s18",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -159,54 +158,18 @@
     },
     {
      "id": "s10",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s9"
      ],
-     "result": "carry",
-     "reason": "18 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      8,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "18 is 10 or more: keep the 8 in the ones and carry 1 to the tens"
     },
     {
      "id": "s11",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 8,
-     "reason": "keep the 8 in the ones",
-     "after": [
-      "step:s10"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 18 goes to the tens as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s13",
      "rule": "add.fact",
      "inputs": [
       "step:s3#1",
@@ -222,11 +185,11 @@
      ]
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s13",
-      "step:s12"
+      "step:s11",
+      "step:s10#1"
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
@@ -238,10 +201,10 @@
      ]
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the tens",
@@ -253,16 +216,16 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
-      "step:s11"
+      "step:s12",
+      "step:s10#0"
      ],
      "result": 38,
      "reason": "read the sum off the chart: 38",
      "after": [
-      "step:s15"
+      "step:s13"
      ],
      "aux": [
       {
@@ -272,7 +235,7 @@
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "unit.perimeter",
      "inputs": [
       "given:story#0"
@@ -281,11 +244,11 @@
      "reason": "the sides are in meters, so the distance around is in meters"
     },
     {
-     "id": "s18",
+     "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s16",
-      "step:s17"
+      "step:s14",
+      "step:s15"
      ],
      "result": [
       38,
@@ -611,7 +574,7 @@
   },
   {
    "method": "taught: the perimeter by double a length plus a width",
-   "answer": "step:s14",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -701,54 +664,18 @@
     },
     {
      "id": "s6",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s5"
      ],
-     "result": "carry",
-     "reason": "18 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      8,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "18 is 10 or more: keep the 8 in the ones and carry 1 to the tens"
     },
     {
      "id": "s7",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": 8,
-     "reason": "keep the 8 in the ones",
-     "after": [
-      "step:s6"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 18 goes to the tens as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s9",
      "rule": "add.fact",
      "inputs": [
       "step:s4#1",
@@ -764,11 +691,11 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
-      "step:s9",
-      "step:s8"
+      "step:s7",
+      "step:s6#1"
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
@@ -780,10 +707,10 @@
      ]
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s10"
+      "step:s8"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the tens",
@@ -795,16 +722,16 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "pv.compose",
      "inputs": [
-      "step:s10",
-      "step:s7"
+      "step:s8",
+      "step:s6#0"
      ],
      "result": 38,
      "reason": "read the sum off the chart: 38",
      "after": [
-      "step:s11"
+      "step:s9"
      ],
      "aux": [
       {
@@ -814,7 +741,7 @@
      ]
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "unit.perimeter",
      "inputs": [
       "given:story#0"
@@ -823,11 +750,11 @@
      "reason": "the sides are in meters, so the distance around is in meters"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "ans.state",
      "inputs": [
-      "step:s12",
-      "step:s13"
+      "step:s10",
+      "step:s11"
      ],
      "result": [
       38,

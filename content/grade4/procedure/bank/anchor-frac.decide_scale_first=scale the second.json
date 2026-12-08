@@ -1,0 +1,35 @@
+{
+ "id": "anchor-frac.decide_scale_first=scale the second",
+ "family": "step:frac.decide_scale_first=scale the second",
+ "numbers": "written (the inputs of frac_compare_model.b5ccfcc2 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 12,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale the second",
+     "reason": "12 is a multiple of 4: the second fraction is in the larger parts, rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_scale_first=scale the second"
+}

@@ -2,7 +2,13 @@
  "id": "words_compare_test.e1a29743",
  "family": "words_compare_test",
  "givens": {
-  "words": "ninety thousand, four hundred twelve",
+  "words": [
+   "ninety",
+   "thousand",
+   "four",
+   "hundred",
+   "twelve"
+  ],
   "b": 90142,
   "op": "<"
  },
@@ -18,15 +24,16 @@
       "given:words"
      ],
      "result": [
-      "ninety",
-      "four hundred twelve"
+      [
+       "ninety"
+      ],
+      [
+       "four",
+       "hundred",
+       "twelve"
+      ]
      ],
-     "reason": "split the name at the word “thousand”",
-     "aux": [
-      {
-       "op": "name.periods"
-      }
-     ]
+     "reason": "split the name's words at “thousand”"
     },
     {
      "id": "s2",

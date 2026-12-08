@@ -3,12 +3,46 @@
  "limit": 20000,
  "problems": [
   {
-   "node": "add.decide_carry",
-   "item": "anchor-add.decide_carry",
+   "node": "add.carry",
+   "item": "anchor-add.carry",
+   "status": "separated",
+   "moves": 1843,
+   "repeated": [
+    {
+     "id": "r1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": "r2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:r1#0",
+      "step:r1#1"
+     ],
+     "result": [
+      2,
+      1
+     ]
+    }
+   ],
+   "made_by": [
+    "add.carry"
+   ]
+  },
+  {
+   "node": "add.decide_carry=no carry",
+   "item": "anchor-add.decide_carry=no carry",
    "status": "separated",
    "moves": 437,
    "made_by": [
-    "add.decide_carry"
+    "add.decide_carry=no carry"
    ]
   },
   {
@@ -30,15 +64,6 @@
    ]
   },
   {
-   "node": "ang.decide_inner",
-   "item": "anchor-ang.decide_inner",
-   "status": "separated",
-   "moves": 1,
-   "made_by": [
-    "ang.decide_inner"
-   ]
-  },
-  {
    "node": "ang.full_turn",
    "item": "anchor-ang.full_turn",
    "status": "separated",
@@ -57,12 +82,21 @@
    ]
   },
   {
-   "node": "ang.read",
-   "item": "anchor-ang.read",
+   "node": "ang.read_inner",
+   "item": "anchor-ang.read_inner",
    "status": "separated",
-   "moves": 2,
+   "moves": 1,
    "made_by": [
-    "ang.read"
+    "ang.read_inner"
+   ]
+  },
+  {
+   "node": "ang.read_outer",
+   "item": "anchor-ang.read_outer",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "ang.read_outer"
    ]
   },
   {
@@ -120,7 +154,7 @@
    "node": "aux:ans.state",
    "item": "anchor-aux-ans.state-541ddd",
    "status": "separated",
-   "moves": 9,
+   "moves": 3,
    "made_by": [
     "ans.state"
    ]
@@ -241,7 +275,7 @@
    "item": "anchor-aux-cnt.decide_keep-7e58f6",
    "status": "unsearched",
    "why": "['cnt.choose'] check a result they do not compute and declare no results, so the search tries only the stored ones",
-   "moves": 338,
+   "moves": 317,
    "made_by": [
     "cnt.decide_keep"
    ]
@@ -292,10 +326,34 @@
    ]
   },
   {
+   "node": "aux:columns:carry",
+   "item": "anchor-aux-columns-carry-9ddf9c",
+   "status": "shortcut",
+   "route": [
+    {
+     "id": "r1",
+     "rule": "ans.state",
+     "inputs": [
+      "given:s38#2"
+     ],
+     "result": 1
+    }
+   ],
+   "passes": [
+    1,
+    1
+   ],
+   "moves": 354,
+   "made_by": [
+    "copy"
+   ],
+   "stored": false
+  },
+  {
    "node": "aux:columns:carry,s_",
    "item": "anchor-aux-columns-carry-s_-6bb93c",
    "status": "separated",
-   "moves": 81,
+   "moves": 55,
    "made_by": [
     "add.digit_on",
     "add.fact",
@@ -351,30 +409,6 @@
    ]
   },
   {
-   "node": "aux:columns:s_",
-   "item": "anchor-aux-columns-s_-b9b1ab",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "copy",
-     "inputs": [
-      "given:s15#1"
-     ],
-     "result": 1
-    }
-   ],
-   "passes": [
-    1,
-    1
-   ],
-   "moves": 463,
-   "made_by": [
-    "pv.tens_count"
-   ],
-   "stored": false
-  },
-  {
    "node": "aux:columns:top[i]",
    "item": "anchor-aux-columns-top-i-9f662e",
    "status": "shortcut",
@@ -383,7 +417,7 @@
      "id": "r1",
      "rule": "copy",
      "inputs": [
-      "given:s11"
+      "given:s9"
      ],
      "result": 10
     }
@@ -402,7 +436,7 @@
    "node": "aux:columns:top[j]",
    "item": "anchor-aux-columns-top-j-a04993",
    "status": "separated",
-   "moves": 210,
+   "moves": 53,
    "made_by": [
     "cnt.prev"
    ]
@@ -420,7 +454,7 @@
    "node": "aux:common_scale:a_d,c_d",
    "item": "anchor-aux-common_scale-a_d-c_d-af454a",
    "status": "separated",
-   "moves": 41,
+   "moves": 14,
    "made_by": [
     "mul.fact",
     "mul.one",
@@ -453,7 +487,7 @@
    "node": "aux:common_scale:big,small",
    "item": "anchor-aux-common_scale-big-small-93790c",
    "status": "separated",
-   "moves": 45,
+   "moves": 10,
    "made_by": [
     "div.fact",
     "div.self",
@@ -466,7 +500,7 @@
    "node": "aux:compare_big:A[k],B[k]",
    "item": "anchor-aux-compare_big-A-k-B-k-86c64e",
    "status": "separated",
-   "moves": 41,
+   "moves": 38,
    "made_by": [
     "cmp.digits"
    ]
@@ -557,7 +591,7 @@
    "node": "aux:divide:D[k],left",
    "item": "anchor-aux-divide-D-k-left-4ff9f1",
    "status": "separated",
-   "moves": 168,
+   "moves": 38,
    "made_by": [
     "pv.compose"
    ]
@@ -605,7 +639,7 @@
    "node": "aux:divide:b,part",
    "item": "anchor-aux-divide-b-part-928d85",
    "status": "separated",
-   "moves": 198,
+   "moves": 53,
    "made_by": [
     "div.fact",
     "div.qdigit",
@@ -628,7 +662,7 @@
    "node": "aux:divide:part,used",
    "item": "anchor-aux-divide-part-used-89397e",
    "status": "separated",
-   "moves": 197,
+   "moves": 53,
    "made_by": [
     "pv.bring_down",
     "sub.fact",
@@ -684,7 +718,7 @@
    "node": "aux:expanded:N[k]",
    "item": "anchor-aux-expanded-N-k-2e00df",
    "status": "separated",
-   "moves": 37,
+   "moves": 29,
    "made_by": [
     "pv.term"
    ]
@@ -987,7 +1021,7 @@
     1,
     1
    ],
-   "moves": 4156,
+   "moves": 311,
    "made_by": [
     "div.fact",
     "div.self",
@@ -1111,7 +1145,7 @@
    "node": "aux:frac_compare:a_d,a_n,c_d,c_n",
    "item": "anchor-aux-frac_compare-a_d-a_n-c_d-c_n-a3342c",
    "status": "separated",
-   "moves": 268,
+   "moves": 145,
    "made_by": [
     "frac.via_numerators"
    ]
@@ -1151,7 +1185,7 @@
    "node": "aux:frac_compare:a_d,k",
    "item": "anchor-aux-frac_compare-a_d-k-836640",
    "status": "separated",
-   "moves": 91,
+   "moves": 38,
    "made_by": [
     "mul.fact",
     "mul.one",
@@ -1162,7 +1196,7 @@
    "node": "aux:frac_compare:a_n,c_n",
    "item": "anchor-aux-frac_compare-a_n-c_n-00f8e5",
    "status": "separated",
-   "moves": 132,
+   "moves": 30,
    "made_by": [
     "mul.fact",
     "mul.one",
@@ -1187,7 +1221,7 @@
     1,
     1
    ],
-   "moves": 35,
+   "moves": 17,
    "made_by": [
     "mul.fact",
     "mul.one",
@@ -1199,7 +1233,7 @@
    "node": "aux:frac_compare:big,small",
    "item": "anchor-aux-frac_compare-big-small-28fa72",
    "status": "separated",
-   "moves": 46,
+   "moves": 11,
    "made_by": [
     "div.fact",
     "div.self",
@@ -1300,7 +1334,7 @@
    "node": "aux:insert_all:*placed,*seen,x",
    "item": "anchor-aux-insert_all-placed-seen-x-2de57c",
    "status": "separated",
-   "moves": 18,
+   "moves": 10,
    "made_by": [
     "ord.place"
    ]
@@ -1334,7 +1368,7 @@
    "node": "aux:insert_all:rel",
    "item": "anchor-aux-insert_all-rel-12bc4b",
    "status": "separated",
-   "moves": 192,
+   "moves": 429,
    "made_by": [
     "ins.decide_here"
    ]
@@ -1417,7 +1451,7 @@
     1,
     1
    ],
-   "moves": 6672,
+   "moves": 6671,
    "made_by": [
     "ord.by_digit"
    ],
@@ -1431,31 +1465,6 @@
    "made_by": [
     "logic.and"
    ]
-  },
-  {
-   "node": "aux:logic.and_not",
-   "item": "anchor-aux-logic.and_not-68f70b",
-   "status": "shortcut",
-   "route": [
-    {
-     "id": "r1",
-     "rule": "test.divides",
-     "inputs": [
-      "given:m",
-      "given:m"
-     ],
-     "result": true
-    }
-   ],
-   "passes": [
-    1,
-    1
-   ],
-   "moves": 2,
-   "made_by": [
-    "logic.and_not"
-   ],
-   "stored": false
   },
   {
    "node": "aux:missing_part_of:s,w",
@@ -1472,7 +1481,7 @@
    "node": "aux:mix.decide_keep",
    "item": "anchor-aux-mix.decide_keep-04a326",
    "status": "separated",
-   "moves": 766,
+   "moves": 403,
    "made_by": [
     "mix.decide_keep"
    ]
@@ -1481,7 +1490,7 @@
    "node": "aux:mixed_add:d,n",
    "item": "anchor-aux-mixed_add-d-n-26e140",
    "status": "separated",
-   "moves": 615,
+   "moves": 325,
    "made_by": [
     "pv.bring_down",
     "sub.fact",
@@ -1529,7 +1538,7 @@
    "node": "aux:mixed_add:w1,w2",
    "item": "anchor-aux-mixed_add-w1-w2-eb523a",
    "status": "separated",
-   "moves": 27,
+   "moves": 9,
    "made_by": [
     "add.digit_on",
     "add.fact",
@@ -1592,7 +1601,7 @@
    "node": "aux:mixed_sub:w1",
    "item": "anchor-aux-mixed_sub-w1-1574d3",
    "status": "separated",
-   "moves": 45,
+   "moves": 10,
    "made_by": [
     "cnt.prev"
    ]
@@ -1601,7 +1610,7 @@
    "node": "aux:mixed_sub:w1,w2",
    "item": "anchor-aux-mixed_sub-w1-w2-b6c881",
    "status": "separated",
-   "moves": 65,
+   "moves": 13,
    "made_by": [
     "pv.bring_down",
     "sub.fact",
@@ -1629,19 +1638,10 @@
    ]
   },
   {
-   "node": "aux:name.periods",
-   "item": "anchor-aux-name.periods-904e0c",
-   "status": "separated",
-   "moves": 10,
-   "made_by": [
-    "name.periods"
-   ]
-  },
-  {
    "node": "aux:name.read",
    "item": "anchor-aux-name.read-133bae",
    "status": "separated",
-   "moves": 12,
+   "moves": 35,
    "made_by": [
     "name.read"
    ]
@@ -1739,7 +1739,7 @@
     1,
     1
    ],
-   "moves": 5521,
+   "moves": 5489,
    "made_by": [
     "pv.hundredths_as_tenths"
    ],
@@ -1854,6 +1854,15 @@
    ]
   },
   {
+   "node": "aux:rel.missing_part",
+   "item": "anchor-aux-rel.missing_part-cc7763",
+   "status": "separated",
+   "moves": 67,
+   "made_by": [
+    "rel.missing_part"
+   ]
+  },
+  {
    "node": "aux:rel.perimeter",
    "item": "anchor-aux-rel.perimeter-e1f47b",
    "status": "separated",
@@ -1917,6 +1926,15 @@
    "moves": 2768,
    "made_by": [
     "rel.square_perimeter"
+   ]
+  },
+  {
+   "node": "aux:rel.square_side",
+   "item": "anchor-aux-rel.square_side-f223d7",
+   "status": "separated",
+   "moves": 30,
+   "made_by": [
+    "rel.square_side"
    ]
   },
   {
@@ -2010,7 +2028,7 @@
     1,
     1
    ],
-   "moves": 41,
+   "moves": 32,
    "made_by": [
     "cnt.next"
    ],
@@ -2115,7 +2133,7 @@
    "node": "aux:sub_many:k,x",
    "item": "anchor-aux-sub_many-k-x-b17037",
    "status": "separated",
-   "moves": 37,
+   "moves": 19,
    "made_by": [
     "pv.bring_down",
     "sub.fact",
@@ -2219,55 +2237,66 @@
    ]
   },
   {
-   "node": "card.decide_binds",
-   "item": "anchor-card.decide_binds",
+   "node": "card.decide_binds=no longer binds",
+   "item": "anchor-card.decide_binds=no longer binds",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "card.decide_binds"
+    "card.decide_binds=no longer binds"
    ]
   },
   {
-   "node": "card.decide_fits_high",
-   "item": "anchor-card.decide_fits_high",
-   "status": "separated",
-   "moves": 4,
-   "partial": {
-    "route": [
-     {
-      "id": "r1",
-      "rule": "card.decide_fits_low",
-      "inputs": [
-       "given:in0"
-      ],
-      "result": "it fits"
-     }
-    ],
-    "passes": [
-     2,
-     4
-    ]
-   },
-   "made_by": [
-    "card.decide_fits_high"
-   ]
-  },
-  {
-   "node": "card.decide_fits_low",
-   "item": "anchor-card.decide_fits_low",
+   "node": "card.decide_binds=still binds",
+   "item": "anchor-card.decide_binds=still binds",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "card.decide_fits_low"
+    "card.decide_binds=still binds"
    ]
   },
   {
-   "node": "card.decide_places_free",
-   "item": "anchor-card.decide_places_free",
+   "node": "card.decide_fits_high=it fits",
+   "item": "anchor-card.decide_fits_high=it fits",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "card.decide_places_free"
+    "card.decide_fits_high=it fits"
+   ]
+  },
+  {
+   "node": "card.decide_fits_high=too big",
+   "item": "anchor-card.decide_fits_high=too big",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "card.decide_fits_high=too big"
+   ]
+  },
+  {
+   "node": "card.decide_fits_low=it fits",
+   "item": "anchor-card.decide_fits_low=it fits",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "card.decide_fits_low=it fits"
+   ]
+  },
+  {
+   "node": "card.decide_fits_low=too small",
+   "item": "anchor-card.decide_fits_low=too small",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "card.decide_fits_low=too small"
+   ]
+  },
+  {
+   "node": "card.decide_places_free=no longer binds",
+   "item": "anchor-card.decide_places_free=no longer binds",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "card.decide_places_free=no longer binds"
    ]
   },
   {
@@ -2324,30 +2353,57 @@
    ]
   },
   {
-   "node": "cmp.decide_keep",
-   "item": "anchor-cmp.decide_keep",
+   "node": "cmp.decide_keep=keep the one you have",
+   "item": "anchor-cmp.decide_keep=keep the one you have",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "cmp.decide_keep"
+    "cmp.decide_keep=keep the one you have"
    ]
   },
   {
-   "node": "cmp.decide_more_places",
-   "item": "anchor-cmp.decide_more_places",
+   "node": "cmp.decide_keep=take the new one",
+   "item": "anchor-cmp.decide_keep=take the new one",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "cmp.decide_more_places"
+    "cmp.decide_keep=take the new one"
    ]
   },
   {
-   "node": "cmp.decide_next_place",
-   "item": "anchor-cmp.decide_next_place",
+   "node": "cmp.decide_more_places=line up the places",
+   "item": "anchor-cmp.decide_more_places=line up the places",
    "status": "separated",
-   "moves": 4,
+   "moves": 1,
    "made_by": [
-    "cmp.decide_next_place"
+    "cmp.decide_more_places=line up the places"
+   ]
+  },
+  {
+   "node": "cmp.decide_more_places=more places wins",
+   "item": "anchor-cmp.decide_more_places=more places wins",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "cmp.decide_more_places=more places wins"
+   ]
+  },
+  {
+   "node": "cmp.decide_next_place=compare the next place",
+   "item": "anchor-cmp.decide_next_place=compare the next place",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "cmp.decide_next_place=compare the next place"
+   ]
+  },
+  {
+   "node": "cmp.decide_next_place=settled",
+   "item": "anchor-cmp.decide_next_place=settled",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "cmp.decide_next_place=settled"
    ]
   },
   {
@@ -2379,13 +2435,13 @@
    ]
   },
   {
-   "node": "cnt.decide_keep",
-   "item": "anchor-cnt.decide_keep",
+   "node": "cnt.decide_keep=keep it",
+   "item": "anchor-cnt.decide_keep=keep it",
    "status": "unsearched",
    "why": "['cnt.choose'] check a result they do not compute and declare no results, so the search tries only the stored ones",
    "moves": 1,
    "made_by": [
-    "cnt.decide_keep"
+    "cnt.decide_keep=keep it"
    ]
   },
   {
@@ -2498,21 +2554,39 @@
    ]
   },
   {
-   "node": "dist.decide_from_candidate",
-   "item": "anchor-dist.decide_from_candidate",
+   "node": "dist.decide_from_candidate=take it from the number",
+   "item": "anchor-dist.decide_from_candidate=take it from the number",
    "status": "separated",
-   "moves": 9,
+   "moves": 1,
    "made_by": [
-    "dist.decide_from_candidate"
+    "dist.decide_from_candidate=take it from the number"
    ]
   },
   {
-   "node": "div.decide_divide",
-   "item": "anchor-div.decide_divide",
+   "node": "dist.decide_from_candidate=take the number from it",
+   "item": "anchor-dist.decide_from_candidate=take the number from it",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "dist.decide_from_candidate=take the number from it"
+   ]
+  },
+  {
+   "node": "div.decide_divide=divide",
+   "item": "anchor-div.decide_divide=divide",
    "status": "separated",
    "moves": 8,
    "made_by": [
-    "div.decide_divide"
+    "div.decide_divide=divide"
+   ]
+  },
+  {
+   "node": "div.decide_divide=zero in this place",
+   "item": "anchor-div.decide_divide=zero in this place",
+   "status": "separated",
+   "moves": 8,
+   "made_by": [
+    "div.decide_divide=zero in this place"
    ]
   },
   {
@@ -2574,7 +2648,7 @@
    "node": "eq.write_frac_sum",
    "item": "anchor-eq.write_frac_sum",
    "status": "separated",
-   "moves": 615,
+   "moves": 323,
    "made_by": [
     "eq.write_frac_sum"
    ]
@@ -2607,21 +2681,39 @@
    ]
   },
   {
-   "node": "fac.decide_go_on",
-   "item": "anchor-fac.decide_go_on",
+   "node": "fac.decide_go_on=go on",
+   "item": "anchor-fac.decide_go_on=go on",
    "status": "separated",
    "moves": 0,
    "made_by": [
-    "fac.decide_go_on"
+    "fac.decide_go_on=go on"
    ]
   },
   {
-   "node": "fac.decide_stop",
-   "item": "anchor-fac.decide_stop",
+   "node": "fac.decide_go_on=write the pair",
+   "item": "anchor-fac.decide_go_on=write the pair",
+   "status": "separated",
+   "moves": 0,
+   "made_by": [
+    "fac.decide_go_on=write the pair"
+   ]
+  },
+  {
+   "node": "fac.decide_stop=stop",
+   "item": "anchor-fac.decide_stop=stop",
    "status": "stopped",
    "moves": 20000,
    "made_by": [
-    "fac.decide_stop"
+    "fac.decide_stop=stop"
+   ]
+  },
+  {
+   "node": "fac.decide_stop=try it",
+   "item": "anchor-fac.decide_stop=try it",
+   "status": "stopped",
+   "moves": 20000,
+   "made_by": [
+    "fac.decide_stop=try it"
    ]
   },
   {
@@ -2689,39 +2781,93 @@
    ]
   },
   {
-   "node": "frac.decide_num_same",
-   "item": "anchor-frac.decide_num_same",
+   "node": "frac.decide_num_same=already the same",
+   "item": "anchor-frac.decide_num_same=already the same",
+   "status": "separated",
+   "moves": 5,
+   "made_by": [
+    "frac.decide_num_same=already the same"
+   ]
+  },
+  {
+   "node": "frac.decide_num_same=scale one fraction",
+   "item": "anchor-frac.decide_num_same=scale one fraction",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "frac.decide_num_same=scale one fraction"
+   ]
+  },
+  {
+   "node": "frac.decide_num_same=use the product of the numerators",
+   "item": "anchor-frac.decide_num_same=use the product of the numerators",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "frac.decide_num_same=use the product of the numerators"
+   ]
+  },
+  {
+   "node": "frac.decide_num_scale_first=scale the first",
+   "item": "anchor-frac.decide_num_scale_first=scale the first",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "frac.decide_num_scale_first=scale the first"
+   ]
+  },
+  {
+   "node": "frac.decide_num_scale_first=scale the second",
+   "item": "anchor-frac.decide_num_scale_first=scale the second",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "frac.decide_num_scale_first=scale the second"
+   ]
+  },
+  {
+   "node": "frac.decide_same=already the same",
+   "item": "anchor-frac.decide_same=already the same",
    "status": "separated",
    "moves": 2,
    "made_by": [
-    "frac.decide_num_same"
+    "frac.decide_same=already the same"
    ]
   },
   {
-   "node": "frac.decide_num_scale_first",
-   "item": "anchor-frac.decide_num_scale_first",
+   "node": "frac.decide_same=scale one fraction",
+   "item": "anchor-frac.decide_same=scale one fraction",
    "status": "separated",
-   "moves": 10,
+   "moves": 4,
    "made_by": [
-    "frac.decide_num_scale_first"
+    "frac.decide_same=scale one fraction"
    ]
   },
   {
-   "node": "frac.decide_same",
-   "item": "anchor-frac.decide_same",
+   "node": "frac.decide_same=use the product of the denominators",
+   "item": "anchor-frac.decide_same=use the product of the denominators",
    "status": "separated",
-   "moves": 2,
+   "moves": 4,
    "made_by": [
-    "frac.decide_same"
+    "frac.decide_same=use the product of the denominators"
    ]
   },
   {
-   "node": "frac.decide_scale_first",
-   "item": "anchor-frac.decide_scale_first",
+   "node": "frac.decide_scale_first=scale the first",
+   "item": "anchor-frac.decide_scale_first=scale the first",
    "status": "separated",
-   "moves": 10,
+   "moves": 4,
    "made_by": [
-    "frac.decide_scale_first"
+    "frac.decide_scale_first=scale the first"
+   ]
+  },
+  {
+   "node": "frac.decide_scale_first=scale the second",
+   "item": "anchor-frac.decide_scale_first=scale the second",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "frac.decide_scale_first=scale the second"
    ]
   },
   {
@@ -2814,15 +2960,6 @@
    ]
   },
   {
-   "node": "geo.is_square",
-   "item": "anchor-geo.is_square",
-   "status": "separated",
-   "moves": 17,
-   "made_by": [
-    "geo.is_square"
-   ]
-  },
-  {
    "node": "geo.name_figure",
    "item": "anchor-geo.name_figure",
    "status": "separated",
@@ -2877,12 +3014,21 @@
    ]
   },
   {
-   "node": "ins.decide_here",
-   "item": "anchor-ins.decide_here",
+   "node": "ins.decide_here=go lower",
+   "item": "anchor-ins.decide_here=go lower",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "ins.decide_here"
+    "ins.decide_here=go lower"
+   ]
+  },
+  {
+   "node": "ins.decide_here=place it here",
+   "item": "anchor-ins.decide_here=place it here",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "ins.decide_here=place it here"
    ]
   },
   {
@@ -2895,39 +3041,57 @@
    ]
   },
   {
-   "node": "logic.and_not",
-   "item": "anchor-logic.and_not",
-   "status": "separated",
-   "moves": 0,
-   "made_by": [
-    "logic.and_not"
-   ]
-  },
-  {
-   "node": "mix.decide_keep",
-   "item": "anchor-mix.decide_keep",
+   "node": "mix.decide_keep=keep the fraction",
+   "item": "anchor-mix.decide_keep=keep the fraction",
    "status": "separated",
    "moves": 4,
    "made_by": [
-    "mix.decide_keep"
+    "mix.decide_keep=keep the fraction"
    ]
   },
   {
-   "node": "mix.decide_no_trade",
-   "item": "anchor-mix.decide_no_trade",
+   "node": "mix.decide_keep=make a whole",
+   "item": "anchor-mix.decide_keep=make a whole",
    "status": "separated",
    "moves": 4,
    "made_by": [
-    "mix.decide_no_trade"
+    "mix.decide_keep=make a whole"
    ]
   },
   {
-   "node": "mix.decide_wholes_differ",
-   "item": "anchor-mix.decide_wholes_differ",
+   "node": "mix.decide_no_trade=subtract as is",
+   "item": "anchor-mix.decide_no_trade=subtract as is",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "mix.decide_no_trade=subtract as is"
+   ]
+  },
+  {
+   "node": "mix.decide_no_trade=trade a whole",
+   "item": "anchor-mix.decide_no_trade=trade a whole",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "mix.decide_no_trade=trade a whole"
+   ]
+  },
+  {
+   "node": "mix.decide_wholes_differ=compare the fractions",
+   "item": "anchor-mix.decide_wholes_differ=compare the fractions",
    "status": "separated",
    "moves": 1,
    "made_by": [
-    "mix.decide_wholes_differ"
+    "mix.decide_wholes_differ=compare the fractions"
+   ]
+  },
+  {
+   "node": "mix.decide_wholes_differ=the wholes settle it",
+   "item": "anchor-mix.decide_wholes_differ=the wholes settle it",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "mix.decide_wholes_differ=the wholes settle it"
    ]
   },
   {
@@ -2980,7 +3144,7 @@
    "node": "name.periods",
    "item": "anchor-name.periods",
    "status": "separated",
-   "moves": 1,
+   "moves": 25,
    "made_by": [
     "name.periods"
    ]
@@ -2989,7 +3153,7 @@
    "node": "name.read",
    "item": "anchor-name.read",
    "status": "separated",
-   "moves": 4,
+   "moves": 3,
    "made_by": [
     "name.read"
    ]
@@ -3046,12 +3210,21 @@
    ]
   },
   {
-   "node": "ord.decide_next_place",
-   "item": "anchor-ord.decide_next_place",
+   "node": "ord.decide_next_place=compare the next place",
+   "item": "anchor-ord.decide_next_place=compare the next place",
    "status": "separated",
    "moves": 126,
    "made_by": [
-    "ord.decide_next_place"
+    "ord.decide_next_place=compare the next place"
+   ]
+  },
+  {
+   "node": "ord.decide_next_place=settled",
+   "item": "anchor-ord.decide_next_place=settled",
+   "status": "separated",
+   "moves": 1607,
+   "made_by": [
+    "ord.decide_next_place=settled"
    ]
   },
   {
@@ -3077,7 +3250,7 @@
    "node": "ord.place",
    "item": "anchor-ord.place",
    "status": "separated",
-   "moves": 12,
+   "moves": 9,
    "made_by": [
     "ord.place"
    ]
@@ -3157,12 +3330,21 @@
    ]
   },
   {
-   "node": "pv.decide_no_term",
-   "item": "anchor-pv.decide_no_term",
+   "node": "pv.decide_no_term=no term",
+   "item": "anchor-pv.decide_no_term=no term",
    "status": "separated",
    "moves": 4,
    "made_by": [
-    "pv.decide_no_term"
+    "pv.decide_no_term=no term"
+   ]
+  },
+  {
+   "node": "pv.decide_no_term=write a term",
+   "item": "anchor-pv.decide_no_term=write a term",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "pv.decide_no_term=write a term"
    ]
   },
   {
@@ -3235,36 +3417,6 @@
    ]
   },
   {
-   "node": "pv.ones",
-   "item": "anchor-pv.ones",
-   "status": "separated",
-   "moves": 458,
-   "repeated": [
-    {
-     "id": "r1",
-     "rule": "pv.split",
-     "inputs": [
-      "given:in0"
-     ],
-     "result": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "r2",
-     "rule": "copy",
-     "inputs": [
-      "step:r1#0"
-     ],
-     "result": 0
-    }
-   ],
-   "made_by": [
-    "pv.ones"
-   ]
-  },
-  {
    "node": "pv.place_of",
    "item": "anchor-pv.place_of",
    "status": "separated",
@@ -3303,8 +3455,8 @@
   {
    "node": "pv.tens_count",
    "item": "anchor-pv.tens_count",
-   "status": "separated",
-   "moves": 12,
+   "status": "stopped",
+   "moves": 20000,
    "repeated": [
     {
      "id": "r1",
@@ -3593,48 +3745,93 @@
    ]
   },
   {
-   "node": "rem.decide_drop",
-   "item": "anchor-rem.decide_drop",
+   "node": "rem.decide_drop=drop what is left",
+   "item": "anchor-rem.decide_drop=drop what is left",
    "status": "stopped",
    "moves": 20000,
    "made_by": [
-    "rem.decide_drop"
+    "rem.decide_drop=drop what is left"
    ]
   },
   {
-   "node": "rnd.decide_down",
-   "item": "anchor-rnd.decide_down",
+   "node": "rem.decide_drop=one more for what is left",
+   "item": "anchor-rem.decide_drop=one more for what is left",
+   "status": "stopped",
+   "moves": 20000,
+   "made_by": [
+    "rem.decide_drop=one more for what is left"
+   ]
+  },
+  {
+   "node": "rnd.decide_down=round down",
+   "item": "anchor-rnd.decide_down=round down",
    "status": "separated",
    "moves": 4,
    "made_by": [
-    "rnd.decide_down"
+    "rnd.decide_down=round down"
    ]
   },
   {
-   "node": "rnd.decide_down_half",
-   "item": "anchor-rnd.decide_down_half",
+   "node": "rnd.decide_down=round up",
+   "item": "anchor-rnd.decide_down=round up",
    "status": "separated",
-   "moves": 9,
+   "moves": 4,
    "made_by": [
-    "rnd.decide_down_half"
+    "rnd.decide_down=round up"
    ]
   },
   {
-   "node": "sub.decide_lend_here",
-   "item": "anchor-sub.decide_lend_here",
+   "node": "rnd.decide_down_half=round down",
+   "item": "anchor-rnd.decide_down_half=round down",
    "status": "separated",
-   "moves": 6,
+   "moves": 1,
    "made_by": [
-    "sub.decide_lend_here"
+    "rnd.decide_down_half=round down"
    ]
   },
   {
-   "node": "sub.decide_no_regroup",
-   "item": "anchor-sub.decide_no_regroup",
+   "node": "rnd.decide_down_half=round up",
+   "item": "anchor-rnd.decide_down_half=round up",
+   "status": "separated",
+   "moves": 1,
+   "made_by": [
+    "rnd.decide_down_half=round up"
+   ]
+  },
+  {
+   "node": "sub.decide_lend_here=look further left",
+   "item": "anchor-sub.decide_lend_here=look further left",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "sub.decide_lend_here=look further left"
+   ]
+  },
+  {
+   "node": "sub.decide_lend_here=take one here",
+   "item": "anchor-sub.decide_lend_here=take one here",
+   "status": "separated",
+   "moves": 4,
+   "made_by": [
+    "sub.decide_lend_here=take one here"
+   ]
+  },
+  {
+   "node": "sub.decide_no_regroup=no regroup",
+   "item": "anchor-sub.decide_no_regroup=no regroup",
    "status": "separated",
    "moves": 8,
    "made_by": [
-    "sub.decide_no_regroup"
+    "sub.decide_no_regroup=no regroup"
+   ]
+  },
+  {
+   "node": "sub.decide_no_regroup=regroup",
+   "item": "anchor-sub.decide_no_regroup=regroup",
+   "status": "separated",
+   "moves": 8,
+   "made_by": [
+    "sub.decide_no_regroup=regroup"
    ]
   },
   {

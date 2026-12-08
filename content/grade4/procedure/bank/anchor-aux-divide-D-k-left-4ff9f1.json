@@ -1,36 +1,50 @@
 {
  "id": "anchor-aux-divide-D-k-left-4ff9f1",
  "family": "step:aux:divide:D[k],left",
- "numbers": "sampled (the work of div_1digit.10b45cab before step s12)",
+ "numbers": "sampled (the work of div_word.af59e728 before step s12)",
  "params": {
   "inputs": [
-   "given:s9",
-   "given:s1#1"
+   "given:s11",
+   "given:s2#1"
   ],
   "rule": "pv.compose"
  },
  "givens": {
-  "a": 2659,
-  "b": 8,
+  "a": 5172,
+  "b": 4,
+  "story": [
+   {
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       5172,
+       4
+      ]
+     }
+    ]
+   }
+  ],
   "s1": [
-   9,
-   5,
-   6,
-   2
+   "÷",
+   5172,
+   4
   ],
-  "s2": "zero in this place",
-  "s3": 26,
-  "s4": "divide",
-  "s5": 3,
-  "s6": 24,
-  "s7": [
-   4,
-   2
+  "s2": [
+   2,
+   7,
+   1,
+   5
   ],
-  "s8": "no regroup",
+  "s3": "divide",
+  "s4": 1,
+  "s5": 4,
+  "s6": 1,
+  "s7": 11,
+  "s8": "divide",
   "s9": 2,
-  "s10": "no regroup",
-  "s11": 0
+  "s10": 8,
+  "s11": 3
  },
  "traces": [
   {
@@ -41,11 +55,11 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:s9",
-      "given:s1#1"
+      "given:s11",
+      "given:s2#1"
      ],
-     "result": 25,
-     "reason": "2 hundreds left and 5 tens make 25 tens",
+     "result": 37,
+     "reason": "3 hundreds left and 7 tens make 37 tens",
      "aux": [
       {
        "key": "divide:D[k],left",

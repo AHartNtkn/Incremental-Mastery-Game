@@ -10,7 +10,6 @@
   "used": 4290,
   "story": [
    {
-    "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
     "asks": [
      {
       "situation": "join",
@@ -23,12 +22,13 @@
     ]
    },
    {
-    "text": "They give away 4,290 books. How many books do they have left?",
     "asks": [
      {
       "situation": "take_away",
       "q": [
-       8000,
+       {
+        "found": true
+       },
        4290
       ]
      }
@@ -39,7 +39,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s42",
+   "answer": "step:s36",
    "steps": [
     {
      "id": "s1",
@@ -136,54 +136,18 @@
     },
     {
      "id": "s7",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s6"
      ],
-     "result": "carry",
-     "reason": "20 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      2
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "20 is 10 or more: keep the 0 in the ones and carry 2 to the tens"
     },
     {
      "id": "s8",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the ones",
-     "after": [
-      "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 20 go to the tens as 2",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s10",
      "rule": "add.fact",
      "inputs": [
       "step:s2#1",
@@ -199,11 +163,11 @@
      ]
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s10",
-      "step:s9"
+      "step:s8",
+      "step:s7#1"
      ],
      "result": 10,
      "reason": "and the 2 carried into the tens: 8 + 2",
@@ -215,55 +179,19 @@
      ]
     },
     {
-     "id": "s12",
-     "rule": "add.decide_carry",
+     "id": "s10",
+     "rule": "add.carry",
      "inputs": [
-      "step:s11"
+      "step:s9"
      ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds"
     },
     {
-     "id": "s13",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the tens",
-     "after": [
-      "step:s12"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the hundreds as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s15",
+     "id": "s11",
      "rule": "add.fact",
      "inputs": [
       "step:s2#2",
@@ -279,10 +207,10 @@
      ]
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "pv.combine",
      "inputs": [
-      "step:s15",
+      "step:s11",
       "step:s4#2"
      ],
      "result": 19,
@@ -295,11 +223,11 @@
      ]
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s16",
-      "step:s14"
+      "step:s12",
+      "step:s10#1"
      ],
      "result": 20,
      "reason": "and the 1 carried into the hundreds: 19 + 1",
@@ -311,55 +239,19 @@
      ]
     },
     {
-     "id": "s18",
-     "rule": "add.decide_carry",
+     "id": "s14",
+     "rule": "add.carry",
      "inputs": [
-      "step:s17"
+      "step:s13"
      ],
-     "result": "carry",
-     "reason": "20 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      0,
+      2
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "20 is 10 or more: keep the 0 in the hundreds and carry 2 to the thousands"
     },
     {
-     "id": "s19",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the hundreds",
-     "after": [
-      "step:s18"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s20",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 20 go to the thousands as 2",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s21",
+     "id": "s15",
      "rule": "add.fact",
      "inputs": [
       "step:s2#3",
@@ -375,10 +267,10 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s21",
+      "step:s15",
       "step:s4#3"
      ],
      "result": 6,
@@ -391,11 +283,11 @@
      ]
     },
     {
-     "id": "s23",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s22",
-      "step:s20"
+      "step:s16",
+      "step:s14#1"
      ],
      "result": 8,
      "reason": "and the 2 carried into the thousands: 6 + 2",
@@ -407,10 +299,10 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s18",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s23"
+      "step:s17"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the thousands",
@@ -422,18 +314,18 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s25",
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
-      "step:s23",
-      "step:s19",
-      "step:s13",
-      "step:s8"
+      "step:s17",
+      "step:s14#0",
+      "step:s10#0",
+      "step:s7#0"
      ],
      "result": 8000,
      "reason": "read the sum off the chart: 8000",
      "after": [
-      "step:s24"
+      "step:s18"
      ],
      "aux": [
       {
@@ -443,12 +335,12 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s20",
      "rule": "rel.take_away",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s25"
+      "step:s19"
      ],
      "result": [
       "−",
@@ -463,10 +355,10 @@
      ]
     },
     {
-     "id": "s27",
+     "id": "s21",
      "rule": "pv.split",
      "inputs": [
-      "step:s26#1"
+      "step:s20#1"
      ],
      "result": [
       0,
@@ -480,10 +372,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s26#1",
-         "step:s26#2"
+         "step:s20#1",
+         "step:s20#2"
         ],
-        "out": "step:s42",
+        "out": "step:s36",
         "span": 16
        }
       },
@@ -494,10 +386,10 @@
      ]
     },
     {
-     "id": "s28",
+     "id": "s22",
      "rule": "pv.split",
      "inputs": [
-      "step:s26#2"
+      "step:s20#2"
      ],
      "result": [
       0,
@@ -514,11 +406,11 @@
      ]
     },
     {
-     "id": "s29",
+     "id": "s23",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s27#0",
-      "step:s28#0"
+      "step:s21#0",
+      "step:s22#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -530,11 +422,11 @@
      ]
     },
     {
-     "id": "s30",
+     "id": "s24",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s27#1",
-      "step:s28#1"
+      "step:s21#1",
+      "step:s22#1"
      ],
      "result": "regroup",
      "reason": "0 is less than 9, so take a ten from the next place",
@@ -552,10 +444,10 @@
      ]
     },
     {
-     "id": "s31",
+     "id": "s25",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s27#2"
+      "step:s21#2"
      ],
      "result": "look further left",
      "reason": "the hundreds hold 0: look further left",
@@ -566,7 +458,7 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s30"
+      "step:s24"
      ],
      "aux": [
       {
@@ -576,10 +468,10 @@
      ]
     },
     {
-     "id": "s32",
+     "id": "s26",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s27#3"
+      "step:s21#3"
      ],
      "result": "take one here",
      "reason": "the thousands hold 8: take one here",
@@ -590,7 +482,7 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s31"
+      "step:s25"
      ],
      "aux": [
       {
@@ -600,15 +492,15 @@
      ]
     },
     {
-     "id": "s33",
+     "id": "s27",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s27#3"
+      "step:s21#3"
      ],
      "result": 7,
      "reason": "take one from the thousands: 8 becomes 7",
      "after": [
-      "step:s32"
+      "step:s26"
      ],
      "aux": [
       {
@@ -618,10 +510,10 @@
      ]
     },
     {
-     "id": "s34",
+     "id": "s28",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s27#2"
+      "step:s21#2"
      ],
      "result": 10,
      "reason": "that one is ten hundreds: 0 becomes 10",
@@ -633,19 +525,19 @@
      ]
     },
     {
-     "id": "s35",
+     "id": "s29",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s34"
+      "step:s28"
      ],
      "result": 9,
      "reason": "lend one of them on to the tens: 10 becomes 9"
     },
     {
-     "id": "s36",
+     "id": "s30",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s27#1"
+      "step:s21#1"
      ],
      "result": 10,
      "reason": "the ten you took joins the tens: 0 becomes 10",
@@ -657,11 +549,11 @@
      ]
     },
     {
-     "id": "s37",
+     "id": "s31",
      "rule": "sub.fact",
      "inputs": [
-      "step:s36",
-      "step:s28#1"
+      "step:s30",
+      "step:s22#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 10 − 9",
@@ -671,21 +563,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s36",
-         "step:s28#1"
+         "step:s30",
+         "step:s22#1"
         ],
-        "out": "step:s37",
+        "out": "step:s31",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s38",
+     "id": "s32",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s35",
-      "step:s28#2"
+      "step:s29",
+      "step:s22#2"
      ],
      "result": "no regroup",
      "reason": "9 is at least 2, so subtract the hundreds as they are",
@@ -703,16 +595,16 @@
      ]
     },
     {
-     "id": "s39",
+     "id": "s33",
      "rule": "sub.fact",
      "inputs": [
-      "step:s35",
-      "step:s28#2"
+      "step:s29",
+      "step:s22#2"
      ],
      "result": 7,
      "reason": "subtract the hundreds digits: 9 − 2",
      "after": [
-      "step:s38"
+      "step:s32"
      ],
      "aux": [
       {
@@ -720,21 +612,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s35",
-         "step:s28#2"
+         "step:s29",
+         "step:s22#2"
         ],
-        "out": "step:s39",
+        "out": "step:s33",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s40",
+     "id": "s34",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s33",
-      "step:s28#3"
+      "step:s27",
+      "step:s22#3"
      ],
      "result": "no regroup",
      "reason": "7 is at least 4, so subtract the thousands as they are",
@@ -752,16 +644,16 @@
      ]
     },
     {
-     "id": "s41",
+     "id": "s35",
      "rule": "sub.fact",
      "inputs": [
-      "step:s33",
-      "step:s28#3"
+      "step:s27",
+      "step:s22#3"
      ],
      "result": 3,
      "reason": "subtract the thousands digits: 7 − 4",
      "after": [
-      "step:s40"
+      "step:s34"
      ],
      "aux": [
       {
@@ -769,23 +661,23 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s33",
-         "step:s28#3"
+         "step:s27",
+         "step:s22#3"
         ],
-        "out": "step:s41",
+        "out": "step:s35",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s42",
+     "id": "s36",
      "rule": "pv.compose",
      "inputs": [
-      "step:s41",
-      "step:s39",
-      "step:s37",
-      "step:s29"
+      "step:s35",
+      "step:s33",
+      "step:s31",
+      "step:s23"
      ],
      "result": 3710,
      "reason": "read the difference off the chart: 3710",

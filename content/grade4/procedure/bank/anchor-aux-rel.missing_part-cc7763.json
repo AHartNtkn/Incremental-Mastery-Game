@@ -1,0 +1,63 @@
+{
+ "id": "anchor-aux-rel.missing_part-cc7763",
+ "family": "step:aux:rel.missing_part",
+ "numbers": "sampled (the work of angle_equation_straight.a92e86c7 before step s2)",
+ "params": {
+  "inputs": [
+   "given:story#0",
+   "given:s1"
+  ],
+  "rule": "rel.missing_part"
+ },
+ "givens": {
+  "known": [
+   70
+  ],
+  "letter": "?",
+  "story": [
+   {
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       {
+        "found": true
+       },
+       70
+      ],
+      "named": "straight"
+     }
+    ]
+   }
+  ],
+  "s1": 180
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0",
+      "given:s1"
+     ],
+     "result": [
+      "−",
+      180,
+      70
+     ],
+     "reason": "180 in all, and 70 of it known: the rest is the missing part",
+     "aux": [
+      {
+       "op": "rel.missing_part"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "written_anchor": "aux:rel.missing_part"
+}

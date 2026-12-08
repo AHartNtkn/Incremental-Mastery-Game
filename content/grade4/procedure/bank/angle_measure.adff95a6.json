@@ -11,32 +11,17 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
-     "rule": "ang.decide_inner",
-     "inputs": [
-      "given:base"
-     ],
-     "result": "inner scale",
-     "reason": "the base ray points right, where the inner scale reads 0",
-     "kind": "decision",
-     "options": [
-      "inner scale",
-      "outer scale"
-     ],
-     "feature": "which scale reads 0 where the base ray lies"
-    },
-    {
-     "id": "s2",
-     "rule": "ang.read",
+     "rule": "ang.read_inner",
      "inputs": [
       "given:ray",
-      "step:s1"
+      "given:base"
      ],
      "result": 67,
-     "reason": "read that scale where the other ray crosses it"
+     "reason": "the base ray points right, where the inner scale reads 0: read that scale where the other ray crosses it"
     }
    ]
   }

@@ -390,9 +390,17 @@ def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
     operands in the order the method takes them (total first for an inverse operation; the known factor
     or part first for a recalled fact)."""
     ask = part.value["asks"][i]
-    sit, q = ask["situation"], list(ask["q"])
+    sit = ask["situation"]
     pat = P.PATTERN[sit]
     extra = list(extra)
+    # the relation's empty places are the quantities found earlier that the clause refers to (extra), in order
+    found = P._found([None, *[x.value for x in extra]])
+    for x in ask["q"]:      # an earlier result that is a stated quantity fills no empty place
+        if not P._blank(x) and x in found:
+            found.remove(x)
+    # one quantity may fill several places (a rectangle's two equal sides), so the found ones are taken in turn
+    found = itertools.cycle(found) if found else iter(())
+    q = [next(found) if P._blank(x) else x for x in ask["q"]]
     ctx = []
     if part.ref.startswith("given:story#") and part.ref.count("#") == 1:
         n = int(part.ref.rsplit("#", 1)[1])
@@ -556,9 +564,12 @@ def column_add_many(t, nums, names, read=None):
             carry = None
             continue
         if s_.value >= 10:
-            t.step("add.decide_carry", [s_], f"{s_.value} is 10 or more: carry to the {PLACE[k + 1]}", opts)
-            out.append(t.step("pv.ones", [s_], f"keep the {s_.value % 10} in the {place}"))
-            carry = t.step("pv.tens", [s_], f"the {s_.value // 10} ten{'s' if s_.value >= 20 else ''} of {s_.value} go{'' if s_.value >= 20 else 'es'} to the {PLACE[k + 1]} as {s_.value // 10}")
+            # carrying is one step: deciding to carry is never done apart from keeping the ones and moving the
+            # tens (P "One step, however it is written")
+            d = t.step("add.carry", [s_], f"{s_.value} is 10 or more: keep the {s_.value % 10} in the {place} and carry "
+                       f"{s_.value // 10} to the {PLACE[k + 1]}")
+            out.append(d[0])
+            carry = d[1]
         else:
             t.step("add.decide_carry", [s_], f"{s_.value} is less than 10: it stays in the {place}", opts)
             out.append(s_)

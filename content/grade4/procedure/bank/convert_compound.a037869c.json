@@ -8,12 +8,13 @@
   "extra": 45,
   "story": [
    {
-    "text": "A race takes 3 hours and 45 minutes. How many minutes long is the race?",
     "asks": [
      {
       "situation": "join",
       "q": [
-       180,
+       {
+        "found": true
+       },
        45
       ]
      }
@@ -24,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s16",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -158,8 +159,8 @@
          "step:s6#1",
          "step:s6#2"
         ],
-        "out": "step:s16",
-        "span": 10
+        "out": "step:s14",
+        "span": 8
        }
       }
      ]
@@ -210,58 +211,22 @@
     },
     {
      "id": "s11",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s10"
      ],
-     "result": "carry",
-     "reason": "12 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      2,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds"
     },
     {
      "id": "s12",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 2,
-     "reason": "keep the 2 in the tens",
-     "after": [
-      "step:s11"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s13",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 12 goes to the hundreds as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "add.fact",
      "inputs": [
       "step:s7#2",
-      "step:s13"
+      "step:s11#1"
      ],
      "result": 2,
      "reason": "and the 1 carried into the hundreds: 1 + 1",
@@ -273,10 +238,10 @@
      ]
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the hundreds",
@@ -288,17 +253,17 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
       "step:s12",
+      "step:s11#0",
       "step:s9"
      ],
      "result": 225,
      "reason": "read the sum off the chart: 225",
      "after": [
-      "step:s15"
+      "step:s13"
      ],
      "aux": [
       {

@@ -7,7 +7,6 @@
   "size": 5,
   "story": [
    {
-    "text": "Ana buys 8 pretzels, and Ben buys 3 times as many as Ana.",
     "asks": [
      {
       "situation": "times_as_many",
@@ -19,24 +18,26 @@
     ]
    },
    {
-    "text": "They put all their pretzels together.",
     "asks": [
      {
       "situation": "join",
       "q": [
        8,
-       24
+       {
+        "found": true
+       }
       ]
      }
     ]
    },
    {
-    "text": "How many bags of 5 do they need to hold every pretzel?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       32,
+       {
+        "found": true
+       },
        5
       ],
       "leftover": "must_fit"
@@ -61,7 +62,7 @@
       3,
       8
      ],
-     "reason": "one quantity is 3 times as many as 8: it is the product of the two",
+     "reason": "the comparison says 3 times as many as the 8 it points to: that quantity is 3 × 8",
      "aux": [
       {
        "op": "rel.times_as_many"

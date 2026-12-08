@@ -2,7 +2,13 @@
  "id": "words_compare_test.5f0ad682",
  "family": "words_compare_test",
  "givens": {
-  "words": "fifty-two thousand, six hundred forty",
+  "words": [
+   "fifty-two",
+   "thousand",
+   "six",
+   "hundred",
+   "forty"
+  ],
   "b": 52604,
   "op": ">"
  },
@@ -18,15 +24,16 @@
       "given:words"
      ],
      "result": [
-      "fifty-two",
-      "six hundred forty"
+      [
+       "fifty-two"
+      ],
+      [
+       "six",
+       "hundred",
+       "forty"
+      ]
      ],
-     "reason": "split the name at the word “thousand”",
-     "aux": [
-      {
-       "op": "name.periods"
-      }
-     ]
+     "reason": "split the name's words at “thousand”"
     },
     {
      "id": "s2",

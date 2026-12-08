@@ -1,0 +1,36 @@
+{
+ "id": "anchor-frac.decide_num_same=use the product of the numerators",
+ "family": "step:frac.decide_num_same=use the product of the numerators",
+ "numbers": "written (the inputs of equiv_test.65c100b9 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 3 is a multiple of the other: use 5 × 3",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_num_same=use the product of the numerators"
+}

@@ -15,10 +15,10 @@ def _dec_h(s):
     return n * (100 // u)
 
 def _words(n):
+    """n's name as its words, one tile each (catalog.draw)."""
     th, rest = divmod(n, 1000)
-    if th and rest:
-        return f"{_words999(th)} thousand, {_words999(rest)}"
-    return f"{_words999(th)} thousand" if th else _words999(rest)
+    out = (_words999(th).split() + ["thousand"] if th else []) + (_words999(rest).split() if rest else [])
+    return out
 
 def _from_words(w):
     th, rest = _periods(w)
@@ -164,7 +164,7 @@ CHECKERS = {
                                                        _rel(_F(g["models"][0]["shaded"], g["models"][0]["parts"]), _F(g["models"][1]["shaded"], g["models"][1]["parts"]))],
     "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"]["shaded"] * (100 // g["model"]["parts"]),
     "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
-    "area_units": lambda g, p, r: r == [g["l"] * g["w"], "square " + g["unit"]],
+    "area_units": lambda g, p, r: r == [g["l"] * g["w"], {"square": g["unit"]}],
     "frac_add_equation": lambda g, p, r: r in sum_forms(f"{sum(g['nums'])}/{g['d']}", f"{g['nums'][0]}/{g['d']}", f"{g['nums'][1]}/{g['d']}"),
     "to_whole": lambda g, p, r: r == [g["d"] - g["n"], g["d"]],
     "th_expr": lambda g, p, r: r == [10 * g["a"], g["b"]],

@@ -9,7 +9,6 @@
   ],
   "story": [
    {
-    "text": "An angle is made of parts that measure 65°, 49° and 28°. How many degrees is the whole angle?",
     "asks": [
      {
       "situation": "join",
@@ -26,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -112,54 +111,18 @@
     },
     {
      "id": "s7",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s6"
      ],
-     "result": "carry",
-     "reason": "22 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      2,
+      2
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "22 is 10 or more: keep the 2 in the ones and carry 2 to the tens"
     },
     {
      "id": "s8",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 2,
-     "reason": "keep the 2 in the ones",
-     "after": [
-      "step:s7"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 22 go to the tens as 2",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s10",
      "rule": "add.fact",
      "inputs": [
       "step:s2#1",
@@ -175,10 +138,10 @@
      ]
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "pv.combine",
      "inputs": [
-      "step:s10",
+      "step:s8",
       "step:s4#1"
      ],
      "result": 12,
@@ -191,11 +154,11 @@
      ]
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s11",
-      "step:s9"
+      "step:s9",
+      "step:s7#1"
      ],
      "result": 14,
      "reason": "and the 2 carried into the tens: 12 + 2",
@@ -207,69 +170,39 @@
      ]
     },
     {
-     "id": "s13",
-     "rule": "add.decide_carry",
+     "id": "s11",
+     "rule": "add.carry",
      "inputs": [
-      "step:s12"
+      "step:s10"
      ],
-     "result": "carry",
-     "reason": "14 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      4,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds"
     },
     {
-     "id": "s14",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 4,
-     "reason": "keep the 4 in the tens",
-     "after": [
-      "step:s13"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s15",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 14 goes to the hundreds as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s16",
+     "id": "s12",
      "rule": "copy",
      "inputs": [
-      "step:s15"
+      "step:s11#1"
      ],
      "result": 1,
-     "reason": "write the carried 1 in the hundreds"
+     "reason": "write the carried 1 in the hundreds",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ]
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
-      "step:s16",
-      "step:s14",
-      "step:s8"
+      "step:s12",
+      "step:s11#0",
+      "step:s7#0"
      ],
      "result": 142,
      "reason": "read the sum off the chart: 142",

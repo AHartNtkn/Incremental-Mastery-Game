@@ -1,0 +1,35 @@
+{
+ "id": "anchor-fac.decide_stop=stop",
+ "family": "step:fac.decide_stop=stop",
+ "numbers": "written (the inputs of W-factors-test.ends_0_or_5 step s92)",
+ "params": {},
+ "givens": {
+  "in0": 10,
+  "in1": 11
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "stop",
+     "reason": "10 has reached the last partner, 11, or the tables are done: stop",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "fac.decide_stop=stop"
+}

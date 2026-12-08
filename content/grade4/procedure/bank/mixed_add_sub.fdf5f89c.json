@@ -11,7 +11,6 @@
   "d": 8,
   "story": [
    {
-    "text": "A baker has 3 2/8 cups of flour and buys 4 5/8 cups more.",
     "asks": [
      {
       "situation": "join",
@@ -25,7 +24,6 @@
     ]
    },
    {
-    "text": "The baker uses 2 4/8 cups. How many cups of flour are left?",
     "asks": [
      {
       "situation": "take_away",
@@ -296,7 +294,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s34",
+   "answer": "step:s32",
    "steps": [
     {
      "id": "s1",
@@ -543,8 +541,8 @@
          "step:s6",
          "step:s8"
         ],
-        "out": "step:s20",
-        "span": 10
+        "out": "step:s18",
+        "span": 8
        }
       }
      ]
@@ -579,54 +577,18 @@
     },
     {
      "id": "s14",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s13"
      ],
-     "result": "carry",
-     "reason": "13 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      3,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "13 is 10 or more: keep the 3 in the ones and carry 1 to the tens"
     },
     {
      "id": "s15",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the ones",
-     "after": [
-      "step:s14"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s16",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 13 goes to the tens as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s17",
      "rule": "add.fact",
      "inputs": [
       "step:s11#1",
@@ -642,11 +604,11 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s17",
-      "step:s16"
+      "step:s15",
+      "step:s14#1"
      ],
      "result": 6,
      "reason": "and the 1 carried into the tens: 5 + 1",
@@ -658,10 +620,10 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s18"
+      "step:s16"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the tens",
@@ -673,16 +635,16 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s15"
+      "step:s16",
+      "step:s14#0"
      ],
      "result": 63,
      "reason": "read the sum off the chart: 63",
      "after": [
-      "step:s19"
+      "step:s17"
      ],
      "aux": [
       {
@@ -692,7 +654,7 @@
      ]
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "pv.split",
      "inputs": [
       "step:s10"
@@ -707,10 +669,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s20",
+         "step:s18",
          "step:s10"
         ],
-        "out": "step:s25",
+        "out": "step:s23",
         "span": 5
        }
       },
@@ -721,11 +683,11 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s20",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s15",
-      "step:s21#0"
+      "step:s14#0",
+      "step:s19#0"
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
@@ -737,11 +699,11 @@
      ]
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s18",
-      "step:s21#1"
+      "step:s16",
+      "step:s19#1"
      ],
      "result": "no regroup",
      "reason": "6 is at least 2, so subtract the tens as they are",
@@ -759,16 +721,16 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "sub.fact",
      "inputs": [
-      "step:s18",
-      "step:s21#1"
+      "step:s16",
+      "step:s19#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 6 − 2",
      "after": [
-      "step:s23"
+      "step:s21"
      ],
      "aux": [
       {
@@ -776,21 +738,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s18",
-         "step:s21#1"
+         "step:s16",
+         "step:s19#1"
         ],
-        "out": "step:s24",
+        "out": "step:s22",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s24",
-      "step:s22"
+      "step:s22",
+      "step:s20"
      ],
      "result": 43,
      "reason": "read the difference off the chart: 43",
@@ -802,10 +764,10 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s25",
+      "step:s23",
       "given:d"
      ],
      "result": "make a whole",
@@ -818,23 +780,23 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s27",
+     "id": "s25",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s25",
+      "step:s23",
       "given:d"
      ],
      "result": 5,
      "reason": "how many 8s fit in 43? 5",
      "after": [
-      "step:s26"
+      "step:s24"
      ]
     },
     {
-     "id": "s28",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s27",
+      "step:s25",
       "given:d"
      ],
      "result": 40,
@@ -845,20 +807,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s27",
+         "step:s25",
          "given:d"
         ],
-        "out": "step:s28",
+        "out": "step:s26",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s29",
+     "id": "s27",
      "rule": "pv.split",
      "inputs": [
-      "step:s28"
+      "step:s26"
      ],
      "result": [
       0,
@@ -871,21 +833,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s25",
-         "step:s28"
+         "step:s23",
+         "step:s26"
         ],
-        "out": "step:s30",
+        "out": "step:s28",
         "span": 4
        }
       }
      ]
     },
     {
-     "id": "s30",
+     "id": "s28",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s22",
-      "step:s29#0"
+      "step:s20",
+      "step:s27#0"
      ],
      "result": 3,
      "reason": "3 and a 0 in the ones: bring the 3 down",
@@ -897,11 +859,11 @@
      ]
     },
     {
-     "id": "s31",
+     "id": "s29",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s24",
-      "step:s29#1"
+      "step:s22",
+      "step:s27#1"
      ],
      "result": "no regroup",
      "reason": "4 is at least 4, so subtract the tens as they are",
@@ -919,16 +881,16 @@
      ]
     },
     {
-     "id": "s32",
+     "id": "s30",
      "rule": "sub.self",
      "inputs": [
-      "step:s24",
-      "step:s29#1"
+      "step:s22",
+      "step:s27#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 4 − 4: nothing is left",
      "after": [
-      "step:s31"
+      "step:s29"
      ],
      "aux": [
       {
@@ -936,20 +898,20 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s24",
-         "step:s29#1"
+         "step:s22",
+         "step:s27#1"
         ],
-        "out": "step:s32",
+        "out": "step:s30",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s33",
+     "id": "s31",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s30",
+      "step:s28",
       "given:d"
      ],
      "result": [
@@ -964,11 +926,11 @@
      ]
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "ans.state",
      "inputs": [
-      "step:s27",
-      "step:s33"
+      "step:s25",
+      "step:s31"
      ],
      "result": [
       5,

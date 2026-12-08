@@ -4,9 +4,14 @@ Shared by the skill side (tools/split_anchor.py writes each atom's anchor) and t
 (tools/problems.py writes each problem of a skill that is one step): code only, it reads no file.
 """
 import json
+import pathlib
 import re
+import sys
 
 import teacher
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "procedure"))
+import construct  # noqa: E402
 
 P = teacher.P
 
@@ -30,13 +35,14 @@ SAY = {
     "logic.and_not": lambda v, r: f"the first is {'true' if v[0] else 'false'} and the second is {'true' if v[1] else 'false'}: {'both hold as asked' if r else 'not as asked'}",
     "dec.in_units": lambda v, r: f"{v[0]} is {r:,} {'tenths' if v[1] == 10 else 'hundredths'}",
     "add.digit_on": lambda v, r: f"{v[0]} and {v[1]} more: count on from {v[0]} to {r}",
-    "ang.read": lambda v, r: f"read the {v[1]} where the other ray crosses it: {r}",
+    "ang.read_inner": lambda v, r: f"the base ray points right: read the inner scale where the other ray crosses it: {r}",
+    "ang.read_outer": lambda v, r: f"the base ray points left: read the outer scale where the other ray crosses it: {r}",
     "dec.read_model": lambda v, r: f"{v[0]['shaded']} of the {v[0]['parts']} equal parts are shaded: {r[0]} {'tenths' if r[1] == 10 else 'hundredths'}",
     "eq.write_product": lambda v, r: f"{v[0]} groups of {v[1]} make {v[2]}: {r}",
     "eq.write_total": lambda v, r: f"{v[0]} groups of {v[1]}, and the total {v[2]} is unknown: {r}",
     "frac.whole_as": lambda v, r: f"one whole cut into {v[0]} equal parts is all {v[0]} of them: {v[0]}/{v[0]}",
     "logic.and": lambda v, r: f"both must hold: {'they do' if r else 'they do not both hold'}",
-    "unit.area": lambda v, r: f"the sides are in {v[0]['unit']}: the area is in {r}",
+    "unit.area": lambda v, r: f"the sides are in {v[0]['unit']}: the area is in square {r['square']}",
     "unit.perimeter": lambda v, r: f"the sides are in {v[0]['unit']}: the distance around is in {r}",
     "qty.groups_total": lambda v, r: f"{v[0]} of a size {v[1]}: the total is {v[0]} groups of {v[1]}",
     "qty.share": lambda v, r: f"{v[0]} cut into {v[1]} equal parts: one part times {v[1]} makes {v[0]}",
@@ -44,8 +50,7 @@ SAY = {
     "geo.rect_sides_from": lambda v, r: f"a rectangle {v[0]} by {v[1]} has two sides of {v[0]} and two of {v[1]}",
     "add.decide_carry": lambda v, r: f"the column adds to {v[0]}, which is 10 or more: carry",
     "add.decide_no_carry": lambda v, r: f"the column adds to {v[0]}, less than 10: no carry",
-    "ang.decide_inner": lambda v, r: f"the base ray points {v[0]}: read the scale that is 0 on that side, the inner one",
-    "ang.decide_outer": lambda v, r: f"the base ray points {v[0]}: read the scale that is 0 on that side, the outer one",
+    "add.carry": lambda v, r: f"the column adds to {v[0]}: keep the {r[0]} and carry {r[1]}",
     "card.decide_fits_high": lambda v, r: f"the card is {'equal to' if v[0] == '=' else 'less than'} the greatest number's digit in this place: it fits",
     "card.decide_fits_low": lambda v, r: f"the card is {'equal to' if v[0] == '=' else 'more than'} the least number's digit in this place: it fits",
     "card.decide_too_big": lambda v, r: "the card is more than the greatest number's digit in this place: too big",
@@ -210,5 +215,7 @@ def single_step(key, st, bank):
     else:
         step["reason"] = f"from {shown}, the result is {json.dumps(st['result'], ensure_ascii=False)}"
     step["inputs"] = [f"given:in{i}" for i in range(len(st["inputs"]))]
-    return {"id": f"anchor-{st['rule']}", "family": f"step:{st['rule']}", "numbers": f"written (the inputs of {qid} step {st['id']})",
+    # the step type the line gives names the anchor: a choice by the option it picks (P naming rule 3)
+    unit = (construct.line_units(st, P) or [st["rule"]])[0]
+    return {"id": f"anchor-{unit}", "family": f"step:{unit}", "numbers": f"written (the inputs of {qid} step {st['id']})",
             "params": {}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}

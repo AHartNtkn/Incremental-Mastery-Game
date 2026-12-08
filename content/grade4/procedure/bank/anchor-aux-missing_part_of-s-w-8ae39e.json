@@ -1,11 +1,11 @@
 {
  "id": "anchor-aux-missing_part_of-s-w-8ae39e",
  "family": "step:aux:missing_part_of:s,w",
- "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s14)",
+ "numbers": "sampled (the work of closest_left.fd7cf8e9 before step s12)",
  "params": {
   "inputs": [
    "given:s1#1",
-   "given:s13"
+   "given:s11"
   ],
   "rule": "sub.fact"
  },
@@ -21,7 +21,6 @@
   ],
   "story": [
    {
-    "text": "A puzzle has 750 pieces. 252 pieces are put in on the first day and 155 on the second. Which is closest to the number of pieces still to put in: 250, 300, 350 or 400?",
     "asks": [
      {
       "situation": "missing_part",
@@ -53,13 +52,14 @@
   "s4": 7,
   "s5": "no carry",
   "s6": 10,
-  "s7": "carry",
-  "s8": 0,
-  "s9": 1,
-  "s10": 3,
-  "s11": 4,
-  "s12": "no carry",
-  "s13": 407
+  "s7": [
+   0,
+   1
+  ],
+  "s8": 3,
+  "s9": 4,
+  "s10": "no carry",
+  "s11": 407
  },
  "traces": [
   {
@@ -185,7 +185,7 @@
      "rule": "pv.bring_down",
      "inputs": [
       "step:s4",
-      "given:s8"
+      "given:s7#0"
      ],
      "result": 4,
      "reason": "4 and a 0 in the tens: bring the 4 down",
@@ -201,7 +201,7 @@
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s1#2",
-      "given:s11"
+      "given:s9"
      ],
      "result": "no regroup",
      "reason": "7 is at least 4, so subtract the hundreds as they are",
@@ -223,7 +223,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s1#2",
-      "given:s11"
+      "given:s9"
      ],
      "result": 3,
      "reason": "subtract the hundreds digits: 7 − 4",

@@ -1,0 +1,35 @@
+{
+ "id": "anchor-div.decide_divide=zero in this place",
+ "family": "step:div.decide_divide=zero in this place",
+ "numbers": "written (the inputs of div_1digit.10b45cab step s2)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "zero in this place",
+     "reason": "2 is less than 8: no group of 8, write 0",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "div.decide_divide=zero in this place"
+}

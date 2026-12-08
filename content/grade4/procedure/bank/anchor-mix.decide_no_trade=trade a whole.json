@@ -1,0 +1,35 @@
+{
+ "id": "anchor-mix.decide_no_trade=trade a whole",
+ "family": "step:mix.decide_no_trade=trade a whole",
+ "numbers": "written (the inputs of mixed_sub.5e40d310 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "trade a whole",
+     "reason": "1 part is fewer than 3: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "mix.decide_no_trade=trade a whole"
+}

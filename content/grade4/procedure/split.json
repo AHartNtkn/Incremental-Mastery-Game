@@ -1,8 +1,13 @@
 {
  "atoms": {
-  "add.decide_carry": {
+  "add.carry": {
    "steps": [
-    "add.decide_carry"
+    "add.carry"
+   ]
+  },
+  "add.decide_carry=no carry": {
+   "steps": [
+    "add.decide_carry=no carry"
    ]
   },
   "add.digit_on": {
@@ -15,11 +20,6 @@
     "add.fact"
    ]
   },
-  "ang.decide_inner": {
-   "steps": [
-    "ang.decide_inner"
-   ]
-  },
   "ang.full_turn": {
    "steps": [
     "ang.full_turn"
@@ -30,9 +30,14 @@
     "ang.is_straight"
    ]
   },
-  "ang.read": {
+  "ang.read_inner": {
    "steps": [
-    "ang.read"
+    "ang.read_inner"
+   ]
+  },
+  "ang.read_outer": {
+   "steps": [
+    "ang.read_outer"
    ]
   },
   "ang.straight": {
@@ -140,6 +145,11 @@
     "aux:columns:b"
    ]
   },
+  "aux:columns:carry": {
+   "steps": [
+    "aux:columns:carry"
+   ]
+  },
   "aux:columns:carry,s_": {
    "steps": [
     "aux:columns:carry,s_"
@@ -158,11 +168,6 @@
   "aux:columns:db,top[k]": {
    "steps": [
     "aux:columns:db,top[k]"
-   ]
-  },
-  "aux:columns:s_": {
-   "steps": [
-    "aux:columns:s_"
    ]
   },
   "aux:columns:top[i]": {
@@ -450,11 +455,6 @@
     "aux:logic.and"
    ]
   },
-  "aux:logic.and_not": {
-   "steps": [
-    "aux:logic.and_not"
-   ]
-  },
   "aux:missing_part_of:s,w": {
    "steps": [
     "aux:missing_part_of:s,w"
@@ -518,11 +518,6 @@
   "aux:mul.square_fact": {
    "steps": [
     "aux:mul.square_fact"
-   ]
-  },
-  "aux:name.periods": {
-   "steps": [
-    "aux:name.periods"
    ]
   },
   "aux:name.read": {
@@ -615,6 +610,11 @@
     "aux:rel.join"
    ]
   },
+  "aux:rel.missing_part": {
+   "steps": [
+    "aux:rel.missing_part"
+   ]
+  },
   "aux:rel.perimeter": {
    "steps": [
     "aux:rel.perimeter"
@@ -638,6 +638,11 @@
   "aux:rel.square_perimeter": {
    "steps": [
     "aux:rel.square_perimeter"
+   ]
+  },
+  "aux:rel.square_side": {
+   "steps": [
+    "aux:rel.square_side"
    ]
   },
   "aux:rel.take_away": {
@@ -755,24 +760,39 @@
     "aux:unit.factor"
    ]
   },
-  "card.decide_binds": {
+  "card.decide_binds=no longer binds": {
    "steps": [
-    "card.decide_binds"
+    "card.decide_binds=no longer binds"
    ]
   },
-  "card.decide_fits_high": {
+  "card.decide_binds=still binds": {
    "steps": [
-    "card.decide_fits_high"
+    "card.decide_binds=still binds"
    ]
   },
-  "card.decide_fits_low": {
+  "card.decide_fits_high=it fits": {
    "steps": [
-    "card.decide_fits_low"
+    "card.decide_fits_high=it fits"
    ]
   },
-  "card.decide_places_free": {
+  "card.decide_fits_high=too big": {
    "steps": [
-    "card.decide_places_free"
+    "card.decide_fits_high=too big"
+   ]
+  },
+  "card.decide_fits_low=it fits": {
+   "steps": [
+    "card.decide_fits_low=it fits"
+   ]
+  },
+  "card.decide_fits_low=too small": {
+   "steps": [
+    "card.decide_fits_low=too small"
+   ]
+  },
+  "card.decide_places_free=no longer binds": {
+   "steps": [
+    "card.decide_places_free=no longer binds"
    ]
   },
   "card.largest_left": {
@@ -790,19 +810,34 @@
     "card.smallest_left"
    ]
   },
-  "cmp.decide_keep": {
+  "cmp.decide_keep=keep the one you have": {
    "steps": [
-    "cmp.decide_keep"
+    "cmp.decide_keep=keep the one you have"
    ]
   },
-  "cmp.decide_more_places": {
+  "cmp.decide_keep=take the new one": {
    "steps": [
-    "cmp.decide_more_places"
+    "cmp.decide_keep=take the new one"
    ]
   },
-  "cmp.decide_next_place": {
+  "cmp.decide_more_places=line up the places": {
    "steps": [
-    "cmp.decide_next_place"
+    "cmp.decide_more_places=line up the places"
+   ]
+  },
+  "cmp.decide_more_places=more places wins": {
+   "steps": [
+    "cmp.decide_more_places=more places wins"
+   ]
+  },
+  "cmp.decide_next_place=compare the next place": {
+   "steps": [
+    "cmp.decide_next_place=compare the next place"
+   ]
+  },
+  "cmp.decide_next_place=settled": {
+   "steps": [
+    "cmp.decide_next_place=settled"
    ]
   },
   "cmp.digits": {
@@ -815,9 +850,9 @@
     "cnt.choose"
    ]
   },
-  "cnt.decide_keep": {
+  "cnt.decide_keep=keep it": {
    "steps": [
-    "cnt.decide_keep"
+    "cnt.decide_keep=keep it"
    ]
   },
   "cnt.intervals": {
@@ -875,14 +910,24 @@
     "dec.write"
    ]
   },
-  "dist.decide_from_candidate": {
+  "dist.decide_from_candidate=take it from the number": {
    "steps": [
-    "dist.decide_from_candidate"
+    "dist.decide_from_candidate=take it from the number"
    ]
   },
-  "div.decide_divide": {
+  "dist.decide_from_candidate=take the number from it": {
    "steps": [
-    "div.decide_divide"
+    "dist.decide_from_candidate=take the number from it"
+   ]
+  },
+  "div.decide_divide=divide": {
+   "steps": [
+    "div.decide_divide=divide"
+   ]
+  },
+  "div.decide_divide=zero in this place": {
+   "steps": [
+    "div.decide_divide=zero in this place"
    ]
   },
   "div.fact": {
@@ -930,14 +975,24 @@
     "eq.write_total"
    ]
   },
-  "fac.decide_go_on": {
+  "fac.decide_go_on=go on": {
    "steps": [
-    "fac.decide_go_on"
+    "fac.decide_go_on=go on"
    ]
   },
-  "fac.decide_stop": {
+  "fac.decide_go_on=write the pair": {
    "steps": [
-    "fac.decide_stop"
+    "fac.decide_go_on=write the pair"
+   ]
+  },
+  "fac.decide_stop=stop": {
+   "steps": [
+    "fac.decide_stop=stop"
+   ]
+  },
+  "fac.decide_stop=try it": {
+   "steps": [
+    "fac.decide_stop=try it"
    ]
   },
   "fac.is_prime": {
@@ -970,24 +1025,54 @@
     "frac.cmp_like"
    ]
   },
-  "frac.decide_num_same": {
+  "frac.decide_num_same=already the same": {
    "steps": [
-    "frac.decide_num_same"
+    "frac.decide_num_same=already the same"
    ]
   },
-  "frac.decide_num_scale_first": {
+  "frac.decide_num_same=scale one fraction": {
    "steps": [
-    "frac.decide_num_scale_first"
+    "frac.decide_num_same=scale one fraction"
    ]
   },
-  "frac.decide_same": {
+  "frac.decide_num_same=use the product of the numerators": {
    "steps": [
-    "frac.decide_same"
+    "frac.decide_num_same=use the product of the numerators"
    ]
   },
-  "frac.decide_scale_first": {
+  "frac.decide_num_scale_first=scale the first": {
    "steps": [
-    "frac.decide_scale_first"
+    "frac.decide_num_scale_first=scale the first"
+   ]
+  },
+  "frac.decide_num_scale_first=scale the second": {
+   "steps": [
+    "frac.decide_num_scale_first=scale the second"
+   ]
+  },
+  "frac.decide_same=already the same": {
+   "steps": [
+    "frac.decide_same=already the same"
+   ]
+  },
+  "frac.decide_same=scale one fraction": {
+   "steps": [
+    "frac.decide_same=scale one fraction"
+   ]
+  },
+  "frac.decide_same=use the product of the denominators": {
+   "steps": [
+    "frac.decide_same=use the product of the denominators"
+   ]
+  },
+  "frac.decide_scale_first=scale the first": {
+   "steps": [
+    "frac.decide_scale_first=scale the first"
+   ]
+  },
+  "frac.decide_scale_first=scale the second": {
+   "steps": [
+    "frac.decide_scale_first=scale the second"
    ]
   },
   "frac.of_parts": {
@@ -1015,11 +1100,6 @@
     "frac.whole_as"
    ]
   },
-  "geo.is_square": {
-   "steps": [
-    "geo.is_square"
-   ]
-  },
   "geo.name_figure": {
    "steps": [
     "geo.name_figure"
@@ -1040,9 +1120,14 @@
     "geo.side_count"
    ]
   },
-  "ins.decide_here": {
+  "ins.decide_here=go lower": {
    "steps": [
-    "ins.decide_here"
+    "ins.decide_here=go lower"
+   ]
+  },
+  "ins.decide_here=place it here": {
+   "steps": [
+    "ins.decide_here=place it here"
    ]
   },
   "logic.and": {
@@ -1050,24 +1135,34 @@
     "logic.and"
    ]
   },
-  "logic.and_not": {
+  "mix.decide_keep=keep the fraction": {
    "steps": [
-    "logic.and_not"
+    "mix.decide_keep=keep the fraction"
    ]
   },
-  "mix.decide_keep": {
+  "mix.decide_keep=make a whole": {
    "steps": [
-    "mix.decide_keep"
+    "mix.decide_keep=make a whole"
    ]
   },
-  "mix.decide_no_trade": {
+  "mix.decide_no_trade=subtract as is": {
    "steps": [
-    "mix.decide_no_trade"
+    "mix.decide_no_trade=subtract as is"
    ]
   },
-  "mix.decide_wholes_differ": {
+  "mix.decide_no_trade=trade a whole": {
    "steps": [
-    "mix.decide_wholes_differ"
+    "mix.decide_no_trade=trade a whole"
+   ]
+  },
+  "mix.decide_wholes_differ=compare the fractions": {
+   "steps": [
+    "mix.decide_wholes_differ=compare the fractions"
+   ]
+  },
+  "mix.decide_wholes_differ=the wholes settle it": {
+   "steps": [
+    "mix.decide_wholes_differ=the wholes settle it"
    ]
   },
   "mul.double": {
@@ -1115,9 +1210,14 @@
     "ord.by_places"
    ]
   },
-  "ord.decide_next_place": {
+  "ord.decide_next_place=compare the next place": {
    "steps": [
-    "ord.decide_next_place"
+    "ord.decide_next_place=compare the next place"
+   ]
+  },
+  "ord.decide_next_place=settled": {
+   "steps": [
+    "ord.decide_next_place=settled"
    ]
   },
   "ord.next": {
@@ -1160,9 +1260,14 @@
     "pv.count_places"
    ]
   },
-  "pv.decide_no_term": {
+  "pv.decide_no_term=no term": {
    "steps": [
-    "pv.decide_no_term"
+    "pv.decide_no_term=no term"
+   ]
+  },
+  "pv.decide_no_term=write a term": {
+   "steps": [
+    "pv.decide_no_term=write a term"
    ]
   },
   "pv.div10": {
@@ -1178,11 +1283,6 @@
   "pv.hundredths_as_tenths": {
    "steps": [
     "pv.hundredths_as_tenths"
-   ]
-  },
-  "pv.ones": {
-   "steps": [
-    "pv.ones"
    ]
   },
   "pv.place_of": {
@@ -1340,29 +1440,54 @@
     "rel.times_as_many"
    ]
   },
-  "rem.decide_drop": {
+  "rem.decide_drop=drop what is left": {
    "steps": [
-    "rem.decide_drop"
+    "rem.decide_drop=drop what is left"
    ]
   },
-  "rnd.decide_down": {
+  "rem.decide_drop=one more for what is left": {
    "steps": [
-    "rnd.decide_down"
+    "rem.decide_drop=one more for what is left"
    ]
   },
-  "rnd.decide_down_half": {
+  "rnd.decide_down=round down": {
    "steps": [
-    "rnd.decide_down_half"
+    "rnd.decide_down=round down"
    ]
   },
-  "sub.decide_lend_here": {
+  "rnd.decide_down=round up": {
    "steps": [
-    "sub.decide_lend_here"
+    "rnd.decide_down=round up"
    ]
   },
-  "sub.decide_no_regroup": {
+  "rnd.decide_down_half=round down": {
    "steps": [
-    "sub.decide_no_regroup"
+    "rnd.decide_down_half=round down"
+   ]
+  },
+  "rnd.decide_down_half=round up": {
+   "steps": [
+    "rnd.decide_down_half=round up"
+   ]
+  },
+  "sub.decide_lend_here=look further left": {
+   "steps": [
+    "sub.decide_lend_here=look further left"
+   ]
+  },
+  "sub.decide_lend_here=take one here": {
+   "steps": [
+    "sub.decide_lend_here=take one here"
+   ]
+  },
+  "sub.decide_no_regroup=no regroup": {
+   "steps": [
+    "sub.decide_no_regroup=no regroup"
+   ]
+  },
+  "sub.decide_no_regroup=regroup": {
+   "steps": [
+    "sub.decide_no_regroup=regroup"
    ]
   },
   "sub.fact": {

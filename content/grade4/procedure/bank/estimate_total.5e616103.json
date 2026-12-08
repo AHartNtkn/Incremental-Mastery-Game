@@ -10,14 +10,19 @@
   "unit": 100,
   "story": [
    {
-    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
     "asks": [
      {
       "situation": "join",
       "q": [
-       600,
-       400,
-       700
+       {
+        "found": true
+       },
+       {
+        "found": true
+       },
+       {
+        "found": true
+       }
       ]
      }
     ]
@@ -27,7 +32,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s34",
+   "answer": "step:s32",
    "steps": [
     {
      "id": "s1",
@@ -464,67 +469,37 @@
     },
     {
      "id": "s30",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s29"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s31",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s29"
+      "step:s30#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s30"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s32",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s33",
-     "rule": "copy",
-     "inputs": [
-      "step:s32"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s34",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
       "step:s31",
+      "step:s30#0",
       "step:s27",
       "step:s26"
      ],
@@ -541,7 +516,7 @@
   },
   {
    "method": "taught: rounding 715 by find the halfway number",
-   "answer": "step:s45",
+   "answer": "step:s43",
    "steps": [
     {
      "id": "s1",
@@ -1167,67 +1142,37 @@
     },
     {
      "id": "s41",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s40"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s42",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s40"
+      "step:s41#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s41"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s43",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s40"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s44",
-     "rule": "copy",
-     "inputs": [
-      "step:s43"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s45",
      "rule": "pv.compose",
      "inputs": [
-      "step:s44",
       "step:s42",
+      "step:s41#0",
       "step:s38",
       "step:s37"
      ],
@@ -1244,7 +1189,7 @@
   },
   {
    "method": "taught: rounding 352 by find the halfway number",
-   "answer": "step:s52",
+   "answer": "step:s50",
    "steps": [
     {
      "id": "s1",
@@ -1990,67 +1935,37 @@
     },
     {
      "id": "s48",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s47"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s49",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s47"
+      "step:s48#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s48"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s50",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s47"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s51",
-     "rule": "copy",
-     "inputs": [
-      "step:s50"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s52",
      "rule": "pv.compose",
      "inputs": [
-      "step:s51",
       "step:s49",
+      "step:s48#0",
       "step:s45",
       "step:s44"
      ],
@@ -2067,7 +1982,7 @@
   },
   {
    "method": "taught: rounding 352 by find the halfway number, rounding 715 by find the halfway number",
-   "answer": "step:s63",
+   "answer": "step:s61",
    "steps": [
     {
      "id": "s1",
@@ -3002,67 +2917,37 @@
     },
     {
      "id": "s59",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s58"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s60",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s58"
+      "step:s59#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s59"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s61",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s58"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s62",
-     "rule": "copy",
-     "inputs": [
-      "step:s61"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s63",
      "rule": "pv.compose",
      "inputs": [
-      "step:s62",
       "step:s60",
+      "step:s59#0",
       "step:s56",
       "step:s55"
      ],
@@ -3079,7 +2964,7 @@
   },
   {
    "method": "taught: rounding 648 by find the halfway number",
-   "answer": "step:s45",
+   "answer": "step:s43",
    "steps": [
     {
      "id": "s1",
@@ -3705,67 +3590,37 @@
     },
     {
      "id": "s41",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s40"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s42",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s40"
+      "step:s41#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s41"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s43",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s40"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s44",
-     "rule": "copy",
-     "inputs": [
-      "step:s43"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s45",
      "rule": "pv.compose",
      "inputs": [
-      "step:s44",
       "step:s42",
+      "step:s41#0",
       "step:s38",
       "step:s37"
      ],
@@ -3782,7 +3637,7 @@
   },
   {
    "method": "taught: rounding 648 by find the halfway number, rounding 715 by find the halfway number",
-   "answer": "step:s56",
+   "answer": "step:s54",
    "steps": [
     {
      "id": "s1",
@@ -4597,67 +4452,37 @@
     },
     {
      "id": "s52",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s51"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s53",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s51"
+      "step:s52#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s52"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s54",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s51"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s55",
-     "rule": "copy",
-     "inputs": [
-      "step:s54"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s56",
      "rule": "pv.compose",
      "inputs": [
-      "step:s55",
       "step:s53",
+      "step:s52#0",
       "step:s49",
       "step:s48"
      ],
@@ -4674,7 +4499,7 @@
   },
   {
    "method": "taught: rounding 648 by find the halfway number, rounding 352 by find the halfway number",
-   "answer": "step:s63",
+   "answer": "step:s61",
    "steps": [
     {
      "id": "s1",
@@ -5609,67 +5434,37 @@
     },
     {
      "id": "s59",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s58"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s60",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s58"
+      "step:s59#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s59"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s61",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s58"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s62",
-     "rule": "copy",
-     "inputs": [
-      "step:s61"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s63",
      "rule": "pv.compose",
      "inputs": [
-      "step:s62",
       "step:s60",
+      "step:s59#0",
       "step:s56",
       "step:s55"
      ],
@@ -5686,7 +5481,7 @@
   },
   {
    "method": "taught: rounding 648 by find the halfway number, rounding 352 by find the halfway number, rounding 715 by find the halfway number",
-   "answer": "step:s74",
+   "answer": "step:s72",
    "steps": [
     {
      "id": "s1",
@@ -6810,67 +6605,37 @@
     },
     {
      "id": "s70",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s69"
      ],
-     "result": "carry",
-     "reason": "17 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      7,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "17 is 10 or more: keep the 7 in the hundreds and carry 1 to the thousands"
     },
     {
      "id": "s71",
-     "rule": "pv.ones",
+     "rule": "copy",
      "inputs": [
-      "step:s69"
+      "step:s70#1"
      ],
-     "result": 7,
-     "reason": "keep the 7 in the hundreds",
-     "after": [
-      "step:s70"
-     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands",
      "aux": [
       {
-       "key": "columns:s_",
-       "op": "pv.ones"
+       "key": "columns:carry",
+       "op": "copy"
       }
      ]
     },
     {
      "id": "s72",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s69"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 17 goes to the thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s73",
-     "rule": "copy",
-     "inputs": [
-      "step:s72"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s74",
      "rule": "pv.compose",
      "inputs": [
-      "step:s73",
       "step:s71",
+      "step:s70#0",
       "step:s67",
       "step:s66"
      ],

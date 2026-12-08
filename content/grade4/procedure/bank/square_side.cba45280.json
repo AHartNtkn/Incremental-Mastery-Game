@@ -5,13 +5,14 @@
   "P": 120,
   "story": [
    {
-    "text": "A square is 120 units around. How many units long is each side?",
     "asks": [
      {
       "situation": "square_side",
       "q": [
        120,
-       4
+       {
+        "found": true
+       }
       ]
      }
     ]
@@ -45,7 +46,12 @@
       120,
       4
      ],
-     "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor"
+     "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor",
+     "aux": [
+      {
+       "op": "rel.square_side"
+      }
+     ]
     },
     {
      "id": "s3",

@@ -7,7 +7,6 @@
   "size": 4,
   "story": [
    {
-    "text": "One box has 16 pins and another has 17 pins.",
     "asks": [
      {
       "situation": "join",
@@ -19,12 +18,13 @@
     ]
    },
    {
-    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
     "asks": [
      {
       "situation": "how_many_groups",
       "q": [
-       33,
+       {
+        "found": true
+       },
        4
       ],
       "leftover": "drop"
@@ -36,7 +36,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s22",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -75,8 +75,8 @@
          "step:s1#1",
          "step:s1#2"
         ],
-        "out": "step:s11",
-        "span": 10
+        "out": "step:s9",
+        "span": 8
        }
       }
      ]
@@ -111,54 +111,18 @@
     },
     {
      "id": "s5",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s4"
      ],
-     "result": "carry",
-     "reason": "13 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      3,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "13 is 10 or more: keep the 3 in the ones and carry 1 to the tens"
     },
     {
      "id": "s6",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the ones",
-     "after": [
-      "step:s5"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 13 goes to the tens as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s8",
      "rule": "add.fact",
      "inputs": [
       "step:s2#1",
@@ -174,11 +138,11 @@
      ]
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "add.fact",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s6",
+      "step:s5#1"
      ],
      "result": 3,
      "reason": "and the 1 carried into the tens: 2 + 1",
@@ -190,10 +154,10 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s9"
+      "step:s7"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the tens",
@@ -205,16 +169,16 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "pv.compose",
      "inputs": [
-      "step:s9",
-      "step:s6"
+      "step:s7",
+      "step:s5#0"
      ],
      "result": 33,
      "reason": "read the sum off the chart: 33",
      "after": [
-      "step:s10"
+      "step:s8"
      ],
      "aux": [
       {
@@ -224,12 +188,12 @@
      ]
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "rel.how_many_groups",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s11"
+      "step:s9"
      ],
      "result": [
       "÷",
@@ -244,21 +208,21 @@
      ]
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s12#1",
-      "step:s12#2"
+      "step:s10#1",
+      "step:s10#2"
      ],
      "result": 8,
      "reason": "how many 4s fit in 33? 8"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "mul.fact",
      "inputs": [
-      "step:s13",
-      "step:s12#2"
+      "step:s11",
+      "step:s10#2"
      ],
      "result": 32,
      "reason": "8 groups of 4 use up 32",
@@ -268,20 +232,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s13",
-         "step:s12#2"
+         "step:s11",
+         "step:s10#2"
         ],
-        "out": "step:s14",
+        "out": "step:s12",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "pv.split",
      "inputs": [
-      "step:s12#1"
+      "step:s10#1"
      ],
      "result": [
       3,
@@ -294,10 +258,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s12#1",
-         "step:s14"
+         "step:s10#1",
+         "step:s12"
         ],
-        "out": "step:s18",
+        "out": "step:s16",
         "span": 6
        }
       },
@@ -308,10 +272,10 @@
      ]
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": [
       2,
@@ -326,11 +290,11 @@
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s15#0",
-      "step:s16#0"
+      "step:s13#0",
+      "step:s14#0"
      ],
      "result": "no regroup",
      "reason": "3 is at least 2, so subtract the ones as they are",
@@ -348,16 +312,16 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s16",
      "rule": "sub.fact",
      "inputs": [
-      "step:s15#0",
-      "step:s16#0"
+      "step:s13#0",
+      "step:s14#0"
      ],
      "result": 1,
      "reason": "subtract the ones digits: 3 − 2",
      "after": [
-      "step:s17"
+      "step:s15"
      ],
      "aux": [
       {
@@ -365,21 +329,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s15#0",
-         "step:s16#0"
+         "step:s13#0",
+         "step:s14#0"
         ],
-        "out": "step:s18",
+        "out": "step:s16",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s15#1",
-      "step:s16#1"
+      "step:s13#1",
+      "step:s14#1"
      ],
      "result": "no regroup",
      "reason": "3 is at least 3, so subtract the tens as they are",
@@ -397,16 +361,16 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "sub.self",
      "inputs": [
-      "step:s15#1",
-      "step:s16#1"
+      "step:s13#1",
+      "step:s14#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
-      "step:s19"
+      "step:s17"
      ],
      "aux": [
       {
@@ -414,21 +378,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s15#1",
-         "step:s16#1"
+         "step:s13#1",
+         "step:s14#1"
         ],
-        "out": "step:s20",
+        "out": "step:s18",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "rem.decide_drop",
      "inputs": [
       "given:story#1",
-      "step:s18"
+      "step:s16"
      ],
      "result": "drop what is left",
      "reason": "the 1 left over cannot fill another, and only full ones count",
@@ -445,15 +409,15 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
-      "step:s13"
+      "step:s11"
      ],
      "result": 8,
      "reason": "write the answer",
      "after": [
-      "step:s21"
+      "step:s19"
      ],
      "aux": [
       {

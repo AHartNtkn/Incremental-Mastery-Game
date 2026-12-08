@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s21",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
@@ -254,58 +254,22 @@
     },
     {
      "id": "s16",
-     "rule": "add.decide_carry",
+     "rule": "add.carry",
      "inputs": [
       "step:s15"
      ],
-     "result": "carry",
-     "reason": "11 is 10 or more: carry to the ten-thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
+     "result": [
+      1,
+      1
      ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "11 is 10 or more: keep the 1 in the thousands and carry 1 to the ten-thousands"
     },
     {
      "id": "s17",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": 1,
-     "reason": "keep the 1 in the thousands",
-     "after": [
-      "step:s16"
-     ],
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.ones"
-      }
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "pv.tens_count",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 11 goes to the ten-thousands as 1",
-     "aux": [
-      {
-       "key": "columns:s_",
-       "op": "pv.tens_count"
-      }
-     ]
-    },
-    {
-     "id": "s19",
      "rule": "add.fact",
      "inputs": [
       "step:s8#4",
-      "step:s18"
+      "step:s16#1"
      ],
      "result": 3,
      "reason": "and the 1 carried into the ten-thousands: 2 + 1",
@@ -317,10 +281,10 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s19"
+      "step:s17"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the ten-thousands",
@@ -332,11 +296,11 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
       "step:s17",
+      "step:s16#0",
       "step:s13",
       "step:s12",
       "step:s11"
@@ -344,7 +308,7 @@
      "result": 31920,
      "reason": "read the sum off the chart: 31920",
      "after": [
-      "step:s20"
+      "step:s18"
      ],
      "aux": [
       {

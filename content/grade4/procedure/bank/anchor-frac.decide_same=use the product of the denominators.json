@@ -1,0 +1,36 @@
+{
+ "id": "anchor-frac.decide_same=use the product of the denominators",
+ "family": "step:frac.decide_same=use the product of the denominators",
+ "numbers": "written (the inputs of frac_compare_test.dd676b7c step s1)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 2 is a multiple of the other: use 5 × 2",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_same=use the product of the denominators"
+}

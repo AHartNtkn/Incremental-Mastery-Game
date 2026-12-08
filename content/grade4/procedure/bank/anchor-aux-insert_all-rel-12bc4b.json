@@ -1,59 +1,143 @@
 {
  "id": "anchor-aux-insert_all-rel-12bc4b",
  "family": "step:aux:insert_all:rel",
- "numbers": "sampled (the work of order_whole.407ead79 before step s21)",
+ "numbers": "sampled (the work of order_lengths.c150836f before step s68)",
  "params": {
   "inputs": [
-   "given:s19"
+   "given:s66"
   ],
   "rule": "ins.decide_here"
  },
  "givens": {
-  "a": 508412,
-  "b": 580142,
-  "c": 508142,
-  "d": 581024,
-  "s1": [
-   2,
-   4,
-   1,
-   0,
+  "qs": [
+   120,
+   3,
    8,
-   5
+   100
   ],
-  "s2": 6,
-  "s3": [
+  "units": [
+   "in",
+   "yd",
+   "ft",
+   "in"
+  ],
+  "small": "in",
+  "mid": "ft",
+  "s1": 3,
+  "s2": [
+   "×",
+   3,
+   3
+  ],
+  "s3": 9,
+  "s4": 12,
+  "s5": [
+   "×",
+   9,
+   12
+  ],
+  "s6": [
    2,
-   1,
-   4,
+   1
+  ],
+  "s7": 9,
+  "s8": 90,
+  "s9": 18,
+  "s10": [
+   0,
+   9
+  ],
+  "s11": [
+   8,
+   1
+  ],
+  "s12": 8,
+  "s13": 10,
+  "s14": [
+   0,
+   1
+  ],
+  "s15": 1,
+  "s16": 108,
+  "s17": [
+   "×",
+   8,
+   12
+  ],
+  "s18": [
+   2,
+   1
+  ],
+  "s19": 8,
+  "s20": 80,
+  "s21": 16,
+  "s22": [
+   0,
+   8
+  ],
+  "s23": [
+   6,
+   1
+  ],
+  "s24": 6,
+  "s25": 9,
+  "s26": "no carry",
+  "s27": 96,
+  "s28": [
    8,
    0,
-   5
+   1
   ],
-  "s4": 6,
-  "s5": "=",
-  "s6": "line up the places",
-  "s7": "=",
-  "s8": "compare the next place",
-  "s9": ">",
-  "s10": "settled",
-  "s11": "place it here",
-  "s12": 1,
-  "s13": [
-   2,
-   4,
-   1,
-   8,
+  "s29": 3,
+  "s30": [
    0,
-   5
+   2,
+   1
   ],
-  "s14": 6,
-  "s15": "=",
-  "s16": "line up the places",
-  "s17": "=",
-  "s18": "compare the next place",
-  "s19": "<",
-  "s20": "settled"
+  "s31": 3,
+  "s32": "=",
+  "s33": "line up the places",
+  "s34": "=",
+  "s35": "compare the next place",
+  "s36": "<",
+  "s37": "settled",
+  "s38": "go lower",
+  "s39": 0,
+  "s40": [
+   6,
+   9
+  ],
+  "s41": 2,
+  "s42": "<",
+  "s43": "more places wins",
+  "s44": "go lower",
+  "s45": "<",
+  "s46": "more places wins",
+  "s47": "go lower",
+  "s48": 0,
+  "s49": [
+   0,
+   0,
+   1
+  ],
+  "s50": 3,
+  "s51": "=",
+  "s52": "line up the places",
+  "s53": "=",
+  "s54": "compare the next place",
+  "s55": "<",
+  "s56": "settled",
+  "s57": "go lower",
+  "s58": "=",
+  "s59": "line up the places",
+  "s60": "=",
+  "s61": "compare the next place",
+  "s62": "=",
+  "s63": "compare the next place",
+  "s64": "<",
+  "s65": "go lower",
+  "s66": ">",
+  "s67": "more places wins"
  },
  "traces": [
   {
@@ -64,10 +148,10 @@
      "id": "s1",
      "rule": "ins.decide_here",
      "inputs": [
-      "given:s19"
+      "given:s66"
      ],
-     "result": "go lower",
-     "reason": "508,142 is less than 580,142: look lower",
+     "result": "place it here",
+     "reason": "100 inches is greater than 96 inches: it goes just after it",
      "kind": "decision",
      "options": [
       "go lower",

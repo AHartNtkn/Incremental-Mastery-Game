@@ -14,7 +14,13 @@
    10,
    1
   ],
-  "words": "four thousand, two hundred ninety-three"
+  "words": [
+   "four",
+   "thousand",
+   "two",
+   "hundred",
+   "ninety-three"
+  ]
  },
  "traces": [
   {
@@ -132,15 +138,16 @@
       "given:words"
      ],
      "result": [
-      "four",
-      "two hundred ninety-three"
+      [
+       "four"
+      ],
+      [
+       "two",
+       "hundred",
+       "ninety-three"
+      ]
      ],
-     "reason": "split the name at the word “thousand”",
-     "aux": [
-      {
-       "op": "name.periods"
-      }
-     ]
+     "reason": "split the name's words at “thousand”"
     },
     {
      "id": "s7",

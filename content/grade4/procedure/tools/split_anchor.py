@@ -122,13 +122,16 @@ def main():
                 return (passing(b, steps, k, s), -uses[op], s["rule"] != op, not again)
             a = first_separated(sorted(occ, key=score), lambda o: where_step(o[0], o[1], o[2], rule), rule)
         else:
-            st = next((s for s in steps if s["rule"] == rule), None)
+            # a step is matched by the step type its line gives (construct.line_units): a choice by the option it
+            # picks (P naming rule 3)
+            own = lambda s: (construct.line_units(s, P) or [None])[0]
+            st = next((s for s in steps if own(s) == rule), None)
             assert st, (atom, row, rule, [s["rule"] for s in steps])
             # the step where the row's problem makes it first, then every other stored application of it in the
             # bank's order, each posed alone with its own inputs
             occ = [((qid, method), st)] + [((b["id"], t["method"]), x) for b in bank if not b.get("written_anchor")
                                            for t in b.get("traces") or [] for x in t["steps"]
-                                           if x["rule"] == rule and x is not st]
+                                           if own(x) == rule and x is not st]
             a = first_separated(occ, lambda o: single_step(o[0], o[1], bank), atom)
         a["written_anchor"] = atom
         return a

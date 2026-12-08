@@ -1,0 +1,35 @@
+{
+ "id": "anchor-frac.decide_num_scale_first=scale the second",
+ "family": "step:frac.decide_num_scale_first=scale the second",
+ "numbers": "written (the inputs of frac_compare_test.3493f6ed step s2)",
+ "params": {},
+ "givens": {
+  "in0": 4,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_scale_first",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale the second",
+     "reason": "4 is a multiple of 2: the second fraction has fewer parts, scale it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction has fewer parts"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_num_scale_first=scale the second"
+}

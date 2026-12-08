@@ -1,57 +1,41 @@
 {
  "id": "anchor-aux-ans.state-541ddd",
  "family": "step:aux:ans.state",
- "numbers": "sampled (the work of forms_compare.5810657a before step s26)",
+ "numbers": "sampled (the work of rect_area_units.45ca188d before step s4)",
  "params": {
   "inputs": [
-   "given:s10",
-   "given:s13",
-   "given:s8#0"
+   "given:s2",
+   "given:s3"
   ],
   "rule": "ans.state"
  },
  "givens": {
-  "a": 6047,
-  "b": 6074,
+  "l": 7,
+  "w": 4,
+  "unit": "centimeters",
+  "story": [
+   {
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       7,
+       4
+      ]
+     }
+    ],
+    "unit": "centimeters"
+   }
+  ],
   "s1": [
+   "×",
    7,
-   4,
-   0,
-   6
+   4
   ],
-  "s2": "write a term",
-  "s3": 6000,
-  "s4": "no term",
-  "s5": "write a term",
-  "s6": 40,
-  "s7": "write a term",
-  "s8": [
-   4,
-   7,
-   0,
-   6
-  ],
-  "s9": "write a term",
-  "s10": 6000,
-  "s11": "no term",
-  "s12": "write a term",
-  "s13": 70,
-  "s14": "write a term",
-  "s15": 4,
-  "s16": 4,
-  "s17": "=",
-  "s18": "line up the places",
-  "s19": "=",
-  "s20": "compare the next place",
-  "s21": "=",
-  "s22": "compare the next place",
-  "s23": "<",
-  "s24": "settled",
-  "s25": [
-   6000,
-   40,
-   7
-  ]
+  "s2": 28,
+  "s3": {
+   "square": "centimeters"
+  }
  },
  "traces": [
   {
@@ -62,16 +46,16 @@
      "id": "s1",
      "rule": "ans.state",
      "inputs": [
-      "given:s10",
-      "given:s13",
-      "given:s8#0"
+      "given:s2",
+      "given:s3"
      ],
      "result": [
-      6000,
-      70,
-      4
+      28,
+      {
+       "square": "centimeters"
+      }
      ],
-     "reason": "the second number in expanded form, in its answer box",
+     "reason": "the area and its unit",
      "aux": [
       {
        "op": "ans.state"

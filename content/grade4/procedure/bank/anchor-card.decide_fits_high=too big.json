@@ -1,0 +1,33 @@
+{
+ "id": "anchor-card.decide_fits_high=too big",
+ "family": "step:card.decide_fits_high=too big",
+ "numbers": "written (the inputs of round_cards.d1981499 step s19)",
+ "params": {},
+ "givens": {
+  "in0": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "too big",
+     "reason": "the card is more than the greatest number's digit in this place: too big",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "card.decide_fits_high=too big"
+}
