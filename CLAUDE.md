@@ -27,7 +27,7 @@
 
 **Briefing another thread.** A thread is briefed from the repository, naming the accepted paragraphs that govern its task. When it reports, its result is checked against them before it counts as done.
 
-## Philosophy: quality standards
+## Quality standards
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
 
@@ -35,7 +35,7 @@
 
 **Would you be proud of it?** This is the last step for everything. When you think something is done, before handing it over, look at the whole of it and ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
-## Philosophy: how decisions are made
+## How decisions are made
 
 **Goals come from the project lead. Designs are worked out.** The project lead says what the game is for. Everything within those goals is a question with a right answer, and it's ours to work out. We don't settle it by taste, by convention, or by asking the project lead to choose. Once something is worked out, we act on it without waiting for approval.
 
@@ -53,7 +53,7 @@
 
 **What exists isn't evidence.** Existing code and content don't show what the design is. They are checked against the design and fixed wherever the two differ.
 
-## Philosophy: how the work is done
+## How the work is done
 
 **Make the right thing easy and the wrong thing hard.** The best way to do that is usually a tool that produces the right result. A check that only rejects wrong work is a last resort.
 

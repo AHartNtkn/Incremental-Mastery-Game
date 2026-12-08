@@ -1,6 +1,6 @@
 # Procedure P: identifying the skills and building a subject's items
 
-## Philosophy: how skills are found
+## How skills are found
 
 **What the search must produce.** Every skill a learner must master to reach the subject's goal, each one something a learner can get wrong while doing everything else in the problem right, with nothing left out and nothing taken as already known. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
@@ -26,7 +26,7 @@
 
 - *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
 
-## Philosophy: a skill's problems
+## A skill's problems
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 

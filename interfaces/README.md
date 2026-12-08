@@ -1,6 +1,6 @@
 # Teaching interfaces
 
-## Philosophy: interfaces
+## Interfaces
 
 **The interfaces.** Every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
 

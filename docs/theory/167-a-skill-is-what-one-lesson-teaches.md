@@ -119,7 +119,7 @@ The game's own rules fix the unit, independently of any outside list.
 
 Each item gives the current wording that changes and its replacement. Text not quoted stays as it is.
 
-**1. "What the search must produce"** (philosophy). Current first sentence: "Every skill a learner must
+**1. "What the search must produce"**. Current first sentence: "Every skill a learner must
 master to reach the subject's goal, each one something a learner can get wrong while doing everything
 else in the problem right, with nothing left out and nothing taken as already known." Proposed:
 
@@ -127,7 +127,7 @@ else in the problem right, with nothing left out and nothing taken as already kn
 > as already known. A skill is one new thing a learner learns as a whole in one lesson, on top of skills
 > already mastered.
 
-**2. "Find skills by solving problems"** (philosophy). Current last three sentences: "Every step is a
+**2. "Find skills by solving problems"**. Current last three sentences: "Every step is a
 candidate skill. A step is its own skill when some problem needs it at a point where the learner has
 already learned everything else that problem uses. Two steps are one skill only when no problem could
 ever need one without the other." Proposed:
@@ -137,7 +137,7 @@ ever need one without the other." Proposed:
 > step whose result only steers its method, such as deciding whether to carry or which digits to take
 > next, is part of that method's skill.
 
-**3. "Sources are evidence, nothing more"** (philosophy). Current last two sentences: "Most skills have
+**3. "Sources are evidence, nothing more"**. Current last two sentences: "Most skills have
 no name and no problem of their own in any source: they are the steps, choices and combinations that
 named problems silently bundle. So a correct breakdown comes out far finer than any table of contents,
 and a breakdown about the size of one has missed most of the skills." Proposed:
@@ -147,7 +147,7 @@ and a breakdown about the size of one has missed most of the skills." Proposed:
 > textbook's headings, but each skill is still a whole thing learned in one lesson, never one line of a
 > method.
 
-**4. "The graph"** (philosophy). Current first sentence: "A skill is anything a learner can get wrong on
+**4. "The graph"**. Current first sentence: "A skill is anything a learner can get wrong on
 its own: an operation, recognising that a move applies, choosing between moves, or doing several skills
 together." Proposed:
 
@@ -155,7 +155,7 @@ together." Proposed:
 > example doesn't teach, recognising when a method applies, choosing between methods, or doing several
 > skills together where that needs something beyond them.
 
-**5. "Where the graph starts"** (philosophy). Current: "Anything in the base is never taught or checked,
+**5. "Where the graph starts"**. Current: "Anything in the base is never taught or checked,
 so it is kept as small as possible: a step belongs there only if no player the subject is meant for could
 plausibly fail it." Proposed:
 

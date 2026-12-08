@@ -1,6 +1,6 @@
 # The game's design
 
-## Philosophy: mastery learning
+## Mastery learning
 
 **What it is.** To master a skill, the learner has to do every kind of problem in it correctly and without help. The standard is set in advance. Learners take different amounts of time to reach it, but the standard is the same for all of them. Nothing is taught on top of something not yet mastered. A problem is never posed before the player has learned every skill it needs. A learner's frontier is the skills they haven't learned yet whose prerequisite skills they have all mastered. New lessons come only from there. A skill is learned when its lesson is passed. After the worked example and practice, the player solves two scored problems correctly without help, and a third decides if those two split. Two wrong scored problems, or three wrong answers in all, end the lesson for the day. A skill is mastered once the player solves one of its problems correctly, without help, and rated Good or Easy for time. This counts only in a review on a later day, or in a lesson where they skipped the worked example and practice. A failed review takes mastery away until their next review rated Good or Easy. Each lesson adds exactly one new skill on top of skills already mastered.
 
@@ -10,7 +10,7 @@
 - *The game estimates how well the player remembers each skill*, and uses those estimates to choose each day's reviews.
 - *Lessons have limits.* A retry gives a new problem, not the same one. After a set number of failed tries the lesson ends, and the player has to wait before taking it again. A failed lesson earns no inspiration.
 
-## Philosophy: the game loop
+## The game loop
 
 - *The game is built around the learning.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
@@ -20,7 +20,7 @@
 
 **Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster work and well-remembered skills earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
 
-## Philosophy: the economy
+## The economy
 
 **Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player has learned, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Their rate grows with how fast the player is learning, so a player who studies 15 minutes a day and one who studies for hours have about the same coins by the time they master the subject. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player remembers their skills multiplies what coin upgrades produce, and some coin upgrades can't be bought until the player has learned or reviewed more.
 
@@ -44,7 +44,7 @@
 
 **Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
 
-## Philosophy: puzzles
+## Puzzles
 
 **What a puzzle is.** A puzzle is an open-ended problem built from the same components as the skills. Puzzles are designed from a subject's finished component library, once every skill has its component. A puzzle never adds anything that would be a skill, but it may add connective pieces or decoration that no skill uses where a larger puzzle needs them. It has many solutions and several scores that pull against each other, such as fewer moves against fewer pieces. There is no single right answer, only better and worse trade-offs.
 
@@ -58,7 +58,7 @@
 
 **Each puzzle has a home.** Every puzzle lives in its own monument, bought with coins, and pays a lasting boost to coin income that grows with how well it's solved.
 
-## Philosophy: the player's screen
+## The player's screen
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 

@@ -1,6 +1,6 @@
 # Incremental Mastery Game
 
-## Philosophy: what the project is
+## What the project is
 
 **A game that grows when you learn.** This is an incremental game where the player builds up a town, and the thing that makes it grow fastest is real learning. That means mastering new skills and keeping the ones already learned.
 
