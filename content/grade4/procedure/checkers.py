@@ -889,3 +889,62 @@ CHECKERS.update({
     "make_with_units": lambda g, p, r: isinstance(r, list) and len(r) == len(g["units"]) and all(isinstance(c, int) and c >= (1 if g["all_used"] else 0) for c in r)
                                        and sum(c * _amt(u) for c, u in zip(r, g["units"])) == _amt(g["x"]),
 })
+
+
+# ---------------------------------------------------------------- whole numbers, further forms
+def _blank_val(s, d):
+    return int(s.replace(",", "").replace("_", str(d)))
+
+
+def _missing_digit(g):
+    a, b = g["a"].replace(",", ""), g["b"].replace(",", "")
+    lo = 1 if a[0] == "_" or b[0] == "_" else 0
+    return [[d, _rel(_blank_val(a, d), _blank_val(b, d))] for d in range(lo, 10)]
+
+
+def _round_ok(n, t):
+    """n rounds to t at some power of ten that t is a multiple of."""
+    u = 10
+    while t % u == 0 and u <= t:
+        if (n + u // 2) // u * u == t:
+            return True
+        u *= 10
+    return False
+
+
+def _check_claim(g):
+    return _val(g["expr"]) == g["claim"]
+
+
+def _rel_prod_ok(g, r):
+    import re as _r
+    m = _r.fullmatch(r"\s*(\w+)\s*÷\s*(\w+)\s*=\s*(\w+)\s*", g["eq"])
+    a, b, c = m.groups()
+    return r in (f"{c} × {b} = {a}", f"{b} × {c} = {a}")
+
+
+CHECKERS.update({
+    "whole_order": lambda g, p, r: r == sorted(g["ns"], reverse=g["order"] == "descending"),
+    "nth_in_order": lambda g, p, r: _num_val(r) == sorted(_num_val(x) for x in g["xs"])[g["k"] - 1] and r in g["xs"],
+    "words_compare": lambda g, p, r: r == max(_from_words(g["words"]), g["n"]),
+    "digit_value_compare": lambda g, p, r: (lambda ns: r == max(ns, key=lambda n: 10 ** str(n)[::-1].index(str(g["g"]))))(g.get("ns") or [g["a"], g["b"]]),
+    "share_equally": lambda g, p, r: r == [g["t"] // g["k"], g["t"] % g["k"]],
+    "less_by": lambda g, p, r: r == g["n"] - g["d"],
+    "start_gain_loss": _is(lambda g: _amt(g["start"]) + _amt(g["gain"]) - _amt(g["loss"])),
+    "missing_factor": lambda g, p, r: r * g.get("a", g.get("b")) == g["p"],
+    "part_plus_times": lambda g, p, r: r == g["a"] * (1 + g["k"]),
+    "times_as_many_model": lambda g, p, r: r == [{"groups": 1, "each": g["a"]}, {"groups": g["k"], "each": g["a"]}],
+    "times_as_many_test": lambda g, p, r: r == (g["k"] * g["a"] == g["b"]),
+    "groups_count": lambda g, p, r: r == _amt(g["t"]) / _amt(g["x"]),
+    "collections_compare": lambda g, p, r: r == _rel(*(sum(c * _amt(s) for c, s in g[k]) for k in ("a", "b"))),
+    "tape_compare_parts": lambda g, p, r: (lambda k, v: (lambda one: _lst(r) == [x for key, x in (("A", g["m"] * one), ("B", g["n"] * one), ("A + B", (g["m"] + g["n"]) * one)) if key != k])(
+        v // {"A": g["m"], "B": g["n"]}.get(k, g["m"] + g["n"])))(*next(iter(g["given"].items()))),
+    "divides_among": lambda g, p, r: _kept(r, [n for n in g["ns"] if n % g["k"] == 0]),
+    "common_factor_among": lambda g, p, r: _kept(r, [c for c in (g["candidates"] or range(1, min(g["ns"]) + 1)) if all(n % c == 0 for n in g["ns"])]),
+    "round_preimage": lambda g, p, r: r == [g["t"] - g["u"] // 2, g["t"] + g["u"] // 2 - 1],
+    "round_riddle": lambda g, p, r: isinstance(r, int) and all(_round_ok(r, v) for v in g["values"]),
+    "estimate_difference_vs": lambda g, p, r: r == _rel(g["a"] - g["b"], g["m"]),
+    "related_mult_fact": lambda g, p, r: _rel_prod_ok(g, r),
+    "answer_check": lambda g, p, r: r == _check_claim(g),
+    "missing_digit_compare": lambda g, p, r: r == _missing_digit(g),
+})

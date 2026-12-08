@@ -592,6 +592,24 @@ def _dec_digits(s):
     f = f + "0" * (2 - len(f))
     return [int(w or 0), int(f[0]), int(f[1])]
 
+def _div_eq(s):
+    m = _re_ports.fullmatch(r"\s*(\w+)\s*÷\s*(\w+)\s*=\s*(\w+)\s*", str(s))
+    return m.groups() if m else None
+
+
+def _blank_cases(open_, c, side):
+    hi, lo = (">", "<") if side == "a" else ("<", ">")
+    return {"settled": [[d, hi if d > c else lo] for d in open_ if d != c], "open": [d for d in open_ if d == c]}
+
+
+def _cases_join(v):
+    digits, rest = v[0], list(v[1:])
+    rel = rest.pop() if rest and rest[-1] in ("<", ">", "=") else "="
+    settled = [p for c in rest for p in c["settled"]]
+    open_ = rest[-1]["open"] if rest else digits
+    return sorted(settled + [[d, rel] for d in open_])
+
+
 def _dec_pad(s, k):
     w, _, f = str(s).partition(".")
     return w + ("." + f.ljust(k, "0") if k else "")
@@ -1298,6 +1316,28 @@ PRODUCTIONS = {
                     in_bounds=lambda v: isinstance(v[0], str) and _re_ports.fullmatch(r"\d+(\.\d*)?", v[0]) is not None and _int(v[1]) and len(v[0].partition(".")[2]) <= v[1] <= 3),
     # whether one fraction of two wholes is the same amount (inputs: the fraction, the two wholes' sizes): only if the wholes are the same size
     "frac.same_amount_of": dict(role="infer", arity=3, run=lambda v: v[1] == v[2], in_bounds=lambda v: isinstance(v[0], list) and all(isinstance(x, str) for x in v[1:])),
+    # the unit of a place (input: the place, counted from the ones as 0): the hundreds are 100
+    "pv.unit_of_place": dict(role="execute", arity=1, run=lambda v: 10 ** v[0], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 6),
+    # the multiplication equation with the same numbers as a division equation "a ÷ b = c": "c × b = a" (input: the equation)
+    "eq.related_product": dict(role="execute", arity=1, run=lambda v: (lambda a, b, c: f"{c} × {b} = {a}")(*_div_eq(v[0])),
+                               in_bounds=lambda v: isinstance(v[0], str) and _div_eq(v[0]) is not None),
+    # ---- a digit left blank in two numbers (the same digit in both)
+    # a number with one blank digit in the place-value chart, the ones first, the blank as "_" (input: the number as written)
+    "pv.split_blank": dict(role="execute", arity=1, run=lambda v: [c if c == "_" else int(c) for c in reversed(v[0].replace(",", ""))],
+                           in_bounds=lambda v: isinstance(v[0], str) and _re_ports.fullmatch(r"[\d,_]+", v[0]) is not None and v[0].count("_") == 1),
+    # the digits the blank can be (inputs: the two charts): 0 to 9, but not 0 where the blank is a number's first digit
+    "cmp.blank_values": dict(role="recognize", arity=2, run=lambda v: list(range(1 if "_" in (v[0][-1], v[1][-1]) else 0, 10)),
+                             in_bounds=lambda v: all(isinstance(x, list) and x for x in v)),
+    # the blank against itself in one place: equal, whatever the digit (inputs: the two blanks)
+    "cmp.same_blank": dict(role="infer", arity=2, run=lambda v: "=", in_bounds=lambda v: v[0] == v[1] == "_"),
+    # the blank against a digit c in one place (inputs: the digits the blank may still be, c, the blank's number "a" or "b"):
+    # digits above c settle it one way, digits below the other, and c itself leaves it open
+    "cmp.blank_cases": dict(role="infer", arity=3, run=lambda v: _blank_cases(*v),
+                            in_bounds=lambda v: isinstance(v[0], list) and _digit(v[1]) and v[2] in ("a", "b")),
+    # every digit the blank can be with how the numbers compare (inputs: the digits, the cases found, and the
+    # relation that settles the digits still open, if a later place settles them)
+    "cmp.cases_join": dict(role="infer", arity=None, run=lambda v: _cases_join(v),
+                           in_bounds=lambda v: isinstance(v[0], list) and len(v) >= 2),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
