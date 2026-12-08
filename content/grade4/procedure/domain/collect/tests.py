@@ -331,3 +331,43 @@ U(S, 2026, {21: "rectangle area and its units", 22: "angle of a number of one-de
             34: "model of an equal fraction", 35: "measure to the nearest centimeter; multiply, add, convert meters to centimeters",
             36: "plotted point for a decimal", 37: "prime numbers", 38: "add and subtract mixed numbers", 39: "figure with only obtuse angles",
             40: "statement for a comparison equation"})
+
+# ============================================================= NYSTP 2023
+S = "NYSTP"
+P(S, "2023 1", "from_expanded", terms=[700000, 5000, 200, 10, 9])
+P(S, "2023 2", "times_as_many", a=8, k=2)
+P(S, "2023 5", "product", a=432, b=6)
+P(S, "2023 6", "shape_angle_classify", shape="acute triangle")
+P(S, "2023 9", "measure_with_ruler", length="4 1/4", unit="in", marks="1/4")
+P(S, "2023 10", "to_mixed", x="13/3")
+P(S, "2023 13", "data_range", plot={"5": 3, "6": 2, "6 1/2": 4, "7 1/2": 1})
+P(S, "2023 17", "pattern_rule_from_terms", terms=[64, 32, 16, 8])
+P(S, "2023 19", "times_missing_whole", x="3/6", p="15 × 1/6")
+P(S, "2023 20", "times_as_many_find_small", b=20, k=5)
+P(S, "2023 23", "shapes_of_kind", shapes={"A": "rectangle, longer than tall", "B": "regular hexagon", "C": "regular pentagon", "D": "square"}, of="exactly two lines of symmetry")
+P(S, "2023 25", "angle_of_measure_among", angles={"A": 5, "B": 90, "C": 120, "D": 60}, d=60)
+P(S, "2023 29", "model_equiv_among", model=M(4, 2), xs=["4/2", "2/1", "1/2", "1/4"])
+P(S, "2023 30", "quotient_remainder", a=7225, b=6)
+P(S, "2023 31", "symmetry_lines_among", figures={"A": "scalene triangle, slanted line through a vertex", "B": "equilateral-looking triangle, slanted line not through a vertex",
+  "C": "right triangle, horizontal line", "D": "obtuse scalene triangle, slanted line through a vertex"})
+for i, (x, y) in enumerate([("1/4", "2/8"), ("1/3", "3/6"), ("3/6", "5/8"), ("2/3", "4/6")]):
+    P(S, f"2023 32 {'ABCD'[i]}", "frac_compare", x=x, y=y)
+for k in ("acute", "obtuse"):
+    P(S, f"2023 33 {k}", "count_angle_kind", shape="right triangle", kind=k)
+P(S, "2023 33 parallel", "sides_parallel", sides=3, right_angles=["bottom-right"], pair=["left", "right"])
+P(S, "2023 33 perpendicular", "has_perpendicular", shape="right triangle")
+P(S, "2023 34", "equations_for_groups_among", k=3, x=12, equations=["12 × n = 3", "3 × 12 = n", "3 ÷ n = 12", "12 ÷ 3 = n"])
+P(S, "2023 35", "product", a=24, b=11)
+P(S, "2023 36", "frac_sum", xs=["1 3/4", "3/4"])
+P(S, "2023 37", "round", n=88678, u=1000)
+P(S, "2023 38", "angles_fill_turn", d=1)
+P(S, "2023 39", "shapes_of_kind", shapes={"A": "rhombus, no right angles", "B": "parallelogram, no right angles", "C": "rectangle, taller than wide",
+  "D": "trapezoid with two right angles", "E": "rectangle, wider than tall"}, of="rectangle")
+C(S, "2023 39 explain", "an explanation")
+P(S, "2023 40 area A", "rect_area_lw", l=8, w=5)
+P(S, "2023 40 area B", "rect_area_lw", l=10, w=4)
+P(S, "2023 40 perimeters", "perimeters_compare", r1=(8, 5), r2=(10, 4))
+P(S, "2023 41", "frac_missing_addend", a="2/12 + 7/12", s="1")
+P(S, "2023 42", "times_as_many_find_small", b=36, k=4)
+P(S, "2023 43", "count_affordable", money=110, price=9)
+P(S, "2023 44", "left_after_groups", start=4, k=9, x="1/4")
