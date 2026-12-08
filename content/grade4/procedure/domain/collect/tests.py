@@ -115,3 +115,83 @@ U(S, 2019, {21: "subtract a fraction from one whole", 22: "identify an acute ang
             36: "fraction equal to one shown in a picture", 37: "decimal greater than a model's and less than 1",
             38: "equation for a comparison and comparison for an equation", 39: "further terms of a pattern",
             40: "whether segments and angles are in a figure"})
+
+# ============================================================= MCAS 2021
+P(S, "2021 1", "frac_sum_model", xs=["1/10", "7/10"])
+P(S, "2021 2", "times_as_many", a=4, k=2)
+P(S, "2021 3", "model_decimal_among", model={"grid": 100, "shaded": 80}, xs=["0.80", "8.0", "0.08", "80.0", "0.8"])
+P(S, "2021 4", "groups_total", k=5, x="1/4")
+P(S, "2021 5", "primes_among", xs=[27, 43, 52, 67, 95])
+P(S, "2021 6a", "words_number", words="one hundred sixty-eight thousand, twenty-one")
+P(S, "2021 6b", "expanded", n=168201)
+P(S, "2021 6c", "whole_compare", a=168021, b=168201)
+P(S, "2021 6d", "more_by", n=169201, d=1000)
+P(S, "2021 7", "square_area", s=6)
+P(S, "2021 8", "shapes_of_kind", shapes={"A": "trapezoid with equal slanted sides", "B": "parallelogram, no right angles", "C": "rectangle (not square)", "D": "square", "E": "trapezoid with two right angles"}, of="at least one line of symmetry")
+P(S, "2021 9", "line_plot_make", data=["2 1/4", "1 1/2", "2", "2 3/4", "1 1/2", "3/4", "2 3/4", "1 1/4"])
+P(S, "2021 10", "missing_addend", a=147, s=325)
+P(S, "2021 11", "rule_pattern_term", start=2, rule="× 3", n=5)
+P(S, "2021 12", "equiv_with_denominator", x="7/10", d=100)
+P(S, "2021 13", "shapes_of_kind", shapes={"A": "right triangle", "B": "obtuse triangle (long, flat)", "C": "acute triangle", "D": "right triangle", "E": "obtuse triangle"}, of="at least one obtuse angle")
+P(S, "2021 14a", "clock_read", clock="hour hand just past 7, minute hand at 1", period="morning")
+P(S, "2021 14b", "time_after", t="7:05 a.m.", d="1 hour 15 minutes")
+P(S, "2021 14c", "time_before", t="3:40", d="4 hours")
+P(S, "2021 14d", "time_before", t="5:30", d="45 minutes")
+P(S, "2021 15a", "part_plus_times", a=8, k=3)
+P(S, "2021 15b", "packages_needed", k=5, n=32, note="n is the result of part a")
+P(S, "2021 16a", "to_decimal", x="54/100")
+P(S, "2021 16b", "nl_locate", x="0.62", line={"from": "0.5", "to": "0.7", "parts": 20})
+P(S, "2021 17", "equiv_model_among", x="1 2/3", models=[M(6, 11, 2), M(6, 6, 2), M(9, 12, 2), M(12, 20, 2)])
+P(S, "2021 18", "round_among", xs=[34124, 35021, 37826, 32788, 36249], u=10000, t=30000)
+P(S, "2021 19", "angle_missing_part", whole=87, known=[64], n=1)
+P(S, "2021 20", "frac_compare", x="3/6", y="4/12")
+U(S, 2021, {21: "angle of a triangle on a protractor", 22: "two-digit by two-digit product", 23: "statement for a comparison equation",
+            24: "compare fractions with different denominators; wholes of different size", 25: "expressions for a rectangle's perimeter",
+            26: "statements about multiples; three factor pairs", 27: "compare two decimals to hundredths", 28: "equation for a comparison",
+            29: "model equal to a hundredths fraction", 30: "multiplicative comparison", 31: "statements about patterns from a start and rule",
+            32: "angle turning through part of a circle", 33: "four-digit times one-digit", 34: "sum of two mixed numbers",
+            35: "right and obtuse triangles; figures with perpendicular sides", 36: "relationship between digits",
+            37: "compare tenths and hundredths decimals", 38: "four-digit minus four-digit", 39: "four-digit divided by one-digit",
+            40: "minutes in a time in hours with a fraction"})
+
+# ============================================================= MCAS 2022
+P(S, "2022 1", "models_sum", models=[M(8, 3), M(8, 2)])
+P(S, "2022 2", "difference", a=3012, b=176)
+P(S, "2022 3", "figure_parts_among", figure="quadrilateral PQRS: PQ vertical, QR horizontal, PS horizontal and shorter, SR slanted; right angles at P and Q",
+  candidates=["segment PR", "segment PQ", "segment QS", "angle SPQ", "angle SQR", "angle QSR"])
+P(S, "2022 4", "digit_ratio_among", m=9176, g=7, xs=[2473, 3724, 4327, 7432], r=10)
+P(S, "2022 5", "dec_compare", x="0.29", y="0.8")
+P(S, "2022 6", "symmetry_lines", figure="triangle with angles 90°, 45°, 45°")
+for i, eq in enumerate(["36 ÷ p = 4", "s ÷ 7 = 5", "72 ÷ 12 = a"]):
+    P(S, f"2022 7 {i+1}", "related_mult_fact", eq=eq)
+P(S, "2022 8a", "rect_area_lw", l=8, w=4)
+P(S, "2022 8b", "rect_side_from_area", A=35, side=5)
+P(S, "2022 8c", "perimeters_compare", r1=(8, 4), r2=(5, 7), note="the patio's width is the result of part b")
+P(S, "2022 8d", "rect_same_perimeter_less_area", r1=(5, 7), r2=(8, 4))
+P(S, "2022 9", "groups_total", k=4, x="2/5")
+P(S, "2022 10", "full_groups_of_total", total="8 × 10", size=3)
+P(S, "2022 11a 1", "convert", q=3, unit="min", to="s")
+P(S, "2022 11a 2", "convert_compound", q="4 min 39 s", to="s")
+P(S, "2022 11a 3", "convert_compound", q="10 min 17 s", to="s")
+P(S, "2022 11b", "measure_order", xs=["120 in", "3 yd", "8 ft", "100 in"], direction="least to greatest")
+P(S, "2022 12", "product", a=4, b=700, known="4 × 7 = 28")
+P(S, "2022 13", "protractor_read", rays=[(0, 180), (45, 135)])
+P(S, "2022 14", "equiv_with_numerator", x="4/6", n=8)
+P(S, "2022 15a", "pattern_term", start=2, step=2, n=4, what="triangles: each step adds 1 square and 2 triangles")
+P(S, "2022 15b", "pattern_term", start=1, step=1, n=6, what="squares")
+P(S, "2022 15c", "pattern_term", start=2, step=2, n=9, what="triangles")
+P(S, "2022 15d", "pattern_contains", start=2, step=2, v=64, then="the squares at that step (one per step)")
+for u in [1000, 10000, 100000]:
+    P(S, f"2022 16 {u}", "round", n=142839, u=u)
+P(S, "2022 17", "equiv_pair_among", xs=["4/1", "40/1", "4/10", "4/100", "40/100"])
+P(S, "2022 18", "shapes_of_kind", shapes={"A": "trapezoid with two right angles", "B": "parallelogram, no right angles", "C": "square", "D": "rectangle, tilted", "E": "trapezoid with equal slanted sides"},
+  of=["a pair of parallel sides", "a pair of perpendicular sides"])
+P(S, "2022 19", "dec_equal_among", x="0.3", xs=["1/3", "1/30", "3/10", "3/100"])
+P(S, "2022 20", "times_model_make", expr="4 × 1/3")
+U(S, 2022, {21: "all obtuse angles in a figure", 22: "word, expanded and standard forms; compare; critique an estimate",
+            23: "sum of two mixed numbers", 24: "statements for a multiplication equation", 25: "point on a decimal number line for a fraction",
+            26: "add tenths and hundredths", 27: "comparisons of fractions with unlike denominators", 28: "figure with a given angle measure",
+            29: "division with a remainder to interpret", 30: "equation for a comparison word problem", 31: "five-digit plus four-digit",
+            32: "greatest decimal; compare; a decimal between two; the closest decimal", 33: "figure with three or more lines of symmetry",
+            34: "unknown angle from two angles and the whole", 35: "fraction making a comparison true", 36: "composite numbers",
+            37: "comparison problem and its equation", 38: "line plot for fraction data", 39: "express a larger metric unit as a smaller one in a word problem", 40: "name for an angle"})
