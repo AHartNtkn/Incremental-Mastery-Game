@@ -34,6 +34,8 @@
 
 **Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
 
+**The typical player.** These rules describe what happens for a typical player, on average. A player far from typical, such as one who plays unusually well and ends with coins to spare, doesn't break them, and nothing is built to prevent it.
+
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
 **The start.** The first lesson is free, and the player starts with enough inspiration for the first few skills. How many is worked out for each subject: the smallest start for which, from then on, one day's income never buys two skills at once, even for a player whose skills are all newly learned. So the choice A4 describes, of which skill to build first, always matters.
