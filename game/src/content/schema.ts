@@ -57,14 +57,14 @@ export type DagFile = {
   capstone?: unknown;
 };
 
-/** One of a building's upgrades (buildings/<node>/building.json): its id, which names its art file beside it
- *  (buildings/<node>/<id>.svg), and its icon and name in the shop. */
+/** One of a building's upgrades (buildings/<node>/building.json): its id, which names its image beside it
+ *  (buildings/<node>/<id>.png), and its icon and name in the shop. */
 export type Flourish = { id: string; icon: string; name: string };
 export type Point = { x: number; y: number };
 
-/** A sprite: the inside of one SVG file, drawn with the file's origin at the anchor (a plot, the hall), and the
- *  file's width and height (the ground repeats as a tile of that size). */
-export type Sprite = { svg: string; width?: number; height?: number };
+/** A sprite: one PNG image (its URL) and its width and height in town units (src/content/art.ts), drawn with its
+ *  centre at its anchor (a plot, the hall); the ground repeats as a tile of that size. */
+export type Sprite = { src: string; width: number; height: number };
 
 /** layout.json: where the hall and each node's plot stand (plots keyed by node id), and how a
  *  building grows with its research (drawn at scale base + step × growth). */
@@ -72,11 +72,11 @@ export type Layout = { hall?: Point; plots?: Record<string, Point>; growth?: { b
 
 /** buildings/<node>/building.json: the building's own upgrades, in level order (note 88 §4b: level 1 opens the
  *  workshop, the first entry, and every later level is one upgrade the player picks in any order; every building
- *  has the same number, ℓ_max), and where an upgrade with no art file shows its icon, in the order bought. */
+ *  has the same number, ℓ_max), and where an upgrade with no image shows its icon, in the order bought. */
 export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
- *  from game/content/<subject>/town/, each optional, and its SVG files by path under town/ without ".svg"
+ *  from game/content/<subject>/town/, each optional, and its PNG images by path under town/ without ".png"
  *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (decision 2026-11-23
  *  design.md "Philosophy: the player's screen"), never derived from learner data. */

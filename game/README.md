@@ -4,7 +4,7 @@ A browser prototype of the incremental mastery game: a town whose buildings
 are the skill DAG's lessons, each adding to the town's income, research
 bars as review timers, and the derived day planner deciding what is on offer.
 It reads its content from data: a subject's DAG file and item modules, its
-town folder (`game/content/<subject>/town/`: layout, monuments, a folder per building with its upgrades and SVG art; [TOWN.md](TOWN.md)).
+town folder (`game/content/<subject>/town/`: layout, monuments, a folder per building with its upgrades and PNG art; [TOWN.md](TOWN.md)).
 Nothing about a subject is
 hard-coded. The game runs only real subjects (grade 4 is the demo DAG); the hand-written stub course is a test fixture in `game/test-fixtures/stub/`.
 
@@ -122,7 +122,7 @@ These fill gaps no decision covers yet. None is settled design.
    puzzle, `src/ui/Monument.tsx`; grade 4's puzzles are written by its
    `puzzles` stage, `content/grade4/procedure/tools/puzzles.py`, note 116); and `buildings/<node>/` holds each building's
    own upgrades (`building.json`, the same number for every building), its
-   SVG and one SVG per upgrade. It is the authored layout of decision
+   PNG image and one PNG per upgrade. It is the authored layout of decision
    2026-11-23. Every skill has a plot (`game/tools/place_plots.py`
    places new ones; the game refuses a skill without one), and a building
    with no art yet is a placeholder house from

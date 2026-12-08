@@ -10,7 +10,7 @@
 import type { DagFile, TownFiles } from "./schema";
 import type { CoinSchedule } from "../core/coin-schedule";
 import { assemble, type ItemModule } from "./package";
-import { artOf } from "./art";
+import { artOf, type PngFile } from "./art";
 import type { ContentPackage } from "./schema";
 
 type Loader = () => Promise<unknown>;
@@ -25,21 +25,21 @@ const DAGS: Record<string, Loader> = bySubject(import.meta.glob("../../../conten
 const MODULES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/index.ts"));
 const PUZZLES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/puzzles.ts"));
 // Each subject's town folder, game/content/<subject>/town/ (game/TOWN.md): its JSON files (layout.json, monuments.json,
-// buildings/<node>/building.json) and its SVG files, read only for the subject that runs.
+// buildings/<node>/building.json) and its PNG images, read only for the subject that runs.
 const TOWN_JSON = import.meta.glob(["../../content/*/town/*.json", "../../content/*/town/buildings/*/building.json"], { import: "default" });
-const TOWN_SVG = import.meta.glob("../../content/*/town/**/*.svg", { query: "?raw", import: "default" });
+const TOWN_PNG = import.meta.glob("../../content/*/town/**/*.png", { query: "?sprite", import: "default" });
 const townSubject = (path: string) => path.split("/town/")[0].split("/").at(-1)!;
 const TOWNS: Record<string, Loader> = {};
-for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_SVG)]) {
+for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_PNG)]) {
   const subject = townSubject(path);
   TOWNS[subject] ??= async () => {
     const mine = <T,>(files: Record<string, () => Promise<T>>) => Promise.all(Object.entries(files).filter(([p]) => townSubject(p) === subject).map(async ([p, load]) => [p, await load()] as const));
-    const json = await mine(TOWN_JSON), svg = await mine(TOWN_SVG);
+    const json = await mine(TOWN_JSON), png = await mine(TOWN_PNG);
     const top = json.filter(([p]) => !p.includes("/town/buildings/")), buildings = json.filter(([p]) => p.includes("/town/buildings/"));
     return {
       ...Object.fromEntries(top.map(([p, v]) => [p.split("/").at(-1)!.replace(/\.json$/, ""), v])),
       buildings: Object.fromEntries(buildings.map(([p, v]) => [p.split("/").at(-2)!, v])),
-      art: artOf(Object.fromEntries(svg) as Record<string, string>),
+      art: artOf(Object.fromEntries(png) as Record<string, PngFile>),
     };
   };
 }

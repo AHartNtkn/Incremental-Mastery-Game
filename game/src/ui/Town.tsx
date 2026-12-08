@@ -44,14 +44,13 @@ function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
   );
 }
 
-/** One sprite of the town's art, its origin at the current anchor. */
-function Art({ sprite, style }: { sprite?: Sprite; style?: Record<string, string> }) {
+/** One image of the town's art, its centre at the current anchor (src/content/art.ts), or its corner there for a
+ *  tile; a placeholder house is turned to its hue. */
+function Art({ sprite, hue, tile }: { sprite?: Sprite; hue?: number; tile?: boolean }) {
   if (!sprite) return null;
-  return (
-    <g style={style as React.CSSProperties}>
-      <g dangerouslySetInnerHTML={{ __html: sprite.svg }} />
-    </g>
-  );
+  const { width, height } = sprite;
+  return <image href={sprite.src} x={tile ? 0 : -width / 2} y={tile ? 0 : -height / 2} width={width} height={height}
+    style={hue === undefined ? undefined : { filter: `hue-rotate(${hue}deg)` }} />;
 }
 
 export function Town(props: {
@@ -81,7 +80,7 @@ export function Town(props: {
   return (
     <svg className="town" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
       {ground && (
-        <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={ground.width} height={ground.height}><Art sprite={ground} /></pattern></defs>
+        <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={ground.width} height={ground.height}><Art sprite={ground} tile /></pattern></defs>
       )}
       <rect x={x0 - 2000} y={y0 - 2000} width={x1 - x0 + 4000} height={y1 - y0 + 4000} className="ground" fill={ground ? "url(#town-ground)" : undefined} />
       <g className="hall" transform={`translate(${hall.x},${hall.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("hall"); }}>
@@ -96,7 +95,7 @@ export function Town(props: {
             {p.state === "built" ? <>
               <Art sprite={scenery.foundation} />
               <g transform={`scale(${growth.base + growth.step * p.growth})`}>
-                <Art sprite={at.building} style={at.paint} />
+                <Art sprite={at.building} hue={at.hue} />
                 {p.flourishes?.map((f) => at.upgrades[f.id] && <Art key={f.id} sprite={at.upgrades[f.id]} />)}
               </g>
             </> : <Art sprite={p.state === "laid" ? scenery["site-laid"] : scenery.site} />}

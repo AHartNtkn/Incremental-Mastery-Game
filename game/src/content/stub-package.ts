@@ -5,7 +5,7 @@ import dag from "../../test-fixtures/stub/dag.json";
 import layout from "../../test-fixtures/stub/town/layout.json";
 import type { ContentPackage, DagFile, TownFiles } from "./schema";
 import { assemble } from "./package";
-import { artOf } from "./art";
+import { artOf, type PngFile } from "./art";
 import { STUB_LABEL, STUB_MODULE } from "./stub";
 
-export const STUB: ContentPackage = assemble("stub", dag as unknown as DagFile, STUB_MODULE, { layout, buildings: Object.fromEntries(Object.entries(import.meta.glob("../../test-fixtures/stub/town/buildings/*/building.json", { import: "default", eager: true })).map(([p, v]) => [p.split("/").at(-2)!, v])), art: artOf(import.meta.glob("../../test-fixtures/stub/town/**/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>) } as TownFiles, undefined, STUB_LABEL).pkg;
+export const STUB: ContentPackage = assemble("stub", dag as unknown as DagFile, STUB_MODULE, { layout, buildings: Object.fromEntries(Object.entries(import.meta.glob("../../test-fixtures/stub/town/buildings/*/building.json", { import: "default", eager: true })).map(([p, v]) => [p.split("/").at(-2)!, v])), art: artOf(import.meta.glob("../../test-fixtures/stub/town/**/*.png", { query: "?sprite", import: "default", eager: true }) as Record<string, PngFile>) } as TownFiles, undefined, STUB_LABEL).pkg;
