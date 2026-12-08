@@ -232,3 +232,31 @@ bounded amount within the completion window, then a much slower tail, whose rate
 time: mastery starts one more payment, of a size fixed from the course like a lesson's, paid within the
 window, and the tail continues at a rate that makes the wall a share ω of the player's own course. The
 window, the size of the mastery payment and ω are the numbers this needs; ω is note 148's.
+
+## 10. F_max from what a player can notice
+
+**What has to hold.** Every puzzle "pays a lasting boost to coin income" and is "always worth coming back to
+improve" (Philosophy: puzzles), and every skill adds to income ("Everything pays"). A boost the player cannot
+tell apart from no boost does neither. Players of an incremental game judge their income by watching it
+arrive, an approximate comparison of two magnitudes, so a boost is noticed when it raises income by at
+least the Weber fraction w of approximate magnitude comparison. Bonuses add (A9), so the puzzle whose full
+bonus is the smallest relative step is the last one solved, raising F from F_max − β to F_max. With equal
+bonuses β = (F_max − 1)/P:
+
+  F_max / (F_max − β) ≥ 1 + w  ⇔  F_max ≥ (1 + w) / (1 + w − w·P),  which needs P < 1 + 1/w.
+
+**Which F_max.** Above that floor a larger F_max makes no puzzle more noticeable, and it shrinks what a new
+skill adds: a new building adds c·F against a town producing c·F·Σ A_i, and Σ A_i grows with the upgrades,
+whose total A8 ties to F_max. So "Everything pays" is served best by the floor itself:
+
+  **F_max = (1 + w) / (1 + w − w·P).**
+
+**w.** Approximate number acuity in adults: earlier estimates for young adults "cluster below 0.2", a
+sample mean of 0.33 (SD 0.15) falling to about 0.20 with practice (Lindskog et al. 2012, PMC3329901), and
+precision peaking only around age 30 in a sample of over 10,000 (Halberda et al. 2012, PMC3396479). The
+rule has to hold for most players, so w = 0.2, the value practised adults reach and below which only the
+sharper half falls, is the least that applies; a larger w only tightens what follows.
+
+**Result.** P < 1 + 1/w = 6: a course has at most **5** puzzles whose boosts a player can notice, whatever
+F_max. For P = 1, 2, 3, 4, 5: F_max = 1.2, 1.5, 2.0, 3.0, 6.0. The count itself is note 142's; this caps it.
+Each upgrade's factor then follows from A8: Π k_ℓ = F_max over a building's twelve.

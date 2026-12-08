@@ -41,3 +41,19 @@ Z3 asks that a monument cost "more than a basic upgrade" and that "the player sh
 **Status of the day.** The project lead picked this reading on a card (12-07 02:49) and then said "'a days income' was a gut estimate, not a constraint" (02:49). So a session is one return, and the day is an example: the monument's price, like the wall's length (§1 to §4), comes from a defined method, still to be found.
 
 **What it changes.** The monument's price is fixed by the income at its opening, which the course and the memory model give (note 138 §0). If he meant a session as something else, for example a weekly visit, monuments would cost up to seven times as much.
+
+## 6. A method: the wait that makes skipping never pay (Claude, 2026-12-08)
+
+The wall exists so that a player "who skips even one can't buy everything without a wait like that"
+("Everything pays, and it all lands together"): skipping a puzzle must never be the better plan. A player
+who has skipped puzzle p has two ways to finish: wait out the wall, or go back and solve p. Waiting is
+unreasonable exactly when solving is clearly quicker. So the wall is at least the time solving p to a decent
+score takes this player, with a margin the player can tell apart: durations are judged in proportion
+(scalar timing, §3), so "clearly longer" is longer by the Weber fraction w_t of duration judgement.
+
+  **W_p ≥ (1 + w_t) · (minutes to solve p to a decent score) / (the player's study minutes a day).**
+
+Divided by the player's course length this is ω = (1 + w_t)·M_p / M_course, M_course its total study minutes,
+which is about the same at every pace (note 161 §4: 8,235 at 15 minutes a day, 10,620 at three hours), so the
+wall is relative, as §2 found "Play time doesn't matter" requires. M_p comes from the puzzle's own par once
+puzzles exist; w_t is taken from the duration-discrimination literature when this is applied.
