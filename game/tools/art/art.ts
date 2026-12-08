@@ -8,6 +8,8 @@
 //
 // What a piece's maker reads comes only from the skill's title in content/<subject>/dag.json and the building's
 // building.json: the subject's problems never reach a brief.
+//
+// Makers run on Sonnet models, and production waits for the project lead's go-ahead (docs/decisions.md 2026-12-08).
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";

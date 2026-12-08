@@ -2424,3 +2424,14 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: each Book I construction declares the straight lines it is given (`productions.GIVEN_LINES`, by input position: the lines, the arms of the angles and the sides of the figures its enunciation names). The figure check refuses a construction one of whose given lines is not drawn, and the route search's `apply` gives it no result.
 - Why: the enunciations construct on given lines, angles and figures, so the construction speaks of them. Without the rule a construction was applied to two points with no line between them, which the route search found as a way past joining. No stored trace breaks the rule.
 - Supersedes: constructions taking their points with no check that their given lines are drawn.
+
+## 2026-12-08: Content agents run on Sonnet models; content production waits for the project lead
+
+**Who:** the project lead, 2026-12-08 00:17 UTC.
+
+**What.** Agents that make the game's content, one piece each (CLAUDE.md "One thing at a time"), run on Sonnet
+models, not Opus. No content production runs until the project lead says it may; he is waiting for the next
+Sonnet model. The workflow itself is accepted as validated: for town art it is `game/tools/art/art.ts` (brief,
+draw, preview), piloted on grade 4's `unit.area` building and its skylight.
+
+**Why (the project lead):** the next Sonnet model is expected to suit this work and cost much less than Opus.
