@@ -36,7 +36,7 @@ Z3 asks that a monument cost "more than a basic upgrade" and that "the player sh
 
 **The literature.** Game analytics count a session as one continuous stretch of play between opening the game and leaving it, and report sessions per day and their length (GameAnalytics' and Unity's standard metrics). That matches "one return". Idle games are built around several short returns a day, but this game's schedule is in whole days: FSRS-6 schedules reviews by day, and what a return can do changes at most once a day.
 
-**Reading.** A session is one return to the game. The most often a consistent player needs to return is once a day, when that day's reviews fall due. So "one monument per session, if they desire" means: **a monument costs more than any upgrade open when it opens, and no more than the coins one day of income brings at that time**, for every player in the class. A player who returns less often can buy several when it returns. This reading takes no minutes and no reference player.
+**Reading.** A session is one return to the game. The most often a consistent player needs to return is once a day, when that day's reviews fall due. So "one monument per session, if they desire" means: **a monument costs more than any upgrade open when it opens, and no more than the coins one day of income brings at that time**, for the typical player (note 166). A player who earns more than typical can buy it sooner, which is fine. A player who returns less often can buy several when it returns. This reading takes no minutes and no reference player.
 
 **Status of the day.** The project lead picked this reading on a card (12-07 02:49) and then said "'a days income' was a gut estimate, not a constraint" (02:49). So a session is one return, and the day is an example: the monument's price, like the wall's length (§1 to §4), comes from a defined method, still to be found.
 
@@ -51,9 +51,12 @@ unreasonable exactly when solving is clearly quicker. So the wall is at least th
 score takes this player, with a margin the player can tell apart: durations are judged in proportion
 (scalar timing, §3), so "clearly longer" is longer by the Weber fraction w_t of duration judgement.
 
-  **W_p ≥ (1 + w_t) · (minutes to solve p to a decent score) / (the player's study minutes a day).**
+  **W_p ≥ (1 + w_t) · (the player's time to solve p to a decent score).**
 
-Divided by the player's course length this is ω = (1 + w_t)·M_p / M_course, M_course its total study minutes,
-which is about the same at every pace (note 161 §4: 8,235 at 15 minutes a day, 10,620 at three hours), so the
-wall is relative, as §2 found "Play time doesn't matter" requires. M_p comes from the puzzle's own par once
+Both sides are in the player's own time. Counted as a share of the player's course, it is
+ω_p = (1 + w_t)·M_p / M_course, M_p the minutes p takes and M_course the course's study minutes. Study minutes
+a day cancel, so the wall needs no playtime as an input (the project lead, 12-02 00:56). The target is the
+typical player's (note 166): M_p is the puzzle's par and M_course the course's, so a player who solves faster
+than par meets a shorter wall, which is fine. M_course is about the same at every pace (note 161 §4: 8,235
+minutes at 15 minutes a day, 10,620 at three hours), so the wall is relative, as §2 found "Play time doesn't matter" requires. M_p comes from the puzzle's own par once
 puzzles exist; w_t is taken from the duration-discrimination literature when this is applied.
