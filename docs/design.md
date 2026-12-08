@@ -133,6 +133,8 @@
 
 **What a monument costs.** Monuments are bought with coins and cost more than ordinary upgrades, so they're something you save up for. Their prices should be set so that a player who keeps playing can buy the last one shortly after mastering the subject's final skill, with roughly the same wait between one monument and the next.
 
+**When a monument can be bought.** A monument becomes available to buy once the player has learned every skill its puzzle uses. Its price comes from the rules on what a monument costs.
+
 ### A10. The town
 
 **Content is data.** The skill graph, the town's layout and the art for every building and upgrade are stored as data, separate from the game's code, with each building and each upgrade in its own files. The game reads them when it loads. So a subject can grow without changing the code, and a saved town holds only the player's progress.
