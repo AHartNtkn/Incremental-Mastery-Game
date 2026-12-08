@@ -94,14 +94,14 @@ miss what §§2-4 found. Proposed for P, "Philosophy: how skills are found":
 > lines, such as deciding to do something and then doing it. Those lines are one step. Steps are split
 > only where a learner could do one part without the other.
 
-> **A graph is checked against good course outlines.** Before a graph is accepted, it is compared with the
-> topic lists of well-regarded courses on the same subject. Each of their topics should be the whole task
-> of one of our skills or of a short chain of them, and each of our skills should belong to some topic.
-> Every difference is explained before the graph is accepted, and a skill nobody can explain this way,
-> such as one that exists only because of one unusual collected problem, is removed.
+> **A skill isn't one problem's quirk.** A step that only one collected problem needs, because of something
+> unusual about that problem, is not a skill of the subject unless the subject's material teaches it in its
+> own right. That problem is then left out as outside the subject.
 
-Checked against P: they agree with "Find skills by solving problems" (every step is still a candidate,
+A comparison with published course outlines is not a standard: most subjects the game is meant for have
+none. Checked against P: they agree with "Find skills by solving problems" (every step is still a candidate,
 and the second paragraph says which candidates are new), "When a combination is its own skill" (which
 covers combining; the second paragraph covers scaling), "Which skills are included", and naming rules 3
-and 4 (a choice is still a step, taken as the action it picks). "A source's story is presentation"
+and 4; the fourth sharpens "Which skills are included" for a step only one problem needs, and agrees with
+"What a DAG covers", which leaves out what isn't relevant to the subject (a choice is still a step, taken as the action it picks). "A source's story is presentation"
 already says a word problem is its skill in a setting, so no paragraph repeats it.
