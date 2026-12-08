@@ -2,7 +2,7 @@
 
 **Status:** open (Claude, 2026-12-07; rewritten 2026-12-08). Coin income is real-time production from buildings
 (§2) scaled by the learning pace n/d (§5); targets are about the expected player (§3); puzzle bonuses follow from the wall with no fixed cap on their
-number (§6). Open: the completion window (§6) and the price ladder (§7). Governs:
+number (§6). Open: the price ladder (§7). Governs:
 the coin schedule (`game/src/core/coin-schedule.ts`, `coins.ts`). Until it is settled no course has coin prices
 and the game shows no coin side.
 
@@ -148,12 +148,36 @@ solving time, up to a logarithm: a course with a hundred times the skills, and s
 minutes, carries on the order of a hundred times the puzzles. This replaces the earlier cap of five, whose premise
 (a boost is noticed only by watching income) does not hold where every reward is shown beforehand.
 
-**What is still free: d_0.** The last puzzle's s_P = ω_P/(d_0 + ω_P), d_0 the share of income between its decent
-score and the end of buying. d_0 = 0 makes the last puzzle impossible to leave out meaningfully; a larger d_0
-leaves more of the bound for the other puzzles and lowers F_max, but stretches buying past the content's end,
-against "lands together" and A9's last monument "shortly after mastering". The goal that settles d_0 is the
-length of that end window ("it shouldn't take that long to finish buying", 11-26 22:20), which accepted text does
-not yet fix.
+**The end window d_0.** The last puzzle's s_P = ω_P/(d_0 + ω_P), d_0 the share of income between its decent
+score and the end of buying. What fixes it:
+- "Everything pays, and it all lands together": the full player finishes buying "at about the time" it has
+  mastered every skill and has decent scores on every puzzle; the project lead's words behind it put the end
+  "exactly at the point that you're finished with all of the content" and ask that the player not have "a bunch
+  of busy work to do when the game is essentially over" (11-26 22:20). So d_0 is the least the game allows.
+- d_0 = 0 is not allowed: the last puzzle would then pay nothing before buying ends, a player leaving it out
+  would buy everything just as soon, and "How big puzzle bonuses are" fails for it.
+- Coins accrue in real time and are spent when the player returns. The least window in which the last puzzle's
+  bonus can be earned and spent is therefore one return, and the typical player returns once a day (A4 "Who
+  prices are set for": it "collects once a day"; note 148 §5: a session is one return).
+
+So **d_0 is one day of the typical player's income at the end of buying**: the full player buys its last items
+on the return after its last puzzle reaches a decent score. In shares of the course, d_0 = m/M_course for a
+player studying m minutes a day, and
+
+  s_P = (1 + w_t)·M_P / (m + (1 + w_t)·M_P),
+
+the last puzzle's own days to a decent score, (1 + w_t)·M_P/m, set against one day. Unlike the other terms it
+depends on m: a player who studies less a day takes more days over the same puzzle and so needs a larger last
+bonus. A4 serves typical players from 15 minutes a day, so the bound is applied at m = 15. For a last puzzle of
+M_P = 30 minutes and w_t = 0.1 that is s_P = 0.69; the other puzzles share what is left of 1.
+
+**w_t.** "Clearly longer" is longer by the Weber fraction of duration judgement. Measured fractions for intervals
+from 0.1 to 3 seconds are 0.05 to 0.12, mean about 0.1 (Haigh, Apthorp & Bizo, "The Role of Weber's Law in Human
+Time Perception"), and the fraction rises for longer intervals (Woodrow 1930, Grondin 2010, as reviewed there).
+No fraction is measured for waits of days. Why it applies: the player compares two durations, a wait and the
+time solving would take, and a wait longer by less than 0.1 is not "clearly longer" for anyone, since 0.1 is
+the finest such comparison measured. So w_t ≥ 0.1. Judgement of waits of days is likely coarser, which would
+make w_t larger and raise every s_p; until a fraction for such waits is found, 0.1 is used and that gap stands.
 
 ## 7. Prices: open
 
