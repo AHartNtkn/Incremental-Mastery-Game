@@ -304,4 +304,14 @@ course's prerequisite graph allows, with J and W differing between orders.
 
 **Status.** The schedule can be computed by the answer's method once a course has puzzles, their needed
 skills, and so the range of opening lessons each monument can have. Grade 4 has none now, so no schedule is
-built yet. Open: prices that meet the monument rule over each monument's whole range of opening lessons.
+built yet.
+
+**Openings that depend on order.** Purchases, payments and the wallet in lesson time depend on the lesson
+count n and on the purchases, not on which skills were learned, so the one order-dependent input is when
+each monument opens. A fixed coefficient m_p cannot meet W_n < g^J·m_p ≤ W_n + I_n over a wide range of n,
+since I_n grows several-fold across the course. The price can instead be fixed by n at opening: monument p
+opening after lesson n costs g^J·μ(n), with μ(n) = (W_n + I_n)/g^{J_n} taken from the lesson-time run of the
+full player (the answer's equation (3) as a function of n rather than of p). That depends on how far the
+player has got, never on puzzle scores (A8) or on the player's own wallet, and it meets the monument rule at
+whatever lesson the monument opens. This is the form the calculator will use; it is checked by replaying
+several learning orders once a course has puzzles.
