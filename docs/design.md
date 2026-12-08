@@ -38,7 +38,7 @@
 
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
-**The start.** The first lesson is free, and the player starts with enough inspiration for the first few skills. How many is worked out for each subject: the smallest start for which, from then on, one day's income never buys two skills at once, even for a player whose skills are all newly learned. So the choice A4 describes, of which skill to build first, always matters.
+**The start.** The first lesson is free, and the player starts with enough inspiration for the first few skills. How many is worked out for each subject: the smallest start for which, from then on, one day's income doesn't buy two skills at once for a typical player. So the choice A4 describes, of which skill to build first, matters.
 
 **The scale.** Each subject has an end point: a round, easy-to-read number for one day's harvest once every skill is mastered. It's chosen for that subject with its number of skills in mind, so that every new skill still adds a noticeable amount and the numbers never grow absurdly large. For grade 4 and Book I it's a billion. The first lesson earns 1, and every price and rate in between is worked out to fit that range. The end point is a judgment call, and it can be adjusted subject by subject.
 
@@ -97,7 +97,7 @@
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
 
-**Who prices are set for.** Prices are set for a player who keeps up with reviews, collects once a day, and has every skill due again the next day. For that player one day's income always buys the next skill, and not much more.
+**Who prices are set for.** Prices are set for a typical player who keeps up with reviews and collects once a day, at any pace from 15 minutes a day to several hours. For that player one day's income usually buys the next skill, and not much more. A player who learns much faster may sometimes wait a day or two for a skill, and one who learns much slower may sometimes buy two at once.
 
 **A failed lesson isn't paid for twice.** If you fail a skill's lesson, you retake it later without buying the skill again.
 
