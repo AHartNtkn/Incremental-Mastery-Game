@@ -1,7 +1,7 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { D_LESSON, S0, d0, expose, firstStability, nextD, observe, ratingOf, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
+import { D_LESSON, S0, d0, expose, firstStability, nextD, observe, observeSameDay, ratingOf, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
 import { bought, collect, dailyRate, economy, gather, rates, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
@@ -42,10 +42,6 @@ export type GameState = {
   events: Event[];
   /** The second currency (coins.ts; docs/theory/161 §7). */
   coins: Coins;
-  /** The lattice day the town was founded. The planner's rollout seed counts days from it, not calendar days,
-   *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
-   *  town's days"). */
-  founded: number;
   /** Minutes spent on lessons and reviews so far: the player's study time (coins.ts tailRate). */
   studied: number;
   /** Per item, the memory of each stored problem of its family the player has met, by seed (note 129 §3;
@@ -96,11 +92,10 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, center: 0 }, tick: 0,
-    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), founded: 0, studied: 0, problems: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), studied: 0, problems: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
-  g.founded = latticeDay(nowMs(g));
   setSkillEconomy(skillEconomy(nodes));
   g.purse.store = economy().fund;
   return g;
@@ -141,20 +136,8 @@ export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   return g;
 }
 
-/** The planner's state at lattice day t, in the town's own days: time counts from the day the town was
- *  founded, and each unit's last practice is shifted with it. Memory depends only on t − last, so this is the
- *  same state; what reads the clock itself, the rollout seed and the rotation phase (course-schedule.ts
- *  phaseOf), then reads the town's day, not the calendar's (decision 2026-12-01 "The planner's seed counts the
- *  town's days"). */
-export function townState(model: Model, g: GameState, t: number): SimState {
-  const mem: Memory = {};
-  for (const [u, m] of Object.entries(g.mem)) mem[u] = { ...m, last: m.last - g.founded };
-  return SimState.from(model, mem, t - g.founded);
-}
-
-/** The planner's random seed for a day: the town's day number (days since it was founded), kept in a small
- *  integer range. */
-export const daySeed = (day: number) => Math.floor(day * 1000) % 100000;
+/** The planner's state at lattice day t. */
+export const townState = (model: Model, g: GameState, t: number): SimState => SimState.from(model, g.mem, t);
 
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   // The day is planned as of its start (local midnight), whenever the player first opens it: the plan is
@@ -173,14 +156,9 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
 
-/** Plots offered for a lesson now: every ready lesson, whatever was planned or studied today and
- *  however long it takes. A player takes as many lessons as they want (the project lead, 2026-12-01; and
- *  2026-11-25: "why would we want to limit the number of things the player sees?"), so neither the
- *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. Each appears as a
- *  bubble on its building when available; no order is modelled (the project lead, 12-07 02:37). A lesson failed today
- *  waits for a later day (note 42 Q3: "a fail stops the lesson and reschedules it"; Math Academy moves
- *  the student on to other lessons and brings the failed one back later), while every other ready
- *  lesson stays on offer. */
+/** Plots offered for a lesson now: every skill on the frontier not yet built (design.md A4 "Buying skills":
+ *  no limit on how many lessons a day). A lesson failed today waits for a later day ("Philosophy: mastery
+ *  learning": a failed lesson ends for the day), while every other one stays on offer. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   if (!g.day) return [];
   const st = townState(model, g, practiceDay(g).at);
@@ -200,8 +178,9 @@ export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || 
  *  was taught before them (the worked example walked or practice posed): note 146. */
 export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces; items?: Grade[]; taught?: boolean };
 
-/** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its first lesson
- *  (the project lead, 2026-12-02 02:42), so a player holds at most one: no other skill is bought until it is taken. */
+/** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its lesson (design.md
+ *  A4 "Buying skills"), so a player holds at most one: no other skill is bought until it is taken, which keeps
+ *  every purchase followed by its lesson, the history the price chain's guarantee covers (123–124 answer §4). */
 export const unstarted = (g: GameState): string | undefined =>
   Object.keys(g.sites).find((id) => g.sites[id] === "laid" && !g.events.some((e) => e.kind === "lesson" && e.node === id));
 
@@ -216,27 +195,25 @@ export function buy(g: GameState, n: Node): GameState {
 }
 
 /**
- * The memory model's day lattice:
- * practice on a day is placed at the day's end: it is judged by the recall at the
- * next day start and stamped there, so practice on consecutive days is one day
- * apart, and a unit already practised today is not updated again (decision
- * 2026-12-07 "Practice is judged at the end of its day"). The game
- * follows it, so the memory is the planner's whatever the hour the player works,
- * and the research countdown's replay does not depend on it.
+ * The memory model's day lattice, Anki's whole-day clock: practice on a day is placed at the day's end, judged by
+ * the recall at the next day start and stamped there, so practice on consecutive days is one day apart and the
+ * memory model is told how much time really passed (design.md "Late reviews are rated honestly").
  */
 function practiceDay(g: GameState): { at: number; stamp: number } {
   const at = latticeDay(nowMs(g));
   return { at, stamp: at + 1 };
 }
 
-/** Apply one task's items to the units not yet practised today: in order, at their standard
- *  spacing from the day's end, then stamp every unit touched at the next day start. */
-function practise(mem: Memory, items: Outcome[], spacingDays: number, day: { at: number; stamp: number }, skip?: string): void {
-  const fresh = new Set(items.flatMap((o) => Object.keys(o.units)).filter((u) => u !== skip && mem[u] && mem[u].last <= day.at));
-  items.forEach((out, k) => {
-    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.stamp + k * spacingDays, gradeOf(out.pace?.[u]));
-  });
-  for (const u of fresh) mem[u] = { ...mem[u], last: day.stamp };
+/** Apply one task's items to its units, in order. A unit's first practice of the day is a review at the day's
+ *  stamp; a unit already practised today gets FSRS-6's same-day review (design.md "When reviews come up": FSRS-6
+ *  with no scheduling rules of ours). */
+function practise(mem: Memory, items: Outcome[], day: { at: number; stamp: number }, skip?: string): void {
+  for (const out of items) for (const [u, ok] of Object.entries(out.units)) {
+    if (u === skip || !mem[u]) continue;
+    const grade = gradeOf(out.pace?.[u]);
+    if (mem[u].last <= day.at) observe(mem, u, ok, day.stamp, grade);
+    else observeSameDay(mem, u, ok, grade);
+  }
 }
 
 /** The stability and difficulty a passed lesson leaves (note 146; design.md "What a lesson tells the memory model"). FSRS's
@@ -264,7 +241,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[],
   const mem = { ...g.mem };
   const was = accrue(g.coins, g.mem, nowLattice(g));
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
-  practise(mem, [out], 0, day, n.unit);
+  practise(mem, [out], day, n.unit);
   if (out.pass) mem[n.unit] = { ...lessonMemory(out), last: day.stamp, mastered: lessonMasters(out) };
   // A passed lesson builds the building, which adds to the town's income from now on, and starts the lesson's
   // coin payment at the town's production with it; a failed one builds nothing.
@@ -278,15 +255,14 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[],
   return { g: next, perDay };
 }
 
-/** Finish a review of one or more items (theory/42 Q3). Items are applied in order at their
- *  standard spacing. It pays nothing at once: it changes the rates of the buildings whose units it rated. */
+/** Finish a review of one or more items (theory/42 Q3). Items are applied in order. It pays nothing at once: it changes the rates of the buildings whose units it rated. */
 export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[], nodes: Node[], minutes = 0): { g: GameState; perDay: number } {
   g = settle(g, nodes);
   const items = Array.isArray(outs) ? outs : [outs];
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   const coins = accrue(g.coins, g.mem, nowLattice(g));
-  practise(mem, items, 0, day);
+  practise(mem, items, day);
   const pass = items.every((o) => o.pass);
   const next = { ...g, mem, coins, doneReviews: [...g.doneReviews, n.id], studied: g.studied + minutes };
   next.coins = coinsAfterPractice(next, nodes);
@@ -321,7 +297,7 @@ export function buildReward(g: GameState, n: Node, nodes: Node[]): Reward {
 
 export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
   const mem = { ...g.mem };
-  practise(mem, [{ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }], 0, practiceDay(g));
+  practise(mem, [{ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }], practiceDay(g));
   return rewardAfter(g, mem, nodes);
 }
 

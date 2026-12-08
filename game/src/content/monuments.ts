@@ -1,5 +1,5 @@
-// When a monument opens, derived from its puzzle (note 76 §4 items 5 and 6; note 88 §4c; decision 2026-11-30
-// "A monument opens when the units its puzzle's moves use are learned"). The town names each monument's puzzle;
+// When a monument opens, derived from its puzzle (note 76 §4 items 5 and 6; note 88 §4c; design.md A9 "When a monument
+// can be bought"). The town names each monument's puzzle;
 // the puzzle's own module (interfaces/src/<subject>/puzzles.ts, PUZZLES) declares its move set, the moves the
 // puzzle slot offers and the only ones, so the set the schedule reads is the set the puzzle plays. The units it uses are the units that own those moves in the subject's catalog (each MoveSpec's unit),
 // and a unit is learned when the lesson that introduces it is passed, that is when the building of the node

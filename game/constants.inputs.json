@@ -33,7 +33,7 @@
    "name": "STABILITY_MIN",
    "value": 0.001,
    "source": "docs/design.md",
-   "why": "FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists)."
+   "why": "FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN), part of the published model design.md 'When reviews come up' names."
   },
   {
    "name": "DECAY",
@@ -45,7 +45,7 @@
    "name": "DESIRED_RETENTION",
    "value": "9/10",
    "source": "docs/design.md",
-   "why": "fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32."
+   "why": "fsrs 6.3.4 Scheduler default desired_retention: design.md 'When a review is due': a review comes due when FSRS-6, with its published default settings, predicts recall has dropped to 90%."
   },
   {
    "name": "MAX_INTERVAL",
@@ -54,10 +54,10 @@
    "why": "fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153)."
   },
   {
-   "name": "MA_KP_QUESTIONS",
-   "value": 5,
+   "name": "LESSON_WRONG_ANSWERS",
+   "value": 3,
    "source": "docs/design.md",
-   "why": "The most answers a lesson's practice and scored problems take: with two agreeing scored problems needed, it gives LESSON_WRONG_ANSWERS = 3, design.md's mastery paragraph 'three wrong answers in all end the lesson'. Taken from Math Academy's published 2-5 question window."
+   "why": "design.md 'Philosophy: mastery learning': three wrong answers in all, practice and scored problems together, end the lesson for the day."
   },
   {
    "name": "FIRST_LESSON_EARNS",
@@ -87,13 +87,13 @@
    "name": "POOL_HORIZON_DAYS",
    "value": 3650,
    "source": "docs/theory/159-recall-of-a-solved-problem.md",
-   "why": "The time over which a problem's return is held to REMEMBER_BOUND: ten years, the standard the project lead set for 'unlikely to remember its answer' (note 159)."
+   "why": "The time over which a problem's return is held to REMEMBER_BOUND: ten years (note 159)."
   },
   {
    "name": "LESSON_AGREEING_SCORED",
    "value": 2,
    "source": "docs/design.md",
-   "why": "design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2)."
+   "why": "design.md 'Philosophy: mastery learning': the player solves two scored problems correctly without help, and a third decides if those two split. Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2)."
   },
   {
    "name": "PACE_EASY_RATE",
@@ -118,6 +118,12 @@
    "value": "21/100",
    "source": "docs/theory/155-par-and-the-easy-multiple.md",
    "why": "Card, Moran and Newell (1980): the KLM prediction's root-mean-square error is 21% of the predicted time for a single task (note 155 §3)."
+  },
+  {
+   "name": "MAX_GUESS",
+   "value": "1/10",
+   "source": "docs/design.md",
+   "why": "design.md 'How rarely guessing can pass': a player who doesn't have a skill passes a scored test of it at most 1 time in 10, whatever they try."
   }
  ],
  "provisional": [

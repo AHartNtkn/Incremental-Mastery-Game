@@ -1,8 +1,7 @@
 // The subjects the game's per-subject stages run on (game/pipeline.json reference-path and coin-schedule):
 // every content/<subject>/dag.json the dag stage has written.
 // Each subject's game files are written in game/content/<subject>/. Nothing here names a real subject, so a
-// new subject's DAG is picked up by the next run with no change to the game (decision 2026-11-30 "The town is
-// a content file per subject, and the coin stages run for every subject with a DAG").
+// new subject's DAG is picked up by the next run with no change to the game (design.md A10 "Content is data").
 
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";

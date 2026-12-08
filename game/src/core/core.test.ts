@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildingRate, collect, daysUntil, economy, gather, skillEconomy, skillPrice, TUNING } from "./economy";
-import { D_LESSON, MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
+import { D_LESSON, MAX_INTERVAL, nextInterval, observeSameDay, recall, S0, sLapse, STABILITY_MIN, TARGET, W, type Grade, type Memory } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
 import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perDayOf, unstarted, nowMs, pendingReviews, type GameState } from "./game";
@@ -145,15 +145,15 @@ describe("after a failed lesson, a blamed prerequisite (note 153 item 6)", () =>
     expect(g.mem.add.mastered).toBe(true);
     return advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
   };
-  it("a failure the same day as its practice leaves the prerequisite mastered; its lapse brings its review due by FSRS", () => {
+  it("a failure the same day as its practice is FSRS-6's same-day review: it lowers stability and takes mastery away", () => {
     let g = finishReview(mastered(), add, { pass: true, units: { add: true } }, nodes).g;
-    const sBefore = g.mem.add.s;
+    const before = g.mem.add;
     g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, nodes).g;
-    expect(g.mem.add.mastered).toBe(true);
-    expect(g.mem.add.s).toBeLessThanOrEqual(sBefore);
-    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
+    expect(g.mem.add.mastered).toBe(false);
+    expect(g.mem.add.s).toBeLessThan(before.s);
+    expect(g.mem.add.last).toBe(before.last);
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-    expect(lessonChoices(g, nodes, model)).toContain("sub");
+    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
   });
 
   it("a failure on a later day takes the prerequisite's mastery away, and the lesson waits for a Good review of it", () => {
@@ -215,5 +215,20 @@ describe("skill economy (theory/160)", () => {
     let cost = 0;
     for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
     expect(e.fund).toBeCloseTo(cost, 9);
+  });
+});
+
+describe("same-day review (fsrs 6.3.4 Scheduler._short_term_stability)", () => {
+  // Values from fsrs 6.3.4 with its default parameters.
+  const cases: [number, boolean, Grade, number][] = [
+    [0.5, false, "good", 0.1858041538884619], [0.5, true, "good", 0.5498762115047141], [0.5, true, "easy", 0.9459532818568193],
+    [3, true, "hard", 3], [20, false, "good", 5.8304202974691846], [20, true, "easy", 29.683433333285013],
+  ];
+  it.each(cases)("S %f, ok %s, %s", (s, ok, grade, want) => {
+    const m: Memory = { u: { s, d: 5, last: 1, mastered: true } };
+    observeSameDay(m, "u", ok, grade);
+    expect(m.u.s).toBeCloseTo(want, 12);
+    expect(m.u.last).toBe(1);
+    expect(m.u.mastered).toBe(ok);
   });
 });

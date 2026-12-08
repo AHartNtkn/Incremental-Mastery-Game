@@ -36,7 +36,7 @@ import { posable } from "../../../interfaces/src/engine/skillfree";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
-/** An amount of inspiration, the currency study funds (decision 2026-11-26 "The learning currency is inspiration, not timber"). */
+/** An amount of inspiration, the currency learning earns (design.md "Two currencies, two jobs"). */
 export const inspiration = (x: number) => `${(Math.round(x) || 0).toLocaleString()} ✨`;
 
 export function Card(props: {
@@ -101,8 +101,8 @@ export function Card(props: {
     props.onMet(id, s, how);
   };
   const solved = (out: Outcome): Exposure => (out.pass ? gradeOf(out.pace?.[node.unit]) : "again");
-  // Practice may look back at the worked example (the project lead, 2026-12-02 03:01; Math Academy does the same); the
-  // practice problem stays as the player left it. Scored items have no look back: note 42 Q2 scores them unaided.
+  // Practice may reopen the worked example; the practice problem stays as the player left it. Scored items have
+  // no such button (interfaces/README.md "The example uses the same tools").
   const [peek, setPeek] = useState(0);
   const [walk] = useState<Posing | undefined>(() => (kind === "build" && lesson ? pose(node.lessonItems[0], [], true) : undefined));
   // the practice posings so far; all but the last were answered wrong (theory/127). The first is drawn when the
@@ -142,8 +142,9 @@ export function Card(props: {
   // stay, and it directs the rest, explaining the steps of the skills they got wrong.
   const [fix, setFix] = useState<{ on: NonNullable<typeof scored>; seed: number; c: Correction } | undefined>();
   // A practice instance answered wrong is corrected by the guide from the player's attempt, then a fresh one
-  // is posed; the LESSON_WRONG_ANSWERS-th wrong one fails the lesson, which waits for a later day (theory/127;
-  // decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window").
+  // is posed (design.md "Lessons have limits": a retry gives a new problem). LESSON_WRONG_ANSWERS wrong answers
+  // in all, practice and scored together, fail the lesson, which waits for a later day (design.md "Philosophy:
+  // mastery learning").
   const wrongTries = tries.length - 1;
   const tryDone = (r: RunResult) => {
     const tryOutcome = lesson ? outcomeIn({ ...lesson, item: tried.item }, node.lessonItems[0])(r) : undefined;
@@ -168,7 +169,7 @@ export function Card(props: {
     if (scored) setFix({ on: { ...scored, item: counting.item }, seed: counting.seed, c: correction(scored.catalog, counting.item, counting.seed, r.log) });
     let pass: boolean;
     if (kind === "build") {
-      const v = lessonVerdict(all.map((x, k) => voteOf(node, outcome(x, k))));
+      const v = lessonVerdict(all.map((x, k) => voteOf(node, outcome(x, k))), Math.max(0, tries.length - 1));
       if (v === "more") {
         setResults(all);
         setCounts((xs) => [...xs, pose(scoredId, posings())]);
@@ -193,8 +194,8 @@ export function Card(props: {
     else setStage("missed");
   };
   const busy = stage === "walk" || stage === "try" || stage === "fix" || stage === "count";
-  // A player who already holds the skill goes straight to the scored items (note 25 C6c, "advance the gate";
-  // The project lead 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
+  // A player who already holds the skill may skip the worked example and practice and go straight to the scored
+  // items (design.md "Philosophy: mastery learning"). The release rule is unchanged: note 42's certificate bounds both conditional
   // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
   const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
   const caption = stage === "walk" ? "Follow the guide."

@@ -10,6 +10,13 @@ describe("note 42 lesson rule", () => {
     expect(lessonVerdict([true, false, true])).toBe("pass");
     expect(lessonVerdict([false, true, false])).toBe("fail");
   });
+  it("three wrong answers in all, practice and scored together, end the lesson", () => {
+    expect(lessonVerdict([false], 2)).toBe("fail");
+    expect(lessonVerdict([true, false], 1)).toBe("more");
+    expect(lessonVerdict([true, false], 2)).toBe("fail");
+    expect(lessonVerdict([true, false], 0)).toBe("more");
+    expect(lessonVerdict([true, true], 2)).toBe("pass");
+  });
   it("one update per unit: a failure on any item is a failure", () => {
     const o = mergeOutcomes(true, [{ pass: true, units: { a: true, b: true } }, { pass: false, units: { a: false } }]);
     expect(o.units).toEqual({ a: false, b: true });

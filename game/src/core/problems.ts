@@ -3,10 +3,8 @@
 // result", "The problem writer is free"). An item poses its family's bank
 // problem (seed 0) and its stored instances (seeds 1..stored; interfaces/src/engine/compile.ts posedFamily),
 // all built ahead and gated; nothing is generated during play. A problem the player has not met is posed
-// first, drawn at random (the project lead, 2026-12-02 03:00: "I don't think a retry should repeat the same problem");
-// once every one has been met, the one the player is least likely to recall now, by the game's memory model
-// applied to each problem (the project lead, 14:27: "if the last time a player saw a problem was a month ago, it's
-// highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
+// first, drawn at random; once every one has been met, the one the player is least likely to recall now, by the
+// game's memory model applied to each problem (design.md A5 "Which problem comes up").
 // Only problems the player can be posed are drawn from: one with prerequisites of its own waits until the
 // player has learned all of them (P, locked, "Made for this skill"; engine/skillfree.ts posable). Each
 // function takes the posable seeds as `open`.

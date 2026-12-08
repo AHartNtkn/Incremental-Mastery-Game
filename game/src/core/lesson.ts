@@ -3,7 +3,7 @@
 // Target: the new unit is encoded, the state FSRS-6's first interval assumes
 // (theory/154 §2: under K3 no release threshold of ours is left to set).
 //
-// Profile (design.md's locked mastery section): a worked example and
+// Profile (design.md "Philosophy: mastery learning"): a worked example and
 // practice, then scored whole items: two, and a third only if the two
 // disagree; the verdict is the majority. If a scored item passes a player
 // without the skill with probability at most g and fails one with it with
@@ -11,15 +11,15 @@
 // for e = g and e = s (note 42 Q2).
 //
 // Each scored item gives one vote for the new unit: the unit's outcome in
-// the item's end state (blame.ts; decision 2026-12-01 "Items are
-// playgrounds, not replays of one stored method", rule 5), so a wrong act
-// the player undid or abandoned does not vote. A unit the end state does
+// the item's end state (blame.ts; interfaces/README.md "Components work on
+// any values": an attempt is judged by where it ends), so a wrong act the
+// player undid or abandoned does not vote. A unit the end state does
 // not observe votes with the whole item's verdict.
 
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
 import { sumPaces } from "./pace";
-import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED } from "./constants.generated";
+import { LESSON_AGREEING_SCORED as AGREE, LESSON_WRONG_ANSWERS, MAX_SCORED } from "./constants.generated";
 
 // MAX_SCORED = 2a - 1 is derived by the game-constants stage.
 export { MAX_SCORED };
@@ -28,11 +28,13 @@ export function voteOf(node: Node, out: Outcome): boolean {
   return out.units[node.unit] ?? out.pass;
 }
 
-/** "pass" | "fail" once decided, "more" while another scored item is needed. */
-export function lessonVerdict(votes: boolean[]): "pass" | "fail" | "more" {
+/** "pass" | "fail" once decided, "more" while another scored item is needed. `wrongBefore` counts the
+ *  practice's wrong answers: LESSON_WRONG_ANSWERS wrong answers in all, practice and scored together, end the
+ *  lesson (design.md "Philosophy: mastery learning"). */
+export function lessonVerdict(votes: boolean[], wrongBefore = 0): "pass" | "fail" | "more" {
   const yes = votes.filter(Boolean).length, no = votes.length - yes;
   if (yes >= AGREE) return "pass";
-  if (no >= AGREE) return "fail";
+  if (no >= AGREE || wrongBefore + no >= LESSON_WRONG_ANSWERS) return "fail";
   return "more";
 }
 

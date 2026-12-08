@@ -30,8 +30,8 @@ export function ItemRunner(props: {
   guideDelayMs?: number;
   /** A guided correction: the player's sound commits restored and the script from there (note 25 C5). */
   resume?: { restore: Move[]; script: ScriptStep[] };
-  /** Practice only: show the worked example again (the project lead, 2026-12-02 03:01). Never passed to a scored item,
-   *  which note 42 Q2 requires unaided. */
+  /** Practice only: reopen the worked example. Never passed to a scored item (interfaces/README.md "The example
+   *  uses the same tools"). */
   onLookBack?: () => void;
   onDone: (r: RunResult) => void;
 }) {

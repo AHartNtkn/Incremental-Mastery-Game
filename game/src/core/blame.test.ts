@@ -8,7 +8,7 @@ const entry = (unit: string, ok: boolean, unscored = false) =>
   ({ accepted: true, unit, step: unit, verdict: { ok }, right: ok, unscored } as unknown as LogEntry);
 const undo = { accepted: true, unit: "glue", step: "undo", move: { kind: "undo", args: [] }, verdict: { ok: true } } as unknown as LogEntry;
 
-describe("blame follows the end state (decision 2026-12-01, playgrounds rule 5)", () => {
+describe("blame follows the end state (design.md: blame and credit go to the right skill)", () => {
   it("fails the units the end state names and credits standing right acts", () => {
     const out = outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", true)], undefined, { faulty: ["add.fact"], missing: ["pv.tens"] });
     expect(out.units).toEqual({ "add.fact": false, "pv.ones": true, "pv.tens": false });

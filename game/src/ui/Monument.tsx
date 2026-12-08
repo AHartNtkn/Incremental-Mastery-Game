@@ -16,7 +16,7 @@ import { ItemRunner } from "./ItemRunner";
 import { coins } from "./CoinShop";
 import { scaled } from "../core/puzzles";
 
-/** The radial chart of a puzzle's scores (decision 2026-12-01 "Puzzle score shown as a radial chart"): one axis per
+/** The radial chart of a puzzle's scores (design.md A9 "How a puzzle is scored"): one axis per
  *  metric, the ideal at the rim and the worst counted at the centre, each kept solution a polygon. With fewer than
  *  three metrics the axes are bars. The bonus is computed from the dominated region (core/puzzles.ts), not from
  *  the drawn area. */

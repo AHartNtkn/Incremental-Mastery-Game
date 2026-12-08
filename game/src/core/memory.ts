@@ -7,8 +7,8 @@
 import { D_LESSON, DECAY, DESIRED_RETENTION, FACT, MAX_INTERVAL, S0, S0_EASY, S0_GOOD, S0_HARD, STABILITY_MIN, TARGET, W } from "./constants.generated";
 export { D_LESSON, DECAY, DESIRED_RETENTION, FACT, MAX_INTERVAL, S0, STABILITY_MIN, TARGET, W };
 
-/** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
- *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS's Hard, Good and Easy. */
+/** The grade of an observed success, from its time against the item's par (src/core/pace.ts; design.md
+ *  "How speed is rated"). FSRS's Hard, Good and Easy. */
 export type Grade = "hard" | "good" | "easy";
 const GRADE_NUMBER: Record<Grade, number> = { hard: 2, good: 3, easy: 4 };
 // FSRS-6: the increment is multiplied by w15 on a Hard success and w16 on an Easy one.
@@ -48,10 +48,14 @@ export function sLapse(s: number, d: number, r: number): number {
   return Math.max(STABILITY_MIN, Math.min(s / Math.exp(W[17] * W[18]), lapse));
 }
 
-/** FSRS-6's same-day review (note 146): S e^(w17 (G - 3 + w18)) S^(-w19), never lowered by a success.
- *  A lesson's scored items after its first presentation are same-day reviews. */
-export const sSameDay = (s: number, grade: Grade) =>
-  s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19]));
+/** FSRS-6's same-day review (fsrs 6.3.4 Scheduler._short_term_stability): S e^(w17 (G - 3 + w18)) S^(-w19),
+ *  never lowered by a success (Hard, Good or Easy), and at least STABILITY_MIN. */
+const sShortTerm = (s: number, g: number) => {
+  const inc = Math.exp(W[17] * (g - 3 + W[18])) * Math.pow(s, -W[19]);
+  return Math.max(STABILITY_MIN, s * (g > 1 ? Math.max(1, inc) : inc));
+};
+/** A success's same-day review; a lesson's scored items after its first presentation are same-day reviews (note 146). */
+export const sSameDay = (s: number, grade: Grade) => sShortTerm(s, GRADE_NUMBER[grade]);
 
 export type UnitMem = { s: number; d: number; last: number };
 /** A learned skill's unit: its memory, and whether the skill is mastered (design.md "Philosophy: mastery
@@ -72,6 +76,16 @@ export function observe(m: Memory, u: string, ok: boolean, t: number, grade: Gra
   const d = nextD(cur.d, ok ? GRADE_NUMBER[grade] : 1);
   m[u] = ok ? { s: sSuccess(cur.s, cur.d, r, grade), d, last: t, mastered: cur.mastered || grade !== "hard" }
     : { s: Math.min(cur.s, sLapse(cur.s, cur.d, r)), d, last: t, mastered: false };
+}
+
+/** Apply one observed outcome for a learned unit already practised today: FSRS-6's same-day review, which
+ *  updates stability by sShortTerm and difficulty as any rating does (fsrs 6.3.4 Scheduler.review_card, under a
+ *  day since the last review). The unit keeps its day stamp. */
+export function observeSameDay(m: Memory, u: string, ok: boolean, grade: Grade = "good"): void {
+  const cur = m[u];
+  if (!cur) return;
+  const g = ok ? GRADE_NUMBER[grade] : 1;
+  m[u] = { s: sShortTerm(cur.s, g), d: nextD(cur.d, g), last: cur.last, mastered: ok ? cur.mastered || grade !== "hard" : false };
 }
 
 /** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */

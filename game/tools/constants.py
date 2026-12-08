@@ -186,17 +186,20 @@ def max_scored(agreeing):
     return 2 * agreeing - 1
 
 
-def lesson_wrong_answers(questions, agreeing):
-    """Math Academy's window (decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's
-    question window"): the lesson fails once it can no longer show mastery within `questions` answers. An answer
-    is a fresh problem answered once, as Math Academy counts it (theory/127). After w wrong practice instances
-    the earliest pass is w wrong, one right, then `agreeing` scored items: w + 1 + agreeing answers. That fits
-    the window while w <= questions - 1 - agreeing, so the practice ends, failed, at its
-    (questions - agreeing)-th wrong instance."""
-    w = questions - agreeing
-    if w < 1:
-        raise Refuse(f"a window of {questions} questions leaves no try for a lesson that needs {agreeing} agreeing scored items")
-    return w
+def lesson_posings(wrong, agreeing):
+    """The most problems one lesson can pose (design.md "Philosophy: mastery learning"): the worked example, then
+    practice problems until one is answered right, then scored problems until `agreeing` of them agree; `wrong`
+    wrong answers in all, practice and scored together, or `agreeing` wrong scored problems, end it. Counted over
+    every course a lesson can take."""
+    def scored(yes, no, left):
+        if yes >= agreeing or no >= agreeing or left == 0:
+            return 0
+        return 1 + max(scored(yes + 1, no, left), scored(yes, no + 1, left - 1))
+    best = 0
+    for w in range(wrong):  # w wrong practice answers, then a right one
+        best = max(best, w + 1 + scored(0, 0, wrong - w))
+    best = max(best, wrong)  # the practice's own wrong answers end it
+    return 1 + best
 
 
 def dec(f):
@@ -235,18 +238,12 @@ def derive(v, kind):
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
     put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
-    put("MAX_GUESS", 1 - v["DESIRED_RETENTION"],
-        "constraints L9 (the project lead's goal, 2026-12-07 02:49; theory/154): a player without the skill passes a scored problem no more often than FSRS expects a player with it to fail a review, 1 - DESIRED_RETENTION; it bounds the best skill-free strategy computed for a posing, with no reserve",
-        ["DESIRED_RETENTION"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
-    put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
-        "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
-        ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
-    lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
+    lesson = lesson_posings(int(v["LESSON_WRONG_ANSWERS"]), int(v["LESSON_AGREEING_SCORED"]))
     put("POOL_PROBLEMS", Fraction(pool_problems(v["W"], int(v["LESSON_AGREEING_SCORED"]), v["W"][15], FSRS_TARGET, lesson,
                                                 v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
         "theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS)",
-        ["W", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
+        ["W", "DECAY", "LESSON_WRONG_ANSWERS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
 

@@ -1,10 +1,8 @@
-// What a puzzle pays (note 76 Prop. 8; note 82 Rule R3; note 85 §1 rule B; decision 2026-11-26 "Coin levels per
-// building, priced on the reference path, and puzzle bonuses summed"). One function per rule, nothing typed.
+// What a puzzle pays (note 76 Prop. 8; note 82 Rule R3; note 85 §1 rule B; design.md A9 "How puzzles pay"). One function per rule, nothing typed.
 //
 // - The player's solutions to a puzzle are points in its metric space. The rate is a bounded increasing
 //   function of the hypervolume H of the region they dominate, from the reference point (each metric's worst
-//   value counted) to the ideal point (note 76 Prop. 8: the hypervolume, not the convex hull the project lead first
-//   named, because a hull adds nothing for a non-dominated point inside it, so a real trade-off would pay
+//   value counted) to the ideal point (note 76 Prop. 8: the hypervolume, not the convex hull, because a hull adds nothing for a non-dominated point inside it, so a real trade-off would pay
 //   nothing; the hypervolume is strictly monotone under Pareto dominance).
 // - Measured in the box between the two points scaled to the unit cube, H* = 1, so the gap is g = 1 − H
 //   (note 82 R3): g = 1 before any solution counts, 0 at the ideal point.

@@ -6,20 +6,20 @@
 /** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; design.md 'When a review is due'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: docs/design.md. */
 export const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
 
-/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: docs/design.md. */
+/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN), part of the published model design.md 'When reviews come up' names. Source: docs/design.md. */
 export const STABILITY_MIN = 0.001;
 
 /** sourced: FSRS-6 forgetting curve exponent, -w20. Source: docs/design.md. */
 export const DECAY = -0.1542;
 
-/** sourced: fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32. Source: docs/design.md. */
+/** sourced: fsrs 6.3.4 Scheduler default desired_retention: design.md 'When a review is due': a review comes due when FSRS-6, with its published default settings, predicts recall has dropped to 90%. Source: docs/design.md. */
 export const DESIRED_RETENTION = 0.9;
 
 /** sourced: fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153). Source: docs/design.md. */
 export const MAX_INTERVAL = 36500;
 
-/** sourced: The most answers a lesson's practice and scored problems take: with two agreeing scored problems needed, it gives LESSON_WRONG_ANSWERS = 3, design.md's mastery paragraph 'three wrong answers in all end the lesson'. Taken from Math Academy's published 2-5 question window. Source: docs/design.md. */
-export const MA_KP_QUESTIONS = 5;
+/** sourced: design.md 'Philosophy: mastery learning': three wrong answers in all, practice and scored problems together, end the lesson for the day. Source: docs/design.md. */
+export const LESSON_WRONG_ANSWERS = 3;
 
 /** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3). Source: docs/design.md. */
 export const FIRST_LESSON_EARNS = 1;
@@ -30,10 +30,10 @@ export const END_HARVEST = 1000000000;
 /** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/P.md. */
 export const REMEMBER_BOUND = 0.5;
 
-/** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years, the standard the project lead set for 'unlikely to remember its answer' (note 159). Source: docs/theory/159-recall-of-a-solved-problem.md. */
+/** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years (note 159). Source: docs/theory/159-recall-of-a-solved-problem.md. */
 export const POOL_HORIZON_DAYS = 3650;
 
-/** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
+/** sourced: design.md 'Philosophy: mastery learning': the player solves two scored problems correctly without help, and a third decides if those two split. Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
 /** sourced: design.md 'How speed is rated': the cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time. Source: docs/design.md. */
@@ -47,6 +47,9 @@ export const KLM_RUN_CV = 0.31;
 
 /** sourced: Card, Moran and Newell (1980): the KLM prediction's root-mean-square error is 21% of the predicted time for a single task (note 155 §3). Source: docs/theory/155-par-and-the-easy-multiple.md. */
 export const KLM_MODEL_ERROR = 0.21;
+
+/** sourced: design.md 'How rarely guessing can pass': a player who doesn't have a skill passes a scored test of it at most 1 time in 10, whatever they try. Source: docs/design.md. */
+export const MAX_GUESS = 0.1;
 
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). c, the coin unit: one building's share of a lesson's payment before upgrades and puzzles (161 section 7). Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule. Source: docs/theory/161-coin-prices-without-a-reference-player.md. */
 export const COIN_BASE_PRODUCTION = 240;
@@ -84,17 +87,11 @@ export const S0_GOOD = 2.3065;
 /** derived: FSRS-6 first-Easy stability w3. From W. */
 export const S0_EASY = 8.2956;
 
-/** derived: constraints L9 (the project lead's goal, 2026-12-07 02:49; theory/154): a player without the skill passes a scored problem no more often than FSRS expects a player with it to fail a review, 1 - DESIRED_RETENTION; it bounds the best skill-free strategy computed for a posing, with no reserve. From DESIRED_RETENTION. */
-export const MAX_GUESS = 0.1;
-
 /** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
-/** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
-export const LESSON_WRONG_ANSWERS = 3;
-
-/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
-export const POOL_PROBLEMS = 15;
+/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, LESSON_WRONG_ANSWERS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+export const POOL_PROBLEMS = 14;
 
 export const TUNING = {
   /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */

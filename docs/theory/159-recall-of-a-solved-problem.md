@@ -25,8 +25,11 @@ R(t) = (1 + F·t/S)^(−w₂₀), with w₂₀ = 0.1542 and F = 0.9^(−1/w₂�
 
 The skill's reviews are a separate card. A problem comes back only after
 every other problem of the skill has been posed, one per posing, so it
-returns soonest on the skill's densest schedule: the longest lesson's 7
-posings on day 0, then every review rated Hard, each at the skill's
+returns soonest on the skill's densest schedule: the longest lesson's 6
+posings on day 0 (the worked example, then two wrong practice problems and
+a right one and two scored problems, or one wrong practice problem and a
+right one and three scored problems: design.md's lesson ends at three
+wrong answers in all; `game/tools/constants.py` `lesson_posings`), then every review rated Hard, each at the skill's
 target recall but no sooner than the next day, with FSRS-6's own
 difficulty (note 162). On that schedule the first problem posed returns
 soonest.
@@ -36,11 +39,11 @@ soonest.
 R(t) = 1/2 at t* = (2^(1/w₂₀) − 1)·S/F = 88.6 × 0.212 / 0.98035 ≈ 19.2
 days, inside ten years.
 
-The densest schedule's posings, in days: 0 (×7), 1.0, 2.0, 3.0, 4.2, 6.1,
-8.6, 12.1, 16.6, then 22.3. That is 15 posings before day 19.2. With 15
-problems, the first one comes back at the 16th posing, on day 22.3, when
-its recall is below 1/2. With 14 it would come back on day 16.6, when it
-is still above. So `POOL_PROBLEMS` = 15 (`game/tools/constants.py`
+The densest schedule's posings, in days: 0 (×6), 1.0, 2.0, 3.0, 4.2, 6.1,
+8.6, 12.1, 16.6, then 22.3. That is 14 posings before day 19.2. With 14
+problems, the first one comes back at the 15th posing, on day 22.3, when
+its recall is below 1/2. With 13 it would come back on day 16.6, when it
+is still above. So `POOL_PROBLEMS` = 14 (`game/tools/constants.py`
 `pool_problems`).
 
 ## 3. What the model leaves out
