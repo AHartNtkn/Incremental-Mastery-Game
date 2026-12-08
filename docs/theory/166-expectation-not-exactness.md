@@ -97,3 +97,21 @@ and the slowest sometimes buys two. This uses a range of paces as an input, whic
    steady player's choice), or price for steady players across a range of paces (a fast learner sometimes waits
    a day or two, and money limits choice for the typical player). The second changes A4 "Who prices are set
    for" and "The start", whose wording is brought once the choice is made.
+
+   Settled 2026-12-08 by the project lead's 15:57 statement: price for steady players. The rule this gives,
+   computed by `166-typical-income.ts`: one price line P₁·r^n fitted so that the steady players across the
+   range of paces stay as close as possible to one next price a day (the least largest log-deviation), and the
+   start the smallest for which the middle pace's day never reaches two next prices, ρ < 1 + r. On grade 4,
+   with paces of 1 to 10 lessons a day and 3 a day as the middle, that start lies between 10 and 15 skills (the
+   floor rule gave 24). Proposed wording, put to the project lead:
+
+   > **Who prices are set for.** Prices are set for a typical player who keeps up with reviews and collects once
+   > a day, at any pace from 15 minutes a day to several hours. For that player one day's income usually buys
+   > the next skill, and not much more. A player who learns much faster may sometimes wait a day or two for a
+   > skill, and one who learns much slower may sometimes buy two at once.
+
+   > **The start.** The first lesson is free, and the player starts with enough inspiration for the first few
+   > skills. How many is worked out for each subject: the smallest start for which, from then on, one day's
+   > income doesn't buy two skills at once for a typical player. So the choice A4 describes, of which skill to
+   > build first, matters.
+
