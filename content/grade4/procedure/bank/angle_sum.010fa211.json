@@ -51,7 +51,11 @@
       5,
       6
      ],
-     "reason": "write one of the parts, 65, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 65, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s3",
@@ -63,7 +67,11 @@
       9,
       4
      ],
-     "reason": "write one of the parts, 49, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 49, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s4",
@@ -75,7 +83,11 @@
       8,
       2
      ],
-     "reason": "write one of the parts, 28, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 28, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s5",
@@ -91,6 +103,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -107,6 +123,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -119,7 +139,11 @@
       2,
       2
      ],
-     "reason": "22 is 10 or more: keep the 2 in the ones and carry 2 to the tens"
+     "reason": "22 is 10 or more: keep the 2 in the ones and carry 2 to the tens",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s8",
@@ -135,6 +159,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -151,6 +179,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -167,6 +199,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -179,7 +215,11 @@
       4,
       1
      ],
-     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds"
+     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s12",
@@ -194,6 +234,10 @@
        "key": "columns:carry",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -211,6 +255,32 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
      ]
     }
    ]

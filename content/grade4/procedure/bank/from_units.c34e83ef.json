@@ -21,6 +21,9 @@
      ],
      "result": 4000,
      "reason": "4 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -44,6 +47,9 @@
      ],
      "result": 300,
      "reason": "30 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -67,6 +73,9 @@
      ],
      "result": 4300,
      "reason": "add the thousands and the tens: 4000 + 300",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -79,6 +88,35 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:c1",
+      "given:u1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:c2",
+      "given:u2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2"
      ]
     }
    ]

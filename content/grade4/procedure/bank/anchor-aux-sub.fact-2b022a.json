@@ -198,6 +198,10 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "op": "sub.fact"
@@ -218,6 +222,10 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "in": [
+      34,
+      35
+     ],
      "after": [
       "step:s1"
      ],
@@ -242,6 +250,10 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "in": [
+      34,
+      35
+     ],
      "after": [
       "step:s2"
      ],
@@ -260,6 +272,10 @@
      ],
      "result": 3,
      "reason": "take one from the hundreds: 4 becomes 3",
+     "in": [
+      34,
+      35
+     ],
      "after": [
       "step:s3"
      ],
@@ -278,6 +294,10 @@
      ],
      "result": 10,
      "reason": "that one is ten tens: 0 becomes 10",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "key": "columns:top[i]",
@@ -292,7 +312,11 @@
       "step:s5"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      34,
+      35
+     ]
     },
     {
      "id": "s7",
@@ -302,6 +326,10 @@
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "key": "columns:top[k]",
@@ -318,6 +346,11 @@
      ],
      "result": 7,
      "reason": "subtract the ones digits: 10 − 3",
+     "in": [
+      34,
+      35,
+      36
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -340,6 +373,10 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -356,6 +393,11 @@
      ],
      "result": 5,
      "reason": "subtract the tens digits: 9 − 4",
+     "in": [
+      34,
+      35,
+      37
+     ],
      "after": [
       "step:s9"
      ],
@@ -381,6 +423,10 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -397,6 +443,11 @@
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
+     "in": [
+      34,
+      35,
+      38
+     ],
      "after": [
       "step:s11"
      ],
@@ -416,6 +467,10 @@
      ],
      "result": 57,
      "reason": "read the difference off the chart: 57",
+     "in": [
+      34,
+      35
+     ],
      "aux": [
       {
        "key": "any:row",

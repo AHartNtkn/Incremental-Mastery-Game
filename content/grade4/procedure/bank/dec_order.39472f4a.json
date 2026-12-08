@@ -84,6 +84,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -107,6 +110,9 @@
      ],
      "result": 160,
      "reason": "16 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -130,6 +136,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -153,6 +162,9 @@
      ],
      "result": 60,
      "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -176,6 +188,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -199,6 +214,9 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      5
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -223,7 +241,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s13",
@@ -232,7 +255,12 @@
       "step:s12"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s14",
@@ -245,7 +273,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s15",
@@ -254,7 +287,12 @@
       "step:s14"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s16",
@@ -270,6 +308,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      7,
+      8
      ]
     },
     {
@@ -285,7 +328,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s18",
@@ -305,6 +353,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -320,7 +371,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s20",
@@ -340,6 +394,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -353,7 +410,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      9,
+      10
+     ]
     },
     {
      "id": "s22",
@@ -362,7 +424,12 @@
       "step:s21"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      6,
+      9,
+      10
+     ]
     },
     {
      "id": "s23",
@@ -378,6 +445,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      9,
+      10
      ]
     },
     {
@@ -393,7 +465,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      9,
+      10
+     ]
     },
     {
      "id": "s25",
@@ -412,6 +489,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      9,
+      10
      ]
     },
     {
@@ -427,7 +509,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      9,
+      10
+     ]
     },
     {
      "id": "s27",
@@ -446,6 +533,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      9,
+      10
      ]
     },
     {
@@ -461,7 +553,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      9,
+      10
+     ]
     },
     {
      "id": "s29",
@@ -480,6 +577,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      9,
+      10
      ]
     },
     {
@@ -497,6 +599,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -512,7 +617,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s32",
@@ -533,6 +641,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -545,7 +656,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      11,
+      12
+     ]
     },
     {
      "id": "s34",
@@ -554,7 +670,12 @@
       "step:s33"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      6,
+      11,
+      12
+     ]
     },
     {
      "id": "s35",
@@ -570,6 +691,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      11,
+      12
      ]
     },
     {
@@ -585,7 +711,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      11,
+      12
+     ]
     },
     {
      "id": "s37",
@@ -605,6 +736,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -620,7 +754,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s39",
@@ -639,6 +776,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      13,
+      14
      ]
     },
     {
@@ -654,7 +796,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      13,
+      14
+     ]
     },
     {
      "id": "s41",
@@ -674,6 +821,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -689,7 +839,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s43",
@@ -708,6 +861,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      15,
+      16
      ]
     },
     {
@@ -723,7 +881,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      15,
+      16
+     ]
     },
     {
      "id": "s45",
@@ -742,6 +905,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      15,
+      16
      ]
     },
     {
@@ -757,7 +925,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      15,
+      16
+     ]
     },
     {
      "id": "s47",
@@ -777,6 +950,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -792,7 +968,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s49",
@@ -816,6 +995,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -829,7 +1011,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      17,
+      18
+     ]
     },
     {
      "id": "s51",
@@ -838,7 +1025,12 @@
       "step:s50"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      6,
+      17,
+      18
+     ]
     },
     {
      "id": "s52",
@@ -854,6 +1046,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      17,
+      18
      ]
     },
     {
@@ -869,7 +1066,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      17,
+      18
+     ]
     },
     {
      "id": "s54",
@@ -888,6 +1090,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      17,
+      18
      ]
     },
     {
@@ -903,7 +1110,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      17,
+      18
+     ]
     },
     {
      "id": "s56",
@@ -922,6 +1134,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      17,
+      18
      ]
     },
     {
@@ -937,7 +1154,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      17,
+      18
+     ]
     },
     {
      "id": "s58",
@@ -957,6 +1179,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -972,7 +1197,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s60",
@@ -991,6 +1219,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      19,
+      20
      ]
     },
     {
@@ -1006,7 +1239,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      19,
+      20
+     ]
     },
     {
      "id": "s62",
@@ -1025,6 +1263,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      19,
+      20
      ]
     },
     {
@@ -1040,7 +1283,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      19,
+      20
+     ]
     },
     {
      "id": "s64",
@@ -1059,6 +1307,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      19,
+      20
      ]
     },
     {
@@ -1074,7 +1327,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      19,
+      20
+     ]
     },
     {
      "id": "s66",
@@ -1094,6 +1352,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -1109,7 +1370,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s68",
@@ -1128,6 +1392,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      6,
+      21,
+      22
      ]
     },
     {
@@ -1143,7 +1412,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      6,
+      21,
+      22
+     ]
     },
     {
      "id": "s70",
@@ -1163,6 +1437,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -1178,7 +1455,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s72",
@@ -1203,6 +1483,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -1233,6 +1516,218 @@
       "step:s32",
       "step:s49",
       "step:s72"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s11",
+      "step:s3#0",
+      "step:s14",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s11",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s11",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s14",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s14",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s14",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s14",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s14",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s14",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s5#0",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 22,
+     "name": "compare_big",
+     "parent": 21,
+     "params": [
+      "step:s5#0",
+      "step:s14"
      ]
     }
    ]
@@ -1310,6 +1805,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -1333,6 +1831,9 @@
      ],
      "result": 160,
      "reason": "16 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1356,6 +1857,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -1379,6 +1883,9 @@
      ],
      "result": 60,
      "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1417,7 +1924,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s12",
@@ -1426,7 +1938,12 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s13",
@@ -1439,7 +1956,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s14",
@@ -1448,7 +1970,12 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s15",
@@ -1464,6 +1991,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      5,
+      6
      ]
     },
     {
@@ -1479,7 +2011,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s17",
@@ -1499,6 +2036,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1514,7 +2054,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s19",
@@ -1534,6 +2077,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1547,7 +2093,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s21",
@@ -1556,7 +2107,12 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s22",
@@ -1572,6 +2128,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -1587,7 +2148,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s24",
@@ -1606,6 +2172,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -1621,7 +2192,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s26",
@@ -1640,6 +2216,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -1655,7 +2236,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s28",
@@ -1674,6 +2260,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -1691,6 +2282,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1706,7 +2300,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s31",
@@ -1727,6 +2324,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1739,7 +2339,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s33",
@@ -1748,7 +2353,12 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s34",
@@ -1764,6 +2374,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      9,
+      10
      ]
     },
     {
@@ -1779,7 +2394,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s36",
@@ -1799,6 +2419,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1814,7 +2437,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s38",
@@ -1833,6 +2459,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      11,
+      12
      ]
     },
     {
@@ -1848,7 +2479,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      11,
+      12
+     ]
     },
     {
      "id": "s40",
@@ -1868,6 +2504,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1883,7 +2522,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s42",
@@ -1902,6 +2544,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -1917,7 +2564,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s44",
@@ -1936,6 +2588,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -1951,7 +2608,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s46",
@@ -1971,6 +2633,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -1986,7 +2651,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s48",
@@ -2010,6 +2678,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2023,7 +2694,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s50",
@@ -2032,7 +2708,12 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s51",
@@ -2048,6 +2729,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -2063,7 +2749,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s53",
@@ -2082,6 +2773,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -2097,7 +2793,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s55",
@@ -2116,6 +2817,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -2131,7 +2837,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s57",
@@ -2151,6 +2862,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2166,7 +2880,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s59",
@@ -2185,6 +2902,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -2200,7 +2922,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s61",
@@ -2219,6 +2946,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -2234,7 +2966,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s63",
@@ -2253,6 +2990,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -2268,7 +3010,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s65",
@@ -2288,6 +3035,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2303,7 +3053,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s67",
@@ -2322,6 +3075,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      19,
+      20
      ]
     },
     {
@@ -2337,7 +3095,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      19,
+      20
+     ]
     },
     {
      "id": "s69",
@@ -2357,6 +3120,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2372,7 +3138,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s71",
@@ -2397,6 +3166,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2427,6 +3199,200 @@
       "step:s31",
       "step:s48",
       "step:s71"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s11",
+      "step:s3#0",
+      "step:s13",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s11",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s13",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s13",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s5#0",
+      "step:s13"
      ]
     }
    ]
@@ -2504,6 +3470,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -2527,6 +3496,9 @@
      ],
      "result": 160,
      "reason": "16 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -2564,6 +3536,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -2587,6 +3562,9 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -2611,7 +3589,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s12",
@@ -2620,7 +3603,12 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s13",
@@ -2633,7 +3621,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s14",
@@ -2642,7 +3635,12 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s15",
@@ -2658,6 +3656,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      5,
+      6
      ]
     },
     {
@@ -2673,7 +3676,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s17",
@@ -2693,6 +3701,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2708,7 +3719,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s19",
@@ -2728,6 +3742,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2741,7 +3758,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s21",
@@ -2750,7 +3772,12 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s22",
@@ -2766,6 +3793,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -2781,7 +3813,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s24",
@@ -2800,6 +3837,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -2815,7 +3857,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s26",
@@ -2834,6 +3881,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -2849,7 +3901,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s28",
@@ -2868,6 +3925,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -2885,6 +3947,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2900,7 +3965,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s31",
@@ -2921,6 +3989,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -2933,7 +4004,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s33",
@@ -2942,7 +4018,12 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s34",
@@ -2958,6 +4039,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      9,
+      10
      ]
     },
     {
@@ -2973,7 +4059,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s36",
@@ -2993,6 +4084,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3008,7 +4102,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s38",
@@ -3027,6 +4124,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      11,
+      12
      ]
     },
     {
@@ -3042,7 +4144,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      11,
+      12
+     ]
     },
     {
      "id": "s40",
@@ -3062,6 +4169,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3077,7 +4187,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s42",
@@ -3096,6 +4209,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -3111,7 +4229,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s44",
@@ -3130,6 +4253,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -3145,7 +4273,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s46",
@@ -3165,6 +4298,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3180,7 +4316,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s48",
@@ -3204,6 +4343,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3217,7 +4359,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s50",
@@ -3226,7 +4373,12 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s51",
@@ -3242,6 +4394,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -3257,7 +4414,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s53",
@@ -3276,6 +4438,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -3291,7 +4458,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s55",
@@ -3310,6 +4482,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -3325,7 +4502,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s57",
@@ -3345,6 +4527,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3360,7 +4545,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s59",
@@ -3379,6 +4567,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -3394,7 +4587,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s61",
@@ -3413,6 +4611,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -3428,7 +4631,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s63",
@@ -3447,6 +4655,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -3462,7 +4675,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s65",
@@ -3482,6 +4700,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3497,7 +4718,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s67",
@@ -3516,6 +4740,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      19,
+      20
      ]
     },
     {
@@ -3531,7 +4760,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      19,
+      20
+     ]
     },
     {
      "id": "s69",
@@ -3551,6 +4785,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3566,7 +4803,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s71",
@@ -3591,6 +4831,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -3621,6 +4864,200 @@
       "step:s31",
       "step:s48",
       "step:s71"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s10",
+      "step:s3#0",
+      "step:s13",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s10",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s10",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s13",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s13",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s5#0",
+      "step:s13"
      ]
     }
    ]
@@ -3698,6 +5135,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -3721,6 +5161,9 @@
      ],
      "result": 160,
      "reason": "16 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -3773,7 +5216,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s11",
@@ -3782,7 +5230,12 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -3795,7 +5248,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s13",
@@ -3804,7 +5262,12 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s14",
@@ -3820,6 +5283,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      3,
+      4
      ]
     },
     {
@@ -3835,7 +5303,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s16",
@@ -3855,6 +5328,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -3870,7 +5346,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s18",
@@ -3890,6 +5369,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -3903,7 +5385,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s20",
@@ -3912,7 +5399,12 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -3928,6 +5420,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -3943,7 +5440,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s23",
@@ -3962,6 +5464,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -3977,7 +5484,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s25",
@@ -3996,6 +5508,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -4011,7 +5528,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s27",
@@ -4030,6 +5552,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -4047,6 +5574,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4062,7 +5592,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s30",
@@ -4083,6 +5616,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4095,7 +5631,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s32",
@@ -4104,7 +5645,12 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s33",
@@ -4120,6 +5666,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      7,
+      8
      ]
     },
     {
@@ -4135,7 +5686,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s35",
@@ -4155,6 +5711,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4170,7 +5729,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s37",
@@ -4189,6 +5751,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      9,
+      10
      ]
     },
     {
@@ -4204,7 +5771,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      9,
+      10
+     ]
     },
     {
      "id": "s39",
@@ -4224,6 +5796,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4239,7 +5814,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s41",
@@ -4258,6 +5836,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -4273,7 +5856,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s43",
@@ -4292,6 +5880,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -4307,7 +5900,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s45",
@@ -4327,6 +5925,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4342,7 +5943,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s47",
@@ -4366,6 +5970,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4379,7 +5986,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s49",
@@ -4388,7 +6000,12 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s50",
@@ -4404,6 +6021,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -4419,7 +6041,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s52",
@@ -4438,6 +6065,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -4453,7 +6085,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s54",
@@ -4472,6 +6109,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -4487,7 +6129,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s56",
@@ -4507,6 +6154,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4522,7 +6172,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s58",
@@ -4541,6 +6194,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -4556,7 +6214,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s60",
@@ -4575,6 +6238,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -4590,7 +6258,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s62",
@@ -4609,6 +6282,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -4624,7 +6302,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s64",
@@ -4644,6 +6327,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4659,7 +6345,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s66",
@@ -4678,6 +6367,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      17,
+      18
      ]
     },
     {
@@ -4693,7 +6387,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      17,
+      18
+     ]
     },
     {
      "id": "s68",
@@ -4713,6 +6412,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4728,7 +6430,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s70",
@@ -4753,6 +6458,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -4783,6 +6491,182 @@
       "step:s30",
       "step:s47",
       "step:s70"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s10",
+      "step:s3#0",
+      "step:s12",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s12",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s12",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s12"
      ]
     }
    ]
@@ -4874,6 +6758,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -4897,6 +6784,9 @@
      ],
      "result": 60,
      "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -4920,6 +6810,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -4943,6 +6836,9 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -4967,7 +6863,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s12",
@@ -4976,7 +6877,12 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s13",
@@ -4989,7 +6895,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s14",
@@ -4998,7 +6909,12 @@
       "step:s13"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s15",
@@ -5014,6 +6930,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      5,
+      6
      ]
     },
     {
@@ -5029,7 +6950,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s17",
@@ -5049,6 +6975,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5064,7 +6993,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s19",
@@ -5084,6 +7016,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5097,7 +7032,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s21",
@@ -5106,7 +7046,12 @@
       "step:s20"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s22",
@@ -5122,6 +7067,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -5137,7 +7087,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s24",
@@ -5156,6 +7111,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -5171,7 +7131,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s26",
@@ -5190,6 +7155,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -5205,7 +7175,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      7,
+      8
+     ]
     },
     {
      "id": "s28",
@@ -5224,6 +7199,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      7,
+      8
      ]
     },
     {
@@ -5241,6 +7221,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5256,7 +7239,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s31",
@@ -5277,6 +7263,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5289,7 +7278,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s33",
@@ -5298,7 +7292,12 @@
       "step:s32"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s34",
@@ -5314,6 +7313,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      9,
+      10
      ]
     },
     {
@@ -5329,7 +7333,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      9,
+      10
+     ]
     },
     {
      "id": "s36",
@@ -5349,6 +7358,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5364,7 +7376,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s38",
@@ -5383,6 +7398,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      11,
+      12
      ]
     },
     {
@@ -5398,7 +7418,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      11,
+      12
+     ]
     },
     {
      "id": "s40",
@@ -5418,6 +7443,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5433,7 +7461,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s42",
@@ -5452,6 +7483,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -5467,7 +7503,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s44",
@@ -5486,6 +7527,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      13,
+      14
      ]
     },
     {
@@ -5501,7 +7547,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      13,
+      14
+     ]
     },
     {
      "id": "s46",
@@ -5521,6 +7572,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5536,7 +7590,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s48",
@@ -5560,6 +7617,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5573,7 +7633,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s50",
@@ -5582,7 +7647,12 @@
       "step:s49"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s51",
@@ -5598,6 +7668,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -5613,7 +7688,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s53",
@@ -5632,6 +7712,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -5647,7 +7732,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s55",
@@ -5666,6 +7756,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      15,
+      16
      ]
     },
     {
@@ -5681,7 +7776,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      15,
+      16
+     ]
     },
     {
      "id": "s57",
@@ -5701,6 +7801,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5716,7 +7819,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s59",
@@ -5735,6 +7841,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -5750,7 +7861,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s61",
@@ -5769,6 +7885,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -5784,7 +7905,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s63",
@@ -5803,6 +7929,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      17,
+      18
      ]
     },
     {
@@ -5818,7 +7949,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      17,
+      18
+     ]
     },
     {
      "id": "s65",
@@ -5838,6 +7974,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5853,7 +7992,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s67",
@@ -5872,6 +8014,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      4,
+      19,
+      20
      ]
     },
     {
@@ -5887,7 +8034,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      4,
+      19,
+      20
+     ]
     },
     {
      "id": "s69",
@@ -5907,6 +8059,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5922,7 +8077,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s71",
@@ -5947,6 +8105,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -5977,6 +8138,200 @@
       "step:s31",
       "step:s48",
       "step:s71"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s10",
+      "step:s3#0",
+      "step:s13",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s10",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s10",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s13",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s13",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s5#0",
+      "step:s13"
      ]
     }
    ]
@@ -6068,6 +8423,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -6091,6 +8449,9 @@
      ],
      "result": 60,
      "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -6129,7 +8490,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s11",
@@ -6138,7 +8504,12 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -6151,7 +8522,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s13",
@@ -6160,7 +8536,12 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s14",
@@ -6176,6 +8557,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      3,
+      4
      ]
     },
     {
@@ -6191,7 +8577,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s16",
@@ -6211,6 +8602,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6226,7 +8620,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s18",
@@ -6246,6 +8643,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6259,7 +8659,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s20",
@@ -6268,7 +8673,12 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -6284,6 +8694,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -6299,7 +8714,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s23",
@@ -6318,6 +8738,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -6333,7 +8758,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s25",
@@ -6352,6 +8782,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -6367,7 +8802,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s27",
@@ -6386,6 +8826,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -6403,6 +8848,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6418,7 +8866,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s30",
@@ -6439,6 +8890,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6451,7 +8905,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s32",
@@ -6460,7 +8919,12 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s33",
@@ -6476,6 +8940,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      7,
+      8
      ]
     },
     {
@@ -6491,7 +8960,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s35",
@@ -6511,6 +8985,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6526,7 +9003,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s37",
@@ -6545,6 +9025,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      9,
+      10
      ]
     },
     {
@@ -6560,7 +9045,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      9,
+      10
+     ]
     },
     {
      "id": "s39",
@@ -6580,6 +9070,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6595,7 +9088,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s41",
@@ -6614,6 +9110,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -6629,7 +9130,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s43",
@@ -6648,6 +9154,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -6663,7 +9174,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s45",
@@ -6683,6 +9199,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6698,7 +9217,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s47",
@@ -6722,6 +9244,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6735,7 +9260,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s49",
@@ -6744,7 +9274,12 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s50",
@@ -6760,6 +9295,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -6775,7 +9315,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s52",
@@ -6794,6 +9339,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -6809,7 +9359,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s54",
@@ -6828,6 +9383,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -6843,7 +9403,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s56",
@@ -6863,6 +9428,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -6878,7 +9446,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s58",
@@ -6897,6 +9468,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -6912,7 +9488,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s60",
@@ -6931,6 +9512,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -6946,7 +9532,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s62",
@@ -6965,6 +9556,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -6980,7 +9576,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s64",
@@ -7000,6 +9601,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7015,7 +9619,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s66",
@@ -7034,6 +9641,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      17,
+      18
      ]
     },
     {
@@ -7049,7 +9661,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      17,
+      18
+     ]
     },
     {
      "id": "s68",
@@ -7069,6 +9686,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7084,7 +9704,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s70",
@@ -7109,6 +9732,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7139,6 +9765,182 @@
       "step:s30",
       "step:s47",
       "step:s70"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s10",
+      "step:s3#0",
+      "step:s12",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s12",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s12",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s12"
      ]
     }
    ]
@@ -7244,6 +10046,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -7267,6 +10072,9 @@
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -7291,7 +10099,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s11",
@@ -7300,7 +10113,12 @@
       "step:s10"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -7313,7 +10131,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s13",
@@ -7322,7 +10145,12 @@
       "step:s12"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s14",
@@ -7338,6 +10166,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      3,
+      4
      ]
     },
     {
@@ -7353,7 +10186,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s16",
@@ -7373,6 +10211,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7388,7 +10229,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s18",
@@ -7408,6 +10252,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7421,7 +10268,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s20",
@@ -7430,7 +10282,12 @@
       "step:s19"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -7446,6 +10303,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -7461,7 +10323,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s23",
@@ -7480,6 +10347,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -7495,7 +10367,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s25",
@@ -7514,6 +10391,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -7529,7 +10411,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      5,
+      6
+     ]
     },
     {
      "id": "s27",
@@ -7548,6 +10435,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      5,
+      6
      ]
     },
     {
@@ -7565,6 +10457,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7580,7 +10475,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s30",
@@ -7601,6 +10499,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7613,7 +10514,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s32",
@@ -7622,7 +10528,12 @@
       "step:s31"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s33",
@@ -7638,6 +10549,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      7,
+      8
      ]
     },
     {
@@ -7653,7 +10569,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s35",
@@ -7673,6 +10594,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7688,7 +10612,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s37",
@@ -7707,6 +10634,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      9,
+      10
      ]
     },
     {
@@ -7722,7 +10654,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      9,
+      10
+     ]
     },
     {
      "id": "s39",
@@ -7742,6 +10679,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7757,7 +10697,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s41",
@@ -7776,6 +10719,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -7791,7 +10739,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s43",
@@ -7810,6 +10763,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      11,
+      12
      ]
     },
     {
@@ -7825,7 +10783,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      11,
+      12
+     ]
     },
     {
      "id": "s45",
@@ -7845,6 +10808,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7860,7 +10826,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s47",
@@ -7884,6 +10853,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -7897,7 +10869,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s49",
@@ -7906,7 +10883,12 @@
       "step:s48"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s50",
@@ -7922,6 +10904,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -7937,7 +10924,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s52",
@@ -7956,6 +10948,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -7971,7 +10968,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s54",
@@ -7990,6 +10992,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      13,
+      14
      ]
     },
     {
@@ -8005,7 +11012,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      13,
+      14
+     ]
     },
     {
      "id": "s56",
@@ -8025,6 +11037,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -8040,7 +11055,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s58",
@@ -8059,6 +11077,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -8074,7 +11097,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s60",
@@ -8093,6 +11121,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -8108,7 +11141,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s62",
@@ -8127,6 +11165,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      15,
+      16
      ]
     },
     {
@@ -8142,7 +11185,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
     },
     {
      "id": "s64",
@@ -8162,6 +11210,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -8177,7 +11228,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s66",
@@ -8196,6 +11250,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      17,
+      18
      ]
     },
     {
@@ -8211,7 +11270,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      17,
+      18
+     ]
     },
     {
      "id": "s68",
@@ -8231,6 +11295,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -8246,7 +11313,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s70",
@@ -8271,6 +11341,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -8301,6 +11374,182 @@
       "step:s30",
       "step:s47",
       "step:s70"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s9",
+      "step:s3#0",
+      "step:s12",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s9",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s12",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s12",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s12",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s12",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s12"
      ]
     }
    ]
@@ -8421,7 +11670,12 @@
       0,
       6
      ],
-     "reason": "write one number, 60, in the place-value chart, one digit per place"
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "id": "s10",
@@ -8430,7 +11684,12 @@
       "step:s9"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "id": "s11",
@@ -8443,7 +11702,12 @@
       6,
       1
      ],
-     "reason": "write the other number, 160, in the place-value chart, one digit per place"
+     "reason": "write the other number, 160, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "id": "s12",
@@ -8452,7 +11716,12 @@
       "step:s11"
      ],
      "result": 3,
-     "reason": "count the places of the other number: 3"
+     "reason": "count the places of the other number: 3",
+     "in": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "id": "s13",
@@ -8468,6 +11737,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -8483,7 +11757,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2
+     ]
     },
     {
      "id": "s15",
@@ -8503,6 +11782,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8518,7 +11800,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s17",
@@ -8538,6 +11823,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8551,7 +11839,12 @@
       6,
       1
      ],
-     "reason": "write one number, 165, in the place-value chart, one digit per place"
+     "reason": "write one number, 165, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4
+     ]
     },
     {
      "id": "s19",
@@ -8560,7 +11853,12 @@
       "step:s18"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      0,
+      3,
+      4
+     ]
     },
     {
      "id": "s20",
@@ -8576,6 +11874,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -8591,7 +11894,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      3,
+      4
+     ]
     },
     {
      "id": "s22",
@@ -8610,6 +11918,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -8625,7 +11938,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      3,
+      4
+     ]
     },
     {
      "id": "s24",
@@ -8644,6 +11962,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -8659,7 +11982,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      3,
+      4
+     ]
     },
     {
      "id": "s26",
@@ -8678,6 +12006,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -8695,6 +12028,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8710,7 +12046,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s29",
@@ -8731,6 +12070,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8743,7 +12085,12 @@
       0,
       8
      ],
-     "reason": "write one number, 80, in the place-value chart, one digit per place"
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s31",
@@ -8752,7 +12099,12 @@
       "step:s30"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s32",
@@ -8768,6 +12120,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      5,
+      6
      ]
     },
     {
@@ -8783,7 +12140,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s34",
@@ -8803,6 +12165,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8818,7 +12183,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s36",
@@ -8837,6 +12205,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -8852,7 +12225,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      7,
+      8
+     ]
     },
     {
      "id": "s38",
@@ -8872,6 +12250,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8887,7 +12268,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s40",
@@ -8906,6 +12290,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -8921,7 +12310,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      9,
+      10
+     ]
     },
     {
      "id": "s42",
@@ -8940,6 +12334,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -8955,7 +12354,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      9,
+      10
+     ]
     },
     {
      "id": "s44",
@@ -8975,6 +12379,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -8990,7 +12397,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s46",
@@ -9014,6 +12424,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -9027,7 +12440,12 @@
       5,
       1
      ],
-     "reason": "write one number, 158, in the place-value chart, one digit per place"
+     "reason": "write one number, 158, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      11,
+      12
+     ]
     },
     {
      "id": "s48",
@@ -9036,7 +12454,12 @@
       "step:s47"
      ],
      "result": 3,
-     "reason": "count the places of one number: 3"
+     "reason": "count the places of one number: 3",
+     "in": [
+      0,
+      11,
+      12
+     ]
     },
     {
      "id": "s49",
@@ -9052,6 +12475,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      11,
+      12
      ]
     },
     {
@@ -9067,7 +12495,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      11,
+      12
+     ]
     },
     {
      "id": "s51",
@@ -9086,6 +12519,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      11,
+      12
      ]
     },
     {
@@ -9101,7 +12539,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      11,
+      12
+     ]
     },
     {
      "id": "s53",
@@ -9120,6 +12563,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      11,
+      12
      ]
     },
     {
@@ -9135,7 +12583,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      11,
+      12
+     ]
     },
     {
      "id": "s55",
@@ -9155,6 +12608,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -9170,7 +12626,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s57",
@@ -9189,6 +12648,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      13,
+      14
      ]
     },
     {
@@ -9204,7 +12668,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      13,
+      14
+     ]
     },
     {
      "id": "s59",
@@ -9223,6 +12692,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      13,
+      14
      ]
     },
     {
@@ -9238,7 +12712,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      13,
+      14
+     ]
     },
     {
      "id": "s61",
@@ -9257,6 +12736,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      13,
+      14
      ]
     },
     {
@@ -9272,7 +12756,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      13,
+      14
+     ]
     },
     {
      "id": "s63",
@@ -9292,6 +12781,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -9307,7 +12799,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s65",
@@ -9326,6 +12821,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      15,
+      16
      ]
     },
     {
@@ -9341,7 +12841,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      15,
+      16
+     ]
     },
     {
      "id": "s67",
@@ -9361,6 +12866,9 @@
        "key": "insert_all:placed[i - 1],x",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -9376,7 +12884,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s69",
@@ -9401,6 +12912,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -9431,6 +12945,164 @@
       "step:s29",
       "step:s46",
       "step:s69"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s9",
+      "step:s3#0",
+      "step:s11",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s11",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s11",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s11"
      ]
     }
    ]

@@ -92,6 +92,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -110,6 +114,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -126,6 +134,10 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -148,6 +160,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -161,6 +177,11 @@
      "reason": "subtract the tens digits: 4 − 3",
      "after": [
       "step:s7"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -191,6 +212,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -230,6 +255,9 @@
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -271,6 +299,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -287,6 +319,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -309,6 +345,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -322,6 +362,11 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s15"
+     ],
+     "in": [
+      4,
+      5,
+      6
      ],
      "aux": [
       {
@@ -350,6 +395,71 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s4#1",
+      "step:s5#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s11#1",
+      "step:s11#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 4,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s13#1",
+      "step:s5#1"
      ]
     }
    ]

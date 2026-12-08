@@ -64,6 +64,11 @@
      "after": [
       "step:s2"
      ],
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "sub_many:k,x",
@@ -88,6 +93,11 @@
      ],
      "result": 2,
      "reason": "take the next of the parts taken away from what is left: 3 − 1",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "sub_many:k,x",
@@ -119,6 +129,46 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_many",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:nums#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "given:nums#1"
      ]
     }
    ]
@@ -177,6 +227,11 @@
      "reason": "add the first of the parts taken away and the second of the parts taken away: 5 + 1",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -188,6 +243,10 @@
      ],
      "result": 2,
      "reason": "take the known parts together from the whole: 8 − 6",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "missing_part_of:s,w",
@@ -219,6 +278,45 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "step:s4"
      ]
     }
    ]

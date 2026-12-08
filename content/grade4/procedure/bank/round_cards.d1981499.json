@@ -49,6 +49,9 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -68,6 +71,9 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -84,6 +90,9 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -100,6 +109,9 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -122,6 +134,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -146,6 +161,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -164,6 +182,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -179,6 +200,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -190,6 +214,10 @@
      ],
      "result": 5,
      "reason": "subtract the hundreds digits: 10 − 5",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -218,6 +246,9 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -229,6 +260,9 @@
      ],
      "result": 4500,
      "reason": "add the target and half the unit: 4000 + 500",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -793,6 +827,35 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:target",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s3#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:target",
+      "step:s1"
      ]
     }
    ]

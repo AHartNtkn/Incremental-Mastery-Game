@@ -20,6 +20,9 @@
      ],
      "result": 2,
      "reason": "12 ÷ 6: 6 × 2 = 12",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -43,6 +46,9 @@
      ],
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -73,6 +79,26 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:D",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "step:s1"
      ]
     }
    ]

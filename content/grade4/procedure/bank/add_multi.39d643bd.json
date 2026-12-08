@@ -23,7 +23,10 @@
       8,
       6
      ],
-     "reason": "write the first number, 68,713, in the place-value chart, one digit per place"
+     "reason": "write the first number, 68,713, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -37,7 +40,10 @@
       5,
       4
      ],
-     "reason": "write the second number, 4,529, in the place-value chart, one digit per place"
+     "reason": "write the second number, 4,529, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -53,6 +59,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -65,7 +74,10 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens"
+     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s5",
@@ -81,6 +93,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -97,6 +112,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -112,7 +130,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -131,6 +152,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -143,7 +167,10 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the hundreds and carry 1 to the thousands"
+     "reason": "12 is 10 or more: keep the 2 in the hundreds and carry 1 to the thousands",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -159,6 +186,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -175,6 +205,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -187,7 +220,10 @@
       3,
       1
      ],
-     "reason": "13 is 10 or more: keep the 3 in the thousands and carry 1 to the ten-thousands"
+     "reason": "13 is 10 or more: keep the 3 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s13",
@@ -203,6 +239,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -218,7 +257,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s15",
@@ -240,6 +282,20 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_add_many",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
      ]
     }
    ]

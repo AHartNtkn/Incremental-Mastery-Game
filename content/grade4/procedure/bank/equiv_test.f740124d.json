@@ -34,6 +34,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -59,6 +63,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -72,6 +80,11 @@
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -97,6 +110,11 @@
      ],
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -123,6 +141,11 @@
       1
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -145,7 +168,12 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s7",
@@ -157,7 +185,12 @@
       0,
       1
      ],
-     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s8",
@@ -166,7 +199,12 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s9",
@@ -182,6 +220,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -197,7 +240,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s11",
@@ -216,6 +264,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -231,7 +284,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s13",
@@ -250,6 +308,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -267,6 +330,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -282,6 +348,66 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:c_d",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:a_n",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "given:c_n"
      ]
     }
    ]
@@ -311,6 +437,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -336,6 +465,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_scale_first"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -349,6 +481,10 @@
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -374,6 +510,10 @@
      ],
      "result": 10,
      "reason": "multiply the numerator by the scale: 5 × 2",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "frac_compare:a_n,k",
@@ -398,6 +538,10 @@
      ],
      "result": 8,
      "reason": "multiply the denominator by the scale: 4 × 2",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,k",
@@ -429,6 +573,9 @@
        "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -444,6 +591,46 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:c_n",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_d",
+      "step:s4"
      ]
     }
    ]

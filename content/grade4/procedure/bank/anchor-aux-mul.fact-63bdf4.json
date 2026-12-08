@@ -82,6 +82,10 @@
       1
      ],
      "reason": "write the small units in one, 12, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9
+     ],
      "aux": [
       {
        "op": "mul.fact"
@@ -97,6 +101,11 @@
      ],
      "result": 8,
      "reason": "1 × 8 is 8",
+     "in": [
+      8,
+      9,
+      10
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -112,7 +121,11 @@
       "place:1"
      ],
      "result": 80,
-     "reason": "1 ten × 8 = 8 tens, which is 80"
+     "reason": "1 ten × 8 = 8 tens, which is 80",
+     "in": [
+      8,
+      9
+     ]
     },
     {
      "id": "s4",
@@ -123,6 +136,11 @@
      ],
      "result": 16,
      "reason": "the ones digit of the small units in one times the ones digit of the number of big units: 2 × 8 = 16",
+     "in": [
+      8,
+      9,
+      11
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -140,7 +158,14 @@
       0,
       8
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
     },
     {
      "id": "s6",
@@ -152,7 +177,14 @@
       6,
       1
      ],
-     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
     },
     {
      "id": "s7",
@@ -163,6 +195,13 @@
      ],
      "result": 6,
      "reason": "6 and a 0 in the ones: bring the 6 down",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ],
      "aux": [
       {
        "key": "columns:cell,others",
@@ -179,6 +218,13 @@
      ],
      "result": 9,
      "reason": "add the tens digits: 8 + 1",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ],
      "aux": [
       {
        "key": "columns:d,s_",
@@ -199,7 +245,14 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
     },
     {
      "id": "s10",
@@ -210,6 +263,13 @@
      ],
      "result": 96,
      "reason": "read the sum off the chart: 96",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ],
      "after": [
       "step:s9"
      ],

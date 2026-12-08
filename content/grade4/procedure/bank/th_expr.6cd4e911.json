@@ -46,6 +46,9 @@
      "after": [
       "step:s1"
      ],
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -69,6 +72,9 @@
      ],
      "result": 60,
      "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -99,6 +105,26 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:hundredths",
+      "given:tenths"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "step:s3"
      ]
     }
    ]
@@ -164,7 +190,8 @@
       }
      ]
     }
-   ]
+   ],
+   "calls": []
   }
  ]
 }

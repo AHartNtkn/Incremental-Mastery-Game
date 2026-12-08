@@ -24,6 +24,9 @@
      ],
      "result": 24,
      "reason": "multiply the number of groups by the parts in each: 8 × 3",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -65,6 +68,9 @@
      ],
      "result": 24,
      "reason": "24 × 1 is 24",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -118,6 +124,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -133,6 +143,11 @@
      "reason": "write one number, 24, in the place-value chart, one digit per place",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      2,
+      4,
+      5
      ],
      "aux": [
       {
@@ -156,7 +171,12 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s8",
@@ -168,7 +188,12 @@
       4,
       2
      ],
-     "reason": "write the other number, 24, in the place-value chart, one digit per place"
+     "reason": "write the other number, 24, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s9",
@@ -177,7 +202,12 @@
       "step:s8"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s10",
@@ -193,6 +223,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -208,7 +243,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s12",
@@ -227,6 +267,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -242,7 +287,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s14",
@@ -261,6 +311,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -278,6 +333,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -293,6 +351,66 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "step:s2#0",
+      "step:s4#0"
      ]
     }
    ]

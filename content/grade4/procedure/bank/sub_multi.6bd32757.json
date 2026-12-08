@@ -30,6 +30,9 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,6 +53,9 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -72,6 +78,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -96,6 +105,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -114,6 +126,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -129,6 +144,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -140,6 +158,10 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -175,6 +197,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -199,6 +224,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -217,6 +245,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -232,6 +263,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -243,6 +277,10 @@
      ],
      "result": 7,
      "reason": "subtract the tens digits: 14 − 7",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -278,6 +316,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -302,6 +343,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -320,6 +364,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -335,6 +382,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -346,6 +396,10 @@
      ],
      "result": 7,
      "reason": "subtract the hundreds digits: 10 − 3",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -381,6 +435,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -405,6 +462,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -429,6 +489,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -447,6 +510,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -462,6 +528,9 @@
        "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -471,7 +540,10 @@
       "step:s22"
      ],
      "result": 9,
-     "reason": "lend one of them on to the thousands: 10 becomes 9"
+     "reason": "lend one of them on to the thousands: 10 becomes 9",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s24",
@@ -486,6 +558,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -497,6 +572,10 @@
      ],
      "result": 3,
      "reason": "subtract the thousands digits: 11 − 8",
+     "in": [
+      0,
+      4
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -525,6 +604,9 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -540,6 +622,9 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -560,6 +645,56 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s16",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s24",
+      "step:s2#3"
      ]
     }
    ]

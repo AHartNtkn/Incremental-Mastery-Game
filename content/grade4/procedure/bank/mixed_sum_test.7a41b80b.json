@@ -49,6 +49,10 @@
      "reason": "add the first of the parts and the second of the parts: 4 + 3",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -65,7 +69,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s4",
@@ -113,6 +120,35 @@
       {
        "op": "logic.and"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:d"
      ]
     }
    ]
@@ -171,7 +207,10 @@
       "given:nums#0"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 8 + 4"
+     "reason": "add the next of the parts: 8 + 4",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s4",
@@ -187,6 +226,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -198,6 +240,10 @@
      ],
      "result": 15,
      "reason": "add the parts in the wholes and the extra parts: 8 + 7",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "to_improper:a,n",
@@ -226,6 +272,37 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:t_w",
+      "given:t_n",
+      "given:d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "given:t_n"
      ]
     }
    ]

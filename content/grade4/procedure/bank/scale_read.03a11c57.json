@@ -69,6 +69,10 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -91,6 +95,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -110,6 +118,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -132,6 +144,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -151,6 +167,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -162,6 +182,11 @@
      ],
      "result": 20,
      "reason": "5 × 4 = 20 tens used",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -186,6 +211,11 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 20 − 20: nothing is left",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -215,6 +245,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -231,6 +265,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -247,6 +285,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -288,6 +330,10 @@
       5
      ],
      "reason": "write the amount in each, 50, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -311,6 +357,11 @@
      ],
      "result": 15,
      "reason": "the tens digit of the amount in each times the ones digit of the intervals: 5 × 3 = 15",
+     "in": [
+      4,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -334,7 +385,76 @@
       "place:1"
      ],
      "result": 150,
-     "reason": "5 tens × 3 = 15 tens, which is 150"
+     "reason": "5 tens × 3 = 15 tens, which is 150",
+     "in": [
+      4,
+      5
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s7",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s14#1",
+      "step:s14#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "step:s14#2",
+      "step:s14#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s15#1",
+      "step:s14#1"
+     ]
     }
    ]
   }

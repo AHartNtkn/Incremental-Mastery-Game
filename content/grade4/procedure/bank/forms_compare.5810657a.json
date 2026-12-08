@@ -22,7 +22,10 @@
       0,
       6
      ],
-     "reason": "write the first number, 6,047, in the place-value chart, one digit per place"
+     "reason": "write the first number, 6,047, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -43,6 +46,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -62,6 +68,9 @@
        "key": "expanded:N[k]",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -83,6 +92,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -107,6 +119,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -126,6 +141,9 @@
        "key": "expanded:N[k]",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -147,6 +165,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -164,6 +185,9 @@
      "reason": "write the second number, 6,074, in the place-value chart, one digit per place",
      "after": [
       "step:s7"
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -185,6 +209,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -204,6 +231,9 @@
        "key": "expanded:N[k]",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -225,6 +255,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -249,6 +282,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -268,6 +304,9 @@
        "key": "expanded:N[k]",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -289,6 +328,9 @@
        "key": "expanded:N[k]",
        "op": "pv.decide_no_term"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -301,6 +343,9 @@
      "reason": "count the places of the first number: 4",
      "after": [
       "step:s14"
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -310,7 +355,10 @@
       "step:s8"
      ],
      "result": 4,
-     "reason": "count the places of the second number: 4"
+     "reason": "count the places of the second number: 4",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s17",
@@ -326,6 +374,9 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -341,7 +392,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s19",
@@ -360,6 +414,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -375,7 +432,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s21",
@@ -394,6 +454,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -409,7 +472,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s23",
@@ -428,6 +494,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -443,7 +512,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s25",
@@ -514,6 +586,33 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "expanded",
+     "parent": null,
+     "params": [
+      "given:a"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "expanded",
+     "parent": null,
+     "params": [
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
      ]
     }
    ]

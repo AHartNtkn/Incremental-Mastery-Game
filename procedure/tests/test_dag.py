@@ -1,123 +1,171 @@
-"""The skill graph from the stored worked solutions (P "The procedure", steps 3 and 4): every rule a solution
-applies is a skill, every method included; A comes before B when every use of B involves A; edges wait for
-every collected problem to be solved; the published prerequisites are the transitive reduction."""
+"""The skill graph from the stored worked solutions (P "Find skills by solving problems", "Where the graph
+starts", "The graph", "A skill isn't one problem's quirk", "When a combination is its own skill", steps 3-4).
+
+Families of the fixture are built from letters; a trace is a list of steps, each a rule and the chain of calls
+it sits in. Calls are named by what they were called for."""
 import pathlib, sys, types, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 import dag  # noqa: E402
 
-P = types.SimpleNamespace(BASE={"ans"}, PRODUCTIONS={k: {"role": "execute"} for k in "abcde"})
-SPLIT = {"atoms": {k: {"steps": [k]} for k in "abcde"}}
+P = types.SimpleNamespace(BASE={"ans", "fact"})
 
 
-def st(sig, rule, ins, kind="op", after=(), aux=()):
-    return {"sig": sig, "rule": rule, "kind": kind, "inputs": ins,
-            "deps": [i[8:] for i in ins if i.startswith("product:")], "after": list(after),
-            "units": ([] if rule in P.BASE else [rule]) + list(aux)}
+def fam(fid, checker, givens, story=False):
+    return {"id": fid, "checker": checker, "givens": list(givens) + (["story"] if story else []),
+            "requested": f"the {checker}"}
 
 
-def item(fam, *methods, anchor=None):
-    return {"family": fam, "methods": [{"method": f"m{k}", "steps": m} for k, m in enumerate(methods)],
-            **({"anchor": anchor} if anchor else {})}
+def trace(*steps, calls=()):
+    """steps: (rule, [call ids]); calls: (id, name, parent)."""
+    return {"steps": [{"rule": r, **({"in": list(c)} if c else {})} for r, c in steps],
+            "calls": [{"id": i, "name": n, "parent": p, "params": []} for i, n, p in calls]}
 
 
-A = [st("a1", "a", ["given:x"]), st("s", "ans", ["product:a1"])]
-AB = [st("a1", "a", ["given:x"]), st("b1", "b", ["product:a1", "given:y"]), st("s", "ans", ["product:b1"])]
-ABC = AB[:2] + [st("c1", "c", ["product:b1"])]
-B_ALONE = [st("b1", "b", ["given:x", "given:y"])]
-D_E = [st("d1", "d", ["given:x"]), st("e1", "e", ["product:d1"])]
-AC = [st("a1", "a", ["given:x"]), st("c1", "c", ["product:a1"])]
+def item(i, family, *traces, **kw):
+    return i, {"id": i, "family": family, "traces": list(traces), **kw}
 
 
-class Build(unittest.TestCase):
-    def build(self, items, **kw):
-        return dag.build({"items": items}, SPLIT, P, "fx", **kw)
+def nodes(fams, *items):
+    return {n["id"]: n for n in dag.build({f["id"]: f for f in fams}, dict(items), P, "fx")[0]["nodes"]}
 
-    def nodes(self, items, **kw):
-        return {x["id"]: x for x in self.build(items, **kw)["nodes"]}
 
-    def test_every_use_involves(self):
-        n = self.nodes({"p": item("F", ABC), "q": item("G", A), "r": item("H", D_E)})
-        self.assertEqual(n["b"]["prereqs"], ["a"])
-        self.assertEqual(n["c"]["prereqs"], ["b"])          # a -> c is implied by a -> b -> c: reduced away
-        self.assertEqual(n["e"]["prereqs"], ["d"])
-        self.assertEqual(n["a"]["prereqs"], [])
+SUM = fam("sum", "sum", ["a", "b"])
+SUM_STORY = fam("sum_story", "sum", ["a", "b"], story=True)
+TWICE = fam("twice", "twice", ["a"])
+TOTAL = fam("total", "total", ["a", "b", "c"])
 
-    def test_one_use_without_a_removes_the_edge(self):
-        # b is used on a's product in one problem and on givens in another: not every use involves a
-        n = self.nodes({"p": item("F", ABC), "q": item("G", B_ALONE), "r": item("H", D_E)})
-        self.assertEqual(n["b"]["prereqs"], [])
-        self.assertEqual(n["c"]["prereqs"], ["a", "b"])      # c reads b, which read a here: both, neither implied
-        self.assertEqual(n["c"]["components"], ["c"])
 
-    def test_every_method_is_kept(self):
-        # a problem with two methods contributes both: no method is dropped because another solves the problem
-        n = self.nodes({"q": item("F", AC, D_E), "p": item("G", ABC)})
-        self.assertEqual(sorted(n), ["a", "b", "c", "d", "e"])
-        self.assertEqual(n["c"]["prereqs"], ["a"])          # every use of c, across both problems, reads a
+class Forms(unittest.TestCase):
+    def test_a_story_does_not_change_the_form(self):
+        n = nodes([SUM, SUM_STORY], item("p", "sum", trace(("add", []), ("ans", []))),
+                  item("q", "sum_story", trace(("add", []), ("ans", []))))
+        self.assertEqual(list(n), ["sum(a, b)"])
+        self.assertEqual(n["sum(a, b)"]["problems"], 2)
 
-    def test_no_family_is_a_node(self):
-        n = self.nodes({"p": item("F", ABC), "q": item("G", A), "r": item("H", D_E)})
-        self.assertNotIn("F", n)
-        self.assertTrue(all(not x["composite"] and x["components"] == [x["id"]] for x in n.values()))
+    def test_different_givens_are_different_forms(self):
+        n = nodes([SUM, TOTAL], item("p", "sum", trace(("add", []))), item("q", "sum", trace(("add", []))),
+                  item("r", "total", trace(("add", []), ("add2", []))), item("s", "total", trace(("add", []), ("add2", []))))
+        self.assertEqual(sorted(n), ["sum(a, b)", "total(a, b, c)"])
 
-    def test_anchors_give_no_uses(self):
-        # a problem written to pose b on givens does not remove b's edge: it presents b, it is not a use
-        items = {"p": item("F", ABC), "pb": item("step:b", B_ALONE, anchor="b"), "r": item("H", D_E)}
-        n = self.nodes(items)
-        self.assertEqual(n["b"]["prereqs"], ["a"])
-        self.assertEqual(n["b"]["families"], ["step:b"])
+    def test_base_steps_are_no_skill(self):
+        n = nodes([SUM], item("p", "sum", trace(("fact", []), ("ans", []))))
+        self.assertEqual(n, {})                      # nothing but base: practice of the base, no skill
 
-    def test_a_choice_involves_its_step(self):
-        split = {"atoms": {**SPLIT["atoms"], "aux:b": {"steps": ["aux:b"]}}}
-        items = {"p": item("F", [AB[0], st("b1", "b", ["product:a1", "given:y"], aux=["aux:b"])]), "r": item("H", ABC, D_E)}
-        n = {x["id"]: x for x in dag.build({"items": items}, split, P, "fx")["nodes"]}
-        self.assertEqual(n["aux:b"]["prereqs"], ["b"])
 
+    def test_no_family_wording_reaches_the_graph(self):
+        # family ids and wording describe collected problems and stay on the skill side (procedure/tasks.md)
+        a = {**fam("rider_one", "family", ["A", "B"]), "goal": [["=", "AB", "BA"]], "requested": "secret one"}
+        b = {**fam("rider_two", "family", ["A", "B"]), "goal": [["=", "BA", "AB"]], "requested": "secret two"}
+        out, forms = dag.build({"rider_one": a, "rider_two": b},
+                               dict([item("p", "rider_one", trace(("x", []))), item("q", "rider_two", trace(("y", [])))]), P)
+        text = str(out)
+        self.assertNotIn("rider", text)
+        self.assertNotIn("secret", text)
+        self.assertEqual(len(out["nodes"]), 2)
+        self.assertTrue(all(n["id"].startswith("family(A, B)~") for n in out["nodes"]))
+        self.assertEqual(sorted(f["families"][0] for f in forms.values()), ["rider_one", "rider_two"])
+
+
+class Uses(unittest.TestCase):
+    def test_a_rule_that_is_a_forms_whole_solution_is_that_skill(self):
+        # "add" alone solves sum; total's add step uses sum's skill, so sum comes before total
+        n = nodes([SUM, TOTAL], item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("q", "total", trace(("add", []), ("carry", []))), item("q2", "total", trace(("add", []), ("carry", []))))
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["sum(a, b)"])
+        self.assertEqual(n["total(a, b, c)"]["own_rules"], ["carry"])
+
+    def test_a_call_that_is_a_forms_whole_solution_is_that_skill(self):
+        # twice is solved by one call of "double" with two own steps; total calls "double" inside its solution
+        dbl = trace(("x", ["c0"]), ("y", ["c0"]), calls=[("c0", "double", None)])
+        n = nodes([TWICE, TOTAL], item("p", "twice", dbl), item("p2", "twice", dbl),
+                  item("q", "total", trace(("x", ["c0"]), ("y", ["c0"]), ("z", []), ("z", []), calls=[("c0", "double", None)])),
+                  item("q2", "total", trace(("x", ["c0"]), ("y", ["c0"]), ("z", []), calls=[("c0", "double", None)])))
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["twice(a)"])
+        self.assertEqual(n["total(a, b, c)"]["own_rules"], ["z"])
+        self.assertEqual(n["twice(a)"]["own_rules"], ["x", "y"])
+
+    def test_different_sets_of_skills_make_different_skills(self):
+        n = nodes([SUM, TWICE, TOTAL],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
+                  item("q", "total", trace(("add", []), ("z", []))), item("q2", "total", trace(("add", []), ("z", []))),
+                  item("r", "total", trace(("dbl", []), ("z", []))), item("r2", "total", trace(("dbl", []), ("z", []))))
+        self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)#1", "total(a, b, c)#2"])
+        self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)#1", "total(a, b, c)#2")), [("sum(a, b)",), ("twice(a)",)])
+
+    def test_a_form_with_no_step_of_its_own_is_practice(self):
+        # total only uses sum's skill twice: practice of sum, no node; a form that uses total depends on sum
+        fourth = fam("big", "big", ["a", "b", "c", "d"])
+        n = nodes([SUM, TOTAL, fourth],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("q", "total", trace(("add", ["c0"]), ("add", ["c0"]), calls=[("c0", "tot", None)])),
+                  item("q2", "total", trace(("add", ["c0"]), ("add", ["c0"]), calls=[("c0", "tot", None)])),
+                  item("r", "big", trace(("add", ["c0"]), ("add", ["c0"]), ("w", []), calls=[("c0", "tot", None)])),
+                  item("r2", "big", trace(("add", ["c0"]), ("add", ["c0"]), ("w", []), calls=[("c0", "tot", None)])))
+        self.assertNotIn("total(a, b, c)", n)
+        self.assertEqual(n["big(a, b, c, d)"]["prereqs"], ["sum(a, b)"])
+
+    def test_one_problems_quirk_is_left_out(self):
+        n = nodes([SUM, TOTAL], item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("q", "total", trace(("add", []), ("z", []), ("odd", []))),
+                  item("q2", "total", trace(("add", []), ("z", []))))
+        self.assertEqual(n["total(a, b, c)"]["own_rules"], ["z"])
+        self.assertEqual(n["total(a, b, c)"]["problems"], 2)
+
+    def test_problems_we_wrote_make_no_form(self):
+        # a problem we wrote (extends) poses dbl alone, but no outside problem asks for its result
+        n = nodes([SUM, TWICE], item("p", "sum", trace(("dbl", []), ("add", []))),
+                  item("p2", "sum", trace(("dbl", []), ("add", []))),
+                  item("w", "twice", trace(("dbl", [])), extends="p"))
+        self.assertEqual(list(n), ["sum(a, b)"])
+        self.assertEqual(n["sum(a, b)"]["own_rules"], ["add", "dbl"])
+
+
+class Edges(unittest.TestCase):
+    def test_implied_edges_are_not_drawn(self):
+        # twice is one call of "tw", which uses sum's skill and a step of its own; total calls tw and also adds:
+        # sum -> twice -> total, so sum -> total is implied and not drawn
+        tw = [("add", ["c0"]), ("dbl", ["c0"])]
+        n = nodes([SUM, TWICE, TOTAL],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(*tw, calls=[("c0", "tw", None)])),
+                  item("t2", "twice", trace(*tw, calls=[("c0", "tw", None)])),
+                  item("q", "total", trace(*tw, ("add", []), ("z", []), calls=[("c0", "tw", None)])),
+                  item("q2", "total", trace(*tw, ("add", []), ("z", []), calls=[("c0", "tw", None)])))
+        self.assertEqual(n["twice(a)"]["prereqs"], ["sum(a, b)"])
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["twice(a)"])
+
+    def test_choosing_between_ways(self):
+        # one problem of total is solved either way; another of the same form only one way: choosing is a skill
+        n = nodes([SUM, TWICE, TOTAL],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
+                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
+                  item("r", "total", trace(("add", []), ("z", []))))
+        self.assertIn("choose:total(a, b, c)", n)
+        self.assertEqual(sorted(n["choose:total(a, b, c)"]["prereqs"]), sorted(k for k in n if k.startswith("total(")))
+
+    def test_no_choice_where_every_problem_has_both_ways(self):
+        n = nodes([SUM, TWICE, TOTAL],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
+                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
+                  item("r", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))))
+        self.assertNotIn("choose:total(a, b, c)", n)
+
+
+class Refusals(unittest.TestCase):
     def test_unsolved_collected_problem_refuses(self):
         with self.assertRaises(dag.DagError) as e:
-            self.build({"p": item("F", ABC), "r": item("H", D_E)}, collected={"p", "r", "unsolved"})
-        self.assertIn("1 of 3 collected problems", e.exception.args[0][0])
+            dag.build({"sum": SUM}, dict([item("p", "sum")]), P)
+        self.assertIn("no stored worked solution", e.exception.args[0][0])
 
-    def test_skill_used_nowhere_refuses(self):
-        # e appears only in a written anchor: no collected problem uses it
-        items = {"p": item("F", ABC), "q": item("G", [st("d1", "d", ["given:x"])]), "pe": item("step:e", [st("e1", "e", ["given:x"])], anchor="e")}
+    def test_unknown_family_refuses(self):
         with self.assertRaises(dag.DagError) as e:
-            self.build(items)
-        self.assertIn("skill e is used in no collected problem", e.exception.args[0][0])
-
-    def test_unknown_rule_refuses(self):
-        with self.assertRaises(dag.DagError) as e:
-            self.build({"p": item("F", [st("z1", "z", ["given:x"])])})
-        self.assertIn("neither base nor a skill", e.exception.args[0][0])
-
-    def test_status_follows_the_route_search(self):
-        items = {"p": item("F", ABC), "r": item("H", D_E), "pa": item("step:a", A, anchor="a"),
-                 "pb": item("step:b", B_ALONE, anchor="b")}
-        n = self.nodes(items)
-        self.assertEqual(n["a"]["status"], "provisional")      # no search, no certificate
-        seen = []
-
-        def sep(jobs):
-            seen.extend(jobs)
-            return {(v, i): {"status": "separated" if v == "a" else "shortcut"} for v, i, _, _ in jobs}
-        n = self.nodes(items, separate=sep)
-        self.assertEqual(n["a"]["status"], "certified")
-        self.assertEqual(n["b"]["status"], "provisional")
-        self.assertEqual(n["c"]["status"], "provisional")      # no written problem: nothing to search
-        self.assertIn(("b", "pb", "b", ["a"]), seen)           # posed once its ancestors are held
-
-
-class Traces(unittest.TestCase):
-    def test_trace_wiring(self):
-        q = {"id": "p", "givens": {"x": 1}}
-        tr = {"method": "m", "steps": [{"id": "s1", "rule": "a", "inputs": ["given:x"], "result": 2},
-                                       {"id": "s2", "rule": "b", "inputs": ["step:s1", "given:x"], "result": 3, "after": ["step:s1"]}]}
-        m = dag.method_of(q, tr, P)["steps"]
-        self.assertEqual(m[1]["inputs"], ["product:" + m[0]["sig"], "given:x"])
-        self.assertEqual(m[1]["deps"], [m[0]["sig"]])
-        self.assertEqual(m[1]["after"], [])
+            dag.build({}, dict([item("p", "sum", trace(("add", [])))]), P)
+        self.assertIn("no statement", e.exception.args[0][0])
 
 
 if __name__ == "__main__":

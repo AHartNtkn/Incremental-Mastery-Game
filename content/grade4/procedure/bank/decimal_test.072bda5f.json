@@ -50,6 +50,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -63,6 +67,10 @@
      "reason": "both in hundredths: compare how many, 7 and 7",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      2
      ],
      "aux": [
       {
@@ -94,6 +102,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -109,6 +120,39 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:n",
+      "given:d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:n",
+      "given:d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "given:n"
      ]
     }
    ]

@@ -29,6 +29,9 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,6 +53,9 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -72,6 +78,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -96,6 +105,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -120,6 +132,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -144,6 +159,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -162,6 +180,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -177,6 +198,9 @@
        "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -186,7 +210,10 @@
       "step:s8"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -201,6 +228,9 @@
        "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -210,7 +240,10 @@
       "step:s10"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s12",
@@ -225,6 +258,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -236,6 +272,10 @@
      ],
      "result": 4,
      "reason": "subtract the ones digits: 10 − 6",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -271,6 +311,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -284,6 +327,10 @@
      "reason": "subtract the tens digits: 9 − 7",
      "after": [
       "step:s14"
+     ],
+     "in": [
+      0,
+      2
      ],
      "aux": [
       {
@@ -320,6 +367,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -333,6 +383,10 @@
      "reason": "subtract the hundreds digits: 9 − 4",
      "after": [
       "step:s16"
+     ],
+     "in": [
+      0,
+      3
      ],
      "aux": [
       {
@@ -369,6 +423,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -382,6 +439,10 @@
      "reason": "subtract the thousands digits: 4 − 3",
      "after": [
       "step:s18"
+     ],
+     "in": [
+      0,
+      4
      ],
      "aux": [
       {
@@ -418,6 +479,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -431,6 +495,10 @@
      "reason": "subtract the ten-thousands digits: 2 − 1",
      "after": [
       "step:s20"
+     ],
+     "in": [
+      0,
+      5
      ],
      "aux": [
       {
@@ -464,6 +532,65 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s12",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s7",
+      "step:s2#3"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s1#4",
+      "step:s2#4"
      ]
     }
    ]

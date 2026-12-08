@@ -75,6 +75,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -100,6 +104,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -113,6 +121,11 @@
      "reason": "12 ÷ 4: 4 × 3 = 12",
      "after": [
       "step:s6"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -138,6 +151,11 @@
      ],
      "result": 9,
      "reason": "multiply the numerator by the scale: 3 × 3",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -162,6 +180,10 @@
      ],
      "result": "<",
      "reason": "both in twelfths: compare how many, 7 and 9",
+     "in": [
+      0,
+      4
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -192,6 +214,60 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s1",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s2",
+      "step:s9"
      ]
     }
    ]
@@ -257,6 +333,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -270,6 +349,10 @@
      "reason": "multiply the numerator by the other numerator: 7 × 3",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -297,6 +380,11 @@
       1
      ],
      "reason": "write the denominator, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,c_n",
@@ -321,6 +409,12 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3",
+     "in": [
+      0,
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -344,7 +438,12 @@
       "place:1"
      ],
      "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30"
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s10",
@@ -355,6 +454,12 @@
      ],
      "result": 6,
      "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 3 = 6",
+     "in": [
+      0,
+      2,
+      3,
+      5
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -378,7 +483,14 @@
       "step:s10"
      ],
      "result": 36,
-     "reason": "add the first of the partial products and the second of the partial products: 30 + 6"
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 6",
+     "in": [
+      0,
+      2,
+      3,
+      6,
+      7
+     ]
     },
     {
      "id": "s12",
@@ -389,6 +501,10 @@
      ],
      "result": 28,
      "reason": "multiply the denominator by the other numerator: 4 × 7",
+     "in": [
+      0,
+      8
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n0",
@@ -420,6 +536,94 @@
        "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s2",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "step:s1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s8#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s8#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "step:s2"
      ]
     }
    ]

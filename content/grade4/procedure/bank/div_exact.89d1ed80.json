@@ -18,7 +18,10 @@
       "given:b"
      ],
      "result": 9,
-     "reason": "how many 4s fit in 36? 9"
+     "reason": "how many 4s fit in 36? 9",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -29,6 +32,10 @@
      ],
      "result": 36,
      "reason": "9 groups of 4 use up 36",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -53,6 +60,10 @@
      ],
      "result": 0,
      "reason": "take what is used from what there is: 36 − 36: nothing is left",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -80,6 +91,35 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "step:s2"
      ]
     }
    ]

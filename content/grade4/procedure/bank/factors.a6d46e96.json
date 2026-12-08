@@ -19,7 +19,10 @@
       1,
       21
      ],
-     "reason": "1 is a factor of every number: 1 × 21 = 21"
+     "reason": "1 is a factor of every number: 1 × 21 = 21",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -34,6 +37,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -56,6 +62,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -89,6 +98,11 @@
        "key": "by_ones_digit:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -104,6 +118,11 @@
        "key": "by_ones_digit:ones",
        "op": "test.even"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -119,7 +138,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s7",
@@ -137,6 +159,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -159,6 +184,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -172,6 +200,10 @@
      "reason": "is 21 in the 3s facts?",
      "after": [
       "step:s8"
+     ],
+     "in": [
+      0,
+      3
      ],
      "aux": [
       {
@@ -201,7 +233,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s11",
@@ -214,6 +249,10 @@
      "reason": "3 × what is 21? 7",
      "after": [
       "step:s10"
+     ],
+     "in": [
+      0,
+      4
      ],
      "aux": [
       {
@@ -243,6 +282,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -265,6 +307,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -278,6 +323,10 @@
      "reason": "is 21 in the 4s facts?",
      "after": [
       "step:s13"
+     ],
+     "in": [
+      0,
+      5
      ],
      "aux": [
       {
@@ -307,7 +356,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s16",
@@ -325,6 +377,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -347,6 +402,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -360,6 +418,10 @@
      "reason": "is 21 in the 5s facts?",
      "after": [
       "step:s17"
+     ],
+     "in": [
+      0,
+      6
      ],
      "aux": [
       {
@@ -389,7 +451,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s20",
@@ -407,6 +472,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -429,6 +497,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -442,6 +513,10 @@
      "reason": "is 21 in the 6s facts?",
      "after": [
       "step:s21"
+     ],
+     "in": [
+      0,
+      7
      ],
      "aux": [
       {
@@ -471,7 +546,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s24",
@@ -489,6 +567,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -511,6 +592,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -538,6 +622,79 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s20"
+     ]
+    }
    ]
   },
   {
@@ -554,7 +711,10 @@
       1,
       21
      ],
-     "reason": "1 is a factor of every number: 1 × 21 = 21"
+     "reason": "1 is a factor of every number: 1 × 21 = 21",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -569,6 +729,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -591,6 +754,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -624,6 +790,11 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -646,6 +817,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -665,6 +841,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -676,6 +857,12 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -700,6 +887,12 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 2 − 2: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -729,6 +922,11 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -751,6 +949,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -770,6 +973,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -779,7 +987,11 @@
       "step:s9"
      ],
      "result": false,
-     "reason": "1 left over: it does not divide"
+     "reason": "1 left over: it does not divide",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s13",
@@ -794,7 +1006,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s14",
@@ -812,6 +1027,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -834,6 +1052,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -847,6 +1068,10 @@
      "reason": "is 21 in the 3s facts?",
      "after": [
       "step:s15"
+     ],
+     "in": [
+      0,
+      5
      ],
      "aux": [
       {
@@ -876,7 +1101,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s18",
@@ -889,6 +1117,10 @@
      "reason": "3 × what is 21? 7",
      "after": [
       "step:s17"
+     ],
+     "in": [
+      0,
+      6
      ],
      "aux": [
       {
@@ -918,6 +1150,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -940,6 +1175,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -953,6 +1191,10 @@
      "reason": "is 21 in the 4s facts?",
      "after": [
       "step:s20"
+     ],
+     "in": [
+      0,
+      7
      ],
      "aux": [
       {
@@ -982,7 +1224,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s23",
@@ -1000,6 +1245,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1022,6 +1270,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1035,6 +1286,10 @@
      "reason": "is 21 in the 5s facts?",
      "after": [
       "step:s24"
+     ],
+     "in": [
+      0,
+      8
      ],
      "aux": [
       {
@@ -1064,7 +1319,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s27",
@@ -1082,6 +1340,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1104,6 +1365,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1117,6 +1381,10 @@
      "reason": "is 21 in the 6s facts?",
      "after": [
       "step:s28"
+     ],
+     "in": [
+      0,
+      9
      ],
      "aux": [
       {
@@ -1146,7 +1414,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s31",
@@ -1164,6 +1435,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1186,6 +1460,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1211,6 +1488,97 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s19"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s23"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s27"
      ]
     }
    ]

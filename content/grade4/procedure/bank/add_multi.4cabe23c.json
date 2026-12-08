@@ -24,7 +24,10 @@
       6,
       1
      ],
-     "reason": "write the first number, 169,201, in the place-value chart, one digit per place"
+     "reason": "write the first number, 169,201, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -38,7 +41,10 @@
       0,
       1
      ],
-     "reason": "write the second number, 1,000, in the place-value chart, one digit per place"
+     "reason": "write the second number, 1,000, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -54,6 +60,9 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -70,6 +79,9 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -86,6 +98,9 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -102,6 +117,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -114,7 +132,10 @@
       0,
       1
      ],
-     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands"
+     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -130,6 +151,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -145,7 +169,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -163,6 +190,9 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -183,6 +213,20 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_add_many",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
      ]
     }
    ]

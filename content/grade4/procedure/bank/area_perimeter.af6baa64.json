@@ -63,6 +63,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -127,7 +130,10 @@
       "step:s4#2"
      ],
      "result": 14,
-     "reason": "add the next of the sides: 9 + 5"
+     "reason": "add the next of the sides: 9 + 5",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s6",
@@ -143,6 +149,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -159,6 +168,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -177,6 +189,28 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2",
+      "step:s4#3",
+      "step:s4#4"
      ]
     }
    ]
@@ -213,6 +247,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -278,6 +315,9 @@
      ],
      "result": 18,
      "reason": "add the length and the same again: 9 + 9",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -301,6 +341,9 @@
      ],
      "result": 10,
      "reason": "add the width and the same again: 5 + 5",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -326,6 +369,10 @@
       1
      ],
      "reason": "write two lengths, 18, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -350,7 +397,11 @@
       0,
       1
      ],
-     "reason": "write two widths, 10, in the place-value chart, one digit per place"
+     "reason": "write two widths, 10, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s9",
@@ -366,6 +417,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -382,6 +437,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -397,7 +456,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -416,6 +479,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -434,6 +501,53 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#2",
+      "step:s4#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_add_many",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "step:s7"
      ]
     }
    ]
@@ -470,6 +584,9 @@
      ],
      "result": 45,
      "reason": "multiply the length by the width: 9 × 5",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -535,6 +652,9 @@
      ],
      "result": 14,
      "reason": "add the length and the width: 9 + 5",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -559,7 +679,11 @@
       4,
       1
      ],
-     "reason": "write a length and a width, 14, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 14, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s7",
@@ -575,6 +699,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -590,7 +718,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s9",
@@ -609,6 +741,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -624,7 +760,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s11",
@@ -643,6 +783,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -661,6 +805,44 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s6"
      ]
     }
    ]

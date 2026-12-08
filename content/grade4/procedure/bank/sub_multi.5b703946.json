@@ -28,6 +28,9 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -47,6 +50,9 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -69,6 +75,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -93,6 +102,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -117,6 +129,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -135,6 +150,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -150,6 +168,9 @@
        "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -159,7 +180,10 @@
       "step:s7"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones: 10 becomes 9"
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s9",
@@ -174,6 +198,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -185,6 +212,10 @@
      ],
      "result": 9,
      "reason": "subtract the ones digits: 16 − 7",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -220,6 +251,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -233,6 +267,10 @@
      "reason": "subtract the tens digits: 9 − 8",
      "after": [
       "step:s11"
+     ],
+     "in": [
+      0,
+      2
      ],
      "aux": [
       {
@@ -269,6 +307,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -293,6 +334,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -311,6 +355,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -326,6 +373,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -337,6 +387,10 @@
      ],
      "result": 6,
      "reason": "subtract the hundreds digits: 10 − 4",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -365,6 +419,9 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -383,6 +440,47 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s16",
+      "step:s2#2"
      ]
     }
    ]

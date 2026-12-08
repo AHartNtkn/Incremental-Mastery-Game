@@ -72,7 +72,11 @@
       5,
       1
      ],
-     "reason": "write one of the sides, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s4",
@@ -84,7 +88,11 @@
       2,
       1
      ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s5",
@@ -96,7 +104,11 @@
       5,
       1
      ],
-     "reason": "write one of the sides, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s6",
@@ -108,7 +120,11 @@
       2,
       1
      ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s7",
@@ -124,6 +140,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -140,6 +160,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -156,6 +180,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -168,7 +196,11 @@
       4,
       1
      ],
-     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens"
+     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s11",
@@ -184,6 +216,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -200,6 +236,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -216,6 +256,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -232,6 +276,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -247,7 +295,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s16",
@@ -266,6 +318,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -293,6 +349,30 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2",
+      "step:s2#3",
+      "step:s2#4"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2",
+      "step:s2#3",
+      "step:s2#4"
      ]
     }
    ]
@@ -347,6 +427,10 @@
       1
      ],
      "reason": "write the length, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -375,6 +459,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -387,7 +475,11 @@
       0,
       1
      ],
-     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens"
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s6",
@@ -403,6 +495,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -419,6 +515,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -434,7 +534,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s9",
@@ -453,6 +557,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -466,6 +574,10 @@
       1
      ],
      "reason": "write the width, 12, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -494,6 +606,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -509,7 +625,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s13",
@@ -528,6 +648,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -543,7 +667,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s15",
@@ -562,6 +690,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -589,6 +721,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -605,6 +741,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -620,7 +760,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      4,
+      5
+     ]
     },
     {
      "id": "s19",
@@ -639,6 +783,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      4,
+      5
      ]
     },
     {
@@ -666,6 +814,62 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#2",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s2#2",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s10",
+      "step:s16"
      ]
     }
    ]
@@ -720,6 +924,10 @@
       1
      ],
      "reason": "write the length, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -744,7 +952,11 @@
       2,
       1
      ],
-     "reason": "write the width, 12, in the place-value chart, one digit per place"
+     "reason": "write the width, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s5",
@@ -760,6 +972,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -775,7 +991,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s7",
@@ -794,6 +1014,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -809,7 +1033,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s9",
@@ -828,6 +1056,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -844,6 +1076,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -856,7 +1092,11 @@
       4,
       1
      ],
-     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens"
+     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s12",
@@ -872,6 +1112,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -888,6 +1132,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -903,7 +1151,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s15",
@@ -922,6 +1174,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -949,6 +1205,44 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "step:s10"
      ]
     }
    ]

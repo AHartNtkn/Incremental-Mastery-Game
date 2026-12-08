@@ -20,6 +20,9 @@
      ],
      "result": true,
      "reason": "is 48 in the 8s facts?",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "test.divides",
@@ -61,6 +64,10 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -83,6 +90,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -102,6 +113,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -113,6 +128,11 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3 tens used",
+     "in": [
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -137,6 +157,11 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 4 − 3",
+     "in": [
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -166,6 +191,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -188,6 +217,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -207,6 +240,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -218,6 +255,11 @@
      ],
      "result": 18,
      "reason": "6 × 3 = 18 ones used",
+     "in": [
+      1,
+      2,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -242,6 +284,11 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 18 − 18: nothing is left",
+     "in": [
+      1,
+      2,
+      6
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -264,7 +311,10 @@
       "step:s11"
      ],
      "result": true,
-     "reason": "0 left over: nothing left, so it divides"
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s13",
@@ -279,6 +329,71 @@
       {
        "op": "logic.and"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:of"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4",
+      "given:k"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s2#1",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "given:k"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s7",
+      "step:s10"
      ]
     }
    ]

@@ -72,7 +72,11 @@
       6,
       3
      ],
-     "reason": "write one of the books, 3,618, in the place-value chart, one digit per place"
+     "reason": "write one of the books, 3,618, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s3",
@@ -86,7 +90,11 @@
       4,
       2
      ],
-     "reason": "write one of the books, 2,475, in the place-value chart, one digit per place"
+     "reason": "write one of the books, 2,475, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s4",
@@ -100,7 +108,11 @@
       9,
       1
      ],
-     "reason": "write one of the books, 1,907, in the place-value chart, one digit per place"
+     "reason": "write one of the books, 1,907, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s5",
@@ -116,6 +128,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -132,6 +148,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -144,7 +164,11 @@
       0,
       2
      ],
-     "reason": "20 is 10 or more: keep the 0 in the ones and carry 2 to the tens"
+     "reason": "20 is 10 or more: keep the 0 in the ones and carry 2 to the tens",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s8",
@@ -160,6 +184,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -176,6 +204,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -188,7 +220,11 @@
       0,
       1
      ],
-     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds"
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s11",
@@ -204,6 +240,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -220,6 +260,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -236,6 +280,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -248,7 +296,11 @@
       0,
       2
      ],
-     "reason": "20 is 10 or more: keep the 0 in the hundreds and carry 2 to the thousands"
+     "reason": "20 is 10 or more: keep the 0 in the hundreds and carry 2 to the thousands",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s15",
@@ -264,6 +316,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -280,6 +336,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -296,6 +356,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -311,7 +375,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s19",
@@ -332,6 +400,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -383,6 +455,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -403,6 +479,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -419,6 +499,10 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -441,6 +525,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -465,6 +553,10 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -489,6 +581,10 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -507,6 +603,10 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -522,6 +622,10 @@
        "key": "columns:top[i]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -531,7 +635,11 @@
       "step:s28"
      ],
      "result": 9,
-     "reason": "lend one of them on to the tens: 10 becomes 9"
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s30",
@@ -546,6 +654,10 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -557,6 +669,11 @@
      ],
      "result": 1,
      "reason": "subtract the tens digits: 10 − 9",
+     "in": [
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -592,6 +709,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -605,6 +726,11 @@
      "reason": "subtract the hundreds digits: 9 − 2",
      "after": [
       "step:s32"
+     ],
+     "in": [
+      2,
+      3,
+      5
      ],
      "aux": [
       {
@@ -641,6 +767,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -654,6 +784,11 @@
      "reason": "subtract the thousands digits: 7 − 4",
      "after": [
       "step:s34"
+     ],
+     "in": [
+      2,
+      3,
+      6
      ],
      "aux": [
       {
@@ -686,6 +821,77 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s20#1",
+      "step:s20#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "step:s20#1",
+      "step:s20#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s30",
+      "step:s22#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s29",
+      "step:s22#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s27",
+      "step:s22#3"
      ]
     }
    ]

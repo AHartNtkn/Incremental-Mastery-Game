@@ -41,6 +41,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -66,6 +71,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -79,6 +89,12 @@
      "reason": "10 ÷ 2: 2 × 5 = 10",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ],
      "aux": [
       {
@@ -104,6 +120,12 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -128,6 +150,11 @@
      ],
      "result": "<",
      "reason": "both in tenths: compare how many, 4 and 5",
+     "in": [
+      0,
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -158,6 +185,10 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -173,7 +204,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -193,6 +227,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -216,6 +253,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -229,6 +271,12 @@
      "reason": "multiply the first denominator by the second denominator: 5 × 2",
      "after": [
       "step:s9"
+     ],
+     "in": [
+      0,
+      6,
+      7,
+      8
      ],
      "aux": [
       {
@@ -254,6 +302,12 @@
      ],
      "result": 6,
      "reason": "multiply the first numerator by the second denominator: 3 × 2",
+     "in": [
+      0,
+      6,
+      7,
+      9
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -278,6 +332,12 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      6,
+      7,
+      10
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -302,6 +362,11 @@
      ],
      "result": ">",
      "reason": "both in tenths: compare how many, 6 and 5",
+     "in": [
+      0,
+      6,
+      11
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -332,6 +397,10 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0,
+      6
      ]
     },
     {
@@ -347,7 +416,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s16",
@@ -368,6 +440,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -398,6 +473,125 @@
       "step:s16"
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "given:f1",
+      "given:f2",
+      "given:f3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "common_scale",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": 2,
+     "params": [
+      "given:f2#1",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "given:f1#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "common_scale",
+     "parent": 6,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:f3#1",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:f3#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:f1#0",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s13",
+      "step:s14"
+     ]
+    }
    ]
   },
   {
@@ -425,6 +619,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -450,6 +649,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -463,6 +667,12 @@
      "reason": "10 ÷ 2: 2 × 5 = 10",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ],
      "aux": [
       {
@@ -488,6 +698,12 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -512,6 +728,11 @@
      ],
      "result": "<",
      "reason": "both in tenths: compare how many, 4 and 5",
+     "in": [
+      0,
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -542,6 +763,10 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -557,7 +782,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -577,6 +805,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -592,6 +823,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -603,6 +839,12 @@
      ],
      "result": ">",
      "reason": "6 against the 5 parts of the whole: the first fraction is more than one half",
+     "in": [
+      0,
+      6,
+      7,
+      8
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -631,6 +873,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      6,
+      9
      ]
     },
     {
@@ -642,6 +889,12 @@
      ],
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      0,
+      6,
+      9,
+      10
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -671,6 +924,10 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0,
+      6
      ]
     },
     {
@@ -686,7 +943,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s15",
@@ -707,6 +967,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -737,6 +1000,114 @@
       "step:s15"
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "given:f1",
+      "given:f2",
+      "given:f3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "common_scale",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": 2,
+     "params": [
+      "given:f2#1",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "given:f1#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "against_half",
+     "parent": 6,
+     "params": [
+      "given:f3#0",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s11",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "against_half",
+     "parent": 6,
+     "params": [
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare",
+     "parent": 9,
+     "params": [
+      "step:s13",
+      "given:f1#1"
+     ]
+    }
    ]
   },
   {
@@ -756,6 +1127,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -768,6 +1144,13 @@
       8
      ],
      "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -790,7 +1173,14 @@
       "step:s2"
      ],
      "result": 1,
-     "reason": "count the places of one number: 1"
+     "reason": "count the places of one number: 1",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s4",
@@ -802,7 +1192,14 @@
       0,
       1
      ],
-     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s5",
@@ -811,7 +1208,14 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s6",
@@ -827,6 +1231,13 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
      ]
     },
     {
@@ -842,7 +1253,14 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s8",
@@ -860,6 +1278,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -871,6 +1294,12 @@
      ],
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -900,6 +1329,10 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -915,7 +1348,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s12",
@@ -935,6 +1371,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -958,6 +1397,11 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -971,6 +1415,12 @@
      "reason": "multiply the first denominator by the second denominator: 5 × 2",
      "after": [
       "step:s13"
+     ],
+     "in": [
+      0,
+      7,
+      8,
+      9
      ],
      "aux": [
       {
@@ -996,6 +1446,12 @@
      ],
      "result": 6,
      "reason": "multiply the first numerator by the second denominator: 3 × 2",
+     "in": [
+      0,
+      7,
+      8,
+      10
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -1020,6 +1476,12 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      7,
+      8,
+      11
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -1044,6 +1506,11 @@
      ],
      "result": ">",
      "reason": "both in tenths: compare how many, 6 and 5",
+     "in": [
+      0,
+      7,
+      12
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -1074,6 +1541,10 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0,
+      7
      ]
     },
     {
@@ -1089,7 +1560,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s20",
@@ -1110,6 +1584,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1140,6 +1617,132 @@
       "step:s20"
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "given:f1",
+      "given:f2",
+      "given:f3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "against_half",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s2",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "against_half",
+     "parent": 1,
+     "params": [
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "common_scale",
+     "parent": 7,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:f3#1",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:f3#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:f1#0",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s17",
+      "step:s18"
+     ]
+    }
    ]
   },
   {
@@ -1159,6 +1762,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1171,6 +1779,13 @@
       8
      ],
      "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -1193,7 +1808,14 @@
       "step:s2"
      ],
      "result": 1,
-     "reason": "count the places of one number: 1"
+     "reason": "count the places of one number: 1",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s4",
@@ -1205,7 +1827,14 @@
       0,
       1
      ],
-     "reason": "write the other number, 10, in the place-value chart, one digit per place"
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s5",
@@ -1214,7 +1843,14 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s6",
@@ -1230,6 +1866,13 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
      ]
     },
     {
@@ -1245,7 +1888,14 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s8",
@@ -1263,6 +1913,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -1274,6 +1929,12 @@
      ],
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -1303,6 +1964,10 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -1318,7 +1983,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s12",
@@ -1338,6 +2006,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1353,6 +2024,11 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1364,6 +2040,12 @@
      ],
      "result": ">",
      "reason": "6 against the 5 parts of the whole: the first fraction is more than one half",
+     "in": [
+      0,
+      7,
+      8,
+      9
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -1393,6 +2075,10 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0,
+      7
      ]
     },
     {
@@ -1408,7 +2094,10 @@
       "go lower",
       "place it here"
      ],
-     "feature": "the new one is less than the one compared"
+     "feature": "the new one is less than the one compared",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s17",
@@ -1429,6 +2118,9 @@
        "key": "insert_all:*placed,*seen,x",
        "op": "ord.place"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1457,6 +2149,112 @@
      "after": [
       "step:s12",
       "step:s17"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "given:f1",
+      "given:f2",
+      "given:f3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f2#0",
+      "given:f2#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "against_half",
+     "parent": 1,
+     "params": [
+      "given:f2#0",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s2",
+      "given:f2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "against_half",
+     "parent": 1,
+     "params": [
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": 0,
+     "params": [
+      "given:f3#0",
+      "given:f3#1",
+      "given:f1#0",
+      "given:f1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "against_half",
+     "parent": 7,
+     "params": [
+      "given:f3#0",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s15",
+      "given:f3#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "against_half",
+     "parent": 7,
+     "params": [
+      "given:f1#0",
+      "given:f1#1"
      ]
     }
    ]

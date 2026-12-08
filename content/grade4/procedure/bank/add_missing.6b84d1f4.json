@@ -53,6 +53,9 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -72,6 +75,9 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -94,6 +100,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -118,6 +127,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -136,6 +148,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -151,6 +166,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -162,6 +180,10 @@
      ],
      "result": 8,
      "reason": "subtract the ones digits: 15 − 7",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -197,6 +219,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -221,6 +246,9 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -239,6 +267,9 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -254,6 +285,9 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -265,6 +299,10 @@
      ],
      "result": 7,
      "reason": "subtract the tens digits: 11 − 4",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -300,6 +338,9 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -313,6 +354,10 @@
      "reason": "subtract the hundreds digits: 2 − 1",
      "after": [
       "step:s14"
+     ],
+     "in": [
+      0,
+      3
      ],
      "aux": [
       {
@@ -344,6 +389,47 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s7",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s12",
+      "step:s3#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s3#2"
      ]
     }
    ]

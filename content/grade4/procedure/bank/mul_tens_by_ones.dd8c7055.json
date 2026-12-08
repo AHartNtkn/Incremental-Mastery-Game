@@ -20,7 +20,11 @@
       0,
       5
      ],
-     "reason": "write the first factor, 50, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 50, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s2",
@@ -31,6 +35,11 @@
      ],
      "result": 40,
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -54,7 +63,40 @@
       "place:1"
      ],
      "result": 400,
-     "reason": "5 tens × 8 = 40 tens, which is 400"
+     "reason": "5 tens × 8 = 40 tens, which is 400",
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:x",
+      "given:y"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "given:y"
+     ]
     }
    ]
   }

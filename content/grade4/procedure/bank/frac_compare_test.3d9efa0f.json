@@ -34,6 +34,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -59,6 +63,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -72,6 +80,11 @@
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -97,6 +110,11 @@
      ],
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -121,6 +139,10 @@
      ],
      "result": "<",
      "reason": "both in eighths: compare how many, 5 and 6",
+     "in": [
+      0,
+      4
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -151,6 +173,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -166,6 +191,57 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:a_d",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:c_n",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "step:s5"
      ]
     }
    ]
@@ -195,6 +271,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -208,6 +287,10 @@
      "reason": "multiply the numerator by the other numerator: 5 × 3",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -233,6 +316,10 @@
      ],
      "result": 24,
      "reason": "multiply the denominator by the other numerator: 8 × 3",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,c_n",
@@ -257,6 +344,10 @@
      ],
      "result": 20,
      "reason": "multiply the denominator by the other numerator: 4 × 5",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n0",
@@ -288,6 +379,9 @@
        "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -303,6 +397,46 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_d",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:c_d",
+      "given:a_n"
      ]
     }
    ]

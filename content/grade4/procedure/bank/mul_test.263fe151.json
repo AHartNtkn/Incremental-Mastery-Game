@@ -24,6 +24,10 @@
       1
      ],
      "reason": "write the first factor, 1,508, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -47,6 +51,11 @@
      ],
      "result": 7,
      "reason": "1 × 7 is 7",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -70,7 +79,11 @@
       "place:3"
      ],
      "result": 7000,
-     "reason": "1 thousand × 7 = 7 thousands, which is 7,000"
+     "reason": "1 thousand × 7 = 7 thousands, which is 7,000",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s4",
@@ -81,6 +94,11 @@
      ],
      "result": 35,
      "reason": "the hundreds digit of the first factor times the ones digit of the second factor: 5 × 7 = 35",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -104,7 +122,11 @@
       "place:2"
      ],
      "result": 3500,
-     "reason": "5 hundreds × 7 = 35 hundreds, which is 3,500"
+     "reason": "5 hundreds × 7 = 35 hundreds, which is 3,500",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s6",
@@ -115,6 +137,11 @@
      ],
      "result": 56,
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 8 × 7 = 56",
+     "in": [
+      0,
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -142,7 +169,13 @@
       0,
       7
      ],
-     "reason": "write one of the partial products, 7,000, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 7,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
     },
     {
      "id": "s8",
@@ -156,7 +189,13 @@
       5,
       3
      ],
-     "reason": "write one of the partial products, 3,500, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 3,500, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
     },
     {
      "id": "s9",
@@ -168,7 +207,13 @@
       6,
       5
      ],
-     "reason": "write one of the partial products, 56, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 56, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
     },
     {
      "id": "s10",
@@ -185,6 +230,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -202,6 +253,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -218,6 +275,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -234,6 +297,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -246,7 +315,13 @@
       0,
       1
      ],
-     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands"
+     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
     },
     {
      "id": "s15",
@@ -261,6 +336,12 @@
        "key": "columns:carry",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -280,6 +361,12 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
      ]
     },
     {
@@ -295,6 +382,73 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#3",
+      "given:b"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "given:b"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:b"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s3",
+      "step:s5",
+      "step:s6"
      ]
     }
    ]

@@ -83,6 +83,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -101,6 +105,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -117,6 +125,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -139,6 +151,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -163,6 +179,10 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -181,6 +201,10 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -196,6 +220,10 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -207,6 +235,11 @@
      ],
      "result": 4,
      "reason": "subtract the tens digits: 13 − 9",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -236,6 +269,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -254,6 +291,35 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s4#1"
      ]
     }
    ]

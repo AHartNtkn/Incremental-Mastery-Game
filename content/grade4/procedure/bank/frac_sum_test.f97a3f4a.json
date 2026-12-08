@@ -48,6 +48,9 @@
      "reason": "add the next of the parts: 3 + 5",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -64,6 +67,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -79,6 +85,18 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:nums#0",
+      "given:nums#1",
+      "given:nums#2"
      ]
     }
    ]

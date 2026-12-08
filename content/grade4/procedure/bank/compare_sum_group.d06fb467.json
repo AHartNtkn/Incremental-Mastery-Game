@@ -78,6 +78,9 @@
      ],
      "result": 24,
      "reason": "multiply the times as many by Ana's pretzels: 3 × 8",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -122,6 +125,9 @@
      ],
      "result": 32,
      "reason": "add Ben's pretzels and Ana's pretzels: 24 + 8",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -165,7 +171,10 @@
       "step:s5#2"
      ],
      "result": 6,
-     "reason": "how many 5s fit in 32? 6"
+     "reason": "how many 5s fit in 32? 6",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s7",
@@ -176,6 +185,10 @@
      ],
      "result": 30,
      "reason": "6 groups of 5 use up 30",
+     "in": [
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -219,6 +232,11 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -237,6 +255,11 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -253,6 +276,11 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -275,6 +303,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      2,
+      4,
+      5
      ]
     },
     {
@@ -288,6 +321,12 @@
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
       "step:s11"
+     ],
+     "in": [
+      2,
+      4,
+      5,
+      6
      ],
      "aux": [
       {
@@ -340,6 +379,71 @@
       {
        "op": "cnt.next"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3#1",
+      "step:s3#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s5#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s5#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s5#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 4,
+     "params": [
+      "step:s5#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s8#1",
+      "step:s9#1"
      ]
     }
    ]

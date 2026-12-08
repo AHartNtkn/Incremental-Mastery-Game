@@ -294,7 +294,7 @@ def main():
                 continue        # the same worked solution reached by choices that were not written (note 140)
             if any(tr["method"] == method for tr in traces):
                 method = f"{method} ({sum(tr['method'].startswith(method) for tr in traces) + 1})"
-            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
+            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps, "calls": t.nest})
         if typ is not None and not any(s["rule"] == typ for tr in traces for s in tr["steps"]):
             sys.exit(f"{q['id']}: its worked solution no longer shows {typ}; rewrite it in extend.json")
         q["traces"] = traces

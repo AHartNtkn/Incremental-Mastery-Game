@@ -25,7 +25,10 @@
       6,
       3
      ],
-     "reason": "write the first number, 369,254, in the place-value chart, one digit per place"
+     "reason": "write the first number, 369,254, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -34,7 +37,10 @@
       "step:s1"
      ],
      "result": 6,
-     "reason": "count the places of the first number: 6"
+     "reason": "count the places of the first number: 6",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -50,7 +56,10 @@
       6,
       3
      ],
-     "reason": "write the second number, 368,459, in the place-value chart, one digit per place"
+     "reason": "write the second number, 368,459, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s4",
@@ -59,7 +68,10 @@
       "step:s3"
      ],
      "result": 6,
-     "reason": "count the places of the second number: 6"
+     "reason": "count the places of the second number: 6",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s5",
@@ -75,6 +87,9 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -90,7 +105,10 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s7",
@@ -109,6 +127,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -124,7 +145,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s9",
@@ -143,6 +167,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -158,7 +185,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s11",
@@ -177,6 +207,9 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -192,7 +225,10 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s13",
@@ -210,6 +246,17 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare_big",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
      ]
     }
    ]

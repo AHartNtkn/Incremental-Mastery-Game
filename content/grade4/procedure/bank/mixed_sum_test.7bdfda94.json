@@ -49,6 +49,10 @@
      "reason": "add the second of the parts and the first of the parts: 3 + 2",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -65,7 +69,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      2
+     ]
     },
     {
      "id": "s4",
@@ -78,6 +85,10 @@
      "reason": "how many 5s fit in 5? 1",
      "after": [
       "step:s3"
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -89,6 +100,11 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5: that is what is used",
+     "in": [
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -113,6 +129,11 @@
      ],
      "result": 0,
      "reason": "take what is used from what there is: 5 − 5: nothing is left",
+     "in": [
+      2,
+      3,
+      5
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -137,6 +158,9 @@
      ],
      "result": 2,
      "reason": "add the whole given and the wholes the parts make: 1 + 1",
+     "in": [
+      6
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -196,6 +220,71 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": 2,
+     "params": [
+      "step:s3",
+      "given:d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "given:d"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:wholes",
+      "step:s5"
+     ]
+    }
    ]
   },
   {
@@ -252,7 +341,10 @@
       "given:nums#0"
      ],
      "result": 7,
-     "reason": "add the next of the parts: 5 + 2"
+     "reason": "add the next of the parts: 5 + 2",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s4",
@@ -268,6 +360,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -279,6 +374,10 @@
      ],
      "result": 10,
      "reason": "multiply the wholes by the parts in one whole: 2 × 5",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "to_improper:one,w",
@@ -303,6 +402,10 @@
      ],
      "result": 10,
      "reason": "add the parts in the wholes and the extra parts: 10 + 0",
+     "in": [
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "to_improper:a,n",
@@ -331,6 +434,46 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:t_w",
+      "given:t_n",
+      "given:d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:t_w",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "given:t_n"
      ]
     }
    ]

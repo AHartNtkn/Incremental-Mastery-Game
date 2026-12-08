@@ -20,7 +20,11 @@
       5,
       9
      ],
-     "reason": "write the first factor, 95, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 95, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s2",
@@ -32,7 +36,11 @@
       8,
       4
      ],
-     "reason": "write the second factor, 48, in the place-value chart, one digit per place"
+     "reason": "write the second factor, 48, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s3",
@@ -43,6 +51,11 @@
      ],
      "result": 36,
      "reason": "the tens digit of the first factor times the tens digit of the second factor: 9 × 4 = 36",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -72,6 +85,10 @@
        "key": "partial_products:da",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -88,6 +105,10 @@
        "key": "partial_products:da",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -98,7 +119,11 @@
       "step:s5"
      ],
      "result": 100,
-     "reason": "tens times tens make hundreds"
+     "reason": "tens times tens make hundreds",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s7",
@@ -114,6 +139,10 @@
        "key": "partial_products:p,u",
        "op": "pv.times_pow10"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -125,6 +154,11 @@
      ],
      "result": 72,
      "reason": "the tens digit of the first factor times the ones digit of the second factor: 9 × 8 = 72",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -148,7 +182,11 @@
       "place:1"
      ],
      "result": 720,
-     "reason": "9 tens × 8 = 72 tens, which is 720"
+     "reason": "9 tens × 8 = 72 tens, which is 720",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s10",
@@ -159,6 +197,11 @@
      ],
      "result": 20,
      "reason": "the ones digit of the first factor times the tens digit of the second factor: 5 × 4 = 20",
+     "in": [
+      0,
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -182,7 +225,11 @@
       "place:1"
      ],
      "result": 200,
-     "reason": "5 × 4 tens = 20 tens, which is 200"
+     "reason": "5 × 4 tens = 20 tens, which is 200",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s12",
@@ -193,6 +240,11 @@
      ],
      "result": 40,
      "reason": "the ones digit of the first factor times the ones digit of the second factor: 5 × 8 = 40",
+     "in": [
+      0,
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -220,7 +272,13 @@
       6,
       3
      ],
-     "reason": "write one of the partial products, 3,600, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 3,600, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s14",
@@ -233,7 +291,13 @@
       2,
       7
      ],
-     "reason": "write one of the partial products, 720, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 720, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s15",
@@ -246,7 +310,13 @@
       0,
       2
      ],
-     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s16",
@@ -258,7 +328,13 @@
       0,
       4
      ],
-     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s17",
@@ -276,6 +352,12 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
      ]
     },
     {
@@ -292,6 +374,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
      ]
     },
     {
@@ -307,7 +395,13 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s20",
@@ -326,6 +420,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
      ]
     },
     {
@@ -342,6 +442,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
      ]
     },
     {
@@ -354,7 +460,13 @@
       5,
       1
      ],
-     "reason": "15 is 10 or more: keep the 5 in the hundreds and carry 1 to the thousands"
+     "reason": "15 is 10 or more: keep the 5 in the hundreds and carry 1 to the thousands",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s23",
@@ -370,6 +482,12 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
      ]
     },
     {
@@ -385,7 +503,13 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
     },
     {
      "id": "s25",
@@ -406,6 +530,90 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s7",
+      "step:s9",
+      "step:s11",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s7",
+      "step:s9",
+      "step:s11",
+      "step:s12"
      ]
     }
    ]

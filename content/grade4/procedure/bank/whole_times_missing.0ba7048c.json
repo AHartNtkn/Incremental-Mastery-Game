@@ -46,6 +46,9 @@
      "after": [
       "step:s1"
      ],
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -88,6 +91,9 @@
      ],
      "result": 5,
      "reason": "15 ÷ 3: 3 × 5 = 15",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -100,6 +106,26 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s3#1",
+      "step:s3#2"
      ]
     }
    ]

@@ -32,6 +32,9 @@
      ],
      "result": 3,
      "reason": "12 ÷ 4: 4 × 3 = 12",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -55,6 +58,9 @@
      ],
      "result": 9,
      "reason": "multiply the numerator by the parts in each part: 3 × 3",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -67,6 +73,26 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "step:s2"
      ]
     }
    ]

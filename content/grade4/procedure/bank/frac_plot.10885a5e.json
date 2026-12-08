@@ -50,6 +50,9 @@
      ],
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -92,6 +95,9 @@
      ],
      "result": 10,
      "reason": "multiply the parts by the ticks in each part: 5 × 2",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -104,6 +110,26 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2"
      ]
     }
    ]

@@ -181,7 +181,10 @@
       "step:s9"
      ],
      "result": 16,
-     "reason": "add the next of the shaded parts: 8 + 8"
+     "reason": "add the next of the shaded parts: 8 + 8",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s13",
@@ -197,6 +200,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -213,6 +219,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -231,6 +240,19 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s9",
+      "step:s10",
+      "step:s11"
      ]
     }
    ]

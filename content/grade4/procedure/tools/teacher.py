@@ -102,10 +102,12 @@ def helper(op):
             ins = [x for x in a if isinstance(x, Ref)]
             call = {"run": here, "first": len(t.steps), "binding": t._binding(op, ins)}
             t.calls.append(call)
+            t.enter(fn.__name__, a)
             try:
                 out = fn(t, *a, **k)
             finally:
                 t.calls.pop()
+                t.leave()
             if call["binding"] and len(t.steps) > call["first"]:
                 # the call's operands, what it hands back and how many steps it took, for its anchor
                 # (split_anchor.where_step), which poses the choice with the operation done on it
@@ -137,10 +139,12 @@ def taught(fn=None, *, swap=None, layout=None):
         t.runs.append({"name": fn.__name__, "layout": layout or fn.__name__, "fn": fn, "params": args,
                        "names": names, "swap": pairs, "parent": parent})
         t.stack.append(len(t.runs) - 1)
+        t.enter(fn.__name__, args)
         try:
             return fn(t, *args, **kw)
         finally:
             t.stack.pop()
+            t.leave()
     run.taught = True
     return run
 
@@ -186,6 +190,23 @@ class Trace:
         self.vals = {}       # step id -> the values of its inputs (build.py's free-choice rule reads them; never stored)
         self.runs, self.stack = [], []   # the taught-method runs, and those running now (innermost last)
         self.calls = []    # the operation calls open (`helper`): the run whose text made each, and its where-step
+        self.nest = []     # every method or operation call made, in order: {id, name, parent, params} (P step 2:
+        self.open = []     # a step that uses another skill as a whole has that skill's solution beneath it)
+
+    def enter(self, name, args):
+        """Open a call of a taught method or an operation: the steps written until it closes are its solution."""
+        def refs(v):
+            if isinstance(v, Ref):
+                return [v.ref]
+            if isinstance(v, (list, tuple)):
+                return [r for x in v for r in refs(x)]
+            return []
+        self.nest.append({"id": len(self.nest), "name": name, "parent": self.open[-1] if self.open else None,
+                          "params": [r for x in args for r in refs(x)]})
+        self.open.append(len(self.nest) - 1)
+
+    def leave(self):
+        self.open.pop()
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
@@ -318,6 +339,8 @@ class Trace:
             b = self._binding(op, inputs, row)
             if b:
                 st["aux"] = [b]
+        if self.open:
+            st["in"] = list(self.open)
         self.vals[sid] = vals
         self.steps.append(st)
         return Ref(f"step:{sid}", result)

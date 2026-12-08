@@ -79,6 +79,10 @@
       1
      ],
      "reason": "write the number bought, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -102,6 +106,11 @@
      ],
      "result": 9,
      "reason": "1 × 9 is 9",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -125,7 +134,11 @@
       "place:1"
      ],
      "result": 90,
-     "reason": "1 ten × 9 = 9 tens, which is 90"
+     "reason": "1 ten × 9 = 9 tens, which is 90",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s5",
@@ -136,6 +149,11 @@
      ],
      "result": 45,
      "reason": "the ones digit of the number bought times the ones digit of the price of a pen: 5 × 9 = 45",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -161,7 +179,14 @@
       0,
       9
      ],
-     "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s7",
@@ -173,7 +198,14 @@
       5,
       4
      ],
-     "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s8",
@@ -189,6 +221,13 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
      ]
     },
     {
@@ -205,6 +244,13 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
      ]
     },
     {
@@ -217,7 +263,14 @@
       3,
       1
      ],
-     "reason": "13 is 10 or more: keep the 3 in the tens and carry 1 to the hundreds"
+     "reason": "13 is 10 or more: keep the 3 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
     },
     {
      "id": "s11",
@@ -232,6 +285,13 @@
        "key": "columns:carry",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
      ]
     },
     {
@@ -249,6 +309,13 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
      ]
     },
     {
@@ -281,6 +348,10 @@
       1
      ],
      "reason": "write the number bought, 15, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -304,6 +375,11 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
+     "in": [
+      7,
+      8,
+      9
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -327,7 +403,11 @@
       "place:1"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s17",
@@ -338,6 +418,11 @@
      ],
      "result": 20,
      "reason": "the ones digit of the number bought times the ones digit of the price of a notebook: 5 × 4 = 20",
+     "in": [
+      7,
+      8,
+      10
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -363,7 +448,14 @@
       0,
       4
      ],
-     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ]
     },
     {
      "id": "s19",
@@ -375,7 +467,14 @@
       0,
       2
      ],
-     "reason": "write the second of the partial products, 20, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 20, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ]
     },
     {
      "id": "s20",
@@ -391,6 +490,13 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
      ]
     },
     {
@@ -407,6 +513,13 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
      ]
     },
     {
@@ -422,7 +535,14 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ]
     },
     {
      "id": "s23",
@@ -441,6 +561,13 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
      ]
     },
     {
@@ -477,6 +604,10 @@
       1
      ],
      "reason": "write the cost of the pens, 135, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      15
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -501,7 +632,11 @@
       0,
       6
      ],
-     "reason": "write the cost of the notebooks, 60, in the place-value chart, one digit per place"
+     "reason": "write the cost of the notebooks, 60, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      15
+     ]
     },
     {
      "id": "s27",
@@ -517,6 +652,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      14,
+      15
      ]
     },
     {
@@ -533,6 +672,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      14,
+      15
      ]
     },
     {
@@ -548,7 +691,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      14,
+      15
+     ]
     },
     {
      "id": "s30",
@@ -566,6 +713,10 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      14,
+      15
      ]
     },
     {
@@ -583,6 +734,156 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s14#1",
+      "step:s14#2"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "partial_products",
+     "parent": 7,
+     "params": [
+      "step:s14#1",
+      "step:s14#2"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s15#1",
+      "step:s14#2"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s15#0",
+      "step:s14#2"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "add_many",
+     "parent": 8,
+     "params": [
+      "step:s17",
+      "step:s18"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": 11,
+     "params": [
+      "step:s17",
+      "step:s18"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s17",
+      "step:s18"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s25#1",
+      "step:s25#2"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "column_add_many",
+     "parent": 14,
+     "params": [
+      "step:s25#1",
+      "step:s25#2"
      ]
     }
    ]
@@ -620,6 +921,9 @@
      ],
      "result": 13,
      "reason": "add the price of a pen and the price of a notebook: 9 + 4",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -645,6 +949,10 @@
       1
      ],
      "reason": "write the number of pairs, 15, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -669,7 +977,11 @@
       3,
       1
      ],
-     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place"
+     "reason": "write the price of a pair, 13, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s5",
@@ -680,6 +992,11 @@
      ],
      "result": 1,
      "reason": "1 × 1 is 1",
+     "in": [
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -709,6 +1026,10 @@
        "key": "partial_products:da",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -725,6 +1046,10 @@
        "key": "partial_products:da",
        "op": "pv.term"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -735,7 +1060,11 @@
       "step:s7"
      ],
      "result": 100,
-     "reason": "tens times tens make hundreds"
+     "reason": "tens times tens make hundreds",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s9",
@@ -751,6 +1080,10 @@
        "key": "partial_products:p,u",
        "op": "pv.times_pow10"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -762,6 +1095,11 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3",
+     "in": [
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -785,7 +1123,11 @@
       "place:1"
      ],
      "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30"
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s12",
@@ -796,6 +1138,11 @@
      ],
      "result": 5,
      "reason": "5 × 1 is 5",
+     "in": [
+      1,
+      2,
+      5
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -819,7 +1166,11 @@
       "place:1"
      ],
      "result": 50,
-     "reason": "5 × 1 ten = 5 tens, which is 50"
+     "reason": "5 × 1 ten = 5 tens, which is 50",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s14",
@@ -830,6 +1181,11 @@
      ],
      "result": 15,
      "reason": "the ones digit of the number of pairs times the ones digit of the price of a pair: 5 × 3 = 15",
+     "in": [
+      1,
+      2,
+      6
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -856,7 +1212,13 @@
       0,
       1
      ],
-     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s16",
@@ -868,7 +1230,13 @@
       0,
       3
      ],
-     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s17",
@@ -880,7 +1248,13 @@
       0,
       5
      ],
-     "reason": "write one of the partial products, 50, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 50, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s18",
@@ -892,7 +1266,13 @@
       5,
       1
      ],
-     "reason": "write one of the partial products, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 15, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s19",
@@ -910,6 +1290,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      1,
+      2,
+      7,
+      8
      ]
     },
     {
@@ -926,6 +1312,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1,
+      2,
+      7,
+      8
      ]
     },
     {
@@ -942,6 +1334,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1,
+      2,
+      7,
+      8
      ]
     },
     {
@@ -957,7 +1355,13 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
     },
     {
      "id": "s23",
@@ -975,6 +1379,12 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      1,
+      2,
+      7,
+      8
      ]
     },
     {
@@ -992,6 +1402,99 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1,
+      2,
+      7,
+      8
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s5#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4#0",
+      "step:s5#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4#0",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "step:s12",
+      "step:s14",
+      "step:s15"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s10",
+      "step:s12",
+      "step:s14",
+      "step:s15"
      ]
     }
    ]

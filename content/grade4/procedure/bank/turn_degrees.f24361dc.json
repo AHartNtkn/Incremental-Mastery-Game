@@ -67,6 +67,10 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -89,6 +93,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -108,6 +116,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -130,6 +142,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -149,6 +165,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -160,6 +180,11 @@
      ],
      "result": 36,
      "reason": "9 × 4 = 36 tens used",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -184,6 +209,11 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 36 − 36: nothing is left",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -213,6 +243,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -229,6 +263,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -245,6 +283,48 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s7",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s8"
      ]
     }
    ]

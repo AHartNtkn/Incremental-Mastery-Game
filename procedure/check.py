@@ -16,23 +16,12 @@ procedure P run on stored, step-checked worked solutions:
               feature; calls carry the callee's trace as their expansion
               (rule 8); readings are declared (rule 9); the last result
               passes the family's checker.
-  3. Split    split.json partitions exactly the non-base step types that
-              occur in the traces (Σ_D). A block of several step types
-              needs equal occurrence supports in the bank and a stopping
-              certificate (§7.17 item 2); executions, inferences and
-              recognitions are never merged (§7.15 item 9).
-  4. Anchor   anchors.json gives an order of the atoms and, for each atom,
-              a bank problem whose atom set is that atom plus earlier ones.
   Base       B is exactly the productions that carry a `base` reason (P
               "Where the graph starts"; §7.15 item 6; construct.base_of).
-  Shape      what a skill is (P, how skills are found), on the collected problems' solutions: no given
-              holds a sentence (Story); no skill takes in or produces one (Pieces); no choice is
-              written apart from the step it decides where no solution shows them apart (One step);
-              a skill only one collected problem uses is declared in ONE_PROBLEM as taught in its own
-              right or left out as that problem's quirk (Quirk). A choice is named by the option it
-              picks, and a line that picks a rival result and uses it is one step (construct.line_units).
-  Units       every unit a published dag.json names is an atom of split.json
-              (at --stage translate only: the units stage and guard.py run before dag.json is rebuilt).
+  Shape      what a skill is (P "Find skills by solving problems"), on the collected problems' solutions: no
+              given holds a sentence (Story); no skill takes in or produces one (Pieces); no choice is
+              written apart from the step it decides where no solution shows them apart (One step).
+              Which steps are skills, and which are one problem's quirk, dag.py works out.
   5. Translate (only with --stage translate; note 15 §7.18, from the
               resolution of problem 38) translation.json records the build:
               published instrument conventions; declared media that are
@@ -400,62 +389,6 @@ class Checker:
                     written[where] = q["written_anchor"]
         return rows
 
-    # ---- step 3: split, step 4: anchors. Both are constructions (construct.split, construct.anchor_order);
-    # the check reproduces them from the stored traces and compares (note 56 §2).
-    def split(self, rows, P):
-        p = self.proc / "split.json"
-        if not p.exists():
-            self.fail("Split: procedure/split.json is missing (P step 3); write it with construct.split")
-            return {}
-        stored = json.loads(p.read_text())
-        merges = [{"id": a, **blk} for a, blk in stored.get("atoms", {}).items() if len(blk.get("steps", [])) > 1]
-        try:
-            built = construct.split(rows, P, merges)
-        except ConstructionError as e:
-            self.fail(str(e))
-            return {}
-        if stored != built:
-            sa, ba = set(stored.get("atoms", {})), set(built["atoms"])
-            self.fail(f"Split: split.json is not construct.split of the stored traces "
-                      f"(atoms not constructed: {sorted(sa - ba)[:5]}; constructed but missing: {sorted(ba - sa)[:5]}); rebuild it")
-        return construct.atom_of(built)
-
-    def anchors(self, rows, atom_of):
-        p = self.proc / "anchors.json"
-        if not p.exists():
-            self.fail("Anchor: procedure/anchors.json is missing (P step 4); write it with construct.anchor_order")
-            return
-        an = json.loads(p.read_text())
-        sampled = {k: v for k, v in self.rows_seq.items() if k not in self.written_rows}
-        by_atom = {}
-        for k, a in self.written_rows.items():
-            by_atom.setdefault(a, self.problems[k.split("/")[0]])
-        def write(a, row, t):
-            return by_atom.get(a)   # None: the subject wrote none for a, so the construction tries the next atom
-        try:
-            written_ids = {k.split("/")[0] for k in self.written_rows}
-            sampled_ids = {k.split("/")[0] for k in sampled}
-            inputs = construct.decision_inputs([q for i, q in self.problems.items() if i not in written_ids], self.P)
-            built = construct.anchor_order(sampled, atom_of, write, self.P, inputs=inputs)
-        except ConstructionError as e:
-            self.fail(str(e))
-            return
-        # a sampled problem that does the step alone places its atom in the order but may not stand as its
-        # anchor (note 147 C5: nothing sampled crosses): the subject's written problem for that atom stands in
-        for a in built["order"]:
-            got = an.get("anchors", {}).get(a)
-            if (built["anchors"][a] != got and built["anchors"][a] in sampled_ids
-                    and (self.problems.get(got) or {}).get("written_anchor") == a):
-                built["anchors"][a] = got
-        if an.get("order") != built["order"] or an.get("anchors") != built["anchors"]:
-            diff = [a for a in built["order"] if an.get("anchors", {}).get(a) != built["anchors"][a]]
-            self.fail(f"Anchor: anchors.json is not construct.anchor_order of the stored traces"
-                      f"{' (order differs)' if an.get('order') != built['order'] else ''}"
-                      f"{f'; anchors differ at {diff[:5]}' if diff else ''}; rebuild it")
-        # a written single-step problem of an atom a sampled problem anchors is allowed: it is that atom's
-        # node's item in the DAG (the project lead, 2026-12-01)
-
-
     # ---- step 5: translation into hands-on items (note 15 §7.18)
     def posed(self):
         """The problems the game poses, {family, traces}: every skill's problems (procedure/solved/, the
@@ -686,28 +619,26 @@ class Checker:
             self.fail(f"Translate: family {fid} has an empty pool (§7.18 rule 12)")
 
     # ---- what a skill is (P, how skills are found: "A source's story is presentation", "Every skill can be done
-    # with pieces", "One step, however it is written", "A skill isn't one problem's quirk")
+    # with pieces", "One step, however it is written")
     def skill_shape(self, P):
         """Findings on the collected problems' solutions, each counted once per skill or problem:
           Story    a collected problem whose givens hold a sentence (step 1 stores the things themselves);
           Pieces   a skill a line takes in or produces a sentence with (no skill takes in a sentence, and a
                    sentence is no piece);
           One step a choice and the line it decides (`after` names the choice) that no collected solution shows
-                   apart, in either direction: one step written on two lines;
-          Quirk    a skill only one collected problem uses, with no ONE_PROBLEM declaration (taught in its own
-                   right, or left out as that problem's quirk), and declarations that do not fit the bank.
+                   apart, in either direction: one step written on two lines.
 
         Why this check exists ("Adding a step to the work", CLAUDE.md):
           1. Failure: grade 4's graph came out with skills that read story sentences, choices written apart
-             from the step they decide, and steps only one unusual problem needed (note 164 §3), so its whole
+             from the step they decide (note 164 §3), so its whole
              skill side has to be redone.
           2. Why it isn't prevented instead: where a tool made the split (a pick and its step), line_units now
              makes one step. The rest is how solutions are written; no tool can decide which strings are a
-             story, rewrite a solution, or know whether the material teaches a step in its own right.
+             story or rewrite a solution.
           3. Cost: one pass over the bank, seconds, against redoing a subject's skill side.
           4. Removal test: removed if its first 20 findings after grade 4's redo include no real fault."""
         gone = construct.left_out(P)
-        story, pieces, problems_of, problems_all = set(), {}, {}, {}
+        story, pieces = set(), {}
         choice_n, decided, rule_n = {}, {}, {}
 
         def value(ref, givens, res):
@@ -724,11 +655,7 @@ class Checker:
                 if st.get("kind") == "suppose":
                     walk(qid, st.get("expansion") or [], givens, res)
                     continue
-                for u in construct.line_units(st, P):
-                    problems_all.setdefault(u, set()).add(qid)
                 us = [u for u in construct.line_units(st, P) if u not in gone]
-                for u in us:
-                    problems_of.setdefault(u, set()).add(qid)
                 # a choice's result is the option it picks, which names it (naming rule 3), not a piece
                 vals = [value(i, givens, res) for i in st.get("inputs") or []] + \
                     ([] if st.get("kind") == "decision" else [st.get("result")])
@@ -770,29 +697,6 @@ class Checker:
                     self.fail(f"One step: the choice {c} and the step {r} it decides are never apart in any collected "
                               f"solution ({n} times together); a learner cannot do one without the other, so they are one "
                               f"step written on two lines (P \"One step, however it is written\")")
-        decl = getattr(P, "ONE_PROBLEM", {}) or {}
-        for u, qs in sorted(problems_of.items()):
-            if len(qs) == 1 and u not in decl:
-                self.fail(f"Quirk: skill {u} is used by one collected problem only; declare in ONE_PROBLEM whether the "
-                          f"material teaches it in its own right (taught) or it is that problem's quirk (quirk) "
-                          f"(P \"A skill isn't one problem's quirk\")")
-        for u, d in sorted(decl.items()):
-            ok = isinstance(d, dict) and len(d) == 1 and next(iter(d)) in ("taught", "quirk") and str(next(iter(d.values()))).strip()
-            if not ok:
-                self.fail(f"Quirk: ONE_PROBLEM[{u!r}] must be {{'taught': where}} or {{'quirk': why}}, with its reason")
-            elif len(problems_all.get(u, ())) != 1:
-                self.fail(f"Quirk: ONE_PROBLEM declares {u}, which {len(problems_all.get(u, ()))} collected problems use, not one")
-
-    def dag_units(self, atom_of):
-        atoms = set(atom_of.values())
-        for dag in sorted(self.root.glob("**/dag.json")):
-            d = json.loads(dag.read_text())
-            for n in d.get("nodes", []):
-                own = n.get("newUnit")
-                # a composite skill's own unit is its node id: it has its own memory, not an atom of P
-                for u in ([] if n.get("composite") and own == n.get("id") else [own]) + list(n.get("components", [])):
-                    if u is not None and u not in atoms and not str(u).startswith("node:"):
-                        self.fail(f"Units: {dag} node {n.get('id')} uses unit {u}, which is not an atom produced by P")
 
     def run(self):
         if not self.proc.exists():
@@ -821,12 +725,8 @@ class Checker:
                 self.translation(fams, P)
             return self.errors
         fams = self.domain()
-        rows = self.bank(self.with_anchor_families(fams), P)
-        atom_of = self.split(rows, P)
-        self.anchors(rows, atom_of)
+        self.bank(self.with_anchor_families(fams), P)
         self.skill_shape(P)
-        if self.published:
-            self.dag_units(atom_of)
         return self.errors
 
 

@@ -34,6 +34,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -47,6 +51,11 @@
      "reason": "multiply the first denominator by the second denominator: 6 × 5",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -72,6 +81,11 @@
      ],
      "result": 15,
      "reason": "multiply the first numerator by the second denominator: 3 × 5",
+     "in": [
+      0,
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -96,6 +110,11 @@
      ],
      "result": 12,
      "reason": "multiply the second numerator by the first denominator: 2 × 6",
+     "in": [
+      0,
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -122,6 +141,11 @@
       1
      ],
      "reason": "write one number, 15, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -144,7 +168,12 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s7",
@@ -156,7 +185,12 @@
       2,
       1
      ],
-     "reason": "write the other number, 12, in the place-value chart, one digit per place"
+     "reason": "write the other number, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s8",
@@ -165,7 +199,12 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s9",
@@ -181,6 +220,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      5,
+      6
      ]
     },
     {
@@ -196,7 +240,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s11",
@@ -215,6 +264,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      5,
+      6
      ]
     },
     {
@@ -230,7 +284,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      5,
+      6
+     ]
     },
     {
      "id": "s13",
@@ -249,6 +308,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      5,
+      6
      ]
     },
     {
@@ -266,6 +330,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -281,6 +348,75 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:a_d",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:a_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:c_n",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s4",
+      "step:s5"
      ]
     }
    ]
@@ -310,6 +446,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -323,6 +462,10 @@
      "reason": "multiply the numerator by the other numerator: 3 × 2",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -348,6 +491,10 @@
      ],
      "result": 12,
      "reason": "multiply the denominator by the other numerator: 6 × 2",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,c_n",
@@ -372,6 +519,10 @@
      ],
      "result": 15,
      "reason": "multiply the denominator by the other numerator: 5 × 3",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n0",
@@ -403,6 +554,9 @@
        "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -420,6 +574,46 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_d",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:c_d",
+      "given:a_n"
+     ]
+    }
    ]
   },
   {
@@ -435,6 +629,10 @@
      ],
      "result": 3,
      "reason": "take the first fraction's parts from the parts in a whole: 6 − 3",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n",
@@ -459,6 +657,10 @@
      ],
      "result": 3,
      "reason": "take the second fraction's parts from the parts in a whole: 5 − 2",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n",
@@ -490,6 +692,9 @@
        "key": "frac_compare:a_d,c_d,g1,g2",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -499,7 +704,10 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s5",
@@ -514,6 +722,37 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:a_d",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:c_d",
+      "given:c_n"
      ]
     }
    ]
@@ -535,6 +774,10 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -546,6 +789,11 @@
      ],
      "result": "=",
      "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -574,6 +822,10 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      3
      ]
     },
     {
@@ -585,6 +837,11 @@
      ],
      "result": "<",
      "reason": "4 against the 5 parts of the whole: the second fraction is less than one half",
+     "in": [
+      0,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -614,6 +871,9 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -629,6 +889,55 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:c_d"
      ]
     }
    ]

@@ -57,6 +57,11 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -75,6 +80,11 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -97,6 +107,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -121,6 +136,11 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -139,6 +159,11 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -154,6 +179,11 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -165,6 +195,12 @@
      ],
      "result": 2,
      "reason": "subtract the ones digits: 10 − 8",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -200,6 +236,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -213,6 +254,12 @@
      "reason": "subtract the tens digits: 8 − 3",
      "after": [
       "step:s9"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      4
      ],
      "aux": [
       {
@@ -239,7 +286,12 @@
       7,
       1
      ],
-     "reason": "write the next of the known parts, 17, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 17, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      5
+     ]
     },
     {
      "id": "s12",
@@ -261,6 +313,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -279,6 +336,11 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s12"
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -291,6 +353,11 @@
      "reason": "take one from the tens: 5 becomes 4",
      "after": [
       "step:s13"
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -300,7 +367,12 @@
       "step:s8"
      ],
      "result": 12,
-     "reason": "the ten you took joins the ones: 2 becomes 12"
+     "reason": "the ten you took joins the ones: 2 becomes 12",
+     "in": [
+      0,
+      1,
+      5
+     ]
     },
     {
      "id": "s16",
@@ -311,6 +383,12 @@
      ],
      "result": 5,
      "reason": "subtract the ones digits: 12 − 7",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -346,6 +424,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      5
      ]
     },
     {
@@ -359,6 +442,12 @@
      "reason": "subtract the tens digits: 4 − 1",
      "after": [
       "step:s17"
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      7
      ],
      "aux": [
       {
@@ -389,6 +478,87 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_many",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_sub",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
+     "params": [
+      "step:s8",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 2,
+     "params": [
+      "step:s7",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s11",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s16",
+      "step:s12#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s15",
+      "step:s12#1"
      ]
     }
    ]
@@ -421,7 +591,13 @@
       8,
       3
      ],
-     "reason": "write the first of the known parts, 38, in the place-value chart, one digit per place"
+     "reason": "write the first of the known parts, 38, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s3",
@@ -433,7 +609,13 @@
       7,
       1
      ],
-     "reason": "write the second of the known parts, 17, in the place-value chart, one digit per place"
+     "reason": "write the second of the known parts, 17, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s4",
@@ -449,6 +631,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -461,7 +649,13 @@
       5,
       1
      ],
-     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens"
+     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s6",
@@ -477,6 +671,12 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -493,6 +693,12 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -508,7 +714,13 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s9",
@@ -527,6 +739,12 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -557,6 +775,11 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -579,6 +802,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -603,6 +831,11 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -621,6 +854,11 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -636,6 +874,11 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -647,6 +890,12 @@
      ],
      "result": 5,
      "reason": "subtract the ones digits: 10 − 5",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -682,6 +931,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -695,6 +949,12 @@
      "reason": "subtract the tens digits: 8 − 5",
      "after": [
       "step:s16"
+     ],
+     "in": [
+      0,
+      4,
+      5,
+      7
      ],
      "aux": [
       {
@@ -725,6 +985,86 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
+     "params": [
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s1#2",
+      "step:s1#3"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 4,
+     "params": [
+      "step:s1#1",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s15",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s14",
+      "step:s8"
      ]
     }
    ]

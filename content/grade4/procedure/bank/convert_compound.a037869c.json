@@ -72,6 +72,10 @@
       6
      ],
      "reason": "write the small units in one, 60, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -95,6 +99,11 @@
      ],
      "result": 18,
      "reason": "the tens digit of the small units in one times the ones digit of the number of big units: 6 × 3 = 18",
+     "in": [
+      0,
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -118,7 +127,11 @@
       "place:1"
      ],
      "result": 180,
-     "reason": "6 tens × 3 = 18 tens, which is 180"
+     "reason": "6 tens × 3 = 18 tens, which is 180",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s6",
@@ -151,6 +164,10 @@
       1
      ],
      "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -175,7 +192,11 @@
       5,
       4
      ],
-     "reason": "write the extra minutes, 45, in the place-value chart, one digit per place"
+     "reason": "write the extra minutes, 45, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s9",
@@ -191,6 +212,10 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -207,6 +232,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -219,7 +248,11 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds"
+     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -235,6 +268,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -250,7 +287,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s14",
@@ -270,6 +311,57 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "step:s2#2",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#1",
+      "step:s6#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_add_many",
+     "parent": 3,
+     "params": [
+      "step:s6#1",
+      "step:s6#2"
      ]
     }
    ]

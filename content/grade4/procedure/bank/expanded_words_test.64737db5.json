@@ -36,6 +36,9 @@
      ],
      "result": 4000,
      "reason": "4 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -59,6 +62,9 @@
      ],
      "result": 200,
      "reason": "2 × 100: each digit moves 2 places up",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -82,6 +88,9 @@
      ],
      "result": 90,
      "reason": "9 × 10: each digit moves 1 place up",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -105,6 +114,9 @@
      ],
      "result": 3,
      "reason": "3 × 1 is 3",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -129,7 +141,10 @@
       "step:s4"
      ],
      "result": 4293,
-     "reason": "no two of them share a place: write each digit in its place, 4,293"
+     "reason": "no two of them share a place: write each digit in its place, 4,293",
+     "in": [
+      4
+     ]
     },
     {
      "id": "s6",
@@ -195,6 +210,9 @@
      ],
      "result": 4293,
      "reason": "add the thousands and the rest: 4000 + 293",
+     "in": [
+      5
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -222,6 +240,64 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:coefs#0",
+      "given:units#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:coefs#1",
+      "given:units#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:coefs#2",
+      "given:units#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:coefs#3",
+      "given:units#3"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s9"
      ]
     }
    ]

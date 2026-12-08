@@ -4,9 +4,12 @@ import json, pathlib, shutil, sys, tempfile, unittest
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 from check import Checker, joint_best, brute_best  # noqa: E402
-import definitions  # noqa: E402
+import hashlib  # noqa: E402
 
-O = definitions.opaque     # a traced family crosses to the problem side under its opaque name
+
+def O(fid):
+    """The name a family crosses under in the translate stage's record (its id hashed)."""
+    return "D" + hashlib.sha256(str(fid).encode()).hexdigest()[:12]
 
 
 class PlantedViolations(unittest.TestCase):
@@ -15,8 +18,8 @@ class PlantedViolations(unittest.TestCase):
         shutil.copytree(HERE / "fixture", self.tmp / "s")
         self.p = self.tmp / "s" / "procedure"
         # the translate stage reads the skill definitions and the posed problems, never the bank
-        # (procedure/tasks.md): the fixture's are made from its bank, as the dag and problems stages would
-        (self.tmp / "s" / "skills.json").write_text(json.dumps(definitions.build(self.tmp / "s")))
+        # (procedure/tasks.md): the record it reads is written here in the shape it reads
+        self.write_defs()
         solved = self.p / "solved"
         solved.mkdir()
         by = {}
@@ -32,6 +35,17 @@ class PlantedViolations(unittest.TestCase):
             if lay:
                 d["candidates"]["layouts"] = {O(k): v for k, v in lay.items()}
         self.edit("translation.json", opaque)
+
+    def write_defs(self):
+        """The translate stage's record of each family's in-scope weight, from domain/items.csv."""
+        import csv
+        with open(self.p / "domain" / "items.csv", newline="") as fh:
+            rows = [r for r in csv.DictReader(fh) if r["in_scope"] == "yes"]
+        w = {}
+        for r in rows:
+            w[r["family"]] = w.get(r["family"], 0.0) + float(r.get("weight") or 0)
+        (self.tmp / "s" / "skills.json").write_text(json.dumps({"weight_of": sum(w.values()), "families": {
+            O(f): {"kind": "domain", "weight": x, "in_scope": True} for f, x in w.items()}}))
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -125,11 +139,11 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("§7.12 item 3")
 
     # ---- what a skill is (P, how skills are found)
-    def shape(self, problems, one_problem=None):
+    def shape(self, problems):
         import types
         c = Checker(self.tmp / "s")
         c.problems = problems
-        P = types.SimpleNamespace(BASE={"b"}, ONE_PROBLEM=one_problem or {})
+        P = types.SimpleNamespace(BASE={"b"})
         c.skill_shape(P)
         return c.errors
 
@@ -156,14 +170,6 @@ class PlantedViolations(unittest.TestCase):
                         "q": {"givens": {"n": 2}, "traces": [{"steps": steps}]},
                         "r": {"givens": {"n": 3}, "traces": [{"steps": alone}]}})
         self.assertFalse(any("One step" in x for x in e), e)
-
-    def test_one_problem_quirk(self):
-        q = lambda r: {"givens": {"n": 1}, "traces": [{"steps": [{"id": "s1", "rule": r, "inputs": ["given:n"], "result": 1}]}]}
-        probs = {"p": q("u"), "q": q("u"), "r": q("odd")}
-        self.assertTrue(any(x.startswith("Quirk: skill odd") for x in self.shape(probs)))
-        self.assertEqual(self.shape(probs, {"odd": {"quirk": "only r's figure needs it"}}), [])
-        self.assertTrue(any("2 collected problems use" in x for x in self.shape(probs, {"u": {"taught": "x"}})))
-        self.assertTrue(any("must be" in x for x in self.shape(probs, {"odd": {"maybe": "x"}})))
 
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
@@ -239,31 +245,6 @@ class PlantedViolations(unittest.TestCase):
     def test_out_of_bounds_base(self):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][0].update(inputs=["given:a1", "step:s9"]))
         self.assertFails("is not a given, an earlier step")
-
-    def test_unit_from_names(self):
-        # a unit declared from a topic name, used by no trace
-        self.edit("split.json", lambda d: d["atoms"].update({"A.place_value": {"steps": ["topic.place_value"]}}))
-        self.assertFails("not construct.split")
-
-    def test_step_type_without_atom(self):
-        self.edit("split.json", lambda d: d["atoms"].pop("u.carry"))
-        self.assertFails("not construct.split")
-
-    def test_merge_of_executions(self):
-        def f(d):
-            d["atoms"].pop("u.carry")
-            d["atoms"]["u.write_ones"]["steps"].append("u.carry")
-            d["atoms"]["u.write_ones"]["certificate"] = "searched"
-        self.edit("split.json", f)
-        self.assertFails("§7.15 item 9")
-
-    def test_bad_anchor(self):
-        self.edit("anchors.json", lambda d: d["anchors"].update({"u.write_ones": "p1"}))
-        self.assertFails("not construct.anchor_order")
-
-    def test_dag_unit_not_an_atom(self):
-        (self.tmp / "s" / "dag.json").write_text(json.dumps({"nodes": [{"id": "n", "newUnit": "geo.perim", "components": ["geo.perim"]}]}))
-        self.assertFails("not an atom produced by P")
 
     def test_decision_needs_options(self):
         self.edit("bank/p3.json", lambda d: d["traces"][0]["steps"][1].update(kind="decision"))
@@ -370,7 +351,7 @@ class PlantedViolations(unittest.TestCase):
         (self.p / "domain" / "items.csv").write_text(
             "source,item,tag,type,in_scope,key,family,weight\n"
             "toy,1,T.1,constructed,yes,42,add2,3.0\ntoy,2,T.1,constructed,yes,7,add1,1.0\n")
-        (self.tmp / "s" / "skills.json").write_text(json.dumps(definitions.build(self.tmp / "s")))   # the dag stage reruns
+        self.write_defs()
         def f(d):
             for c in d["candidates"]["types"]["u.compose"]:
                 c["e"] = 0

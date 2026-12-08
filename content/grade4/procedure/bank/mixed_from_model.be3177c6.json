@@ -104,7 +104,11 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "add the first of the wholes and the second of the wholes: 1 + 1"
+     "reason": "add the first of the wholes and the second of the wholes: 1 + 1",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s10",
@@ -143,6 +147,26 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "step:s6"
      ]
     }
    ]

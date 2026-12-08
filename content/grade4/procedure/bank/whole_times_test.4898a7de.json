@@ -24,6 +24,9 @@
      ],
      "result": 8,
      "reason": "multiply the number of groups by the parts in each: 4 × 2",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -65,6 +68,9 @@
      ],
      "result": 8,
      "reason": "8 × 1 is 8",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -118,6 +124,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -131,6 +141,10 @@
      "reason": "both in thirds: compare how many, 8 and 8",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      2,
+      4
      ],
      "aux": [
       {
@@ -162,6 +176,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -177,6 +194,57 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s4#0"
      ]
     }
    ]

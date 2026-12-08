@@ -90,6 +90,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -107,6 +111,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -129,6 +137,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -142,6 +154,11 @@
      "reason": "subtract the ones digits: 3 − 3: nothing is left",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -171,6 +188,10 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -187,6 +208,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -223,6 +248,9 @@
      "after": [
       "step:s9"
      ],
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -246,6 +274,9 @@
      ],
      "result": 7,
      "reason": "70 ÷ 10: each digit moves one place down, 7",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -258,6 +289,53 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:hundredths",
+      "given:tenths"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s11"
      ]
     }
    ]
@@ -331,6 +409,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -348,6 +430,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -370,6 +456,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -383,6 +473,11 @@
      "reason": "subtract the ones digits: 3 − 3: nothing is left",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ],
      "aux": [
       {
@@ -412,6 +507,10 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -428,6 +527,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -467,6 +570,35 @@
       {
        "op": "pv.hundredths_as_tenths"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s4#0"
      ]
     }
    ]

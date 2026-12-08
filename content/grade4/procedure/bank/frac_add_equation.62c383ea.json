@@ -79,7 +79,11 @@
       "step:s2#2"
      ],
      "result": 5,
-     "reason": "add the first of the parts and the second of the parts: 3 + 2"
+     "reason": "add the first of the parts and the second of the parts: 3 + 2",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s4",
@@ -96,6 +100,26 @@
       {
        "op": "eq.write_frac_sum"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
      ]
     }
    ]

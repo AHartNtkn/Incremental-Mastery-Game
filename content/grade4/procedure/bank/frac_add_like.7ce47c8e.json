@@ -46,6 +46,10 @@
      "reason": "add the second of the parts and the first of the parts: 7 + 1",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -64,6 +68,26 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
      ]
     }
    ]

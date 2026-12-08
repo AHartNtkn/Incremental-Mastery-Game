@@ -34,6 +34,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -49,6 +53,12 @@
      "reason": "write the first denominator, 12, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ],
      "aux": [
       {
@@ -74,6 +84,13 @@
      ],
      "result": 8,
      "reason": "1 × 8 is 8",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -97,7 +114,13 @@
       "place:1"
      ],
      "result": 80,
-     "reason": "1 ten × 8 = 8 tens, which is 80"
+     "reason": "1 ten × 8 = 8 tens, which is 80",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s5",
@@ -108,6 +131,13 @@
      ],
      "result": 16,
      "reason": "the ones digit of the first denominator times the ones digit of the second denominator: 2 × 8 = 16",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -133,7 +163,16 @@
       0,
       8
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s7",
@@ -145,7 +184,16 @@
       6,
       1
      ],
-     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s8",
@@ -161,6 +209,15 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
      ]
     },
     {
@@ -177,6 +234,15 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
      ]
     },
     {
@@ -192,7 +258,16 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ]
     },
     {
      "id": "s11",
@@ -211,6 +286,15 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
      ]
     },
     {
@@ -222,6 +306,11 @@
      ],
      "result": 40,
      "reason": "multiply the first numerator by the second denominator: 5 × 8",
+     "in": [
+      0,
+      1,
+      9
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -246,6 +335,13 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
+     "in": [
+      0,
+      1,
+      10,
+      11,
+      12
+     ],
      "aux": [
       {
        "key": "common_scale:a_d,c_n",
@@ -281,7 +377,13 @@
       "place:1"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      0,
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s15",
@@ -292,6 +394,13 @@
      ],
      "result": 8,
      "reason": "the ones digit of the first denominator times the ones digit of the second numerator: 2 × 4 = 8",
+     "in": [
+      0,
+      1,
+      10,
+      11,
+      13
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -315,7 +424,15 @@
       "step:s15"
      ],
      "result": 48,
-     "reason": "add the first of the partial products and the second of the partial products: 40 + 8"
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
+     "in": [
+      0,
+      1,
+      10,
+      11,
+      14,
+      15
+     ]
     },
     {
      "id": "s17",
@@ -328,6 +445,11 @@
       4
      ],
      "reason": "write one number, 40, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      16,
+      17
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -350,7 +472,12 @@
       "step:s17"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      16,
+      17
+     ]
     },
     {
      "id": "s19",
@@ -362,7 +489,12 @@
       8,
       4
      ],
-     "reason": "write the other number, 48, in the place-value chart, one digit per place"
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      16,
+      17
+     ]
     },
     {
      "id": "s20",
@@ -371,7 +503,12 @@
       "step:s19"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      16,
+      17
+     ]
     },
     {
      "id": "s21",
@@ -387,6 +524,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      16,
+      17
      ]
     },
     {
@@ -402,7 +544,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      16,
+      17
+     ]
     },
     {
      "id": "s23",
@@ -421,6 +568,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      16,
+      17
      ]
     },
     {
@@ -436,7 +588,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      16,
+      17
+     ]
     },
     {
      "id": "s25",
@@ -455,6 +612,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      16,
+      17
      ]
     },
     {
@@ -472,6 +634,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -487,6 +652,174 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:a_d",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "given:a_d",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s3#1",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s3#0",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:a_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:c_n",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "partial_products",
+     "parent": 10,
+     "params": [
+      "given:a_d",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s3#0",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "add_many",
+     "parent": 11,
+     "params": [
+      "step:s15",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "add_any",
+     "parent": 14,
+     "params": [
+      "step:s15",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s13",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare_big",
+     "parent": 16,
+     "params": [
+      "step:s13",
+      "step:s17"
      ]
     }
    ]
@@ -516,6 +849,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -529,6 +865,10 @@
      "reason": "multiply the numerator by the other numerator: 5 × 4",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -556,6 +896,11 @@
       1
      ],
      "reason": "write the denominator, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,c_n",
@@ -580,6 +925,12 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4",
+     "in": [
+      0,
+      2,
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -603,7 +954,12 @@
       "place:1"
      ],
      "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s6",
@@ -614,6 +970,12 @@
      ],
      "result": 8,
      "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 4 = 8",
+     "in": [
+      0,
+      2,
+      3,
+      5
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -637,7 +999,14 @@
       "step:s6"
      ],
      "result": 48,
-     "reason": "add the first of the partial products and the second of the partial products: 40 + 8"
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
+     "in": [
+      0,
+      2,
+      3,
+      6,
+      7
+     ]
     },
     {
      "id": "s8",
@@ -648,6 +1017,10 @@
      ],
      "result": 40,
      "reason": "multiply the denominator by the other numerator: 8 × 5",
+     "in": [
+      0,
+      8
+     ],
      "aux": [
       {
        "key": "frac_compare:a_d,a_n0",
@@ -679,6 +1052,9 @@
        "key": "frac_compare:a_d,a_n,c_d,c_n",
        "op": "frac.via_numerators"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -694,6 +1070,91 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:a_d",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "given:a_d",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s4#1",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s4#0",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:c_d",
+      "given:a_n"
      ]
     }
    ]
@@ -715,6 +1176,10 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -728,6 +1193,12 @@
       1
      ],
      "reason": "write one number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -750,7 +1221,13 @@
       "step:s2"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s4",
@@ -762,7 +1239,13 @@
       2,
       1
      ],
-     "reason": "write the other number, 12, in the place-value chart, one digit per place"
+     "reason": "write the other number, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s5",
@@ -771,7 +1254,13 @@
       "step:s4"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s6",
@@ -787,6 +1276,12 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -802,7 +1297,13 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s8",
@@ -821,6 +1322,12 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -836,7 +1343,13 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
     },
     {
      "id": "s10",
@@ -855,6 +1368,12 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ]
     },
     {
@@ -870,6 +1389,10 @@
        "key": "against_half:n",
        "op": "mul.double"
       }
+     ],
+     "in": [
+      0,
+      4
      ]
     },
     {
@@ -881,6 +1404,11 @@
      ],
      "result": "=",
      "reason": "8 against the 8 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      0,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "against_half:d,dbl",
@@ -910,6 +1438,9 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -925,6 +1456,64 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:a_n",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "step:s2",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s12",
+      "given:c_d"
      ]
     }
    ]

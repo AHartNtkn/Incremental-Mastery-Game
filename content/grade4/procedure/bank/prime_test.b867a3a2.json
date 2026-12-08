@@ -19,7 +19,10 @@
       1,
       7
      ],
-     "reason": "1 is a factor of every number: 1 × 7 = 7"
+     "reason": "1 is a factor of every number: 1 × 7 = 7",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -34,6 +37,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -56,6 +62,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -69,6 +78,10 @@
      "reason": "is 7 in the 2s facts?",
      "after": [
       "step:s3"
+     ],
+     "in": [
+      0,
+      1
      ],
      "aux": [
       {
@@ -98,7 +111,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s6",
@@ -116,6 +132,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -138,6 +157,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -151,6 +173,10 @@
      "reason": "is 7 in the 3s facts?",
      "after": [
       "step:s7"
+     ],
+     "in": [
+      0,
+      2
      ],
      "aux": [
       {
@@ -180,7 +206,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -198,6 +227,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -220,6 +252,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -233,6 +268,10 @@
      "reason": "is 7 in the 4s facts?",
      "after": [
       "step:s11"
+     ],
+     "in": [
+      0,
+      3
      ],
      "aux": [
       {
@@ -262,7 +301,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s14",
@@ -280,6 +322,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -302,6 +347,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -315,6 +363,10 @@
      "reason": "is 7 in the 5s facts?",
      "after": [
       "step:s15"
+     ],
+     "in": [
+      0,
+      4
      ],
      "aux": [
       {
@@ -344,7 +396,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s18",
@@ -362,6 +417,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -384,6 +442,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -397,6 +458,10 @@
      "reason": "is 7 in the 6s facts?",
      "after": [
       "step:s19"
+     ],
+     "in": [
+      0,
+      5
      ],
      "aux": [
       {
@@ -426,7 +491,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s22",
@@ -444,6 +512,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -466,6 +537,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -484,6 +558,61 @@
       {
        "op": "fac.is_prime"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s18"
      ]
     }
    ]

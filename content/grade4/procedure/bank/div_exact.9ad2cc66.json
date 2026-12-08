@@ -27,6 +27,9 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -49,6 +52,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -68,6 +74,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -90,6 +99,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -109,6 +121,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -120,6 +135,10 @@
      ],
      "result": 6,
      "reason": "1 × 6 is 6 tens used",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -144,6 +163,10 @@
      ],
      "result": 4,
      "reason": "take the tens used from the tens there are: 10 − 6",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -173,6 +196,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -195,6 +221,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -214,6 +243,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -225,6 +257,10 @@
      ],
      "result": 42,
      "reason": "7 × 6 = 42 ones used",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -249,6 +285,10 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 42 − 42: nothing is left",
+     "in": [
+      0,
+      4
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -278,6 +318,56 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s10",
+      "given:b"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s11"
      ]
     }
    ]

@@ -19,7 +19,10 @@
       1,
       36
      ],
-     "reason": "1 is a factor of every number: 1 × 36 = 36"
+     "reason": "1 is a factor of every number: 1 × 36 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -34,6 +37,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -56,6 +62,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -89,6 +98,11 @@
        "key": "by_ones_digit:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -104,6 +118,11 @@
        "key": "by_ones_digit:ones",
        "op": "test.even"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -119,7 +138,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s7",
@@ -156,6 +178,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -175,6 +202,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -186,6 +218,12 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      0,
+      3,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -210,6 +248,12 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
+     "in": [
+      0,
+      3,
+      4,
+      6
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -239,6 +283,11 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -261,6 +310,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -280,6 +334,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -291,6 +350,12 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
+     "in": [
+      0,
+      3,
+      4,
+      7
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -315,6 +380,12 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      0,
+      3,
+      4,
+      8
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -344,6 +415,11 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      3,
+      4
      ]
     },
     {
@@ -359,6 +435,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -381,6 +460,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -418,6 +500,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -437,6 +524,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -448,6 +540,12 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3 tens used",
+     "in": [
+      0,
+      9,
+      10,
+      11
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -472,6 +570,12 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 3 − 3: nothing is left",
+     "in": [
+      0,
+      9,
+      10,
+      12
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -501,6 +605,11 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -523,6 +632,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -542,6 +656,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      9,
+      10
      ]
     },
     {
@@ -553,6 +672,12 @@
      ],
      "result": 6,
      "reason": "2 × 3 = 6 ones used",
+     "in": [
+      0,
+      9,
+      10,
+      13
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -577,6 +702,12 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 6 − 6: nothing is left",
+     "in": [
+      0,
+      9,
+      10,
+      14
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -599,7 +730,11 @@
       "step:s27"
      ],
      "result": true,
-     "reason": "0 left over: nothing left, so it divides"
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      9
+     ]
     },
     {
      "id": "s29",
@@ -614,7 +749,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s30",
@@ -633,6 +771,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -648,6 +789,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -670,6 +814,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -683,6 +830,10 @@
      "reason": "is 36 in the 4s facts?",
      "after": [
       "step:s32"
+     ],
+     "in": [
+      0,
+      15
      ],
      "aux": [
       {
@@ -712,7 +863,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s35",
@@ -725,6 +879,10 @@
      "reason": "4 × what is 36? 9",
      "after": [
       "step:s34"
+     ],
+     "in": [
+      0,
+      16
      ],
      "aux": [
       {
@@ -754,6 +912,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -776,6 +937,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -789,6 +953,10 @@
      "reason": "is 36 in the 5s facts?",
      "after": [
       "step:s37"
+     ],
+     "in": [
+      0,
+      17
      ],
      "aux": [
       {
@@ -818,7 +986,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s40",
@@ -836,6 +1007,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -858,6 +1032,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -871,6 +1048,10 @@
      "reason": "is 36 in the 6s facts?",
      "after": [
       "step:s41"
+     ],
+     "in": [
+      0,
+      18
      ],
      "aux": [
       {
@@ -900,7 +1081,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s44",
@@ -913,6 +1097,10 @@
      "reason": "6 × what is 36? 6",
      "after": [
       "step:s43"
+     ],
+     "in": [
+      0,
+      19
      ],
      "aux": [
       {
@@ -942,6 +1130,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -964,6 +1155,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1001,6 +1195,187 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divide",
+     "parent": 3,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s8",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s4#1",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s11",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divide",
+     "parent": 9,
+     "params": [
+      "given:n",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 10,
+     "params": [
+      "step:s20",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": 10,
+     "params": [
+      "step:s4#1",
+      "step:s21"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "fact_or_one",
+     "parent": 10,
+     "params": [
+      "step:s25",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "sub_any",
+     "parent": 10,
+     "params": [
+      "step:s23",
+      "step:s26"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s36"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s40"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s40"
+     ]
+    }
    ]
   },
   {
@@ -1017,7 +1392,10 @@
       1,
       36
      ],
-     "reason": "1 is a factor of every number: 1 × 36 = 36"
+     "reason": "1 is a factor of every number: 1 × 36 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -1032,6 +1410,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1054,6 +1435,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1087,6 +1471,11 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1109,6 +1498,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1128,6 +1522,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1139,6 +1538,12 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -1163,6 +1568,12 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -1192,6 +1603,11 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1214,6 +1630,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1233,6 +1654,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -1244,6 +1670,12 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
+     "in": [
+      0,
+      1,
+      2,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -1268,6 +1700,12 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      6
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -1290,7 +1728,11 @@
       "step:s13"
      ],
      "result": true,
-     "reason": "0 left over: nothing left, so it divides"
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      1
+     ]
     },
     {
      "id": "s15",
@@ -1305,7 +1747,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s16",
@@ -1324,6 +1769,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1339,6 +1787,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1361,6 +1812,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1398,6 +1852,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1417,6 +1876,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1428,6 +1892,12 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3 tens used",
+     "in": [
+      0,
+      7,
+      8,
+      9
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -1452,6 +1922,12 @@
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 3 − 3: nothing is left",
+     "in": [
+      0,
+      7,
+      8,
+      10
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -1481,6 +1957,11 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1503,6 +1984,11 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1522,6 +2008,11 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0,
+      7,
+      8
      ]
     },
     {
@@ -1533,6 +2024,12 @@
      ],
      "result": 6,
      "reason": "2 × 3 = 6 ones used",
+     "in": [
+      0,
+      7,
+      8,
+      11
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -1557,6 +2054,12 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 6 − 6: nothing is left",
+     "in": [
+      0,
+      7,
+      8,
+      12
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -1579,7 +2082,11 @@
       "step:s27"
      ],
      "result": true,
-     "reason": "0 left over: nothing left, so it divides"
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      7
+     ]
     },
     {
      "id": "s29",
@@ -1594,7 +2101,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s30",
@@ -1613,6 +2123,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1628,6 +2141,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1650,6 +2166,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1663,6 +2182,10 @@
      "reason": "is 36 in the 4s facts?",
      "after": [
       "step:s32"
+     ],
+     "in": [
+      0,
+      13
      ],
      "aux": [
       {
@@ -1692,7 +2215,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s35",
@@ -1705,6 +2231,10 @@
      "reason": "4 × what is 36? 9",
      "after": [
       "step:s34"
+     ],
+     "in": [
+      0,
+      14
      ],
      "aux": [
       {
@@ -1734,6 +2264,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1756,6 +2289,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1769,6 +2305,10 @@
      "reason": "is 36 in the 5s facts?",
      "after": [
       "step:s37"
+     ],
+     "in": [
+      0,
+      15
      ],
      "aux": [
       {
@@ -1798,7 +2338,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s40",
@@ -1816,6 +2359,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1838,6 +2384,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1851,6 +2400,10 @@
      "reason": "is 36 in the 6s facts?",
      "after": [
       "step:s41"
+     ],
+     "in": [
+      0,
+      16
      ],
      "aux": [
       {
@@ -1880,7 +2433,10 @@
       "write the pair",
       "go on"
      ],
-     "feature": "the number tried divides with nothing left"
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s44",
@@ -1893,6 +2449,10 @@
      "reason": "6 × what is 36? 6",
      "after": [
       "step:s43"
+     ],
+     "in": [
+      0,
+      17
      ],
      "aux": [
       {
@@ -1922,6 +2482,9 @@
        "key": "factor_pairs:K",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1944,6 +2507,9 @@
        "key": "factor_pairs:K,mate",
        "op": "fac.decide_stop"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -1979,6 +2545,169 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s11",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divide",
+     "parent": 7,
+     "params": [
+      "given:n",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s20",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "sub_any",
+     "parent": 8,
+     "params": [
+      "step:s4#1",
+      "step:s21"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s25",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": 8,
+     "params": [
+      "step:s23",
+      "step:s26"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s36"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s40"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s40"
      ]
     }
    ]

@@ -20,6 +20,9 @@
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -62,6 +65,9 @@
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -74,6 +80,26 @@
         "span": 1
        }
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:to_unit",
+      "given:from_unit"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2"
      ]
     }
    ]

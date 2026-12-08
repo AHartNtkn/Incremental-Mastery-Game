@@ -30,6 +30,9 @@
        "key": "round_digit:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -39,7 +42,10 @@
       "given:unit"
      ],
      "result": 1,
-     "reason": "rounding to the nearest 10: the tens place"
+     "reason": "rounding to the nearest 10: the tens place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -60,6 +66,9 @@
        "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -72,6 +81,9 @@
      "reason": "0 in the ones",
      "after": [
       "step:s3"
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -87,6 +99,9 @@
        "key": "round_digit:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -102,6 +117,9 @@
        "key": "round_digit:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -117,6 +135,9 @@
        "key": "round_digit:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -132,6 +153,9 @@
        "key": "round_digit:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -151,6 +175,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -166,6 +193,17 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:unit"
      ]
     }
    ]
@@ -193,6 +231,9 @@
        "key": "round_half:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -202,7 +243,10 @@
       "given:unit"
      ],
      "result": 1,
-     "reason": "rounding to the nearest 10: the tens place"
+     "reason": "rounding to the nearest 10: the tens place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -212,6 +256,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -229,6 +276,9 @@
        "key": "round_half:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ],
      "after": [
       "step:s2"
@@ -248,6 +298,9 @@
        "op": "copy"
       }
      ],
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -266,6 +319,9 @@
        "op": "copy"
       }
      ],
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -283,6 +339,9 @@
        "key": "round_half:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ],
      "after": [
       "step:s2"
@@ -305,6 +364,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -314,7 +376,10 @@
       "given:unit"
      ],
      "result": 5,
-     "reason": "half of 10 is 5"
+     "reason": "half of 10 is 5",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -325,6 +390,10 @@
      ],
      "result": 32975,
      "reason": "add the multiple below and half the unit: 32970 + 5",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "round_half:half,low",
@@ -348,6 +417,11 @@
      ],
      "result": 5,
      "reason": "count the places of the number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "round_half:mid,n",
@@ -376,7 +450,12 @@
       2,
       3
      ],
-     "reason": "write the halfway number, 32,975, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 32,975, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s13",
@@ -385,7 +464,12 @@
       "step:s12"
      ],
      "result": 5,
-     "reason": "count the places of the halfway number: 5"
+     "reason": "count the places of the halfway number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s14",
@@ -401,6 +485,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -416,7 +505,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s16",
@@ -435,6 +529,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -450,7 +549,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s18",
@@ -469,6 +573,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -484,7 +593,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s20",
@@ -503,6 +617,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -518,7 +637,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s22",
@@ -537,6 +661,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -552,7 +681,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s24",
@@ -571,6 +705,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -586,7 +725,10 @@
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number"
+     "feature": "the number is at or past the halfway number",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s26",
@@ -604,6 +746,44 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_half",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:unit"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:n",
+      "step:s11"
      ]
     }
    ]

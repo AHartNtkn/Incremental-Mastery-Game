@@ -24,6 +24,9 @@
      ],
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 3 × 4",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -77,6 +80,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -102,6 +109,10 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_scale_first"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -115,6 +126,11 @@
      "reason": "21 ÷ 7: 7 × 3 = 21",
      "after": [
       "step:s4"
+     ],
+     "in": [
+      1,
+      2,
+      3
      ],
      "aux": [
       {
@@ -142,6 +158,12 @@
       1
      ],
      "reason": "write the numerator, 12, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "common_scale:a_n,k",
@@ -166,6 +188,13 @@
      ],
      "result": 3,
      "reason": "1 × 3 is 3",
+     "in": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -189,7 +218,13 @@
       "place:1"
      ],
      "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30"
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      1,
+      2,
+      4,
+      5
+     ]
     },
     {
      "id": "s9",
@@ -200,6 +235,13 @@
      ],
      "result": 6,
      "reason": "the ones digit of the numerator times the ones digit of the scale: 2 × 3 = 6",
+     "in": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -223,7 +265,15 @@
       "step:s9"
      ],
      "result": 36,
-     "reason": "add the first of the partial products and the second of the partial products: 30 + 6"
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 6",
+     "in": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9
+     ]
     },
     {
      "id": "s11",
@@ -236,6 +286,11 @@
       3
      ],
      "reason": "write one number, 36, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      10,
+      11
+     ],
      "aux": [
       {
        "key": "frac_compare:D,n1,n2",
@@ -258,7 +313,12 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s13",
@@ -270,7 +330,12 @@
       2,
       1
      ],
-     "reason": "write the other number, 12, in the place-value chart, one digit per place"
+     "reason": "write the other number, 12, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s14",
@@ -279,7 +344,12 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s15",
@@ -295,6 +365,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      10,
+      11
      ]
     },
     {
@@ -310,7 +385,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s17",
@@ -329,6 +409,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      10,
+      11
      ]
     },
     {
@@ -344,7 +429,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      10,
+      11
+     ]
     },
     {
      "id": "s19",
@@ -364,6 +454,9 @@
        "key": "frac_compare:D,n1,n2",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -381,6 +474,120 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "common_scale",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": 2,
+     "params": [
+      "given:c_d",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "step:s2#0",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s7#1",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s7#0",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_many",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "add_any",
+     "parent": 8,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s11",
+      "given:c_n"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare_big",
+     "parent": 10,
+     "params": [
+      "step:s11",
+      "given:c_n"
+     ]
+    }
    ]
   },
   {
@@ -396,6 +603,9 @@
      ],
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 3 × 4",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -449,6 +659,9 @@
        "key": "frac_compare:a_n,c_n",
        "op": "frac.decide_num_same"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -464,6 +677,9 @@
      "reason": "the same number of parts: sevenths are larger than twenty-firsts, so 12/7 is greater than 12/21",
      "after": [
       "step:s3"
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -481,6 +697,28 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "given:c_n",
+      "given:c_d"
+     ]
+    }
    ]
   },
   {
@@ -496,6 +734,9 @@
      ],
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 3 × 4",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -538,7 +779,13 @@
       2,
       1
      ],
-     "reason": "write one number, 12, in the place-value chart, one digit per place"
+     "reason": "write one number, 12, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s4",
@@ -547,7 +794,13 @@
       "step:s3"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s5",
@@ -558,7 +811,13 @@
      "result": [
       7
      ],
-     "reason": "write the other number, 7, in the place-value chart, one digit per place"
+     "reason": "write the other number, 7, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s6",
@@ -567,7 +826,13 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "count the places of the other number: 1"
+     "reason": "count the places of the other number: 1",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s7",
@@ -583,6 +848,12 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      2,
+      3,
+      4
      ]
     },
     {
@@ -598,7 +869,13 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ]
     },
     {
      "id": "s9",
@@ -613,6 +890,12 @@
      "reason": "write one number, 12, in the place-value chart, one digit per place",
      "after": [
       "step:s8"
+     ],
+     "in": [
+      1,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -622,7 +905,13 @@
       "step:s9"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      1,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s11",
@@ -634,7 +923,13 @@
       1,
       2
      ],
-     "reason": "write the other number, 21, in the place-value chart, one digit per place"
+     "reason": "write the other number, 21, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s12",
@@ -643,7 +938,13 @@
       "step:s11"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      1,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s13",
@@ -659,6 +960,12 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -674,7 +981,13 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      1,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s15",
@@ -693,6 +1006,12 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -708,7 +1027,13 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s17",
@@ -727,6 +1052,9 @@
        "key": "frac_compare:r1,r2",
        "op": "frac.via_benchmark"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -742,6 +1070,82 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "against_one",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "against_one",
+     "parent": 1,
+     "params": [
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "given:c_n",
+      "given:c_d"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare_big",
+     "parent": 6,
+     "params": [
+      "given:c_n",
+      "given:c_d"
      ]
     }
    ]

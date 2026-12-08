@@ -18,7 +18,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -95,7 +98,10 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s7",
@@ -111,6 +117,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -127,6 +136,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -158,7 +170,11 @@
      "result": [
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s11",
@@ -170,7 +186,11 @@
       6,
       3
      ],
-     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s12",
@@ -181,7 +201,11 @@
      "result": [
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s13",
@@ -193,7 +217,11 @@
       6,
       3
      ],
-     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s14",
@@ -209,6 +237,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -225,6 +257,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -241,6 +277,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -253,7 +293,11 @@
       4,
       1
      ],
-     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens"
+     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s18",
@@ -269,6 +313,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -285,6 +333,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -300,7 +352,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s21",
@@ -319,6 +375,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -354,6 +414,50 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#1",
+      "step:s6#2",
+      "step:s6#3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s11#0",
+      "step:s11#1",
+      "step:s11#2",
+      "step:s11#3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s11#0",
+      "step:s11#1",
+      "step:s11#2",
+      "step:s11#3"
+     ]
+    }
    ]
   },
   {
@@ -368,7 +472,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -446,6 +553,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -469,6 +579,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -492,6 +605,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -535,6 +651,9 @@
      ],
      "result": 2,
      "reason": "add the length and the same again: 1 + 1",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -560,6 +679,10 @@
       3
      ],
      "reason": "write the width, 36, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -588,6 +711,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -600,7 +727,11 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens"
+     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s14",
@@ -616,6 +747,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -632,6 +767,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -647,7 +786,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s17",
@@ -666,6 +809,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -677,6 +824,9 @@
      ],
      "result": 74,
      "reason": "add two widths and two lengths: 72 + 2",
+     "in": [
+      7
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -724,6 +874,80 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#1",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s11#0",
+      "step:s11#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s11#1",
+      "step:s11#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s11#1",
+      "step:s11#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "step:s19"
+     ]
+    }
    ]
   },
   {
@@ -738,7 +962,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -816,6 +1043,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -840,7 +1070,11 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s8",
@@ -856,6 +1090,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -871,7 +1109,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s10",
@@ -890,6 +1132,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -905,7 +1151,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s12",
@@ -924,6 +1174,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -955,6 +1209,9 @@
      ],
      "result": 37,
      "reason": "add the width and the length: 36 + 1",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -979,7 +1236,11 @@
       7,
       3
      ],
-     "reason": "write a length and a width, 37, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 37, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s16",
@@ -995,6 +1256,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1007,7 +1272,11 @@
       4,
       1
      ],
-     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens"
+     "reason": "14 is 10 or more: keep the 4 in the ones and carry 1 to the tens",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s18",
@@ -1023,6 +1292,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1039,6 +1312,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1054,7 +1331,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -1073,6 +1354,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1108,6 +1393,71 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s8",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s15#0",
+      "step:s15#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s16",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s16",
+      "step:s16"
+     ]
+    }
    ]
   },
   {
@@ -1122,7 +1472,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -1199,7 +1552,10 @@
       "step:s5#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s7",
@@ -1215,6 +1571,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -1231,6 +1590,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -1280,6 +1642,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1327,6 +1692,37 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#1",
+      "step:s6#2",
+      "step:s6#3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s13#1",
+      "step:s13#2"
+     ]
+    }
    ]
   },
   {
@@ -1341,7 +1737,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -1419,6 +1818,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -1442,6 +1844,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -1465,6 +1870,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -1526,6 +1934,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1573,6 +1984,53 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#1",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s13#1",
+      "step:s13#2"
+     ]
+    }
    ]
   },
   {
@@ -1587,7 +2045,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -1665,6 +2126,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -1689,7 +2153,11 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s8",
@@ -1705,6 +2173,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -1720,7 +2192,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s10",
@@ -1739,6 +2215,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -1754,7 +2234,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s12",
@@ -1773,6 +2257,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -1822,6 +2310,9 @@
      ],
      "result": 24,
      "reason": "multiply the sides by the side: 4 × 6",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1869,6 +2360,53 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s8",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s17#1",
+      "step:s17#2"
+     ]
+    }
    ]
   },
   {
@@ -1883,7 +2421,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -1910,6 +2451,9 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -1932,6 +2476,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -1951,6 +2498,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -1962,6 +2512,10 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -1986,6 +2540,10 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
+     "in": [
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -2015,6 +2573,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2037,6 +2598,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2056,6 +2620,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2067,6 +2634,10 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
+     "in": [
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -2091,6 +2662,10 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -2120,6 +2695,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2212,7 +2790,10 @@
       "step:s18#1"
      ],
      "result": 13,
-     "reason": "add the next of the sides: 4 + 9"
+     "reason": "add the next of the sides: 4 + 9",
+     "in": [
+      6
+     ]
     },
     {
      "id": "s20",
@@ -2228,6 +2809,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -2244,6 +2828,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -2275,7 +2862,11 @@
      "result": [
       2
      ],
-     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s24",
@@ -2287,7 +2878,11 @@
       8,
       1
      ],
-     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s25",
@@ -2298,7 +2893,11 @@
      "result": [
       2
      ],
-     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s26",
@@ -2310,7 +2909,11 @@
       8,
       1
      ],
-     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s27",
@@ -2326,6 +2929,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2342,6 +2949,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2358,6 +2969,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2370,7 +2985,11 @@
       0,
       2
      ],
-     "reason": "20 is 10 or more: keep the 0 in the ones and carry 2 to the tens"
+     "reason": "20 is 10 or more: keep the 0 in the ones and carry 2 to the tens",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s31",
@@ -2386,6 +3005,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2402,6 +3025,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2417,7 +3044,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s34",
@@ -2436,6 +3067,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -2471,6 +3106,95 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:A",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s11",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s19#0",
+      "step:s19#1",
+      "step:s19#2",
+      "step:s19#3"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s24#0",
+      "step:s24#1",
+      "step:s24#2",
+      "step:s24#3"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s24#0",
+      "step:s24#1",
+      "step:s24#2",
+      "step:s24#3"
+     ]
+    }
    ]
   },
   {
@@ -2485,7 +3209,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -2512,6 +3239,9 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2534,6 +3264,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2553,6 +3286,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2564,6 +3300,10 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -2588,6 +3328,10 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
+     "in": [
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -2617,6 +3361,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2639,6 +3386,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2658,6 +3408,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2669,6 +3422,10 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
+     "in": [
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -2693,6 +3450,10 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -2722,6 +3483,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -2815,6 +3579,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
+     "in": [
+      6
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -2838,6 +3605,9 @@
      ],
      "result": 18,
      "reason": "add the width and the same again: 9 + 9",
+     "in": [
+      7
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -2861,6 +3631,9 @@
      ],
      "result": 26,
      "reason": "add two widths and two lengths: 18 + 8",
+     "in": [
+      8
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -2904,6 +3677,9 @@
      ],
      "result": 4,
      "reason": "add the length and the same again: 2 + 2",
+     "in": [
+      9
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -2929,6 +3705,10 @@
       1
      ],
      "reason": "write the width, 18, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -2957,6 +3737,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -2969,7 +3753,11 @@
       6,
       1
      ],
-     "reason": "16 is 10 or more: keep the 6 in the ones and carry 1 to the tens"
+     "reason": "16 is 10 or more: keep the 6 in the ones and carry 1 to the tens",
+     "in": [
+      10,
+      11
+     ]
     },
     {
      "id": "s27",
@@ -2985,6 +3773,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3001,6 +3793,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3016,7 +3812,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      10,
+      11
+     ]
     },
     {
      "id": "s30",
@@ -3035,6 +3835,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3046,6 +3850,9 @@
      ],
      "result": 40,
      "reason": "add two widths and two lengths: 36 + 4",
+     "in": [
+      12
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -3093,6 +3900,125 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:A",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s11",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s19#0",
+      "step:s19#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s19#1",
+      "step:s19#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s21",
+      "step:s22"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s24#0",
+      "step:s24#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s24#1",
+      "step:s24#1"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "column_add_many",
+     "parent": 10,
+     "params": [
+      "step:s24#1",
+      "step:s24#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s25",
+      "step:s32"
+     ]
+    }
    ]
   },
   {
@@ -3107,7 +4033,10 @@
       "given:l"
      ],
      "result": 9,
-     "reason": "36 ÷ 4: 4 × 9 = 36"
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -3134,6 +4063,9 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3156,6 +4088,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3175,6 +4110,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3186,6 +4124,10 @@
      ],
      "result": 2,
      "reason": "1 × 2 is 2 tens used",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -3210,6 +4152,10 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 3 − 2",
+     "in": [
+      1,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -3239,6 +4185,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3261,6 +4210,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3280,6 +4232,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3291,6 +4246,10 @@
      ],
      "result": 16,
      "reason": "8 × 2 = 16 ones used",
+     "in": [
+      1,
+      4
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -3315,6 +4274,10 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      1,
+      5
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -3344,6 +4307,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -3437,6 +4403,9 @@
      ],
      "result": 13,
      "reason": "add the width and the length: 9 + 4",
+     "in": [
+      6
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -3461,7 +4430,11 @@
       3,
       1
      ],
-     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s21",
@@ -3477,6 +4450,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -3492,7 +4469,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s23",
@@ -3511,6 +4492,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -3526,7 +4511,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8
+     ]
     },
     {
      "id": "s25",
@@ -3545,6 +4534,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      7,
+      8
      ]
     },
     {
@@ -3576,6 +4569,9 @@
      ],
      "result": 20,
      "reason": "add the width and the length: 18 + 2",
+     "in": [
+      9
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -3600,7 +4596,11 @@
       0,
       2
      ],
-     "reason": "write a length and a width, 20, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 20, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11
+     ]
     },
     {
      "id": "s29",
@@ -3616,6 +4616,10 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3632,6 +4636,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3647,7 +4655,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      10,
+      11
+     ]
     },
     {
      "id": "s32",
@@ -3666,6 +4678,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -3699,6 +4715,116 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A",
+      "given:l"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:A",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s11",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s19#0",
+      "step:s19#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s21",
+      "step:s21"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s21",
+      "step:s21"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s28#0",
+      "step:s28#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s29",
+      "step:s29"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "column_add_many",
+     "parent": 10,
+     "params": [
+      "step:s29",
+      "step:s29"
      ]
     }
    ]

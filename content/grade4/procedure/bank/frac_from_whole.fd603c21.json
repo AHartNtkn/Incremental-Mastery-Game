@@ -71,6 +71,11 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -88,6 +93,11 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -110,6 +120,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -123,6 +138,12 @@
      "reason": "subtract the ones digits: 2 − 2: nothing is left",
      "after": [
       "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
      ],
      "aux": [
       {
@@ -152,6 +173,11 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -163,7 +189,12 @@
      "result": [
       7
      ],
-     "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place"
+     "reason": "write the next of the parts taken away, 7, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4
+     ]
     },
     {
      "id": "s9",
@@ -185,6 +216,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      1,
+      4
      ]
     },
     {
@@ -203,6 +239,11 @@
      "feature": "the next place holds 0",
      "after": [
       "step:s9"
+     ],
+     "in": [
+      0,
+      1,
+      4
      ]
     },
     {
@@ -215,6 +256,11 @@
      "reason": "take one from the tens: 1 becomes 0",
      "after": [
       "step:s10"
+     ],
+     "in": [
+      0,
+      1,
+      4
      ]
     },
     {
@@ -224,7 +270,12 @@
       "step:s6"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "in": [
+      0,
+      1,
+      4
+     ]
     },
     {
      "id": "s13",
@@ -235,6 +286,12 @@
      ],
      "result": 3,
      "reason": "subtract the ones digits: 10 − 7",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -266,6 +323,65 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_many",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_sub",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:nums#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
+     "params": [
+      "step:s4#0",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_sub",
+     "parent": 1,
+     "params": [
+      "step:s7",
+      "step:s8",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s9#0"
      ]
     }
    ]
@@ -324,6 +440,11 @@
      "reason": "add the second of the parts taken away and the first of the parts taken away: 7 + 2",
      "after": [
       "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
      ]
     },
     {
@@ -335,6 +456,10 @@
      ],
      "result": 3,
      "reason": "take the known parts together from the whole: 12 − 9",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "missing_part_of:s,w",
@@ -366,6 +491,45 @@
       {
        "op": "frac.of_parts"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "missing_part_of",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "step:s4"
      ]
     }
    ]

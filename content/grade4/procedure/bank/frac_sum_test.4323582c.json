@@ -47,6 +47,10 @@
      "reason": "add the second of the parts and the first of the parts: 4 + 2",
      "after": [
       "step:s1"
+     ],
+     "in": [
+      0,
+      1
      ]
     },
     {
@@ -62,6 +66,26 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:nums#0",
+      "given:nums#1"
      ]
     }
    ]

@@ -86,6 +86,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -151,7 +154,10 @@
       "step:s4#2"
      ],
      "result": 12,
-     "reason": "add the next of the sides: 4 + 8"
+     "reason": "add the next of the sides: 4 + 8",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s6",
@@ -167,6 +173,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -183,6 +192,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1
      ]
     },
     {
@@ -255,6 +267,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -280,6 +295,10 @@
       2
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -301,7 +320,11 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s15",
@@ -313,7 +336,11 @@
       0,
       2
      ],
-     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+     "reason": "write the other number, 20, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s16",
@@ -322,7 +349,11 @@
       "step:s15"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s17",
@@ -338,6 +369,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -353,7 +388,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s19",
@@ -372,6 +411,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -387,7 +430,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s21",
@@ -406,6 +453,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -426,6 +477,55 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2",
+      "step:s4#3",
+      "step:s4#4"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s12#1",
+      "step:s12#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s8",
+      "step:s13"
      ]
     }
    ]
@@ -461,6 +561,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -527,6 +630,9 @@
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -550,6 +656,9 @@
      ],
      "result": 16,
      "reason": "add the width and the same again: 8 + 8",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -573,6 +682,9 @@
      ],
      "result": 24,
      "reason": "add two widths and two lengths: 16 + 8",
+     "in": [
+      3
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -657,6 +769,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -682,6 +797,10 @@
       2
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -703,7 +822,11 @@
       "step:s13"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s15",
@@ -715,7 +838,11 @@
       0,
       2
      ],
-     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+     "reason": "write the other number, 20, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s16",
@@ -724,7 +851,11 @@
       "step:s15"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s17",
@@ -740,6 +871,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -755,7 +890,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s19",
@@ -774,6 +913,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -789,7 +932,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -808,6 +955,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -828,6 +979,71 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#2",
+      "step:s4#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s12#1",
+      "step:s12#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s8",
+      "step:s13"
      ]
     }
    ]
@@ -863,6 +1079,9 @@
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "div.fact",
@@ -929,6 +1148,9 @@
      ],
      "result": 12,
      "reason": "add the width and the length: 8 + 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "add.fact",
@@ -953,7 +1175,11 @@
       2,
       1
      ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s7",
@@ -969,6 +1195,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -984,7 +1214,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s9",
@@ -1003,6 +1237,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -1018,7 +1256,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ]
     },
     {
      "id": "s11",
@@ -1037,6 +1279,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      2,
+      3
      ]
     },
     {
@@ -1109,6 +1355,9 @@
      ],
      "result": 20,
      "reason": "multiply the sides by the side: 4 × 5",
+     "in": [
+      4
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -1134,6 +1383,10 @@
       2
      ],
      "reason": "write one number, 24, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -1155,7 +1408,11 @@
       "step:s17"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s19",
@@ -1167,7 +1424,11 @@
       0,
       2
      ],
-     "reason": "write the other number, 20, in the place-value chart, one digit per place"
+     "reason": "write the other number, 20, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s20",
@@ -1176,7 +1437,11 @@
       "step:s19"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s21",
@@ -1192,6 +1457,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1207,7 +1476,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s23",
@@ -1226,6 +1499,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1241,7 +1518,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      5,
+      6
+     ]
     },
     {
      "id": "s25",
@@ -1260,6 +1541,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -1280,6 +1565,71 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s16#1",
+      "step:s16#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s12",
+      "step:s17"
      ]
     }
    ]

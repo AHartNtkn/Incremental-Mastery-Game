@@ -28,6 +28,9 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,6 +53,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -69,6 +75,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -91,6 +100,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -110,6 +122,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -121,6 +136,10 @@
      ],
      "result": 30,
      "reason": "5 × 6 = 30 hundreds used",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -147,6 +166,11 @@
       3
      ],
      "reason": "write the hundreds used, 30, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -176,6 +200,11 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -198,6 +227,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -211,6 +245,12 @@
      "reason": "subtract the thousands digits: 3 − 3: nothing is left",
      "after": [
       "step:s9"
+     ],
+     "in": [
+      0,
+      2,
+      3,
+      4
      ],
      "aux": [
       {
@@ -241,6 +281,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -263,6 +306,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -282,6 +328,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -293,6 +342,10 @@
      ],
      "result": 48,
      "reason": "8 × 6 = 48 tens used",
+     "in": [
+      0,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -319,6 +372,11 @@
       4
      ],
      "reason": "write the tens used, 48, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      6,
+      7
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -354,6 +412,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -378,6 +441,11 @@
        "key": "columns:top[j]",
        "op": "sub.decide_lend_here"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -396,6 +464,11 @@
        "key": "columns:top[j]",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -411,6 +484,11 @@
        "key": "columns:top[k]",
        "op": "pv.add_ten"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -422,6 +500,12 @@
      ],
      "result": 4,
      "reason": "subtract the tens digits: 12 − 8",
+     "in": [
+      0,
+      6,
+      7,
+      8
+     ],
      "aux": [
       {
        "key": "columns:db,top[k]",
@@ -457,6 +541,11 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      0,
+      6,
+      7
      ]
     },
     {
@@ -470,6 +559,12 @@
      "reason": "subtract the hundreds digits: 4 − 4: nothing is left",
      "after": [
       "step:s21"
+     ],
+     "in": [
+      0,
+      6,
+      7,
+      9
      ],
      "aux": [
       {
@@ -500,6 +595,9 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -522,6 +620,9 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -541,6 +642,9 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -552,6 +656,10 @@
      ],
      "result": 48,
      "reason": "8 × 6 = 48 ones used",
+     "in": [
+      0,
+      10
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -576,6 +684,10 @@
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 48 − 48: nothing is left",
+     "in": [
+      0,
+      11
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -606,6 +718,119 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s1#3",
+      "step:s7#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s13",
+      "given:b"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s11",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_sub",
+     "parent": 6,
+     "params": [
+      "step:s11",
+      "step:s14"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_digits",
+     "parent": 7,
+     "params": [
+      "step:s19",
+      "step:s15#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "sub_digits",
+     "parent": 7,
+     "params": [
+      "step:s18",
+      "step:s15#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s25",
+      "given:b"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s23",
+      "step:s26"
      ]
     }
    ]

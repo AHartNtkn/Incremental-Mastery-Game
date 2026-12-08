@@ -53,7 +53,8 @@
       }
      ]
     }
-   ]
+   ],
+   "calls": []
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
@@ -89,6 +90,9 @@
      ],
      "result": "<",
      "reason": "4 against 9",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -150,6 +154,17 @@
       {
        "op": "dec.write"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s1#0"
      ]
     }
    ]

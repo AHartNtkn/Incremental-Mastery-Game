@@ -65,6 +65,9 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -95,6 +98,10 @@
       4
      ],
      "reason": "write one number, 48, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -116,7 +123,11 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s7",
@@ -128,7 +139,11 @@
       2,
       6
      ],
-     "reason": "write the other number, 62, in the place-value chart, one digit per place"
+     "reason": "write the other number, 62, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s8",
@@ -137,7 +152,11 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s9",
@@ -153,6 +172,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -168,7 +191,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s11",
@@ -187,6 +214,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -202,7 +233,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s13",
@@ -236,6 +271,37 @@
       {
        "op": "dec.write"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "common_scale",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s2#0"
      ]
     }
    ]
@@ -299,6 +365,9 @@
        "key": "common_scale:a_d,c_d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -325,6 +394,10 @@
       5
      ],
      "reason": "write one number, 54, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -346,7 +419,11 @@
       "step:s5"
      ],
      "result": 2,
-     "reason": "count the places of one number: 2"
+     "reason": "count the places of one number: 2",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s7",
@@ -358,7 +435,11 @@
       7,
       4
      ],
-     "reason": "write the other number, 47, in the place-value chart, one digit per place"
+     "reason": "write the other number, 47, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s8",
@@ -367,7 +448,11 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s9",
@@ -383,6 +468,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -398,7 +487,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s11",
@@ -417,6 +510,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -432,7 +529,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s13",
@@ -464,6 +565,10 @@
       6
      ],
      "reason": "write the other number, 62, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -485,7 +590,11 @@
       "step:s14"
      ],
      "result": 2,
-     "reason": "count the places of the other number: 2"
+     "reason": "count the places of the other number: 2",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s16",
@@ -501,6 +610,10 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -516,7 +629,11 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s18",
@@ -535,6 +652,10 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -550,7 +671,11 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s20",
@@ -608,6 +733,55 @@
       {
        "op": "dec.write"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "common_scale",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s2#0"
      ]
     }
    ]

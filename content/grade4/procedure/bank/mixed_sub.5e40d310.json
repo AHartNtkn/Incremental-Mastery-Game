@@ -58,6 +58,9 @@
        "key": "mixed_sub:n1,n2",
        "op": "mix.decide_no_trade"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -76,6 +79,9 @@
        "key": "mixed_sub:w1",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -94,6 +100,9 @@
        "key": "mixed_sub:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -105,6 +114,10 @@
      ],
      "result": 6,
      "reason": "add one whole's parts and the parts: 5 + 1",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "mixed_sub:n1,one",
@@ -129,6 +142,10 @@
      ],
      "result": 2,
      "reason": "take the wholes taken away from the wholes: 4 − 2",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "mixed_sub:w1,w2",
@@ -153,6 +170,10 @@
      ],
      "result": 3,
      "reason": "take the parts taken away from the parts: 6 − 3",
+     "in": [
+      0,
+      3
+     ],
      "aux": [
       {
        "key": "mixed_sub:n1,n2",
@@ -207,6 +228,47 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "mixed_sub",
+     "parent": null,
+     "params": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:n1",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "given:w2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "given:n2"
+     ]
+    }
    ]
   },
   {
@@ -254,6 +316,9 @@
        "key": "to_improper:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -265,6 +330,10 @@
      ],
      "result": 25,
      "reason": "multiply the wholes by the parts in one whole: 5 × 5",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "to_improper:one,w",
@@ -289,6 +358,10 @@
      ],
      "result": 26,
      "reason": "add the parts in the wholes and the extra parts: 25 + 1",
+     "in": [
+      0,
+      2
+     ],
      "aux": [
       {
        "key": "to_improper:a,n",
@@ -313,6 +386,10 @@
      ],
      "result": 10,
      "reason": "multiply the wholes by the parts in one whole: 2 × 5",
+     "in": [
+      3,
+      4
+     ],
      "aux": [
       {
        "key": "to_improper:one,w",
@@ -337,6 +414,10 @@
      ],
      "result": 13,
      "reason": "add the parts in the wholes and the extra parts: 10 + 3",
+     "in": [
+      3,
+      5
+     ],
      "aux": [
       {
        "key": "to_improper:a,n",
@@ -379,6 +460,10 @@
        "key": "columns:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      6,
+      7
      ]
     },
     {
@@ -397,6 +482,10 @@
        "key": "columns:b",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      6,
+      7
      ]
     },
     {
@@ -419,6 +508,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      6,
+      7
      ]
     },
     {
@@ -432,6 +525,11 @@
      "reason": "subtract the ones digits: 6 − 3",
      "after": [
       "step:s9"
+     ],
+     "in": [
+      6,
+      7,
+      8
      ],
      "aux": [
       {
@@ -468,6 +566,10 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      6,
+      7
      ]
     },
     {
@@ -481,6 +583,11 @@
      "reason": "subtract the tens digits: 2 − 1",
      "after": [
       "step:s11"
+     ],
+     "in": [
+      6,
+      7,
+      9
      ],
      "aux": [
       {
@@ -511,6 +618,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      6,
+      7
      ]
     },
     {
@@ -527,7 +638,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      10
+     ]
     },
     {
      "id": "s15",
@@ -540,6 +654,10 @@
      "reason": "how many 5s fit in 13? 2",
      "after": [
       "step:s14"
+     ],
+     "in": [
+      10,
+      11
      ]
     },
     {
@@ -551,6 +669,11 @@
      ],
      "result": 10,
      "reason": "2 groups of 5 use up 10",
+     "in": [
+      10,
+      11,
+      12
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -577,6 +700,12 @@
       1
      ],
      "reason": "write what is used, 10, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11,
+      13,
+      14
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -606,6 +735,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      10,
+      11,
+      13,
+      14
      ]
     },
     {
@@ -628,6 +763,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      10,
+      11,
+      13,
+      14
      ]
     },
     {
@@ -641,6 +782,13 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s19"
+     ],
+     "in": [
+      10,
+      11,
+      13,
+      14,
+      15
      ],
      "aux": [
       {
@@ -694,6 +842,154 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:w1",
+      "given:n1",
+      "given:d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:w1",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "given:n1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "given:w2",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "given:n2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_sub",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_digits",
+     "parent": 7,
+     "params": [
+      "step:s8#0",
+      "step:s9#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "sub_digits",
+     "parent": 7,
+     "params": [
+      "step:s8#1",
+      "step:s9#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s14",
+      "given:d"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "divide",
+     "parent": 10,
+     "params": [
+      "step:s14",
+      "given:d"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s16",
+      "given:d"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "sub_any",
+     "parent": 11,
+     "params": [
+      "step:s14",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "column_sub",
+     "parent": 13,
+     "params": [
+      "step:s14",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "sub_digits",
+     "parent": 14,
+     "params": [
+      "step:s13",
+      "step:s18#1"
      ]
     }
    ]

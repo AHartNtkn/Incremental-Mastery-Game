@@ -30,6 +30,9 @@
        "key": "round_digit:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -39,7 +42,10 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place"
+     "reason": "rounding to the nearest 1,000: the thousands place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -60,6 +66,9 @@
        "key": "round_digit:d",
        "op": "rnd.decide_down"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -78,6 +87,9 @@
        "key": "round_digit:digits[j]",
        "op": "cnt.next"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -87,7 +99,10 @@
       "step:s1#0"
      ],
      "result": 0,
-     "reason": "0 in the ones"
+     "reason": "0 in the ones",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s6",
@@ -96,7 +111,10 @@
       "step:s1#1"
      ],
      "result": 0,
-     "reason": "0 in the tens"
+     "reason": "0 in the tens",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s7",
@@ -105,7 +123,10 @@
       "step:s1#2"
      ],
      "result": 0,
-     "reason": "0 in the hundreds"
+     "reason": "0 in the hundreds",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -120,6 +141,9 @@
        "key": "round_digit:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -139,6 +163,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -154,6 +181,17 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:unit"
      ]
     }
    ]
@@ -181,6 +219,9 @@
        "key": "round_half:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -190,7 +231,10 @@
       "given:unit"
      ],
      "result": 3,
-     "reason": "rounding to the nearest 1,000: the thousands place"
+     "reason": "rounding to the nearest 1,000: the thousands place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -200,6 +244,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the ones",
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -212,6 +259,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the tens",
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -224,6 +274,9 @@
      ],
      "result": 0,
      "reason": "the multiple below: 0 in the hundreds",
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -242,6 +295,9 @@
        "op": "copy"
       }
      ],
+     "in": [
+      0
+     ],
      "after": [
       "step:s2"
      ]
@@ -259,6 +315,9 @@
        "key": "round_half:digits[i]",
        "op": "copy"
       }
+     ],
+     "in": [
+      0
      ],
      "after": [
       "step:s2"
@@ -281,6 +340,9 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -290,7 +352,10 @@
       "given:unit"
      ],
      "result": 500,
-     "reason": "half of 1,000 is 500"
+     "reason": "half of 1,000 is 500",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s10",
@@ -301,6 +366,10 @@
      ],
      "result": 16500,
      "reason": "add the multiple below and half the unit: 16000 + 500",
+     "in": [
+      0,
+      1
+     ],
      "aux": [
       {
        "key": "round_half:half,low",
@@ -324,6 +393,11 @@
      ],
      "result": 5,
      "reason": "count the places of the number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "round_half:mid,n",
@@ -352,7 +426,12 @@
       6,
       1
      ],
-     "reason": "write the halfway number, 16,500, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 16,500, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s13",
@@ -361,7 +440,12 @@
       "step:s12"
      ],
      "result": 5,
-     "reason": "count the places of the halfway number: 5"
+     "reason": "count the places of the halfway number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s14",
@@ -377,6 +461,11 @@
        "key": "compare_big:na,nb",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -392,7 +481,12 @@
       "more places wins",
       "line up the places"
      ],
-     "feature": "one number has more places"
+     "feature": "one number has more places",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s16",
@@ -411,6 +505,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -426,7 +525,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s18",
@@ -445,6 +549,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -460,7 +569,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s20",
@@ -479,6 +593,11 @@
        "key": "compare_big:A[k],B[k]",
        "op": "cmp.digits"
       }
+     ],
+     "in": [
+      0,
+      2,
+      3
      ]
     },
     {
@@ -494,7 +613,12 @@
       "compare the next place",
       "settled"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
     },
     {
      "id": "s22",
@@ -518,6 +642,9 @@
        "key": "round_half:rel",
        "op": "rnd.decide_down_half"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -535,6 +662,11 @@
      "reason": "write one more unit, 1,000, in the place-value chart, one digit per place",
      "after": [
       "step:s22"
+     ],
+     "in": [
+      0,
+      4,
+      5
      ],
      "aux": [
       {
@@ -565,6 +697,11 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -581,6 +718,11 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -597,6 +739,11 @@
        "key": "columns:cell,others",
        "op": "pv.all_zero"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -613,6 +760,11 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -628,7 +780,12 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      4,
+      5
+     ]
     },
     {
      "id": "s29",
@@ -646,6 +803,11 @@
        "key": "columns:cell,others",
        "op": "copy"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -665,6 +827,11 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0,
+      4,
+      5
      ]
     },
     {
@@ -680,6 +847,62 @@
       {
        "op": "test.equal"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_half",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:unit"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:n",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "given:unit"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s9",
+      "given:unit"
      ]
     }
    ]

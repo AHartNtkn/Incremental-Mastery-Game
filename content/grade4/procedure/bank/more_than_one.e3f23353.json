@@ -21,6 +21,9 @@
      ],
      "result": 5,
      "reason": "5 × 1 is 5",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -61,6 +64,9 @@
      ],
      "result": ">",
      "reason": "5 parts against the 2 parts in one whole",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "cmp.digits",
@@ -88,6 +94,26 @@
       {
        "op": "test.relation"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a_n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2#0"
      ]
     }
    ]

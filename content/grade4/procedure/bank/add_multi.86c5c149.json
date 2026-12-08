@@ -23,7 +23,10 @@
       7,
       3
      ],
-     "reason": "write the first number, 37,258, in the place-value chart, one digit per place"
+     "reason": "write the first number, 37,258, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s2",
@@ -37,7 +40,10 @@
       9,
       4
      ],
-     "reason": "write the second number, 4,967, in the place-value chart, one digit per place"
+     "reason": "write the second number, 4,967, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -53,6 +59,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -65,7 +74,10 @@
       5,
       1
      ],
-     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens"
+     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s5",
@@ -81,6 +93,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -97,6 +112,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -109,7 +127,10 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds"
+     "reason": "12 is 10 or more: keep the 2 in the tens and carry 1 to the hundreds",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s8",
@@ -125,6 +146,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -141,6 +165,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -153,7 +180,10 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the hundreds and carry 1 to the thousands"
+     "reason": "12 is 10 or more: keep the 2 in the hundreds and carry 1 to the thousands",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s11",
@@ -169,6 +199,9 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -185,6 +218,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -197,7 +233,10 @@
       2,
       1
      ],
-     "reason": "12 is 10 or more: keep the 2 in the thousands and carry 1 to the ten-thousands"
+     "reason": "12 is 10 or more: keep the 2 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s14",
@@ -213,6 +252,9 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -228,7 +270,10 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s16",
@@ -250,6 +295,20 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_add_many",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
      ]
     }
    ]

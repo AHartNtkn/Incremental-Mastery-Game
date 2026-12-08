@@ -118,7 +118,10 @@
       "step:s2#2"
      ],
      "result": 12,
-     "reason": "add the next of the parts: 7 + 5"
+     "reason": "add the next of the parts: 7 + 5",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s4",
@@ -134,6 +137,9 @@
        "key": "add_many:s_,x",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -167,6 +173,10 @@
       1
      ],
      "reason": "write the parts in one day, 15, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -190,6 +200,11 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5",
+     "in": [
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -213,7 +228,11 @@
       "place:1"
      ],
      "result": 50,
-     "reason": "1 ten × 5 = 5 tens, which is 50"
+     "reason": "1 ten × 5 = 5 tens, which is 50",
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "s9",
@@ -224,6 +243,11 @@
      ],
      "result": 25,
      "reason": "the ones digit of the parts in one day times the ones digit of the days: 5 × 5 = 25",
+     "in": [
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "partial_products:da,db",
@@ -249,7 +273,14 @@
       0,
       5
      ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s11",
@@ -261,7 +292,14 @@
       5,
       2
      ],
-     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s12",
@@ -277,6 +315,13 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -293,6 +338,13 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -308,7 +360,14 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
     },
     {
      "id": "s15",
@@ -327,6 +386,13 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1,
+      2,
+      5,
+      6,
+      7
      ]
     },
     {
@@ -343,7 +409,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      8
+     ]
     },
     {
      "id": "s17",
@@ -356,6 +425,10 @@
      "reason": "how many 8s fit in 75? 9",
      "after": [
       "step:s16"
+     ],
+     "in": [
+      8,
+      9
      ]
     },
     {
@@ -367,6 +440,11 @@
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72",
+     "in": [
+      8,
+      9,
+      10
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -393,6 +471,12 @@
       7
      ],
      "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      11,
+      12
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -428,6 +512,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      8,
+      9,
+      11,
+      12
      ]
     },
     {
@@ -441,6 +531,13 @@
      "reason": "subtract the ones digits: 5 − 2",
      "after": [
       "step:s20"
+     ],
+     "in": [
+      8,
+      9,
+      11,
+      12,
+      13
      ],
      "aux": [
       {
@@ -477,6 +574,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      8,
+      9,
+      11,
+      12
      ]
     },
     {
@@ -490,6 +593,13 @@
      "reason": "subtract the tens digits: 7 − 7: nothing is left",
      "after": [
       "step:s22"
+     ],
+     "in": [
+      8,
+      9,
+      11,
+      12,
+      14
      ],
      "aux": [
       {
@@ -543,6 +653,144 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s2#2",
+      "step:s2#3"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s6#1",
+      "step:s6#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "step:s6#2",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s7#1",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s7#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s16",
+      "given:d"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": 8,
+     "params": [
+      "step:s16",
+      "given:d"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s18",
+      "given:d"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 9,
+     "params": [
+      "step:s16",
+      "step:s19"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "column_sub",
+     "parent": 11,
+     "params": [
+      "step:s16",
+      "step:s19"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "sub_digits",
+     "parent": 12,
+     "params": [
+      "step:s13",
+      "step:s20#0"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "sub_digits",
+     "parent": 12,
+     "params": [
+      "step:s14",
+      "step:s20#1"
      ]
     }
    ]
@@ -627,6 +875,9 @@
      ],
      "result": 35,
      "reason": "multiply the days by the parts in one run: 5 × 7",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -670,6 +921,9 @@
      ],
      "result": 25,
      "reason": "multiply the days by the parts in one run: 5 × 5",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -713,6 +967,9 @@
      ],
      "result": 15,
      "reason": "multiply the days by the parts in one run: 5 × 3",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -737,7 +994,11 @@
       5,
       3
      ],
-     "reason": "write one of the parts, 35, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 35, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s10",
@@ -749,7 +1010,11 @@
       5,
       2
      ],
-     "reason": "write one of the parts, 25, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 25, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s11",
@@ -761,7 +1026,11 @@
       5,
       1
      ],
-     "reason": "write one of the parts, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 15, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s12",
@@ -777,6 +1046,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -793,6 +1066,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -805,7 +1082,11 @@
       5,
       1
      ],
-     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens"
+     "reason": "15 is 10 or more: keep the 5 in the ones and carry 1 to the tens",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s15",
@@ -821,6 +1102,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -837,6 +1122,10 @@
        "key": "columns:d,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -853,6 +1142,10 @@
        "key": "columns:carry,s_",
        "op": "add.fact"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -868,7 +1161,11 @@
       "carry",
       "no carry"
      ],
-     "feature": "the sum in this column is 10 or more"
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      3,
+      4
+     ]
     },
     {
      "id": "s19",
@@ -887,6 +1184,10 @@
        "key": "any:row",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -903,7 +1204,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      5
+     ]
     },
     {
      "id": "s21",
@@ -916,6 +1220,10 @@
      "reason": "how many 8s fit in 75? 9",
      "after": [
       "step:s20"
+     ],
+     "in": [
+      5,
+      6
      ]
     },
     {
@@ -927,6 +1235,11 @@
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72",
+     "in": [
+      5,
+      6,
+      7
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -953,6 +1266,12 @@
       7
      ],
      "reason": "write what is used, 72, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6,
+      8,
+      9
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -988,6 +1307,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      5,
+      6,
+      8,
+      9
      ]
     },
     {
@@ -1001,6 +1326,13 @@
      "reason": "subtract the ones digits: 5 − 2",
      "after": [
       "step:s24"
+     ],
+     "in": [
+      5,
+      6,
+      8,
+      9,
+      10
      ],
      "aux": [
       {
@@ -1037,6 +1369,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      5,
+      6,
+      8,
+      9
      ]
     },
     {
@@ -1050,6 +1388,13 @@
      "reason": "subtract the tens digits: 7 − 7: nothing is left",
      "after": [
       "step:s26"
+     ],
+     "in": [
+      5,
+      6,
+      8,
+      9,
+      11
      ],
      "aux": [
       {
@@ -1103,6 +1448,118 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#1",
+      "step:s4#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s6#1",
+      "step:s6#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s8#1",
+      "step:s8#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s7",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_add_many",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s7",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s20",
+      "given:d"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divide",
+     "parent": 5,
+     "params": [
+      "step:s20",
+      "given:d"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 6,
+     "params": [
+      "step:s22",
+      "given:d"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": 6,
+     "params": [
+      "step:s20",
+      "step:s23"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "column_sub",
+     "parent": 8,
+     "params": [
+      "step:s20",
+      "step:s23"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 9,
+     "params": [
+      "step:s15#0",
+      "step:s24#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "sub_digits",
+     "parent": 9,
+     "params": [
+      "step:s18",
+      "step:s24#1"
      ]
     }
    ]

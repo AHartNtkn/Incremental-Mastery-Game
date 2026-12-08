@@ -23,6 +23,9 @@
      ],
      "result": true,
      "reason": "is 63 in the 7s facts?",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "test.divides",
@@ -64,6 +67,10 @@
        "key": "by_ones_digit:n",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -79,6 +86,10 @@
        "key": "by_ones_digit:ones",
        "op": "test.ends_0_or_5"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -96,6 +107,35 @@
       }
      ]
     }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:of"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    }
    ]
   },
   {
@@ -111,6 +151,9 @@
      ],
      "result": true,
      "reason": "is 63 in the 7s facts?",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "test.divides",
@@ -152,6 +195,10 @@
        "key": "divide:a",
        "op": "pv.split"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -174,6 +221,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -193,6 +244,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -204,6 +259,11 @@
      ],
      "result": 5,
      "reason": "1 × 5 is 5 tens used",
+     "in": [
+      1,
+      2,
+      3
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -228,6 +288,11 @@
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 6 − 5",
+     "in": [
+      1,
+      2,
+      4
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -257,6 +322,10 @@
        "key": "divide:D[k],left",
        "op": "pv.compose"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -279,6 +348,10 @@
        "key": "divide:b,part",
        "op": "div.decide_divide"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -298,6 +371,10 @@
        "key": "divide:b,part",
        "op": "div.qdigit"
       }
+     ],
+     "in": [
+      1,
+      2
      ]
     },
     {
@@ -309,6 +386,11 @@
      ],
      "result": 10,
      "reason": "2 × 5 = 10 ones used",
+     "in": [
+      1,
+      2,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -335,6 +417,12 @@
       1
      ],
      "reason": "write the ones used, 10, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      6,
+      7
+     ],
      "aux": [
       {
        "key": "divide:part,used",
@@ -364,6 +452,12 @@
        "key": "columns:cell,others",
        "op": "pv.bring_down"
       }
+     ],
+     "in": [
+      1,
+      2,
+      6,
+      7
      ]
     },
     {
@@ -386,6 +480,12 @@
        "key": "columns:db,top[k]",
        "op": "sub.decide_no_regroup"
       }
+     ],
+     "in": [
+      1,
+      2,
+      6,
+      7
      ]
     },
     {
@@ -399,6 +499,13 @@
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
       "step:s13"
+     ],
+     "in": [
+      1,
+      2,
+      6,
+      7,
+      8
      ],
      "aux": [
       {
@@ -422,7 +529,10 @@
       "step:s12"
      ],
      "result": false,
-     "reason": "3 left over: it does not divide"
+     "reason": "3 left over: it does not divide",
+     "in": [
+      1
+     ]
     },
     {
      "id": "s16",
@@ -437,6 +547,89 @@
       {
        "op": "logic.and"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:of"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:m",
+      "given:k"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s4",
+      "given:k"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s2#1",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "given:k"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_sub",
+     "parent": 6,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_digits",
+     "parent": 7,
+     "params": [
+      "step:s6",
+      "step:s11#1"
      ]
     }
    ]

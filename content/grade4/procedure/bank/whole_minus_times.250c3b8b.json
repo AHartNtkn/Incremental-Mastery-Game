@@ -68,6 +68,9 @@
      ],
      "result": 9,
      "reason": "9 × 1 is 9",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -108,6 +111,9 @@
      ],
      "result": 16,
      "reason": "multiply the pounds by the parts in one pound: 4 × 4",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "mul.fact",
@@ -152,6 +158,9 @@
      ],
      "result": 7,
      "reason": "take the parts used from the parts the cook had: 16 − 9",
+     "in": [
+      2
+     ],
      "aux": [
       {
        "op": "sub.fact",
@@ -180,7 +189,10 @@
       "make a whole",
       "keep the fraction"
      ],
-     "feature": "the parts make at least one whole"
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
     },
     {
      "id": "s8",
@@ -193,6 +205,10 @@
      "reason": "how many 4s fit in 7? 1",
      "after": [
       "step:s7"
+     ],
+     "in": [
+      3,
+      4
      ]
     },
     {
@@ -204,6 +220,11 @@
      ],
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      3,
+      4,
+      5
+     ],
      "aux": [
       {
        "key": "divide:b,q",
@@ -228,6 +249,11 @@
      ],
      "result": 3,
      "reason": "take what is used from what there is: 7 − 4",
+     "in": [
+      3,
+      4,
+      6
+     ],
      "aux": [
       {
        "key": "divide:a,used",
@@ -280,6 +306,71 @@
       {
        "op": "ans.state"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:whole",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s5#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divide",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s8",
+      "given:a_d"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s6",
+      "step:s9"
      ]
     }
    ]

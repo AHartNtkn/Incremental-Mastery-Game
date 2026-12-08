@@ -21,6 +21,9 @@
      ],
      "result": true,
      "reason": "is 8 in the 4s facts?",
+     "in": [
+      0
+     ],
      "aux": [
       {
        "op": "test.divides",
@@ -44,6 +47,9 @@
      ],
      "result": false,
      "reason": "is 36 in the 8s facts?",
+     "in": [
+      1
+     ],
      "aux": [
       {
        "op": "test.divides",
@@ -71,6 +77,26 @@
       {
        "op": "logic.and_not"
       }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:m",
+      "given:of"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:m"
      ]
     }
    ]
