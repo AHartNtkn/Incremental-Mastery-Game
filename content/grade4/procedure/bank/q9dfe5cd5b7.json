@@ -1,0 +1,457 @@
+{
+ "id": "q9dfe5cd5b7",
+ "family": "frac_expr_greater(a,b)#1",
+ "givens": {
+  "a": [
+   "×",
+   2,
+   [
+    4,
+    8
+   ]
+  ],
+  "b": [
+   "×",
+   8,
+   [
+    1,
+    8
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a#1",
+      "given:a#2#0"
+     ],
+     "result": 8,
+     "reason": "multiply the number of groups by the parts in each: 2 × 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "given:a#2#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:a#2#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b#1",
+      "given:b#2#0"
+     ],
+     "result": 8,
+     "reason": "8 × 1 is 8",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:b#1",
+         "given:b#2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:b#2#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s2#1",
+      "step:s4#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in eighths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#0",
+      "step:s4#0"
+     ],
+     "result": "=",
+     "reason": "both in eighths: compare how many, 8 and 8",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s4#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 8 = 8, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      2
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "given:a#2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:b#1",
+      "given:b#2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s4#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a#1",
+      "given:a#2#0"
+     ],
+     "result": 8,
+     "reason": "multiply the number of groups by the parts in each: 2 × 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "given:a#2#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:a#2#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b#1",
+      "given:b#2#0"
+     ],
+     "result": 8,
+     "reason": "8 × 1 is 8",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:b#1",
+         "given:b#2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:b#2#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": "=",
+     "reason": "the first fraction against one whole: 8 parts against the 8 parts of the whole, so it is exactly 1",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": "=",
+     "reason": "the second fraction against one whole: 8 parts against the 8 parts of the whole, so it is exactly 1",
+     "in": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      2
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "given:a#2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:b#1",
+      "given:b#2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_one",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "against_one",
+     "parent": 2,
+     "params": [
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s4#0",
+      "step:s4#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

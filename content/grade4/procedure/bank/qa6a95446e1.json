@@ -1,0 +1,266 @@
+{
+ "id": "qa6a95446e1",
+ "family": "dec_compare(x,y)",
+ "givens": {
+  "x": "0.45",
+  "y": "0.54"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      45,
+      100
+     ],
+     "reason": "0.45: 45 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      54,
+      100
+     ],
+     "reason": "0.54: 54 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are counted in hundredths: compare the counts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write one number, 45, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s10",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "write the other number, 54, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4#1",
+      "step:s6#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 5",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s10",
+      "step:s1#1",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 45 < 54, so the fractions compare the same way",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "id": "qd03e6ca0b6",
+ "family": "expr_compare(left,right)#6",
+ "givens": {
+  "left": [
+   24,
+   4
+  ],
+  "right": [
+   "×",
+   [
+    "×",
+    6,
+    3
+   ],
+   [
+    1,
+    4
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:right#1#1",
+      "given:right#1#2"
+     ],
+     "result": 18,
+     "reason": "multiply the first factor by the second factor: 6 × 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:right#1#1",
+         "given:right#1#2"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:right#2#0"
+     ],
+     "result": 18,
+     "reason": "18 × 1 is 18",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:right#2#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:right#2#1"
+     ],
+     "result": [
+      18,
+      4
+     ],
+     "reason": "18 parts of size 1/4 is 18/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:left#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:left#0"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write one number, 24, in the place-value chart, one digit per place",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:left#0",
+         "step:s3#0"
+        ],
+        "out": "step:s11",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the other number, 18, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5#1",
+      "step:s7#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 2 and 1",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s11",
+      "given:left#1",
+      "given:left#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 24 > 18, so the fractions compare the same way",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is >"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:right#1#1",
+      "given:right#1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:right#2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:left#0",
+      "given:left#1",
+      "step:s3#0",
+      "step:s3#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "given:left#0",
+      "given:left#1",
+      "step:s3#0",
+      "step:s3#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "given:left#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "given:left#0",
+      "step:s3#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

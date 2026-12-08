@@ -102,20 +102,17 @@ def _run(solve, g, *a, forced=None):
 
 
 def _run_all(solve, g, *a):
-    """One trace per taught method (§7.16 rule 11): where a step admits more than one method
-    (Trace.pick), run each, depth first. The first is named "taught"; the others by their choices."""
-    out, stack = [], [{}]
-    while stack:
-        forced = stack.pop()
-        t = _run(solve, g, *a, forced=forced)
-        for n, (key, o, opts, label) in enumerate(t.taken):
-            if key in forced:
-                continue
-            prefix = {k: x for k, x, _, _ in t.taken[:n]}
-            for alt in opts[1:]:
-                stack.append({**prefix, key: alt})
-        alts = [f"{label} by {o}" for key, o, opts, label in t.taken if o != opts[0]]
-        out.append(("taught: " + ", ".join(alts) if alts else "taught", t))
+    """Every taught method, each where it applies (§7.16 rule 11): the solution with the first method at every
+    choice, then, for each choice it makes, one solution with each other method there and the first everywhere
+    else. Every method that applies anywhere in the problem is written once, without writing every combination
+    of them, which grows as the product of the choices (a list of 25 fractions to order). The first is named
+    "taught"; the others by their choice."""
+    first = _run(solve, g, *a)
+    out = [("taught", first)]
+    for key, o, opts, label in first.taken:
+        for alt in opts[1:]:
+            t = _run(solve, g, *a, forced={key: alt})
+            out.append((f"taught: {label} by {alt}", t))
     return out
 
 

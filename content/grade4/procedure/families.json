@@ -154,6 +154,120 @@
   "checker": "count_unit_in"
  },
  {
+  "id": "dec_compare(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "decimal",
+   "y": "decimal"
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "dec_xy_relation"
+ },
+ {
+  "id": "dec_equal_test(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "decimal"
+  },
+  "requested": "whether they are equal",
+  "checker": "dec_equal_test"
+ },
+ {
+  "id": "dec_equal_test(x,y)#1",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "decimal"
+  },
+  "requested": "whether they are equal",
+  "checker": "dec_equal_test"
+ },
+ {
+  "id": "dec_equal_test(x,y)#2",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "decimal",
+   "y": "decimal"
+  },
+  "requested": "whether they are equal",
+  "checker": "dec_equal_test"
+ },
+ {
+  "id": "dec_equal_test(x,y)#3",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "whether they are equal",
+  "checker": "dec_equal_test"
+ },
+ {
+  "id": "dec_equal_test(x,y)#4",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "decimal",
+   "y": "fraction"
+  },
+  "requested": "whether they are equal",
+  "checker": "dec_equal_test"
+ },
+ {
+  "id": "dec_order(direction,xs)",
+  "givens": [
+   "direction",
+   "xs"
+  ],
+  "notation": {
+   "direction": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the list in that order",
+  "checker": "dec_ordered"
+ },
+ {
+  "id": "dec_order(order,xs)",
+  "givens": [
+   "order",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the list in that order",
+  "checker": "dec_ordered"
+ },
+ {
   "id": "difference(a,b)",
   "givens": [
    "a",
@@ -319,6 +433,121 @@
   "checker": "expanded"
  },
  {
+  "id": "expr_compare(left,right)",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "writing"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#1",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "writing"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#2",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "whole"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#3",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "fraction"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#4",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "whole",
+   "right": "writing"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#5",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "mixed"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_compare(left,right)#6",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "fraction",
+   "right": "writing"
+  },
+  "requested": "whether they are equal",
+  "checker": "expr_equal_test"
+ },
+ {
+  "id": "expr_greater(left,right)",
+  "givens": [
+   "left",
+   "right"
+  ],
+  "notation": {
+   "left": "writing",
+   "right": "writing"
+  },
+  "requested": "which has the greater value",
+  "checker": "expr_relation_lr"
+ },
+ {
+  "id": "expr_value(expr)",
+  "givens": [
+   "expr"
+  ],
+  "notation": {
+   "expr": "writing"
+  },
+  "requested": "its value",
+  "checker": "expr_value"
+ },
+ {
   "id": "factors(n)",
   "givens": [
    "n"
@@ -328,6 +557,84 @@
   },
   "requested": "every factor of n",
   "checker": "factors"
+ },
+ {
+  "id": "frac_among_range(above,xs)",
+  "givens": [
+   "above",
+   "xs"
+  ],
+  "notation": {
+   "above": "fraction",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list in that range",
+  "checker": "frac_in_range"
+ },
+ {
+  "id": "frac_among_range(at_least,xs)",
+  "givens": [
+   "at_least",
+   "xs"
+  ],
+  "notation": {
+   "at_least": "whole",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list in that range",
+  "checker": "frac_in_range"
+ },
+ {
+  "id": "frac_among_range(below,xs)",
+  "givens": [
+   "below",
+   "xs"
+  ],
+  "notation": {
+   "below": "fraction",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list in that range",
+  "checker": "frac_in_range"
+ },
+ {
+  "id": "frac_among_range(between,xs)",
+  "givens": [
+   "between",
+   "xs"
+  ],
+  "notation": {
+   "between": [
+    "list",
+    [
+     "\"fraction\"",
+     "\"whole\""
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list in that range",
+  "checker": "frac_in_range"
  },
  {
   "id": "frac_compare(x,y)",
@@ -460,6 +767,108 @@
   "checker": "amount_difference"
  },
  {
+  "id": "frac_expr_greater(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "which has the greater value",
+  "checker": "expr_relation_ab"
+ },
+ {
+  "id": "frac_expr_greater(a,b)#1",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "which has the greater value",
+  "checker": "expr_relation_ab"
+ },
+ {
+  "id": "frac_expr_greater(a,b)#2",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "fraction"
+  },
+  "requested": "which has the greater value",
+  "checker": "expr_relation_ab"
+ },
+ {
+  "id": "frac_greatest(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the greatest of them",
+  "checker": "frac_greatest"
+ },
+ {
+  "id": "frac_meeting_clues(clues,xs)",
+  "givens": [
+   "clues",
+   "xs"
+  ],
+  "notation": {
+   "clues": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fraction in the list that meets every clue",
+  "checker": "frac_meeting_clues"
+ },
+ {
+  "id": "frac_meeting_clues(clues,xs)#2",
+  "givens": [
+   "clues",
+   "xs"
+  ],
+  "notation": {
+   "clues": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"writing\\\"\"]]",
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fraction in the list that meets every clue",
+  "checker": "frac_meeting_clues"
+ },
+ {
   "id": "frac_missing_addend(a,s)",
   "givens": [
    "a",
@@ -577,6 +986,22 @@
   "checker": "missing_addend_amount"
  },
  {
+  "id": "frac_order(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the list from least to greatest",
+  "checker": "frac_ascending_xs"
+ },
+ {
   "id": "frac_sum(xs)",
   "givens": [
    "xs"
@@ -643,6 +1068,58 @@
   "checker": "amount_sum"
  },
  {
+  "id": "frac_vs_benchmark(b,x)",
+  "givens": [
+   "b",
+   "x"
+  ],
+  "notation": {
+   "b": "whole",
+   "x": "writing"
+  },
+  "requested": "whether x is less than, equal to or greater than b",
+  "checker": "x_vs_b"
+ },
+ {
+  "id": "frac_vs_benchmark(b,x)#1",
+  "givens": [
+   "b",
+   "x"
+  ],
+  "notation": {
+   "b": "whole",
+   "x": "writing"
+  },
+  "requested": "whether x is less than, equal to or greater than b",
+  "checker": "x_vs_b"
+ },
+ {
+  "id": "frac_vs_benchmark(b,x)#2",
+  "givens": [
+   "b",
+   "x"
+  ],
+  "notation": {
+   "b": "fraction",
+   "x": "fraction"
+  },
+  "requested": "whether x is less than, equal to or greater than b",
+  "checker": "x_vs_b"
+ },
+ {
+  "id": "frac_vs_benchmark(b,x)#3",
+  "givens": [
+   "b",
+   "x"
+  ],
+  "notation": {
+   "b": "whole",
+   "x": "fraction"
+  },
+  "requested": "whether x is less than, equal to or greater than b",
+  "checker": "x_vs_b"
+ },
+ {
   "id": "from_expanded(terms)",
   "givens": [
    "terms"
@@ -657,6 +1134,24 @@
   },
   "requested": "the number in standard form",
   "checker": "from_expanded"
+ },
+ {
+  "id": "greatest_least(which,xs)",
+  "givens": [
+   "which",
+   "xs"
+  ],
+  "notation": {
+   "which": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "that number",
+  "checker": "dec_extreme"
  },
  {
   "id": "groups_total(k,x)",

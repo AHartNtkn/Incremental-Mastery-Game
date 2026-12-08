@@ -346,78 +346,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s3",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": "already the same",
-     "reason": "both have 20 parts: the numerators are already the same",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "frac.decide_num_same"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ],
-     "result": ">",
-     "reason": "the same number of parts: tenths are larger than hundredths, so 20/10 is greater than 20/100",
-     "after": [
-      "step:s1"
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "test.rel_equal",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": false,
-     "reason": "equal only if the relation is =: it is >"
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare each with one whole",
    "answer": "step:s16",
    "steps": [
@@ -783,6 +711,78 @@
      "name": "compare_big",
      "parent": 5,
      "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "already the same",
+     "reason": "both have 20 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: tenths are larger than hundredths, so 20/10 is greater than 20/100",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is >"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
       "given:y#0",
       "given:y#1"
      ]

@@ -102,11 +102,12 @@ def helper(op):
             call = {"run": here, "first": len(t.steps), "binding": t._binding(op, ins)}
             t.calls.append(call)
             t.enter(fn.__name__, a)
+            out = None
             try:
                 out = fn(t, *a, **k)
             finally:
                 t.calls.pop()
-                t.leave()
+                t.leave(out)
             if call["binding"] and len(t.steps) > call["first"]:
                 # the call's operands, what it hands back and how many steps it took, for its anchor
                 # (split_anchor.where_step), which poses the choice with the operation done on it
@@ -139,11 +140,13 @@ def taught(fn=None, *, swap=None, layout=None):
                        "names": names, "swap": pairs, "parent": parent})
         t.stack.append(len(t.runs) - 1)
         t.enter(fn.__name__, args)
+        out = None
         try:
-            return fn(t, *args, **kw)
+            out = fn(t, *args, **kw)
+            return out
         finally:
             t.stack.pop()
-            t.leave()
+            t.leave(out)
     run.taught = True
     return run
 
@@ -200,12 +203,21 @@ class Trace:
             if isinstance(v, (list, tuple)):
                 return [r for x in v for r in refs(x)]
             return []
+        def vals(v):
+            if isinstance(v, Ref):
+                return [v.value]
+            if isinstance(v, (list, tuple)):
+                return [r for x in v for r in vals(x)]
+            return []
         self.nest.append({"id": len(self.nest), "name": name, "parent": self.open[-1] if self.open else None,
-                          "params": [r for x in args for r in refs(x)]})
+                          "params": [r for x in args for r in refs(x)], "values": [r for x in args for r in vals(x)]})
         self.open.append(len(self.nest) - 1)
 
-    def leave(self):
-        self.open.pop()
+    def leave(self, out=None):
+        """Close the innermost call; `out` is what it hands back (its values are kept with the call)."""
+        c = self.nest[self.open.pop()]
+        vs = [r.value for r in _refs(out)] if out is not None else []
+        c["out"] = vs
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""

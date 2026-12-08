@@ -1,0 +1,314 @@
+{
+ "id": "q3ed17dbc8c",
+ "family": "expr_compare(left,right)#1",
+ "givens": {
+  "left": [
+   "+",
+   [
+    "+",
+    80000,
+    800
+   ],
+   8000
+  ],
+  "right": [
+   "+",
+   [
+    "+",
+    800000,
+    80
+   ],
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:left#1#1",
+      "given:left#1#2"
+     ],
+     "result": 80800,
+     "reason": "add the first of the numbers and the second of the numbers: 80000 + 800",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "given:left#2"
+     ],
+     "result": 88800,
+     "reason": "add the first of the numbers and the second of the numbers: 80800 + 8000",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:right#1#1",
+      "given:right#1#2"
+     ],
+     "result": 800080,
+     "reason": "add the first of the numbers and the second of the numbers: 800000 + 80",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "given:right#2"
+     ],
+     "result": 800088,
+     "reason": "add the first of the numbers and the second of the numbers: 800080 + 8",
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      0,
+      8,
+      8,
+      8
+     ],
+     "reason": "write one number, 88,800, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s4"
+        ],
+        "out": "step:s9",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      8,
+      8,
+      0,
+      0,
+      0,
+      8
+     ],
+     "reason": "write the other number, 800,088, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 6,
+     "reason": "count the places of the other number: 6",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": "<",
+     "reason": "5 places and 6 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is <",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "op": "test.rel_equal"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:left#1#1",
+      "given:left#1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:left#1#1",
+      "given:left#1#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:left#2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s1",
+      "given:left#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:right#1#1",
+      "given:right#1#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "given:right#1#1",
+      "given:right#1#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:right#2"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s3",
+      "given:right#2"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare_big",
+     "parent": 8,
+     "params": [
+      "step:s2",
+      "step:s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

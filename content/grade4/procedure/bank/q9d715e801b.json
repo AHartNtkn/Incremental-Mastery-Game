@@ -1,0 +1,4615 @@
+{
+ "id": "q9d715e801b",
+ "family": "frac_meeting_clues(clues,xs)#2",
+ "givens": {
+  "xs": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    10
+   ]
+  ],
+  "clues": [
+   [
+    "gt",
+    [
+     2,
+     8
+    ]
+   ],
+   [
+    "lt",
+    [
+     11,
+     6
+    ]
+   ],
+   [
+    "gt",
+    1
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s30",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": 24,
+     "reason": "multiply the first denominator by the second denominator: 3 × 8",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#1",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ],
+     "result": 32,
+     "reason": "multiply the first numerator by the second denominator: 4 × 8",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ],
+     "result": 6,
+     "reason": "multiply the second numerator by the first denominator: 2 × 3",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#0#1#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write one number, 32, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s9",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write the other number, 6, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s9",
+      "step:s2",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 32 > 6, so the fractions compare the same way",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s11",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in thirds, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "div.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s15"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s15"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s21",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other number, 11, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "given:clues#1#1#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 11, so the fractions compare the same way",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s23",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in thirds of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s25#0"
+     ],
+     "result": ">",
+     "reason": "both in thirds: compare how many, 4 and 3",
+     "after": [
+      "step:s26"
+     ],
+     "in": [
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s25#0"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s27",
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4 > 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      13
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s28",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "common_scale",
+     "parent": 7,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "quotient",
+     "parent": 8,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:xs#0#0",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s18",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s18",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s27#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "common_scale",
+     "parent": 13,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s27#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 13,
+     "params": [
+      "given:xs#0#0",
+      "step:s27#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:xs#0#0"
+     ],
+     "result": 8,
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "8 against the 3 parts of the whole: the first fraction is more than one half",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.double",
+     "inputs": [
+      "given:clues#0#1#0"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "given:clues#0#1#1"
+     ],
+     "result": "<",
+     "reason": "4 against the 8 parts of the whole: the second fraction is less than one half",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s5",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in thirds, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s9"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s15",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other number, 11, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "given:clues#1#1#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 11, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s17",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in thirds of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s19#0"
+     ],
+     "result": ">",
+     "reason": "both in thirds: compare how many, 4 and 3",
+     "after": [
+      "step:s20"
+     ],
+     "in": [
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s19#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4 > 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      11
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s22",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#0#0",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s12",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s21#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "common_scale",
+     "parent": 11,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s21#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 11,
+     "params": [
+      "given:xs#0#0",
+      "step:s21#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 4 parts against the 3 parts of the whole, so it is more than 1",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ],
+     "result": "<",
+     "reason": "the second fraction against one whole: 2 parts against the 8 parts of the whole, so it is less than 1",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s3",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in thirds, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s13",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other number, 11, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      5,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "given:clues#1#1#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 11, so the fractions compare the same way",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s15",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in thirds of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s17#0"
+     ],
+     "result": ">",
+     "reason": "both in thirds: compare how many, 4 and 3",
+     "after": [
+      "step:s18"
+     ],
+     "in": [
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s17#0"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s19",
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4 > 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      11
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s20",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#0#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s10",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s10",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s19#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "common_scale",
+     "parent": 11,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s19#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 11,
+     "params": [
+      "given:xs#0#0",
+      "step:s19#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#0#1#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#0#1#0"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "given:clues#0#1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#0#1#0",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#0#1#0",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#0#1#1",
+      "step:s2"
+     ],
+     "result": 16,
+     "reason": "multiply the denominator by the scale: 8 × 2",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#0#1#1",
+         "step:s2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: thirds are larger than sixteenths, so 4/3 is greater than 4/16",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s5",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in thirds, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s9"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s15",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other number, 11, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "given:clues#1#1#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 11, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s17",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in thirds of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s19#0"
+     ],
+     "result": ">",
+     "reason": "both in thirds: compare how many, 4 and 3",
+     "after": [
+      "step:s20"
+     ],
+     "in": [
+      10,
+      12
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s19#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4 > 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s22",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:clues#0#1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:clues#0#1#0",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:clues#0#1#1",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "common_scale",
+     "parent": 4,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": 5,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 5,
+     "params": [
+      "given:xs#0#0",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s12",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare_big",
+     "parent": 8,
+     "params": [
+      "step:s12",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s21#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s21#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "given:xs#0#0",
+      "step:s21#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts (2)",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": 24,
+     "reason": "multiply the first denominator by the second denominator: 3 × 8",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#1",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ],
+     "result": 32,
+     "reason": "multiply the first numerator by the second denominator: 4 × 8",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ],
+     "result": 6,
+     "reason": "multiply the second numerator by the first denominator: 2 × 3",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#0#1#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write one number, 32, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s9",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write the other number, 6, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s9",
+      "step:s2",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 32 > 6, so the fractions compare the same way",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s11",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#1#1#0"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 4 nor 11 is a multiple of the other: use 4 × 11",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other numerator, 11, in the place-value chart, one digit per place",
+     "after": [
+      "step:s13"
+     ],
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s18",
+        "span": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.one",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s14#1"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4",
+     "in": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14#1",
+         "given:xs#0#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s15",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "mul.one",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s14#0"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4",
+     "in": [
+      7,
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14#0",
+         "given:xs#0#0"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": 44,
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 4",
+     "in": [
+      7,
+      8,
+      9,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mul.one",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s14#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      7,
+      14,
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#1",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s22",
+        "span": 4
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s19",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      7,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s14#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      7,
+      14,
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s20",
+      "step:s21"
+     ],
+     "result": 33,
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 3",
+     "in": [
+      7,
+      14,
+      15,
+      18,
+      19
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#0"
+     ],
+     "result": 24,
+     "reason": "multiply the denominator by the other numerator: 6 × 4",
+     "in": [
+      7,
+      20
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#0"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s18",
+      "step:s22",
+      "step:s18",
+      "step:s23"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: thirty-thirds are smaller than twenty-fourths, so 44/33 is less than 44/24",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s24",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in thirds of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s26#0"
+     ],
+     "result": ">",
+     "reason": "both in thirds: compare how many, 4 and 3",
+     "after": [
+      "step:s27"
+     ],
+     "in": [
+      21,
+      23
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s26#0"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s28",
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4 > 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      21
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s29",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:xs#0#0",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "partial_products",
+     "parent": 8,
+     "params": [
+      "given:clues#1#1#0",
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s16#1",
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s16#0",
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_many",
+     "parent": 9,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "add_any",
+     "parent": 12,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:xs#0#1",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "partial_products",
+     "parent": 14,
+     "params": [
+      "given:clues#1#1#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "fact_or_one",
+     "parent": 15,
+     "params": [
+      "step:s16#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "fact_or_one",
+     "parent": 15,
+     "params": [
+      "step:s16#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "add_many",
+     "parent": 15,
+     "params": [
+      "step:s22",
+      "step:s23"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "add_any",
+     "parent": 18,
+     "params": [
+      "step:s22",
+      "step:s23"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s28#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 22,
+     "name": "common_scale",
+     "parent": 21,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s28#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 23,
+     "name": "compare",
+     "parent": 21,
+     "params": [
+      "given:xs#0#0",
+      "step:s28#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole (2)",
+   "answer": "step:s30",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ],
+     "result": 24,
+     "reason": "multiply the first denominator by the second denominator: 3 × 8",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#1",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ],
+     "result": 32,
+     "reason": "multiply the first numerator by the second denominator: 4 × 8",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "given:clues#0#1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ],
+     "result": 6,
+     "reason": "multiply the second numerator by the first denominator: 2 × 3",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clues#0#1#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write one number, 32, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s9",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write the other number, 6, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s9",
+      "step:s2",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 32 > 6, so the fractions compare the same way",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s11",
+      "given:clues#0#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 2/8: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in thirds, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "div.fact",
+     "inputs": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:clues#1#1#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s15"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s15"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "given:clues#1#1#0"
+        ],
+        "out": "step:s21",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:clues#1#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the other number, 11, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      7,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "given:clues#1#1#1",
+      "given:clues#1#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 8 < 11, so the fractions compare the same way",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s23",
+      "given:clues#1#0"
+     ],
+     "result": true,
+     "reason": "4/3 < 11/6: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 4 parts against the 3 parts of the whole, so it is more than 1",
+     "in": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s25#0",
+      "given:xs#0#1"
+     ],
+     "result": "=",
+     "reason": "the second fraction against one whole: 3 parts against the 3 parts of the whole, so it is exactly 1",
+     "in": [
+      13,
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s26",
+      "step:s27"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      13
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "test.rel_matches",
+     "inputs": [
+      "step:s28",
+      "given:clues#2#0"
+     ],
+     "result": true,
+     "reason": "4/3 > 1: does it meet the clue?",
+     "aux": [
+      {
+       "op": "test.rel_matches"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "it meets every clue",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#0#1#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#1",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:clues#0#1#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:clues#0#1#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "common_scale",
+     "parent": 7,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:clues#1#1#0",
+      "given:clues#1#1#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "quotient",
+     "parent": 8,
+     "params": [
+      "given:clues#1#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:xs#0#0",
+      "step:s17"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s18",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s18",
+      "given:clues#1#1#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s27#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "against_one",
+     "parent": 13,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 14,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "against_one",
+     "parent": 13,
+     "params": [
+      "step:s27#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 16,
+     "params": [
+      "step:s27#0",
+      "given:xs#0#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

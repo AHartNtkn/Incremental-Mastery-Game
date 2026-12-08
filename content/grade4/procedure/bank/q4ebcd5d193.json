@@ -1,0 +1,521 @@
+{
+ "id": "q4ebcd5d193",
+ "family": "expr_compare(left,right)#4",
+ "givens": {
+  "left": 2,
+  "right": [
+   "+",
+   [
+    "+",
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   [
+    12,
+    8
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:right#1#1#1",
+      "given:right#1#1#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:right#1#1#0",
+      "given:right#1#2#0"
+     ],
+     "result": 6,
+     "reason": "add the first of the parts and the second of the parts: 3 + 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:right#1#1#1"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "add.digit_on",
+     "inputs": [
+      "given:right#2#0",
+      "step:s3#0"
+     ],
+     "result": 18,
+     "reason": "add the second of the parts and the first of the parts: 12 + 6",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "step:s3#1"
+     ],
+     "result": [
+      18,
+      8
+     ],
+     "reason": "18 parts of size 1/8 is 18/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:left",
+      "step:s7#0"
+     ],
+     "result": 16,
+     "reason": "multiply the wholes by the parts in one whole: 2 × 8",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:left",
+         "step:s7#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s6#1",
+      "step:s6#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in eighths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write one number, 16, in the place-value chart, one digit per place",
+     "after": [
+      "step:s9"
+     ],
+     "in": [
+      5,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s6#0"
+        ],
+        "out": "step:s18",
+        "span": 9
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the other number, 18, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10#1",
+      "step:s12#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10#0",
+      "step:s12#0"
+     ],
+     "result": "<",
+     "reason": "compare the ones: 6 and 8",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s18",
+      "step:s6#1",
+      "step:s6#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 16 < 18, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is <"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:right#1#1#0",
+      "given:right#1#2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:right#1#1#0",
+      "given:right#1#2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "given:right#2#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "given:right#2#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:left",
+      "step:s7#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s6#1",
+      "step:s6#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s8",
+      "step:s6#1",
+      "step:s6#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s8",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s8",
+      "step:s6#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -410,186 +410,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s5",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 5 nor 3 is a multiple of the other: use 5 × 3",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "frac.decide_num_same"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": 15,
-     "reason": "multiply the numerator by the other numerator: 5 × 3",
-     "after": [
-      "step:s1"
-     ],
-     "in": [
-      0,
-      1
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#0",
-         "given:y#0"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "given:y#0",
-      "given:x#1"
-     ],
-     "result": 30,
-     "reason": "3 × 10: each digit moves 1 place up",
-     "in": [
-      0,
-      2
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#1",
-         "given:y#0"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:y#1",
-      "given:x#0"
-     ],
-     "result": 30,
-     "reason": "multiply the denominator by the other numerator: 6 × 5",
-     "in": [
-      0,
-      3
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n0",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:y#1",
-         "given:x#0"
-        ],
-        "out": "step:s4",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s2",
-      "step:s3",
-      "step:s2",
-      "step:s4"
-     ],
-     "result": "=",
-     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n,c_d,c_n",
-       "op": "frac.via_numerators"
-      }
-     ],
-     "in": [
-      0
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#0",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#1",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 3,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:y#1",
-      "given:x#0"
-     ]
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s13",
    "steps": [
@@ -929,6 +749,186 @@
      "params": [
       "step:s12",
       "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 3 is a multiple of the other: use 5 × 3",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": 15,
+     "reason": "multiply the numerator by the other numerator: 5 × 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:y#0",
+      "given:x#1"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:y#1",
+      "given:x#0"
+     ],
+     "result": 30,
+     "reason": "multiply the denominator by the other numerator: 6 × 5",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:x#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:y#1",
+      "given:x#0"
      ]
     }
    ]

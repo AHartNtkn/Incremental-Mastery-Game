@@ -1,0 +1,565 @@
+{
+ "id": "q884e7bc7b2",
+ "family": "expr_compare(left,right)#4",
+ "givens": {
+  "left": 190023,
+  "right": [
+   "+",
+   [
+    "+",
+    [
+     "+",
+     10000,
+     90000
+    ],
+    20
+   ],
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:right#1#1#2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      9
+     ],
+     "reason": "write the second of the numbers, 90,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:right#1#1#1"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the first of the numbers, 10,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 0,
+     "reason": "every digit in the thousands is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": 10,
+     "reason": "add the ten-thousands digits: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ten-thousands and carry 1 to the hundred-thousands",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "copy",
+     "inputs": [
+      "step:s8#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundred-thousands",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8#0",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 100000,
+     "reason": "read the sum off the chart: 100000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s10",
+      "given:right#1#2"
+     ],
+     "result": 100020,
+     "reason": "add the first of the numbers and the second of the numbers: 100000 + 20",
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s11",
+      "given:right#2"
+     ],
+     "result": 100023,
+     "reason": "add the first of the numbers and the second of the numbers: 100020 + 3",
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:left"
+     ],
+     "result": [
+      3,
+      2,
+      0,
+      0,
+      9,
+      1
+     ],
+     "reason": "write one number, 190,023, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:left",
+         "step:s12"
+        ],
+        "out": "step:s21",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 6,
+     "reason": "count the places of one number: 6",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the other number, 100,023, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 6,
+     "reason": "count the places of the other number: 6",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s16"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13#5",
+      "step:s15#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 1 and 1",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13#4",
+      "step:s15#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 9 and 0",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is >",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "op": "test.rel_equal"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:right#1#1#1",
+      "given:right#1#1#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:right#1#1#1",
+      "given:right#1#1#2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_add_many",
+     "parent": 1,
+     "params": [
+      "given:right#1#1#2",
+      "given:right#1#1#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:right#1#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "given:right#1#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "given:right#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "given:right#2"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:left",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "given:left",
+      "step:s12"
+     ]
+    }
+   ]
+  }
+ ]
+}

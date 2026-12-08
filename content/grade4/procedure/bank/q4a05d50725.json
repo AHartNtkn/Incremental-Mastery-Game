@@ -1,0 +1,608 @@
+{
+ "id": "q4a05d50725",
+ "family": "expr_value(expr)",
+ "givens": {
+  "expr": [
+   "×",
+   7,
+   [
+    12,
+    1,
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:expr#2#2"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "a whole is 2/2",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:expr#2#0"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the wholes, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:expr#2#0",
+         "step:s1#0"
+        ],
+        "out": "step:s6",
+        "span": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "the ones digit of the wholes times the ones digit of the parts in one whole: 2 × 2 = 4",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 24,
+     "reason": "add the first of the partial products and the second of the partial products: 20 + 4",
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "given:expr#2#1"
+     ],
+     "result": 25,
+     "reason": "add the parts in the wholes and the extra parts: 24 + 1",
+     "in": [
+      0,
+      7
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:expr#2#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the parts in each, 25, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:expr#1",
+         "step:s7"
+        ],
+        "out": "step:s18",
+        "span": 11
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#1",
+      "given:expr#1"
+     ],
+     "result": 14,
+     "reason": "the tens digit of the parts in each times the ones digit of the number of groups: 2 × 7 = 14",
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#1",
+         "given:expr#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9",
+      "place:1"
+     ],
+     "result": 140,
+     "reason": "2 tens × 7 = 14 tens, which is 140",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#0",
+      "given:expr#1"
+     ],
+     "result": 35,
+     "reason": "the ones digit of the parts in each times the ones digit of the number of groups: 5 × 7 = 35",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#0",
+         "given:expr#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      4,
+      1
+     ],
+     "reason": "write the first of the partial products, 140, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write the second of the partial products, 35, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13#0",
+      "step:s12#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s13#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 4 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 175,
+     "reason": "read the sum off the chart: 175",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9,
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s18",
+      "given:expr#2#2"
+     ],
+     "result": [
+      175,
+      2
+     ],
+     "reason": "175 parts of size 1/2 is 175/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:expr#2#0",
+      "given:expr#2#1",
+      "given:expr#2#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:expr#2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "given:expr#2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s2#1",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "given:expr#2#1"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:expr#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "partial_products",
+     "parent": 8,
+     "params": [
+      "step:s7",
+      "given:expr#1"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s8#1",
+      "given:expr#1"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s8#0",
+      "given:expr#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_many",
+     "parent": 9,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "add_any",
+     "parent": 12,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "column_add_many",
+     "parent": 13,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    }
+   ]
+  }
+ ]
+}

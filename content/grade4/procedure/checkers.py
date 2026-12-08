@@ -235,6 +235,30 @@ def _val(v):
     return _amt(v)
 
 
+def _dv(v):
+    from fractions import Fraction
+    return _amt(v) if isinstance(v, list) or "/" in str(v) else Fraction(str(v))
+
+
+_WORD = {"gt": (">",), "above": (">",), "lt": ("<",), "below": ("<",), "at_least": (">", "="), "at_most": ("<", "=")}
+
+
+def _clue(x, c):
+    return _rel(x, _amt(c[1])) in _WORD[c[0]]
+
+
+def _in_range(g, r):
+    xs = [_amt(x) for x in g["xs"]]
+    if "between" in g:
+        lo, hi = _amt(g["between"][0]), _amt(g["between"][1])
+        want = [x for x in xs if lo < x < hi]
+    else:
+        w = next(k for k in _WORD if k in g)
+        want = [x for x in xs if _rel(x, _amt(g[w])) in _WORD[w]]
+    got = [] if r == "none" else [_amt(x) for x in (r if isinstance(r, list) and r and isinstance(r[0], list) else [r])]
+    return sorted(got) == sorted(want)
+
+
 def _is(f):
     """A checker that holds when the answer's value is f(givens) (an answer of the wrong shape fails)."""
     def check(g, p, r):
@@ -281,6 +305,21 @@ CHECKERS.update({
                                       and all(_equiv_other(g, x) for x in r),
     "count_unit_in": _is(lambda g: _amt(g["x"]) / _amt(g["u"])),
     "whole_times_unit": lambda g, p, r: r == [_parse_frac(g["x"])[0], [1, _parse_frac(g["x"])[1]]],
+    "expr_equal_test": lambda g, p, r: r == (_val(g["left"]) == _val(g["right"])),
+    "expr_relation_lr": lambda g, p, r: r == _rel(_val(g["left"]), _val(g["right"])),
+    "expr_relation_ab": lambda g, p, r: r == _rel(_val(g["a"]), _val(g["b"])),
+    "expr_value": lambda g, p, r: _is(lambda g: _val(g["expr"]))(g, p, r) or (
+        isinstance(r, list) and len(r) == 2 and all(isinstance(x, int) for x in r) and _val(g["expr"]) == r[0] + _amt([r[1], _val(g["expr"][2])])),
+    "x_vs_b": lambda g, p, r: r == _rel(_val(g["x"]), _val(g["b"])),
+    "frac_greatest": lambda g, p, r: _amt(r) == max(_amt(x) for x in g["xs"]),
+    "frac_ascending_xs": lambda g, p, r: [_amt(x) for x in r] == sorted(_amt(x) for x in g["xs"]),
+    "frac_in_range": lambda g, p, r: _in_range(g, r),
+    "frac_meeting_clues": lambda g, p, r: _amt(r) in [_amt(x) for x in g["xs"] if all(_clue(_amt(x), c) for c in g["clues"])],
+    "dec_xy_relation": lambda g, p, r: r == _rel(_dv(g["x"]), _dv(g["y"])),
+    "dec_equal_test": lambda g, p, r: r == (_dv(g["x"]) == _dv(g["y"])),
+    "dec_extreme": lambda g, p, r: _dv(r) == (max if g["which"] == "greatest" else min)(_dv(x) for x in g["xs"]),
+    "dec_ordered": lambda g, p, r: [_dv(x) for x in r] == sorted((_dv(x) for x in g["xs"]),
+                                                                 reverse="greatest" in (g.get("order") or g.get("direction"))),
     "rounded_u": lambda g, p, r: r == _round(g["n"], g["u"]),
     "prime_or_composite": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
     "frac_xy_relation": lambda g, p, r: r == _rel(_fr(g["x"]), _fr(g["y"])),

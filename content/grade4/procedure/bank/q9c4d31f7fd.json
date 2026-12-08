@@ -1,0 +1,77 @@
+{
+ "id": "q9c4d31f7fd",
+ "family": "expr_value(expr)",
+ "givens": {
+  "expr": [
+   "×",
+   2,
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:expr#1",
+      "given:expr#2#0"
+     ],
+     "result": 6,
+     "reason": "multiply the number of groups by the parts in each: 2 × 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:expr#1",
+         "given:expr#2#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:expr#2#1"
+     ],
+     "result": [
+      6,
+      2
+     ],
+     "reason": "6 parts of size 1/2 is 6/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:expr#1",
+      "given:expr#2#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

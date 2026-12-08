@@ -150,6 +150,10 @@ def _fits(cards, prefix, lo, hi):
 
 
 
+_REL_WORDS = {"gt": (">",), "above": (">",), "greater": (">",), "lt": ("<",), "below": ("<",), "less": ("<",),
+              "at_least": (">", "="), "at_most": ("<", "="), "equal": ("=",)}
+
+
 def _decision(fn, picks, arity, bounds=None):
     d = dict(role="choose", arity=arity, run=fn, picks=picks)
     if bounds:
@@ -489,6 +493,15 @@ PRODUCTIONS = {
     # wholes and a fraction written as one mixed number (inputs: the wholes, the fraction)
     "mix.write": dict(role="execute", arity=2, run=lambda v: [v[0], v[1][0], v[1][1]],
                       in_bounds=lambda v: _int(v[0]) and v[0] >= 1 and isinstance(v[1], list) and len(v[1]) == 2 and 0 < v[1][0] < v[1][1]),
+    # which of several is greatest (or least), from the comparisons that found it (inputs: the one kept, then the
+    # comparisons): it is the one kept
+    "sel.extreme": dict(role="infer", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2),
+    # the relation read the other way round (input: a relation): a > b is b < a
+    "rel.flip": dict(role="infer", arity=1, run=lambda v: {"<": ">", ">": "<", "=": "="}[v[0]], in_bounds=lambda v: v[0] in ("<", ">", "=")),
+    # whether a relation is the one a clue or range asks for (inputs: the relation found, the word naming what is
+    # asked: greater, less, at least, at most)
+    "test.rel_matches": dict(role="infer", arity=2, run=lambda v: v[0] in _REL_WORDS[v[1]],
+                             in_bounds=lambda v: v[0] in ("<", ">", "=") and v[1] in _REL_WORDS),
     # whether a relation found is equality (input: the relation)
     "test.rel_equal": dict(role="infer", arity=1, run=lambda v: v[0] == "=", in_bounds=lambda v: v[0] in ("<", ">", "=")),
     # a scale chosen to make an equal fraction: any whole number above 1 works (input: the fraction's denominator);
@@ -738,7 +751,7 @@ PRODUCTIONS = {
 
     # ---- decimals
     "dec.read": dict(role="execute", arity=1, run=lambda v: _dec_read(v[0]),
-                     in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2 and _dec_read(v[0])[0] <= 999),
+                     in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2 and _dec_read(v[0])[0] <= 99_999),
     # a decimal counted in tenths or hundredths: 1 is 10 tenths, 0.1 is 10 hundredths (inputs: the decimal, 10 or 100)
     "dec.in_units": dict(role="execute", arity=2, run=lambda v: _dec_units(v[0], v[1]),
                          in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_read(v[0])[1] != v[1] and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),

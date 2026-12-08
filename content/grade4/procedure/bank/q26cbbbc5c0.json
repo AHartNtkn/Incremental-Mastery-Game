@@ -389,312 +389,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s5",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 5 is a multiple of the other: use 3 × 5",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "frac.decide_num_same"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": 15,
-     "reason": "multiply the numerator by the other numerator: 3 × 5",
-     "after": [
-      "step:s1"
-     ],
-     "in": [
-      0,
-      1
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#0",
-         "given:y#0"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:x#1",
-      "given:y#0"
-     ],
-     "result": 30,
-     "reason": "multiply the denominator by the other numerator: 6 × 5",
-     "in": [
-      0,
-      2
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#1",
-         "given:y#0"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:y#1",
-      "given:x#0"
-     ],
-     "result": 24,
-     "reason": "multiply the denominator by the other numerator: 8 × 3",
-     "in": [
-      0,
-      3
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n0",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:y#1",
-         "given:x#0"
-        ],
-        "out": "step:s4",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s2",
-      "step:s3",
-      "step:s2",
-      "step:s4"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: thirtieths are smaller than twenty-fourths, so 15/30 is less than 15/24",
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n,c_d,c_n",
-       "op": "frac.via_numerators"
-      }
-     ],
-     "in": [
-      0
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#0",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#1",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 3,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:y#1",
-      "given:x#0"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole",
-   "answer": "step:s4",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:x#1",
-      "given:x#0"
-     ],
-     "result": 3,
-     "reason": "take the first fraction's parts from the parts in a whole: 6 − 3",
-     "in": [
-      0,
-      1
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "given:x#1",
-         "given:x#0"
-        ],
-        "out": "step:s1",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:y#1",
-      "given:y#0"
-     ],
-     "result": 3,
-     "reason": "take the second fraction's parts from the parts in a whole: 8 − 5",
-     "in": [
-      0,
-      2
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "given:y#1",
-         "given:y#0"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s1",
-      "given:x#1",
-      "step:s2",
-      "given:y#1"
-     ],
-     "result": ">",
-     "reason": "each is 3 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger",
-     "aux": [
-      {
-       "key": "frac_compare:a_d,c_d,g1,g2",
-       "op": "frac.via_numerators"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": "<",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction",
-     "in": [
-      0
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "sub_any",
-     "parent": 0,
-     "params": [
-      "given:x#1",
-      "given:x#0"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "sub_any",
-     "parent": 0,
-     "params": [
-      "given:y#1",
-      "given:y#0"
-     ]
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s10",
    "steps": [
@@ -965,6 +659,312 @@
      "params": [
       "step:s4",
       "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:x#1",
+      "given:x#0"
+     ],
+     "result": 3,
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 3",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:y#1",
+      "given:y#0"
+     ],
+     "result": 3,
+     "reason": "take the second fraction's parts from the parts in a whole: 8 − 5",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s1",
+      "given:x#1",
+      "step:s2",
+      "given:y#1"
+     ],
+     "result": ">",
+     "reason": "each is 3 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_d,g1,g2",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:y#1",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 3 nor 5 is a multiple of the other: use 3 × 5",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": 15,
+     "reason": "multiply the numerator by the other numerator: 3 × 5",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "given:y#0"
+     ],
+     "result": 30,
+     "reason": "multiply the denominator by the other numerator: 6 × 5",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:y#1",
+      "given:x#0"
+     ],
+     "result": 24,
+     "reason": "multiply the denominator by the other numerator: 8 × 3",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:x#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: thirtieths are smaller than twenty-fourths, so 15/30 is less than 15/24",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:y#1",
+      "given:x#0"
      ]
     }
    ]

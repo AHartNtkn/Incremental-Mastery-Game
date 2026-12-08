@@ -1,0 +1,378 @@
+{
+ "id": "q0410c34703",
+ "family": "frac_vs_benchmark(b,x)",
+ "givens": {
+  "x": [
+   "×",
+   [
+    1,
+    2
+   ],
+   5
+  ],
+  "b": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:x#2",
+      "given:x#1#0"
+     ],
+     "result": 5,
+     "reason": "5 × 1 is 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#2",
+         "given:x#1#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:x#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "5 parts of size 1/2 is 5/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "a whole is 2/2",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in halves of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in halves: compare how many, 5 and 2",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 5 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#2",
+      "given:x#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s3#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "common_scale",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s3#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s3#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:x#2",
+      "given:x#1#0"
+     ],
+     "result": 5,
+     "reason": "5 × 1 is 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#2",
+         "given:x#1#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:x#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "5 parts of size 1/2 is 5/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "a whole is 2/2",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 5 parts against the 2 parts of the whole, so it is more than 1",
+     "in": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s2#1"
+     ],
+     "result": "=",
+     "reason": "the second fraction against one whole: 2 parts against the 2 parts of the whole, so it is exactly 1",
+     "in": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#2",
+      "given:x#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s3#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "against_one",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "against_one",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s2#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "step:s2#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

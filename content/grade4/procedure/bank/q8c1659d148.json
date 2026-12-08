@@ -1,0 +1,123 @@
+{
+ "id": "q8c1659d148",
+ "family": "dec_equal_test(x,y)#1",
+ "givens": {
+  "x": [
+   2,
+   10
+  ],
+  "y": "0.2"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      2,
+      10
+     ],
+     "reason": "0.2: 2 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "step:s1#1"
+     ],
+     "result": "already the same",
+     "reason": "both are counted in tenths: compare the counts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:x#0",
+      "step:s1#0"
+     ],
+     "result": "=",
+     "reason": "same-size parts, so compare how many: 2 and 2",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s3",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "op": "frac.cmp_like"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "equal only if the relation is =: it is"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

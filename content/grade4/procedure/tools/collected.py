@@ -17,7 +17,7 @@ import catalog
 from catalog import items, frac_rel  # noqa: F401
 from teacher import (Ref, Trace, ans, column_add, column_sub, multiply, divide, quotient, round_to, expanded, combine,
                      factor_pairs, frac_compare, add_many, add_any, sub_any, of_parts, whole_as, to_improper, make_wholes,
-                     mix_method, MIX_METHODS, divides, mixed_answer, unit_counts, parts_name, P)
+                     mix_method, MIX_METHODS, divides, compare, insert_all, read_dec, cmp_like, mixed_answer, unit_counts, parts_name, P)
 
 FORMS = {}
 
@@ -181,7 +181,19 @@ def same_size(t, xs):
     if len(ds) <= 1:
         return xs
     D = max(ds)
-    assert all(D % d == 0 for d in ds), f"denominators {ds}: none is a multiple of all the others"
+    if not all(D % d == 0 for d in ds):
+        # neither denominator a multiple of the other: both amounts in the product of the denominators
+        assert len(ds) == 2, f"denominators {ds}"
+        xd, yd = [next(x.d for x in xs if x.d is not None and x.d.value == d) for d in sorted(ds)]
+        P_ = multiply(t, xd, yd, "one denominator", "the other")
+        out = []
+        for x in xs:
+            if x.d is None:
+                out.append(x)
+                continue
+            other = yd if x.d.value == xd.value else xd
+            out.append(Amt(x.w, multiply(t, x.n, other, "the numerator", "the other denominator"), P_))
+        return out
     big = next(x.d for x in xs if x.d is not None and x.d.value == D)
     out, scale = [], {}
     for x in xs:
@@ -523,3 +535,219 @@ def _count_unit_in(t):
 def _as_whole_times_unit(t):
     x = t.g("x")
     return ans(t, [t.step("frac.as_unit_times", [x[0], x[1]], f"{x.value[0]}/{x.value[1]} is {x.value[0]} parts of size 1/{x.value[1]}: {x.value[0]} × 1/{x.value[1]}")])
+
+
+# ---------------------------------------------------------------- comparing
+def same_size_pair(t, x, y):
+    """Two amounts with fractions, in one size of part: as same_size, and where neither denominator is a multiple
+    of the other, both in the product of the denominators."""
+    if x.d is not None and y.d is not None and x.d.value != y.d.value and x.d.value % y.d.value and y.d.value % x.d.value:
+        D = multiply(t, x.d, y.d, "one denominator", "the other")
+        nx = multiply(t, x.n, y.d, "the numerator", "the other denominator")
+        ny = multiply(t, y.n, x.d, "the numerator", "the other denominator")
+        return Amt(x.w, nx, D), Amt(y.w, ny, D)
+    return tuple(same_size(t, [x, y]))
+
+
+def compare_amounts(t, a, b):
+    """The relation between two amounts (whole numbers, fractions, mixed numbers): whole numbers by their places;
+    a fraction against a fraction by the fraction methods; a whole or mixed number turned into parts of the
+    other's size first."""
+    x, y = Amt.of(a), Amt.of(b)
+    if x.d is None and y.d is None:
+        return compare(t, x.w, y.w, f"compare {x.w.value:,} and {y.w.value:,}")
+    if x.w is None and y.w is None:
+        return frac_compare(t, x.n, x.d, y.n, y.d)
+    d = x.d or y.d
+    xn = as_parts(t, x, x.d or d)
+    yn = as_parts(t, y, y.d or d)
+    return frac_compare(t, xn, x.d or d, yn, y.d or d)
+
+
+def rel_answer(t, rel):
+    return ans(t, [rel])
+
+
+@form("expr_compare", "expr_equal_test", exprs("left", "right"))
+def _expr_compare(t):
+    rel = compare_amounts(t, evaluate(t, t.g("left")), evaluate(t, t.g("right")))
+    return ans(t, [t.step("test.rel_equal", [rel], "equal only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}"))])
+
+
+@form("expr_greater", "expr_relation_lr", exprs("left", "right"))
+def _expr_greater(t):
+    return ans(t, [compare_amounts(t, evaluate(t, t.g("left")), evaluate(t, t.g("right")))])
+
+
+@form("frac_expr_greater", "expr_relation_ab", exprs("a", "b"))
+def _frac_expr_greater(t):
+    return ans(t, [compare_amounts(t, evaluate(t, t.g("a")), evaluate(t, t.g("b")))])
+
+
+@form("expr_value", "expr_value", exprs("expr"))
+def _expr_value(t):
+    e = t.g("expr")
+    if is_expr(e.value) and e.value[0] == "÷":
+        a, b = evaluate(t, e[1]), evaluate(t, e[2])
+        if isinstance(a.value, int) and isinstance(b.value, int) and a.value % b.value:
+            q, r = divide(t, a, b)
+            return ans(t, [q, r], f"{a.value:,} ÷ {b.value} is {q.value:,} with {r.value} left over")
+        return ans(t, [quotient(t, a, b)])
+    return ans(t, [evaluate(t, e)])
+
+
+@form("frac_vs_benchmark", "x_vs_b", exprs("x", "b"))
+def _frac_vs_benchmark(t):
+    return ans(t, [compare_amounts(t, evaluate(t, t.g("x")), t.g("b"))])
+
+
+def greatest(t, xs, cmp, say):
+    """The greatest of several: keep the first, compare each next with the one kept, keep the greater."""
+    best, seen = xs[0], []
+    for x in xs[1:]:
+        rel = cmp(x, best)
+        seen.append(rel)
+        if rel.value == ">":
+            best = x
+    return t.step("sel.extreme", [best, *seen], f"the one kept after every comparison, {say(best)}, is the greatest")
+
+
+def least(t, xs, cmp, say):
+    best, seen = xs[0], []
+    for x in xs[1:]:
+        rel = cmp(x, best)
+        seen.append(rel)
+        if rel.value == "<":
+            best = x
+    return t.step("sel.extreme", [best, *seen], f"the one kept after every comparison, {say(best)}, is the least")
+
+
+def fsay(r):
+    v = r.value
+    return f"{v[0]}/{v[1]}" if isinstance(v, list) and len(v) == 2 else str(v)
+
+
+@form("frac_greatest", "frac_greatest", amounts(lists=("xs",)))
+def _frac_greatest(t):
+    return ans(t, [greatest(t, items(t, "xs"), lambda a, b: compare_amounts(t, a, b), fsay)])
+
+
+@form("frac_order", "frac_ascending_xs", amounts(lists=("xs",)))
+def _frac_order(t):
+    placed = insert_all(t, items(t, "xs"), lambda a, b: compare_amounts(t, a, b), fsay)
+    return ans(t, placed, "least to greatest")
+
+
+@form("frac_among_range", "frac_in_range", amounts("below", "above", "at_least", "at_most", lists=("xs", "between")))
+def _frac_among_range(t):
+    word = next(k for k in ("below", "above", "at_least", "at_most", "between") if k in t.givens)
+    keep = []
+    for x in items(t, "xs"):
+        if word == "between":
+            lo, hi = t.g("between")[0], t.g("between")[1]
+            r1 = compare_amounts(t, x, lo)
+            if r1.value != ">":
+                continue
+            r2 = compare_amounts(t, x, hi)
+            if r2.value == "<":
+                keep.append(x)
+            continue
+        rel = compare_amounts(t, x, t.g(word))
+        ok = t.step("test.rel_matches", [rel, Ref(f"place:{word}", word)], f"{fsay(x)} is {rel.value} the bound: {word.replace('_', ' ')}?")
+        if ok.value:
+            keep.append(x)
+    return ans(t, keep or [Ref("place:none", "none")], "the fractions in the range")
+
+
+@form("frac_meeting_clues", "frac_meeting_clues", lambda g: {"xs": [amount(x) for x in g["xs"]], "clues": [[w, amount(v)] for w, v in g["clues"]]})
+def _frac_meeting_clues(t):
+    for x in items(t, "xs"):
+        good = True
+        for i in range(len(t.givens["clues"])):
+            c = t.g("clues")[i]
+            rel = compare_amounts(t, x, c[1])
+            ok = t.step("test.rel_matches", [rel, c[0]], f"{fsay(x)} {rel.value} {fsay(c[1])}: does it meet the clue?")
+            if not ok.value:
+                good = False
+                break
+        if good:
+            return ans(t, [x], "it meets every clue")
+    raise ValueError("no fraction meets every clue")
+
+
+# ---------------------------------------------------------------- decimals
+def dec_count(t, x, hund=None):
+    """A decimal as a count of tenths or hundredths (dec.read); a fraction in tenths or hundredths as it stands."""
+    if isinstance(x.value, list):
+        return x[0], x[1]
+    return read_dec(t, x)
+
+
+def dec_pair(t, a, b):
+    """Two decimals (or fractions in tenths or hundredths) as counts of one size of part."""
+    an, ad = dec_count(t, a)
+    bn, bd = dec_count(t, b)
+    opts = (["already the same", "scale one fraction", "use the product of the denominators"],
+            "whether the denominators are equal, one is a multiple of the other, or neither")
+    if ad.value == bd.value:
+        t.step("frac.decide_same", [ad, bd], f"both are counted in {parts_name(ad.value)}: compare the counts", opts)
+        return an, bn, ad
+    t.step("frac.decide_same", [ad, bd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
+    if ad.value == 10:
+        return catalog.tenths_as_hundredths(t, an, ad, bd), bn, bd
+    return an, catalog.tenths_as_hundredths(t, bn, bd, ad), ad
+
+
+def dec_rel(t, a, b):
+    an, bn, D = dec_pair(t, a, b)
+    return cmp_like(t, an, D, bn, D, f"same-size parts, so compare how many: {an.value} and {bn.value}")
+
+
+def dval(v):
+    """A decimal or fraction as written, for the givens: a fraction "n/d" is [n, d], a decimal stays as written."""
+    return frac(v) if "/" in str(v) else str(v)
+
+
+@form("dec_compare", "dec_xy_relation")
+def _dec_compare(t):
+    return ans(t, [dec_rel(t, t.g("x"), t.g("y"))])
+
+
+@form("dec_equal_test", "dec_equal_test", lambda g: {k: dval(v) for k, v in g.items()})
+def _dec_equal_test(t):
+    rel = dec_rel(t, t.g("x"), t.g("y"))
+    return ans(t, [t.step("test.rel_equal", [rel], "equal only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}"))])
+
+
+def dec_counts(t, xs):
+    """Several decimals as counts of one size of part: hundredths if any has hundredths."""
+    cs = [read_dec(t, x) for x in xs]
+    hund = next((d for n, d in cs if d.value == 100), None)
+    out = []
+    for n, d in cs:
+        out.append(catalog.tenths_as_hundredths(t, n, d, hund) if hund is not None and d.value == 10 else n)
+    return out, hund or cs[0][1]
+
+
+@form("greatest_least", "dec_extreme")
+def _greatest_least(t):
+    xs = items(t, "xs")
+    ns, D = dec_counts(t, xs)
+    by = {n.ref: x for n, x in zip(ns, xs)}
+    pick = greatest if t.givens["which"] == "greatest" else least
+    r = pick(t, ns, lambda a, b: compare(t, a, b, f"{a.value} against {b.value} {parts_name(D.value)}"), lambda a: f"{a.value} {parts_name(D.value)}")
+    return ans(t, [by[t.steps[-1]["inputs"][0]]], f"that is {by[t.steps[-1]['inputs'][0]].value}")
+
+
+@form("dec_order", "dec_ordered")
+def _dec_order(t):
+    xs = items(t, "xs")
+    ns, D = dec_counts(t, xs)
+    by = {n.ref: x for n, x in zip(ns, xs)}
+    placed = insert_all(t, ns, lambda a, b: compare(t, a, b, f"{a.value} against {b.value} {parts_name(D.value)}"),
+                        lambda a: f"{a.value} {parts_name(D.value)}")
+    word = t.givens.get("order") or t.givens.get("direction")
+    out = [by[p.ref] for p in placed]
+    if "greatest first" in word or word.startswith("greatest"):
+        out = out[::-1]
+    return ans(t, out, word)

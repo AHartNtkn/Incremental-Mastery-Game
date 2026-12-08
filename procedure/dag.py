@@ -103,7 +103,7 @@ def mapping(fams, items, P):
             continue
         form = form_of(fams[q["family"]])
         for tr in q["traces"]:
-            own = [s for s in tr["steps"] if s["rule"] not in base]
+            own = [s for s in tr["steps"] if s["rule"] not in base and not s.get("base")]
             if not own:
                 continue
             tops = {(s.get("in") or [None])[0] for s in own}
@@ -121,9 +121,12 @@ def pick(forms, size):
     return sorted(forms, key=lambda f: (-size.get(f, 0), f))[0]
 
 
-def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, quirk):
+def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, quirk, canon=None):
     """The skill a region of a trace is a solution of: (form, the skills its steps use). `steps` are the
-    region's steps, c the call it is (None: the whole problem). Registers what each skill's solutions hold."""
+    region's steps, c the call it is (None: the whole problem). Registers what each skill's solutions hold.
+    `canon` maps a form solved more than one way to the one skill a step that uses it as a whole uses: the choice
+    between its ways where that is a skill, otherwise its most used way (P "The graph")."""
+    canon = canon or {}
     used, own, kids = set(), [], {}
     for s in steps:
         chain = tree.inner(s, c)
@@ -132,7 +135,7 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
         if d is not None:
             kids.setdefault(d, []).append(s)
             continue
-        if s["rule"] in base or s["rule"] in quirk:
+        if s["rule"] in base or s.get("base") or s["rule"] in quirk:
             continue
         g = by_rule.get(s["rule"])
         if g and form not in g:
@@ -145,7 +148,8 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
             own.append(s)
     for d, ss in kids.items():
         gf = pick(by_call[tree.calls[d]["name"]], size)
-        used.add(skill_of(gf, ss, tree, d, by_call, by_rule, base, reg, where, size, quirk))
+        ck = skill_of(gf, ss, tree, d, by_call, by_rule, base, reg, where, size, quirk, canon)
+        used.add(canon.get(gf, ck))
     k = (form, frozenset(used))
     reg[k]["own"] += len(own)
     reg[k]["rules"].update(s["rule"] for s in own)
@@ -176,28 +180,71 @@ def build(fams, items, P, subject="?"):
         if outside(q):
             for tr in q["traces"]:
                 for s in tr["steps"]:
-                    seen[s["rule"]].add(i)
+                    if not s.get("base"):
+                        seen[s["rule"]].add(i)
     quirk = {r for r, qs in seen.items() if len(qs) == 1 and r not in by_rule and r not in base}
-    reg = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
-    ways = collections.defaultdict(dict)        # form -> {problem: set of skill keys, one per way}
-    for i, q in sorted(items.items()):
-        if not outside(q):
-            continue
-        form = form_of(fams[q["family"]])
-        keys = set()
-        for tr in q["traces"]:
-            keys.add(skill_of(form, tr["steps"], Tree(tr), None, by_call, by_rule, base, reg, i, size, quirk))
-        ways[form][i] = keys
+    def solve_pass(canon):
+        reg = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
+        ways = collections.defaultdict(dict)        # form -> {problem: set of skill keys, one per way}
+        for i, q in sorted(items.items()):
+            if not outside(q):
+                continue
+            form = form_of(fams[q["family"]])
+            ways[form][i] = {skill_of(form, tr["steps"], Tree(tr), None, by_call, by_rule, base, reg, i, size, quirk, canon)
+                             for tr in q["traces"]}
+        return reg, ways
+
+    def resolver(practice):
+        def resolve(k, seen=()):
+            if k not in practice:
+                return {k}
+            if k in seen:
+                return set()
+            return set().union(*[resolve(u, seen + (k,)) for u in k[1]]) if k[1] else set()
+        return resolve
+
+    def choice_forms(ways, resolve):
+        """Forms where choosing between ways is a skill: one problem solved with different sets of skills, and
+        another problem of the form solved with just one of them (P "The graph")."""
+        out = {}
+        for form, per in ways.items():
+            sets = {i: {frozenset(resolve(k)) for k in ks} for i, ks in per.items()}
+            multi = [ss for ss in sets.values() if len(ss) > 1]
+            if not multi:
+                continue
+            options = set().union(*multi)
+            if any(len(ss) == 1 and ss <= options for ss in sets.values()):
+                out[form] = options
+        return out
+
+    # a step that uses a form solved more than one way uses the choice between them where that is a skill, and
+    # otherwise its way used most; worked out again until it settles, since a form's ways depend on what its
+    # steps use
+    canon = {}
+    for _ in range(10):
+        reg, ways = solve_pass(canon)
+        practice = {k for k, r in reg.items() if r["own"] == 0}
+        resolve = resolver(practice)
+        chosen = choice_forms(ways, resolve)
+        nxt = {}
+        for form in {k[0] for k in reg if k[0] not in (None,)}:
+            keys = [k for k in reg if k[0] == form and k not in practice]
+            if form in chosen:
+                nxt[form] = ("choose", form)
+            elif len(keys) > 1:
+                nxt[form] = sorted(keys, key=lambda k: (-len(reg[k]["where"]), sorted(map(str, k[1]))))[0]
+        if nxt == canon:
+            break
+        canon = nxt
+    else:
+        raise DagError(["the ways of solving some forms do not settle: a call's skill depends on its caller's"])
 
     # a form whose solution has no step of its own is practice of the skills it uses
     practice = {k for k, r in reg.items() if r["own"] == 0}
+    _resolve = resolver(practice)
 
     def resolve(k, seen=()):
-        if k not in practice:
-            return {k}
-        if k in seen:
-            return set()
-        return set().union(*[resolve(u, seen + (k,)) for u in k[1]]) if k[1] else set()
+        return {k} if k[0] == "choose" else _resolve(k, seen)
     skills = sorted((k for k in reg if k not in practice), key=lambda k: (k[0], sorted(map(str, k[1]))))
 
     # names: what a skill takes in and produces (P "The graph"), never a family's id or wording, which describe
@@ -220,26 +267,19 @@ def build(fams, items, P, subject="?"):
         for n, k in enumerate(ks):
             ids[k] = stem(form) if len(ks) == 1 else f"{stem(form)}#{n + 1}"
 
-    pred = {}
+    # choosing between ways
+    choices = {}
+    for form, options in choice_forms(ways, resolve).items():
+        cid = f"choose:{stem(form)}"
+        ids[("choose", form)] = cid
+        choices[cid] = {ids[o] for opt in options for o in opt if o in ids}
+    pred = {cid: set(v) for cid, v in choices.items()}
     for k in skills:
         p = set()
         for u in k[1]:
             p |= resolve(u)
         p.discard(k)
         pred[ids[k]] = {ids[u] for u in p}
-
-    # choosing between ways
-    choices = {}
-    for form, per in ways.items():
-        multi = [ks for ks in per.values() if len({frozenset(resolve(k)) for k in ks}) > 1]
-        if not multi:
-            continue
-        options = set().union(*multi)
-        single = [ks for ks in per.values() if len(ks) == 1]
-        if any(ks <= options for ks in single):
-            cid = f"choose:{stem(form)}"
-            choices[cid] = {ids[o] for k in options for o in resolve(k)}
-            pred[cid] = set(choices[cid])
 
     try:
         topo = list(graphlib.TopologicalSorter({v: sorted(p) for v, p in pred.items()}).static_order())

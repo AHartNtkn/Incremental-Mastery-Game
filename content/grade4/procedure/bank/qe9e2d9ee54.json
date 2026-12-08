@@ -1,0 +1,3803 @@
+{
+ "id": "qe9e2d9ee54",
+ "family": "dec_order(order,xs)",
+ "givens": {
+  "xs": [
+   "1.08",
+   "0.08",
+   "0.80",
+   "0.9",
+   "0.45",
+   "0.54"
+  ],
+  "order": "least first"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s77",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      108,
+      100
+     ],
+     "reason": "1.08: 108 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      8,
+      100
+     ],
+     "reason": "0.08: 8 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      80,
+      100
+     ],
+     "reason": "0.80: 80 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      9,
+      10
+     ],
+     "reason": "0.9: 9 tenths"
+    },
+    {
+     "id": "s5",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      45,
+      100
+     ],
+     "reason": "0.45: 45 hundredths"
+    },
+    {
+     "id": "s6",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#5"
+     ],
+     "result": [
+      54,
+      100
+     ],
+     "reason": "0.54: 54 hundredths"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.units_in",
+     "inputs": [
+      "step:s1#1",
+      "step:s4#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s4#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s4#0",
+      "step:s7"
+     ],
+     "result": 90,
+     "reason": "9 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      8,
+      0,
+      1
+     ],
+     "reason": "write the other number, 108, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "1 place and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "go lower",
+     "reason": "8 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0",
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "place 8 hundredths at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "go lower",
+     "reason": "80 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "place it here",
+     "reason": "80 hundredths is greater than 8 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s3#0",
+      "step:s2#0",
+      "step:s1#0",
+      "step:s19",
+      "step:s22"
+     ],
+     "result": 1,
+     "reason": "place 80 hundredths just after 8 hundredths: gap 1 of the row from its start",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write one number, 90, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "go lower",
+     "reason": "90 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27",
+      "step:s18"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26#1",
+      "step:s17#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 9 and 8",
+     "after": [
+      "step:s32"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "place it here",
+     "reason": "90 hundredths is greater than 80 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s8",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s1#0",
+      "step:s28",
+      "step:s33"
+     ],
+     "result": 2,
+     "reason": "place 90 hundredths just after 80 hundredths: gap 2 of the row from its start",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write one number, 45, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s40"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s27"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s41"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#1",
+      "step:s26#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 9",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 90 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s18"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#1",
+      "step:s17#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 8",
+     "after": [
+      "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 80 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s50"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "after": [
+      "step:s51"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "place it here",
+     "reason": "45 hundredths is greater than 8 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s53"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s5#0",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s8",
+      "step:s1#0",
+      "step:s39",
+      "step:s44",
+      "step:s49",
+      "step:s52"
+     ],
+     "result": 1,
+     "reason": "place 45 hundredths just after 8 hundredths: gap 1 of the row from its start",
+     "after": [
+      "step:s54"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "write one number, 54, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s57",
+      "step:s12"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s59",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s59"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s57",
+      "step:s27"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s60"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56#1",
+      "step:s26#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 9",
+     "after": [
+      "step:s62"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s65",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 90 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s64"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s66",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s57",
+      "step:s18"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s65"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s67",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s66"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s68",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56#1",
+      "step:s17#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 8",
+     "after": [
+      "step:s67"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s69",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s70",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 80 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s71",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s57",
+      "step:s38"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s70"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      27,
+      28
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s71"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      27,
+      28
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56#1",
+      "step:s37#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 5 and 4",
+     "after": [
+      "step:s72"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      27,
+      28
+     ]
+    },
+    {
+     "id": "s74",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      27,
+      28
+     ]
+    },
+    {
+     "id": "s75",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": "place it here",
+     "reason": "54 hundredths is greater than 45 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s74"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s76",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s6#0",
+      "step:s2#0",
+      "step:s5#0",
+      "step:s3#0",
+      "step:s8",
+      "step:s1#0",
+      "step:s58",
+      "step:s63",
+      "step:s68",
+      "step:s73"
+     ],
+     "result": 2,
+     "reason": "place 54 hundredths just after 45 hundredths: gap 2 of the row from its start",
+     "after": [
+      "step:s75"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s77",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#1",
+      "given:xs#4",
+      "given:xs#5",
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#0"
+     ],
+     "result": [
+      "0.08",
+      "0.45",
+      "0.54",
+      "0.80",
+      "0.9",
+      "1.08"
+     ],
+     "reason": "least first",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ],
+     "after": [
+      "step:s16",
+      "step:s25",
+      "step:s36",
+      "step:s55",
+      "step:s76"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "step:s4#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s9",
+      "step:s5#0",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s9",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s9",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s5#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s6#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 22,
+     "name": "compare_big",
+     "parent": 21,
+     "params": [
+      "step:s6#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 23,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s6#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 24,
+     "name": "compare_big",
+     "parent": 23,
+     "params": [
+      "step:s6#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 25,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s6#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 26,
+     "name": "compare_big",
+     "parent": 25,
+     "params": [
+      "step:s6#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 27,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s6#0",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 28,
+     "name": "compare_big",
+     "parent": 27,
+     "params": [
+      "step:s6#0",
+      "step:s5#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: 9 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s76",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      108,
+      100
+     ],
+     "reason": "1.08: 108 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      8,
+      100
+     ],
+     "reason": "0.08: 8 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      80,
+      100
+     ],
+     "reason": "0.80: 80 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      9,
+      10
+     ],
+     "reason": "0.9: 9 tenths"
+    },
+    {
+     "id": "s5",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      45,
+      100
+     ],
+     "reason": "0.45: 45 hundredths"
+    },
+    {
+     "id": "s6",
+     "rule": "dec.read",
+     "inputs": [
+      "given:xs#5"
+     ],
+     "result": [
+      54,
+      100
+     ],
+     "reason": "0.54: 54 hundredths"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 90,
+     "reason": "each tenth is ten hundredths: 9 tenths = 90 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one number, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      8,
+      0,
+      1
+     ],
+     "reason": "write the other number, 108, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "1 place and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "go lower",
+     "reason": "8 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0",
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "place 8 hundredths at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one number, 80, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "go lower",
+     "reason": "80 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "place it here",
+     "reason": "80 hundredths is greater than 8 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s3#0",
+      "step:s2#0",
+      "step:s1#0",
+      "step:s18",
+      "step:s21"
+     ],
+     "result": 1,
+     "reason": "place 80 hundredths just after 8 hundredths: gap 1 of the row from its start",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write one number, 90, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "go lower",
+     "reason": "90 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26",
+      "step:s17"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s25#1",
+      "step:s16#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 9 and 8",
+     "after": [
+      "step:s31"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "place it here",
+     "reason": "90 hundredths is greater than 80 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s7",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s1#0",
+      "step:s27",
+      "step:s32"
+     ],
+     "result": 2,
+     "reason": "place 90 hundredths just after 80 hundredths: gap 2 of the row from its start",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write one number, 45, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s39"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s40"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s36#1",
+      "step:s25#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 9",
+     "after": [
+      "step:s42"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 90 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s44"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37",
+      "step:s17"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s36#1",
+      "step:s16#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 8",
+     "after": [
+      "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "go lower",
+     "reason": "45 hundredths is less than 80 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s49"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "after": [
+      "step:s50"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "place it here",
+     "reason": "45 hundredths is greater than 8 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s52"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s5#0",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s7",
+      "step:s1#0",
+      "step:s38",
+      "step:s43",
+      "step:s48",
+      "step:s51"
+     ],
+     "result": 1,
+     "reason": "place 45 hundredths just after 8 hundredths: gap 1 of the row from its start",
+     "after": [
+      "step:s53"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "write one number, 54, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s59",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 108 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s58"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s59"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s55#1",
+      "step:s25#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 9",
+     "after": [
+      "step:s61"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 90 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s63"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s65",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56",
+      "step:s17"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s64"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s66",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s67",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s55#1",
+      "step:s16#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 5 and 8",
+     "after": [
+      "step:s66"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s68",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s69",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s67"
+     ],
+     "result": "go lower",
+     "reason": "54 hundredths is less than 80 hundredths: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s68"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s70",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56",
+      "step:s37"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "after": [
+      "step:s69"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s71",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s70"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s55#1",
+      "step:s36#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 5 and 4",
+     "after": [
+      "step:s71"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s72"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      25,
+      26
+     ]
+    },
+    {
+     "id": "s74",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s72"
+     ],
+     "result": "place it here",
+     "reason": "54 hundredths is greater than 45 hundredths: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s73"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s75",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s6#0",
+      "step:s2#0",
+      "step:s5#0",
+      "step:s3#0",
+      "step:s7",
+      "step:s1#0",
+      "step:s57",
+      "step:s62",
+      "step:s67",
+      "step:s72"
+     ],
+     "result": 2,
+     "reason": "place 54 hundredths just after 45 hundredths: gap 2 of the row from its start",
+     "after": [
+      "step:s74"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s76",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#1",
+      "given:xs#4",
+      "given:xs#5",
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#0"
+     ],
+     "result": [
+      "0.08",
+      "0.45",
+      "0.54",
+      "0.80",
+      "0.9",
+      "1.08"
+     ],
+     "reason": "least first",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ],
+     "after": [
+      "step:s15",
+      "step:s24",
+      "step:s35",
+      "step:s54",
+      "step:s75"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0",
+      "step:s3#0",
+      "step:s8",
+      "step:s5#0",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare_big",
+     "parent": 3,
+     "params": [
+      "step:s3#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s8",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s5#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s5#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s5#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s6#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s6#0",
+      "step:s1#0"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s6#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 22,
+     "name": "compare_big",
+     "parent": 21,
+     "params": [
+      "step:s6#0",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 23,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s6#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 24,
+     "name": "compare_big",
+     "parent": 23,
+     "params": [
+      "step:s6#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 25,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s6#0",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 26,
+     "name": "compare_big",
+     "parent": 25,
+     "params": [
+      "step:s6#0",
+      "step:s5#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

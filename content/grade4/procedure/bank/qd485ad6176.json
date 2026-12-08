@@ -2360,2790 +2360,6 @@
    ]
   },
   {
-   "method": "taught: whether 5 divides 77 by divide",
-   "answer": "step:s89",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "fac.one",
-     "inputs": [
-      "given:n"
-     ],
-     "result": [
-      1,
-      77
-     ],
-     "reason": "1 is a factor of every number: 1 × 77 = 77",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": 2,
-     "reason": "the next number to try: 2",
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s2",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "2 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "given:n"
-     ],
-     "result": [
-      7,
-      7
-     ],
-     "reason": "write the number, 77, in the place-value chart, one digit per place",
-     "after": [
-      "step:s3"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s2"
-        ],
-        "out": "step:s5",
-        "span": 2
-       }
-      },
-      {
-       "key": "by_ones_digit:n",
-       "op": "pv.split"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "test.even",
-     "inputs": [
-      "step:s4#0"
-     ],
-     "result": false,
-     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even",
-     "aux": [
-      {
-       "key": "by_ones_digit:ones",
-       "op": "test.even"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "go on",
-     "reason": "2 does not divide it: no pair, go on",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": 3,
-     "reason": "the next number to try: 3",
-     "after": [
-      "step:s6"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s7",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "3 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s4#1",
-      "step:s7"
-     ],
-     "result": "divide",
-     "reason": "7 tens is at least 3: make groups of 3",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "after": [
-      "step:s8"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s7"
-        ],
-        "out": "step:s22",
-        "span": 14
-       }
-      },
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s4#1",
-      "step:s7"
-     ],
-     "result": 2,
-     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
-     "after": [
-      "step:s9"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s10",
-      "step:s7"
-     ],
-     "result": 6,
-     "reason": "2 × 3 = 6 tens used",
-     "in": [
-      0,
-      3,
-      4,
-      5
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s10",
-         "step:s7"
-        ],
-        "out": "step:s11",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s11"
-     ],
-     "result": 1,
-     "reason": "take the tens used from the tens there are: 7 − 6",
-     "in": [
-      0,
-      3,
-      4,
-      6
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s11"
-        ],
-        "out": "step:s12",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s4#0"
-     ],
-     "result": 17,
-     "reason": "1 ten left and 7 ones make 17 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s13",
-      "step:s7"
-     ],
-     "result": "divide",
-     "reason": "17 ones is at least 3: make groups of 3",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s15",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s13",
-      "step:s7"
-     ],
-     "result": 5,
-     "reason": "how many 3s fit in 17 ones? 5, so 5 in the ones of the quotient",
-     "after": [
-      "step:s14"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s16",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s15",
-      "step:s7"
-     ],
-     "result": 15,
-     "reason": "5 × 3 = 15 ones used",
-     "in": [
-      0,
-      3,
-      4,
-      7
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s15",
-         "step:s7"
-        ],
-        "out": "step:s16",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": [
-      5,
-      1
-     ],
-     "reason": "write the ones used, 15, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      3,
-      4,
-      8,
-      9
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s13",
-         "step:s16"
-        ],
-        "out": "step:s19",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s17#0"
-     ],
-     "result": "no regroup",
-     "reason": "7 is at least 5, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4,
-      8,
-      9
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s17#0"
-     ],
-     "result": 2,
-     "reason": "subtract the ones digits: 7 − 5",
-     "after": [
-      "step:s18"
-     ],
-     "in": [
-      0,
-      3,
-      4,
-      8,
-      9,
-      10
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "step:s17#0"
-        ],
-        "out": "step:s19",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s20",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s12",
-      "step:s17#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      3,
-      4,
-      8,
-      9
-     ]
-    },
-    {
-     "id": "s21",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s12",
-      "step:s17#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 1 − 1: nothing is left",
-     "after": [
-      "step:s20"
-     ],
-     "in": [
-      0,
-      3,
-      4,
-      8,
-      9,
-      11
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s12",
-         "step:s17#1"
-        ],
-        "out": "step:s21",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s22",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s19"
-     ],
-     "result": false,
-     "reason": "2 left over: it does not divide",
-     "in": [
-      0,
-      3
-     ]
-    },
-    {
-     "id": "s23",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": "go on",
-     "reason": "3 does not divide it: no pair, go on",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s24",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 4,
-     "reason": "the next number to try: 4",
-     "after": [
-      "step:s23"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s25",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s24",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "4 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s26",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s4#1",
-      "step:s24"
-     ],
-     "result": "divide",
-     "reason": "7 tens is at least 4: make groups of 4",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "after": [
-      "step:s25"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s24"
-        ],
-        "out": "step:s39",
-        "span": 14
-       }
-      },
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13
-     ]
-    },
-    {
-     "id": "s27",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s4#1",
-      "step:s24"
-     ],
-     "result": 1,
-     "reason": "how many 4s fit in 7 tens? 1, so 1 in the tens of the quotient",
-     "after": [
-      "step:s26"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13
-     ]
-    },
-    {
-     "id": "s28",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s24",
-      "step:s27"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4 tens used",
-     "in": [
-      0,
-      12,
-      13,
-      14
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s27",
-         "step:s24"
-        ],
-        "out": "step:s28",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s29",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s28"
-     ],
-     "result": 3,
-     "reason": "take the tens used from the tens there are: 7 − 4",
-     "in": [
-      0,
-      12,
-      13,
-      15
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s28"
-        ],
-        "out": "step:s29",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s30",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s29",
-      "step:s4#0"
-     ],
-     "result": 37,
-     "reason": "3 tens left and 7 ones make 37 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13
-     ]
-    },
-    {
-     "id": "s31",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s30",
-      "step:s24"
-     ],
-     "result": "divide",
-     "reason": "37 ones is at least 4: make groups of 4",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13
-     ]
-    },
-    {
-     "id": "s32",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s30",
-      "step:s24"
-     ],
-     "result": 9,
-     "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
-     "after": [
-      "step:s31"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13
-     ]
-    },
-    {
-     "id": "s33",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s32",
-      "step:s24"
-     ],
-     "result": 36,
-     "reason": "9 × 4 = 36 ones used",
-     "in": [
-      0,
-      12,
-      13,
-      16
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s32",
-         "step:s24"
-        ],
-        "out": "step:s33",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s34",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": [
-      6,
-      3
-     ],
-     "reason": "write the ones used, 36, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      12,
-      13,
-      17,
-      18
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s30",
-         "step:s33"
-        ],
-        "out": "step:s36",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s35",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s34#0"
-     ],
-     "result": "no regroup",
-     "reason": "7 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13,
-      17,
-      18
-     ]
-    },
-    {
-     "id": "s36",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s34#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones digits: 7 − 6",
-     "after": [
-      "step:s35"
-     ],
-     "in": [
-      0,
-      12,
-      13,
-      17,
-      18,
-      19
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "step:s34#0"
-        ],
-        "out": "step:s36",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s37",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s29",
-      "step:s34#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 3, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      12,
-      13,
-      17,
-      18
-     ]
-    },
-    {
-     "id": "s38",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s29",
-      "step:s34#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 3 − 3: nothing is left",
-     "after": [
-      "step:s37"
-     ],
-     "in": [
-      0,
-      12,
-      13,
-      17,
-      18,
-      20
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s29",
-         "step:s34#1"
-        ],
-        "out": "step:s38",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s39",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s36"
-     ],
-     "result": false,
-     "reason": "1 left over: it does not divide",
-     "in": [
-      0,
-      12
-     ]
-    },
-    {
-     "id": "s40",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s39"
-     ],
-     "result": "go on",
-     "reason": "4 does not divide it: no pair, go on",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s41",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": 5,
-     "reason": "the next number to try: 5",
-     "after": [
-      "step:s40"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s42",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s41",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "5 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s43",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s4#1",
-      "step:s41"
-     ],
-     "result": "divide",
-     "reason": "7 tens is at least 5: make groups of 5",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "after": [
-      "step:s42"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s41"
-        ],
-        "out": "step:s56",
-        "span": 14
-       }
-      },
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22
-     ]
-    },
-    {
-     "id": "s44",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s4#1",
-      "step:s41"
-     ],
-     "result": 1,
-     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
-     "after": [
-      "step:s43"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22
-     ]
-    },
-    {
-     "id": "s45",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s41",
-      "step:s44"
-     ],
-     "result": 5,
-     "reason": "1 × 5 is 5 tens used",
-     "in": [
-      0,
-      21,
-      22,
-      23
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s44",
-         "step:s41"
-        ],
-        "out": "step:s45",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s46",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s45"
-     ],
-     "result": 2,
-     "reason": "take the tens used from the tens there are: 7 − 5",
-     "in": [
-      0,
-      21,
-      22,
-      24
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s45"
-        ],
-        "out": "step:s46",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s47",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s46",
-      "step:s4#0"
-     ],
-     "result": 27,
-     "reason": "2 tens left and 7 ones make 27 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22
-     ]
-    },
-    {
-     "id": "s48",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s47",
-      "step:s41"
-     ],
-     "result": "divide",
-     "reason": "27 ones is at least 5: make groups of 5",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22
-     ]
-    },
-    {
-     "id": "s49",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s47",
-      "step:s41"
-     ],
-     "result": 5,
-     "reason": "how many 5s fit in 27 ones? 5, so 5 in the ones of the quotient",
-     "after": [
-      "step:s48"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22
-     ]
-    },
-    {
-     "id": "s50",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s49",
-      "step:s41"
-     ],
-     "result": 25,
-     "reason": "5 × 5 = 25 ones used",
-     "in": [
-      0,
-      21,
-      22,
-      25
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s49",
-         "step:s41"
-        ],
-        "out": "step:s50",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s51",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s50"
-     ],
-     "result": [
-      5,
-      2
-     ],
-     "reason": "write the ones used, 25, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      21,
-      22,
-      26,
-      27
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s47",
-         "step:s50"
-        ],
-        "out": "step:s53",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s52",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s51#0"
-     ],
-     "result": "no regroup",
-     "reason": "7 is at least 5, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22,
-      26,
-      27
-     ]
-    },
-    {
-     "id": "s53",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s51#0"
-     ],
-     "result": 2,
-     "reason": "subtract the ones digits: 7 − 5",
-     "after": [
-      "step:s52"
-     ],
-     "in": [
-      0,
-      21,
-      22,
-      26,
-      27,
-      28
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "step:s51#0"
-        ],
-        "out": "step:s53",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s54",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s46",
-      "step:s51#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      21,
-      22,
-      26,
-      27
-     ]
-    },
-    {
-     "id": "s55",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s46",
-      "step:s51#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 2 − 2: nothing is left",
-     "after": [
-      "step:s54"
-     ],
-     "in": [
-      0,
-      21,
-      22,
-      26,
-      27,
-      29
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s46",
-         "step:s51#1"
-        ],
-        "out": "step:s55",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s56",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s53"
-     ],
-     "result": false,
-     "reason": "2 left over: it does not divide",
-     "in": [
-      0,
-      21
-     ]
-    },
-    {
-     "id": "s57",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s56"
-     ],
-     "result": "go on",
-     "reason": "5 does not divide it: no pair, go on",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s58",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s41"
-     ],
-     "result": 6,
-     "reason": "the next number to try: 6",
-     "after": [
-      "step:s57"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s59",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s58",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "6 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s60",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s4#1",
-      "step:s58"
-     ],
-     "result": "divide",
-     "reason": "7 tens is at least 6: make groups of 6",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "after": [
-      "step:s59"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s58"
-        ],
-        "out": "step:s73",
-        "span": 14
-       }
-      },
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31
-     ]
-    },
-    {
-     "id": "s61",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s4#1",
-      "step:s58"
-     ],
-     "result": 1,
-     "reason": "how many 6s fit in 7 tens? 1, so 1 in the tens of the quotient",
-     "after": [
-      "step:s60"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31
-     ]
-    },
-    {
-     "id": "s62",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s58",
-      "step:s61"
-     ],
-     "result": 6,
-     "reason": "1 × 6 is 6 tens used",
-     "in": [
-      0,
-      30,
-      31,
-      32
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s61",
-         "step:s58"
-        ],
-        "out": "step:s62",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s63",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s62"
-     ],
-     "result": 1,
-     "reason": "take the tens used from the tens there are: 7 − 6",
-     "in": [
-      0,
-      30,
-      31,
-      33
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s62"
-        ],
-        "out": "step:s63",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s64",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s63",
-      "step:s4#0"
-     ],
-     "result": 17,
-     "reason": "1 ten left and 7 ones make 17 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31
-     ]
-    },
-    {
-     "id": "s65",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s64",
-      "step:s58"
-     ],
-     "result": "divide",
-     "reason": "17 ones is at least 6: make groups of 6",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31
-     ]
-    },
-    {
-     "id": "s66",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s64",
-      "step:s58"
-     ],
-     "result": 2,
-     "reason": "how many 6s fit in 17 ones? 2, so 2 in the ones of the quotient",
-     "after": [
-      "step:s65"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31
-     ]
-    },
-    {
-     "id": "s67",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s66",
-      "step:s58"
-     ],
-     "result": 12,
-     "reason": "2 × 6 = 12 ones used",
-     "in": [
-      0,
-      30,
-      31,
-      34
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s66",
-         "step:s58"
-        ],
-        "out": "step:s67",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s68",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s67"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the ones used, 12, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      30,
-      31,
-      35,
-      36
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s64",
-         "step:s67"
-        ],
-        "out": "step:s70",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s69",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s68#0"
-     ],
-     "result": "no regroup",
-     "reason": "7 is at least 2, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31,
-      35,
-      36
-     ]
-    },
-    {
-     "id": "s70",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s68#0"
-     ],
-     "result": 5,
-     "reason": "subtract the ones digits: 7 − 2",
-     "after": [
-      "step:s69"
-     ],
-     "in": [
-      0,
-      30,
-      31,
-      35,
-      36,
-      37
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "step:s68#0"
-        ],
-        "out": "step:s70",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s71",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s63",
-      "step:s68#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      30,
-      31,
-      35,
-      36
-     ]
-    },
-    {
-     "id": "s72",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s63",
-      "step:s68#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 1 − 1: nothing is left",
-     "after": [
-      "step:s71"
-     ],
-     "in": [
-      0,
-      30,
-      31,
-      35,
-      36,
-      38
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s63",
-         "step:s68#1"
-        ],
-        "out": "step:s72",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s73",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s70"
-     ],
-     "result": false,
-     "reason": "5 left over: it does not divide",
-     "in": [
-      0,
-      30
-     ]
-    },
-    {
-     "id": "s74",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s73"
-     ],
-     "result": "go on",
-     "reason": "6 does not divide it: no pair, go on",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s75",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s58"
-     ],
-     "result": 7,
-     "reason": "the next number to try: 7",
-     "after": [
-      "step:s74"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K",
-       "op": "cnt.next"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s76",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s75",
-      "step:s1#1"
-     ],
-     "result": "try it",
-     "reason": "7 is below the partner 77 and at most 9: try it",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number to try is below the last partner found and at most 9",
-     "aux": [
-      {
-       "key": "factor_pairs:K,mate",
-       "op": "fac.decide_stop"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s77",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s4#1",
-      "step:s75"
-     ],
-     "result": "divide",
-     "reason": "7 tens is at least 7: make groups of 7",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "after": [
-      "step:s76"
-     ],
-     "aux": [
-      {
-       "key": "factor_pairs:K,n",
-       "op": "test.divides",
-       "call": {
-        "inputs": [
-         "given:n",
-         "step:s75"
-        ],
-        "out": "step:s86",
-        "span": 10
-       }
-      },
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s78",
-     "rule": "div.self",
-     "inputs": [
-      "step:s4#1",
-      "step:s75"
-     ],
-     "result": 1,
-     "reason": "how many 7s fit in 7 tens? 1, so 1 in the tens of the quotient",
-     "after": [
-      "step:s77"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s79",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s75",
-      "step:s78"
-     ],
-     "result": 7,
-     "reason": "1 × 7 is 7 tens used",
-     "in": [
-      0,
-      39,
-      40,
-      41
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s78",
-         "step:s75"
-        ],
-        "out": "step:s79",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s80",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s4#1",
-      "step:s79"
-     ],
-     "result": 0,
-     "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
-     "in": [
-      0,
-      39,
-      40,
-      42
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s79"
-        ],
-        "out": "step:s80",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s81",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s80",
-      "step:s4#0"
-     ],
-     "result": 7,
-     "reason": "nothing left over, so the ones are just the 7 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s82",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s81",
-      "step:s75"
-     ],
-     "result": "divide",
-     "reason": "7 ones is at least 7: make groups of 7",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s83",
-     "rule": "div.self",
-     "inputs": [
-      "step:s81",
-      "step:s75"
-     ],
-     "result": 1,
-     "reason": "how many 7s fit in 7 ones? 1, so 1 in the ones of the quotient",
-     "after": [
-      "step:s82"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s84",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s75",
-      "step:s83"
-     ],
-     "result": 7,
-     "reason": "1 × 7 is 7 ones used",
-     "in": [
-      0,
-      39,
-      40,
-      43
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s83",
-         "step:s75"
-        ],
-        "out": "step:s84",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s85",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s81",
-      "step:s84"
-     ],
-     "result": 0,
-     "reason": "take the ones used from the ones there are: 7 − 7: nothing is left",
-     "in": [
-      0,
-      39,
-      40,
-      44
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s81",
-         "step:s84"
-        ],
-        "out": "step:s85",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s86",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s85"
-     ],
-     "result": true,
-     "reason": "0 left over: nothing left, so it divides",
-     "in": [
-      0,
-      39
-     ]
-    },
-    {
-     "id": "s87",
-     "rule": "fac.decide_go_on",
-     "inputs": [
-      "step:s86"
-     ],
-     "result": "write the pair",
-     "reason": "7 divides it: write 7 and its partner",
-     "kind": "decision",
-     "options": [
-      "write the pair",
-      "go on"
-     ],
-     "feature": "the number tried divides with nothing left",
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s88",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s78",
-      "step:s83"
-     ],
-     "result": 11,
-     "reason": "read the quotient: the partner off the chart: 11",
-     "after": [
-      "step:s87"
-     ],
-     "aux": [
-      {
-       "key": "any:row",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s89",
-     "rule": "fac.is_prime",
-     "inputs": [
-      "step:s1#0",
-      "step:s75",
-      "step:s88",
-      "step:s1#1"
-     ],
-     "result": false,
-     "reason": "77 has a factor other than 1 and itself (7), so it is composite",
-     "aux": [
-      {
-       "op": "fac.is_prime"
-      }
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "factor_pairs",
-     "parent": null,
-     "params": [
-      "given:n"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s2"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "by_ones_digit",
-     "parent": 1,
-     "params": [
-      "given:n",
-      "step:s2"
-     ]
-    },
-    {
-     "id": 3,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s7"
-     ]
-    },
-    {
-     "id": 4,
-     "name": "divide",
-     "parent": 3,
-     "params": [
-      "given:n",
-      "step:s7"
-     ]
-    },
-    {
-     "id": 5,
-     "name": "fact_or_one",
-     "parent": 4,
-     "params": [
-      "step:s10",
-      "step:s7"
-     ]
-    },
-    {
-     "id": 6,
-     "name": "sub_any",
-     "parent": 4,
-     "params": [
-      "step:s4#1",
-      "step:s11"
-     ]
-    },
-    {
-     "id": 7,
-     "name": "fact_or_one",
-     "parent": 4,
-     "params": [
-      "step:s15",
-      "step:s7"
-     ]
-    },
-    {
-     "id": 8,
-     "name": "sub_any",
-     "parent": 4,
-     "params": [
-      "step:s13",
-      "step:s16"
-     ]
-    },
-    {
-     "id": 9,
-     "name": "column_sub",
-     "parent": 8,
-     "params": [
-      "step:s13",
-      "step:s16"
-     ]
-    },
-    {
-     "id": 10,
-     "name": "sub_digits",
-     "parent": 9,
-     "params": [
-      "step:s4#0",
-      "step:s17#0"
-     ]
-    },
-    {
-     "id": 11,
-     "name": "sub_digits",
-     "parent": 9,
-     "params": [
-      "step:s12",
-      "step:s17#1"
-     ]
-    },
-    {
-     "id": 12,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s24"
-     ]
-    },
-    {
-     "id": 13,
-     "name": "divide",
-     "parent": 12,
-     "params": [
-      "given:n",
-      "step:s24"
-     ]
-    },
-    {
-     "id": 14,
-     "name": "fact_or_one",
-     "parent": 13,
-     "params": [
-      "step:s27",
-      "step:s24"
-     ]
-    },
-    {
-     "id": 15,
-     "name": "sub_any",
-     "parent": 13,
-     "params": [
-      "step:s4#1",
-      "step:s28"
-     ]
-    },
-    {
-     "id": 16,
-     "name": "fact_or_one",
-     "parent": 13,
-     "params": [
-      "step:s32",
-      "step:s24"
-     ]
-    },
-    {
-     "id": 17,
-     "name": "sub_any",
-     "parent": 13,
-     "params": [
-      "step:s30",
-      "step:s33"
-     ]
-    },
-    {
-     "id": 18,
-     "name": "column_sub",
-     "parent": 17,
-     "params": [
-      "step:s30",
-      "step:s33"
-     ]
-    },
-    {
-     "id": 19,
-     "name": "sub_digits",
-     "parent": 18,
-     "params": [
-      "step:s4#0",
-      "step:s34#0"
-     ]
-    },
-    {
-     "id": 20,
-     "name": "sub_digits",
-     "parent": 18,
-     "params": [
-      "step:s29",
-      "step:s34#1"
-     ]
-    },
-    {
-     "id": 21,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s41"
-     ]
-    },
-    {
-     "id": 22,
-     "name": "divide",
-     "parent": 21,
-     "params": [
-      "given:n",
-      "step:s41"
-     ]
-    },
-    {
-     "id": 23,
-     "name": "fact_or_one",
-     "parent": 22,
-     "params": [
-      "step:s44",
-      "step:s41"
-     ]
-    },
-    {
-     "id": 24,
-     "name": "sub_any",
-     "parent": 22,
-     "params": [
-      "step:s4#1",
-      "step:s45"
-     ]
-    },
-    {
-     "id": 25,
-     "name": "fact_or_one",
-     "parent": 22,
-     "params": [
-      "step:s49",
-      "step:s41"
-     ]
-    },
-    {
-     "id": 26,
-     "name": "sub_any",
-     "parent": 22,
-     "params": [
-      "step:s47",
-      "step:s50"
-     ]
-    },
-    {
-     "id": 27,
-     "name": "column_sub",
-     "parent": 26,
-     "params": [
-      "step:s47",
-      "step:s50"
-     ]
-    },
-    {
-     "id": 28,
-     "name": "sub_digits",
-     "parent": 27,
-     "params": [
-      "step:s4#0",
-      "step:s51#0"
-     ]
-    },
-    {
-     "id": 29,
-     "name": "sub_digits",
-     "parent": 27,
-     "params": [
-      "step:s46",
-      "step:s51#1"
-     ]
-    },
-    {
-     "id": 30,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s58"
-     ]
-    },
-    {
-     "id": 31,
-     "name": "divide",
-     "parent": 30,
-     "params": [
-      "given:n",
-      "step:s58"
-     ]
-    },
-    {
-     "id": 32,
-     "name": "fact_or_one",
-     "parent": 31,
-     "params": [
-      "step:s61",
-      "step:s58"
-     ]
-    },
-    {
-     "id": 33,
-     "name": "sub_any",
-     "parent": 31,
-     "params": [
-      "step:s4#1",
-      "step:s62"
-     ]
-    },
-    {
-     "id": 34,
-     "name": "fact_or_one",
-     "parent": 31,
-     "params": [
-      "step:s66",
-      "step:s58"
-     ]
-    },
-    {
-     "id": 35,
-     "name": "sub_any",
-     "parent": 31,
-     "params": [
-      "step:s64",
-      "step:s67"
-     ]
-    },
-    {
-     "id": 36,
-     "name": "column_sub",
-     "parent": 35,
-     "params": [
-      "step:s64",
-      "step:s67"
-     ]
-    },
-    {
-     "id": 37,
-     "name": "sub_digits",
-     "parent": 36,
-     "params": [
-      "step:s4#0",
-      "step:s68#0"
-     ]
-    },
-    {
-     "id": 38,
-     "name": "sub_digits",
-     "parent": 36,
-     "params": [
-      "step:s63",
-      "step:s68#1"
-     ]
-    },
-    {
-     "id": 39,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s75"
-     ]
-    },
-    {
-     "id": 40,
-     "name": "divide",
-     "parent": 39,
-     "params": [
-      "given:n",
-      "step:s75"
-     ]
-    },
-    {
-     "id": 41,
-     "name": "fact_or_one",
-     "parent": 40,
-     "params": [
-      "step:s78",
-      "step:s75"
-     ]
-    },
-    {
-     "id": 42,
-     "name": "sub_any",
-     "parent": 40,
-     "params": [
-      "step:s4#1",
-      "step:s79"
-     ]
-    },
-    {
-     "id": 43,
-     "name": "fact_or_one",
-     "parent": 40,
-     "params": [
-      "step:s83",
-      "step:s75"
-     ]
-    },
-    {
-     "id": 44,
-     "name": "sub_any",
-     "parent": 40,
-     "params": [
-      "step:s81",
-      "step:s84"
-     ]
-    }
-   ]
-  },
-  {
    "method": "taught: whether 2 divides 77 by divide",
    "answer": "step:s89",
    "steps": [
@@ -7928,8 +5144,8 @@
    ]
   },
   {
-   "method": "taught: whether 2 divides 77 by divide, whether 5 divides 77 by divide",
-   "answer": "step:s102",
+   "method": "taught: whether 5 divides 77 by divide",
+   "answer": "step:s89",
    "steps": [
     {
      "id": "s1",
@@ -8012,12 +5228,12 @@
          "given:n",
          "step:s2"
         ],
-        "out": "step:s18",
-        "span": 15
+        "out": "step:s5",
+        "span": 2
        }
       },
       {
-       "key": "divide:a",
+       "key": "by_ones_digit:n",
        "op": "pv.split"
       }
      ],
@@ -8029,23 +5245,16 @@
     },
     {
      "id": "s5",
-     "rule": "div.decide_divide",
+     "rule": "test.even",
      "inputs": [
-      "step:s4#1",
-      "step:s2"
+      "step:s4#0"
      ],
-     "result": "divide",
-     "reason": "7 tens is at least 2: make groups of 2",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
+     "result": false,
+     "reason": "the ones digit is 7: a number is a multiple of 2 when its ones digit is even",
      "aux": [
       {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
       }
      ],
      "in": [
@@ -8056,369 +5265,9 @@
     },
     {
      "id": "s6",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s4#1",
-      "step:s2"
-     ],
-     "result": 3,
-     "reason": "how many 2s fit in 7 tens? 3, so 3 in the tens of the quotient",
-     "after": [
-      "step:s5"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s6",
-      "step:s2"
-     ],
-     "result": 6,
-     "reason": "3 × 2 = 6 tens used",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s6",
-         "step:s2"
-        ],
-        "out": "step:s7",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s7"
-     ],
-     "result": 1,
-     "reason": "take the tens used from the tens there are: 7 − 6",
-     "in": [
-      0,
-      1,
-      2,
-      4
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s7"
-        ],
-        "out": "step:s8",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s8",
-      "step:s4#0"
-     ],
-     "result": 17,
-     "reason": "1 ten left and 7 ones make 17 ones",
-     "aux": [
-      {
-       "key": "divide:D[k],left",
-       "op": "pv.compose"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s9",
-      "step:s2"
-     ],
-     "result": "divide",
-     "reason": "17 ones is at least 2: make groups of 2",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.decide_divide"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s9",
-      "step:s2"
-     ],
-     "result": 8,
-     "reason": "how many 2s fit in 17 ones? 8, so 8 in the ones of the quotient",
-     "after": [
-      "step:s10"
-     ],
-     "aux": [
-      {
-       "key": "divide:b,part",
-       "op": "div.qdigit"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s11",
-      "step:s2"
-     ],
-     "result": 16,
-     "reason": "8 × 2 = 16 ones used",
-     "in": [
-      0,
-      1,
-      2,
-      5
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s11",
-         "step:s2"
-        ],
-        "out": "step:s12",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s13",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": [
-      6,
-      1
-     ],
-     "reason": "write the ones used, 16, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      1,
-      2,
-      6,
-      7
-     ],
-     "aux": [
-      {
-       "key": "divide:part,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s9",
-         "step:s12"
-        ],
-        "out": "step:s15",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s13#0"
-     ],
-     "result": "no regroup",
-     "reason": "7 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      6,
-      7
-     ]
-    },
-    {
-     "id": "s15",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s13#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones digits: 7 − 6",
-     "after": [
-      "step:s14"
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      6,
-      7,
-      8
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "step:s13#0"
-        ],
-        "out": "step:s15",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s16",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s8",
-      "step:s13#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away",
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.decide_no_regroup"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      6,
-      7
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s8",
-      "step:s13#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 1 − 1: nothing is left",
-     "after": [
-      "step:s16"
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      6,
-      7,
-      9
-     ],
-     "aux": [
-      {
-       "key": "columns:db,top[k]",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "step:s8",
-         "step:s13#1"
-        ],
-        "out": "step:s17",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": false,
-     "reason": "1 left over: it does not divide",
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s19",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s18"
+      "step:s5"
      ],
      "result": "go on",
      "reason": "2 does not divide it: no pair, go on",
@@ -8433,7 +5282,7 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s7",
      "rule": "cnt.next",
      "inputs": [
       "step:s2"
@@ -8441,7 +5290,7 @@
      "result": 3,
      "reason": "the next number to try: 3",
      "after": [
-      "step:s19"
+      "step:s6"
      ],
      "aux": [
       {
@@ -8454,10 +5303,10 @@
      ]
     },
     {
-     "id": "s21",
+     "id": "s8",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s20",
+      "step:s7",
       "step:s1#1"
      ],
      "result": "try it",
@@ -8479,11 +5328,11 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s9",
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s20"
+      "step:s7"
      ],
      "result": "divide",
      "reason": "7 tens is at least 3: make groups of 3",
@@ -8494,7 +5343,7 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s21"
+      "step:s8"
      ],
      "aux": [
       {
@@ -8503,9 +5352,9 @@
        "call": {
         "inputs": [
          "given:n",
-         "step:s20"
+         "step:s7"
         ],
-        "out": "step:s35",
+        "out": "step:s22",
         "span": 14
        }
       },
@@ -8516,21 +5365,21 @@
      ],
      "in": [
       0,
-      10,
-      11
+      3,
+      4
      ]
     },
     {
-     "id": "s23",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
       "step:s4#1",
-      "step:s20"
+      "step:s7"
      ],
      "result": 2,
      "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
      "after": [
-      "step:s22"
+      "step:s9"
      ],
      "aux": [
       {
@@ -8540,24 +5389,24 @@
      ],
      "in": [
       0,
-      10,
-      11
+      3,
+      4
      ]
     },
     {
-     "id": "s24",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
-      "step:s23",
-      "step:s20"
+      "step:s10",
+      "step:s7"
      ],
      "result": 6,
      "reason": "2 × 3 = 6 tens used",
      "in": [
       0,
-      10,
-      11,
-      12
+      3,
+      4,
+      5
      ],
      "aux": [
       {
@@ -8565,29 +5414,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s23",
-         "step:s20"
+         "step:s10",
+         "step:s7"
         ],
-        "out": "step:s24",
+        "out": "step:s11",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s25",
+     "id": "s12",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#1",
-      "step:s24"
+      "step:s11"
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 7 − 6",
      "in": [
       0,
-      10,
-      11,
-      13
+      3,
+      4,
+      6
      ],
      "aux": [
       {
@@ -8596,19 +5445,19 @@
        "call": {
         "inputs": [
          "step:s4#1",
-         "step:s24"
+         "step:s11"
         ],
-        "out": "step:s25",
+        "out": "step:s12",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s26",
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
-      "step:s25",
+      "step:s12",
       "step:s4#0"
      ],
      "result": 17,
@@ -8621,16 +5470,16 @@
      ],
      "in": [
       0,
-      10,
-      11
+      3,
+      4
      ]
     },
     {
-     "id": "s27",
+     "id": "s14",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s26",
-      "step:s20"
+      "step:s13",
+      "step:s7"
      ],
      "result": "divide",
      "reason": "17 ones is at least 3: make groups of 3",
@@ -8648,21 +5497,21 @@
      ],
      "in": [
       0,
-      10,
-      11
+      3,
+      4
      ]
     },
     {
-     "id": "s28",
+     "id": "s15",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s26",
-      "step:s20"
+      "step:s13",
+      "step:s7"
      ],
      "result": 5,
      "reason": "how many 3s fit in 17 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s27"
+      "step:s14"
      ],
      "aux": [
       {
@@ -8672,24 +5521,24 @@
      ],
      "in": [
       0,
-      10,
-      11
+      3,
+      4
      ]
     },
     {
-     "id": "s29",
+     "id": "s16",
      "rule": "mul.fact",
      "inputs": [
-      "step:s28",
-      "step:s20"
+      "step:s15",
+      "step:s7"
      ],
      "result": 15,
      "reason": "5 × 3 = 15 ones used",
      "in": [
       0,
-      10,
-      11,
-      14
+      3,
+      4,
+      7
      ],
      "aux": [
       {
@@ -8697,20 +5546,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s28",
-         "step:s20"
+         "step:s15",
+         "step:s7"
         ],
-        "out": "step:s29",
+        "out": "step:s16",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s30",
+     "id": "s17",
      "rule": "pv.split",
      "inputs": [
-      "step:s29"
+      "step:s16"
      ],
      "result": [
       5,
@@ -8719,10 +5568,10 @@
      "reason": "write the ones used, 15, in the place-value chart, one digit per place",
      "in": [
       0,
-      10,
-      11,
-      15,
-      16
+      3,
+      4,
+      8,
+      9
      ],
      "aux": [
       {
@@ -8730,21 +5579,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s26",
-         "step:s29"
+         "step:s13",
+         "step:s16"
         ],
-        "out": "step:s32",
+        "out": "step:s19",
         "span": 5
        }
       }
      ]
     },
     {
-     "id": "s31",
+     "id": "s18",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s4#0",
-      "step:s30#0"
+      "step:s17#0"
      ],
      "result": "no regroup",
      "reason": "7 is at least 5, so subtract the ones as they are",
@@ -8762,31 +5611,31 @@
      ],
      "in": [
       0,
-      10,
-      11,
-      15,
-      16
+      3,
+      4,
+      8,
+      9
      ]
     },
     {
-     "id": "s32",
+     "id": "s19",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#0",
-      "step:s30#0"
+      "step:s17#0"
      ],
      "result": 2,
      "reason": "subtract the ones digits: 7 − 5",
      "after": [
-      "step:s31"
+      "step:s18"
      ],
      "in": [
       0,
-      10,
-      11,
-      15,
-      16,
-      17
+      3,
+      4,
+      8,
+      9,
+      10
      ],
      "aux": [
       {
@@ -8795,20 +5644,20 @@
        "call": {
         "inputs": [
          "step:s4#0",
-         "step:s30#0"
+         "step:s17#0"
         ],
-        "out": "step:s32",
+        "out": "step:s19",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s33",
+     "id": "s20",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s25",
-      "step:s30#1"
+      "step:s12",
+      "step:s17#1"
      ],
      "result": "no regroup",
      "reason": "1 is at least 1, so subtract the tens as they are",
@@ -8826,31 +5675,31 @@
      ],
      "in": [
       0,
-      10,
-      11,
-      15,
-      16
+      3,
+      4,
+      8,
+      9
      ]
     },
     {
-     "id": "s34",
+     "id": "s21",
      "rule": "sub.self",
      "inputs": [
-      "step:s25",
-      "step:s30#1"
+      "step:s12",
+      "step:s17#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
-      "step:s33"
+      "step:s20"
      ],
      "in": [
       0,
-      10,
-      11,
-      15,
-      16,
-      18
+      3,
+      4,
+      8,
+      9,
+      11
      ],
      "aux": [
       {
@@ -8858,33 +5707,33 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s25",
-         "step:s30#1"
+         "step:s12",
+         "step:s17#1"
         ],
-        "out": "step:s34",
+        "out": "step:s21",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s35",
+     "id": "s22",
      "rule": "test.zero",
      "inputs": [
-      "step:s32"
+      "step:s19"
      ],
      "result": false,
      "reason": "2 left over: it does not divide",
      "in": [
       0,
-      10
+      3
      ]
     },
     {
-     "id": "s36",
+     "id": "s23",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s35"
+      "step:s22"
      ],
      "result": "go on",
      "reason": "3 does not divide it: no pair, go on",
@@ -8899,15 +5748,15 @@
      ]
     },
     {
-     "id": "s37",
+     "id": "s24",
      "rule": "cnt.next",
      "inputs": [
-      "step:s20"
+      "step:s7"
      ],
      "result": 4,
      "reason": "the next number to try: 4",
      "after": [
-      "step:s36"
+      "step:s23"
      ],
      "aux": [
       {
@@ -8920,10 +5769,10 @@
      ]
     },
     {
-     "id": "s38",
+     "id": "s25",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s37",
+      "step:s24",
       "step:s1#1"
      ],
      "result": "try it",
@@ -8945,11 +5794,11 @@
      ]
     },
     {
-     "id": "s39",
+     "id": "s26",
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s37"
+      "step:s24"
      ],
      "result": "divide",
      "reason": "7 tens is at least 4: make groups of 4",
@@ -8960,7 +5809,7 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s38"
+      "step:s25"
      ],
      "aux": [
       {
@@ -8969,9 +5818,9 @@
        "call": {
         "inputs": [
          "given:n",
-         "step:s37"
+         "step:s24"
         ],
-        "out": "step:s52",
+        "out": "step:s39",
         "span": 14
        }
       },
@@ -8982,21 +5831,21 @@
      ],
      "in": [
       0,
-      19,
-      20
+      12,
+      13
      ]
     },
     {
-     "id": "s40",
+     "id": "s27",
      "rule": "div.qdigit",
      "inputs": [
       "step:s4#1",
-      "step:s37"
+      "step:s24"
      ],
      "result": 1,
      "reason": "how many 4s fit in 7 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s39"
+      "step:s26"
      ],
      "aux": [
       {
@@ -9006,24 +5855,24 @@
      ],
      "in": [
       0,
-      19,
-      20
+      12,
+      13
      ]
     },
     {
-     "id": "s41",
+     "id": "s28",
      "rule": "mul.one",
      "inputs": [
-      "step:s37",
-      "step:s40"
+      "step:s24",
+      "step:s27"
      ],
      "result": 4,
      "reason": "1 × 4 is 4 tens used",
      "in": [
       0,
-      19,
-      20,
-      21
+      12,
+      13,
+      14
      ],
      "aux": [
       {
@@ -9031,29 +5880,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s40",
-         "step:s37"
+         "step:s27",
+         "step:s24"
         ],
-        "out": "step:s41",
+        "out": "step:s28",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s42",
+     "id": "s29",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#1",
-      "step:s41"
+      "step:s28"
      ],
      "result": 3,
      "reason": "take the tens used from the tens there are: 7 − 4",
      "in": [
       0,
-      19,
-      20,
-      22
+      12,
+      13,
+      15
      ],
      "aux": [
       {
@@ -9062,19 +5911,19 @@
        "call": {
         "inputs": [
          "step:s4#1",
-         "step:s41"
+         "step:s28"
         ],
-        "out": "step:s42",
+        "out": "step:s29",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s43",
+     "id": "s30",
      "rule": "pv.compose",
      "inputs": [
-      "step:s42",
+      "step:s29",
       "step:s4#0"
      ],
      "result": 37,
@@ -9087,16 +5936,16 @@
      ],
      "in": [
       0,
-      19,
-      20
+      12,
+      13
      ]
     },
     {
-     "id": "s44",
+     "id": "s31",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s43",
-      "step:s37"
+      "step:s30",
+      "step:s24"
      ],
      "result": "divide",
      "reason": "37 ones is at least 4: make groups of 4",
@@ -9114,21 +5963,21 @@
      ],
      "in": [
       0,
-      19,
-      20
+      12,
+      13
      ]
     },
     {
-     "id": "s45",
+     "id": "s32",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s43",
-      "step:s37"
+      "step:s30",
+      "step:s24"
      ],
      "result": 9,
      "reason": "how many 4s fit in 37 ones? 9, so 9 in the ones of the quotient",
      "after": [
-      "step:s44"
+      "step:s31"
      ],
      "aux": [
       {
@@ -9138,24 +5987,24 @@
      ],
      "in": [
       0,
-      19,
-      20
+      12,
+      13
      ]
     },
     {
-     "id": "s46",
+     "id": "s33",
      "rule": "mul.fact",
      "inputs": [
-      "step:s45",
-      "step:s37"
+      "step:s32",
+      "step:s24"
      ],
      "result": 36,
      "reason": "9 × 4 = 36 ones used",
      "in": [
       0,
-      19,
-      20,
-      23
+      12,
+      13,
+      16
      ],
      "aux": [
       {
@@ -9163,20 +6012,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s45",
-         "step:s37"
+         "step:s32",
+         "step:s24"
         ],
-        "out": "step:s46",
+        "out": "step:s33",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s47",
+     "id": "s34",
      "rule": "pv.split",
      "inputs": [
-      "step:s46"
+      "step:s33"
      ],
      "result": [
       6,
@@ -9185,10 +6034,10 @@
      "reason": "write the ones used, 36, in the place-value chart, one digit per place",
      "in": [
       0,
-      19,
-      20,
-      24,
-      25
+      12,
+      13,
+      17,
+      18
      ],
      "aux": [
       {
@@ -9196,21 +6045,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s43",
-         "step:s46"
+         "step:s30",
+         "step:s33"
         ],
-        "out": "step:s49",
+        "out": "step:s36",
         "span": 5
        }
       }
      ]
     },
     {
-     "id": "s48",
+     "id": "s35",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s4#0",
-      "step:s47#0"
+      "step:s34#0"
      ],
      "result": "no regroup",
      "reason": "7 is at least 6, so subtract the ones as they are",
@@ -9228,31 +6077,31 @@
      ],
      "in": [
       0,
-      19,
-      20,
-      24,
-      25
+      12,
+      13,
+      17,
+      18
      ]
     },
     {
-     "id": "s49",
+     "id": "s36",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#0",
-      "step:s47#0"
+      "step:s34#0"
      ],
      "result": 1,
      "reason": "subtract the ones digits: 7 − 6",
      "after": [
-      "step:s48"
+      "step:s35"
      ],
      "in": [
       0,
-      19,
-      20,
-      24,
-      25,
-      26
+      12,
+      13,
+      17,
+      18,
+      19
      ],
      "aux": [
       {
@@ -9261,20 +6110,20 @@
        "call": {
         "inputs": [
          "step:s4#0",
-         "step:s47#0"
+         "step:s34#0"
         ],
-        "out": "step:s49",
+        "out": "step:s36",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s50",
+     "id": "s37",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s42",
-      "step:s47#1"
+      "step:s29",
+      "step:s34#1"
      ],
      "result": "no regroup",
      "reason": "3 is at least 3, so subtract the tens as they are",
@@ -9292,31 +6141,31 @@
      ],
      "in": [
       0,
-      19,
-      20,
-      24,
-      25
+      12,
+      13,
+      17,
+      18
      ]
     },
     {
-     "id": "s51",
+     "id": "s38",
      "rule": "sub.self",
      "inputs": [
-      "step:s42",
-      "step:s47#1"
+      "step:s29",
+      "step:s34#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 3 − 3: nothing is left",
      "after": [
-      "step:s50"
+      "step:s37"
      ],
      "in": [
       0,
-      19,
-      20,
-      24,
-      25,
-      27
+      12,
+      13,
+      17,
+      18,
+      20
      ],
      "aux": [
       {
@@ -9324,33 +6173,33 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s42",
-         "step:s47#1"
+         "step:s29",
+         "step:s34#1"
         ],
-        "out": "step:s51",
+        "out": "step:s38",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s52",
+     "id": "s39",
      "rule": "test.zero",
      "inputs": [
-      "step:s49"
+      "step:s36"
      ],
      "result": false,
      "reason": "1 left over: it does not divide",
      "in": [
       0,
-      19
+      12
      ]
     },
     {
-     "id": "s53",
+     "id": "s40",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s52"
+      "step:s39"
      ],
      "result": "go on",
      "reason": "4 does not divide it: no pair, go on",
@@ -9365,15 +6214,15 @@
      ]
     },
     {
-     "id": "s54",
+     "id": "s41",
      "rule": "cnt.next",
      "inputs": [
-      "step:s37"
+      "step:s24"
      ],
      "result": 5,
      "reason": "the next number to try: 5",
      "after": [
-      "step:s53"
+      "step:s40"
      ],
      "aux": [
       {
@@ -9386,10 +6235,10 @@
      ]
     },
     {
-     "id": "s55",
+     "id": "s42",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s54",
+      "step:s41",
       "step:s1#1"
      ],
      "result": "try it",
@@ -9411,11 +6260,11 @@
      ]
     },
     {
-     "id": "s56",
+     "id": "s43",
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s54"
+      "step:s41"
      ],
      "result": "divide",
      "reason": "7 tens is at least 5: make groups of 5",
@@ -9426,7 +6275,7 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s55"
+      "step:s42"
      ],
      "aux": [
       {
@@ -9435,9 +6284,9 @@
        "call": {
         "inputs": [
          "given:n",
-         "step:s54"
+         "step:s41"
         ],
-        "out": "step:s69",
+        "out": "step:s56",
         "span": 14
        }
       },
@@ -9448,21 +6297,21 @@
      ],
      "in": [
       0,
-      28,
-      29
+      21,
+      22
      ]
     },
     {
-     "id": "s57",
+     "id": "s44",
      "rule": "div.qdigit",
      "inputs": [
       "step:s4#1",
-      "step:s54"
+      "step:s41"
      ],
      "result": 1,
      "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s56"
+      "step:s43"
      ],
      "aux": [
       {
@@ -9472,24 +6321,24 @@
      ],
      "in": [
       0,
-      28,
-      29
+      21,
+      22
      ]
     },
     {
-     "id": "s58",
+     "id": "s45",
      "rule": "mul.one",
      "inputs": [
-      "step:s54",
-      "step:s57"
+      "step:s41",
+      "step:s44"
      ],
      "result": 5,
      "reason": "1 × 5 is 5 tens used",
      "in": [
       0,
-      28,
-      29,
-      30
+      21,
+      22,
+      23
      ],
      "aux": [
       {
@@ -9497,29 +6346,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s57",
-         "step:s54"
+         "step:s44",
+         "step:s41"
         ],
-        "out": "step:s58",
+        "out": "step:s45",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s59",
+     "id": "s46",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#1",
-      "step:s58"
+      "step:s45"
      ],
      "result": 2,
      "reason": "take the tens used from the tens there are: 7 − 5",
      "in": [
       0,
-      28,
-      29,
-      31
+      21,
+      22,
+      24
      ],
      "aux": [
       {
@@ -9528,19 +6377,19 @@
        "call": {
         "inputs": [
          "step:s4#1",
-         "step:s58"
+         "step:s45"
         ],
-        "out": "step:s59",
+        "out": "step:s46",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s60",
+     "id": "s47",
      "rule": "pv.compose",
      "inputs": [
-      "step:s59",
+      "step:s46",
       "step:s4#0"
      ],
      "result": 27,
@@ -9553,16 +6402,16 @@
      ],
      "in": [
       0,
-      28,
-      29
+      21,
+      22
      ]
     },
     {
-     "id": "s61",
+     "id": "s48",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s60",
-      "step:s54"
+      "step:s47",
+      "step:s41"
      ],
      "result": "divide",
      "reason": "27 ones is at least 5: make groups of 5",
@@ -9580,21 +6429,21 @@
      ],
      "in": [
       0,
-      28,
-      29
+      21,
+      22
      ]
     },
     {
-     "id": "s62",
+     "id": "s49",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s60",
-      "step:s54"
+      "step:s47",
+      "step:s41"
      ],
      "result": 5,
      "reason": "how many 5s fit in 27 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s61"
+      "step:s48"
      ],
      "aux": [
       {
@@ -9604,24 +6453,24 @@
      ],
      "in": [
       0,
-      28,
-      29
+      21,
+      22
      ]
     },
     {
-     "id": "s63",
+     "id": "s50",
      "rule": "mul.fact",
      "inputs": [
-      "step:s62",
-      "step:s54"
+      "step:s49",
+      "step:s41"
      ],
      "result": 25,
      "reason": "5 × 5 = 25 ones used",
      "in": [
       0,
-      28,
-      29,
-      32
+      21,
+      22,
+      25
      ],
      "aux": [
       {
@@ -9629,20 +6478,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s62",
-         "step:s54"
+         "step:s49",
+         "step:s41"
         ],
-        "out": "step:s63",
+        "out": "step:s50",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s64",
+     "id": "s51",
      "rule": "pv.split",
      "inputs": [
-      "step:s63"
+      "step:s50"
      ],
      "result": [
       5,
@@ -9651,10 +6500,10 @@
      "reason": "write the ones used, 25, in the place-value chart, one digit per place",
      "in": [
       0,
-      28,
-      29,
-      33,
-      34
+      21,
+      22,
+      26,
+      27
      ],
      "aux": [
       {
@@ -9662,21 +6511,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s60",
-         "step:s63"
+         "step:s47",
+         "step:s50"
         ],
-        "out": "step:s66",
+        "out": "step:s53",
         "span": 5
        }
       }
      ]
     },
     {
-     "id": "s65",
+     "id": "s52",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s4#0",
-      "step:s64#0"
+      "step:s51#0"
      ],
      "result": "no regroup",
      "reason": "7 is at least 5, so subtract the ones as they are",
@@ -9694,31 +6543,31 @@
      ],
      "in": [
       0,
-      28,
-      29,
-      33,
-      34
+      21,
+      22,
+      26,
+      27
      ]
     },
     {
-     "id": "s66",
+     "id": "s53",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#0",
-      "step:s64#0"
+      "step:s51#0"
      ],
      "result": 2,
      "reason": "subtract the ones digits: 7 − 5",
      "after": [
-      "step:s65"
+      "step:s52"
      ],
      "in": [
       0,
-      28,
-      29,
-      33,
-      34,
-      35
+      21,
+      22,
+      26,
+      27,
+      28
      ],
      "aux": [
       {
@@ -9727,20 +6576,20 @@
        "call": {
         "inputs": [
          "step:s4#0",
-         "step:s64#0"
+         "step:s51#0"
         ],
-        "out": "step:s66",
+        "out": "step:s53",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s67",
+     "id": "s54",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s59",
-      "step:s64#1"
+      "step:s46",
+      "step:s51#1"
      ],
      "result": "no regroup",
      "reason": "2 is at least 2, so subtract the tens as they are",
@@ -9758,31 +6607,31 @@
      ],
      "in": [
       0,
-      28,
-      29,
-      33,
-      34
+      21,
+      22,
+      26,
+      27
      ]
     },
     {
-     "id": "s68",
+     "id": "s55",
      "rule": "sub.self",
      "inputs": [
-      "step:s59",
-      "step:s64#1"
+      "step:s46",
+      "step:s51#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
-      "step:s67"
+      "step:s54"
      ],
      "in": [
       0,
-      28,
-      29,
-      33,
-      34,
-      36
+      21,
+      22,
+      26,
+      27,
+      29
      ],
      "aux": [
       {
@@ -9790,33 +6639,33 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s59",
-         "step:s64#1"
+         "step:s46",
+         "step:s51#1"
         ],
-        "out": "step:s68",
+        "out": "step:s55",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s69",
+     "id": "s56",
      "rule": "test.zero",
      "inputs": [
-      "step:s66"
+      "step:s53"
      ],
      "result": false,
      "reason": "2 left over: it does not divide",
      "in": [
       0,
-      28
+      21
      ]
     },
     {
-     "id": "s70",
+     "id": "s57",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s69"
+      "step:s56"
      ],
      "result": "go on",
      "reason": "5 does not divide it: no pair, go on",
@@ -9831,15 +6680,15 @@
      ]
     },
     {
-     "id": "s71",
+     "id": "s58",
      "rule": "cnt.next",
      "inputs": [
-      "step:s54"
+      "step:s41"
      ],
      "result": 6,
      "reason": "the next number to try: 6",
      "after": [
-      "step:s70"
+      "step:s57"
      ],
      "aux": [
       {
@@ -9852,10 +6701,10 @@
      ]
     },
     {
-     "id": "s72",
+     "id": "s59",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s71",
+      "step:s58",
       "step:s1#1"
      ],
      "result": "try it",
@@ -9877,11 +6726,11 @@
      ]
     },
     {
-     "id": "s73",
+     "id": "s60",
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s71"
+      "step:s58"
      ],
      "result": "divide",
      "reason": "7 tens is at least 6: make groups of 6",
@@ -9892,7 +6741,7 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s72"
+      "step:s59"
      ],
      "aux": [
       {
@@ -9901,9 +6750,9 @@
        "call": {
         "inputs": [
          "given:n",
-         "step:s71"
+         "step:s58"
         ],
-        "out": "step:s86",
+        "out": "step:s73",
         "span": 14
        }
       },
@@ -9914,21 +6763,21 @@
      ],
      "in": [
       0,
-      37,
-      38
+      30,
+      31
      ]
     },
     {
-     "id": "s74",
+     "id": "s61",
      "rule": "div.qdigit",
      "inputs": [
       "step:s4#1",
-      "step:s71"
+      "step:s58"
      ],
      "result": 1,
      "reason": "how many 6s fit in 7 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s73"
+      "step:s60"
      ],
      "aux": [
       {
@@ -9938,24 +6787,24 @@
      ],
      "in": [
       0,
-      37,
-      38
+      30,
+      31
      ]
     },
     {
-     "id": "s75",
+     "id": "s62",
      "rule": "mul.one",
      "inputs": [
-      "step:s71",
-      "step:s74"
+      "step:s58",
+      "step:s61"
      ],
      "result": 6,
      "reason": "1 × 6 is 6 tens used",
      "in": [
       0,
-      37,
-      38,
-      39
+      30,
+      31,
+      32
      ],
      "aux": [
       {
@@ -9963,29 +6812,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s74",
-         "step:s71"
+         "step:s61",
+         "step:s58"
         ],
-        "out": "step:s75",
+        "out": "step:s62",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s76",
+     "id": "s63",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#1",
-      "step:s75"
+      "step:s62"
      ],
      "result": 1,
      "reason": "take the tens used from the tens there are: 7 − 6",
      "in": [
       0,
-      37,
-      38,
-      40
+      30,
+      31,
+      33
      ],
      "aux": [
       {
@@ -9994,19 +6843,19 @@
        "call": {
         "inputs": [
          "step:s4#1",
-         "step:s75"
+         "step:s62"
         ],
-        "out": "step:s76",
+        "out": "step:s63",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s77",
+     "id": "s64",
      "rule": "pv.compose",
      "inputs": [
-      "step:s76",
+      "step:s63",
       "step:s4#0"
      ],
      "result": 17,
@@ -10019,16 +6868,16 @@
      ],
      "in": [
       0,
-      37,
-      38
+      30,
+      31
      ]
     },
     {
-     "id": "s78",
+     "id": "s65",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s77",
-      "step:s71"
+      "step:s64",
+      "step:s58"
      ],
      "result": "divide",
      "reason": "17 ones is at least 6: make groups of 6",
@@ -10046,21 +6895,21 @@
      ],
      "in": [
       0,
-      37,
-      38
+      30,
+      31
      ]
     },
     {
-     "id": "s79",
+     "id": "s66",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s77",
-      "step:s71"
+      "step:s64",
+      "step:s58"
      ],
      "result": 2,
      "reason": "how many 6s fit in 17 ones? 2, so 2 in the ones of the quotient",
      "after": [
-      "step:s78"
+      "step:s65"
      ],
      "aux": [
       {
@@ -10070,24 +6919,24 @@
      ],
      "in": [
       0,
-      37,
-      38
+      30,
+      31
      ]
     },
     {
-     "id": "s80",
+     "id": "s67",
      "rule": "mul.fact",
      "inputs": [
-      "step:s79",
-      "step:s71"
+      "step:s66",
+      "step:s58"
      ],
      "result": 12,
      "reason": "2 × 6 = 12 ones used",
      "in": [
       0,
-      37,
-      38,
-      41
+      30,
+      31,
+      34
      ],
      "aux": [
       {
@@ -10095,20 +6944,20 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s79",
-         "step:s71"
+         "step:s66",
+         "step:s58"
         ],
-        "out": "step:s80",
+        "out": "step:s67",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s81",
+     "id": "s68",
      "rule": "pv.split",
      "inputs": [
-      "step:s80"
+      "step:s67"
      ],
      "result": [
       2,
@@ -10117,10 +6966,10 @@
      "reason": "write the ones used, 12, in the place-value chart, one digit per place",
      "in": [
       0,
-      37,
-      38,
-      42,
-      43
+      30,
+      31,
+      35,
+      36
      ],
      "aux": [
       {
@@ -10128,21 +6977,21 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s77",
-         "step:s80"
+         "step:s64",
+         "step:s67"
         ],
-        "out": "step:s83",
+        "out": "step:s70",
         "span": 5
        }
       }
      ]
     },
     {
-     "id": "s82",
+     "id": "s69",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s4#0",
-      "step:s81#0"
+      "step:s68#0"
      ],
      "result": "no regroup",
      "reason": "7 is at least 2, so subtract the ones as they are",
@@ -10160,31 +7009,31 @@
      ],
      "in": [
       0,
-      37,
-      38,
-      42,
-      43
+      30,
+      31,
+      35,
+      36
      ]
     },
     {
-     "id": "s83",
+     "id": "s70",
      "rule": "sub.fact",
      "inputs": [
       "step:s4#0",
-      "step:s81#0"
+      "step:s68#0"
      ],
      "result": 5,
      "reason": "subtract the ones digits: 7 − 2",
      "after": [
-      "step:s82"
+      "step:s69"
      ],
      "in": [
       0,
-      37,
-      38,
-      42,
-      43,
-      44
+      30,
+      31,
+      35,
+      36,
+      37
      ],
      "aux": [
       {
@@ -10193,20 +7042,20 @@
        "call": {
         "inputs": [
          "step:s4#0",
-         "step:s81#0"
+         "step:s68#0"
         ],
-        "out": "step:s83",
+        "out": "step:s70",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s84",
+     "id": "s71",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s76",
-      "step:s81#1"
+      "step:s63",
+      "step:s68#1"
      ],
      "result": "no regroup",
      "reason": "1 is at least 1, so subtract the tens as they are",
@@ -10224,31 +7073,31 @@
      ],
      "in": [
       0,
-      37,
-      38,
-      42,
-      43
+      30,
+      31,
+      35,
+      36
      ]
     },
     {
-     "id": "s85",
+     "id": "s72",
      "rule": "sub.self",
      "inputs": [
-      "step:s76",
-      "step:s81#1"
+      "step:s63",
+      "step:s68#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
-      "step:s84"
+      "step:s71"
      ],
      "in": [
       0,
-      37,
-      38,
-      42,
-      43,
-      45
+      30,
+      31,
+      35,
+      36,
+      38
      ],
      "aux": [
       {
@@ -10256,33 +7105,33 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s76",
-         "step:s81#1"
+         "step:s63",
+         "step:s68#1"
         ],
-        "out": "step:s85",
+        "out": "step:s72",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s86",
+     "id": "s73",
      "rule": "test.zero",
      "inputs": [
-      "step:s83"
+      "step:s70"
      ],
      "result": false,
      "reason": "5 left over: it does not divide",
      "in": [
       0,
-      37
+      30
      ]
     },
     {
-     "id": "s87",
+     "id": "s74",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s86"
+      "step:s73"
      ],
      "result": "go on",
      "reason": "6 does not divide it: no pair, go on",
@@ -10297,15 +7146,15 @@
      ]
     },
     {
-     "id": "s88",
+     "id": "s75",
      "rule": "cnt.next",
      "inputs": [
-      "step:s71"
+      "step:s58"
      ],
      "result": 7,
      "reason": "the next number to try: 7",
      "after": [
-      "step:s87"
+      "step:s74"
      ],
      "aux": [
       {
@@ -10318,10 +7167,10 @@
      ]
     },
     {
-     "id": "s89",
+     "id": "s76",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s88",
+      "step:s75",
       "step:s1#1"
      ],
      "result": "try it",
@@ -10343,11 +7192,11 @@
      ]
     },
     {
-     "id": "s90",
+     "id": "s77",
      "rule": "div.decide_divide",
      "inputs": [
       "step:s4#1",
-      "step:s88"
+      "step:s75"
      ],
      "result": "divide",
      "reason": "7 tens is at least 7: make groups of 7",
@@ -10358,7 +7207,7 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s89"
+      "step:s76"
      ],
      "aux": [
       {
@@ -10367,9 +7216,9 @@
        "call": {
         "inputs": [
          "given:n",
-         "step:s88"
+         "step:s75"
         ],
-        "out": "step:s99",
+        "out": "step:s86",
         "span": 10
        }
       },
@@ -10380,21 +7229,21 @@
      ],
      "in": [
       0,
-      46,
-      47
+      39,
+      40
      ]
     },
     {
-     "id": "s91",
+     "id": "s78",
      "rule": "div.self",
      "inputs": [
       "step:s4#1",
-      "step:s88"
+      "step:s75"
      ],
      "result": 1,
      "reason": "how many 7s fit in 7 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s90"
+      "step:s77"
      ],
      "aux": [
       {
@@ -10404,24 +7253,24 @@
      ],
      "in": [
       0,
-      46,
-      47
+      39,
+      40
      ]
     },
     {
-     "id": "s92",
+     "id": "s79",
      "rule": "mul.one",
      "inputs": [
-      "step:s88",
-      "step:s91"
+      "step:s75",
+      "step:s78"
      ],
      "result": 7,
      "reason": "1 × 7 is 7 tens used",
      "in": [
       0,
-      46,
-      47,
-      48
+      39,
+      40,
+      41
      ],
      "aux": [
       {
@@ -10429,29 +7278,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s91",
-         "step:s88"
+         "step:s78",
+         "step:s75"
         ],
-        "out": "step:s92",
+        "out": "step:s79",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s93",
+     "id": "s80",
      "rule": "sub.self",
      "inputs": [
       "step:s4#1",
-      "step:s92"
+      "step:s79"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 7 − 7: nothing is left",
      "in": [
       0,
-      46,
-      47,
-      49
+      39,
+      40,
+      42
      ],
      "aux": [
       {
@@ -10460,19 +7309,19 @@
        "call": {
         "inputs": [
          "step:s4#1",
-         "step:s92"
+         "step:s79"
         ],
-        "out": "step:s93",
+        "out": "step:s80",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s94",
+     "id": "s81",
      "rule": "pv.compose",
      "inputs": [
-      "step:s93",
+      "step:s80",
       "step:s4#0"
      ],
      "result": 7,
@@ -10485,16 +7334,16 @@
      ],
      "in": [
       0,
-      46,
-      47
+      39,
+      40
      ]
     },
     {
-     "id": "s95",
+     "id": "s82",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s94",
-      "step:s88"
+      "step:s81",
+      "step:s75"
      ],
      "result": "divide",
      "reason": "7 ones is at least 7: make groups of 7",
@@ -10512,21 +7361,21 @@
      ],
      "in": [
       0,
-      46,
-      47
+      39,
+      40
      ]
     },
     {
-     "id": "s96",
+     "id": "s83",
      "rule": "div.self",
      "inputs": [
-      "step:s94",
-      "step:s88"
+      "step:s81",
+      "step:s75"
      ],
      "result": 1,
      "reason": "how many 7s fit in 7 ones? 1, so 1 in the ones of the quotient",
      "after": [
-      "step:s95"
+      "step:s82"
      ],
      "aux": [
       {
@@ -10536,24 +7385,24 @@
      ],
      "in": [
       0,
-      46,
-      47
+      39,
+      40
      ]
     },
     {
-     "id": "s97",
+     "id": "s84",
      "rule": "mul.one",
      "inputs": [
-      "step:s88",
-      "step:s96"
+      "step:s75",
+      "step:s83"
      ],
      "result": 7,
      "reason": "1 × 7 is 7 ones used",
      "in": [
       0,
-      46,
-      47,
-      50
+      39,
+      40,
+      43
      ],
      "aux": [
       {
@@ -10561,29 +7410,29 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s96",
-         "step:s88"
+         "step:s83",
+         "step:s75"
         ],
-        "out": "step:s97",
+        "out": "step:s84",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s98",
+     "id": "s85",
      "rule": "sub.self",
      "inputs": [
-      "step:s94",
-      "step:s97"
+      "step:s81",
+      "step:s84"
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 7 − 7: nothing is left",
      "in": [
       0,
-      46,
-      47,
-      51
+      39,
+      40,
+      44
      ],
      "aux": [
       {
@@ -10591,33 +7440,33 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s94",
-         "step:s97"
+         "step:s81",
+         "step:s84"
         ],
-        "out": "step:s98",
+        "out": "step:s85",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s99",
+     "id": "s86",
      "rule": "test.zero",
      "inputs": [
-      "step:s98"
+      "step:s85"
      ],
      "result": true,
      "reason": "0 left over: nothing left, so it divides",
      "in": [
       0,
-      46
+      39
      ]
     },
     {
-     "id": "s100",
+     "id": "s87",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s99"
+      "step:s86"
      ],
      "result": "write the pair",
      "reason": "7 divides it: write 7 and its partner",
@@ -10632,16 +7481,16 @@
      ]
     },
     {
-     "id": "s101",
+     "id": "s88",
      "rule": "pv.compose",
      "inputs": [
-      "step:s91",
-      "step:s96"
+      "step:s78",
+      "step:s83"
      ],
      "result": 11,
      "reason": "read the quotient: the partner off the chart: 11",
      "after": [
-      "step:s100"
+      "step:s87"
      ],
      "aux": [
       {
@@ -10654,12 +7503,12 @@
      ]
     },
     {
-     "id": "s102",
+     "id": "s89",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
+      "step:s75",
       "step:s88",
-      "step:s101",
       "step:s1#1"
      ],
      "result": false,
@@ -10691,7 +7540,7 @@
     },
     {
      "id": 2,
-     "name": "divide",
+     "name": "by_ones_digit",
      "parent": 1,
      "params": [
       "given:n",
@@ -10700,443 +7549,380 @@
     },
     {
      "id": 3,
-     "name": "fact_or_one",
-     "parent": 2,
+     "name": "divides",
+     "parent": 0,
      "params": [
-      "step:s6",
-      "step:s2"
+      "given:n",
+      "step:s7"
      ]
     },
     {
      "id": 4,
-     "name": "sub_any",
-     "parent": 2,
+     "name": "divide",
+     "parent": 3,
      "params": [
-      "step:s4#1",
+      "given:n",
       "step:s7"
      ]
     },
     {
      "id": 5,
      "name": "fact_or_one",
-     "parent": 2,
+     "parent": 4,
      "params": [
-      "step:s11",
-      "step:s2"
+      "step:s10",
+      "step:s7"
      ]
     },
     {
      "id": 6,
      "name": "sub_any",
-     "parent": 2,
+     "parent": 4,
      "params": [
-      "step:s9",
-      "step:s12"
+      "step:s4#1",
+      "step:s11"
      ]
     },
     {
      "id": 7,
-     "name": "column_sub",
-     "parent": 6,
+     "name": "fact_or_one",
+     "parent": 4,
      "params": [
-      "step:s9",
-      "step:s12"
+      "step:s15",
+      "step:s7"
      ]
     },
     {
      "id": 8,
-     "name": "sub_digits",
-     "parent": 7,
+     "name": "sub_any",
+     "parent": 4,
      "params": [
-      "step:s4#0",
-      "step:s13#0"
+      "step:s13",
+      "step:s16"
      ]
     },
     {
      "id": 9,
-     "name": "sub_digits",
-     "parent": 7,
+     "name": "column_sub",
+     "parent": 8,
      "params": [
-      "step:s8",
-      "step:s13#1"
+      "step:s13",
+      "step:s16"
      ]
     },
     {
      "id": 10,
-     "name": "divides",
-     "parent": 0,
+     "name": "sub_digits",
+     "parent": 9,
      "params": [
-      "given:n",
-      "step:s20"
+      "step:s4#0",
+      "step:s17#0"
      ]
     },
     {
      "id": 11,
-     "name": "divide",
-     "parent": 10,
+     "name": "sub_digits",
+     "parent": 9,
      "params": [
-      "given:n",
-      "step:s20"
+      "step:s12",
+      "step:s17#1"
      ]
     },
     {
      "id": 12,
-     "name": "fact_or_one",
-     "parent": 11,
+     "name": "divides",
+     "parent": 0,
      "params": [
-      "step:s23",
-      "step:s20"
+      "given:n",
+      "step:s24"
      ]
     },
     {
      "id": 13,
-     "name": "sub_any",
-     "parent": 11,
+     "name": "divide",
+     "parent": 12,
      "params": [
-      "step:s4#1",
+      "given:n",
       "step:s24"
      ]
     },
     {
      "id": 14,
      "name": "fact_or_one",
-     "parent": 11,
+     "parent": 13,
      "params": [
-      "step:s28",
-      "step:s20"
+      "step:s27",
+      "step:s24"
      ]
     },
     {
      "id": 15,
      "name": "sub_any",
-     "parent": 11,
+     "parent": 13,
      "params": [
-      "step:s26",
-      "step:s29"
+      "step:s4#1",
+      "step:s28"
      ]
     },
     {
      "id": 16,
-     "name": "column_sub",
-     "parent": 15,
+     "name": "fact_or_one",
+     "parent": 13,
      "params": [
-      "step:s26",
-      "step:s29"
+      "step:s32",
+      "step:s24"
      ]
     },
     {
      "id": 17,
-     "name": "sub_digits",
-     "parent": 16,
+     "name": "sub_any",
+     "parent": 13,
      "params": [
-      "step:s4#0",
-      "step:s30#0"
+      "step:s30",
+      "step:s33"
      ]
     },
     {
      "id": 18,
-     "name": "sub_digits",
-     "parent": 16,
+     "name": "column_sub",
+     "parent": 17,
      "params": [
-      "step:s25",
-      "step:s30#1"
+      "step:s30",
+      "step:s33"
      ]
     },
     {
      "id": 19,
-     "name": "divides",
-     "parent": 0,
+     "name": "sub_digits",
+     "parent": 18,
      "params": [
-      "given:n",
-      "step:s37"
+      "step:s4#0",
+      "step:s34#0"
      ]
     },
     {
      "id": 20,
-     "name": "divide",
-     "parent": 19,
+     "name": "sub_digits",
+     "parent": 18,
      "params": [
-      "given:n",
-      "step:s37"
+      "step:s29",
+      "step:s34#1"
      ]
     },
     {
      "id": 21,
-     "name": "fact_or_one",
-     "parent": 20,
+     "name": "divides",
+     "parent": 0,
      "params": [
-      "step:s40",
-      "step:s37"
+      "given:n",
+      "step:s41"
      ]
     },
     {
      "id": 22,
-     "name": "sub_any",
-     "parent": 20,
+     "name": "divide",
+     "parent": 21,
      "params": [
-      "step:s4#1",
+      "given:n",
       "step:s41"
      ]
     },
     {
      "id": 23,
      "name": "fact_or_one",
-     "parent": 20,
+     "parent": 22,
      "params": [
-      "step:s45",
-      "step:s37"
+      "step:s44",
+      "step:s41"
      ]
     },
     {
      "id": 24,
      "name": "sub_any",
-     "parent": 20,
+     "parent": 22,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s4#1",
+      "step:s45"
      ]
     },
     {
      "id": 25,
-     "name": "column_sub",
-     "parent": 24,
+     "name": "fact_or_one",
+     "parent": 22,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s49",
+      "step:s41"
      ]
     },
     {
      "id": 26,
-     "name": "sub_digits",
-     "parent": 25,
+     "name": "sub_any",
+     "parent": 22,
      "params": [
-      "step:s4#0",
-      "step:s47#0"
+      "step:s47",
+      "step:s50"
      ]
     },
     {
      "id": 27,
-     "name": "sub_digits",
-     "parent": 25,
+     "name": "column_sub",
+     "parent": 26,
      "params": [
-      "step:s42",
-      "step:s47#1"
+      "step:s47",
+      "step:s50"
      ]
     },
     {
      "id": 28,
-     "name": "divides",
-     "parent": 0,
+     "name": "sub_digits",
+     "parent": 27,
      "params": [
-      "given:n",
-      "step:s54"
+      "step:s4#0",
+      "step:s51#0"
      ]
     },
     {
      "id": 29,
-     "name": "divide",
-     "parent": 28,
+     "name": "sub_digits",
+     "parent": 27,
      "params": [
-      "given:n",
-      "step:s54"
+      "step:s46",
+      "step:s51#1"
      ]
     },
     {
      "id": 30,
-     "name": "fact_or_one",
-     "parent": 29,
+     "name": "divides",
+     "parent": 0,
      "params": [
-      "step:s57",
-      "step:s54"
+      "given:n",
+      "step:s58"
      ]
     },
     {
      "id": 31,
-     "name": "sub_any",
-     "parent": 29,
+     "name": "divide",
+     "parent": 30,
      "params": [
-      "step:s4#1",
+      "given:n",
       "step:s58"
      ]
     },
     {
      "id": 32,
      "name": "fact_or_one",
-     "parent": 29,
+     "parent": 31,
      "params": [
-      "step:s62",
-      "step:s54"
+      "step:s61",
+      "step:s58"
      ]
     },
     {
      "id": 33,
      "name": "sub_any",
-     "parent": 29,
+     "parent": 31,
      "params": [
-      "step:s60",
-      "step:s63"
+      "step:s4#1",
+      "step:s62"
      ]
     },
     {
      "id": 34,
-     "name": "column_sub",
-     "parent": 33,
+     "name": "fact_or_one",
+     "parent": 31,
      "params": [
-      "step:s60",
-      "step:s63"
+      "step:s66",
+      "step:s58"
      ]
     },
     {
      "id": 35,
-     "name": "sub_digits",
-     "parent": 34,
+     "name": "sub_any",
+     "parent": 31,
      "params": [
-      "step:s4#0",
-      "step:s64#0"
+      "step:s64",
+      "step:s67"
      ]
     },
     {
      "id": 36,
-     "name": "sub_digits",
-     "parent": 34,
+     "name": "column_sub",
+     "parent": 35,
      "params": [
-      "step:s59",
-      "step:s64#1"
+      "step:s64",
+      "step:s67"
      ]
     },
     {
      "id": 37,
-     "name": "divides",
-     "parent": 0,
+     "name": "sub_digits",
+     "parent": 36,
      "params": [
-      "given:n",
-      "step:s71"
+      "step:s4#0",
+      "step:s68#0"
      ]
     },
     {
      "id": 38,
-     "name": "divide",
-     "parent": 37,
+     "name": "sub_digits",
+     "parent": 36,
      "params": [
-      "given:n",
-      "step:s71"
+      "step:s63",
+      "step:s68#1"
      ]
     },
     {
      "id": 39,
-     "name": "fact_or_one",
-     "parent": 38,
+     "name": "divides",
+     "parent": 0,
      "params": [
-      "step:s74",
-      "step:s71"
+      "given:n",
+      "step:s75"
      ]
     },
     {
      "id": 40,
-     "name": "sub_any",
-     "parent": 38,
+     "name": "divide",
+     "parent": 39,
      "params": [
-      "step:s4#1",
+      "given:n",
       "step:s75"
      ]
     },
     {
      "id": 41,
      "name": "fact_or_one",
-     "parent": 38,
+     "parent": 40,
      "params": [
-      "step:s79",
-      "step:s71"
+      "step:s78",
+      "step:s75"
      ]
     },
     {
      "id": 42,
      "name": "sub_any",
-     "parent": 38,
+     "parent": 40,
      "params": [
-      "step:s77",
-      "step:s80"
+      "step:s4#1",
+      "step:s79"
      ]
     },
     {
      "id": 43,
-     "name": "column_sub",
-     "parent": 42,
+     "name": "fact_or_one",
+     "parent": 40,
      "params": [
-      "step:s77",
-      "step:s80"
+      "step:s83",
+      "step:s75"
      ]
     },
     {
      "id": 44,
-     "name": "sub_digits",
-     "parent": 43,
-     "params": [
-      "step:s4#0",
-      "step:s81#0"
-     ]
-    },
-    {
-     "id": 45,
-     "name": "sub_digits",
-     "parent": 43,
-     "params": [
-      "step:s76",
-      "step:s81#1"
-     ]
-    },
-    {
-     "id": 46,
-     "name": "divides",
-     "parent": 0,
-     "params": [
-      "given:n",
-      "step:s88"
-     ]
-    },
-    {
-     "id": 47,
-     "name": "divide",
-     "parent": 46,
-     "params": [
-      "given:n",
-      "step:s88"
-     ]
-    },
-    {
-     "id": 48,
-     "name": "fact_or_one",
-     "parent": 47,
-     "params": [
-      "step:s91",
-      "step:s88"
-     ]
-    },
-    {
-     "id": 49,
      "name": "sub_any",
-     "parent": 47,
+     "parent": 40,
      "params": [
-      "step:s4#1",
-      "step:s92"
-     ]
-    },
-    {
-     "id": 50,
-     "name": "fact_or_one",
-     "parent": 47,
-     "params": [
-      "step:s96",
-      "step:s88"
-     ]
-    },
-    {
-     "id": 51,
-     "name": "sub_any",
-     "parent": 47,
-     "params": [
-      "step:s94",
-      "step:s97"
+      "step:s81",
+      "step:s84"
      ]
     }
    ]

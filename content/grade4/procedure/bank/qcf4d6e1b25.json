@@ -533,326 +533,6 @@
    ]
   },
   {
-   "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s9",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.decide_num_same",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": "use the product of the numerators",
-     "reason": "neither 4 nor 7 is a multiple of the other: use 4 × 7",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "frac.decide_num_same"
-      }
-     ],
-     "in": [
-      0
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:x#0",
-      "given:y#0"
-     ],
-     "result": 28,
-     "reason": "multiply the numerator by the other numerator: 4 × 7",
-     "after": [
-      "step:s1"
-     ],
-     "in": [
-      0,
-      1
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_n,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#0",
-         "given:y#0"
-        ],
-        "out": "step:s2",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "given:y#0",
-      "given:x#1"
-     ],
-     "result": 70,
-     "reason": "7 × 10: each digit moves 1 place up",
-     "in": [
-      0,
-      2
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,c_n",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:x#1",
-         "given:y#0"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "given:y#1"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the denominator, 12, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      3,
-      4
-     ],
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n0",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "given:y#1",
-         "given:x#0"
-        ],
-        "out": "step:s8",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.one",
-     "inputs": [
-      "given:x#0",
-      "step:s4#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4",
-     "in": [
-      0,
-      3,
-      4,
-      5
-     ],
-     "aux": [
-      {
-       "key": "partial_products:da,db",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "given:x#0"
-        ],
-        "out": "step:s5",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "pv.term",
-     "inputs": [
-      "step:s5",
-      "place:1"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40",
-     "in": [
-      0,
-      3,
-      4
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s4#0",
-      "given:x#0"
-     ],
-     "result": 8,
-     "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 4 = 8",
-     "in": [
-      0,
-      3,
-      4,
-      6
-     ],
-     "aux": [
-      {
-       "key": "partial_products:da,db",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s4#0",
-         "given:x#0"
-        ],
-        "out": "step:s7",
-        "span": 1
-       }
-      }
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": 48,
-     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
-     "in": [
-      0,
-      3,
-      4,
-      7,
-      8
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s2",
-      "step:s3",
-      "step:s2",
-      "step:s8"
-     ],
-     "result": "<",
-     "reason": "the same number of parts: seventieths are smaller than forty-eighths, so 28/70 is less than 28/48",
-     "aux": [
-      {
-       "key": "frac_compare:a_d,a_n,c_d,c_n",
-       "op": "frac.via_numerators"
-      }
-     ],
-     "in": [
-      0
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#0",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:x#1",
-      "given:y#0"
-     ]
-    },
-    {
-     "id": 3,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:y#1",
-      "given:x#0"
-     ]
-    },
-    {
-     "id": 4,
-     "name": "partial_products",
-     "parent": 3,
-     "params": [
-      "given:y#1",
-      "given:x#0"
-     ]
-    },
-    {
-     "id": 5,
-     "name": "fact_or_one",
-     "parent": 4,
-     "params": [
-      "step:s5#1",
-      "given:x#0"
-     ]
-    },
-    {
-     "id": 6,
-     "name": "fact_or_one",
-     "parent": 4,
-     "params": [
-      "step:s5#0",
-      "given:x#0"
-     ]
-    },
-    {
-     "id": 7,
-     "name": "add_many",
-     "parent": 4,
-     "params": [
-      "step:s7",
-      "step:s8"
-     ]
-    },
-    {
-     "id": 8,
-     "name": "add_any",
-     "parent": 7,
-     "params": [
-      "step:s7",
-      "step:s8"
-     ]
-    }
-   ]
-  },
-  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s18",
    "steps": [
@@ -1297,6 +977,326 @@
      "params": [
       "step:s9",
       "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 4 nor 7 is a multiple of the other: use 4 × 7",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": 28,
+     "reason": "multiply the numerator by the other numerator: 4 × 7",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:y#0",
+      "given:x#1"
+     ],
+     "result": 70,
+     "reason": "7 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:x#0",
+      "step:s4#1"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4",
+     "in": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "given:x#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#0",
+      "given:x#0"
+     ],
+     "result": 8,
+     "reason": "the ones digit of the denominator times the ones digit of the other numerator: 2 × 4 = 8",
+     "in": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "given:x#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": 48,
+     "reason": "add the first of the partial products and the second of the partial products: 40 + 8",
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s2",
+      "step:s8"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: seventieths are smaller than forty-eighths, so 28/70 is less than 28/48",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:y#1",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "partial_products",
+     "parent": 3,
+     "params": [
+      "given:y#1",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s5#1",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s5#0",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 4,
+     "params": [
+      "step:s7",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 7,
+     "params": [
+      "step:s7",
+      "step:s8"
      ]
     }
    ]

@@ -53,6 +53,14 @@ class Forms(unittest.TestCase):
         n = nodes([SUM], item("p", "sum", trace(("fact", []), ("ans", []))))
         self.assertEqual(n, {})                      # nothing but base: practice of the base, no skill
 
+    def test_a_step_marked_base_is_no_skill(self):
+        # a rule is base only within the base list's bounds: the solver marks those steps, and only those
+        small = trace(("add", []), ("ans", []))
+        small["steps"][0]["base"] = "add_within_1000"
+        big = trace(("add", []), ("ans", []))
+        n = nodes([SUM, TOTAL], item("p", "sum", small), item("p2", "sum", small),
+                  item("q", "total", big), item("q2", "total", big))
+        self.assertEqual(sorted(n), ["total(a, b, c)"])     # sum is practice of the base; total's add is its own
 
     def test_no_family_wording_reaches_the_graph(self):
         # family ids and wording describe collected problems and stay on the skill side (procedure/tasks.md)
@@ -154,6 +162,24 @@ class Edges(unittest.TestCase):
                   item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
                   item("r", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))))
         self.assertNotIn("choose:total(a, b, c)", n)
+
+
+    def test_a_form_used_as_a_whole_with_several_ways_does_not_split_its_user(self):
+        # cmp is solved by a call of "c" that uses way x or way y; one problem of cmp has only way x, so choosing is a
+        # skill; a list problem calls "c" in its solution, one way or the other, and is one skill that uses the choice
+        CMP, LST, X, Y = fam("cmp", "cmp", ["a", "b"]), fam("lst", "lst", ["xs"]), fam("fx", "fx", ["a"]), fam("fy", "fy", ["a"])
+        wx = [("x", ["c0"]), ("w", ["c0"])]
+        wy = [("y", ["c0"]), ("w", ["c0"])]
+        c = [("c0", "c", None)]
+        n = nodes([CMP, LST, X, Y],
+                  item("ex", "fx", trace(("x", []))), item("ex2", "fx", trace(("x", []))),
+                  item("ey", "fy", trace(("y", []))), item("ey2", "fy", trace(("y", []))),
+                  item("p", "cmp", trace(*wx, calls=c), trace(*wy, calls=c)), item("p2", "cmp", trace(*wx, calls=c)),
+                  item("q", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=c)),
+                  item("q2", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=c)))
+        self.assertEqual(sorted(k for k in n if k.startswith("lst")), ["lst(xs)"])
+        self.assertEqual(n["lst(xs)"]["prereqs"], ["choose:cmp(a, b)"])
+        self.assertEqual(sorted(n["choose:cmp(a, b)"]["prereqs"]), ["cmp(a, b)#1", "cmp(a, b)#2"])
 
 
 class Refusals(unittest.TestCase):

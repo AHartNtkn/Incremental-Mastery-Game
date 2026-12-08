@@ -335,6 +335,215 @@
    ]
   },
   {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write one number, 7, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the other number, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": ">",
+     "reason": "the second fraction against one whole: 4 parts against the 3 parts of the whole, so it is more than 1",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "<",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
    "method": "taught: comparing by compare the sizes of the parts",
    "answer": "step:s9",
    "steps": [
@@ -650,215 +859,6 @@
      "params": [
       "given:y#1",
       "given:x#0"
-     ]
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one whole",
-   "answer": "step:s8",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "pv.split",
-     "inputs": [
-      "given:x#0"
-     ],
-     "result": [
-      7
-     ],
-     "reason": "write one number, 7, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s2",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": 1,
-     "reason": "count the places of one number: 1",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
-      "given:x#1"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the other number, 12, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": 2,
-     "reason": "count the places of the other number: 2",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s2",
-      "step:s4"
-     ],
-     "result": "<",
-     "reason": "1 place and 2 places",
-     "aux": [
-      {
-       "key": "compare_big:na,nb",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s6",
-     "rule": "cmp.decide_more_places",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "more places wins",
-     "reason": "the number with more places is the larger",
-     "kind": "decision",
-     "options": [
-      "more places wins",
-      "line up the places"
-     ],
-     "feature": "one number has more places",
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:y#0",
-      "given:y#1"
-     ],
-     "result": ">",
-     "reason": "the second fraction against one whole: 4 parts against the 3 parts of the whole, so it is more than 1",
-     "after": [
-      "step:s6"
-     ],
-     "in": [
-      0,
-      4,
-      5
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s5",
-      "step:s7"
-     ],
-     "result": "<",
-     "reason": "where each falls against one whole settles it",
-     "aux": [
-      {
-       "key": "frac_compare:r1,r2",
-       "op": "frac.via_benchmark"
-      }
-     ],
-     "in": [
-      0
-     ]
-    }
-   ],
-   "calls": [
-    {
-     "id": 0,
-     "name": "frac_compare",
-     "parent": null,
-     "params": [
-      "given:x#0",
-      "given:x#1",
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 1,
-     "name": "against_one",
-     "parent": 0,
-     "params": [
-      "given:x#0",
-      "given:x#1"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "compare",
-     "parent": 1,
-     "params": [
-      "given:x#0",
-      "given:x#1"
-     ]
-    },
-    {
-     "id": 3,
-     "name": "compare_big",
-     "parent": 2,
-     "params": [
-      "given:x#0",
-      "given:x#1"
-     ]
-    },
-    {
-     "id": 4,
-     "name": "against_one",
-     "parent": 0,
-     "params": [
-      "given:y#0",
-      "given:y#1"
-     ]
-    },
-    {
-     "id": 5,
-     "name": "compare",
-     "parent": 4,
-     "params": [
-      "given:y#0",
-      "given:y#1"
      ]
     }
    ]

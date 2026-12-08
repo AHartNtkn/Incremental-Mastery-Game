@@ -14,7 +14,7 @@ import itertools, json, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
-import collected, teacher
+import base_map, collected, teacher
 sys.path.insert(0, str(HERE.parents[3] / "procedure"))
 import construct  # noqa: E402
 
@@ -263,7 +263,7 @@ def main():
     bank.mkdir(exist_ok=True)
     for p in bank.glob("*.json"):
         p.unlink()
-    fams, written, unsolved, notations = {}, [], {}, {}
+    fams, written, unsolved, notations, failed = {}, [], {}, {}, []
     for q in COLLECTED:
         if q["form"] not in collected.FORMS:
             unsolved[q["form"]] = unsolved.get(q["form"], 0) + 1
@@ -276,7 +276,11 @@ def main():
         if len(sigs) > 1:
             fid = f"{fid}#{sigs.index(sig) + 1}"
         fams.setdefault(fid, {"id": fid, **fam})
-        ts = list(collected.FORMS[q["form"]].solve_all(g))
+        try:
+            ts = list(collected.FORMS[q["form"]].solve_all(g))
+        except Exception as e:     # a problem its form's solution cannot do: listed, left out of the bank
+            failed.append(f"{q['id']} ({q['form']}): {type(e).__name__}: {e}")
+            continue
         for method, t in ts:
             if t.givens != g:
                 sys.exit(f"{q['id']}: the solver changed the givens")
@@ -295,14 +299,18 @@ def main():
                 continue        # the same worked solution reached by choices that were not written (note 140)
             if any(tr["method"] == method for tr in traces):
                 method = f"{method} ({sum(tr['method'].startswith(method) for tr in traces) + 1})"
-            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps, "calls": t.nest})
+            tr = {"method": method, "answer": t.answer[0], "steps": t.steps, "calls": t.nest}
+            base_map.mark(tr, q["givens"])
+            traces.append(tr)
         q["traces"] = traces
         (bank / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
     if dropped:
         print("method choices no learner can get wrong, not written (note 140):",
               ", ".join(f"{r} {k}" for r, k in sorted(dropped.items())))
-    print(f"{len(fams)} families, {n} of {len(COLLECTED)} collected problems solved; "
+    for f in failed:
+        print("  not solved:", f)
+    print(f"{len(fams)} families, {n} of {len(COLLECTED)} collected problems solved; {len(failed)} failed; "
           f"{sum(unsolved.values())} problems of {len(unsolved)} forms not yet solved")
 
 
