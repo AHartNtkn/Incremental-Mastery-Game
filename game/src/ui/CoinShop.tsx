@@ -54,7 +54,7 @@ export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
     <div className="coinhud">
       <div className="coinrow">
         <b>{coins(g.coins.m)}</b>
-        <span className="rate">{y > 0 ? `+${coins(perHour(y))} an hour` : "Each lesson you pass pays coins over the next day."}</span>
+        <span className="rate">{y > 0 ? `+${coins(perHour(y))} an hour` : "Each new building brings coins over the next day."}</span>
       </div>
     </div>
   );
