@@ -1,7 +1,7 @@
 # 164. What size a skill is
 
-**Status:** answered (Claude, 2026-12-08). Governs: how P's steps 2 to 4 are applied when grade 4's
-solutions are written again as actions on pieces. Changes no accepted text.
+**Status:** answered (Claude, 2026-12-08); §6's paragraphs for P await the project lead's approval.
+Governs: how a skill graph is made and judged (P), and so grade 4's redo.
 
 **The question.** The project lead names Math Academy's public course lists as the target for what a skill
 is: its 4th grade course has 140 topics, each a whole task done one way, such as adding numbers of a given
@@ -74,5 +74,34 @@ split out their harder cases.
 3. Apply S1 to those steps. Decisions join their actions; finding-the-pieces steps stay; a larger size is
    a skill only where it brings a new case.
 
-The graph that results has skills of the target's kind, each posed as the smallest whole task that needs
+With §6's paragraphs, the graph that results has skills of the target's kind, each posed as the smallest whole task that needs
 it, and more of them than the topic list wherever S1 or S3 rule 4 separates what a topic teaches at once.
+
+## 6. What P lacks
+
+P's rules let a graph of 285 step-sized nodes through, so its standards for making and judging a graph
+miss what §§2-4 found. Proposed for P, "Philosophy: how skills are found":
+
+> **A skill is taught as a whole task.** Each skill is taught and tested as a whole task the learner does
+> from start to finish, done one way. What makes it a new skill is the one thing it adds to tasks the
+> learner can already do, and it is named for the task, not for the step it adds.
+
+> **A new skill is a new way to go wrong.** A task becomes a new skill where it gets harder in a way the
+> learner hasn't met before: a new action, a new case of one, or a new way of fitting actions together.
+> The same task done more times or on bigger values, with nothing new to get wrong, is practice.
+
+> **One action is one step, however it is written.** A written method may spread one action over several
+> lines, such as deciding to do something and then doing it. Those lines are one step. Steps are split
+> only where a learner could do one part without the other.
+
+> **A graph is checked against good course outlines.** Before a graph is accepted, it is compared with the
+> topic lists of well-regarded courses on the same subject. Each of their topics should be the whole task
+> of one of our skills or of a short chain of them, and each of our skills should belong to some topic.
+> Every difference is explained before the graph is accepted, and a skill nobody can explain this way,
+> such as one that exists only because of one unusual collected problem, is removed.
+
+Checked against P: they agree with "Find skills by solving problems" (every step is still a candidate,
+and the second paragraph says which candidates are new), "When a combination is its own skill" (which
+covers combining; the second paragraph covers scaling), "Which skills are included", and naming rules 3
+and 4 (a choice is still a step, taken as the action it picks). "A source's story is presentation"
+already says a word problem is its skill in a setting, so no paragraph repeats it.
