@@ -201,6 +201,34 @@ a lesson), the paragraph requires, at every point a purchase is open:
   upgrades to the same 4%.
 
 So under this reading the puzzles and upgrades together can move income by a few percent: coins would be
-nearly cosmetic. Read instead as a rule about the player's time (only puzzle play takes study time; buying
-does not), it bounds only how much a puzzle session may earn per minute against a lesson, and F_max is then
-set by some other goal. Which reading the project lead meant is a question of meaning, asked once.
+nearly cosmetic.
+
+**The reading the text supports: study time.** The sentence's condition is "when a lesson or review is
+available", and its comparison is with "doing it": it ranks what the player does at that moment. The
+paragraph before it gives coins their job as "things to do between study sessions", so coins are what the
+player turns to when no study is available, and the sentence says they never draw the player away from
+study when it is. Buying is instant and takes no study time; what can draw a player away is time spent on
+what coins open, that is, puzzle play. The income reading would also empty the paragraphs around it: A8 has
+upgrades "raise the town's coin income" and weigh as much as the puzzles, and "Each puzzle has a home" gives
+puzzles "a lasting boost to coin income"; a boost bounded by 1/N of income is none. So the sentence bounds
+time, not purchases.
+
+**It holds by construction on lesson-tied income.** Before mastery every coin arrives through a lesson's
+payment, and a puzzle's bonus only enlarges later payments. A player who plays puzzles instead of an
+available lesson earns nothing from the puzzle until it takes the lesson, so the lesson is always worth at
+least as much as the puzzle session that delays it. After mastery no lesson is available, and the sentence
+sets no bound. So it does not bound F_max; F_max is set by another goal (§9).
+
+## 9. Income after mastery cannot be a constant rate
+
+§7 let the town go on at N / T lessons a day after mastery. Then leave-one-out fails for a late puzzle. Let
+the full player finish buying within Δ of mastery and a player missing puzzle p earn a share (1 − q_p) of
+its income from p's monument on, q_p = β_p / F_max ≤ 1/P. If p's monument is bought at mastery (A9: the last
+one "shortly after mastering"), what the full player buys after it is earned at a rate r within Δ, and the
+other player earns it at (1 − q_p)·r, so its extra wait is q_p·Δ / (1 − q_p) < Δ: no wall. With a constant
+rate the wall needs every monument open by tick N(1 − ω·P), against A9. This is ask 126's §3 obstruction in
+lesson time. Its §5 construction resolves it the only way the rate can: income after mastery comes as a
+bounded amount within the completion window, then a much slower tail, whose rate sets the wall. In lesson
+time: mastery starts one more payment, of a size fixed from the course like a lesson's, paid within the
+window, and the tail continues at a rate that makes the wall a share ω of the player's own course. The
+window, the size of the mastery payment and ω are the numbers this needs; ω is note 148's.
