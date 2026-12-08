@@ -481,7 +481,7 @@ P("U3 L14 A1 b", "data_min_max", data=SHOES, which="greatest")
 P("U3 L14 A1 c", "data_min_max", data=SHOES, which="least")
 P("U3 L14 A1 d", "data_range", data=SHOES)
 P("U3 L14 A1 e", "take_away", x="9", y="7/8")
-GROWN = {"Jada": "5/4", "Priya": "7/8", "Andre": "3/4", "Elena": "1/2", "Han": "1 2/8", "Clare": "1", "Tyler": "1 1/8", "Kiran": "6/8", "Diego": "1 1/4", "Lin": "5/8"}
+GROWN = {"A": "5/4", "B": "7/8", "C": "3/4", "D": "1/2", "E": "1 2/8", "F": "1", "G": "1 1/8", "H": "6/8", "I": "1 1/4", "J": "5/8"}
 P("U3 L14 A2 a", "line_plot_missing", table=GROWN, plot={"4/8": 1, "6/8": 2, "7/8": 1, "8/8": 1, "10/8": 2})
 P("U3 L14 A2 b", "change_start", end="9 1/8", change="1 2/8")
 P("U3 L14 A2 c", "change_end", start="7 6/8", change="7/8")
@@ -909,7 +909,7 @@ P("U4 PR D5 a", "estimate_difference_vs", a=744995, b=694583, m=100000)
 P("U4 PR D5 b", "estimate_difference_vs", a=744995, b=694583, m=50000)
 P("U4 PR D5 c", "difference", a=744995, b=694583)
 P("U4 PR D6", "difference", a=1000000, b=267923)
-P("U4 PR D7", "timeline_from_clues", known={"airplane": 1903}, clues=["printing press = latest − 453", "automobile = 1900 − 15", "telephone = printing press + 426", "|automobile − telephone| = 9"])
+P("U4 PR D7", "timeline_from_clues", known={"A": 1903}, clues=["B = latest − 453", "C = 1900 − 15", "D = B + 426", "|C − D| = 9"])
 
 # ============================================================ Unit 5: Multiplicative Comparison and Measurement
 C("U5 L1 WU", "notice and wonder")
@@ -1008,8 +1008,8 @@ P("U5 L12 A2 c", "take_away_many", x="10 min", ys=["4 min", "100 s"], unit="s")
 for i, (l, r) in enumerate([("16 × 1/4", "4"), ("8 × 3/4", "12"), ("32 × 2/8", "8"), ("60 × 1/12", "10")]):
     P(f"U5 L13 WU {i+1}", "expr_compare", left=l, right=r)
 C("U5 L13 A1-A2", "info gap: the data cards are not in the source")
-P("U5 L13 A3", "clue_puzzle", names=["rice noodles", "shrimp", "tapioca flour", "tofu", "carrots", "brown rice"], order="least to greatest weight", unit="lb and oz",
-  clues=["heaviest = 4 × tofu", "one weighs 1/2 lb", "the one weighing 10 lb = 10 × shrimp", "carrots = 3 × shrimp", "carrots = 2 × tapioca flour", "brown rice = 20 × noodles"])
+P("U5 L13 A3", "clue_puzzle", names=["A", "B", "C", "D", "E", "F"], order="least to greatest weight", unit="lb and oz",
+  clues=["heaviest = 4 × D", "one weighs 1/2 lb", "the one weighing 10 lb = 10 × B", "E = 3 × B", "E = 2 × C", "F = 20 × A"])
 P("U5 L13 SS a", "convert", "worked", q=5, unit="kg", to="g")
 P("U5 L13 SS b", "convert", "worked", q=4, unit="lb", to="oz")
 for i, (a, b) in enumerate([(1200, 900), (12500, 9000), (13000, 9900), (130000, 99000)]):
@@ -1027,8 +1027,8 @@ C("U5 L15 WU", "which one doesn't belong")
 P("U5 L15 A1 a Elena", "times_as_many", a="21 1/3 ft", k=3)
 P("U5 L15 A1 a Tyler", "times_as_many_find_small", b="22 yd 2 ft", k=4)
 P("U5 L15 A1 b", "measure_order", xs=["17 yd", "51 1/2 ft", "21 1/3 ft", "22 yd 2 ft", "64 ft", "17 ft"], order="greatest first", unit="ft")
-P("U5 L15 A2 a", "clue_puzzle", names=["Andre", "Tyler", "Clare", "Diego"], unit="in",
-  clues=["Andre = 3 × Diego", "Diego's is not the shortest", "the tallest is 4 ft 2 in, Tyler's", "one is 39 in", "Tyler = 5 × the shortest"])
+P("U5 L15 A2 a", "clue_puzzle", names=["A", "B", "C", "D"], unit="in",
+  clues=["A = 3 × D", "D is not the shortest", "the tallest is 4 ft 2 in, B", "one is 39 in", "B = 5 × the shortest"])
 P("U5 L15 A2 b", "measure_compare", a="5 × 13 in", b="6 ft")
 for i, e in enumerate(["2 × 3/2", "4 × 3/4", "4 × 9/4", "(2 × 3/4) + (2 × 9/4)"]):
     P(f"U5 L16 WU {i+1}", "expr_value", expr=e)
@@ -1434,7 +1434,7 @@ C("U7 L12 A3 H", "a triangle the source does not describe")
 P("U7 L12 A3 I", "angle_classify_parts", parts=[90, 90])
 P("U7 L12 A3 J", "angle_classify_parts", parts=[12] * 5)
 C("U7 L12 A3 roof", "a drawing the source does not describe")
-BLOCKS = ["triangle with equal sides", "trapezoid (pattern block)", "rhombus (pattern block, blue)", "hexagon with equal sides and equal angles", "square"]
+BLOCKS = ["triangle with equal sides", "trapezoid with angles 60°, 60°, 120°, 120°", "rhombus with angles 60°, 120°, 60°, 120°", "hexagon with equal sides and equal angles", "square"]
 P("U7 L12 A3 blocks a", "shape_meeting_angle_counts", shapes=BLOCKS, acute=2, obtuse=2)
 P("U7 L12 A3 blocks b", "shape_meeting_angle_counts", shapes=BLOCKS, obtuse=0)
 C("U7 L13 WU", "notice and wonder")
@@ -1494,8 +1494,9 @@ P("U7 PR C8 z", "angle_missing_part", whole=360, known=[56, 222], n=2)
 C("U7 PR C9-C10", "explorations without a single answer")
 for amt, unit in [(30, "seconds"), (10, "seconds"), (80, "minutes"), ("2.5", "hours")]:
     P(f"U7 PR C11 {amt} {unit}", "minute_turn", amount=amt, unit=unit)
-for s in ["triangle", "trapezoid", "rhombus", "hexagon"]:
-    P(f"U7 PR C12 a {s}", "count_angles", shape=f"{s} (pattern block)")
+for s, shape in [("triangle", "triangle with equal sides"), ("trapezoid", "trapezoid with angles 60°, 60°, 120°, 120°"),
+                 ("rhombus", "rhombus with angles 60°, 120°, 60°, 120°"), ("hexagon", "hexagon with equal sides and equal angles")]:
+    P(f"U7 PR C12 a {s}", "count_angles", shape=shape)
 for k, n in zip("abcdef", [3, 6, 6, 3, 6, 3]):
     P(f"U7 PR C12 b {k}", "angle_missing_part", whole=360, known=[], n=n)
 

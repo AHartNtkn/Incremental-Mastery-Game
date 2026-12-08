@@ -62,7 +62,6 @@ form("equiv_many", "a fraction x and a count k", "k different fractions equal to
 form("equiv_test", "fractions x and y", "whether x = y")
 form("equiv_with_denominator", "a fraction x and a denominator d", "the fraction with denominator d equal to x, or that there is none")
 form("frac_vs_benchmark", "a fraction x and a benchmark b (1/2 or 1)", "whether x is less than, equal to or greater than b")
-form("frac_distance_to", "a fraction x and a benchmark b", "how far x is from b")
 form("equiv_scale", "a fraction x and a whole number k", "the fraction made by multiplying x's numerator and denominator by k")
 form("equiv_reduce", "a fraction x and a common factor k of its numerator and denominator", "the fraction made by dividing x's numerator and denominator by k")
 form("equiv_among", "a fraction x and a list of fractions", "the fractions in the list equal to x")
@@ -234,7 +233,6 @@ form("rect_area_lw", "a rectangle's length and width (maybe in different units)"
 form("polygon_perimeter", "a polygon whose sides meet at right angles, with its side lengths given or implied, maybe in different units", "its perimeter in a given unit")
 form("rectilinear_area", "a polygon whose sides meet at right angles, with its side lengths given or implied", "its area")
 form("budget_left", "a budget and a cost given as count × price", "whether the budget covers the cost, and what is left over or short")
-form("count_item_in_repeats", "a repeating unit, an item in it, a total length per piece and a number of pieces", "how many of that item in all")
 form("equal_parts_with_rest", "a total, a count k of equal parts and a rest: k equal parts and the rest make the total", "the size of each part")
 form("estimate_quotient", "whole numbers a and b", "about how many times as many a is as b")
 form("estimate_product_vs", "a product a × b and a bound m", "whether the product is more or less than m")
@@ -242,7 +240,6 @@ form("answer_check", "a computation a op b and a claimed result", "whether the r
 form("digit_sum_multiple_of_9", "a whole number", "whether it is a multiple of 9 (from what its places leave over)")
 form("rect_from_area_and_difference", "a rectangle's area and how much longer one side is than the other", "its side lengths and perimeter")
 form("weighted_total", "a table of values and how many have each value", "the total of all values")
-form("pattern_steps_shape", "a growing pattern of shapes (each step's count rule)", "the next steps, and whether a count is ever reached")
 form("repeat_pattern_meet", "two repeating patterns", "the next position where both have the same item")
 form("part_plus_less", "an amount a and an amount d: a second amount is d less than a", "the two amounts together")
 
