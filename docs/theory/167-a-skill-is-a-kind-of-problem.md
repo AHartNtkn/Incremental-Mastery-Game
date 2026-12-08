@@ -60,25 +60,24 @@ defines a lesson as teaching one skill. The criterion has to come from problems 
 - **A skill has problems of its own.** The project lead's method (2026-11-24 21:10): find a worked
   example, identify the "discrete isolated skills" in it, "and then for each of those, you need to find
   exercises for those skills". A skill is something there can be exercises for. Every title on the
-  target list names one kind of problem ("Adding Three-Digit Numbers", "Rounding Up the Digit 9",
-  "The Factors of a Number"), and the mastery-learning reference the project lead pointed to states a
+  target list names one kind of problem, and the mastery-learning reference the project lead pointed to states a
   node as something the learner can do with a checkable outcome and sample problems
   (graph-standards §2). So a skill is a way of solving one kind of problem: problems that give the same
   kinds of things and ask for the same kind of result.
 - **What a problem asks for.** "Something a problem could ask for" is unbounded: any number inside a
-  solution (a carried digit, one digit of a sum) could be asked for in a contrived problem. The bound is
+  solution could be asked for in a contrived problem. The bound is
   the subject's material: a step is a skill of its own when the material asks for its result as the
   whole answer of a problem, or teaches it as something to do by itself. A step whose result is only
-  about how its solution goes on (whether to carry, which digits to take next, which pieces the next step
-  uses) is never one, even where some worksheet asks it; it belongs to the skill whose solution it steers.
+  about how its solution goes on (which element to balance next in a chemical equation, which pieces the
+  next step uses) is never one, even where some worksheet asks it; it belongs to the skill whose solution it steers.
   Notes 137 §2 and 145 §1 give the same line from the other side: such a step has a few possible
   results, and no posing of it alone holds a player without it under design.md's bound ("at most 1 time
   in 10"). Inside the solution it steers, it is tested by that solution's result.
 - **When one kind of problem is several skills.** P already makes each way of solving a problem its own
   skill. Within one way, problems are one skill unless some of them need a skill the others don't; those
   are a skill of their own, after the simpler one, and telling the cases apart is part of the harder
-  skill (otherwise "which case is this?" comes back as a node of its own). Rounding up a 9 needs regrouping, which other
-  roundings don't, so it is its own skill, as on the target list. The same kind of problem on larger
+  skill (otherwise "which case is this?" comes back as a node of its own). Factoring a quadratic whose leading
+  coefficient isn't 1 needs a skill the other cases don't, so it is its own skill. The same kind of problem on larger
   values that needs no further skill is the same skill (note 164 §2). The rule is recursive but well
   founded: it reads only which skills solutions use, down to the base.
 - **Choices.** Choosing between ways of solving, where each way is a skill, is a skill: knowing each way
@@ -91,7 +90,7 @@ defines a lesson as teaching one skill. The criterion has to come from problems 
   What produced B's inputs in a given problem is not part of doing B, since a problem can give B its
   inputs.
 - **The base is what the subject's own material uses without teaching.** "Nothing taken as already
-  known" has no floor: read literally it reaches counting, reading digits and holding a pencil. The
+  known" has no floor: read literally it reaches everything down to reading the notation and holding a pencil. The
   target course starts from an earlier course and teaches none of its facts. A step is in the base when
   the material uses it without teaching it, or only reviews it from an earlier course; the base is
   written down as a list before skills are found, and its steps are never broken down. A base kept "as small as possible" makes the subject re-teach every earlier subject, and those earlier skills are a subject's own town in the long
@@ -136,7 +135,7 @@ problem right, with nothing left out and nothing taken as already known."
 > left out. A skill is a way of solving one kind of problem; "Find skills by solving problems" says how
 > the kinds are told apart.
 
-Closes: "nothing taken as already known" regressing to counting and reading digits; "can get wrong while
+Closes: "nothing taken as already known" regressing below anything a subject could start from; "can get wrong while
 doing everything else right", which every step meets; "one kind of problem" left free to be any size.
 
 **2. "Find skills by solving problems", last three sentences.** Current: "Every step is a candidate
@@ -146,16 +145,15 @@ one without the other."
 
 > Every step of a solution is either in the base or belongs to a skill. A step is a skill of its own when
 > the subject's material asks for its result as the whole answer of a problem, or teaches it as something
-> to do by itself. A step whose result is only about how the solution goes on, such as whether to carry or
-> which digits to take next, is never a skill of its own, even where some source asks it; it belongs to the
+> to do by itself. A step whose result is only about how the solution goes on, such as which element to
+> balance next in a chemical equation, is never a skill of its own, even where some source asks it; it belongs to the
 > skill whose solution it steers. Problems that give the same kinds of things, ask for the same kind of
 > result, and whose solutions use the same skills are one skill. Where some of them use a skill the others
 > don't, those are a skill of their own, and telling them apart from the simpler ones is part of it. Larger
 > values that use no further skill are the same skill.
 
-Closes: any number inside a solution (a carried digit, one digit of a sum) made a skill because some
-contrived problem could ask for it; a worksheet's "does this need regrouping?" making a steering step a
-skill; "one way of solving" split by line order or stretched to cover a whole strand; a "which case is
+Closes: any intermediate result made a skill because some contrived problem could ask for it; a
+worksheet that asks a steering question making that step a skill; "one way of solving" split by line order or stretched to cover a whole strand; a "which case is
 this?" node beside each harder case; a larger size with nothing new made a new skill.
 
 **3. "Sources are evidence, nothing more", last two sentences.** Current: "Most skills have no name and
@@ -187,13 +185,14 @@ do before starting it, such as reading its notation or counting. That is the bas
 never taught or checked, so it is kept as small as possible: a step belongs there only if no player the
 subject is meant for could plausibly fail it. Everything else is a skill, even when it feels obvious."
 
-> Each subject states what it assumes every player can already do before starting it, such as reading its
-> notation or counting. That is the base. It is written down as a list before any skills are found. A step
+> Each subject states what it assumes every player can already do before starting it, such as the
+> arithmetic an algebra course expects. That is the base. It is written down as a list before any skills are found. A step
 > belongs there when the subject's material uses it without teaching it, or only reviews it from an
 > earlier course. Anything in the base is never taught or checked, and its steps are never broken down
 > further. Everything else is a skill, even when it feels obvious.
 
-Closes: a base shrunk toward nothing, so grade 4 re-teaches counting and single-digit facts; each thread
+Closes: a base shrunk toward nothing, so a subject re-teaches the earlier courses it builds on (grade 4's
+graph teaches counting on); each thread
 guessing what players "could plausibly fail"; a base chosen after the graph to make it look right; a base
 step broken into smaller steps.
 
@@ -244,6 +243,5 @@ Closes: edges copied from whatever came earlier in the collected problems (a pla
 prerequisites, two of them options of a fraction choice); edges dropped on the argument that "a problem
 could give B anything directly", since what B's problems give is fixed by B's kind.
 
-**What paragraph 2 does to sizes.** Math Academy's five addition topics that differ only in the number of
-digits use the same skills, so paragraph 2 makes them one skill; a case such as rounding up a 9, which
-uses regrouping, stays its own skill as on their list.
+**What paragraph 2 does to sizes.** Where a course lists several topics that differ only in the size of
+their values and use the same skills, paragraph 2 makes them one skill.
