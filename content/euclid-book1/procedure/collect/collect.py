@@ -1,0 +1,127 @@
+"""Book I's collected problems (P step 1), built from the transcripts in found/.
+
+    python3 collect.py          # check every transcript, write problems.json and solve_these.json
+
+A transcript found/<source>.<part>.txt holds what one part of one source sets on Book I, one problem
+per line, in the source's order:
+
+    @source <source id in sources.json>
+    @doc <archive.org identifier of the copy read>
+    @kind worked example | exercise | examination
+    <number as printed>|<line in the copy's OCR text>|<asks kind>|<gives>|<asks>
+
+<gives> lists what the problem gives, separated by "; ": the points, lines, figures, magnitudes and
+relations themselves, never the source's story or wording (P "A source's story is presentation").
+<asks> is what it asks for; on a "=" line it may say how the source solves the problem there, where
+that differs from the solutions already recorded. The asks kind is one letter:
+    R  a relation to be shown to hold
+    C  a figure or point to be constructed
+    V  a magnitude or number to be found
+    P  where a point or figure lies
+    L  a locus
+    N  how many figures satisfy the requirement
+No answer format is kept (P step 1). A line whose gives is "=<problem id>" records that the source sets
+a problem already collected from another source, with the same gives and asks; it adds the source to
+that problem and makes no new problem.
+
+problems.json: every problem with every place it was found. solve_these.json: the same problems without
+where any came from, as the solution-writing job reads them (procedure/tasks.md, job 2).
+"""
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+KINDS = {"R": "relation", "C": "construction", "V": "value", "P": "position", "L": "locus", "N": "count"}
+SOURCE_KINDS = {"worked example", "exercise", "examination"}
+
+
+def pid(source, part, number):
+    return f"{source}.{part}.{re.sub(r'[^A-Za-z0-9.]+', '', number)}"
+
+
+def read(path, sources, errs):
+    head, rows = {}, []
+    source, part = path.stem.split(".", 1)
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        if line.startswith("@"):
+            k, _, v = line[1:].partition(" ")
+            head[k] = v.strip()
+            continue
+        f = line.split("|")
+        if len(f) != 5:
+            errs.append(f"{path.name}:{n}: {len(f)} fields, not 5")
+            continue
+        number, at, kind, gives, asks = (x.strip() for x in f)
+        if kind not in KINDS:
+            errs.append(f"{path.name}:{n}: asks kind {kind!r}")
+        if not at.isdigit():
+            errs.append(f"{path.name}:{n}: line {at!r} is not a number")
+        if not asks and not gives.startswith("="):
+            errs.append(f"{path.name}:{n}: nothing asked")
+        rows.append((n, number, int(at) if at.isdigit() else 0, kind, gives, asks))
+    if head.get("source") != source:
+        errs.append(f"{path.name}: @source {head.get('source')!r} is not the file's source {source!r}")
+    if source not in sources:
+        errs.append(f"{path.name}: source {source!r} is not in sources.json")
+    if head.get("kind") not in SOURCE_KINDS:
+        errs.append(f"{path.name}: @kind {head.get('kind')!r}")
+    if not head.get("doc"):
+        errs.append(f"{path.name}: no @doc")
+    return source, part, head, rows
+
+
+def build():
+    errs = []
+    sources = {s["id"]: s for s in json.loads((HERE / "sources.json").read_text())}
+    problems, refs = {}, []
+    for path in sorted((HERE / "found").glob("*.txt")):
+        source, part, head, rows = read(path, sources, errs)
+        for n, number, at, kind, gives, asks in rows:
+            where = {"source": source, "doc": head.get("doc"), "line": at, "number": number,
+                     "kind": head.get("kind")}
+            if gives.startswith("="):
+                if asks:
+                    where["shows"] = asks
+                refs.append((path.name, n, gives[1:].strip(), where))
+                continue
+            i = pid(source, part, number)
+            if i in problems:
+                errs.append(f"{path.name}:{n}: problem id {i} twice")
+            problems[i] = {"id": i, "gives": [g.strip() for g in gives.split(";") if g.strip()],
+                           "asks_kind": KINDS.get(kind, kind), "asks": asks, "found": [where]}
+    for name, n, target, where in refs:
+        if target not in problems:
+            errs.append(f"{name}:{n}: =({target}) is no collected problem")
+        else:
+            problems[target]["found"].append(where)
+    return problems, errs
+
+
+def main():
+    problems, errs = build()
+    if errs:
+        print("\n".join(errs))
+        sys.exit(1)
+    out = sorted(problems.values(), key=lambda p: p["id"])
+    (HERE / "problems.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    blind = []
+    for p in out:
+        d = hashlib.sha256(p["id"].encode()).hexdigest()[:10]
+        blind.append({"id": "q" + d, "gives": p["gives"], "asks_kind": p["asks_kind"], "asks": p["asks"],
+                      "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")})})
+    blind.sort(key=lambda p: p["id"])
+    (HERE / "solve_these.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
+    by = {}
+    for p in out:
+        for w in p["found"]:
+            by[w["source"]] = by.get(w["source"], 0) + 1
+    print(f"{len(out)} problems; found in: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+
+
+if __name__ == "__main__":
+    main()
