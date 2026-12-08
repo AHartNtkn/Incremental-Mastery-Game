@@ -584,3 +584,329 @@ P("U3 PR C5 a", "make_with_units", x="2", units=["1/2", "1/3", "1/4", "1/6"], al
 P("U3 PR C5 b", "make_with_units", x="2", units=["1/2", "1/3", "1/4", "1/6"])
 P("U3 PR C6 a", "count_combinations", x="89/100", units=["1/10", "1/100"])
 P("U3 PR C6 b", "count_combinations", x="89/100", units=["1/10", "5/100", "1/100"])
+
+# ============================================================ Unit 4: From Hundredths to Hundred-thousands
+C("U4 L1 WU", "notice and wonder")
+for c, s in zip("abcdef", [5, 63, 30, 100, 97, 0]):
+    P(f"U4 L1 A1 a {c}", "frac_model_read", model=M(100, s))
+    P(f"U4 L1 A1 c {c}", "model_decimal", model=M(100, s))
+C("U4 L1 A1 b", "a shading of the learner's own")
+P("U4 L1 A1 worked 0.01", "model_decimal", "worked", model=M(100, 1))
+P("U4 L1 A1 worked 0.10", "model_decimal", "worked", model=M(100, 10))
+for c, s in zip("ab", [133, 120]):
+    P(f"U4 L1 A1 d {c} fraction", "frac_model_read", model=M(100, s, wholes=2))
+    P(f"U4 L1 A1 d {c} decimal", "model_decimal", model=M(100, s, wholes=2))
+for c, s in zip("abc", [2, 22, 79]):
+    P(f"U4 L1 A2 a {c} fraction", "frac_model_read", model=M(100, s))
+    P(f"U4 L1 A2 a {c} decimal", "model_decimal", model=M(100, s))
+    P(f"U4 L1 A2 a {c} words", "dec_words", x=f"0.{s:02d}")
+P("U4 L1 A2 b a", "dec_model_make", x="0.78")
+P("U4 L1 A2 b a fraction", "decimal_to_fraction", x="0.78")
+for c, x in zip("bcd", ["8/10", "55/100", "107/100"]):
+    P(f"U4 L1 A2 b {c}", "frac_model_make", n=int(x.split("/")[0]), d=int(x.split("/")[1]))
+    P(f"U4 L1 A2 b {c} decimal", "to_decimal", x=x)
+P("U4 L1 A2 b e", "dec_model_make", x="1.6")
+P("U4 L1 A2 b e fraction", "decimal_to_fraction", x="1.6")
+P("U4 L1 A2 c", "dec_equal_test", x="0.60", y="0.6")
+P("U4 L2 WU 1", "equiv_test", x="50/100", y="5/10")
+P("U4 L2 WU 2", "equiv_test", x="20/10", y="20/100")
+P("U4 L2 WU 3", "expr_compare", left="2", right="1 + 90/100")
+P("U4 L2 WU 4", "equiv_test", x="3 1/10", y="31/10")
+C("U4 L2 A1 sort", "card sort; the cards are not in the source")
+P("U4 L2 A1 b", "dec_equal_test", x="0.20", y="0.2")
+for i, (x, y) in enumerate([("50/100", "0.50"), ("0.05", "0.5"), ("0.3", "3/10"), ("0.3", "30/100"), ("0.3", "0.30"), ("1.1", "1.10"), ("3.06", "3.60"), ("2.70", "0.27")]):
+    P(f"U4 L2 A2 a{i+1}", "dec_equal_test", x=x, y=y)
+for x in ["0.05", "0.5", "0.50"]:
+    P(f"U4 L2 A2 b {x}", "nl_locate", x=x, line=NL(11, {0: "0", 10: "1"}))
+C("U4 L3 WU", "which one doesn't belong")
+LINE13 = NL(13, {0: "0", 10: "1"})
+P("U4 L3 A1 a", "nl_label_ticks", line=LINE13)
+XS = ["0.10", "0.40", "0.80", "1.10", "0.15", "0.45", "0.75", "1.05"]
+for x in XS:
+    P(f"U4 L3 A1 b {x}", "nl_locate", x=x, line=LINE13)
+P("U4 L3 A1 c greatest", "greatest_least", xs=XS, which="greatest")
+P("U4 L3 A1 c least", "greatest_least", xs=XS, which="least")
+for x in ["0.24", "0.96", "0.61", "1.12", "0.08"]:
+    P(f"U4 L3 A1 d {x}", "nl_locate", x=x, line=LINE13)
+C("U4 L3 A1 e", "comparison statements of the learner's own choosing")
+LA = NL(11, {0: "0", 1: "0.1"}, point=4)
+P("U4 L3 A2 a", "nl_read", line=LA)
+P("U4 L3 A2 b", "nl_vs_benchmark", line=LA, b="0.50")
+P("U4 L3 A2 c", "nl_vs_benchmark", line=NL(11, {0: "0", 1: "0.1"}), between=[5, 6], nearer=6, b="0.06")
+P("U4 L3 A2 d", "nl_between_marks", line=NL(11, {0: "0", 1: "0.1"}), between=[5, 6], nearer=6)
+for i, (x, y) in enumerate([("0.51", "0.09"), ("0.19", "0.91"), ("0.45", "0.54"), ("0.62", "0.26"), ("1.02", "0.95"), ("0.3", "0.30"), ("4.01", "4.10")]):
+    P(f"U4 L3 A2 e{i+1}", "dec_compare", x=x, y=y)
+C("U4 L4 WU", "estimate asked as too low / about right / too high")
+P("U4 L4 A1 a", "dec_order", xs=["1.08", "0.08", "0.80", "0.9", "0.45", "0.54"], order="least first")
+P("U4 L4 A1 b", "dec_order", xs=["1.25", "0.95", "0.4", "0.09", "12.05", "0.25"], order="greatest first")
+TIMES = ["48.37", "49.3", "48.7", "49.26", "49.07", "49.28", "48.83", "49.05"]
+P("U4 L4 A2 a", "dec_order", xs=TIMES, order="least first")
+P("U4 L4 A2 b", "nth_in_order", xs=TIMES, k=2)
+P("U4 L4 A2 c", "nth_in_order", xs=TIMES, k=6)
+for i, (x, y) in enumerate([("5/10", "50/100"), ("5/10", "55/100"), ("6/10", "50/100"), ("6/10", "65/100")]):
+    P(f"U4 L5 WU {i+1}", "frac_sum", xs=[x, y])
+C("U4 L5 A1", "cards not in the source; statements of the learner's own")
+JUMPS = ["8.13", "8.35", "8.7", "8.79", "8.24", "8.6", "8.87"]
+P("U4 L5 A2 a least", "greatest_least", xs=JUMPS, which="least")
+P("U4 L5 A2 a greatest", "greatest_least", xs=JUMPS, which="greatest")
+P("U4 L5 A2 b", "mixed_order", xs=["8.87", "8 9/10", "8 58/100", "8 95/100"], order="greatest first")
+for x in ["4/100", "23/100", "5/10", "50/100", "17/10", "170/100"]:
+    P(f"U4 L5 SS {x}", "to_decimal", "worked", x=x)
+P("U4 L5 SS 0.5=0.50", "dec_equal_test", "worked", x="0.5", y="0.50")
+P("U4 L5 SS 1.7=1.70", "dec_equal_test", "worked", x="1.7", y="1.70")
+P("U4 L5 SS 0.24>0.08", "dec_compare", "worked", x="0.24", y="0.08")
+P("U4 L5 SS 0.24<0.61", "dec_compare", "worked", x="0.24", y="0.61")
+C("U4 L6 WU", "open: what the learner knows about 1,000")
+C("U4 L6 A1", "digit cards dealt by the teacher")
+for n in [800, 1000, 1500, 2000, 3000, 6400, 9000, 9900, 10000]:
+    P(f"U4 L6 A2 {n}", "units_in", n=n, u=100)
+for i, (s, st) in enumerate([(5000, 1000), (9500, 100), (9950, 10), (9995, 1)]):
+    P(f"U4 L7 A1 a{i+1}", "count_by", start=s, step=st, k=5)
+for d in [1, 1000, 10, 100]:
+    P(f"U4 L7 A1 b {d}", "less_by", n=10000, d=d)
+for n in [20000, 90000, 11000, 27000, 98000]:
+    P(f"U4 L7 A2 a {n}", "units_in", n=n, u=1000)
+for n in [10000, 20000, 90000, 11000, 27000, 98000]:
+    P(f"U4 L7 A2 b {n} words", "number_words", n=n)
+    P(f"U4 L7 A2 c {n}", "units_in", n=n, u=10000)
+P("U4 L7 A2 d thousands", "digit_place_among", ns=[20500, 51300, 82050, 5970], g=5, place="thousands")
+P("U4 L7 A2 d ten-thousands", "digit_place_among", ns=[20500, 51300, 82050, 5970], g=5, place="ten-thousands")
+P("U4 L8 WU", "blocks_value", blocks=[1, 3, 2, 5], cube=1)
+P("U4 L8 A1 a", "blocks_for", n=15710, cube=1)
+P("U4 L8 A1 b", "block_values", cube=10)
+for n in [15710, 23000, 58100, 69470, 100000]:
+    P(f"U4 L8 A1 c {n}", "blocks_for", n=n, cube=10)
+P("U4 L8 A2 a", "blocks_value", blocks=[1, 3, 2, 5], cube=1)
+P("U4 L8 A2 b", "blocks_value", blocks=[1, 3, 2, 5], cube=10)
+C("U4 L8 A2 c", "comparison statements of the learner's own")
+P("U4 L8 A3 a", "blocks_value", blocks=[4, 9, 8, 3], cube=10)
+P("U4 L8 A3 b", "blocks_value", blocks=[10, 20, 4, 5], cube=10)
+P("U4 L9 WU 1", "expr_compare", left="4,000 + 600 + 70,000", right="70,460")
+P("U4 L9 WU 2", "expr_compare", left="900,000 + 20,000 + 3,000", right="920,000 + 3,000")
+P("U4 L9 WU 3", "expr_compare", left="80,000 + 800 + 8,000", right="800,000 + 80 + 8")
+C("U4 L9 A1 sort", "card sort; the cards are not in the source")
+for n in [4620, 46200, 462000]:
+    P(f"U4 L9 A1 a {n}", "expanded", n=n)
+    P(f"U4 L9 A1 b {n}", "digit_value", n=n, g=4)
+C("U4 L9 A1 c", "statements of the learner's own")
+P("U4 L9 A1 d", "digit_value_ratio", a=46200, b=462000, g=2)
+P("U4 L9 A2 784003 expanded", "expanded", n=784003)
+P("U4 L9 A2 784003 words", "number_words", n=784003)
+P("U4 L9 A2 row 2 standard", "from_expanded", terms=[50000, 9000, 300, 60, 1])
+P("U4 L9 A2 row 2 words", "number_words", n=59361)
+P("U4 L9 A2 row 3 standard", "words_number", words="eight hundred three thousand, ninety-nine")
+P("U4 L9 A2 row 3 expanded", "expanded", n=803099)
+P("U4 L9 A2 310060 expanded", "expanded", n=310060)
+P("U4 L9 A2 310060 words", "number_words", n=310060)
+P("U4 L9 A2 row 5 standard", "words_number", words="nine hundred thirty-four thousand, nine hundred")
+P("U4 L9 A2 row 5 expanded", "expanded", n=934900)
+P("U4 L9 A2 b", "digit_ratio_pair", ns=[784003, 59361, 803099, 310060, 934900], g=3, r=10)
+for i, a in enumerate([650, 5650, 50650, 500650]):
+    P(f"U4 L10 WU {i+1}", "sum", a=a, b=75)
+for n in [180000, 108000, 100800, 100080, 100008]:
+    P(f"U4 L10 A1 a {n}", "digit_value", n=n, g=8)
+C("U4 L10 A1 b-c", "a relationship and an equation of the learner's choosing")
+for k in [9, 21]:
+    for u in [10, 100, 1000, 10000]:
+        P(f"U4 L10 A2 {k} x {u}", "units_value", k=k, u=u)
+P("U4 L10 A2 b", "ratio_of", a=90000, b=9000)
+for n in [210, 2100, 21000, 210000]:
+    P(f"U4 L10 A2 d {n}", "digit_value", n=n, g=2)
+P("U4 L10 A2 e", "digit_value_ratio", a=21000, b=210000, g=2)
+C("U4 L11 WU", "estimate asked as too low / about right / too high")
+for n, lo, hi in [(347, 300, 400), (3470, 3000, 4000), (34700, 30000, 40000), (347000, 300000, 400000)]:
+    P(f"U4 L11 A1 a {n}", "nl_locate", x=str(n), line=NL(11, {0: str(lo), 10: str(hi)}))
+for n, lo, hi in [(3470, 3400, 3500), (34700, 34000, 35000), (347000, 340000, 350000)]:
+    P(f"U4 L11 A1 b {n}", "nl_locate", x=str(n), line=NL(11, {0: str(lo), 10: str(hi)}))
+C("U4 L11 A1 b 347", "the source does not describe that number line")
+for n in [347, 3470, 34700, 347000]:
+    P(f"U4 L11 A2 {n}", "nl_locate", x=str(n), line=NL(5, {0: "0", 4: "400000"}))
+P("U4 L11 SS expanded", "expanded", "worked", n=725400)
+P("U4 L11 SS value a", "digit_value", "worked", n=14800, g=4)
+P("U4 L11 SS value b", "digit_value", "worked", n=148000, g=4)
+P("U4 L11 SS ratio", "digit_value_ratio", "worked", a=14800, b=148000, g=4)
+C("U4 L12 WU", "which one doesn't belong")
+C("U4 L12 A1", "numbers the learner makes from cards of their choosing")
+for i, (a, b) in enumerate([("_17", "_62"), ("49_", "3_9"), ("1,_72", "1,_85"), ("8,_16", "5,8_2"), ("27,_95", "2_,745"), ("_90,165", "9_0,064")]):
+    P(f"U4 L12 A2 {i+1}", "missing_digit_compare", a=a, b=b)
+for i, (a, b) in enumerate([("_,999", "_,500"), ("15,2_0", "15,_02"), ("4_,700", "7_,400"), ("1_5,000", "5_1,000"), ("4_,300", "3_,400"), ("_4,300", "_3,400")]):
+    P(f"U4 L12 A3 {i+1}", "missing_digit_compare", a=a, b=b)
+for i, (l, r) in enumerate([("1,923", "1 + 90 + 200 + 3,000"), ("1,923", "1,000 + 90 + 20 + 3"), ("19,203", "10,000 + 9,000 + 200 + 3"), ("190,023", "10,000 + 90,000 + 20 + 3")]):
+    P(f"U4 L13 WU {i+1}", "expr_compare", left=l, right=r)
+for i, (a, b) in enumerate([(985248, 320097), (72050, 64830), (320097, 58978), (54000, 587000), (58978, 547612), (146001, 1483)]):
+    P(f"U4 L13 A1 a{i+1}", "whole_compare", a=a, b=b)
+C("U4 L13 A1 b", "whether a rule always works, and the learner's own strategy: explanations")
+P("U4 L13 A1 c", "whole_order", ns=[87696, 847040, 84381, 63591, 630951, 63951, 631051], order="least first")
+SCORES = [93005, 101012, 90298, 90056, 98032, 89100]
+P("U4 L13 A2 a", "whole_order", ns=SCORES, order="greatest first")
+P("U4 L13 A2 b", "whole_between", a=98032, b=101012)
+LINES = {"A": [140261, 100025, 486840, 676850], "B": [450099, 414500, 128201, 379900], "C": [158002, 42326, 99982, 428950], "D": [194030, 658340, 541700, 621035], "E": [215300, 499600, 608720, 644700]}
+for s, ns in LINES.items():
+    for n in ns:
+        P(f"U4 L14 A1 {s} {n}", "multiples_around", n=n, u=100000)
+C("U4 L14 A1 b", "the two points on the posted line are not in the source")
+for n in [100025, 128201, 140261, 158002, 194030]:
+    P(f"U4 L14 A2 a {n}", "round", n=n, u=10000)
+    P(f"U4 L14 A2 c {n}", "round", n=n, u=100000)
+P("U4 L14 A2 b", "round", n=215300, u=100000)
+C("U4 L15 WU", "estimate asked as too low / about right / too high")
+for n, a, b in [(16, 10, 20), (816, 800, 900), (3816, 3000, 4000), (73816, 70000, 80000), (573816, 500000, 600000)]:
+    P(f"U4 L15 A1 a {n}", "closer_to", n=n, a=a, b=b)
+for u in [10, 100, 1000]:
+    P(f"U4 L15 A1 b 816 to {u}", "round", "worked", n=816, u=u)
+for n, us in [(16, [10]), (3816, [10, 100, 1000, 10000]), (73816, [10, 100, 1000, 10000, 100000]), (573816, [10, 100, 1000, 10000, 100000])]:
+    for u in us:
+        P(f"U4 L15 A1 c {n} to {u}", "round", n=n, u=u)
+for a, b in [(400000, 500000), (420000, 430000), (425000, 426000), (425100, 425200), (425190, 425200)]:
+    P(f"U4 L15 A2 a {a}", "closer_to", n=425193, a=a, b=b)
+for u in [100000, 10000, 1000, 100, 10]:
+    P(f"U4 L15 A2 b {u}", "round", n=425193, u=u)
+for n in [136850, 191530, 70500]:
+    for u in [100000, 10000, 1000, 100]:
+        P(f"U4 L15 A3 {n} to {u}", "round", n=n, u=u)
+for i, (a, s) in enumerate([(421, 500), (421, 1000), (6421, 7000), (6421, 10000)]):
+    P(f"U4 L16 WU {i+1}", "missing_addend", a=a, s=s)
+P("U4 L16 A1 a1", "round", n=489231, u=100000)
+P("U4 L16 A1 a2", "round", n=489231, u=10000)
+P("U4 L16 A1 b", "round_preimage", t=500000, u=100000)
+P("U4 L16 A1 c", "round_preimage", t=490000, u=10000)
+P("U4 L16 A1 d", "round_to_both", targets=[[500000, 100000], [490000, 10000]])
+for n in [53487, 4896, 370130, 96500, 985411, 7150]:
+    for u in [100000, 10000, 1000, 100]:
+        P(f"U4 L16 A2 {n} to {u}", "round", n=n, u=u)
+for city, n in [("Austin", 964254), ("Lincoln", 287401), ("Charlotte", 872498), ("Jacksonville", 903889), ("Virginia Beach", 450189)]:
+    for u in [1000000, 100000, 10000]:
+        P(f"U4 L16 A3 {city} to {u}", "round", n=n, u=u)
+C("U4 L16 A3 b", "which rounding suits a purpose: a judgment")
+C("U4 L17 WU", "notice and wonder")
+ALT = [35625, 28999, 15450, 36000, 31000, 35175, 16600, 30775, 30245]
+P("U4 L17 A1 a", "round_among", ns=ALT, u=10000, t=30000)
+for n in ALT:
+    P(f"U4 L17 A1 b {n}", "round", n=n, u=1000)
+P("U4 L17 A2 a", "pairs_within", ns=ALT, d=1000)
+P("U4 L17 A2 b", "pairs_within", ns=[36000, 29000, 15000, 36000, 31000, 35000, 17000, 31000, 30000], d=1000)
+C("U4 L17 A2 c-d", "which data controllers should use: a judgment")
+ALT2 = [40990, 39524, 36138, 40201, 35472, 30956]
+P("U4 L17 A3 a", "round_among", ns=ALT2, u=10000, t=40000)
+P("U4 L17 A3 b", "round_among", ns=ALT2, u=1000, t=40000)
+P("U4 L17 SS compare", "whole_compare", "worked", a=45892, b=407892)
+for u in [1000, 10000, 100000]:
+    P(f"U4 L17 SS round {u}", "round", "worked", n=407892, u=u)
+C("U4 L18 WU", "estimate asked as too low / about right / too high")
+STEPS = [6285, 9312, 9587, 7403, 8169]
+P("U4 L18 A1 a1", "nth_in_order", xs=STEPS, k=4)
+P("U4 L18 A1 a1b", "nth_in_order", xs=STEPS, k=5)
+P("U4 L18 A1 a2", "sum", a=9312, b=9587)
+P("U4 L18 A1 b", "data_range", data=STEPS)
+P("U4 L18 A1 c", "compare_difference", a=9587, b=7403)
+P("U4 L18 A2 worked", "sum", "worked", a=17375, b=14024)
+P("U4 L18 A2 a", "difference", a=17375, b=14024)
+P("U4 L18 A2 b", "sum", a=26815, b=11403)
+for i, (x, y) in enumerate([("2 3/4", "1 1/4"), ("1 1/4", "3/4"), ("5 1/8", "2 3/8"), ("3 2/10", "2 7/10")]):
+    P(f"U4 L19 WU {i+1}", "frac_difference", x=x, y=y)
+for b in [1, 11, 111, 1111]:
+    P(f"U4 L19 A1 a {b}", "sum", a=8299, b=b)
+C("U4 L19 A1 a check", "checking a sum another way: the check is the same sum")
+for i, (a, b) in enumerate([(12309, 4567), (32216, 789), (642999, 48111), (18999, 9999)]):
+    P(f"U4 L19 A1 b{i+1}", "sum", a=a, b=b)
+P("U4 L19 A2 worked 1", "difference", "worked", a=1996, b=1947)
+P("U4 L19 A2 worked 2", "difference", "worked", a=1996, b=24)
+P("U4 L19 A2 b", "needs_regroup", a=1972, b=63)
+P("U4 L19 A2 c", "difference", a=1972, b=63)
+C("U4 L19 A2 d", "a problem of the learner's own")
+P("U4 L20 WU", "difference", "worked", a=75940, b=12786)
+P("U4 L20 A1 a1", "sum", a=7106, b=2835)
+P("U4 L20 A1 a2", "difference", a=8179, b=3599)
+P("U4 L20 A1 a3", "sum", a=142571, b=10909)
+P("U4 L20 A1 a4", "difference", a=268322, b=72145)
+P("U4 L20 A1 b1", "missing_addend", a=67182, s=129400)
+P("U4 L20 A1 b2", "missing_subtrahend", a=234650, d=193710)
+P("U4 L20 A2 a", "sum", a=204500, b=695)
+P("U4 L20 A2 b", "difference", a=61870, b=4325)
+C("U4 L21 WU", "which one doesn't belong")
+P("U4 L21 A1 worked a", "difference", "worked", a=2050, b=1436)
+P("U4 L21 A1 worked b", "difference", "worked", a=2055, b=1436)
+for a in [2005, 20005]:
+    P(f"U4 L21 A1 b {a}", "difference", a=a, b=1436)
+for a in [8030, 8033, 8003, 80003]:
+    P(f"U4 L21 A1 c {a}", "difference", a=a, b=2615)
+C("U4 L21 A2", "ages as of the learner's own year")
+for i, (l, r) in enumerate([("7,000 + 3,000", "10,000"), ("7,180 + 3,920", "10,100"), ("423,450 − 42,345", "105"), ("400,000 − 99,999", "311,111")]):
+    P(f"U4 L22 WU {i+1}", "expr_compare", left=l, right=r)
+COSTS = [3180, 1425, 18790, 10475, 1160, 912]
+P("U4 L22 A1 a", "sum_vs", xs=COSTS, limit=41560)
+P("U4 L22 A1 b", "take_away_many", x=41560, ys=COSTS)
+C("U4 L22 A2", "digits drawn at random from cards")
+P("U4 L22 SS", "difference", "worked", a=2050, b=1436)
+C("U4 L23 WU", "estimate asked as too low / about right / too high")
+C("U4 L23 A1", "what numbers might stand for: open")
+P("U4 L23 A2 June start", "start_gain_loss", start=20000, gain=9378, loss=342)
+P("U4 L23 A2 July start", "start_gain_loss", start=29036, gain=15870, loss=970)
+P("U4 L23 A2 July left", "gain_loss_missing", start=43936, gain=14965, end=58107)
+P("U4 L23 A2 August left", "gain_loss_missing", start=58107, gain=28980, end=30017)
+for n in [63, 350, 485]:
+    for u in [10, 100]:
+        P(f"U4 PR A1 {n} to {u}", "round", "review", n=n, u=u)
+C("U4 PR A2", "the point's number is not given; rounding a point between marks is posed with values elsewhere")
+P("U4 PR A3 a", "sum", "review", a=523, b=278)
+P("U4 PR A3 b", "difference", "review", a=418, b=235)
+P("U4 PR A4 a", "digit_value_compare", "review", a=265, b=652, g=6)
+P("U4 PR A4 b", "digit_value_compare", "review", a=265, b=652, g=5)
+P("U4 PR A4 c", "digit_value_compare", "review", ns=[265, 652, 526], g=2)
+P("U4 PR A5 a fraction", "frac_model_read", model=M(100, 53))
+P("U4 PR A5 a decimal", "model_decimal", model=M(100, 53))
+P("U4 PR A5 b", "frac_model_make", n=13, d=100)
+P("U4 PR A5 b decimal", "to_decimal", x="13/100")
+P("U4 PR A5 c", "dec_model_make", x="0.44")
+P("U4 PR A5 c fraction", "decimal_to_fraction", x="0.44")
+for y in ["0.5", "0.2", "20/100", "25/100", "0.20"]:
+    P(f"U4 PR A6 {y}", "dec_equal_test", x="2/10", y=y)
+for x in ["0.6", "0.35"]:
+    P(f"U4 PR A7 {x}", "nl_locate", x=x, line=NL(10, {0: "0", 1: "0.1"}))
+P("U4 PR A7 b", "dec_compare", x="0.6", y="0.35")
+P("U4 PR A8", "dec_order", xs=["5.90", "9.05", "5.95", "0.59", "5.59"], order="least first")
+P("U4 PR A9", "mixed_order", xs=["13/10", "1.25", "1.46", "7/5", "155/100"], order="least first")
+P("U4 PR A10", "mixed_order", xs=["5 3/4", "5 7/8", "5.95", "5 8/10", "5.79"], order="least first")
+P("U4 PR A11", "line_plot_make", data=["8.13", "8.35", "8.7", "8.79", "8.24", "8.6", "8.87", "8 9/10", "8 58/100", "8 95/100"])
+P("U4 PR B1 a", "number_words", n=8500)
+P("U4 PR B1 b", "units_in", n=8500, u=100)
+P("U4 PR B2", "count_by", start=6500, step=10000, k=6)
+P("U4 PR B3 a", "blocks_value", blocks=[2, 1, 4, 9], cube=1)
+P("U4 PR B3 b", "blocks_value", blocks=[2, 1, 4, 9], cube=10)
+P("U4 PR B4 a1", "number_words", n=702150)
+P("U4 PR B4 a2", "number_words", n=73026)
+P("U4 PR B4 b", "digit_value_ratio", a=73026, b=702150, g=7)
+P("U4 PR B5 a", "digit_value", n=65247, g=6)
+P("U4 PR B5 b", "digit_value", n=16803, g=6)
+P("U4 PR B5 c", "digit_value_ratio", a=16803, b=65247, g=6)
+for n in [100000, 10000, 1000]:
+    P(f"U4 PR B6 {n}", "nl_locate", x=str(n), line=NL(3, {0: "0", 2: "200000"}))
+P("U4 PR B7 a", "make_numbers_between", digits=[1, 0, 5, 9, 3], lo=3000, hi=3500, k=3)
+P("U4 PR B7 b", "make_numbers_between", digits=[1, 0, 5, 9, 3], lo=9000, hi=10000, k=3)
+P("U4 PR B7 c", "make_numbers_between", digits=[1, 0, 5, 9, 3], lo=39500, hi=40000, k=None)
+C("U4 PR B8", "estimate of an unmarked point")
+P("U4 PR C1", "missing_digit_compare", a="6_,432", b="65,_98")
+P("U4 PR C2", "whole_order", ns=[98107, 102356, 752031, 88207, 99653], order="least first")
+P("U4 PR C3 a", "round", n=132256, u=10000)
+P("U4 PR C3 b", "round", n=132256, u=100000)
+P("U4 PR C3 c", "nl_between_marks", line=NL(6, {0: "0", 5: "500000"}), between=[3, 4], nearer=3)
+for u in [100000, 10000, 1000, 100, 10]:
+    P(f"U4 PR C4 {u}", "round", n=583642, u=u)
+P("U4 PR C5", "round_preimage", t=460000, u=10000)
+P("U4 PR C6 a", "round_range_preimage", a=30000, b=31000, u=1000, d=1000)
+P("U4 PR C6 b", "round_range_preimage", a=30000, b=32000, u=1000, d=1000)
+P("U4 PR C7", "packages_for_rounded", size=50, u=10, need=1000)
+P("U4 PR C8", "missing_digits_fill", statements=["4,_23 > _,978", "_2,403 > 42,_01", "43_,257 > 4_5,937"], digits=None)
+P("U4 PR C9 a", "round_riddle", values=[100, 140])
+P("U4 PR C9 b", "round_riddle", values=[7500, 8000])
+P("U4 PR C9 c", "round_riddle", values=[60000, 57000])
+P("U4 PR D1 a", "sum", a=11243, b=12485)
+P("U4 PR D1 b", "compare_difference", a=12485, b=11243)
+C("U4 PR D2-D3", "the computations are pictures the source does not describe")
+P("U4 PR D4 a", "estimate_difference_vs", a=300526, b=4472, m=206054)
+P("U4 PR D4 b", "difference", a=300526, b=4472)
+P("U4 PR D5 a", "estimate_difference_vs", a=744995, b=694583, m=100000)
+P("U4 PR D5 b", "estimate_difference_vs", a=744995, b=694583, m=50000)
+P("U4 PR D5 c", "difference", a=744995, b=694583)
+P("U4 PR D6", "difference", a=1000000, b=267923)
+P("U4 PR D7", "timeline_from_clues", known={"airplane": 1903}, clues=["printing press = latest − 453", "automobile = 1900 − 15", "telephone = printing press + 426", "|automobile − telephone| = 9"])
