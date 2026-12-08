@@ -1,7 +1,6 @@
-# 163. A hands-on move for a step whose result is a value or a choice
+# 163. What a step is when the action itself is the step
 
-**Status:** answered (Claude, 2026-12-08); its paragraph for interfaces/README.md awaits the project
-lead's approval. Governs: the templates the types stage (`content/grade4/procedure/tools/translate.py`)
+**Status:** open (Claude, 2026-12-08): §5 states what remains. Governs: the templates the types stage (`content/grade4/procedure/tools/translate.py`)
 may offer, and so every skill's component.
 
 **Why it is open.** The types stage gives 92 of grade 4's 143 step types a field: a box the player writes
@@ -56,16 +55,26 @@ interfaces text has since removed entry.
 **A menu of results is ruled out.** A set of destinations that enumerates the step's possible results for
 the player to choose among, such as option chips or a board whose detents are the type's certified
 results R_T, is a list to pick from (R2). The board is a list built from the answers themselves, so it
-also gives away which values can occur.
+also gives away which values can occur. A supply of digits 0 to 9 to drag into a place, and a scale that
+shows every value of a range, are the same two things: a keypad and a list. With any of them the player
+works the value out elsewhere and hands it over.
 
-**What is left.** The player's act must leave the problem's own pieces in a state that is the step's
-result, and that state must be reached by the player, not computed (R1, R2, R3). So the question is only
-which states of pieces can stand for a value or a choice without being a typed answer or a picked one.
-That depends on the form of the step's result.
+**The starting point this leaves.** "Components work on any values" says that a component *carries out its
+skill* on the values the problem and the player give it, and "Hands, not reading" that the state of the
+pieces shows what happened. So a step is an action on pieces. The player gives the action what it acts on
+and how (which pieces, how many, where to, which action), the action happens to the pieces, and the
+state it leaves is the result. Nothing is handed over to a slot. The question is never where a result is
+put; it is which action the step is.
 
-## 3. The forms of grade 4's steps
+**R1 inside that.** If the action happens to the pieces, the interface carries out its consequence: joined
+groups lie together, a traded bundle becomes one larger piece, a cut leaves two parts. R1 then says what
+the step must be: the part of the action that the learner can get wrong is what the player gives it.
+The consequence of an action, once given, is how pieces behave, not a skill. A step whose whole content
+is a consequence, with nothing given by the player that could be wrong, is not a step of the game.
 
-From `translation_types.json` (each type's current template), grouped by what the step produces:
+## 3. Grade 4's steps as they are defined now
+
+From `translation_types.json`, grouped by what the step produces:
 
 | Form | Step types | Current template |
 |---|---|---|
@@ -75,100 +84,36 @@ From `translation_types.json` (each type's current template), grouped by what th
 | The answer statement | 1 | answer-field |
 | A value taken as it is | 1 | take |
 
-The 21 relation fields are the story-reading steps that the proposed P paragraphs ("A source's story is
-presentation") remove from the graph. The remaining forms are choices and values.
+Every row is defined as a function from values to a value or an option: what a written solution writes
+next. None is defined as an action on pieces. That is why every template the types stage could find is a
+way to hand over a value: a field, a board of values, a chip.
 
-## 4. Constructions
+## 4. What a step looks like when the action is the step
 
-**Choices.** A choice step is a point where at least two options could be used and the player picks one (P
-step 3, rule 3). Within a hands-on task each option is a different next move on the pieces: carrying is
-moving a ten into the next column, not carrying is going on to the next column; one method or another
-starts with its own first move. Realize the choice as that move: the player's first move after the
-decision point shows which option they took, and the state of the pieces shows it (R3). There is no chip
-and no list (R2). Guessing passes at a/m for a of m options available at that point, as with chips, and a
-problem with several such points multiplies (R7 is met by the problem, not the step, P "The problem
-writer is free"). This needs no question of meaning: it follows from R2 and R3. Its cost: a choice whose
-options have no move of their own on the pieces (a decision recorded and then acted on by a later step
-only) has no realization, and P's rule 3 then says it is not a step of its own: the decision and the
-move it leads to are one act.
+**Choices.** Each option is a different action on the pieces, and the player takes one of them: carrying
+is moving a bundle into the next place, not carrying is leaving it. The player's next action is the
+choice. Guessing passes a/m for a of the m actions open at that point.
 
-**Values.** The player must bring the pieces into a state that is the value. Three kinds of state are
-candidates:
+**Values.** A value is never produced by writing or picking it. It is the state of pieces after the actions
+that make it: 7 and 8 joined are a group of 15 units; ten units traded for a ten leave 1 ten and 5 units.
+Where the source writes a numeral, the pieces' state is that quantity, and a numeral shown beside it is a
+reading of the state (P step 3, rule 6: reading what is on the screen is not a step). What the player can
+get wrong, and so what a step is, is the action given: joining the wrong groups, trading a bundle of nine,
+sharing unequally, moving a part to the wrong place.
 
-- **(V1) A collection.** The value is how many pieces the player has put together from an unlimited supply
-  (units, tens, hundreds; for a fraction, equal parts).
-- **(V2) A position on a full scale.** The value is a point the player marks on a scale that shows every
-  value of a declared range, the same scale for every problem of the type, fixed before any problem (a
-  number line, a ruler, a dial).
-- **(V3) A digit at its place in the work.** The value is put where the written method puts it, a digit
-  in its column of a written sum or a numerator over its bar, from a supply of 0 to 9 that is the same for
-  every problem.
+**Steps that are only a value.** A step defined as "the value of f on these inputs" with no action, such as
+an addition fact, has no counterpart in this world: joining two groups gives their total as a consequence,
+which R1 does not count as the learner's step. Whether the knowledge such a step stands for shows up at all
+in play (for example as the time a player takes to trade, which "Speed counts" rates) is decided by the
+solutions, not by the interface: P's "Every skill can be done with pieces" says the fix is in the
+solutions.
 
-## 5. Which of these R2 allows
+## 5. What remains open
 
-R2 forbids "an answer to type or pick from a list" and asks for an end state the player "builds or carries
-out with the pieces". Its text leaves open whether V2 is picking and whether V3 is typing. Three things
-settle it: the distinction R2 draws, the rest of the interfaces text, and what the research on such
-interfaces means by the same distinction.
-
-**The distinction R2 draws.** R2 sets a problem's end state, "the pieces", against an answer given to the
-interface: a blank, a typed answer, a list. Hutchins, Hollan and Norman (1985, *Direct Manipulation
-Interfaces*, Human-Computer Interaction 1, 311-338) name this pair: in the *conversation* metaphor the
-user tells the system a result through an intermediary language, and in the *model-world* metaphor the user
-acts on the objects of the task, which are themselves the interface. A field or a menu is conversation:
-it exists to receive what the player says the result is. The interfaces text asks for a model world:
-"a small playground", "the state of the pieces shows what happened". So the test of a destination is
-whether it belongs to the world of the problem, which would be there and mean the same whatever the
-answer, or exists to receive the answer.
-
-- A **blank** exists only to receive the answer. A box marked "?" or "=" with nothing else in it fails,
-  whether it is typed into, filled from a keypad or filled by dragging digit tiles.
-- A **list** is a set of destinations made from the possible answers (option chips, a board of the type's
-  certified results R_T). It fails.
-- A **place in the work** is part of the problem's world: a written column sum has a ones place whether
-  or not anyone has worked it, and what lands there is a piece the next steps use (R6). V3 passes where
-  the work has such a place.
-- A **full scale** is an instrument of the problem's world, as a number line or a ruler is: it shows every
-  value of its range, is the same for every problem, and says nothing about which values are answers. V2
-  passes. The number board of note 78 fails only because its detents are R_T; a board of every value of
-  a fixed range would pass.
-- A **collection** (V1) is a model world and passes this test.
-
-**"Every drag is one step" (R3).** Each step is exactly one drag, so blame and time go to the step. V1
-takes one drag per piece, 15 drags to make 87, so it fails wherever the step is one act; it serves only
-where gathering the pieces is itself the skill. V3 is one drag where the step writes one digit, which is
-how written methods work: each column's digit is its own step (note 79). A step whose result has several
-digits and no column of its own, such as a multiplication fact with a two-digit product, takes V2.
-
-**R1 and R5.** Each of V2 and V3 has the player choose the value. A wrong drop lands where it is dropped
-and shows that wrong value (R5 rule 1); nothing is filtered or coloured (rule 2); the scale and the supply
-are the same before every answer (rule 3).
-
-**Prior art.** Gesture-based algebra systems (Graspable Math: Ottmar, Weitnauer, Landy and others,
-2015-2020) let the learner pick a transformation by dragging terms, and the system carries it out; they
-are model worlds, and they perform the arithmetic, which suits them because
-arithmetic is not what they assess. Here R1 forbids that, which is why the player, not the interface,
-supplies the value, through a place in the work or a scale.
-
-**Answer.** A value step's result goes:
-
-1. where the work has a place for it, one digit per step, from a fixed supply of 0 to 9 (V3); else
-2. at a point of a full scale over a fixed range, in one drag (V2), the range set by the type's values and
-   the canvas; else
-3. a step with neither has no realization, and the types stage reports it.
-
-A choice is the next move (§4). Never a field, a keypad, a box made only for the answer, or a menu drawn
-from the answers. A fact posed alone ("7 + 8") is posed on a scale (V2), since a box beside it would be a
-blank.
-
-**What it changes.** The types stage offers tile-to-cell, a full-range scale, the next move for choices,
-and the existing card, gap and place drops; it never offers a field or an R_T board. The written methods
-keep their per-digit steps. The packager's field finding stays until no type has a field.
-
-**A paragraph this needs.** R2's text is right but left the line open, and makers drew it in the wrong
-place. Proposed for interfaces/README.md, for the project lead's approval, after "No textbook questions":
-
-> **Where a result goes.** A step's result goes where the problem's own world has a place for it: a digit
-> in its column of a written method, a point on a number line or scale that shows every value in its
-> range, or, for a choice, the next move on the pieces. A place that exists only to hold the answer, or a
-> set of options made from the possible answers, is a blank or a list, however it is filled.
+- **The solutions.** Grade 4's solutions were written as numerals on paper. Under P's "Every skill can be
+  done with pieces", each must be written again as actions on pieces, and the skills found again from
+  those actions (P steps 2 to 4). The 64 value steps and the 26 written-relation steps are the ones whose
+  definitions change; the 51 choices mostly keep their options as actions.
+- **The pieces.** Which pieces grade 4's actions act on (units, bundles of ten and a hundred, equal parts,
+  lengths, angles) follows from the actions the solutions use and each skill's definition (interfaces,
+  "A skill's component goes wherever the skill goes"), and is worked out with them.
