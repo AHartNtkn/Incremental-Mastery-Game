@@ -283,3 +283,10 @@ form("polygon_perimeter_sides", "the lengths of all a polygon's sides (whole num
 form("perimeter_from_attributes", "a shape's attributes (equal or parallel sides, lines of symmetry) and some side lengths", "its perimeter, or that it can't be found")
 form("side_from_perimeter_attributes", "a shape's perimeter, attributes (lines of symmetry, equal sides) and some side lengths", "the unknown side lengths")
 form("area_from_attributes", "a shape's attributes and some side lengths", "its area, or that it can't be found")
+
+# ------------------------------------------------------------- putting it together (unit 9)
+form("frac_expr_greater", "two expressions in whole numbers and fractions", "which has the greater value")
+form("pair_meeting", "a list of fractions and a condition on the sum or difference of two of them", "two of the fractions meeting it")
+form("signs_to_make", "a list of numbers and a target", "a way to combine all of them, each once, with + and − to make the target")
+form("sums_compare", "two lists of amounts", "which list's total is less, and by how much")
+form("packages_spare", "a package size k and a needed count n", "how many places are left empty in the least number of packages holding n")

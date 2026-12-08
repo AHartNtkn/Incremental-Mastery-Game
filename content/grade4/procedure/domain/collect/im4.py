@@ -1588,3 +1588,99 @@ P("U8 PR B1 b", "area_from_attributes", shape="rectangle", known={"top": 19, "bo
 P("U8 PR B2", "perimeter_from_attributes", shape="5 rectangular blades around a pentagon, each blade covering one side of the pentagon with its short side", known={"blade length": 5, "blade width": "1 1/2"})
 C("U8 PR B2 lines", "an undescribed picture")
 C("U8 PR B3-B5", "pictures the source does not show in words, and designs of the learner's own")
+
+# ============================================================= unit 9: putting it all together
+for i, (k, x) in enumerate([(5, "10/5"), (9, "6/3"), (8, "11/4"), (6, "12/10")]):
+    P(f"U9 L1 WU {i+1}", "whole_times_frac", k=k, x=x)
+P("U9 L1 A1 a", "whole_times_frac", k=5, x="2/6")
+P("U9 L1 A1 b", "whole_times_frac", k=3, x="2/3")
+P("U9 L1 A1 c", "frac_expr_greater", a="5 × 2/6", b="3 × 2/3")
+P("U9 L1 A2", "subset_sum", sizes=["2/6", "2/6", "2/6", "11/10", "1 2/5", "9/10", "2/6", "6/12", "3/6", "2/6", "2/6", "12/12", "2/6", "3/5", "2/6"], k=None, t="2")
+FR = ["15/12", "7/12", "21/12", "18/12"]
+P("U9 L1 A3 a", "frac_sum", xs=FR)
+P("U9 L1 A3 b", "pair_meeting", xs=FR, condition="difference less than 1/3")
+P("U9 L1 A3 c", "pair_meeting", xs=FR, condition="sum greater than 3")
+P("U9 L1 A3 d", "signs_to_make", xs=["5/12", "8/12", "3/12", "2/12"], target="1")
+P("U9 L1 A3 e", "signs_to_make", xs=["15/10", "13/100", "53/100", "9/10"], target="1")
+P("U9 L2 WU 1", "sum", a=38, b=62)
+for i, xs in enumerate([["38 2/6", "62 3/6"], ["38 2/6", "62 3/6", "17 1/6"], ["138 2/6", "162 3/6", "17 2/6"]]):
+    P(f"U9 L2 WU {i+2}", "frac_sum", xs=xs)
+P("U9 L2 A1 a", "take_away_many", x="1", ys=["7/12", "1/4"])
+P("U9 L2 A1 b", "frac_vs_benchmark", x="7/12", b="1/2")
+P("U9 L2 A1 c", "take_away_many", x="1", ys=["7/12", "1/4", "1/6"])
+P("U9 L2 A2 a", "frac_difference", x="54", y="3 3/8")
+P("U9 L2 A2 b", "start_gain_loss", start="54", gain="18/8", loss="3 3/8")
+P("U9 L2 A2 c1", "frac_difference", x="44", y="1 3/4")
+P("U9 L2 A2 c2", "start_gain_loss", start="44", gain="4 1/2", loss="1 3/4")
+P("U9 L2 A2 d", "frac_difference", x="54", y="51 7/8")
+for i, x in enumerate(["1", "1 4/10", "2 4/10", "10 5/10"]):
+    P(f"U9 L3 WU {i+1}", "frac_difference", x=x, y="8/10")
+DIEGO_T = ["10 25/100", "11 40/100", "9 7/10", "10 5/100"]
+JADA_T = ["11 9/10", "9 8/10", "9 84/100", "10 60/100"]
+P("U9 L3 A1 a", "sums_compare", xs=DIEGO_T, ys=JADA_T)
+P("U9 L3 A1 b", "sum_vs", xs=DIEGO_T, limit="40.27")
+C("U9 L3 A2", "problems of the learner's own writing")
+for i, (a, b) in enumerate([(87, 24), (387, 124), (6387, 129), (6387, 4329)]):
+    P(f"U9 L4 WU {i+1}", "difference", a=a, b=b)
+C("U9 L4 A1", "calculations the source shows only as pictures")
+P("U9 L4 A2 a", "difference", "worked", a=20000, b=472)
+P("U9 L4 A2 b", "difference", a=50400, b=1389)
+C("U9 L5 WU", "estimates too low, about right and too high: no single answer")
+P("U9 L5 A1 a", "product", a=215, b=3)
+for a, b in [(521, 3), (6121, 4), (305, 9)]:
+    P(f"U9 L5 A1 {a}", "product", a=a, b=b)
+P("U9 L5 A2 worked", "product", "worked", a=34, b=21)
+P("U9 L5 A2 a", "product", a=44, b=12)
+P("U9 L5 A2 b", "product", a=63, b=21)
+for i, a in enumerate([48, 480, 528, 5280]):
+    P(f"U9 L6 WU {i+1}", "quotient", a=a, b=3)
+P("U9 L6 A1", "quotient", a=7465, b=5)
+P("U9 L6 A2 a", "quotient", a=3681, b=9)
+C("U9 L6 A2 b", "calculations the source shows only as pictures")
+P("U9 L6 A2 c", "quotient", a=5016, b=8)
+C("U9 L7 WU", "notice and wonder")
+P("U9 L7 A1 meal", "times_as_many", a=2, k=12)
+P("U9 L7 A1 gas", "times_as_many_find_small", b=8, k=2)
+P("U9 L7 A1 jeans", "times_as_many", a=31, k="2.5")
+P("U9 L7 A1 shoes", "times_as_many_find_small", b=143, k=4)
+P("U9 L7 A1 internet", "times_as_many", a=13, k=14)
+P("U9 L7 A1 afford", "sum_vs", xs=["76 × 23", "27 × 7"], limit=2000)
+P("U9 L7 A2 apartment", "times_as_many_find_small", b=1300, k=2)
+P("U9 L7 A2 outside", "times_as_many", a=112, k=9)
+P("U9 L7 A2 utilities", "times_as_many_find_k", a=73, b=152, about=True)
+P("U9 L7 A2 pass", "times_as_many_find_small", b=70, k=3)
+P("U9 L7 A2 preschool", "times_as_many_find_k", a=162, b=906, about=True)
+P("U9 L7 A2 months US", "how_many_fit", A=3000, s="9 × 112")
+P("U9 L7 A2 months Ghana", "how_many_fit", A=3000, s=112)
+for i, a in enumerate([848, 4848, 4852, 5848]):
+    P(f"U9 L8 WU {i+1}", "quotient_remainder" if a % 8 else "quotient", a=a, b=8)
+P("U9 L8 A1 A", "expr_compare", left="17 + 52 × 11", right="589")
+P("U9 L8 A1 B", "expr_compare", left="600 − 17 × 54", right="11")
+P("U9 L8 A1 C", "expr_compare", left="600 − 3 × 11 × 17", right="54")
+P("U9 L8 A2 A", "packages_needed", k=27, n=375)
+P("U9 L8 A2 B", "packages_needed", k=48, n=375)
+for k in [27, 48]:
+    P(f"U9 L8 A2 spare {k}", "packages_spare", k=k, n=375)
+P("U9 L8 A2 C", "packages_needed", k=72, n=375)
+P("U9 L8 A2 C spare", "packages_spare", k=72, n=375)
+for i, (a, b) in enumerate([(5000, 403), (5300, 473), (25300, 493), (26000, 1493)]):
+    P(f"U9 L9 WU {i+1}", "difference", a=a, b=b)
+C("U9 L9", "questions and problems of the learner's own writing")
+C("U9 L10", "estimation from undescribed pictures and assumptions of the learner's own")
+C("U9 L11", "which one doesn't belong, and items of the learner's own")
+for i, (k, x) in enumerate([(6, "1/4"), (6, "3/4"), (18, "3/4"), (180, "3/4")]):
+    P(f"U9 L12 WU {i+1}", "whole_times_frac", k=k, x=x)
+for a, b in [(15, 29), (30, 58)]:
+    P(f"U9 L12 A1 {a}+{b}", "sum", a=a, b=b)
+for a, b in [(91, 11), (91, 16), (391, 86)]:
+    P(f"U9 L12 A1 {a}-{b}", "difference", a=a, b=b)
+for a in [35, 70, 210]:
+    P(f"U9 L12 A2 {a}", "quotient", a=a, b=5)
+for a in [21, 42]:
+    P(f"U9 L12 A2 {a}x7", "product", a=a, b=7)
+C("U9 L12 A2 new", "expressions of the learner's own writing")
+P("U9 L12 A3 a", "sum", a=75, b=30)
+P("U9 L12 A3 b", "difference", a=160, b=51)
+P("U9 L12 A3 c", "quotient", a=24, b=8)
+P("U9 L12 A3 d", "whole_times_frac", k=3, x="1/6")
+C("U9 PR", "unit 9 has no practice problems")
