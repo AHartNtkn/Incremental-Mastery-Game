@@ -121,10 +121,12 @@ and the slowest sometimes buys two. This uses a range of paces as an input, whic
    steps, the middle one (52 minutes) the typical pace; each pace's income the mean of logs over 20 seeded runs;
    each skill's lesson and review minutes from the DAG's `minutes`. Lesson failures are not modelled.
 
-   **Grade 4.** Its DAG carries no `minutes` yet: the durations stage (`procedure/durations.py node_minutes`)
-   computes them but nothing hands them to the DAG, and its stored table is stale against the rebuilt problems
-   (7 of 285 skills missing). Until a course gives minutes it is priced by note 160's floor rule (basis "floor").
-   With the stored table's minutes (and the 7 missing set to the mean), the steady rule gives a start of 20
+   **Grade 4.** The durations stage now writes each node's `minutes` into the DAG (commit 5c0e56c6). 280 of 285
+   skills have them; the other 5 (fac.recall_pair, fac.pick_side, aux:rel.square_area, aux:mul.square_fact,
+   aux:rel.square_perimeter) have no problem that passes the problems stage, so they have no lesson to time.
+   A skill with no lesson cannot be learned, so a steady player cannot finish the course, and no minutes are
+   set for them: grade 4 stays on note 160's floor rule (basis "floor") until they have problems. With the
+   earlier table's minutes (the missing ones set to the mean), the steady rule gives a start of 20
    skills (floor: 24), r = 1.0683, and one day's income between these many next prices after the start:
 
    | Minutes a day | 15 | 23 | 34 | 52 | 79 | 119 | 180 |
