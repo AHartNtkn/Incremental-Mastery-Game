@@ -270,3 +270,14 @@ needs no income after mastery to finish: prices are set to total F_max·B at the
 last purchases follow the last puzzle's catch-up payment within a day. The income after mastery only has
 to make the missing player's wait finite and long enough: a tail rate y_tail with β_min·B / y_tail equal to
 note 148 §6's wall. §9's mastery payment and window are not needed.
+
+## 12. The price ladder: open, ask 165
+
+In lesson time the full player's purchases are deterministic, so prices can be calculated with no simulated
+pace. Fixed so far: each upgrade adds the same d = (F_max − 1)/12 to its building (then every open upgrade is
+worth the same, and the cheapest is always the best buy: no hidden optimal order); the first upgrade costs
+the first lesson's payment. Open: the ladder b(ℓ), g, the gates and the monument prices. A geometric ladder
+with the last tier gated at mastery cannot both finish at the last lesson and keep coins binding (ask 165
+§3): the last puzzle's backdated payment, about 16 lessons' worth, has to be absorbed by the purchases after
+it, and a gated last tier makes coins pile up for a third of the course before it opens. The question is
+stated as ask 165.

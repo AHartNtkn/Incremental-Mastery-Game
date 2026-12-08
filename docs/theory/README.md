@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **165**.
+Next free number: **166**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -212,5 +212,6 @@ Next free number: **165**.
 | [12](archive/12-economy-pacing-answer.md) | Answer | Applied | Decisions on income and completion. |
 | [13](archive/13-performance-currencies-harvest-answer.md) | Answer | Applied | Study-funded capped harvest. |
 | [49 resolution](archive/49-planner-certificates-and-quitting-answer.md) | Answer | Applied | High-budget planner continuation (`game/src/core/prefix.ts`), low-budget maintenance rule, quitting result; decision 2026-11-26 "Problem 49 answered". |
+| [165](165-coin-price-ladder-ask.md) | Open ask | Ready to send | upgrade ladder, inflation, gates and monument prices on per-lesson income, finishing at the last lesson with coins binding throughout (note 161 §12) |
 | [126](archive/126-coin-prices-from-the-course-ask.md) | Question | Answered (126 resolution) | A real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day; prices, gates and monuments on it (notes 161, 148). |
 | [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Checked in note 161 §6: its lesson-tied income (ε = 0) is used; its prices, all after mastery, contradict design.md and are not | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |
