@@ -22,9 +22,9 @@ const perHour = (perDay: number) => perDay / 24;
 
 /** A building's next upgrade: a choice of every upgrade not yet picked, all at the one price (only the count
  *  matters; the player picks which). */
-export function LevelButton({ g, n, item, onBuy }: { g: GameState; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
+export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes: Node[]; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
   const cost = price(item, g.coins);
-  const adds = levelGain(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
+  const adds = levelGain(g.coins, g.mem, nodes, n, learnedIn(g), nowLattice(g));
   const picks = Array.from({ length: maxLevel() }, (_, i) => i).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
   const label = (look: number) => { const f = lookOf(n.id, look); return `${f.icon} ${f.name}`; };
   const learned = learnedCount(g);
@@ -60,13 +60,13 @@ export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
 }
 
 /** A building's coin panel: what it produces now, what a review would add, and its next upgrade. */
-export function BuildingCoins({ g, n, reviewAdds, onBuy }: { g: GameState; n: Node; reviewAdds: number; onBuy: (item: CoinItem) => void }) {
-  const own = buildingIncome(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
+export function BuildingCoins({ g, nodes, n, reviewAdds, onBuy }: { g: GameState; nodes: Node[]; n: Node; reviewAdds: number; onBuy: (item: CoinItem) => void }) {
+  const own = buildingIncome(g.coins, g.mem, nodes, n, learnedIn(g), nowLattice(g));
   const next = nextLevel(g.coins, n.id);
   return (
     <div className="shop">
       <span>{`🏭 +${coins(perHour(own))} an hour${Math.round(perHour(reviewAdds)) > 0 ? `. A review adds +${coins(perHour(reviewAdds))}` : ""}`}</span>
-      {next ? <LevelButton g={g} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${maxLevel()} upgrades built.`}</span>}
+      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${maxLevel()} upgrades built.`}</span>}
     </div>
   );
 }

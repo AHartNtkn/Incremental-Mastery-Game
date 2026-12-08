@@ -3,7 +3,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { D_LESSON, TARGET, recall, type Memory } from "./memory";
 import {
-  accrue, amplifier, buildingIncome, buyItem, buyMonument, canBuy, coinsShown, income, levelGain, maxLevel, monumentPrice, newCoins, price,
+  accrue, amplifier, buildingIncome, pace, buyItem, buyMonument, canBuy, coinsShown, income, levelGain, maxLevel, monumentPrice, newCoins, price,
   setCoinSchedule, type Coins,
 } from "./coins";
 import { noSchedule, type CoinSchedule } from "./coin-schedule";
@@ -26,22 +26,30 @@ beforeAll(() => setCoinSchedule(fixture()));
 const kept = (ids: string[], s: number, last: number): Memory => Object.fromEntries(ids.map((u) => [u, { s, d: D_LESSON, last, mastered: true }]));
 
 describe("production", () => {
-  it("runs in real time from built buildings only: c · ln(1 + S) a day each while the skill is not overdue", () => {
+  it("runs in real time from built buildings only, times the learning pace: skills learned over days so far", () => {
     const built = (id: string) => id === a.id;
     const mem = kept([a.unit, b.unit], 10, 0);
-    expect(income(newCoins(0), mem, nodes, built, 3)).toBeCloseTo(COIN_BASE_PRODUCTION * Math.log1p(10), 9);
+    // day 3 is the town's fourth day, with one skill learned: φ = 1/4
+    expect(pace(newCoins(0), nodes, built, 3.5)).toBe(1 / 4);
+    expect(income(newCoins(0), mem, nodes, built, 3.5)).toBeCloseTo((COIN_BASE_PRODUCTION * Math.log1p(10)) / 4, 9);
     const c = accrue(newCoins(0), mem, nodes, built, 4);
-    expect(c.m).toBeCloseTo(4 * COIN_BASE_PRODUCTION * Math.log1p(10), 9);
+    expect(c.m).toBeCloseTo(COIN_BASE_PRODUCTION * Math.log1p(10) * (1 + 1 / 2 + 1 / 3 + 1 / 4), 9);
+    // two skills learned double the pace as well as adding a building
+    const both = () => true;
+    expect(income(newCoins(0), mem, nodes.slice(0, 2), both, 3.5)).toBeCloseTo((2 * 2 * COIN_BASE_PRODUCTION * Math.log1p(10)) / 4, 9);
   });
 
   it("falls with recall once the skill is overdue, and is integrated exactly", () => {
     const s = 5;
     const mem = kept([a.unit], s, 0);
     expect(amplifier(mem, a.unit, s + 7)).toBeCloseTo((Math.log1p(s) * recall(s, s + 7)) / TARGET, 12);
-    // a fine midpoint sum of the amplifier from day 2 to day 20
+    // a fine midpoint sum from day 2 (the town's first) to day 20, the pace 1 / (days so far)
     let sum = 0;
-    const n = 20000;
-    for (let k = 0; k < n; k++) sum += amplifier(mem, a.unit, 2 + (18 * (k + 0.5)) / n) * (18 / n);
+    const n = 36000;
+    for (let k = 0; k < n; k++) {
+      const t = 2 + (18 * (k + 0.5)) / n;
+      sum += (amplifier(mem, a.unit, t) / (Math.floor(t) - 2 + 1)) * (18 / n);
+    }
     const c = accrue(newCoins(2), mem, nodes, (id) => id === a.id, 20);
     expect(c.m / COIN_BASE_PRODUCTION).toBeCloseTo(sum, 6);
   });
@@ -73,11 +81,11 @@ describe("prices (A8 'What coins buy', 'Waiting is never the best strategy')", (
     const one = (id: string) => id === a.id;
     const mem = kept([a.unit], 10, 0);
     for (let l = 1; l <= maxLevel(); l++) {
-      const before = buildingIncome(c, mem, a, one, 1);
-      const gain = levelGain(c, mem, a, one, 1);
+      const before = buildingIncome(c, mem, nodes, a, one, 1);
+      const gain = levelGain(c, mem, nodes, a, one, 1);
       c = buyItem(c, { node: a.id, level: l, look: l - 1 }, one, 5);
-      expect(buildingIncome(c, mem, a, one, 1)).toBeCloseTo(before * K[l - 1], 9);
-      expect(buildingIncome(c, mem, a, one, 1) - before).toBeCloseTo(gain, 9);
+      expect(buildingIncome(c, mem, nodes, a, one, 1)).toBeCloseTo(before * K[l - 1], 9);
+      expect(buildingIncome(c, mem, nodes, a, one, 1) - before).toBeCloseTo(gain, 9);
     }
     expect(() => buyItem({ ...c, levels: {} }, { node: a.id, level: 1, look: 0 }, one, 5)).toThrow(/no such upgrade/);
   });

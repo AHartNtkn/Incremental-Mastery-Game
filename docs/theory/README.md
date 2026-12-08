@@ -59,7 +59,7 @@ Next free number: **166**.
 | [163](163-tests-a-component-is-judged-by.md) | Claude's research | Answered | the general tests any component is judged by under the interfaces rules: an action on pieces, the player's part is the learner's part, wrong actions show their own result, one drag one step, same everywhere, least guessable; no handed-over answers; prescribes no presentation |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |
 | [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
-| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: pricing on ask 126's income (§6) | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, coins offer only free openings |
+| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: real-time building income (§2) scaled by the learning pace n/d (§5), expected-player targets (§3); puzzle bonuses and F_max from the wall with no fixed count (§6); the end window d_0 (§6) and the price ladder (§7) open | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, the game shows no coin side |
 
 ## Interfaces
 
@@ -127,7 +127,7 @@ Next free number: **166**.
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
-| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the project lead's choice (note 138 §5); replaces note 95 P2 |
+| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most for which the leave-one-out wall holds (note 161 §6), a bound that grows with the course's study time; grade 4's count waits on puzzle solving minutes and the end window; replaces note 95 P2 |
 | [148](148-unreasonable-wait.md) | Claude's research | In progress | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |
 
 ## Coordinating the work
@@ -212,6 +212,6 @@ Next free number: **166**.
 | [12](archive/12-economy-pacing-answer.md) | Answer | Applied | Decisions on income and completion. |
 | [13](archive/13-performance-currencies-harvest-answer.md) | Answer | Applied | Study-funded capped harvest. |
 | [49 resolution](archive/49-planner-certificates-and-quitting-answer.md) | Answer | Applied | High-budget planner continuation (`game/src/core/prefix.ts`), low-budget maintenance rule, quitting result; decision 2026-11-26 "Problem 49 answered". |
-| [165](archive/165-coin-price-ladder-ask.md) | Answered ask | Answered 12-08 ([archive](archive/165-coin-price-ladder-answer.md)); checked in note 161 §13: one first-course schedule replayed and correct; no general construction, and monument openings taken as fixed | upgrade ladder, inflation, gates and monument prices on per-lesson income |
+| [165](archive/165-coin-price-ladder-ask.md) | Answered ask | Answered 12-08 ([archive](archive/165-coin-price-ladder-answer.md)); its first-course schedule replayed correct ([check](archive/165-check-schedule.py)); not used, since it prices income paid per lesson, which design.md rules out (note 161 §7) | upgrade ladder, inflation, gates and monument prices on per-lesson income |
 | [126](archive/126-coin-prices-from-the-course-ask.md) | Question | Answered (126 resolution) | A real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day; prices, gates and monuments on it (notes 161, 148). |
-| [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Checked in note 161 §6: its lesson-tied income (ε = 0) is used; its prices, all after mastery, contradict design.md and are not | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |
+| [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Not used: its income is paid per lesson, which design.md rules out; only its counter of every purchase (now in A8) carries over (note 161 §7) | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |

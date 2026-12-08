@@ -233,7 +233,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
           {g.sites[peek.id] === "built" && coinsShown() && (
-            <BuildingCoins g={g} n={byId.get(peek.id)!} reviewAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
+            <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} reviewAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
           )}
         </div>
       )}
