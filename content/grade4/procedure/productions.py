@@ -430,6 +430,120 @@ def _possible(kind, cond):
     return False
 
 
+def _all_sides(f):
+    """Every side of a drawn shape, or of each polygon of a drawing of several, in order."""
+    if "path" in f:
+        return [(f["path"][i], f["path"][i + 1]) for i in range(len(f["path"]) - 1)]
+    polys = [f["polygon"]] if "polygon" in f else f.get("polygons", [])
+    return [sd for poly in polys for sd in _sides(poly)]
+
+
+def _best_axes(f, k):
+    """The k lines a figure stated to have k lines of symmetry has them along: of the lines through its centre and
+    a corner or a side's middle, those a fold on which moves its corners least (a drawing is only roughly exact)."""
+    import math
+    pts, _ = _pts(f)
+    n = len(pts)
+    cx, cy = sum(q[0] for q in pts) / n, sum(q[1] for q in pts) / n
+    cands = []
+    for i in range(n):
+        for q in (pts[i], ((pts[i][0] + pts[(i + 1) % n][0]) / 2, (pts[i][1] + pts[(i + 1) % n][1]) / 2)):
+            if math.hypot(q[0] - cx, q[1] - cy) > 1e-9:
+                cands.append(((cx, cy), q))
+    def score(line):
+        return sum(min(math.hypot(r[0] - q[0], r[1] - q[1]) for q in pts) for r in (_reflect(p, *line) for p in pts))
+    out = []
+    for line in sorted(cands, key=score):
+        ang = math.degrees(math.atan2(line[1][1] - line[0][1], line[1][0] - line[0][0])) % 180
+        if all(min(abs(ang - a) % 180, 180 - abs(ang - a) % 180) > 5 for a, _ in out):
+            out.append((ang, line))
+        if len(out) == k:
+            break
+    return [[[round(a[0], 1), round(a[1], 1)], [round(b[0], 1), round(b[1], 1)]] for _, (a, b) in out]
+
+
+def _mirror_pairs(f, line, loose=False):
+    """The pairs of sides a fold on the line puts on each other (seen), each [i, j] with i < j; loose: the line is
+    stated to be a line of symmetry, so each side is paired with the side its image lands nearest."""
+    import math
+    S = _all_sides(f)
+    if loose:
+        d = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1])
+        out = set()
+        for i, (p, q) in enumerate(S):
+            p2, q2 = _reflect(p, *line), _reflect(q, *line)
+            j = min(range(len(S)), key=lambda j: min(d(p2, S[j][0]) + d(q2, S[j][1]), d(p2, S[j][1]) + d(q2, S[j][0])))
+            if j != i:
+                out.add((min(i, j), max(i, j)))
+        return [list(x) for x in sorted(out)]
+    xs = [q[0] for sd in S for q in sd]
+    ys = [q[1] for sd in S for q in sd]
+    tol = 0.03 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
+    near = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1]) <= tol
+    out = []
+    for i, (p, q) in enumerate(S):
+        p2, q2 = _reflect(p, *line), _reflect(q, *line)
+        for j, (r, s_) in enumerate(S):
+            if j > i and ((near(p2, r) and near(q2, s_)) or (near(p2, s_) and near(q2, r))):
+                out.append([i, j])
+    return out
+
+
+def _same_length_pairs(f):
+    """Sides of congruent polygons that match the first polygon's sides by length (seen): [first's side, side]."""
+    import math
+    polys = f["polygons"]
+    k0 = f["congruent"][0]
+    first, off0 = _sides(polys[k0]), sum(len(p) for p in polys[:k0])
+    out = []
+    for k in f["congruent"][1:]:
+        for j, sd in enumerate(_sides(polys[k])):
+            L = _len(sd)
+            i = min(range(len(first)), key=lambda i: abs(_len(first[i]) - L))
+            if abs(_len(first[i]) - L) <= 0.03 * L:
+                out.append([off0 + i, sum(len(p) for p in polys[:k]) + j])
+    return out
+
+
+def _outline_sides(f):
+    """The sides of a drawing of several polygons that are on its outline: those no other polygon shares."""
+    import math
+    S = _all_sides(f)
+    near = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1]) <= 1.0
+    shared = set()
+    for i, (p, q) in enumerate(S):
+        for j, (r, s_) in enumerate(S):
+            if i != j and ((near(p, r) and near(q, s_)) or (near(p, s_) and near(q, r))):
+                shared.add(i)
+    return [i for i in range(len(S)) if i not in shared]
+
+
+def _expr_counts(e):
+    """The side lengths an expression for a perimeter names, with how many of each: "(2 × 6 1/2) + 3 1/4" is two
+    of 6 1/2 and one of 3 1/4."""
+    from fractions import Fraction as Fr
+    out = {}
+    for term in e.replace("(", "").replace(")", "").split(" + "):
+        k, _, x = term.partition(" × ")
+        if not x:
+            k, x = "1", k
+        w, _, f = x.strip().partition(" ")
+        v = Fr(w) + (Fr(f) if f else 0) if "/" not in w else Fr(w)
+        out[v] = out.get(v, 0) + int(k)
+    return out
+
+
+def _lengths_match(lengths, e):
+    from fractions import Fraction as Fr
+    if any(x is None for x in lengths):
+        return False
+    have = {}
+    for x in lengths:
+        v = Fr(x) if isinstance(x, (int, Fr)) else Fr(x[0], x[1]) if len(x) == 2 else Fr(x[0]) + Fr(x[1], x[2])
+        have[v] = have.get(v, 0) + 1
+    return have == _expr_counts(e)
+
+
 # the lines of symmetry of a named kind, as a learner recalls them for the kind in general
 _SYM_OF_KIND = {"square": 4, "rectangle": 2, "rhombus": 2, "equilateral_triangle": 3, "isosceles_triangle": 1,
                 "circle": "many", "parallelogram": 0}
@@ -1222,6 +1336,24 @@ PRODUCTIONS = {
                               in_bounds=lambda v: all(x in ("acute", "right", "obtuse") for x in v)),
     # whether a shape of a named kind can have attribute counts (inputs: the kind, the counts)
     "geo.can_have": dict(role="infer", arity=2, run=lambda v: _possible(v[0], v[1]), in_bounds=lambda v: v[0] in _SIDES_OF and isinstance(v[1], dict)),
+    # a square's four sides, each the side given; a rhombus's too (inputs: the kind, the side)
+    "geo.equal_sides_of": dict(role="recognize", arity=2, run=lambda v: [v[1]] * 4, in_bounds=lambda v: v[0] in ("square", "rhombus")),
+    # sides a fold on a line puts on each other, so equal (inputs: the shape, the line)
+    "geo.mirror_sides": dict(role="recognize", arity=2, run=lambda v: _mirror_pairs(v[0], v[1], loose=True), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], list) and len(v[1]) == 2),
+    # where a shape stated to have k lines of symmetry has them (inputs: the shape, k)
+    "geo.stated_symmetry": dict(role="recognize", arity=2, run=lambda v: _best_axes(v[0], v[1]), in_bounds=lambda v: isinstance(v[0], dict) and _int(v[1]) and v[1] >= 1),
+    # the opposite sides of a parallelogram (two pairs of parallel sides) are equal (input: the shape)
+    "geo.opposite_equal": dict(role="recognize", arity=1, run=lambda v: [[0, 2], [1, 3]], in_bounds=lambda v: isinstance(v[0], dict) and len(v[0].get("polygon", [])) == 4),
+    # sides of congruent shapes that match (input: the drawing)
+    "geo.congruent_sides": dict(role="recognize", arity=1, run=lambda v: _same_length_pairs(v[0]), in_bounds=lambda v: isinstance(v[0], dict) and "congruent" in v[0]),
+    # the sides on a drawing's outline (input: the drawing)
+    "geo.outline": dict(role="recognize", arity=1, run=lambda v: _outline_sides(v[0]), in_bounds=lambda v: isinstance(v[0], dict) and "polygons" in v[0]),
+    # a rectangle of a by b drawn on a grid (inputs: a, b)
+    "draw.rect": dict(role="execute", arity=2, run=lambda v: {"polygon": [[0, 0], [v[0], 0], [v[0], v[1]], [0, v[1]]]}, in_bounds=lambda v: _int(*v) and min(v) >= 1),
+    # whether an expression for a perimeter names exactly a shape's side lengths (inputs: the lengths, the expression)
+    "geo.lengths_match": dict(role="infer", arity=None, run=lambda v: _lengths_match(v[1:], v[0]), in_bounds=lambda v: len(v) >= 2 and isinstance(v[0], str)),
+    # whether two sides of a polygon meet at a corner (inputs: the two sides' places, the number of sides)
+    "geo.adjacent": dict(role="recognize", arity=3, run=lambda v: (v[1] - v[0]) % v[2] in (1, v[2] - 1), in_bounds=lambda v: _int(*v) and v[2] >= 3),
     # ---- angles
     # an angle's kind from its measure: acute below 90, right at 90, obtuse between, straight at 180
     "ang.kind": dict(role="recognize", arity=1, run=lambda v: _kind_exact(v[0]), in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 180),
@@ -1422,7 +1554,7 @@ PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lam
                                      options=lambda v: [list(o) for a in v[0]["asks"] for f in _fills(a["q"], _found(v))
                                                         for o in itertools.permutations(f) if _rect_sides(v, list(o))])
 # a rectangle's four sides from a length and a width already found (review 12 M-3): two of each
-PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
+PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: all(_int(x) and x >= 1 or isinstance(x, list) for x in v),
                                           run=lambda v: [v[0], v[1], v[0], v[1]])
 for _q in PATTERN_OF_QTY:
     PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,

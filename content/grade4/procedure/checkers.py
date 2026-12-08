@@ -4,7 +4,7 @@ written from a sampled problem crosses to it (note 147 C5; procedure/tasks.md §
 `signature` adds these to the step library's CHECKERS when it loads the subject on the skill side.
 """
 import itertools
-from productions import _sym_lines, _sym_about, _merge, _attrs_ok, _shape_attr, _kind_of_shape, _pairs_seen, _attr, _possible, _rel_seen, _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
+from productions import _lengths_match, _best_axes, _mirror_pairs, _same_length_pairs, _outline_sides, _sym_lines, _sym_about, _merge, _attrs_ok, _shape_attr, _kind_of_shape, _pairs_seen, _attr, _possible, _rel_seen, _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
 
 
 def _round(n, u):
@@ -682,3 +682,106 @@ def _attrs_ok_fig(f, want):
         if not ops[op](x, n):
             return False
     return True
+
+
+# ---------------------------------------------------------------- area and perimeter
+def _rect_ok_ws(g, r):
+    half = _F(g["P"], 2)
+    if not g["whole"]:
+        return _amt(r) == half
+    want = [[int(half - w), w] for w in range(1, int(half // 2) + 1)]
+    return [r[i:i + 2] for i in range(0, len(r), 2)] == want
+
+
+def _model_side(v):
+    return v if isinstance(v, int) else sum(v)
+
+
+def _side_lengths(f):
+    """Each side's length from its label or a stated fact (as a learner reads the drawing): None where unknown."""
+    lab = f["side_labels"]
+    got = [None if v in (None, "?") else _amt(v) for v in lab]
+    pairs = []
+    for line in f.get("lines", []):
+        pairs += _mirror_pairs(f, line, loose=True)
+    if f.get("symmetry_lines") and not f.get("lines"):
+        for line in _best_axes(f, f["symmetry_lines"]):
+            pairs += _mirror_pairs(f, line, loose=True)
+    if f.get("parallel_pairs") == 2 and len(f.get("polygon", [])) == 4:
+        pairs += [[0, 2], [1, 3]]
+    pairs += f.get("equal", [])
+    if "congruent" in f:
+        pairs += _same_length_pairs(f)
+    for _ in range(len(got)):
+        for i, j in pairs:
+            if got[i] is not None and got[j] is None:
+                got[j] = got[i]
+            if got[j] is not None and got[i] is None:
+                got[i] = got[j]
+    return got
+
+
+def _perim_attr(g, r):
+    f = g["shape"]
+    got = _side_lengths(f)
+    use = _outline_sides(f) if "polygons" in f else range(len(got))
+    if any(got[i] is None for i in use):
+        return r == "cannot be found"
+    return _amt(r) == sum(got[i] for i in use)
+
+
+def _side_attr(g, r):
+    f = g["shape"]
+    got = _side_lengths(f)
+    unknown = [i for i, x in enumerate(got) if x is None]
+    each = (g["P"] - sum(x for x in got if x is not None)) / len(unknown)
+    asked = [i for i, v in enumerate(f["side_labels"]) if v == "?"]
+    return [_amt(x) for x in _lst(r)] == [each] * len(asked)
+
+
+CHECKERS.update({
+    "rect_area_lw": lambda g, p, r: r * (_SIZE[min(_units(g["l"], g["w"]), key=_SIZE.get)] ** 2 if _units(g["l"], g["w"]) else 1) == _qv(g["l"]) * _qv(g["w"]),
+    "rect_area_rc": lambda g, p, r: r == g["r"] * g["c"],
+    "square_area": lambda g, p, r: r == g["s"] ** 2,
+    "rect_perimeter": lambda g, p, r: r == 2 * (g["l"] + g["w"]),
+    "perimeters_compare": lambda g, p, r: r == _rel(sum(g["r1"]), sum(g["r2"])),
+    "rect_side_from_area": lambda g, p, r: r * g["side"] == g.get("area", g.get("A")),
+    "square_side_from_perimeter": lambda g, p, r: _amt(r) * 4 == g.get("P", g.get("p")),
+    "rect_side_from_perimeter": lambda g, p, r: _amt(r) == (_qv(g["P"]) - 2 * _qv(g["l"])) / 2 / (_SIZE[g["P"][2]] if isinstance(g["P"], list) else 1),
+    "rect_sides_for_perimeter": lambda g, p, r: _rect_ok_ws(g, r),
+    "rect_same_perimeter_less_area": lambda g, p, r: sum(r) == sum(g["r1"]) and r[0] * r[1] < g["r2"][0] * g["r2"][1],
+    "rect_from_area_and_difference": lambda g, p, r: r[0] * r[1] == g["A"] and r[0] - r[1] == g["d"] and r[2] == 2 * (r[0] + r[1]),
+    "rects_same_area_other_perimeter": lambda g, p, r: _kept(r, [k for k, (a, b) in g["rects"] if a * b == g["r"][0] * g["r"][1] and a + b != sum(g["r"])]),
+    "rect_from_product": lambda g, p, r: r == {"polygon": [[0, 0], [g["a"], 0], [g["a"], g["b"]], [0, g["b"]]]},
+    "perimeter_of_kind": lambda g, p, r: r == 4 * g["side"],
+    "polygon_perimeter_sides": lambda g, p, r: _amt(r) == sum(_amt(x) for x in g["sides"]),
+    "polygon_perimeter_units": lambda g, p, r: _dv(r) * _SIZE[g["unit"]] == sum(_qv(x) for x in g["sides"]),
+    "rectilinear_area": lambda g, p, r: True and r == (lambda s: s[0] * s[1] + s[4] * s[3])([_qv(x) / _SIZE[g["unit"].rstrip("²")] for x in g["sides"]]),
+    "area_model_read": lambda g, p, r: r == [_model_side(g["side"]), _model_side(g["parts"]), _model_side(g["side"]) * _model_side(g["parts"])],
+    "perimeter_from_attributes": lambda g, p, r: _perim_attr(g, r),
+    "side_from_perimeter_attributes": lambda g, p, r: _side_attr(g, r),
+})
+
+
+def _amp(g):
+    side = [g["side"]] if isinstance(g["side"], int) else g["side"]
+    n = g["n"] if isinstance(g["n"], int) else None
+    parts = []
+    for j, v in enumerate(g["parts"]):
+        if v is None:
+            col = [g["areas"][j]] if isinstance(g["side"], int) else [g["areas"][i][j] for i in range(len(side))]
+            i = next((i for i, a in enumerate(col) if a is not None), None)
+            v = col[i] // side[i] if i is not None else _expanded(n)[j]
+        parts.append(v)
+    areas = [s * p for s in side for p in parts]
+    return parts + areas + [sum(areas)]
+
+
+CHECKERS.update({
+    "area_model_parts": lambda g, p, r: r == _amp(g),
+    "area_from_attributes": lambda g, p, r: r == (lambda lab: (lambda have: next((lab[a] * lab[b] for a in have for b in have
+        if a < b and (b - a) % len(lab) in (1, len(lab) - 1)), "cannot be found"))([i for i, v in enumerate(lab) if v is not None]))(g["figure"]["side_labels"]),
+    "symmetric_outline_enough": lambda g, p, r: r == (_qv(g["have"]) / _SIZE[g["have"][2]] >= 2 * sum(_amt(x) for x in g["half"]["side_labels"] if x is not None)),
+    "perimeter_expr_match": lambda g, p, r: r == [x for e in g["exprs"] for x in next(([e, k] for k, f in g["shapes"]
+        if None not in _side_lengths(f) and _lengths_match(_side_lengths(f), e)), [])],
+})

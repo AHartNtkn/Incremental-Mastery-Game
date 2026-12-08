@@ -175,6 +175,15 @@ def value_in(t, r, to):
     """The value of an amount with a unit, or of an expression of them, in the unit `to`."""
     v = r.value
     if is_qty(v):
+        if path(v[2], to) is None and path(to, v[2]) is not None:
+            # into a larger unit: so many of the smaller make one of it
+            k = factor(t, to, v[2], None, r[2])
+            x = as_amount(t, r[1])
+            if isinstance(x.value, int) and x.value % k.value == 0:
+                return quotient(t, x, k, f"the {v[2]}")
+            if isinstance(x.value, int):
+                return of_parts(t, x, k, f"{x.value:,} {v[2]} is {x.value:,}/{k.value:,} of a {to}")
+            raise ValueError("a fraction into a larger unit")
         return down(t, r[1], v[2], to, r[2])
     if is_expr(v):
         a, b = value_in(t, r[1], to), value_in(t, r[2], to)
