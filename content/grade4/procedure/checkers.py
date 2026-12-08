@@ -4,7 +4,7 @@ written from a sampled problem crosses to it (note 147 C5; procedure/tasks.md §
 `signature` adds these to the step library's CHECKERS when it loads the subject on the skill side.
 """
 import itertools
-from productions import _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
+from productions import _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
 
 
 def _round(n, u):
@@ -556,4 +556,52 @@ CHECKERS.update({
     "repeat_extend": lambda g, p, r: r == [g["unit"][i % len(g["unit"])] for i in range(g["count"])],
     "repeat_count": lambda g, p, r: r == g["k"] * g["repeats"] + g["extra"],
     "round_among": lambda g, p, r: (r if isinstance(r, list) else [r]) == [x for x in g.get("xs", g.get("ns")) if _round(x, g["u"]) == g["t"]],
+})
+
+
+# ---------------------------------------------------------------- angles and clocks
+def _hands(s):
+    h, m = map(int, s.split(":"))
+    a = abs((h % 12) * 30 + _F(m, 2) - 6 * m)
+    return min(a, 360 - a)
+
+
+def _clock_min(s):
+    h, m = map(int, s.split(":"))
+    return h * 60 + m
+
+
+def _protractor(v):
+    if isinstance(v[0], int):
+        return abs(v[1] - v[0])
+    return abs(v[1][0] - v[0][0])
+
+
+CHECKERS.update({
+    "angle_missing_part": lambda g, p, r: r * g["n"] + sum(g["known"]) == g["whole"],
+    "angle_sum_parts": lambda g, p, r: r == sum(g["parts"]),
+    "angle_kind_parts": lambda g, p, r: r == _kind_exact(sum(g["parts"])),
+    "angle_kind_d": lambda g, p, r: r == _kind_exact(g["d"]),
+    "angle_units": lambda g, p, r: r == g["k"] * g["u"],
+    "angles_fill_turn": lambda g, p, r: r == 360 // g["d"],
+    "turn_fraction": lambda g, p, r: _amt(r) == _F(g["d"], 360),
+    "turn_degrees_f": lambda g, p, r: r == 360 * _amt(g["f"]),
+    "crossing_angles": lambda g, p, r: r == [180 - g["d"], g["d"], 180 - g["d"]],
+    "angles_on_ray": lambda g, p, r: r == 2,
+    "protractor_read": lambda g, p, r: r == _protractor(g["rays"]),
+    "angle_measure_drawn": lambda g, p, r: r == g["angle"]["d"],
+    "angle_kind_drawn": lambda g, p, r: r == _kind(_deg(g["angle"]["rays"][0][0], g["angle"]["rays"][0][1], g["angle"]["rays"][1][1])),
+    "draw_angle": lambda g, p, r: r == {"angle": g["d"]},
+    "draw_angle_between": lambda g, p, r: isinstance(r, dict) and g["lo"] < r["angle"] < g["hi"],
+    "is_angle": lambda g, p, r: r == _is_angle(g["figure"]),
+    "angles_of_measure": lambda g, p, r: (r if isinstance(r, list) else [r]) == [k for k, v in g["angles"] if v == g["d"]],
+    "angles_of_kind": lambda g, p, r: (r if isinstance(r, list) else [r]) == [a for a in g["angles"] if _kind(_named_angle(g["figure"], a)) == g["kind"]],
+    "count_corners": lambda g, p, r: r == len(g["shape"]["polygon"]),
+    "count_corner_kind": lambda g, p, r: r == sum(_kind(_corner(g["shape"]["polygon"], i)) == g["kind"] for i in range(len(g["shape"]["polygon"]))),
+    "minute_turn": lambda g, p, r: _dv(r) == (_dv(g["amount"]) * (360 if g["unit"] == "hours" else 6) if "amount" in g else 6 * (_clock_min(g["end"]) - _clock_min(g["start"]))),
+    "hour_turn": lambda g, p, r: r == 30 * (_clock_min(g["end"]) - _clock_min(g["start"])) // 60,
+    "minutes_for_turn_d": lambda g, p, r: r * 6 == g["d"],
+    "minutes_for_turn_time": lambda g, p, r: _clock_min(r) == _clock_min(g["start"]) + g["d"] // 6,
+    "clock_angle": lambda g, p, r: _amt(r) == _hands(g["t"]),
+    "clock_angle_compare": lambda g, p, r: r == (g["t1"] if _hands(g["t1"]) > _hands(g["t2"]) else g["t2"]),
 })

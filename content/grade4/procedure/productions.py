@@ -55,6 +55,72 @@ _UNIT_FACTOR = {("km", "m"): 1000, ("m", "cm"): 100, ("cm", "mm"): 10, ("kg", "g
                 ("week", "day"): 7, ("day", "h"): 24, ("h", "min"): 60, ("min", "s"): 60, ("nickel", "penny"): 5}
 
 
+
+# ---- what a learner sees in a drawing: angles judged against a right angle (a square corner), within the
+# drawing's accuracy (3°, the collector's check of every marked right angle)
+SEEN = 3
+
+
+def _deg(o, a, b):
+    """The angle at o between rays o→a and o→b, in degrees (0 to 180)."""
+    import math
+    v1, v2 = (a[0] - o[0], a[1] - o[1]), (b[0] - o[0], b[1] - o[1])
+    c = (v1[0] * v2[0] + v1[1] * v2[1]) / (math.hypot(*v1) * math.hypot(*v2))
+    return math.degrees(math.acos(max(-1.0, min(1.0, c))))
+
+
+def _corner(poly, i):
+    """The angle inside a polygon at its vertex i."""
+    n = len(poly)
+    p, o, q = poly[i - 1], poly[i], poly[(i + 1) % n]
+    d = _deg(o, p, q)
+    area = sum(poly[k][0] * poly[(k + 1) % n][1] - poly[(k + 1) % n][0] * poly[k][1] for k in range(n))
+    cross = (o[0] - p[0]) * (q[1] - o[1]) - (o[1] - p[1]) * (q[0] - o[0])
+    return d if cross * area >= 0 else 360 - d
+
+
+def _kind(d):
+    """acute, right, obtuse, straight or reflex, a measure judged as a learner sees it."""
+    if abs(d - 90) <= SEEN:
+        return "right"
+    if abs(d - 180) <= SEEN:
+        return "straight"
+    return "acute" if d < 90 else "obtuse" if d < 180 else "reflex"
+
+
+def _kind_exact(d):
+    return "right" if d == 90 else "straight" if d == 180 else "acute" if 0 < d < 90 else "obtuse" if 90 < d < 180 else None
+
+
+def _named_angle(fig, name):
+    """The angle a drawing's three named points name: its vertex the middle letter."""
+    pts = fig["points"]
+    a, o, b = (pts[c] for c in name)
+    if "polygon_names" in fig:
+        order = fig["polygon_names"]
+        poly = [pts[c] for c in order]
+        i = order.index(name[1])
+        if {order[i - 1], order[(i + 1) % len(order)]} == {name[0], name[2]}:
+            return _corner(poly, i)
+    return _deg(o, a, b)
+
+
+def _is_angle(f):
+    """Two rays, or two segments, from one shared endpoint, and nothing else."""
+    if set(f) - {"rays", "segments"}:
+        return False
+    sides = f.get("rays", []) + f.get("segments", [])
+    if len(sides) != 2:
+        return False
+    ends = [tuple(map(tuple, s)) for s in sides]
+    return bool({ends[0][0], *([ends[0][1]] if "segments" in f else [])} & {ends[1][0], *([ends[1][1]] if "segments" in f else [])})
+
+
+def _clock(s):
+    h, m = s.split(":")
+    return int(h), int(m)
+
+
 def _int(*xs):
     return all(isinstance(x, int) and not isinstance(x, bool) for x in xs)
 
@@ -795,6 +861,36 @@ PRODUCTIONS = {
     # the places an item holds in a repeating unit, counted from 1 (inputs: the unit, the item)
     "seq.places_of": dict(role="execute", arity=2, run=lambda v: [i + 1 for i, x in enumerate(v[0]) if x == v[1]],
                           in_bounds=lambda v: isinstance(v[0], list) and v[1] in v[0]),
+    # whether two names (a kind, a word) are the same (inputs: the two)
+    "test.same": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(isinstance(x, str) for x in v)),
+    # ---- angles
+    # an angle's kind from its measure: acute below 90, right at 90, obtuse between, straight at 180
+    "ang.kind": dict(role="recognize", arity=1, run=lambda v: _kind_exact(v[0]), in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 180),
+    # an angle's kind as seen in a drawing, against a square corner (inputs: the drawing, and the angle's name or
+    # the corner's place where the drawing has several)
+    "ang.kind_seen": dict(role="recognize", arity=None, run=lambda v: _kind(_deg(v[0]["rays"][0][0], v[0]["rays"][0][1], v[0]["rays"][1][1])) if len(v) == 1
+                          else _kind(_named_angle(v[0], v[1])) if isinstance(v[1], str) else _kind(_corner(v[0]["polygon"], v[1])),
+                          in_bounds=lambda v: isinstance(v[0], dict) and len(v) in (1, 2)),
+    # the corners of a drawn polygon, counted
+    "cnt.corners": dict(role="execute", arity=1, run=lambda v: len(v[0]["polygon"]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[0].get("polygon"), list)),
+    # whether a drawing is an angle: two rays (or sides) from one shared endpoint
+    "geo.is_angle": dict(role="recognize", arity=1, run=lambda v: _is_angle(v[0]), in_bounds=lambda v: isinstance(v[0], dict)),
+    # a protractor read where a ray crosses the scale on which the other ray reads 0 (inputs: the two rays' readings)
+    "ang.read_scale": dict(role="execute", arity=2, run=lambda v: v[1], in_bounds=lambda v: _int(*v) and v[0] == 0 and 0 <= v[1] <= 180),
+    # the measure a protractor laid on a drawn angle shows (input: the drawn angle)
+    "ang.read_protractor": dict(role="execute", arity=1, run=lambda v: v[0]["d"], in_bounds=lambda v: isinstance(v[0], dict) and _int(v[0].get("d"))),
+    # a ray drawn from a ray's endpoint so the two make an angle of d° (input: d)
+    "draw.angle": dict(role="execute", arity=1, run=lambda v: {"angle": v[0]}, in_bounds=lambda v: _int(v[0]) and 0 < v[0] < 360),
+    # a straight angle is 180°; the minute hand turns a full turn in 60 minutes, the hour hand in 12 hours
+    "ang.straight_is": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: v[0] == "straight"),
+    "clock.minutes_in_turn": dict(role="recognize", arity=1, run=lambda v: 60, in_bounds=lambda v: v[0] == "minute hand"),
+    "clock.hours_in_turn": dict(role="recognize", arity=1, run=lambda v: 12, in_bounds=lambda v: v[0] == "hour hand"),
+    # a clock time read as hours and minutes (input: the time as written)
+    "clock.read": dict(role="execute", arity=1, run=lambda v: list(_clock(v[0])), in_bounds=lambda v: isinstance(v[0], str) and ":" in v[0]),
+    # a time written from hours and minutes (inputs: the hours, the minutes)
+    "clock.write": dict(role="execute", arity=2, run=lambda v: f"{v[0]}:{v[1]:02d}", in_bounds=lambda v: _int(*v) and 1 <= v[0] <= 12 and 0 <= v[1] <= 59),
+    # a ray between two other rays makes an angle on each side of it (input: the measure)
+    "ang.sides_of_ray": dict(role="recognize", arity=1, run=lambda v: 2, in_bounds=lambda v: _int(v[0]) and 0 < v[0] < 180),
     # the gaps between two marks of a number line, counted (inputs: the two marks, counted from the line's left end)
     "line.gaps": dict(role="execute", arity=2, run=lambda v: v[1] - v[0], in_bounds=lambda v: _int(*v) and 0 <= v[0] < v[1] <= 40),
     # a model of n/d drawn: wholes cut into d equal parts, n of them shaded, as many wholes as the parts fill
