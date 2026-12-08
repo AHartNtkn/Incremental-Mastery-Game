@@ -22,7 +22,8 @@ that differs from the solutions already recorded. The asks kind is one letter:
     N  how many figures satisfy the requirement
 No answer format is kept (P step 1). A line whose gives is "=<problem id>" records that the source sets
 a problem already collected from another source, with the same gives and asks; it adds the source to
-that problem and makes no new problem.
+that problem and makes no new problem. The id may also be that of another "=" line, which stands for
+the problem that line names.
 
 problems.json: every problem with every place it was found. solve_these.json: the same problems without
 where any came from, as the solution-writing job reads them (procedure/tasks.md, job 2).
@@ -78,7 +79,7 @@ def read(path, sources, errs):
 def build():
     errs = []
     sources = {s["id"]: s for s in json.loads((HERE / "sources.json").read_text())}
-    problems, refs = {}, []
+    problems, refs, alias = {}, [], {}
     for path in sorted((HERE / "found").glob("*.txt")):
         source, part, head, rows = read(path, sources, errs)
         for n, number, at, kind, gives, asks in rows:
@@ -88,6 +89,7 @@ def build():
                 if asks:
                     where["shows"] = asks
                 refs.append((path.name, n, gives[1:].strip(), where))
+                alias[pid(source, part, number)] = gives[1:].strip()
                 continue
             i = pid(source, part, number)
             if i in problems:
@@ -95,6 +97,12 @@ def build():
             problems[i] = {"id": i, "gives": [g.strip() for g in gives.split(";") if g.strip()],
                            "asks_kind": KINDS.get(kind, kind), "asks": asks, "found": [where]}
     for name, n, target, where in refs:
+        seen = {target}
+        while target in alias and target not in problems:   # a "=" place names the problem it holds
+            target = alias[target]
+            if target in seen:
+                break
+            seen.add(target)
         if target not in problems:
             errs.append(f"{name}:{n}: =({target}) is no collected problem")
         else:
