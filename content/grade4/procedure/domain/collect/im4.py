@@ -1712,8 +1712,8 @@ P("U9 L7 A2 months Ghana", "how_many_fit", A=3000, s=112)
 for i, a in enumerate([848, 4848, 4852, 5848]):
     P(f"U9 L8 WU {i+1}", "quotient_remainder" if a % 8 else "quotient", a=a, b=8)
 P("U9 L8 A1 A", "expr_compare", left="17 + 52 × 11", right="589")
-P("U9 L8 A1 B", "expr_compare", left="600 − 17 × 54", right="11")
-P("U9 L8 A1 C", "expr_compare", left="600 − 3 × 11 × 17", right="54")
+P("U9 L8 A1 B", "expr_compare", left="17 × 54 + 11", right="600")
+P("U9 L8 A1 C", "expr_compare", left="3 × 11 × 17 + 54", right="600")
 P("U9 L8 A2 A", "packages_needed", k=27, n=375)
 P("U9 L8 A2 B", "packages_needed", k=48, n=375)
 for k in [27, 48]:
