@@ -64,6 +64,16 @@ function label(v: unknown): string {
   if (v && typeof v === "object") return "text" in (v as object) ? String((v as { text: unknown }).text) : "figure";
   return String(v ?? "");
 }
+/** A carrier's words as the page writes them: one line of text as it is; several lines (a list, such as a price
+ *  list or a chart of votes) one under another, the first its title, and a line whose cells are separated by
+ *  tabs a row of a table, its cells in aligned columns. */
+function lined(text: string): ReactElement | string {
+  const lines = text.split("\n");
+  if (lines.length < 2) return text;
+  const [title, ...rows] = lines;
+  return <span className="lines"><span className="title">{title}</span>
+    <span className="table">{rows.flatMap((r, i) => r.split("\t").map((cell, j) => <span key={`${i}.${j}`} className={j ? "cell num" : "cell"}>{cell}</span>))}</span></span>;
+}
 /** Is the pick an ordered group: a law drops among the operands, or a law's pick is ordered (note 104)? */
 export const orderedPick = (laws: Record<string, Law>) => Object.values(laws).some((l) => l.drop?.among === "operands" || l.pick.order === "ordered");
 const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join("\n") === [...b].sort().join("\n");
@@ -289,7 +299,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
 
   const carrier = (c: Carrier, text?: string) => (
     <button key={c.id} type="button" className={`carrier c-${c.template}${picked.includes(c.id) ? " on" : ""}`} onPointerDown={pressOn(c.id)}>
-      {text ?? face(c.template, c.value)}
+      {lined(text ?? face(c.template, c.value))}
     </button>
   );
   const isPart = (c: Carrier) => /#\d+$/.test(c.id);
@@ -559,7 +569,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           ))}
         </div>
       )}
-      {!!(shared.length + pointFacts.length) && <div className="rack products">{pointFacts.map(carrier)}{shared.map(laidOut)}</div>}
+      {!!(shared.length + pointFacts.length) && <div className="rack products">{pointFacts.map((c) => carrier(c))}{shared.map(laidOut)}</div>}
       <div className="targets">{targets.filter(([t]) => !hasFigure || !onLeft(t)).map(([, e]) => e)}</div>
     </>
   );
