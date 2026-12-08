@@ -1,0 +1,586 @@
+"""Illustrative Mathematics grade 4 (2021), teacher edition, every unit (P step 1).
+
+One call per problem: P(ref, form, **givens). `ref` is where it is in the source: unit, lesson, the activity
+(WU warm-up, A1, A2, ..., SS the student section summary, which is the source's worked example), the part, and
+which item. Practice problems are "PR <section> <number>". `kind` is "worked" for a source's worked example,
+"review" for a problem the source sets as review of earlier work (its pre-unit practice), else "exercise".
+What the source poses with no answer that can be checked (notice and wonder, which one doesn't belong, estimates
+asked as too low/about right/too high, open drawings, discussions) is listed in COVERAGE with that reason, so that
+every activity of every lesson is accounted for.
+"""
+PROBLEMS, COVERAGE = [], {}
+
+
+def P(ref, form, kind="exercise", **givens):
+    PROBLEMS.append({"source": "IM4", "ref": ref, "form": form, "kind": kind, "givens": givens})
+
+
+def C(ref, why):
+    COVERAGE[ref] = why
+
+
+def M(parts, shaded, wholes=1):
+    return {"wholes": wholes, "parts": parts, "shaded": shaded}
+
+
+def NL(ticks, labels, point=None, points=None):
+    d = {"ticks": ticks, "labels": {str(k): v for k, v in labels.items()}}
+    if point is not None:
+        d["point"] = point
+    if points is not None:
+        d["points"] = points
+    return d
+
+
+# ============================================================ Unit 1: Factors and Multiples
+C("U1 L1 WU", "which one doesn't belong: no single answer")
+C("U1 L1 A1", "rectangles of the learner's own choosing; what is checkable is posed in A2 and the practice")
+P("U1 L1 A1 predict 2", "multiple_of", k=2, above=0)
+P("U1 L1 A1 predict 3", "multiple_of", k=3, above=0)
+P("U1 L1 A1 predict 4", "multiple_of", k=4, above=0)
+P("U1 L1 A2 a-b", "multiples_upto", k=3, n=30)
+P("U1 L1 A2 d", "divides_test", k=3, n=28)
+P("U1 L1 A2 e", "multiple_of", k=3, above=30)
+P("U1 L1 A2 f", "non_multiple_of", k=3)
+for i, (a, b) in enumerate([(2, 7), (4, 7), (3, 7), (7, 7)]):
+    P(f"U1 L2 WU {i+1}", "product", "review", a=a, b=b)
+C("U1 L2 A1", "areas assigned by the teacher, not given; the form (factor pairs) is posed in U1 L3 SS and the practice")
+C("U1 L2 A2", "gallery walk discussion")
+C("U1 L3 A1", "card sort; the cards are not in the source")
+for n in [2, 10, 48, 11, 21, 23, 60, 32, 42, 31, 56]:
+    P(f"U1 L3 A2 area {n}", "factor_pair_count", n=n)
+    P(f"U1 L3 A2 prime {n}", "prime_test", n=n)
+P("U1 L3 SS multiples of 3", "multiples_upto", "worked", k=3, n=15)
+P("U1 L3 SS pairs of 24", "factor_pairs", "worked", n=24)
+P("U1 L3 SS 5 prime", "prime_test", "worked", n=5)
+P("U1 L3 SS 15 composite", "prime_test", "worked", n=15)
+for i, (a, b) in enumerate([(10, 6), (3, 6), (13, 6), (12, 4)]):
+    P(f"U1 L4 WU {i+1}", "product", "review", a=a, b=b)
+C("U1 L4 A1", "sorting by what the learner knows")
+C("U1 L5 WU", "estimate asked as too low / about right / too high")
+for n in [18, 30, 48, 50]:
+    P(f"U1 L5 A1 {n}", "which_divide", n=n, sizes=[6, 8])
+P("U1 L5 A2 a1", "packages_needed", k=10, n=50)
+P("U1 L5 A2 a2 exact", "divides_test", k=8, n=50)
+P("U1 L5 A2 a2", "packages_needed", k=8, n=50)
+P("U1 L5 A2 b1", "packages_needed", k=10, n=72)
+P("U1 L5 A2 b2", "packages_needed", k=8, n=72)
+P("U1 L5 A2 b3", "common_multiple", a=10, b=8)
+C("U1 L6 A1", "make a representation of the problem: no single answer")
+P("U1 L6 A2 a", "multiples_upto", k=3, n=20)
+P("U1 L6 A2 b", "multiples_upto", k=5, n=20)
+P("U1 L6 A2 c", "factor_count", n=17)
+P("U1 L6 A2 d", "numbers_with_factor_count", n=20, c=2)
+P("U1 L6 A2 e", "numbers_with_factor_count", n=20, c=3)
+P("U1 L6 A2 f", "most_factors_upto", n=20)
+P("U1 L6 A2 g", "odd_factor_count_upto", n=20)
+for i, (a, b) in enumerate([(12, 3), (30, 3), (60, 3), (72, 3)]):
+    P(f"U1 L7 WU {i+1}", "quotient", "review", a=a, b=b)
+for n in [10, 7, 50, 16, 35, 20, 19, 6]:
+    P(f"U1 L7 A1 {n} factor", "factor_of", n=n)
+    P(f"U1 L7 A1 {n} multiple", "multiple_of", k=n, above=0)
+P("U1 L7 SS 2 of 6", "divides_test", "worked", k=2, n=6)
+P("U1 L7 SS 2 of 8", "divides_test", "worked", k=2, n=8)
+P("U1 L7 SS 24 of 6", "divides_test", "worked", k=6, n=24)
+P("U1 L7 SS 24 of 8", "divides_test", "worked", k=8, n=24)
+for k in [6, 7, 8]:
+    P(f"U1 L7 SS rows {k}", "divides_test", "worked", k=k, n=24)
+P("U1 L7 SS lockers which", "multiples_upto", "worked", k=4, n=20)
+P("U1 L7 SS lockers how many", "count_multiples_upto", "worked", k=4, n=20)
+C("U1 L8", "open art design and analysis of a partner's design")
+P("U1 PR A1 a", "rect_area", "review", r=3, c=6)
+P("U1 PR A1 b", "rect_area", "review", r=4, c=7)
+P("U1 PR A2 a", "rect_from_product", "review", a=3, b=5)
+P("U1 PR A2 b", "rect_from_product", "review", a=4, b=8)
+P("U1 PR A3 a", "divides_test", k=4, n=20)
+P("U1 PR A3 b", "divides_test", k=6, n=20)
+P("U1 PR A4", "factor_pairs", n=32)
+for n in [37, 27, 77]:
+    P(f"U1 PR A5 {n} pairs", "factor_pairs", n=n)
+    P(f"U1 PR A5 {n} prime", "prime_test", n=n)
+C("U1 PR A6", "rectangles drawn on a grid whose sizes the source's text does not give")
+C("U1 PR A7", "exploration with the learner's own class and objects")
+C("U1 PR A8", "exploration: the largest prime the learner can find")
+P("U1 PR B1 a", "which_divide", n=60, sizes=[5, 6])
+P("U1 PR B1 b", "which_divide", n=55, sizes=[5, 6])
+P("U1 PR B2 a", "factor_pairs", n=36)
+P("U1 PR B2 b", "factor_count", n=36)
+P("U1 PR B2 c", "factors", n=15)
+P("U1 PR B3", "divides_among", k=8, ns=[16, 28, 40, 54, 66, 72, 84, 96])
+P("U1 PR B4 a", "multiples_upto", k=2, n=30)
+P("U1 PR B4 b", "multiples_upto", k=3, n=30)
+P("U1 PR B5", "most_factors_upto", n=100)
+
+# ============================================================ Unit 2: Fraction Equivalence and Comparison
+C("U2 L1 WU", "open: what the learner knows about one half")
+P("U2 L1 A1 halves", "frac_model_make", n=1, d=2)
+P("U2 L1 A1 fourths", "frac_model_make", n=1, d=4)
+P("U2 L1 A1 eighths", "frac_model_make", n=1, d=8)
+C("U2 L1 A1 notice", "open observations")
+for p in [2, 3, 5]:
+    P(f"U2 L1 A2 a {p}", "frac_model_read", model=M(p, 1))
+for d in [6, 8, 10, 12]:
+    P(f"U2 L1 A2 b {d}", "frac_model_make", n=1, d=d)
+P("U2 L1 A2 c", "frac_compare", x="1/20", y="1/10")
+C("U2 L2 WU", "which one doesn't belong")
+for c, (p, s) in zip("ABCDEFGHIJKLM", [(8, 4), (3, 2), (5, 3), (8, 7), (10, 6), (6, 5), (8, 3), (6, 4), (5, 2), (4, 3), (10, 4), (12, 6), (12, 5)]):
+    P(f"U2 L2 A1 diagram {c}", "frac_model_read", model=M(p, s))
+P("U2 L2 A1 unmatched 6/6", "frac_model_make", n=6, d=6)
+P("U2 L2 A1 unmatched 7/10", "frac_model_make", n=7, d=10)
+for i, m in enumerate([M(2, 1, 2), M(4, 3), M(6, 4), M(8, 4), M(8, 6)]):
+    P(f"U2 L2 A2 a{i+1}", "frac_model_read", model=m)
+for i, (n, d) in enumerate([(2, 2), (4, 2), (5, 4), (10, 8)]):
+    P(f"U2 L2 A2 b{i+1}", "frac_model_make", n=n, d=d)
+for i, b in enumerate([100, 300, 370, 378]):
+    P(f"U2 L3 WU {i+1}", "sum", a=136, b=b)
+for d in [2, 3, 4, 5, 6, 8]:
+    P(f"U2 L3 A1 strip {d}", "frac_model_read", model=M(d, 1))
+for i, d in enumerate([4, 5, 6, 8, 10]):
+    P(f"U2 L3 A1 compare {i+1}", "frac_compare", x=f"3/{d}", y=f"5/{d}")
+P("U2 L3 A1 last", "frac_compare", x="7/3", y="10/3")
+for i, n in enumerate([1, 2, 3, 4, 9]):
+    P(f"U2 L3 A2 compare {i+1}", "frac_compare", x=f"{n}/3", y=f"{n}/5")
+P("U2 L3 A2 b", "frac_compare", x="70/100", y="70/20")
+P("U2 L3 A2 c", "frac_compare", x="4/10", y="4/6")
+C("U2 L4 WU", "notice and wonder")
+P("U2 L4 A1 tenths", "frac_model_make", n=1, d=10)
+P("U2 L4 A1 twelfths", "frac_model_make", n=1, d=12)
+P("U2 L4 A1 1/2=2/4", "equiv_test", "worked", x="1/2", y="2/4")
+P("U2 L4 A1 1/2=3/6", "equiv_test", "worked", x="1/2", y="3/6")
+for x in ["1/6", "2/10", "3/3"]:
+    P(f"U2 L4 A1 equiv {x}", "equiv_any", x=x)
+for t in [4, 5, 6]:
+    P(f"U2 L4 A2 label {t}", "nl_label_ticks", line=NL(t, {0: "0", t - 1: "1"}))
+for d in [6, 8, 10]:
+    P(f"U2 L4 A2 choose 1/{d}", "nl_choose_line", x=f"1/{d}", lines=[3, 4, 5])
+    P(f"U2 L4 A2 locate 1/{d}", "nl_locate", x=f"1/{d}", line=NL(d + 1, {0: "0", d: "1"}))
+for x in ["2/3", "2/8", "2/5", "3/5", "4/6", "4/8", "4/10", "6/6", "6/10", "8/8"]:
+    d = int(x.split("/")[1])
+    P(f"U2 L4 A2 locate {x}", "nl_locate", x=x, line=NL(d + 1, {0: "0", d: "1"}))
+for i, b in enumerate([2, 4, 8, 16]):
+    P(f"U2 L5 WU {i+1}", "product", a=b, b=12)
+P("U2 L5 A1 a1", "nl_names", line=NL(3, {0: "0", 2: "4/4"}, point=1))
+P("U2 L5 A1 a2", "nl_names", line=NL(3, {0: "0", 2: "8/8"}, point=1))
+P("U2 L5 A1 a3", "nl_names", line=NL(3, {0: "0", 2: "12/12"}, point=1))
+for ref, line in [("a1", NL(5, {0: "0", 1: "1/4", 4: "4/4"}, point=1)), ("a2", NL(5, {0: "0", 4: "8/8"}, point=1)),
+                  ("a3", NL(5, {0: "0", 4: "12/12"}, point=1)), ("b1", NL(6, {0: "0", 5: "5/5"}, point=1)),
+                  ("b3", NL(6, {0: "0", 5: "100/100"}, point=1)), ("c1", NL(4, {0: "0", 3: "3/3"}, point=2)),
+                  ("c2", NL(4, {0: "0", 3: "6/6"}, point=2)), ("c3", NL(4, {0: "0", 3: "12/12"}, point=2))]:
+    P(f"U2 L5 A1 b {ref}", "nl_read", line=line)
+C("U2 L5 A1 b a4, b2", "the source's description of these lines does not fix where the point is")
+P("U2 L5 A2 a", "equiv_test", x="3/4", y="9/12")
+P("U2 L5 A2 b", "equiv_test", x="7/8", y="3/4")
+C("U2 L6 WU", "notice and wonder")
+for ref, line, b in [("1", NL(21, {0: "0", 10: "1"}, point=9), "1"), ("2", NL(11, {0: "0", 5: "1", 10: "2"}, point=6), "1"),
+                     ("3", NL(11, {0: "0", 4: "1/2"}, point=9), "1"), ("4", NL(11, {0: "0", 1: "1/4"}, point=5), "1"),
+                     ("A3 1", NL(7, {0: "0", 6: "1"}, point=1), "1/2"), ("A3 2", NL(11, {0: "0", 1: "1/4"}, point=4), "1/2"),
+                     ("A3 3", NL(11, {0: "0", 7: "7/8"}, point=3), "1/2"), ("A3 4", NL(7, {0: "0", 6: "1"}, point=2), "1/2")]:
+    r = f"U2 L6 {'A1 ' + ref if not ref.startswith('A3') else ref}"
+    P(f"{r} a", "nl_read", line=line)
+    P(f"{r} b", "nl_vs_benchmark", line=line, b=b)
+    P(f"{r} c", "nl_distance_to", line=line, b=b)
+C("U2 L6 A2", "card sort; the cards are not in the source; the sentences to complete are explanations")
+P("U2 L6 SS 2/10=1/5", "equiv_test", "worked", x="2/10", y="1/5")
+P("U2 L6 SS line", "nl_label_ticks", "worked", line=NL(11, {0: "0", 10: "1"}))
+for i, (x, y) in enumerate([("4/8", "7/8"), ("3/4", "6/8"), ("2/6", "2/8"), ("6/3", "4/2")]):
+    P(f"U2 L7 WU {i+1}", "equiv_test", x=x, y=y)
+for i, m in enumerate([M(8, 2), M(6, 2), M(10, 2), M(12, 8)]):
+    P(f"U2 L7 A1 a{i+1}", "frac_model_names", model=m)
+for i, line in enumerate([NL(6, {0: "0", 5: "1"}, point=2), NL(11, {0: "0", 1: "1/4"}, point=3),
+                          NL(11, {0: "0", 5: "1"}, point=6), NL(11, {0: "0", 1: "1/4"}, point=5)]):
+    P(f"U2 L7 A1 b{i+1}", "nl_names", line=line)
+C("U2 L7 A1 c", "a point of the learner's own choosing")
+for x in ["3/2", "10/6", "4/3", "14/10"]:
+    P(f"U2 L7 A2 {x}", "equiv_many", x=x, k=2)
+C("U2 L8 WU", "estimate asked as too low / about right / too high")
+P("U2 L8 A1 worked", "equiv_many", "worked", x="1/5", k=3)
+P("U2 L8 A1 a", "equiv_test", x="8/10", y="4/5")
+P("U2 L8 A1 b", "equiv_test", x="14/20", y="4/5")
+P("U2 L8 A1 c", "equiv_many", x="6/5", k=3)
+for d in [9, 10, 12]:
+    P(f"U2 L8 A2 a {d}", "equiv_with_denominator", x="2/3", d=d)
+P("U2 L8 A2 b locate", "nl_locate", x="1/10", line=NL(11, {0: "0", 10: "1"}))
+P("U2 L8 A2 b", "equiv_many", x="1/10", k=2)
+P("U2 L8 A2 c", "equiv_with_denominator", x="1/10", d=100)
+for i, (a, b) in enumerate([(10, 6), (10, 12), (10, 24), (5, 24)]):
+    P(f"U2 L9 WU {i+1}", "product", a=a, b=b)
+P("U2 L9 A1 Lin", "equiv_test", x="70/100", y="7/10")
+P("U2 L9 A1 Clare", "equiv_test", x="70/100", y="3/5")
+P("U2 L9 A2 poster", "equiv_test", x="1/5", y="2/10")
+P("U2 L9 A2 new", "equiv_any", x="1/5")
+C("U2 L9 A2 others", "the other posters' fractions are not in the source")
+C("U2 L10 WU", "notice and wonder")
+for k in [2, 3, 4, 5, 10]:
+    P(f"U2 L10 A1 Elena x{k}", "equiv_scale", "worked", x="1/5", k=k)
+P("U2 L10 A1 b", "equiv_many", x="1/5", k=2)
+P("U2 L10 A1 c", "equiv_many", x="1/8", k=5)
+P("U2 L10 A2 a1", "equiv_test", x="5/2", y="10/8")
+P("U2 L10 A2 a2", "equiv_test", x="2/6", y="4/12")
+P("U2 L10 A2 b", "equiv_among", x="3/4", ys=["2/10", "6/8", "12/15", "30/40", "8/9", "12/20", "12/16", "15/20", "8/10", "24/32", "75/100", "60/80"])
+C("U2 L11 WU", "which one doesn't belong")
+P("U2 L11 A1 a", "nl_read", line=NL(13, {0: "0", 12: "1"}, point=8))
+P("U2 L11 A1 b", "nl_names", line=NL(13, {0: "0", 12: "1"}, point=8))
+P("U2 L11 A1 Kiran /4", "equiv_reduce", "worked", x="8/12", k=4)
+P("U2 L11 A1 Kiran /2", "equiv_reduce", "worked", x="8/12", k=2)
+P("U2 L11 A1 d 10/12", "equiv_any", x="10/12")
+P("U2 L11 A1 d 18/12", "equiv_any", x="18/12")
+for x in ["16/8", "40/10", "7/6", "90/100", "5/4"]:
+    P(f"U2 L11 A2 {x}", "equiv_many", x=x, k=2)
+C("U2 L11 A3", "card sort; the cards are not in the source")
+P("U2 L11 SS line", "nl_names", "worked", line=NL(13, {0: "0", 12: "1"}, point=8))
+P("U2 L11 SS x2", "equiv_scale", "worked", x="1/5", k=2)
+P("U2 L11 SS x4", "equiv_scale", "worked", x="1/5", k=4)
+P("U2 L11 SS /2", "equiv_reduce", "worked", x="8/12", k=2)
+P("U2 L11 SS /4", "equiv_reduce", "worked", x="8/12", k=4)
+C("U2 L12 WU", "estimate asked as too low / about right / too high")
+TABLE = [[f"{n}/{d}" for d in [3, 5, 10, 12, 100]] for n in [2, 4, 7, 11, 26]]
+for j, c in enumerate("ABCDE"):
+    P(f"U2 L12 A1 a column {c}", "frac_greatest", xs=[row[j] for row in TABLE])
+for i, row in enumerate(TABLE):
+    P(f"U2 L12 A1 b row {i+1}", "frac_greatest", xs=row)
+P("U2 L12 A1 c", "frac_greatest", xs=[x for row in TABLE for x in row])
+ALL = [x for row in TABLE for x in row]
+P("U2 L12 A2 a", "frac_among_range", xs=ALL, below="1/2")
+P("U2 L12 A2 b", "frac_among_range", xs=ALL, between=["1/2", "1"])
+P("U2 L12 A2 c", "frac_among_range", xs=ALL, at_least="1")
+for i, (x, y) in enumerate([("2/5", "7/10"), ("4/10", "7/12"), ("11/100", "4/3"), ("26/10", "11/12")]):
+    P(f"U2 L12 A2 pair {i+1}", "frac_compare", x=x, y=y)
+C("U2 L13 WU", "notice and wonder")
+for i, (x, y) in enumerate([("2/10", "26/100"), ("2/5", "11/100"), ("2/3", "7/12"), ("4/5", "7/10"), ("11/5", "26/10"), ("11/3", "26/12")]):
+    P(f"U2 L13 A1 {i+1}", "frac_compare", x=x, y=y)
+P("U2 L13 A2 a1", "equiv_test", x="5/12", y="2/6")
+for i, (x, y) in enumerate([("10/3", "44/12"), ("1/4", "25/100"), ("8/15", "3/5")]):
+    P(f"U2 L13 A2 a{i+2}", "frac_compare", x=x, y=y)
+for i, (x, y) in enumerate([("6/12", "4/6"), ("4/3", "7/6"), ("8/5", "400/100"), ("12/10", "35/5"), ("11/4", "17/8"), ("7/12", "4/3")]):
+    P(f"U2 L13 A2 b{i+1}", "frac_compare", x=x, y=y)
+for i, a in enumerate([119, 139, 159, 199]):
+    P(f"U2 L14 WU {i+1}", "sum", a=a, b=a)
+MYST = {"Andre": (["8/12", "3/6", "3/4", "3/2", "2/12"], [("gt", "1/3"), ("lt", "2/3"), ("lt", "1")]),
+        "Tyler": (["2/6", "2/2", "2/4", "2/3", "2/5"], [("gt", "1/3"), ("lt", "1/2"), ("lt", "1")]),
+        "Clare": (["4/3", "4/2", "3/4", "1/4", "2/10"], [("gt", "2/8"), ("lt", "11/6"), ("gt", "1")]),
+        "Diego": (["2/8", "6/12", "6/8", "12/10", "11/12"], [("gt", "1/2"), ("lt", "1"), ("gt", "3/4")]),
+        "Elena": (["3/12", "50/100", "4/10", "3/5", "7/5"], [("gt", "2/10"), ("lt", "1"), ("gt", "3/6")]),
+        "Noah": (["18/10", "7/8", "3/5", "18/5", "150/100"], [("gt", "1/2"), ("lt", "25/10"), ("gt", "8/5")])}
+for who, (xs, clues) in MYST.items():
+    P(f"U2 L14 A1 {who}", "frac_meeting_clues", xs=xs, clues=clues)
+for i, (x, y) in enumerate([("7/5", "23/10"), ("7/4", "23/12"), ("23/10", "7/4")]):
+    P(f"U2 L14 A2 a{i+1}", "frac_compare", x=x, y=y)
+P("U2 L14 A2 b", "compare_with_conversion", x="4/5", y="7/5", b_per_a=2)
+C("U2 L15 WU", "open: what the learner knows about two numbers")
+P("U2 L15 A1 a1", "frac_compare", x="4/3", y="13/12")
+P("U2 L15 A1 a2", "frac_compare", x="4/3", y="7/5")
+P("U2 L15 A1 Priya", "frac_compare", "worked", x="4/3", y="7/5")
+for i, (x, y) in enumerate([("5/6", "3/4"), ("2/3", "5/8"), ("2/6", "4/10"), ("7/4", "17/10")]):
+    P(f"U2 L15 A2 a{i+1}", "common_denominator_pair", x=x, y=y)
+for i, (x, y) in enumerate([("5/12", "3/8"), ("13/5", "11/6"), ("71/10", "34/5"), ("7/12", "49/100")]):
+    P(f"U2 L15 A2 b{i+1}", "frac_compare", x=x, y=y)
+for i, (a, b) in enumerate([(5, 6), (5, 12), (6, 12), (11, 12)]):
+    P(f"U2 L16 WU {i+1}", "product", a=a, b=b)
+C("U2 L16 A1", "card game; the cards are not in the source")
+for i, xs in enumerate([["3/12", "2/4", "2/3", "1/8"], ["8/5", "5/6", "11/12", "11/10"], ["21/20", "9/10", "6/5", "101/100"], ["5/8", "2/5", "3/7", "3/6"]]):
+    P(f"U2 L16 A2 {i+1}", "frac_order", xs=xs)
+P("U2 L16 SS a", "frac_compare", "worked", x="3/8", y="6/10")
+P("U2 L16 SS b", "frac_compare", "worked", x="3/4", y="4/6")
+C("U2 L17", "games the learners make up; where clips land is not in the source")
+P("U2 PR A1 a", "frac_model_read", "review", model=M(3, 1))
+P("U2 PR A1 b", "frac_model_read", "review", model=M(4, 1))
+P("U2 PR A2", "frac_model_read", model=M(8, 1))
+P("U2 PR A3", "nl_label_ticks", "review", line=NL(5, {0: "0", 4: "1"}))
+P("U2 PR A4", "equiv_test", "review", x="1/2", y="2/4")
+P("U2 PR A5 a", "frac_model_make", n=1, d=4)
+P("U2 PR A5 b", "frac_compare", x="1/6", y="1/4")
+P("U2 PR A6 a", "frac_model_read", model=M(10, 7))
+P("U2 PR A6 b", "frac_model_make", n=2, d=10)
+for i, (x, y) in enumerate([("1/8", "1/10"), ("4/10", "7/10"), ("4/5", "5/4")]):
+    P(f"U2 PR A7 {i+1}", "frac_compare", x=x, y=y)
+P("U2 PR A8", "equiv_pairs", d1=6, d2=12, k=3)
+P("U2 PR A9", "nl_names", line=NL(11, {0: "0", 10: "1"}, point=6))
+P("U2 PR A10 a", "frac_vs_benchmark", x="4/5", b="1/2")
+P("U2 PR A10 b", "frac_vs_benchmark", x="4/5", b="1")
+for d in [3, 5, 10]:
+    P(f"U2 PR A11 {d}", "frac_model_make", n=1, d=d)
+C("U2 PR A12", "relationships between strips to explain; no single answer")
+P("U2 PR B1", "equiv_many", x="2/5", k=3)
+P("U2 PR B2", "nl_between_marks", line=NL(11, {0: "0", 10: "1"}), between=[9, 10], nearer=9)
+P("U2 PR B3", "equiv_test", x="10/3", y="40/12")
+P("U2 PR B4", "equiv_many", x="10/6", k=2)
+P("U2 PR B5 a", "equiv_scale", x="7/5", k=2)
+P("U2 PR B5 b", "equiv_any", x="7/5")
+P("U2 PR B6", "frac_meeting_conditions", equal_to="2/3", numerator_above=10, numerator_factor=8, numerator_pair=[8, 5])
+C("U2 PR B7", "the learner writes clues for a fraction of their own")
+C("U2 PR B8", "the diagram is not described in the source")
+C("U2 PR B9", "the diagram is not described in the source")
+for i, (x, y) in enumerate([("2/5", "2/6"), ("5/8", "7/8"), ("9/10", "103/100"), ("2/3", "10/15"), ("1/5", "22/100"), ("10/4", "45/20"), ("7/10", "3/5")]):
+    P(f"U2 PR C{1 if i < 3 else 2 if i < 6 else 3} {i+1}", "frac_compare", x=x, y=y)
+C("U2 PR C4", "asks why fractions of different units can't be compared: an explanation")
+P("U2 PR C5", "frac_order", xs=["1/3", "5/12", "2/10", "15/8", "215/100", "7/4", "21/10"])
+C("U2 PR C6", "asks whether a general pattern goes on: an explanation, no values")
+P("U2 PR C7", "frac_between", x="2/5", y="3/8")
+
+# ============================================================ Unit 3: Extending Operations to Fractions
+P("U3 L1 WU", "groups_total", k=5, x="1/2")
+C("U3 L1 A1 crackers", "the cracker pictures are not described in the source")
+P("U3 L1 A1 eggs", "groups_total", "review", k=3, x=4)
+P("U3 L1 A1 kiwi", "groups_total", k=5, x="1/2")
+P("U3 L1 A1 pie", "groups_total", k=7, x="1/8")
+P("U3 L1 A1 rice", "groups_total", k=8, x="1/3")
+C("U3 L1 A2 story", "a story and drawing of the learner's own")
+P("U3 L1 A2 a", "whole_times_frac", k=8, x="1/2")
+P("U3 L1 A2 b", "whole_times_frac", k=7, x="1/5")
+for i, (a, b) in enumerate([(3, 6), (3, 9), (6, 9), (12, 9)]):
+    P(f"U3 L2 WU {i+1}", "product", a=a, b=b)
+C("U3 L2 A1 sort", "card sort; the cards are not in the source")
+P("U3 L2 A1 Han", "times_model_make", k=7, x="1/8")
+C("U3 L2 A2 a, d", "the diagrams are not described in the source")
+P("U3 L2 A2 b model", "times_model_make", k=6, x="1/3")
+P("U3 L2 A2 b value", "whole_times_frac", k=6, x="1/3")
+P("U3 L2 A2 c", "as_whole_times_unit", x="7/2")
+for k in range(1, 7):
+    P(f"U3 L3 A1 set A {k}", "whole_times_frac", k=k, x="1/8")
+for d in range(3, 9):
+    P(f"U3 L3 A1 set B {d}", "whole_times_frac", k=2, x=f"1/{d}")
+for x in ["11/8", "13/8", "2/12", "2/15"]:
+    P(f"U3 L3 A1 c {x}", "as_whole_times_unit", x=x)
+P("U3 L3 A2 1", "whole_times_frac", k=5, x="1/10")
+P("U3 L3 A2 2", "whole_times_frac", k=8, x="1/6")
+P("U3 L3 A2 3", "times_missing_frac", k=4, p="4/5")
+P("U3 L3 A2 4", "times_missing_frac", k=6, p="6/10")
+P("U3 L3 A2 5", "times_missing_whole", x="1/4", p="3/4")
+P("U3 L3 A2 6", "times_missing_whole", x="1/12", p="7/12")
+C("U3 L3 A2 group", "fractions the learners choose for each other")
+C("U3 L4 WU", "notice and wonder")
+P("U3 L4 A1 a", "groups_total", k=5, x="3/4")
+P("U3 L4 A1 b", "groups_total", k=2, x="5/4")
+C("U3 L4 A1 diagrams", "the diagrams are not described in the source")
+for i, (k, x) in enumerate([(2, "1/8"), (2, "3/8"), (2, "5/8"), (5, "3/12"), (6, "3/12"), (7, "3/12")]):
+    P(f"U3 L4 A1 d{i+1}", "whole_times_frac", k=k, x=x)
+P("U3 L4 A2 a", "times_model_make", k=4, x="2/5")
+P("U3 L4 A2 a value", "whole_times_frac", k=4, x="2/5")
+P("U3 L4 A2 b", "times_model_make", k=3, x="5/8")
+P("U3 L4 A2 b value", "whole_times_frac", k=3, x="5/8")
+for i, (k, x) in enumerate([(2, "1/6"), (2, "4/6"), (2, "5/6"), (4, "5/6")]):
+    P(f"U3 L4 A2 c{i+1}", "whole_times_frac", k=k, x=x)
+C("U3 L4 A2 Mai", "asks whether a general rule is right: an explanation")
+P("U3 L5 WU", "frac_model_read", model=M(3, 8, wholes=8))
+for k in [12, 6, 4, 3, 2, 1]:
+    P(f"U3 L5 A1 a {k}", "times_missing_frac", k=k, p="12/5")
+P("U3 L5 A1 b", "frac_as_whole_times", x="6/7", ways=2)
+EXPRS = {"A": (6, "1/10"), "B": (2, 4, "1/9"), "C": (4, "1/5"), "D": (3, 2, "1/10"), "E": (5, 2, "1/12"), "F": (2, 2, "1/5"), "G": (4, 4, "1/9"), "H": (10, "1/12"), "I": (4, "1/12")}
+for c, e in EXPRS.items():
+    if len(e) == 2:
+        P(f"U3 L5 A2 a {c}", "whole_times_frac", k=e[0], x=e[1])
+    else:
+        P(f"U3 L5 A2 a {c}", "whole_whole_frac", a=e[0], b=e[1], x=e[2])
+for x in ["4/5", "10/12", "6/10", "8/9"]:
+    P(f"U3 L5 A2 b {x}", "frac_as_whole_times", x=x, ways=2)
+for i, (l, r) in enumerate([("10/12", "5 × 2/12"), ("1 × 10/12", "5 × 2/12"), ("24/4", "6 × 3 × 1/4"), ("12 × 2 × 1/4", "8 × 3 × 1/4")]):
+    P(f"U3 L6 WU {i+1}", "expr_compare", left=l, right=r)
+RECIPE = {"bananas": 1, "butter": "2/3", "baking soda": "3/2", "sugar": "5/8", "eggs": 2, "flour": "5/2"}
+for ing, x in RECIPE.items():
+    P(f"U3 L6 A1 a {ing}", "groups_total", k=2, x=x)
+P("U3 L6 A1 b", "groups_count", t="8/3", x="2/3")
+for ing, x in RECIPE.items():
+    if ing != "butter":
+        P(f"U3 L6 A1 c {ing}", "groups_total", k=4, x=x)
+for ref, g in [("milk Mon", (8, "1/10")), ("milk Tue", (2, 4, "1/10")), ("milk Wed", (4, 2, "1/10")), ("milk Thu", (4, 2, "1/10")),
+               ("milk Sat", (2, 4, "1/10")), ("bread Tyler", (8, "1/10")), ("bread Lin", (2, 4, "1/10")), ("bread Noah", (4, 2, "1/10")),
+               ("bread Priya and Andre", (4, 2, "1/10")), ("bread Mai and others", (2, 4, "1/10"))]:
+    if len(g) == 2:
+        P(f"U3 L6 A2 {ref}", "groups_total", k=g[0], x=g[1])
+    else:
+        P(f"U3 L6 A2 {ref}", "groups_of_groups_total", a=g[0], b=g[1], x=g[2])
+P("U3 L6 SS 6x4", "groups_total", "worked", k=6, x=4)
+P("U3 L6 SS 6x1/4", "whole_times_frac", "worked", k=6, x="1/4")
+P("U3 L6 SS 6x1/2", "whole_times_frac", "worked", k=6, x="1/2")
+P("U3 L6 SS 2x4/5", "whole_times_frac", "worked", k=2, x="4/5")
+P("U3 L6 SS 5/4", "as_whole_times_unit", "worked", x="5/4")
+P("U3 L6 SS 8/3", "frac_as_whole_times", "worked", x="8/3", ways=3)
+for ing, x in [("barley", "3/4"), ("celery", "5/4"), ("carrots", "6/4"), ("onions", "1"), ("broth", "2 1/4")]:
+    P(f"U3 L7 A1 a {ing}", "count_unit_in", x=x, u="1/4")
+    P(f"U3 L7 A1 b {ing}", "make_with_units", x=x, units=["3/4", "1/4"])
+for k in [5, 4, 3, 2]:
+    P(f"U3 L7 A2 a {k}", "frac_as_sum", x="9/5", k=k)
+P("U3 L7 A2 b", "frac_as_sum", x="4/3", k=None)
+C("U3 L7 A2 c", "asks whether every fraction can be written so: an explanation")
+C("U3 L8 WU", "notice and wonder")
+P("U3 L8 A1 a", "frac_as_sum", x="8/6", k=2)
+C("U3 L8 A1 b", "asks which of two equations is right and why: both are; an explanation")
+P("U3 L8 A1 c", "frac_as_sum", x="7/3", k=None)
+P("U3 L8 A1 d", "to_mixed", x="7/3")
+for i, (a, b) in enumerate([("5/8", "2/8"), ("1/8", "9/8"), ("11/8", "9/8"), ("2 1/8", "4/8"), ("1 2/5", "4/5")]):
+    P(f"U3 L8 A2 {i+1}", "frac_sum", xs=[a, b])
+for i, pt in enumerate([10, 11, 14, 12]):
+    P(f"U3 L8 A3 {i+1}", "nl_read", line=NL(16, {0: "0", 3: "1"}, point=pt))
+C("U3 L8 A3 jumps", "the first jump comes from a card not in the source")
+for i, (l, r) in enumerate([("1/10 + 2/10 + 3/10", "1"), ("1 + 7/10", "3/10 + 4/10 + 10/10"), ("5/10 + 1", "6/10"), ("2/10 + 10/10", "1 + 1/5")]):
+    P(f"U3 L9 WU {i+1}", "expr_compare", left=l, right=r)
+P("U3 L9 A1 a", "frac_difference", x="11/6", y="7/6")
+for i, end in enumerate([8, 6]):
+    P(f"U3 L9 A1 b{i+1}", "nl_jump_size", line=NL(13, {0: "0", 6: "1", 12: "2", 11: "11/6"}), jump=[11, end])
+P("U3 L9 A1 c", "nl_jump_size", line=NL(13, {0: "0", 6: "1", 12: "2", 11: "11/6"}), jump=[11, 5])
+for i, y in enumerate(["2/3", "4/3", "1"]):
+    P(f"U3 L9 A1 d{i+1}", "frac_difference", x="8/3", y=y)
+for i, (x, y) in enumerate([("13/8", "2/8"), ("13/8", "6/8"), ("13/8", "1"), ("1 5/8", "7/8"), ("1 5/8", "1"), ("1 5/8", "1 4/8")]):
+    P(f"U3 L9 A2 {i+1}", "frac_difference", x=x, y=y)
+for i, pt in enumerate([7, 4, 1, 5]):
+    P(f"U3 L9 A3 {i+1}", "nl_read", line=NL(16, {0: "0", 5: "1"}, point=pt))
+C("U3 L9 A3 jumps", "the starting fraction comes from a card not in the source")
+for i, (k, x) in enumerate([(2, "3/12"), (6, "3/12"), (12, "3/12"), (12, "30/12")]):
+    P(f"U3 L10 WU {i+1}", "whole_times_frac", k=k, x=x)
+for y in ["1/4", "5/4", "1 1/4", "2 2/4"]:
+    P(f"U3 L10 A1 a {y}", "take_away", x="3", y=y)
+for y in ["1/3", "5/3", "2 2/3"]:
+    P(f"U3 L10 A1 b {y}", "take_away", x="4", y=y)
+C("U3 L10 A2 sort", "card sort; the cards are not in the source")
+for i, (x, y) in enumerate([("1", "5/8"), ("2", "7/8"), ("3", "9/8")]):
+    P(f"U3 L10 A2 {i+1}", "frac_difference", x=x, y=y)
+C("U3 L11 WU", "which one doesn't belong")
+P("U3 L11 A1 a", "missing_part", whole="9 4/8", part="7/8")
+P("U3 L11 A1 b Elena", "missing_part", whole="9 4/8", part="5 1/8")
+P("U3 L11 A1 b Andre", "missing_part", whole="9 4/8", part="3 5/8")
+P("U3 L11 A1 c", "compare_difference", a="5 1/8", b="3 5/8")
+P("U3 L11 A2 worked", "frac_difference", "worked", x="9 4/8", y="7/8")
+for i, (x, y) in enumerate([("9 4/8", "5 1/8"), ("9 4/8", "3 5/8"), ("5 1/8", "3 5/8")]):
+    P(f"U3 L11 A2 {i+2}", "frac_difference", x=x, y=y)
+for i, y in enumerate(["3/8", "5/8", "2", "1 7/8"]):
+    P(f"U3 L12 WU {i+1}", "frac_difference", x="2 3/8", y=y)
+P("U3 L12 A1 a1", "frac_missing_addend", b="2/6", s="1 1/6")
+P("U3 L12 A1 a2", "frac_missing_addend", a="2 4/5", s="7 1/5")
+P("U3 L12 A1 a3", "frac_difference", x="3", y="2 1/3")
+P("U3 L12 A1 a4", "frac_difference", x="4 1/12", y="2 5/12")
+C("U3 L12 A1 b-c", "describe and compare first steps: explanations")
+C("U3 L12 A2 sort", "sorting by whether decomposing helps: a judgment, no single answer")
+for i, (op, x, y) in enumerate([("-", "18/5", "7/5"), ("+", "1/6", "9/6"), ("-", "7", "1 3/8"), ("+", "102/100", "5 27/100"), ("+", "2 5/12", "6/12"),
+                                ("-", "6 1/10", "6/10"), ("+", "3 8/100", "4 93/100"), ("-", "5", "17/12"), ("+", "1 3/10", "6/10"), ("-", "17/8", "1 7/8")]):
+    if op == "+":
+        P(f"U3 L12 A2 {i+1}", "frac_sum", xs=[x, y])
+    else:
+        P(f"U3 L12 A2 {i+1}", "frac_difference", x=x, y=y)
+C("U3 L13 WU", "notice and wonder")
+C("U3 L13 A1", "measuring the group's own pencils")
+D1 = ["1 3/4", "2 1/4", "5 1/4", "5 1/4", "4 2/4", "4 2/4", "6 1/4", "6 3/4", "6 3/4", "6 3/4"]
+D2 = ["1 6/8", "2 2/8", "5 2/8", "5 3/8", "4 4/8", "4 4/8", "6 6/8", "6 6/8", "6 6/8", "6 3/8"]
+P("U3 L13 A2 a", "line_plot_make", data=D1)
+P("U3 L13 A2 b", "data_mode", data=D1)
+C("U3 L13 A2 c", "questions of the learner's own")
+P("U3 L13 A2 d", "line_plot_make", data=D2)
+P("U3 L13 A2 e", "data_mode", data=D2)
+C("U3 L13 A2 f", "why lengths changed: an explanation")
+P("U3 L13 A2 g", "data_range", data=D2)
+NOAH = ["1 6/8"] + ["3 4/8"] * 2 + ["4 4/8", "4 6/8"] + ["5 2/8"] * 2 + ["5 4/8", "5 6/8"] + ["6 2/8"] * 5 + ["6 4/8"] * 3
+P("U3 L13 A3 a", "data_precision", data=NOAH)
+P("U3 L13 A3 b", "data_count_at", data=NOAH, v="6 1/4")
+P("U3 L13 A3 c", "data_min_max", data=NOAH, which="least")
+P("U3 L13 A3 d", "data_range", data=NOAH)
+P("U3 L13 A3 e", "data_range", data=NOAH[1:])
+P("U3 L13 A3 f", "data_trim_range", data=NOAH, k=10, r="1 1/2")
+C("U3 L14 WU", "notice and wonder")
+SHOES = ["7 6/8"] + ["8"] * 3 + ["8 1/8"] + ["8 2/8"] * 3 + ["8 4/8"] * 5 + ["8 5/8"] * 3 + ["9 1/8", "9 5/8"] + ["9", "9 1/8", "8 6/8", "7 6/8", "9 2/8", "8 1/8"]
+P("U3 L14 A1 a", "line_plot_make", data=["9", "9 1/8", "8 6/8", "7 6/8", "9 2/8", "8 1/8"])
+P("U3 L14 A1 b", "data_min_max", data=SHOES, which="greatest")
+P("U3 L14 A1 c", "data_min_max", data=SHOES, which="least")
+P("U3 L14 A1 d", "data_range", data=SHOES)
+P("U3 L14 A1 e", "take_away", x="9", y="7/8")
+GROWN = {"Jada": "5/4", "Priya": "7/8", "Andre": "3/4", "Elena": "1/2", "Han": "1 2/8", "Clare": "1", "Tyler": "1 1/8", "Kiran": "6/8", "Diego": "1 1/4", "Lin": "5/8"}
+P("U3 L14 A2 a", "line_plot_missing", table=GROWN, plot={"4/8": 1, "6/8": 2, "7/8": 1, "8/8": 1, "10/8": 2})
+P("U3 L14 A2 b", "change_start", end="9 1/8", change="1 2/8")
+P("U3 L14 A2 c", "change_end", start="7 6/8", change="7/8")
+P("U3 L14 A2 d", "off_by", x="1 1/8", d="3/8")
+C("U3 L14 A2 e", "how the error affects the plot: an explanation")
+for i, k in enumerate([2, 2, 3]):
+    P(f"U3 L14 SS 6/10 way {i+1}", "frac_as_sum", "worked", x="6/10", k=k)
+P("U3 L14 SS 17/10", "to_mixed", "worked", x="17/10")
+P("U3 L14 SS 1 2/5 - 3/5", "frac_difference", "worked", x="1 2/5", y="3/5")
+C("U3 L15 WU", "which one doesn't belong")
+P("U3 L15 A1 a", "compare_difference", a="55 1/2", b="21 1/4")
+P("U3 L15 A1 b", "compare_difference", a="55 1/2", b="32 3/8")
+P("U3 L15 A1 c", "sum_vs", xs=["21 1/4", "32 3/8", "55 1/2"], limit="109")
+P("U3 L15 A2 a", "sum_vs", xs=["1/2", "1/3", "1/6"], limit="1")
+P("U3 L15 A2 b", "make_with_units", x="1 1/2", units=["1/6", "1/3"])
+P("U3 L15 A2 c", "make_with_units", x="1 1/3", units=["1/6", "1/2"])
+C("U3 L16 WU", "notice and wonder")
+for x, d in [("1/10", 100), ("4/10", 100), ("6/10", 100), ("50/100", 10), ("90/100", 10), ("12/10", 100), ("200/100", 10), ("2 3/10", 100), ("125/100", 10)]:
+    P(f"U3 L16 A1 a {x}", "equiv_with_denominator", x=x, d=d)
+C("U3 L16 A1 a j", "a pair of the learner's own")
+P("U3 L16 A1 b1", "frac_between", x="50/100", y="60/100")
+P("U3 L16 A1 b2", "frac_between", x="3/10", y="4/10")
+P("U3 L16 A2 a", "frac_sum", xs=["2/10", "5/100"])
+P("U3 L16 A2 b", "nl_jump_size", line=NL(11, {0: "0", 10: "1"}), jump=[2, 7])
+for i, (x, y) in enumerate([("5/10", "1/10"), ("50/100", "10/100"), ("5/10", "30/100"), ("15/100", "4/10")]):
+    P(f"U3 L16 A2 c{i+1}", "frac_sum", xs=[x, y])
+C("U3 L17 WU", "which one doesn't belong")
+C("U3 L17 A1", "card sort; the cards are not in the source")
+for i, (a, b, s) in enumerate([("10/100", None, "30/100"), (None, "2/10", "80/100"), ("7/10", None, "94/100"), ("9/100", None, "8/10"),
+                               ("16/100", "4/10", None), (None, "14/10", "172/100"), ("20/100", None, "28/100"), ("110/100", None, "15/10"),
+                               ("61/100", "3/10", None), ("9/10", None, "170/100"), (None, "72/100", "102/100"), ("15/100", None, "1 55/100")]):
+    if s is None:
+        P(f"U3 L17 A2 {i+1}", "frac_sum", xs=[a, b])
+    elif a is None:
+        P(f"U3 L17 A2 {i+1}", "frac_missing_addend", b=b, s=s)
+    else:
+        P(f"U3 L17 A2 {i+1}", "frac_missing_addend", a=a, s=s)
+C("U3 L17 A3", "card game; the cards are not in the source")
+for i, xs in enumerate([[54, 2, 18], [61, 104, 39], [25, 63, 75, 7], [50, 106, 19, 101]]):
+    P(f"U3 L18 WU {i+1}", "sum_many", "review", xs=xs)
+THICK = {"1c": "12/100", "10c": "22/100", "1p": "16/100", "2p": "14/100", "5p": "2/10", "20p": "25/100"}
+DIEGO = {"1c": 3, "10c": 0, "1p": 0, "2p": 0, "5p": 1, "20p": 2}
+LIN = {"1c": 1, "10c": 1, "1p": 1, "2p": 1, "5p": 1, "20p": 1}
+pairs = lambda who, keys: [[who[k], THICK[k]] for k in keys if who[k]]
+P("U3 L18 A1 a", "collections_compare", a=pairs(DIEGO, ["1c", "10c"]), b=pairs(LIN, ["1c", "10c"]))
+P("U3 L18 A1 b", "collections_compare", a=pairs(DIEGO, ["1p", "2p", "5p", "20p"]), b=pairs(LIN, ["1p", "2p", "5p", "20p"]))
+P("U3 L18 A1 c", "collections_compare", a=pairs(DIEGO, list(THICK)), b=pairs(LIN, list(THICK)))
+P("U3 L18 A1 d", "collections_total_vs", xs=pairs({k: DIEGO[k] + LIN[k] for k in THICK}, list(THICK)), limit="2")
+for i, xs in enumerate([["2/100", "13/10", "1/10", "8/100"], ["50/10", "16/100", "2/10"], ["3/10", "4/100", "7/10", "26/100"],
+                        ["4/100", "3 2/10", "1 5/10"], ["1 1/10", "5 2/100", "78/100"], ["2 7/10", "2/100", "8/10"]]):
+    P(f"U3 L18 A2 {i+1}", "frac_sum", xs=xs)
+P("U3 L18 SS a", "frac_sum", "worked", xs=["4/10", "30/100"])
+P("U3 L18 SS b", "frac_sum", "worked", xs=["6/100", "2/10", "74/100"])
+C("U3 L19 WU", "notice and wonder")
+C("U3 L19 A1", "the sizes of the three designs are not given in the source's text")
+P("U3 L19 A2 a", "frac_sum", xs=["24/100", "14/10", "24/100"])
+P("U3 L19 A2 b1", "frac_sum", xs=["6/100", "65/100", "1 2/100", "41/100", "24/100"])
+P("U3 L19 A2 b2", "expr_value", expr="(2 × 14/10) + (2 × 6/100)")
+C("U3 L19 A2 c", "a question of the learner's own")
+C("U3 L19 A3", "cards not in the source")
+C("U3 L20", "which one doesn't belong; estimates; a design of the learner's own")
+P("U3 PR A1", "frac_model_read", "review", model=M(6, 4))
+P("U3 PR A2 a", "nl_locate", "review", x="3/4", line=NL(3, {0: "0", 1: "1", 2: "2"}))
+P("U3 PR A2 b", "nl_locate", "review", x="6/4", line=NL(3, {0: "0", 1: "1", 2: "2"}))
+P("U3 PR A3 a", "rect_area", "review", r=4, c=5)
+P("U3 PR A3 b", "rect_area", "review", r=3, c=7)
+P("U3 PR A4", "line_plot_make", "review", data=["2 1/4", "1 1/2", "2 2/4", "3", "3 2/4", "2", "2 1/4", "2 1/4", "2 3/4", "2", "2 1/4", "3"])
+P("U3 PR A5 a", "times_model_read", model={"groups": 5, "each": "1/2"})
+P("U3 PR A5 b", "times_model_read", model={"groups": 4, "each": "1/3"})
+P("U3 PR A6", "groups_total", k=5, x="1/4")
+P("U3 PR A7 a", "groups_total", k=7, x="1/2")
+P("U3 PR A7 b", "times_model_make", k=7, x="1/2")
+P("U3 PR A8 a", "times_model_make", k=3, x="7/8")
+P("U3 PR A8 b", "whole_times_frac", k=3, x="7/8")
+for x in ["1/3", "2/3", "5/3"]:
+    P(f"U3 PR A9 {x}", "times_missing_whole", x=x, p="10/3")
+P("U3 PR A10", "groups_total", k=7, x="5/8")
+C("U3 PR A11", "measuring the learner's own workbook")
+P("U3 PR A12", "frac_as_whole_times", x="48/5", ways=None)
+P("U3 PR B1 a", "frac_as_sum", x="4/3", k=None)
+P("U3 PR B1 b", "frac_as_sum", x="9/8", k=None)
+P("U3 PR B2", "frac_as_sum", x="7/4", k=None)
+P("U3 PR B3 a", "nl_jump_size", line=NL(16, {0: "0", 5: "1", 10: "2", 15: "3"}), jump=[13, 9])
+P("U3 PR B3 b", "frac_difference", x="13/5", y="4/5")
+P("U3 PR B3 c", "frac_difference", x="9/4", y="3/4")
+P("U3 PR B4", "frac_difference", x="2", y="3/4")
+P("U3 PR B5", "missing_part", whole="18 1/4", part="2 3/4")
+C("U3 PR B6", "whether decomposing helps: a judgment, no single answer")
+P("U3 PR B7 a", "compare_difference", a="8 5/8", b="3 6/8")
+P("U3 PR B7 b", "sum_vs", xs=["8 5/8", "3 6/8"], limit="12 1/8")
+P("U3 PR B8", "make_with_units", x="2 3/4", units=["1/4", "3/4"])
+C("U3 PR B9", "predicting from a table whose steps are not regular: no single answer")
+P("U3 PR C1", "collections_total", xs=[[2, "1/2"], [2, "1/4"], [2, "1/8"]])
+for i, (x, y) in enumerate([("1/10", "3/100"), ("24/100", "4/10"), ("7/10", "13/100")]):
+    P(f"U3 PR C2 {i+1}", "frac_sum", xs=[x, y])
+for i, (x, y) in enumerate([("3/10", "7/100"), ("13/10", "7/100"), ("30/100", "7/10")]):
+    P(f"U3 PR C3 {i+1}", "sum_vs", xs=[x, y], limit="1")
+P("U3 PR C4", "subset_sum", sizes=["12/100", "22/100", "16/100", "14/100", "2/10", "25/100"], k=3, t="50/100")
+P("U3 PR C5 a", "make_with_units", x="2", units=["1/2", "1/3", "1/4", "1/6"], all_used=True)
+P("U3 PR C5 b", "make_with_units", x="2", units=["1/2", "1/3", "1/4", "1/6"])
+P("U3 PR C6 a", "count_combinations", x="89/100", units=["1/10", "1/100"])
+P("U3 PR C6 b", "count_combinations", x="89/100", units=["1/10", "5/100", "1/100"])
