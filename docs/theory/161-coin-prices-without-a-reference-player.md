@@ -281,3 +281,27 @@ with the last tier gated at mastery cannot both finish at the last lesson and ke
 §3): the last puzzle's backdated payment, about 16 lessons' worth, has to be absorbed by the purchases after
 it, and a gated last tier makes coins pile up for a third of the course before it opens. The question is
 stated as ask 165.
+
+## 13. Ask 165's answer, checked
+
+The answer ([archive](archive/165-coin-price-ladder-answer.md)) gives, for the first course with P = 5 and
+monuments opening at lessons 57, 114, 171, 228, 285, one complete schedule: g = 1.000681, gates
+γ = (0, 0, 6, …, 6), an irregular ladder b(ℓ) from 1 to 151.8 and five monument coefficients. Replayed
+independently here ([161-check-165-schedule.py](161-check-165-schedule.py)): all 3,425 purchases by lesson
+285, a purchase after every lesson, the wallet never above 0.9999 of a lesson's payment, every monument
+bought on its opening lesson within the revised rule, largest price 4,780 times the first. It also reports
+certificates for N = 50, 285 and 5,000 with P = 1 and 5 using a geometric ladder ρ^ℓ, monuments priced by
+the carried wallet plus the opening payment in an offline run, and early gates, and a lower bound of about
+98 on the price range.
+
+**What it does not give.** No construction that is shown to work for every course: its schedules come from a
+numerical search accepted after exact replay, and its supplementary scripts did not arrive with it. And it
+takes each monument's opening lesson o_p as given. In the game a monument opens when every skill its puzzle
+uses is learned (A9), so o_p depends on the order the player learns in, while the monument's price may not
+depend on the player's state (A8: "Puzzle scores never affect prices", and the wallet carries puzzle
+payments). For a fixed coefficient m_p the rule W < g^J·m_p ≤ W + I has to hold at every opening lesson the
+course's prerequisite graph allows, with J and W differing between orders.
+
+**Status.** The schedule can be computed by the answer's method once a course has puzzles, their needed
+skills, and so the range of opening lessons each monument can have. Grade 4 has none now, so no schedule is
+built yet. Open: prices that meet the monument rule over each monument's whole range of opening lessons.
