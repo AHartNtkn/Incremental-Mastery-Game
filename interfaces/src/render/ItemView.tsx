@@ -502,7 +502,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       {picked.length ? picked.map((id, i) => {
         const c = display.find((x) => x.id === id);
         return <button key={i} type="button" className="entry" title="remove" onClick={() => setPicked((xs) => xs.filter((_, j) => j !== i))}>{c ? face(c.template, figureName(c) ?? c.value) : id}</button>;
-      }) : <span className="hint">Click what you pick to put it here, in order.</span>}
+      }) : <span className="hint">Click the cards you use, in the order you use them; they gather here.</span>}
     </div>
   );
   // the digits a chart's number row is built from, kept under `key` (one row writer per chart), and the act
@@ -535,7 +535,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           {b && <div className="reason">{carrier(b)}</div>}
         </div>
       ) : null; })}
-      {!grouped && !!givens.length && <div className="rack">
+      {!grouped && !!givens.length && <div className={givens.filter((g) => typeof g.value === "string" && /\s/.test(g.value)).length >= 2 ? "rack story" : "rack"}>
         {givens.map((g) => (
           <div key={g.id} className="given">
             {laidOut(g)}
