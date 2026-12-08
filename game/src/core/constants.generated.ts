@@ -36,12 +36,6 @@ export const POOL_HORIZON_DAYS = 3650;
 /** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
-/** provisional: PROVISIONAL (open: docs/theory/162-per-skill-difficulty.md). The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: docs/theory/162-per-skill-difficulty.md. */
-export const DIFF = 5;
-
-/** provisional: PROVISIONAL (open: docs/theory/162-per-skill-difficulty.md). Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: docs/theory/162-per-skill-difficulty.md. */
-export const RHO = 0.9;
-
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). Midpoint-rule cells for a built skill's daily node recall, the knowledge that gates coin upgrades (value.ts nodeDayFlat; note 76 §3). How knowledge is measured is open with the coin schedule. Source: game/src/core/value.ts. */
 export const CELLS = 24;
 
@@ -57,8 +51,11 @@ export const TARGET = 0.9;
 /** derived: note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
 export const S0 = 0.28420635927589494;
 
-/** provisional: PROVISIONAL (derived from provisional DIFF). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
-export const S_MASTERED = 2.7157725647516875;
+/** derived: FSRS-6 difficulty a taught lesson leaves: D0(Again), then each agreeing scored item a same-day Good review (theory/162). From W, LESSON_AGREEING_SCORED. */
+export const D_LESSON = 6.3909413235243795;
+
+/** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DECAY, LESSON_AGREEING_SCORED. */
+export const S_MASTERED = 2.1520782454047453;
 
 /** derived: FSRS-6 first-Again stability w0. From W. */
 export const S0_AGAIN = 0.212;
@@ -81,8 +78,8 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** provisional: PROVISIONAL (derived from provisional DIFF). theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation). From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
-export const POOL_PROBLEMS = 16;
+/** derived: theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation). From W, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+export const POOL_PROBLEMS = 32;
 
 export const TUNING = {
   /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */
@@ -90,4 +87,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DIFF", "POOL_PROBLEMS", "RHO", "S_MASTERED"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION"] as const;

@@ -106,6 +106,28 @@ def lesson_stability(w, scored):
     return s
 
 
+def fsrs_d0(w, g, clamp=True):
+    """FSRS-6's initial difficulty for a first rating g (1 Again .. 4 Easy): w4 - e^(w5 (g - 1)) + 1, in [1, 10]."""
+    d = float(w[4]) - math.exp(float(w[5]) * (g - 1)) + 1
+    return min(10.0, max(1.0, d)) if clamp else d
+
+
+def fsrs_next_d(w, d, g):
+    """FSRS-6's difficulty after a rating g: d moves by -w6 (g - 3) (10 - d) / 9, then w7 of the way back to the
+    unclamped D0(Easy), and stays in [1, 10] (fsrs 6.3.4 Scheduler._next_difficulty)."""
+    moved = d + (-float(w[6]) * (g - 3)) * (10 - d) / 9
+    return min(10.0, max(1.0, float(w[7]) * fsrs_d0(w, 4, clamp=False) + (1 - float(w[7])) * moved))
+
+
+def lesson_difficulty(w, scored, grade=3):
+    """The difficulty a passed lesson leaves on a new skill (note 146): D0(Again) at its taught first
+    presentation, then each passing scored item, a same-day review at `grade`, updates it."""
+    d = fsrs_d0(w, 1)
+    for _ in range(scored):
+        d = fsrs_next_d(w, d, grade)
+    return d
+
+
 def mastered_stability(w, diff, s0, fact, decay):
     """The stability of a skill just mastered after its taught lesson (design.md "Philosophy: mastery learning"):
     its first review, planned when recall reaches the target (an interval equal to the stability) but no sooner
@@ -115,7 +137,7 @@ def mastered_stability(w, diff, s0, fact, decay):
     s = s0 if isinstance(s0, Decimal) else dec(s0)
     t = max(s, Decimal(1))
     r = ((1 + (fact if isinstance(fact, Decimal) else dec(fact)) * t / s).ln() * dec(decay)).exp()
-    grow = dec(w[8]).exp() * (11 - dec(diff)) * (s.ln() * -dec(w[9])).exp() * ((dec(w[10]) * (1 - r)).exp() - 1)
+    grow = dec(w[8]).exp() * (11 - Decimal(repr(float(diff)))) * (s.ln() * -dec(w[9])).exp() * ((dec(w[10]) * (1 - r)).exp() - 1)
     return s * (1 + grow)
 
 
@@ -125,22 +147,26 @@ def recall_window(bound, fact, decay, s):
     return (float(bound) ** (1 / float(decay)) - 1) * float(s) / float(fact)
 
 
-def densest_schedule(w, diff, hard, target, lesson, horizon):
+def densest_schedule(w, scored, hard, target, lesson, horizon):
     """The days of every posing a skill makes on its densest schedule for a player who never fails, up to
     `horizon` days: the longest lesson's `lesson` posings on day 0, then reviews on the all-Hard path (first
     stability w[0], a new skill's first rating Again, note 146; each success at the Hard factor, each review at
     the target recall, where the interval equals the stability, but no sooner than the next day, since reviews
-    are planned by the day; memory.ts sSuccess). Any other never-failing player is posed no more often."""
+    are planned by the day; memory.ts sSuccess). Its difficulty is FSRS-6's own along that path: the lesson's
+    `scored` items rated Hard, then each Hard review raising it (theory/162); a higher difficulty slows growth,
+    so this is the most it can be. Any other never-failing player is posed no more often."""
     s, t, days = float(w[0]), 0.0, [0.0] * int(lesson)
-    inc = math.exp(float(w[8])) * (11 - float(diff)) * (math.exp(float(w[10]) * (1 - float(target))) - 1) * float(hard)
+    d = lesson_difficulty(w, scored, grade=2)
+    rise = (math.exp(float(w[10]) * (1 - float(target))) - 1) * float(hard) * math.exp(float(w[8]))
     while t + max(s, 1.0) <= horizon:
         t += max(s, 1.0)
         days.append(t)
-        s = s * (1 + inc * s ** (-float(w[9])))
+        s = s * (1 + rise * (11 - d) * s ** (-float(w[9])))
+        d = fsrs_next_d(w, d, 2)
     return days
 
 
-def posings_within_recall(w, diff, hard, target, lesson, bound, fact, decay, horizon):
+def posings_within_recall(w, scored, hard, target, lesson, bound, fact, decay, horizon):
     """The problems a skill needs (locked "A skill's problems", "Memory can't stand in for skill"; theory/129 §3,
     theory/159). The standard: a problem comes back only once the memory model's recall of its answer is at most
     `bound`. Its parts, each a parameter:
@@ -154,7 +180,7 @@ def posings_within_recall(w, diff, hard, target, lesson, bound, fact, decay, hor
     N is the number of posings densest_schedule makes within that window: no never-failing player meets a
     problem again sooner."""
     window = min(recall_window(bound, fact, decay, w[3]), float(horizon))
-    return len(densest_schedule(w, diff, hard, target, lesson, window))
+    return len(densest_schedule(w, scored, hard, target, lesson, window))
 
 
 def max_scored(agreeing):
@@ -194,10 +220,13 @@ def derive(v, kind):
     put("S0", lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
         "note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review",
         ["W", "LESSON_AGREEING_SCORED"])
-    put("S_MASTERED", mastered_stability(v["W"], v["DIFF"], lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
+    put("D_LESSON", Decimal(repr(lesson_difficulty(v["W"], int(v["LESSON_AGREEING_SCORED"])))),
+        "FSRS-6 difficulty a taught lesson leaves: D0(Again), then each agreeing scored item a same-day Good review (theory/162)",
+        ["W", "LESSON_AGREEING_SCORED"])
+    put("S_MASTERED", mastered_stability(v["W"], lesson_difficulty(v["W"], int(v["LESSON_AGREEING_SCORED"])), lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
                                          fsrs_fact(v["DECAY"]), v["DECAY"]),
         "design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0",
-        ["W", "DIFF", "DECAY", "LESSON_AGREEING_SCORED"])
+        ["W", "DECAY", "LESSON_AGREEING_SCORED"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
@@ -210,10 +239,10 @@ def derive(v, kind):
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
-    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["W"][15], FSRS_TARGET, lesson,
+    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], int(v["LESSON_AGREEING_SCORED"]), v["W"][15], FSRS_TARGET, lesson,
                                                         v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
         "theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation)",
-        ["W", "DIFF", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
+        ["W", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
 
@@ -291,7 +320,7 @@ def explain_pool():
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
 
     def n(bound, horizon):
-        return posings_within_recall(w, v["DIFF"], w[15], FSRS_TARGET, lesson, bound, fact, decay, horizon)
+        return posings_within_recall(w, int(v["LESSON_AGREEING_SCORED"]), w[15], FSRS_TARGET, lesson, bound, fact, decay, horizon)
     bound, horizon = v["REMEMBER_BOUND"], v["POOL_HORIZON_DAYS"]
     win = recall_window(bound, fact, decay, w[3])
     used = min(win, float(horizon))
@@ -307,7 +336,7 @@ def explain_pool():
     print(f"  reviews               all rated Hard (w15 = {float(w[15])}), each at recall {FSRS_TARGET}, at least a day apart")
     print(f"  problems per posing   1  ('one problem, one result'); posed in rotation\n")
     print(f"Recall of an answer falls to {bound} after {win:,.0f} days; the window used is {used:,.0f} days.")
-    days = densest_schedule(w, v["DIFF"], w[15], FSRS_TARGET, lesson, used)
+    days = densest_schedule(w, int(v["LESSON_AGREEING_SCORED"]), w[15], FSRS_TARGET, lesson, used)
     print("Posings in the window, by day: " + ", ".join(f"{d:.0f}" for d in days))
     print(f"\nPOOL_PROBLEMS = {len(days)}\n")
     print("Other standards")

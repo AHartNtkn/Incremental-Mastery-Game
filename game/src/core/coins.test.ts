@@ -2,7 +2,7 @@
 // fine numerical integration of the model's recall for the closed-form production and for
 // collected node-days, and Rule S's and the line's closed forms.
 import { beforeAll, describe, expect, it } from "vitest";
-import { recall, S0, TARGET, type Memory } from "./memory";
+import { D_LESSON, recall, S0, TARGET, type Memory } from "./memory";
 import {
   accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins, currentSchedule,
 } from "./coins";
@@ -35,7 +35,7 @@ const fine = (f: (t: number) => number, a: number, b: number, cells = 200_000) =
 
 describe("coin production", () => {
   it("adds u · k^(ℓ−1) · log(1 + S) · min(1, R/0.9) over time, through an overdue review", () => {
-    const mem: Memory = { [n.unit]: { s: 4, last: 10, mastered: false } };
+    const mem: Memory = { [n.unit]: { s: 4, d: D_LESSON, last: 10, mastered: false } };
     const c: Coins = { ...newCoins(9.5), levels: { [n.id]: 3 } };
     expect(accrue(c, mem, one, 30).m).toBeCloseTo(fine((t) => income(c, mem, one, t), 9.5, 30), 4);
     // the review falls due at age S = 4: before it production is held, after it sags
@@ -44,7 +44,7 @@ describe("coin production", () => {
   });
 
   it("is zero until level 1 opens the workshop, and each level multiplies the building's production by k", () => {
-    const mem: Memory = { [n.unit]: { s: S0, last: 1, mastered: false } };
+    const mem: Memory = { [n.unit]: { s: S0, d: D_LESSON, last: 1, mastered: false } };
     expect(accrue(newCoins(0), mem, one, 5).m).toBe(0);
     for (let l = 1; l < MAX_LEVEL; l++) {
       const a = buildingIncome({ ...newCoins(0), levels: { [n.id]: l } }, mem, n, 2);
@@ -54,7 +54,7 @@ describe("coin production", () => {
   });
 
   it("produces at the schedule's top level for levels a town holds beyond it, e.g. after the schedule refuses (game review 18 F2)", () => {
-    const mem: Memory = { [n.unit]: { s: S0, last: 1, mastered: false } };
+    const mem: Memory = { [n.unit]: { s: S0, d: D_LESSON, last: 1, mastered: false } };
     const c: Coins = { ...newCoins(0), levels: { [n.id]: 7 } };
     setCoinSchedule(noSchedule());
     expect(buildingIncome(c, mem, n, 2)).toBe(buildingIncome({ ...c, levels: { [n.id]: 1 } }, mem, n, 2));
@@ -91,7 +91,7 @@ describe("levels", () => {
   });
 
   it("lets the player pick the flourishes in any order; only their count sets price and production", () => {
-    const mem: Memory = { [n.unit]: { s: S0, last: 1, mastered: false } };
+    const mem: Memory = { [n.unit]: { s: S0, d: D_LESSON, last: 1, mastered: false } };
     const rich: Coins = { ...newCoins(0), levels: { [n.id]: 1 }, m: 1e15, L: 1e12 };
     const buyAll = (order: number[]) => order.reduce((c, look, i) => buyItem(c, { node: n.id, level: i + 2, look }, built), rich);
     const up = Array.from({ length: MAX_LEVEL - 1 }, (_, i) => i + 1);
@@ -126,7 +126,7 @@ describe("levels", () => {
 
 describe("knowledge (collected node-days, note 76 §3)", () => {
   it("collects a node's recall integral from its lesson's stamp to each practice's stamp", () => {
-    const mem: Memory = { [n.unit]: { s: S0, last: 1, mastered: false } };
+    const mem: Memory = { [n.unit]: { s: S0, d: D_LESSON, last: 1, mastered: false } };
     let c = startKnowledge(newCoins(0), n.id, 1);
     c = collectKnowledge(c, mem, one, built, new Set([n.unit]), 7);
     expect(c.L).toBeCloseTo(fine((t) => recall(S0, t - 1), 1, 7), 4);

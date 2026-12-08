@@ -4,7 +4,7 @@
 // practice runs out (memory.ts nextInterval); the day's reviews retrieve every due unit, and every ready lesson
 // is offered. Nothing depends on the player's minutes: a player who does fewer reviews than are due bears it.
 
-import { RHO, S0, nextInterval, recall, sLapse, sSuccess } from "./memory";
+import { nextInterval, recall } from "./memory";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 
@@ -100,51 +100,6 @@ export function frontier(m: Model, st: SimState): number[] {
   for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.BELOW[i].every((u) => st.mastered[u] === 1) && opens(m, st, i)) out.push(i);
   return out;
 }
-
-export function readiness(m: Model, i: number, r: Float64Array): number {
-  let p = RHO;
-  for (const u of m.OLD[i]) p *= r[u];
-  return p;
-}
-
-/** Simulate one day of actions under the model (sampled outcomes). The day's practice is placed at its end
- *  (t + 1): each retrieval and lesson is judged by the recall then, and stamps t + 1, so practice on
- *  consecutive days is one day apart and the next morning starts fresh (decision 2026-12-07 "Practice is
- *  judged at the end of its day"; note 41's day integral of the day itself uses the morning state). */
-export function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number): void {
-  const t = st.t;
-  const r = st.R(t + 1);
-  const explicit = new Set<number>(), implicit = new Set<number>(), lessons: number[] = [];
-  for (const a of actions) {
-    if (a.kind === "review") {
-      if (nodeLearned(m, st, a.node)) explicit.add(m.own[a.node]);
-      for (const u of m.OLD[a.node]) if (st.learned[u]) implicit.add(u);
-    } else {
-      for (const u of m.OLD[a.node]) implicit.add(u);
-      lessons.push(a.node);
-    }
-  }
-  const lessonUnits = new Set(lessons.map((i) => m.own[i]));
-  for (const i of lessons) {
-    if (nodeLearned(m, st, i)) continue;
-    if (rng() < readiness(m, i, r)) {
-      const u = m.own[i];
-      st.learned[u] = 1;
-      st.s[u] = S0;
-      st.last[u] = t + 1;
-    }
-  }
-  for (const u of new Set([...explicit, ...implicit])) {
-    if (lessonUnits.has(u) || !st.learned[u] || st.last[u] === t + 1) continue;
-    // the model's reviews are Good: a success masters, a failure takes mastery away (a lesson is taught, so never)
-    const ok = rng() < r[u];
-    st.s[u] = ok ? sSuccess(st.s[u], r[u]) : Math.min(st.s[u], sLapse(st.s[u], r[u]));
-    st.mastered[u] = ok ? 1 : 0;
-    st.last[u] = t + 1;
-  }
-  st.t = t + 1;
-}
-
 
 /** Units due at the start of day st.t: learned, and their FSRS-6 interval since the last practice has run out. */
 export function dueUnits(st: SimState): Set<number> {

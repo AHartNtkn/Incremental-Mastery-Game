@@ -26,9 +26,12 @@ N posings later, so N is that count.
 ## 2. What it gives
 
 Under that model recall falls below 1/2 after 750 days, well inside ten
-years, and the densest schedule makes 16 posings in that time. So
-`POOL_PROBLEMS` = 16 (`game/tools/constants.py`, from `REMEMBER_BOUND`
-and `POOL_HORIZON_DAYS`).
+years. The densest schedule is the all-Hard path, and FSRS-6 raises a
+skill's difficulty at every Hard rating (note 162), which slows its
+stability's growth: it makes 32 posings in those 750 days. So
+`POOL_PROBLEMS` = 32 (`game/tools/constants.py`, from `REMEMBER_BOUND`
+and `POOL_HORIZON_DAYS`). The 16 computed before held every skill at a
+fixed difficulty of 5, which FSRS-6 does not do.
 
 ## 3. Why the model is in doubt
 
@@ -48,4 +51,4 @@ after t days is at most B(t). Then N is the number of posings the
 densest never-failing schedule makes before the first t with
 B(t) < 1/2, or within ten years if B stays above it that long.
 
-Until this is settled, the count stays 16 on the FSRS-6 card model.
+Until this is settled, the count stays 32 on the FSRS-6 card model.

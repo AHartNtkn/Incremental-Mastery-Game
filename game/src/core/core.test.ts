@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildingRate, collect, daysUntil, economy, gather, skillEconomy, skillPrice, TUNING } from "./economy";
-import { MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
+import { D_LESSON, MAX_INTERVAL, nextInterval, recall, S0, sLapse, STABILITY_MIN, TARGET, W } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
 import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perDayOf, unstarted, nowMs, pendingReviews, type GameState } from "./game";
@@ -59,9 +59,9 @@ describe("planner", () => {
   });
 
   it("caps a lapse at S / e^(w17 w18) and never lets it fall below FSRS-6's floor", () => {
-    expect(sLapse(1, recall(1, 1))).toBeLessThanOrEqual(1 / Math.exp(W[17] * W[18]));
-    expect(sLapse(STABILITY_MIN, recall(STABILITY_MIN, 30))).toBe(STABILITY_MIN);
-    expect(sLapse(1.01 * STABILITY_MIN, recall(1.01 * STABILITY_MIN, 30))).toBe(STABILITY_MIN);
+    expect(sLapse(1, D_LESSON, recall(1, 1))).toBeLessThanOrEqual(1 / Math.exp(W[17] * W[18]));
+    expect(sLapse(STABILITY_MIN, D_LESSON, recall(STABILITY_MIN, 30))).toBe(STABILITY_MIN);
+    expect(sLapse(1.01 * STABILITY_MIN, D_LESSON, recall(1.01 * STABILITY_MIN, 30))).toBe(STABILITY_MIN);
   });
 });
 

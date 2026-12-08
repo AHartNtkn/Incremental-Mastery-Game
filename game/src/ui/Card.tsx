@@ -82,7 +82,7 @@ export function Card(props: {
   const pose = (id: string, before: (Posing | undefined)[], walk = false): Posing => {
     const it = resolveItem(pkg, id)?.item as Item<any> | undefined;
     const met: Record<number, UnitMem> = { ...props.problems[id] };
-    for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, last: props.now };
+    for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, d: 1, last: props.now };
     if (!it?.at) { const s = seed(); return { id, item: it!, seed: s, seeds: [] }; }
     const open = it.draw ? posable(it.draw, props.learned) : () => true;
     // the worked example where the player can be posed it; otherwise (a choice whose problems each serve some

@@ -1,7 +1,7 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, expose, firstStability, observe, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
+import { D_LESSON, S0, d0, expose, firstStability, nextD, observe, ratingOf, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
 import { bought, collect, dailyRate, economy, gather, rates, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
@@ -204,7 +204,7 @@ export function buy(g: GameState, n: Node): GameState {
 }
 
 /**
- * The memory model's day lattice (planner.ts applyDay, archive/sim/mastery_sim.py apply_day):
+ * The memory model's day lattice:
  * practice on a day is placed at the day's end: it is judged by the recall at the
  * next day start and stamped there, so practice on consecutive days is one day
  * apart, and a unit already practised today is not updated again (decision
@@ -237,17 +237,18 @@ function coinPractice(g: GameState, nodes: Node[], day: { at: number; stamp: num
   return box;
 }
 
-/** The stability a passed lesson leaves (note 146; decision 2026-12-06 "The memory model is FSRS-6"). FSRS's
+/** The stability and difficulty a passed lesson leaves (note 146; design.md "What a lesson tells the memory model"). FSRS's
  *  first rating is the grade at the skill's first presentation: Again when the lesson taught it first (w0), the
  *  first scored item's grade when the player skipped the teaching and solved it unaided. Every later scored
- *  item is a same-day review. Without item grades, a new skill's planned lesson: S0. */
-export function lessonStability(out: Outcome): number {
+ *  item is a same-day review, which updates the difficulty too. Without item grades, a new skill's planned
+ *  lesson: S0 and D_LESSON. */
+export function lessonMemory(out: Outcome): { s: number; d: number } {
   const items = out.items;
-  if (!items?.length) return S0;
+  if (!items?.length) return { s: S0, d: D_LESSON };
   const recalled = out.taught === false;
-  let s = recalled ? firstStability[items[0]] : S0_AGAIN;
-  for (const g of recalled ? items.slice(1) : items) s = sSameDay(s, g);
-  return s;
+  let s = recalled ? firstStability[items[0]] : S0_AGAIN, d = d0(recalled ? ratingOf(items[0]) : 1);
+  for (const g of recalled ? items.slice(1) : items) { s = sSameDay(s, g); d = nextD(d, ratingOf(g)); }
+  return { s, d };
 }
 
 /** Whether a passed lesson masters its skill: only when the teaching was skipped and the first scored
@@ -262,7 +263,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
   const cp = coinPractice(g, nodes, day);
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
   practise(mem, [out], 0, day, n.unit, cp.before);
-  if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp, mastered: lessonMasters(out) };
+  if (out.pass) mem[n.unit] = { ...lessonMemory(out), last: day.stamp, mastered: lessonMasters(out) };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   // A passed lesson builds the building, which adds to the town's income from now on; a failed one builds nothing.
   const next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
@@ -309,7 +310,7 @@ function rewardAfter(g: GameState, mem: Memory, nodes: Node[], sites = g.sites):
 }
 
 export function buildReward(g: GameState, n: Node, nodes: Node[]): Reward {
-  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp, mastered: false } }, nodes, { ...g.sites, [n.id]: "built" });
+  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, d: D_LESSON, last: practiceDay(g).stamp, mastered: false } }, nodes, { ...g.sites, [n.id]: "built" });
 }
 
 export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import { gradeOf, pacesOf, sumPaces, type ItemPar } from "./pace";
-import { firstStability, observe, sSameDay, sSuccess, S0, type Memory } from "./memory";
+import { D_LESSON, firstStability, observe, sSameDay, sSuccess, S0, type Memory } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { mergeOutcomes } from "./lesson";
 import { DAY_MS, finishLesson, finishReview, newGame, latticeDay, nowMs } from "./game";
@@ -50,21 +50,21 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     expect(gradeOf(out.pace!.a)).toBe("easy");
   });
   it("orders the FSRS transition Hard < Good < Easy, and first stabilities w1 < w2 < w3", () => {
-    expect(sSuccess(10, 0.9, "hard")).toBeLessThan(sSuccess(10, 0.9));
-    expect(sSuccess(10, 0.9, "easy")).toBeGreaterThan(sSuccess(10, 0.9));
+    expect(sSuccess(10, D_LESSON, 0.9, "hard")).toBeLessThan(sSuccess(10, D_LESSON, 0.9));
+    expect(sSuccess(10, D_LESSON, 0.9, "easy")).toBeGreaterThan(sSuccess(10, D_LESSON, 0.9));
     expect(firstStability.hard).toBeLessThan(firstStability.good);
     expect(firstStability.easy).toBeGreaterThan(firstStability.good);
     // a new skill's planned lesson (first rating Again, then same-day Goods) leaves less than a recalled Hard
     expect(S0).toBeLessThan(firstStability.hard);
-    const mem: Memory = { u: { s: 10, last: 0, mastered: true } };
+    const mem: Memory = { u: { s: 10, d: D_LESSON, last: 0, mastered: true } };
     observe(mem, "u", true, 10, "hard");
-    expect(mem.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
+    expect(mem.u.s).toBeCloseTo(sSuccess(10, D_LESSON, 0.9, "hard"));
   });
   it("starts a passed lesson's new unit at Again when taught, at its first grade when the teaching was skipped (note 146)", () => {
     const node = { id: "n", unit: "b", prereqs: [], components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
     let g = newGame("x", [node, { ...node, id: "m" }]);
     const d = latticeDay(nowMs(g));
-    g = { ...g, mem: { a: { s: 10, last: d - 10, mastered: true } } };
+    g = { ...g, mem: { a: { s: 10, d: D_LESSON, last: d - 10, mastered: true } } };
     const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
     const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 6_000)], par);
     const units = { a: true, b: true };

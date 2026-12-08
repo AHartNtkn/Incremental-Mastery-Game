@@ -16,18 +16,22 @@ class Derivations(unittest.TestCase):
         self.assertAlmostEqual((1 + fact) ** decay, 0.9, places=15)
         self.assertAlmostEqual(fact, 0.98035, places=4)
 
-    def test_pool_problems_note_129(self):
-        # note 129 §3: the densest never-failing schedule (a 7-problem lesson, then all Hard) poses 16
-        # problems within the 750 days a problem solved Easy stays at recall 1/2 or above
-        self.assertEqual(C.posings_within_recall(V["W"], V["DIFF"], V["W"][15], C.FSRS_TARGET, 7,
-                                                 V["REMEMBER_BOUND"], C.fsrs_fact(V["DECAY"]), V["DECAY"], V["MAX_INTERVAL"]), 16)
+    def test_fsrs6_difficulty(self):
+        # fsrs 6.3.4: D0(Again) = w4; D0(Easy) = w4 - e^(3 w5) + 1 < 1, clamped to 1; Good leaves D but for
+        # w7's pull towards the unclamped D0(Easy); Hard raises it by w6 (10 - D) / 9 before that pull
+        w = V["W"]
+        self.assertAlmostEqual(C.fsrs_d0(w, 1), float(w[4]))
+        self.assertEqual(C.fsrs_d0(w, 4), 1.0)
+        raw = C.fsrs_d0(w, 4, clamp=False)
+        self.assertAlmostEqual(C.fsrs_next_d(w, 5.0, 3), float(w[7]) * raw + (1 - float(w[7])) * 5.0)
+        self.assertAlmostEqual(C.fsrs_next_d(w, 5.0, 2), float(w[7]) * raw + (1 - float(w[7])) * (5 + float(w[6]) * 5 / 9))
 
     def test_pool_problems_note_159(self):
-        # note 159 §2, §5: at a bound of 1/10 the Easy card's recall stays above it for ~70,000 years, so the
-        # window is the horizon: 24 posings within 36,500 days, 19 within ten years
-        args = (V["W"], V["DIFF"], V["W"][15], C.FSRS_TARGET, 7, F(1, 10), C.fsrs_fact(V["DECAY"]), V["DECAY"])
-        self.assertEqual(C.posings_within_recall(*args, 36500), 24)
-        self.assertEqual(C.posings_within_recall(*args, 3650), 19)
+        # note 159: the densest never-failing schedule (a 7-problem lesson, then all Hard, difficulty FSRS-6's own)
+        # within the 750 days a problem solved Easy stays at recall 1/2 or above
+        n = C.posings_within_recall(V["W"], 2, V["W"][15], C.FSRS_TARGET, 7, V["REMEMBER_BOUND"],
+                                    C.fsrs_fact(V["DECAY"]), V["DECAY"], V["POOL_HORIZON_DAYS"])
+        self.assertEqual(n, 32)
 
     def test_note_42(self):
         self.assertEqual(C.max_scored(2), 3)

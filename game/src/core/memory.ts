@@ -1,12 +1,11 @@
-// Per-unit memory model: capped component FSRS-6 with fixed difficulty (decision 2026-12-06 "The memory
-// model is FSRS-6"), as in archive/sim/mastery_sim.py (the decisions log (removed 2026-12-08; see git history) 2026-11-24: the scheduler plans over this
-// model). Time is in days.
+// Per-unit memory model: FSRS-6 with its published default weights, each unit with its own stability and
+// difficulty (design.md "When a review is due"; theory/162). Time is in days.
 
 // The model's constants are written by the game-constants stage (constants.generated.ts):
-// W, DECAY, DIFF, RHO, DESIRED_RETENTION and MAX_INTERVAL are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
+// W, DECAY, DESIRED_RETENTION and MAX_INTERVAL are sourced; FACT and TARGET (R(S, S) = 0.9, so a unit's interval equals
 // its stability) follow from DECAY, and S0, the stability a new skill's passed lesson leaves (note 146), from W.
-import { DECAY, DESIRED_RETENTION, DIFF, FACT, MAX_INTERVAL, RHO, S0, S0_EASY, S0_GOOD, S0_HARD, STABILITY_MIN, TARGET, W } from "./constants.generated";
-export { DECAY, DESIRED_RETENTION, DIFF, FACT, MAX_INTERVAL, RHO, S0, STABILITY_MIN, TARGET, W };
+import { D_LESSON, DECAY, DESIRED_RETENTION, FACT, MAX_INTERVAL, S0, S0_EASY, S0_GOOD, S0_HARD, STABILITY_MIN, TARGET, W } from "./constants.generated";
+export { D_LESSON, DECAY, DESIRED_RETENTION, FACT, MAX_INTERVAL, S0, STABILITY_MIN, TARGET, W };
 
 /** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
  *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS's Hard, Good and Easy. */
@@ -17,21 +16,30 @@ const GRADE_FACTOR: Record<Grade, number> = { hard: W[15], good: 1, easy: W[16] 
 /** FSRS-6's stability after a first rating recalled at each grade: w[1], w[2], w[3] (Again is w[0]). */
 export const firstStability: Record<Grade, number> = { hard: S0_HARD, good: S0_GOOD, easy: S0_EASY };
 
+// FSRS-6's difficulty (fsrs 6.3.4 Scheduler): a first rating G sets D0(G) = w4 - e^(w5 (G - 1)) + 1; each later
+// rating moves D by -w6 (G - 3) (10 - D) / 9, then w7 of the way back to D0(Easy) unclamped; D stays in [1, 10].
+// Ratings: Again 1, Hard 2, Good 3, Easy 4.
+const clampD = (d: number) => Math.min(10, Math.max(1, d));
+const rawD0 = (g: number) => W[4] - Math.exp(W[5] * (g - 1)) + 1;
+export const d0 = (g: number) => clampD(rawD0(g));
+export const nextD = (d: number, g: number) => clampD(W[7] * rawD0(4) + (1 - W[7]) * (d + (-W[6] * (g - 3) * (10 - d)) / 9));
+export const ratingOf = (how: Grade | "again") => (how === "again" ? 1 : GRADE_NUMBER[how]);
+
 // Take the powers before dividing. Even at tiny positive stability
 // the success branch of a finite-age review has positive probability.
 export const recall = (s: number, age: number) => Math.pow(s, -DECAY) / Math.pow(s + FACT * Math.max(age, 0), -DECAY);
 
 // The planner simulates every future success as Good.
-export const sSuccess = (s: number, r: number, grade: Grade = "good") =>
-  s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]);
+export const sSuccess = (s: number, d: number, r: number, grade: Grade = "good") =>
+  s * (1 + Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]);
 
 /** FSRS-6's next interval in whole days (fsrs 6.3.4 Scheduler._next_interval): the age at which recall falls
  *  to the desired retention, rounded, at least one day and at most MAX_INTERVAL. */
 export const nextInterval = (s: number) =>
   Math.min(MAX_INTERVAL, Math.max(1, Math.round((s / FACT) * (Math.pow(DESIRED_RETENTION, 1 / DECAY) - 1))));
 
-export function sLapse(s: number, r: number): number {
-  const scale = W[11] * Math.pow(DIFF, -W[12]) * Math.exp(W[14] * (1 - r));
+export function sLapse(s: number, d: number, r: number): number {
+  const scale = W[11] * Math.pow(d, -W[12]) * Math.exp(W[14] * (1 - r));
   // Below machine epsilon the power increment is q*S to relative machine
   // precision. Multiply S last so an intermediate cannot round it to zero.
   const lapse = s < Number.EPSILON ? s * (W[13] * scale)
@@ -45,7 +53,7 @@ export function sLapse(s: number, r: number): number {
 export const sSameDay = (s: number, grade: Grade) =>
   s * Math.max(1, Math.exp(W[17] * (GRADE_NUMBER[grade] - 3 + W[18])) * Math.pow(s, -W[19]));
 
-export type UnitMem = { s: number; last: number };
+export type UnitMem = { s: number; d: number; last: number };
 /** A learned skill's unit: its memory, and whether the skill is mastered (design.md "Philosophy: mastery
  *  learning"): solved correctly, unaided and rated medium (Good) or easy on a later day than it was taught,
  *  or at a lesson whose teaching was skipped, and not failed since. */
@@ -61,8 +69,9 @@ export function observe(m: Memory, u: string, ok: boolean, t: number, grade: Gra
   const cur = m[u];
   if (!cur) return;
   const r = recall(cur.s, t - cur.last);
-  m[u] = ok ? { s: sSuccess(cur.s, r, grade), last: t, mastered: cur.mastered || grade !== "hard" }
-    : { s: Math.min(cur.s, sLapse(cur.s, r)), last: t, mastered: false };
+  const d = nextD(cur.d, ok ? GRADE_NUMBER[grade] : 1);
+  m[u] = ok ? { s: sSuccess(cur.s, cur.d, r, grade), d, last: t, mastered: cur.mastered || grade !== "hard" }
+    : { s: Math.min(cur.s, sLapse(cur.s, cur.d, r)), d, last: t, mastered: false };
 }
 
 /** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */
@@ -80,7 +89,7 @@ export type Exposure = Grade | "again";
  *  problem as an item of its own. A first meeting starts at FSRS-6's first-rating stability (w₀ for
  *  Again); a later one is a review of it, a success when solved and a lapse when the solution was shown. */
 export function expose(m: UnitMem | undefined, how: Exposure, t: number): UnitMem {
-  if (!m) return { s: how === "again" ? W[0] : firstStability[how], last: t };
+  if (!m) return { s: how === "again" ? W[0] : firstStability[how], d: d0(ratingOf(how)), last: t };
   const r = recall(m.s, t - m.last);
-  return { s: how === "again" ? Math.min(m.s, sLapse(m.s, r)) : sSuccess(m.s, r, how), last: t };
+  return { s: how === "again" ? Math.min(m.s, sLapse(m.s, m.d, r)) : sSuccess(m.s, m.d, r, how), d: nextD(m.d, ratingOf(how)), last: t };
 }
