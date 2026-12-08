@@ -2,7 +2,7 @@
 of symmetry, and drawing shapes. What a learner sees in a drawing (an angle against a square corner, sides that
 look parallel or equal, a fold that puts a figure on itself) is a step of its own (productions `geo.*`)."""
 from teacher import Ref, ans, P
-from collected import form, items
+from collected import none_kept, form, items
 
 ATTR = {"sides": "sides", "right": "right_angles", "acute": "acute_angles", "obtuse": "obtuse_angles",
         "parallel": "parallel_pairs", "equal": None}
@@ -17,8 +17,8 @@ def named(g, key="shapes"):
 def corners_of_kind(t, sh, kind):
     hits = []
     for i in range(len(sh.value["polygon"])):
-        k = t.step("ang.kind_seen", [sh, Ref(f"place:{i}", i)], f"corner {i + 1} against a square corner")
-        if t.step("test.same", [k, Ref(f"place:{kind}", kind)], f"it is {k.value}").value:
+        k = t.step(f"ang.is_{kind}", [sh, Ref(f"place:{i}", i)], f"corner {i + 1} against a square corner: is it {kind}?")
+        if k.value:
             hits.append(k)
     return t.step("cnt.listed", hits, f"{len(hits)} {kind} corners") if hits else Ref("place:0", 0)
 
@@ -43,7 +43,7 @@ def is_kind(t, sh, kind):
         vals.append(attribute(t, sh, a))
         if not pred(vals[-1].value):
             break
-    return t.step("geo.is_kind", [Ref(f"place:{kind}", kind), *vals], f"is it a {kind.replace('_', ' ')}?")
+    return t.step(f"geo.is_{kind}", vals, f"is it a {kind.replace('_', ' ')}?")
 
 
 def seen_attr(t, sh, a):
@@ -71,7 +71,7 @@ def _shape_is(t):
 @form("shapes_of_kind", "shapes_of_kind", lambda g: {"shapes": named(g), "of": g["of"]})
 def _shapes_of_kind(t):
     keep = [s[0] for s in items(t, "shapes") if is_kind(t, s[1], t.givens["of"]).value]
-    return ans(t, keep or [Ref("place:none", "none")], "the shapes of that kind")
+    return ans(t, keep or none_kept(), "the shapes of that kind")
 
 
 @form("shapes_with_attributes", "shapes_with_attributes", lambda g: {"shapes": named(g), "of": [[k, v] for k, v in g["of"].items()]})
@@ -90,7 +90,7 @@ def _shapes_with_attributes(t):
                 break
         if ok:
             keep.append(s[0])
-    return ans(t, keep or [Ref("place:none", "none")], "the shapes that meet it")
+    return ans(t, keep or none_kept(), "the shapes that meet it")
 
 
 @form("shape_meeting_angle_counts", "shape_meeting_angle_counts", lambda g: {"shapes": named(g), "counts": [[k, v] for k, v in g.items() if k != "shapes"]})
@@ -99,7 +99,7 @@ def _shape_meeting_angle_counts(t):
     for s in items(t, "shapes"):
         if all(t.step("test.meets", [corners_of_kind(t, s[1], c.value[0]), c[1]], f"{c.value[0]} corners").value for c in items(t, "counts")):
             keep.append(s[0])
-    return ans(t, keep or [Ref("place:none", "none")], "the shapes with those counts")
+    return ans(t, keep or none_kept(), "the shapes with those counts")
 
 
 @form("has_perpendicular", "has_perpendicular")
@@ -139,7 +139,7 @@ def _shape_angle_classify(t):
 @form("shape_kind_from_attributes", "shape_kind_from_attributes")
 def _shape_kind_from_attributes(t):
     keep = [k for k in items(t, "kinds") if t.step("geo.can_have", [k, t.g("attributes")], f"can a {k.value} have these?").value]
-    return ans(t, keep or [Ref("place:none", "none")], "the kinds that can have them")
+    return ans(t, keep or none_kept(), "the kinds that can have them")
 
 
 @form("shape_possible", "shape_possible")
@@ -166,8 +166,7 @@ def _lines_relation(t):
 @form("sides_parallel", "sides_parallel", lambda g: {"sides": [side(g["shape"]["polygon"], i) for i in g["pair"]], "shape": g["shape"], "pair": g["pair"]})
 def _sides_parallel(t):
     S = t.g("sides")
-    r = t.step("geo.relation", [S[0], S[1]], "how the two sides sit")
-    return ans(t, [t.step("test.same", [r, Ref("place:parallel", "parallel")], f"they are {r.value}")])
+    return ans(t, [t.step("geo.are_parallel", [S[0], S[1]], "do the two sides look parallel?")])
 
 
 @form("side_pair_describe", "side_pair_describe", lambda g: {"shape": g["shape"], "sides": [[g["shape"]["points"][a], g["shape"]["points"][b]] for a, b in
@@ -183,7 +182,7 @@ def _side_pair_describe(t):
 @form("symmetry_lines", "symmetry_lines")
 def _symmetry_lines(t):
     L = t.step("geo.symmetry_lines", [t.g("figure")], "fold the figure: the lines it folds onto itself along")
-    return ans(t, [L] if L.value else [Ref("place:none", "none")], "its lines of symmetry")
+    return ans(t, [L] if L.value else [t.step("sel.none", [L], "it folds onto itself along no line")], "its lines of symmetry")
 
 
 @form("symmetry_lines_of_kind", "symmetry_lines_of_kind")
@@ -203,7 +202,7 @@ def _symmetry_lines_among(t):
         fig = f[1]
         if t.step("geo.folds_on", [fig, fig["line"]], f"fold figure {f.value[0]} on its line").value:
             keep.append(f[0])
-    return ans(t, keep or [Ref("place:none", "none")], "the figures whose line is a line of symmetry")
+    return ans(t, keep or none_kept(), "the figures whose line is a line of symmetry")
 
 
 @form("complete_symmetric", "complete_symmetric")

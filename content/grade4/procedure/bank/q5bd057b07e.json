@@ -1,0 +1,60 @@
+{
+ "id": "q5bd057b07e",
+ "family": "perimeter_from_attributes(shape)#3",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     22.4
+    ],
+    [
+     55.5,
+     0.0
+    ],
+    [
+     85.9,
+     21.4
+    ],
+    [
+     10.6,
+     52.5
+    ]
+   ],
+   "parallel_pairs": 1,
+   "side_labels": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     3,
+     1,
+     4
+    ],
+    null,
+    null
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.length_unknown",
+     "inputs": [
+      "given:shape#side_labels",
+      "place:2"
+     ],
+     "result": "cannot",
+     "reason": "side 3 has no length, and no side it equals has one: the perimeter cannot be found"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

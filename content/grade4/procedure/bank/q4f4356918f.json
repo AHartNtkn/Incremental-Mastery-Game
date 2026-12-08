@@ -1,0 +1,165 @@
+{
+ "id": "q4f4356918f",
+ "family": "nl_choose_line(lines,x)",
+ "givens": {
+  "x": [
+   1,
+   10
+  ],
+  "lines": [
+   3,
+   4,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#1",
+      "given:lines#0"
+     ],
+     "result": false,
+     "reason": "is 10 in the 3s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:lines#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#1",
+      "given:lines#1"
+     ],
+     "result": false,
+     "reason": "is 10 in the 4s facts?",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:lines#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#1",
+      "given:lines#2"
+     ],
+     "result": true,
+     "reason": "is 10 in the 5s facts?",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:lines#2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "given:lines#2"
+     ],
+     "result": 5,
+     "reason": "this line's parts can each be cut equally into the new parts",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:lines#0"
+     ],
+     "values": [
+      10,
+      3
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:lines#1"
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:lines#2"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

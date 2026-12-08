@@ -1,0 +1,170 @@
+{
+ "id": "q37b700b763",
+ "family": "pattern_terms(after,k,start,step)",
+ "givens": {
+  "start": 3,
+  "step": 2,
+  "k": 2,
+  "after": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:start",
+      "given:step"
+     ],
+     "result": 5,
+     "reason": "add the last term and the step: 3 + 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "given:step"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1",
+      "given:step"
+     ],
+     "result": 7,
+     "reason": "add the last term and the step: 5 + 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:step"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:step"
+     ],
+     "result": 9,
+     "reason": "add the last term and the step: 7 + 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:step"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      7,
+      9
+     ],
+     "reason": "the terms",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:step"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:step"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:step"
+     ],
+     "values": [
+      7,
+      2
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

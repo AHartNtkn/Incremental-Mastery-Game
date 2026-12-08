@@ -1,0 +1,437 @@
+{
+ "id": "qcfa292fd56",
+ "family": "how_many_fit(A,s)#2",
+ "givens": {
+  "A": [
+   "qty",
+   1,
+   "L"
+  ],
+  "s": [
+   "qty",
+   20,
+   "mL"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:A#2",
+      "given:s#2"
+     ],
+     "result": 1000,
+     "reason": "1 L is 1,000 mL",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:A#1"
+     ],
+     "result": 1000,
+     "reason": "1 × 1,000 is 1,000",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:A#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 100,
+     "reason": "1,000 is 100 tens",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:s#1"
+        ],
+        "out": "step:s14",
+        "span": 12
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:s#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "20 is 2 tens",
+     "in": [
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write the whole amount, 100, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s5#2",
+      "step:s4"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 2: no group of 2 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5#2",
+      "step:s5#1"
+     ],
+     "result": 10,
+     "reason": "1 hundred left and 0 tens make 10 tens",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": "divide",
+     "reason": "10 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": 5,
+     "reason": "how many 2s fit in 10 tens? 5, so 5 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s4"
+     ],
+     "result": 10,
+     "reason": "5 × 2 = 10 tens used",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s4"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 10 − 10: nothing is left",
+     "in": [
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s5#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s12",
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s13"
+     ],
+     "result": 50,
+     "reason": "read the quotient: the groups from each place off the chart: 50",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:A#1",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      1000
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:s#1"
+     ],
+     "values": [
+      1000,
+      20
+     ],
+     "out": [
+      50
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      100,
+      2
+     ],
+     "out": [
+      50,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s4"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "q691fd17ed9",
+ "family": "factor_pair_count(n)",
+ "givens": {
+  "n": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "1 is a factor of every number: 1 × 2 = 2",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "2 has reached the partner 2: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 1,
+     "reason": "one pair for each smaller factor: 1",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ],
+     "values": [
+      2
+     ],
+     "out": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

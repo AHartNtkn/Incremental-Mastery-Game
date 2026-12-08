@@ -1,0 +1,174 @@
+{
+ "id": "qd6827e3a05",
+ "family": "whole_compare(a,b)",
+ "givens": {
+  "a": 320097,
+  "b": 58978
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      7,
+      9,
+      0,
+      0,
+      2,
+      3
+     ],
+     "reason": "write one number, 320,097, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "count the places of one number: 6",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      8,
+      7,
+      9,
+      8,
+      5
+     ],
+     "reason": "write the other number, 58,978, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "6 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "write the answer",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ],
+     "values": [
+      320097,
+      58978
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "given:b"
+     ],
+     "values": [
+      320097,
+      58978
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

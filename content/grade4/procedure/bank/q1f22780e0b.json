@@ -1,0 +1,308 @@
+{
+ "id": "q1f22780e0b",
+ "family": "shapes_of_kind(of,shapes)",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       55.3,
+       0.0
+      ],
+      [
+       27.6,
+       47.9
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       55.3,
+       0.0
+      ],
+      [
+       55.3,
+       36.9
+      ],
+      [
+       0.0,
+       36.9
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       36.9
+      ],
+      [
+       73.7,
+       36.9
+      ],
+      [
+       73.7,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0.0,
+       18.4
+      ],
+      [
+       46.1,
+       0.0
+      ],
+      [
+       92.1,
+       18.4
+      ],
+      [
+       46.1,
+       36.9
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       55.3
+      ],
+      [
+       55.2,
+       55.3
+      ],
+      [
+       55.2,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "F",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       73.7,
+       0.0
+      ],
+      [
+       92.1,
+       36.9
+      ],
+      [
+       18.4,
+       36.9
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": "quadrilateral"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": false,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#4#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#5#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "geo.is_quadrilateral",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": true,
+     "reason": "is it a quadrilateral?"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#2#0",
+      "given:shapes#3#0",
+      "given:shapes#4#0",
+      "given:shapes#5#0"
+     ],
+     "result": [
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "reason": "the shapes of that kind",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

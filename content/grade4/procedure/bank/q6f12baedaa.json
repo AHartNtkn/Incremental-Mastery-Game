@@ -1,0 +1,500 @@
+{
+ "id": "q6f12baedaa",
+ "family": "shapes_with_attributes(of,shapes)#5",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       112,
+       0
+      ],
+      [
+       112,
+       71
+      ],
+      [
+       0,
+       71
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       60.0,
+       26.0
+      ],
+      [
+       45.0,
+       52.0
+      ],
+      [
+       15.0,
+       52.0
+      ],
+      [
+       0.0,
+       26.0
+      ],
+      [
+       15.0,
+       0.0
+      ],
+      [
+       45.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       28.5,
+       54.3
+      ],
+      [
+       0.0,
+       33.6
+      ],
+      [
+       10.9,
+       0.0
+      ],
+      [
+       46.1,
+       0.0
+      ],
+      [
+       57.0,
+       33.6
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       80,
+       80
+      ],
+      [
+       0,
+       80
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "symmetry_lines",
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": [
+      [
+       [
+        0.0,
+        35.5
+       ],
+       [
+        -71.0,
+        35.5
+       ]
+      ],
+      [
+       [
+        56.0,
+        0.0
+       ],
+       [
+        56.0,
+        112.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 2,
+     "reason": "2 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s2",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "2 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": [
+      [
+       [
+        30.0,
+        26.0
+       ],
+       [
+        60.0,
+        26.0
+       ]
+      ],
+      [
+       [
+        52.5,
+        39.0
+       ],
+       [
+        26.5,
+        24.0
+       ]
+      ],
+      [
+       [
+        37.5,
+        39.0
+       ],
+       [
+        11.5,
+        -6.0
+       ]
+      ],
+      [
+       [
+        30.0,
+        26.0
+       ],
+       [
+        30.0,
+        -34.0
+       ]
+      ],
+      [
+       [
+        37.5,
+        13.0
+       ],
+       [
+        63.5,
+        -32.0
+       ]
+      ],
+      [
+       [
+        52.5,
+        13.0
+       ],
+       [
+        78.5,
+        -2.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1",
+      "step:s4#2",
+      "step:s4#3",
+      "step:s4#4",
+      "step:s4#5"
+     ],
+     "result": 6,
+     "reason": "6 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s5",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "6 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": [
+      [
+       [
+        37.3,
+        27.1
+       ],
+       [
+        91.6,
+        44.8
+       ]
+      ],
+      [
+       [
+        42.8,
+        44.0
+       ],
+       [
+        63.4,
+        72.5
+       ]
+      ],
+      [
+       [
+        28.5,
+        24.3
+       ],
+       [
+        28.5,
+        54.3
+       ]
+      ],
+      [
+       [
+        14.2,
+        44.0
+       ],
+       [
+        34.9,
+        15.5
+       ]
+      ],
+      [
+       [
+        19.7,
+        27.1
+       ],
+       [
+        74.0,
+        9.5
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1",
+      "step:s7#2",
+      "step:s7#3",
+      "step:s7#4"
+     ],
+     "result": 5,
+     "reason": "5 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s8",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "5 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": [
+      [
+       [
+        0.0,
+        40.0
+       ],
+       [
+        -80.0,
+        40.0
+       ]
+      ],
+      [
+       [
+        40.0,
+        40.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       [
+        40.0,
+        0.0
+       ],
+       [
+        40.0,
+        80.0
+       ]
+      ],
+      [
+       [
+        40.0,
+        40.0
+       ],
+       [
+        -40.0,
+        120.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1",
+      "step:s10#2",
+      "step:s10#3"
+     ],
+     "result": 4,
+     "reason": "4 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s11",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "4 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#0#0"
+     ],
+     "result": "A",
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

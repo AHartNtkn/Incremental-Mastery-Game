@@ -1,0 +1,861 @@
+{
+ "id": "q8995f9808d",
+ "family": "missing_digits_fill(digits,statements)",
+ "givens": {
+  "statements": [
+   [
+    "4,_23",
+    ">",
+    "_,978"
+   ],
+   [
+    "_2,403",
+    ">",
+    "42,_01"
+   ],
+   [
+    "43_,257",
+    ">",
+    "4_5,937"
+   ]
+  ],
+  "digits": null
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s33",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#0#0"
+     ],
+     "result": [
+      3,
+      2,
+      "_",
+      4
+     ],
+     "reason": "4,_23 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#0#2"
+     ],
+     "result": [
+      8,
+      7,
+      9,
+      "_"
+     ],
+     "reason": "_,978 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.blank_cases",
+     "inputs": [
+      "step:s3",
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": {
+      "settled": [
+       [
+        1,
+        ">"
+       ],
+       [
+        2,
+        ">"
+       ],
+       [
+        3,
+        ">"
+       ],
+       [
+        5,
+        "<"
+       ],
+       [
+        6,
+        "<"
+       ],
+       [
+        7,
+        "<"
+       ],
+       [
+        8,
+        "<"
+       ],
+       [
+        9,
+        "<"
+       ]
+      ],
+      "open": [
+       4
+      ]
+     },
+     "reason": "the blank against 4 in the thousands: above 4 settles it one way, below the other",
+     "aux": [
+      {
+       "op": "cmp.blank_cases"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 4 and 9",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      [
+       1,
+       ">"
+      ],
+      [
+       2,
+       ">"
+      ],
+      [
+       3,
+       ">"
+      ],
+      [
+       4,
+       "<"
+      ],
+      [
+       5,
+       "<"
+      ],
+      [
+       6,
+       "<"
+      ],
+      [
+       7,
+       "<"
+      ],
+      [
+       8,
+       "<"
+      ],
+      [
+       9,
+       "<"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.pick_case",
+     "inputs": [
+      "step:s7",
+      "given:statements#0#1"
+     ],
+     "result": 1,
+     "reason": "a digit that makes 4,_23 > _,978 true",
+     "aux": [
+      {
+       "op": "cmp.pick_case"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#1#0"
+     ],
+     "result": [
+      3,
+      0,
+      4,
+      2,
+      "_"
+     ],
+     "reason": "_2,403 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#1#2"
+     ],
+     "result": [
+      1,
+      0,
+      "_",
+      2,
+      4
+     ],
+     "reason": "42,_01 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.blank_cases",
+     "inputs": [
+      "step:s11",
+      "step:s9#4",
+      "step:s10#4"
+     ],
+     "result": {
+      "settled": [
+       [
+        1,
+        "<"
+       ],
+       [
+        2,
+        "<"
+       ],
+       [
+        3,
+        "<"
+       ],
+       [
+        5,
+        ">"
+       ],
+       [
+        6,
+        ">"
+       ],
+       [
+        7,
+        ">"
+       ],
+       [
+        8,
+        ">"
+       ],
+       [
+        9,
+        ">"
+       ]
+      ],
+      "open": [
+       4
+      ]
+     },
+     "reason": "the blank against 4 in the ten-thousands: above 4 settles it one way, below the other",
+     "aux": [
+      {
+       "op": "cmp.blank_cases"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#3",
+      "step:s10#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 2 and 2",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#2",
+      "step:s10#4"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 4 and 4",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 0 and 0",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 3 and 1",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the ones differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s11",
+      "step:s12",
+      "step:s19"
+     ],
+     "result": [
+      [
+       1,
+       "<"
+      ],
+      [
+       2,
+       "<"
+      ],
+      [
+       3,
+       "<"
+      ],
+      [
+       4,
+       ">"
+      ],
+      [
+       5,
+       ">"
+      ],
+      [
+       6,
+       ">"
+      ],
+      [
+       7,
+       ">"
+      ],
+      [
+       8,
+       ">"
+      ],
+      [
+       9,
+       ">"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.pick_case",
+     "inputs": [
+      "step:s21",
+      "given:statements#1#1"
+     ],
+     "result": 4,
+     "reason": "a digit that makes _2,403 > 42,_01 true",
+     "aux": [
+      {
+       "op": "cmp.pick_case"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#2#0"
+     ],
+     "result": [
+      7,
+      5,
+      2,
+      "_",
+      3,
+      4
+     ],
+     "reason": "43_,257 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:statements#2#2"
+     ],
+     "result": [
+      7,
+      3,
+      9,
+      5,
+      "_",
+      4
+     ],
+     "reason": "4_5,937 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s23",
+      "step:s24"
+     ],
+     "result": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#5",
+      "step:s24#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 4 and 4",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.blank_cases",
+     "inputs": [
+      "step:s25",
+      "step:s23#4",
+      "step:s24#4"
+     ],
+     "result": {
+      "settled": [
+       [
+        0,
+        ">"
+       ],
+       [
+        1,
+        ">"
+       ],
+       [
+        2,
+        ">"
+       ],
+       [
+        4,
+        "<"
+       ],
+       [
+        5,
+        "<"
+       ],
+       [
+        6,
+        "<"
+       ],
+       [
+        7,
+        "<"
+       ],
+       [
+        8,
+        "<"
+       ],
+       [
+        9,
+        "<"
+       ]
+      ],
+      "open": [
+       3
+      ]
+     },
+     "reason": "the blank against 3 in the ten-thousands: above 3 settles it one way, below the other",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "op": "cmp.blank_cases"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#4",
+      "step:s24#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 3 and 5",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s25",
+      "step:s28",
+      "step:s29"
+     ],
+     "result": [
+      [
+       0,
+       ">"
+      ],
+      [
+       1,
+       ">"
+      ],
+      [
+       2,
+       ">"
+      ],
+      [
+       3,
+       "<"
+      ],
+      [
+       4,
+       "<"
+      ],
+      [
+       5,
+       "<"
+      ],
+      [
+       6,
+       "<"
+      ],
+      [
+       7,
+       "<"
+      ],
+      [
+       8,
+       "<"
+      ],
+      [
+       9,
+       "<"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.pick_case",
+     "inputs": [
+      "step:s31",
+      "given:statements#2#1"
+     ],
+     "result": 0,
+     "reason": "a digit that makes 43_,257 > 4_5,937 true",
+     "aux": [
+      {
+       "op": "cmp.pick_case"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8",
+      "step:s22",
+      "step:s32"
+     ],
+     "result": [
+      1,
+      4,
+      0
+     ],
+     "reason": "a digit for each statement",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

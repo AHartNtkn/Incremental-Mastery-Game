@@ -1,0 +1,176 @@
+{
+ "id": "q3acee75a6f",
+ "family": "repeat_nth(n,unit)",
+ "givens": {
+  "unit": [
+   "a",
+   "s",
+   "d",
+   "f"
+  ],
+  "n": 20
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "step:s1"
+     ],
+     "result": 5,
+     "reason": "how many 4s fit in 20? 5",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": 20,
+     "reason": "5 groups of 4 use up 20",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.self",
+     "inputs": [
+      "given:n",
+      "step:s3"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 20 − 20: nothing is left",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s5",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s1"
+     ],
+     "result": "f",
+     "reason": "20 is a whole number of repeats: the last item of the unit",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "step:s1"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      5,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s2",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      20
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s3"
+     ],
+     "values": [
+      20,
+      20
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

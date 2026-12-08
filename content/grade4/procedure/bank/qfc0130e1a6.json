@@ -1,0 +1,1158 @@
+{
+ "id": "qfc0130e1a6",
+ "family": "nl_vs_benchmark(b,line)#5",
+ "givens": {
+  "line": [
+   11,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     "0.1"
+    ]
+   ],
+   4
+  ],
+  "b": "0.50"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      50,
+      100
+     ],
+     "reason": "0.50: 50 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      50,
+      100
+     ],
+     "reason": "50 hundredths is 50/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "0.1: 1 tenth",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 tenth is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 1,
+     "reason": "1 gaps from the mark labelled 0 to the one labelled 1/10",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1/10 in 1 equal gaps: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "given:line#2",
+      "step:s7#0"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:line#2",
+         "step:s7#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "step:s7#1"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "4 parts of size 1/10 is 4/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s9#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: rewrite the fraction in tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s9#1",
+      "step:s2#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in tenths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.units_in",
+     "inputs": [
+      "step:s2#1",
+      "step:s9#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s9#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s9#0",
+      "step:s12"
+     ],
+     "result": 40,
+     "reason": "4 × 10: each digit moves 1 place up",
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9#0",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write one number, 40, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s2#0"
+        ],
+        "out": "step:s20",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the other number, 50, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s15",
+      "step:s17"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14#1",
+      "step:s16#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 4 and 5",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      6,
+      7
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s20",
+      "step:s2#1",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 40 < 50, so the fractions compare the same way",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      2
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s7#0"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s9#0",
+      "step:s9#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "values": [
+      4,
+      10,
+      50,
+      100
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "step:s9#0",
+      "step:s9#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "values": [
+      4,
+      10,
+      50,
+      100
+     ],
+     "out": [
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": 3,
+     "params": [
+      "step:s2#1",
+      "step:s9#1"
+     ],
+     "values": [
+      100,
+      10
+     ],
+     "out": [
+      10
+     ]
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "step:s9#0",
+      "step:s13"
+     ],
+     "values": [
+      4,
+      10
+     ],
+     "out": [
+      40
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s14",
+      "step:s2#0"
+     ],
+     "values": [
+      40,
+      50
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare_big",
+     "parent": 6,
+     "params": [
+      "step:s14",
+      "step:s2#0"
+     ],
+     "values": [
+      40,
+      50
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      50,
+      100
+     ],
+     "reason": "0.50: 50 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      50,
+      100
+     ],
+     "reason": "50 hundredths is 50/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "0.1: 1 tenth",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 tenth is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 1,
+     "reason": "1 gaps from the mark labelled 0 to the one labelled 1/10",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1/10 in 1 equal gaps: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "given:line#2",
+      "step:s7#0"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:line#2",
+         "step:s7#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "step:s7#1"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "4 parts of size 1/10 is 4/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s9#0",
+      "step:s2#0"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 4 nor 50 is a multiple of the other: use 4 × 50",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the other numerator, 50, in the place-value chart, one digit per place",
+     "after": [
+      "step:s10"
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9#0",
+         "step:s2#0"
+        ],
+        "out": "step:s13",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s9#0"
+     ],
+     "result": 20,
+     "reason": "the tens digit of the other numerator times the ones digit of the numerator: 5 × 4 = 20",
+     "in": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s9#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s12",
+      "place:1"
+     ],
+     "result": 200,
+     "reason": "5 tens × 4 = 20 tens, which is 200",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s9#1"
+     ],
+     "result": 500,
+     "reason": "50 × 10: each digit moves 1 place up",
+     "in": [
+      2,
+      6
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9#1",
+         "step:s2#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s9#0",
+      "step:s2#1"
+     ],
+     "result": 400,
+     "reason": "4 × 100: each digit moves 2 places up",
+     "in": [
+      2,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n0",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s9#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s13",
+      "step:s14",
+      "step:s13",
+      "step:s15"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: parts of size 1/500 are smaller than parts of size 1/400, so 200/500 is less than 200/400",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      2
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s7#0"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s9#0",
+      "step:s9#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "values": [
+      4,
+      10,
+      50,
+      100
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "step:s9#0",
+      "step:s2#0"
+     ],
+     "values": [
+      4,
+      50
+     ],
+     "out": [
+      200
+     ]
+    },
+    {
+     "id": 4,
+     "name": "partial_products",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s9#0"
+     ],
+     "values": [
+      50,
+      4
+     ],
+     "out": [
+      200
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s12#1",
+      "step:s9#0"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      20
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "step:s9#1",
+      "step:s2#0"
+     ],
+     "values": [
+      10,
+      50
+     ],
+     "out": [
+      500
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "step:s2#1",
+      "step:s9#0"
+     ],
+     "values": [
+      100,
+      4
+     ],
+     "out": [
+      400
+     ]
+    }
+   ]
+  }
+ ]
+}

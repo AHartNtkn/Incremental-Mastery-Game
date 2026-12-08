@@ -1,0 +1,76 @@
+{
+ "id": "q92fbf35aba",
+ "family": "convert_up(q,to,unit)",
+ "givens": {
+  "q": 12000,
+  "unit": "m",
+  "to": "km"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:to",
+      "given:unit"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:q",
+      "place:3"
+     ],
+     "result": 12,
+     "reason": "12,000 is 12 thousands",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      12000,
+      1000
+     ],
+     "out": [
+      12
+     ]
+    }
+   ]
+  }
+ ]
+}

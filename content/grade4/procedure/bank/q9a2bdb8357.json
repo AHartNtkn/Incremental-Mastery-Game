@@ -1,0 +1,107 @@
+{
+ "id": "q9a2bdb8357",
+ "family": "digit_place_among(g,ns,place)",
+ "givens": {
+  "ns": [
+   20500,
+   51300,
+   82050,
+   5970
+  ],
+  "g": 5,
+  "place": "ten-thousands"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#0"
+     ],
+     "result": [
+      0,
+      0,
+      5,
+      0,
+      2
+     ],
+     "reason": "write 20,500, 20,500, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#4",
+      "given:g"
+     ],
+     "result": false,
+     "reason": "the ten-thousands digit of 20,500 is 2",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#1"
+     ],
+     "result": [
+      0,
+      0,
+      3,
+      1,
+      5
+     ],
+     "reason": "write 51,300, 51,300, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3#4",
+      "given:g"
+     ],
+     "result": true,
+     "reason": "the ten-thousands digit of 51,300 is 5",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:ns#1"
+     ],
+     "result": 51300,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

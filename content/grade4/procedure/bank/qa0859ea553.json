@@ -1,0 +1,57 @@
+{
+ "id": "qa0859ea553",
+ "family": "ratio_of(a,b)",
+ "givens": {
+  "a": 90000,
+  "b": 9000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_times",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": "÷",
+     "reason": "how many times 9000 is 90000: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 10,
+     "reason": "90,000 is 9,000 with its digits moved 1 place left: 10 times",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ],
+     "values": [
+      90000,
+      9000
+     ],
+     "out": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

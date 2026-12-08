@@ -142,49 +142,89 @@ def scale(t, x, k):
     return write_amount(t, w, n, a.d)
 
 
-def factor(t, a, b, ua=None, ub=None):
-    """How many of unit b make one of unit a, one told pair at a time, multiplied together."""
-    hops = path(a, b)
-    if hops is None:
-        raise ValueError(f"{b} is not a smaller unit than {a}")
+def hops(t, ra, rb):
+    """The told pairs from unit ra down to unit rb, each as the step that gives its factor: the next unit down is the
+    one the previous unit is told in (unit.smaller), until rb is reached."""
+    hs = path(ra.value, rb.value)
+    if hs is None:
+        raise ValueError(f"{rb.value} is not a smaller unit than {ra.value}")
+    cur, out = ra, []
+    for i, (x, y) in enumerate(hs):
+        nxt = rb if i == len(hs) - 1 else t.step("unit.smaller", [cur], f"{x} is told in {y}")
+        out.append(t.step("unit.factor", [cur, nxt], f"1 {x} is {FACTOR[(x, y)]:,} {y}"))
+        cur = nxt
+    return hs, out
+
+
+def factor(t, ra, rb):
+    """How many of unit rb make one of unit ra, one told pair at a time, multiplied together."""
+    hs, fs = hops(t, ra, rb)
     k = None
-    for i, (x, y) in enumerate(hops):
-        rx = ua if i == 0 and ua is not None else Ref(f"place:{x}", x)
-        ry = ub if i == len(hops) - 1 and ub is not None else Ref(f"place:{y}", y)
-        f = t.step("unit.factor", [rx, ry], f"1 {x} is {FACTOR[(x, y)]:,} {y}")
-        k = f if k is None else multiply(t, k, f, f"the {x} in one {a}", f"the {y} in one {x}")
+    for (x, y), f in zip(hs, fs):
+        k = f if k is None else multiply(t, k, f, f"the {x} in one {ra.value}", f"the {y} in one {x}")
     return k
 
 
-def down(t, x, u, to, ru=None, rto=None):
-    """An amount x of unit u written in the smaller unit `to`: one told pair at a time, each amount of the larger
+def down(t, x, ru, rto):
+    """An amount x of unit ru written in the smaller unit rto: one told pair at a time, each amount of the larger
     unit taken as so many groups of the smaller units in one."""
     x = as_amount(t, x)
-    hops = path(u, to)
-    if hops is None:
-        raise ValueError(f"{to} is not a smaller unit than {u}")
-    for i, (a, b) in enumerate(hops):
-        ra = ru if i == 0 and ru is not None else Ref(f"place:{a}", a)
-        rb = rto if i == len(hops) - 1 and rto is not None else Ref(f"place:{b}", b)
-        k = t.step("unit.factor", [ra, rb], f"1 {a} is {FACTOR[(a, b)]:,} {b}")
+    hs = path(ru.value, rto.value)
+    if hs is None:
+        raise ValueError(f"{rto.value} is not a smaller unit than {ru.value}")
+    cur = ru
+    for i, (a, b) in enumerate(hs):
+        nxt = rto if i == len(hs) - 1 else t.step("unit.smaller", [cur], f"{a} is told in {b}")
+        k = t.step("unit.factor", [cur, nxt], f"1 {a} is {FACTOR[(a, b)]:,} {b}")
         x = scale(t, x, k)
+        cur = nxt
     return x
 
 
+def unit_ref(t, u):
+    """Where the problem shows the unit u: a given unit, or the unit of a given amount (the first such place)."""
+    def walk(r):
+        v = r.value
+        if isinstance(v, str):
+            return r if v == u else None
+        if is_qty(v):
+            return r[2] if v[2] == u else None
+        if isinstance(v, list):
+            for i in range(len(v)):
+                hit = walk(r[i])
+                if hit is not None:
+                    return hit
+        if isinstance(v, dict):
+            for k in v:
+                hit = walk(r[k])
+                if hit is not None:
+                    return hit
+        return None
+    for k in ("to", "unit"):
+        if t.givens.get(k) == u:
+            return t.g(k)
+    for k in t.givens:
+        hit = walk(t.g(k))
+        if hit is not None:
+            return hit
+    raise ValueError(f"the problem does not show the unit {u}")
+
+
 def value_in(t, r, to):
-    """The value of an amount with a unit, or of an expression of them, in the unit `to`."""
+    """The value of an amount with a unit, or of an expression of them, in the unit `to` (where the problem shows
+    that unit)."""
     v = r.value
     if is_qty(v):
-        if path(v[2], to) is None and path(to, v[2]) is not None:
+        if path(v[2], to.value) is None and path(to.value, v[2]) is not None:
             # into a larger unit: so many of the smaller make one of it
-            k = factor(t, to, v[2], None, r[2])
+            k = factor(t, to, r[2])
             x = as_amount(t, r[1])
             if isinstance(x.value, int) and x.value % k.value == 0:
                 return quotient(t, x, k, f"the {v[2]}")
             if isinstance(x.value, int):
-                return of_parts(t, x, k, f"{x.value:,} {v[2]} is {x.value:,}/{k.value:,} of a {to}")
+                return of_parts(t, x, k, f"{x.value:,} {v[2]} is {x.value:,}/{k.value:,} of a {to.value}")
             raise ValueError("a fraction into a larger unit")
-        return down(t, r[1], v[2], to, r[2])
+        return down(t, r[1], r[2], to)
     if is_expr(v):
         a, b = value_in(t, r[1], to), value_in(t, r[2], to)
         return combine_op(t, v[0], a, b)
@@ -225,12 +265,12 @@ def qtys(*keys, lists=()):
 # ---------------------------------------------------------------- the forms
 @form("convert", "in_unit", lambda g: {**g, "q": _amount(g["q"]) if isinstance(g["q"], str) else g["q"]})
 def _convert(t):
-    return ans(t, [down(t, t.g("q"), t.givens["unit"], t.givens["to"], t.g("unit"), t.g("to"))])
+    return ans(t, [down(t, t.g("q"), t.g("unit"), t.g("to"))])
 
 
 @form("convert_up", "in_unit")
 def _convert_up(t):
-    k = factor(t, t.givens["to"], t.givens["unit"], t.g("to"), t.g("unit"))
+    k = factor(t, t.g("to"), t.g("unit"))
     q = t.g("q")
     if q.value % k.value == 0:
         return ans(t, [quotient(t, q, k, "the smaller units")])
@@ -239,12 +279,12 @@ def _convert_up(t):
 
 @form("convert_compound", "in_unit", lambda g: {**g, "q": parse_q(g["q"])})
 def _convert_compound(t):
-    return ans(t, [value_in(t, t.g("q"), t.givens["to"])])
+    return ans(t, [value_in(t, t.g("q"), t.g("to"))])
 
 
 def common_unit(t, keys=(), lists=()):
     us = [u for k in keys for u in units_in(t.givens[k])] + [u for k in lists for x in t.givens[k] for u in units_in(x)]
-    return smallest(sorted(set(us), key=us.index))
+    return unit_ref(t, smallest(sorted(set(us), key=us.index)))
 
 
 @form("measure_compare", "measure_relation", qtys("a", "b"))
@@ -262,17 +302,17 @@ def _measure_times(t):
 
 @form("unit_ratio", "unit_ratio")
 def _unit_ratio(t):
-    return ans(t, [factor(t, t.givens["a"], t.givens["b"], t.g("a"), t.g("b"))])
+    return ans(t, [factor(t, t.g("a"), t.g("b"))])
 
 
 @form("measure_sum", "measure_total", qtys(lists=("xs",)))
 def _measure_sum(t):
-    u = t.givens["unit"]
+    u = t.g("unit")
     return ans(t, [add_amounts(t, [value_in(t, t.g("xs")[i], u) for i in range(len(t.givens["xs"]))])])
 
 
 def _in_common(t, key):
-    u = t.givens.get("unit") or common_unit(t, lists=(key,))
+    u = t.g("unit") if t.givens.get("unit") else common_unit(t, lists=(key,))
     return [value_in(t, t.g(key)[i], u) for i in range(len(t.givens[key]))]
 
 
@@ -297,8 +337,7 @@ def _measure_greatest(t):
 
 @form("how_many_fit", "fit_count", qtys("A", "s"))
 def _how_many_fit(t):
-    us = units_in(t.givens["A"]) + units_in(t.givens["s"])
-    u = smallest(us) if us else None
+    u = common_unit(t, ("A", "s")) if units_in(t.givens["A"]) + units_in(t.givens["s"]) else None
     a = value_in(t, t.g("A"), u)
     s = value_in(t, t.g("s"), u)
     if a.value % s.value:

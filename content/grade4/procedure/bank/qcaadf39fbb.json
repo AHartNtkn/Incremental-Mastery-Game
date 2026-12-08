@@ -1,0 +1,101 @@
+{
+ "id": "qcaadf39fbb",
+ "family": "blocks_for(cube,n)",
+ "givens": {
+  "n": 15710,
+  "cube": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:n",
+      "given:cube"
+     ],
+     "result": 1571,
+     "reason": "15,710 ÷ 10: each digit moves one place down, 1,571",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s1",
+      "place:1000"
+     ],
+     "result": [
+      1,
+      571
+     ],
+     "reason": "1,571 small cubes: 1 big cubes and 571 more"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      1,
+      7,
+      5,
+      1
+     ],
+     "reason": "write the small cubes, 1,571, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#2",
+      "step:s3#1",
+      "step:s3#0"
+     ],
+     "result": [
+      1,
+      5,
+      7,
+      1
+     ],
+     "reason": "big cubes, flats, rods, small cubes",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:cube"
+     ],
+     "values": [
+      15710,
+      10
+     ],
+     "out": [
+      1571
+     ]
+    }
+   ]
+  }
+ ]
+}

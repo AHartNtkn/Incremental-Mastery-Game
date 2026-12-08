@@ -1,0 +1,46 @@
+{
+ "id": "qc9d32645c8",
+ "family": "decimal_to_fraction(x)",
+ "givens": {
+  "x": "1.6"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      16,
+      10
+     ],
+     "reason": "1.6: 16 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      16,
+      10
+     ],
+     "reason": "16 parts of size 1/10 is 16/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,645 @@
+{
+ "id": "q4fb55fbb97",
+ "family": "shapes_of_kind(of,shapes)#3",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       18
+      ],
+      [
+       38,
+       36
+      ],
+      [
+       76,
+       18
+      ],
+      [
+       38,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       22,
+       36
+      ],
+      [
+       83,
+       36
+      ],
+      [
+       61,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0,
+       36
+      ],
+      [
+       39,
+       36
+      ],
+      [
+       39,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       36
+      ],
+      [
+       35,
+       36
+      ],
+      [
+       69,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       0,
+       36
+      ],
+      [
+       58,
+       36
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": "rectangle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s34",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.is_rectangle",
+     "inputs": [
+      "step:s1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "is it a rectangle?",
+     "aux": [
+      {
+       "op": "geo.is_rectangle"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "geo.is_rectangle",
+     "inputs": [
+      "step:s7",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "is it a rectangle?",
+     "aux": [
+      {
+       "op": "geo.is_rectangle"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:3"
+     ],
+     "result": true,
+     "reason": "corner 4 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s14",
+      "step:s15",
+      "step:s16",
+      "step:s17"
+     ],
+     "result": 4,
+     "reason": "4 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "geo.is_rectangle",
+     "inputs": [
+      "step:s13",
+      "step:s18"
+     ],
+     "result": true,
+     "reason": "is it a rectangle?",
+     "aux": [
+      {
+       "op": "geo.is_rectangle"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:3"
+     ],
+     "result": true,
+     "reason": "corner 4 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s21",
+      "step:s24"
+     ],
+     "result": 2,
+     "reason": "2 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "geo.is_rectangle",
+     "inputs": [
+      "step:s20",
+      "step:s25"
+     ],
+     "result": false,
+     "reason": "is it a rectangle?",
+     "aux": [
+      {
+       "op": "geo.is_rectangle"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#4#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:3"
+     ],
+     "result": true,
+     "reason": "corner 4 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s28",
+      "step:s29",
+      "step:s30",
+      "step:s31"
+     ],
+     "result": 4,
+     "reason": "4 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "geo.is_rectangle",
+     "inputs": [
+      "step:s27",
+      "step:s32"
+     ],
+     "result": true,
+     "reason": "is it a rectangle?",
+     "aux": [
+      {
+       "op": "geo.is_rectangle"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#2#0",
+      "given:shapes#4#0"
+     ],
+     "result": [
+      "C",
+      "E"
+     ],
+     "reason": "the shapes of that kind",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

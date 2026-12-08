@@ -1,0 +1,729 @@
+{
+ "id": "qf834a85906",
+ "family": "times_as_many_find_small(b,k)#2",
+ "givens": {
+  "b": [
+   "+",
+   [
+    "qty",
+    22,
+    "yd"
+   ],
+   [
+    "qty",
+    2,
+    "ft"
+   ]
+  ],
+  "k": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:b#1#2",
+      "given:b#2#2"
+     ],
+     "result": 3,
+     "reason": "1 yd is 3 ft",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b#1#1"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "write the number of larger units, 22, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:b#1#1",
+         "step:s1"
+        ],
+        "out": "step:s6",
+        "span": 5
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "the tens digit of the number of larger units times the ones digit of the smaller units in one: 2 × 3 = 6",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 60,
+     "reason": "2 tens × 3 = 6 tens, which is 60",
+     "in": [
+      0,
+      1
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "the ones digit of the number of larger units times the ones digit of the smaller units in one: 2 × 3 = 6",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 66,
+     "reason": "add the first of the partial products and the second of the partial products: 60 + 6",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "given:b#2#1"
+     ],
+     "result": 68,
+     "reason": "add the first of the numbers and the second of the numbers: 66 + 2",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "68 is 4 times as many as the unknown: divide",
+     "aux": [
+      {
+       "op": "mcmp.find_smaller"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      8,
+      6
+     ],
+     "reason": "write the larger amount, 68, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:k"
+        ],
+        "out": "step:s19",
+        "span": 11
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used",
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:k"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "take the tens used from the tens there are: 6 − 4",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s9#1",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s9#0"
+     ],
+     "result": 28,
+     "reason": "2 tens left and 8 ones make 28 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s14",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "28 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s14",
+      "given:k"
+     ],
+     "result": 7,
+     "reason": "how many 4s fit in 28 ones? 7, so 7 in the ones of the quotient",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s17",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s16",
+      "given:k"
+     ],
+     "result": 28,
+     "reason": "7 × 4 = 28 ones used",
+     "in": [
+      8,
+      9,
+      12
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "given:k"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s14",
+      "step:s17"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 28 − 28: nothing is left",
+     "in": [
+      8,
+      9,
+      13
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s17"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s16"
+     ],
+     "result": 17,
+     "reason": "read the quotient: the groups from each place off the chart: 17",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:b#1#1",
+      "step:s1"
+     ],
+     "values": [
+      22,
+      3
+     ],
+     "out": [
+      66
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:b#1#1",
+      "step:s1"
+     ],
+     "values": [
+      22,
+      3
+     ],
+     "out": [
+      66
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      66
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      66
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "given:b#2#1"
+     ],
+     "values": [
+      66,
+      2
+     ],
+     "out": [
+      68
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s6",
+      "given:b#2#1"
+     ],
+     "values": [
+      66,
+      2
+     ],
+     "out": [
+      68
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "given:k"
+     ],
+     "values": [
+      68,
+      4
+     ],
+     "out": [
+      17
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": 8,
+     "params": [
+      "step:s7",
+      "given:k"
+     ],
+     "values": [
+      68,
+      4
+     ],
+     "out": [
+      17,
+      0
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s11",
+      "given:k"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 9,
+     "params": [
+      "step:s9#1",
+      "step:s12"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s16",
+      "given:k"
+     ],
+     "values": [
+      7,
+      4
+     ],
+     "out": [
+      28
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "sub_any",
+     "parent": 9,
+     "params": [
+      "step:s14",
+      "step:s17"
+     ],
+     "values": [
+      28,
+      28
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

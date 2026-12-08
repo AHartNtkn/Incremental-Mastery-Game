@@ -1,0 +1,173 @@
+{
+ "id": "qbdcd4fdd09",
+ "family": "angles_of_kind_among(angles,figure,kind)#2",
+ "givens": {
+  "figure": {
+   "points": {
+    "A": [
+     0,
+     88
+    ],
+    "B": [
+     122,
+     105
+    ],
+    "C": [
+     190,
+     0
+    ],
+    "D": [
+     100,
+     0
+    ],
+    "E": [
+     110,
+     33
+    ],
+    "F": [
+     56,
+     21
+    ],
+    "G": [
+     67,
+     0
+    ],
+    "H": [
+     0,
+     0
+    ]
+   },
+   "polygon_names": "ABCDEFGH"
+  },
+  "angles": [
+   "BAH",
+   "ABC",
+   "BCD",
+   "AHG"
+  ],
+  "kind": "right"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:figure",
+      "given:angles#0"
+     ],
+     "result": "obtuse",
+     "reason": "angle BAH against a square corner"
+    },
+    {
+     "id": "s2",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is obtuse",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:figure",
+      "given:angles#1"
+     ],
+     "result": "obtuse",
+     "reason": "angle ABC against a square corner"
+    },
+    {
+     "id": "s4",
+     "rule": "test.same",
+     "inputs": [
+      "step:s3",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is obtuse",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:figure",
+      "given:angles#2"
+     ],
+     "result": "acute",
+     "reason": "angle BCD against a square corner"
+    },
+    {
+     "id": "s6",
+     "rule": "test.same",
+     "inputs": [
+      "step:s5",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is acute",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:figure",
+      "given:angles#3"
+     ],
+     "result": "right",
+     "reason": "angle AHG against a square corner"
+    },
+    {
+     "id": "s8",
+     "rule": "test.same",
+     "inputs": [
+      "step:s7",
+      "given:kind"
+     ],
+     "result": true,
+     "reason": "it is right",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "given:angles#3"
+     ],
+     "result": "AHG",
+     "reason": "the angles of that kind",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

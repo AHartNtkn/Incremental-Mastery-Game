@@ -1,0 +1,4184 @@
+{
+ "id": "qd67ff3b5de",
+ "family": "start_gain_loss(gain,loss,start)#3",
+ "givens": {
+  "start": 44,
+  "gain": [
+   4,
+   1,
+   2
+  ],
+  "loss": [
+   1,
+   3,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.digit_on",
+     "inputs": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "result": 48,
+     "reason": "add the first of the wholes and the second of the wholes: 44 + 4",
+     "in": [
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "result": "keep the fraction",
+     "reason": "1 part is less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "1 part of size 1/2 is 1/2",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": [
+      48,
+      1,
+      2
+     ],
+     "reason": "48 and 1/2: 48 1/2",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "given:loss#2",
+      "step:s4#2"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:loss#2",
+         "step:s4#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5",
+      "step:s4#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s6",
+      "given:loss#1"
+     ],
+     "result": "trade a whole",
+     "reason": "2 parts are fewer than 3: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 47,
+     "reason": "one whole fewer: 48 − 1",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:loss#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "add one whole's parts and the parts: 4 + 2",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s9#0"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s10",
+      "given:loss#1"
+     ],
+     "result": 3,
+     "reason": "take the parts taken away from the parts: 6 − 3",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:loss#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      7,
+      4
+     ],
+     "reason": "write the wholes, 47, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:loss#0"
+        ],
+        "out": "step:s17",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:loss#0"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write the wholes taken away, 1, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12#0",
+      "step:s13#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s13#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 7 − 1",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12#0",
+         "step:s13#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 4,
+     "reason": "nothing else in the tens: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": 46,
+     "reason": "read the difference off the chart: 46",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s11",
+      "given:loss#2"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "3 parts of size 1/4 are 3/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": [
+      46,
+      3,
+      4
+     ],
+     "reason": "46 and 3/4: 46 3/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:gain#1"
+     ],
+     "values": [
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "values": [
+      44,
+      4
+     ],
+     "out": [
+      48
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "values": [
+      44,
+      4
+     ],
+     "out": [
+      48
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      1
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:loss#2",
+      "step:s5#2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s6"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s11#0"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:loss#1"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:loss#0"
+     ],
+     "values": [
+      47,
+      1
+     ],
+     "out": [
+      46
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "column_sub",
+     "parent": 8,
+     "params": [
+      "step:s10",
+      "given:loss#0"
+     ],
+     "values": [
+      47,
+      1
+     ],
+     "out": [
+      46
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 9,
+     "params": [
+      "step:s14#0",
+      "step:s15#0"
+     ],
+     "values": [
+      7,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s42",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:gain#2"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "a whole is 2/2",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "write the wholes, 44, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "step:s1#0"
+        ],
+        "out": "step:s6",
+        "span": 5
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "the tens digit of the wholes times the ones digit of the parts in one whole: 4 × 2 = 8",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 80,
+     "reason": "4 tens × 2 = 8 tens, which is 80",
+     "in": [
+      0,
+      1
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "the ones digit of the wholes times the ones digit of the parts in one whole: 4 × 2 = 8",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 88,
+     "reason": "add the first of the partial products and the second of the partial products: 80 + 8",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:gain#0",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "multiply the wholes by the parts in one whole: 4 × 2",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:gain#0",
+         "step:s1#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "given:gain#1"
+     ],
+     "result": 9,
+     "reason": "add the parts in the wholes and the extra parts: 8 + 1",
+     "in": [
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:gain#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": 97,
+     "reason": "add the first of the parts and the second of the parts: 88 + 9",
+     "in": [
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s9",
+      "given:gain#2"
+     ],
+     "result": "make a whole",
+     "reason": "97 parts are at least 2: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      11
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      7,
+      9
+     ],
+     "reason": "write the parts, 97, in the place-value chart, one digit per place",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s11#1",
+      "given:gain#2"
+     ],
+     "result": "divide",
+     "reason": "9 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s11#1",
+      "given:gain#2"
+     ],
+     "result": 4,
+     "reason": "how many 2s fit in 9 tens? 4, so 4 in the tens of the quotient",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13",
+      "given:gain#2"
+     ],
+     "result": 8,
+     "reason": "4 × 2 = 8 tens used",
+     "in": [
+      11,
+      12,
+      13
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:gain#2"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s14"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 9 − 8",
+     "in": [
+      11,
+      12,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s14"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s11#0"
+     ],
+     "result": 17,
+     "reason": "1 ten left and 7 ones make 17 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s16",
+      "given:gain#2"
+     ],
+     "result": "divide",
+     "reason": "17 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s16",
+      "given:gain#2"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 17 ones? 8, so 8 in the ones of the quotient",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s18",
+      "given:gain#2"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used",
+     "in": [
+      11,
+      12,
+      15
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:gain#2"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the ones used, 16, in the place-value chart, one digit per place",
+     "in": [
+      11,
+      12,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "step:s19"
+        ],
+        "out": "step:s22",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11#0",
+      "step:s20#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      11,
+      12,
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s20#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 7 − 6",
+     "after": [
+      "step:s21"
+     ],
+     "in": [
+      11,
+      12,
+      16,
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "step:s20#0"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15",
+      "step:s20#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      11,
+      12,
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s15",
+      "step:s20#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s23"
+     ],
+     "in": [
+      11,
+      12,
+      16,
+      17,
+      19
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s20#1"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s18"
+     ],
+     "result": 48,
+     "reason": "read the quotient: the groups from each place off the chart: 48",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s22",
+      "given:gain#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "1 part of size 1/2 is 1/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s27",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s25",
+      "step:s26"
+     ],
+     "result": [
+      48,
+      1,
+      2
+     ],
+     "reason": "48 and 1/2: 48 1/2",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "div.fact",
+     "inputs": [
+      "given:loss#2",
+      "step:s27#2"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "in": [
+      20
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:loss#2",
+         "step:s27#2"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s29",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s28",
+      "step:s27#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      21
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s27#1",
+         "step:s28"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s30",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s29",
+      "given:loss#1"
+     ],
+     "result": "trade a whole",
+     "reason": "2 parts are fewer than 3: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s27#0"
+     ],
+     "result": 47,
+     "reason": "one whole fewer: 48 − 1",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:loss#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s33",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s32#0",
+      "step:s29"
+     ],
+     "result": 6,
+     "reason": "add one whole's parts and the parts: 4 + 2",
+     "in": [
+      22
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s29",
+         "step:s32#0"
+        ],
+        "out": "step:s33",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s33",
+      "given:loss#1"
+     ],
+     "result": 3,
+     "reason": "take the parts taken away from the parts: 6 − 3",
+     "in": [
+      23
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s33",
+         "given:loss#1"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": [
+      7,
+      4
+     ],
+     "reason": "write the wholes, 47, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "given:loss#0"
+        ],
+        "out": "step:s40",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "given:loss#0"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write the wholes taken away, 1, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s35#0",
+      "step:s36#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s35#0",
+      "step:s36#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 7 − 1",
+     "after": [
+      "step:s37"
+     ],
+     "in": [
+      24,
+      25,
+      26
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s35#0",
+         "step:s36#0"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "copy",
+     "inputs": [
+      "step:s35#1"
+     ],
+     "result": 4,
+     "reason": "nothing else in the tens: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s39",
+      "step:s38"
+     ],
+     "result": 46,
+     "reason": "read the difference off the chart: 46",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34",
+      "given:loss#2"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "3 parts of size 1/4 are 3/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s42",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s40",
+      "step:s41"
+     ],
+     "result": [
+      46,
+      3,
+      4
+     ],
+     "reason": "46 and 3/4: 46 3/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:start",
+      "step:s2#0"
+     ],
+     "values": [
+      44,
+      2
+     ],
+     "out": [
+      88
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:start",
+      "step:s2#0"
+     ],
+     "values": [
+      44,
+      2
+     ],
+     "out": [
+      88
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "step:s2#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      80,
+      8
+     ],
+     "out": [
+      88
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      80,
+      8
+     ],
+     "out": [
+      88
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:gain#0",
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "values": [
+      4,
+      1,
+      2
+     ],
+     "out": [
+      9
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:gain#0",
+      "step:s2#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s8",
+      "given:gain#1"
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s9"
+     ],
+     "values": [
+      88,
+      9
+     ],
+     "out": [
+      97
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "add_any",
+     "parent": 9,
+     "params": [
+      "step:s7",
+      "step:s9"
+     ],
+     "values": [
+      88,
+      9
+     ],
+     "out": [
+      97
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:gain#2"
+     ],
+     "values": [
+      97,
+      2
+     ],
+     "out": [
+      48,
+      1
+     ]
+    },
+    {
+     "id": 12,
+     "name": "divide",
+     "parent": 11,
+     "params": [
+      "step:s10",
+      "given:gain#2"
+     ],
+     "values": [
+      97,
+      2
+     ],
+     "out": [
+      48,
+      1
+     ]
+    },
+    {
+     "id": 13,
+     "name": "fact_or_one",
+     "parent": 12,
+     "params": [
+      "step:s14",
+      "given:gain#2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "sub_any",
+     "parent": 12,
+     "params": [
+      "step:s12#1",
+      "step:s15"
+     ],
+     "values": [
+      9,
+      8
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
+     "name": "fact_or_one",
+     "parent": 12,
+     "params": [
+      "step:s19",
+      "given:gain#2"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 16,
+     "name": "sub_any",
+     "parent": 12,
+     "params": [
+      "step:s17",
+      "step:s20"
+     ],
+     "values": [
+      17,
+      16
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 17,
+     "name": "column_sub",
+     "parent": 16,
+     "params": [
+      "step:s17",
+      "step:s20"
+     ],
+     "values": [
+      17,
+      16
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s12#0",
+      "step:s21#0"
+     ],
+     "values": [
+      7,
+      6
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s16",
+      "step:s21#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 20,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:loss#2",
+      "step:s28#2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 21,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s28#1",
+      "step:s29"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 22,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s30",
+      "step:s34#0"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 23,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s35",
+      "given:loss#1"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 24,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s33",
+      "given:loss#0"
+     ],
+     "values": [
+      47,
+      1
+     ],
+     "out": [
+      46
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 25,
+     "name": "column_sub",
+     "parent": 24,
+     "params": [
+      "step:s33",
+      "given:loss#0"
+     ],
+     "values": [
+      47,
+      1
+     ],
+     "out": [
+      46
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 26,
+     "name": "sub_digits",
+     "parent": 25,
+     "params": [
+      "step:s37#0",
+      "step:s38#0"
+     ],
+     "values": [
+      7,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts (2)",
+   "answer": "step:s57",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.digit_on",
+     "inputs": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "result": 48,
+     "reason": "add the first of the wholes and the second of the wholes: 44 + 4",
+     "in": [
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "result": "keep the fraction",
+     "reason": "1 part is less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "1 part of size 1/2 is 1/2",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": [
+      48,
+      1,
+      2
+     ],
+     "reason": "48 and 1/2: 48 1/2",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "given:loss#2",
+      "step:s4#2"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:loss#2",
+         "step:s4#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5",
+      "step:s4#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:loss#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      6
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the wholes, 48, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s7#0"
+        ],
+        "out": "step:s18",
+        "span": 11
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s7#0"
+     ],
+     "result": 16,
+     "reason": "the tens digit of the wholes times the ones digit of the parts in one whole: 4 × 4 = 16",
+     "in": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#1",
+         "step:s7#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9",
+      "place:1"
+     ],
+     "result": 160,
+     "reason": "4 tens × 4 = 16 tens, which is 160",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s7#0"
+     ],
+     "result": 32,
+     "reason": "the ones digit of the wholes times the ones digit of the parts in one whole: 8 × 4 = 32",
+     "in": [
+      6,
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#0",
+         "step:s7#0"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the first of the partial products, 160, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write the second of the partial products, 32, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13#0",
+      "step:s12#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s13#1"
+     ],
+     "result": 9,
+     "reason": "add the tens digits: 6 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 192,
+     "reason": "read the sum off the chart: 192",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write the extra parts, 2, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s6"
+        ],
+        "out": "step:s24",
+        "span": 6
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14",
+      "step:s19#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "copy",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 9,
+     "reason": "nothing else in the tens: bring the 9 down",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s22",
+      "step:s20"
+     ],
+     "result": 194,
+     "reason": "read the sum off the chart: 194",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      14,
+      15
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "given:loss#1"
+     ],
+     "result": 7,
+     "reason": "add the parts in the wholes and the extra parts: 4 + 3",
+     "in": [
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7#0",
+         "given:loss#1"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write the parts taken away, 7, in the place-value chart, one digit per place",
+     "in": [
+      18,
+      19
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s25"
+        ],
+        "out": "step:s34",
+        "span": 9
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s20",
+      "step:s26#0"
+     ],
+     "result": "regroup",
+     "reason": "4 is less than 7, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 8,
+     "reason": "take one from the tens: 9 becomes 8",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the ones: 4 becomes 14",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s30",
+      "step:s26#0"
+     ],
+     "result": 7,
+     "reason": "subtract the ones digits: 14 − 7",
+     "in": [
+      18,
+      19,
+      20
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s30",
+         "step:s26#0"
+        ],
+        "out": "step:s31",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "copy",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 8,
+     "reason": "nothing else in the tens: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "copy",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s33",
+      "step:s32",
+      "step:s31"
+     ],
+     "result": 187,
+     "reason": "read the difference off the chart: 187",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s34",
+      "given:loss#2"
+     ],
+     "result": "make a whole",
+     "reason": "187 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      21
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s33",
+      "given:loss#2"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 4: no group of 4 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s33",
+      "step:s32"
+     ],
+     "result": 18,
+     "reason": "1 hundred left and 8 tens make 18 tens",
+     "after": [
+      "step:s36"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s37",
+      "given:loss#2"
+     ],
+     "result": "divide",
+     "reason": "18 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s37",
+      "given:loss#2"
+     ],
+     "result": 4,
+     "reason": "how many 4s fit in 18 tens? 4, so 4 in the tens of the quotient",
+     "after": [
+      "step:s38"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s39",
+      "given:loss#2"
+     ],
+     "result": 16,
+     "reason": "4 × 4 = 16 tens used",
+     "in": [
+      21,
+      22,
+      23
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s39",
+         "given:loss#2"
+        ],
+        "out": "step:s40",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the tens used, 16, in the place-value chart, one digit per place",
+     "in": [
+      21,
+      22,
+      24,
+      25
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s37",
+         "step:s40"
+        ],
+        "out": "step:s43",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s32",
+      "step:s41#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 6, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      21,
+      22,
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s32",
+      "step:s41#0"
+     ],
+     "result": 2,
+     "reason": "subtract the tens digits: 8 − 6",
+     "after": [
+      "step:s42"
+     ],
+     "in": [
+      21,
+      22,
+      24,
+      25,
+      26
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s32",
+         "step:s41#0"
+        ],
+        "out": "step:s43",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s33",
+      "step:s41#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      21,
+      22,
+      24,
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s33",
+      "step:s41#1"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s44"
+     ],
+     "in": [
+      21,
+      22,
+      24,
+      25,
+      27
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s33",
+         "step:s41#1"
+        ],
+        "out": "step:s45",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s43",
+      "step:s31"
+     ],
+     "result": 27,
+     "reason": "2 tens left and 7 ones make 27 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s46",
+      "given:loss#2"
+     ],
+     "result": "divide",
+     "reason": "27 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s46",
+      "given:loss#2"
+     ],
+     "result": 6,
+     "reason": "how many 4s fit in 27 ones? 6, so 6 in the ones of the quotient",
+     "after": [
+      "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s48",
+      "given:loss#2"
+     ],
+     "result": 24,
+     "reason": "6 × 4 = 24 ones used",
+     "in": [
+      21,
+      22,
+      28
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s48",
+         "given:loss#2"
+        ],
+        "out": "step:s49",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s50",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the ones used, 24, in the place-value chart, one digit per place",
+     "in": [
+      21,
+      22,
+      29,
+      30
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s46",
+         "step:s49"
+        ],
+        "out": "step:s52",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s31",
+      "step:s50#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 4, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      21,
+      22,
+      29,
+      30
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s52",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s31",
+      "step:s50#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 7 − 4",
+     "after": [
+      "step:s51"
+     ],
+     "in": [
+      21,
+      22,
+      29,
+      30,
+      31
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "step:s50#0"
+        ],
+        "out": "step:s52",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s53",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s43",
+      "step:s50#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      21,
+      22,
+      29,
+      30
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s54",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s43",
+      "step:s50#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s53"
+     ],
+     "in": [
+      21,
+      22,
+      29,
+      30,
+      32
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s43",
+         "step:s50#1"
+        ],
+        "out": "step:s54",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s39",
+      "step:s48"
+     ],
+     "result": 46,
+     "reason": "read the quotient: the groups from each place off the chart: 46",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      21,
+      22
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s52",
+      "given:loss#2"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "3 parts of size 1/4 are 3/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s57",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s55",
+      "step:s56"
+     ],
+     "result": [
+      46,
+      3,
+      4
+     ],
+     "reason": "46 and 3/4: 46 3/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:gain#1"
+     ],
+     "values": [
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "values": [
+      44,
+      4
+     ],
+     "out": [
+      48
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:start",
+      "given:gain#0"
+     ],
+     "values": [
+      44,
+      4
+     ],
+     "out": [
+      48
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:gain#1",
+      "given:gain#2"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      1
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:loss#2",
+      "step:s5#2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s6"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "step:s5#0",
+      "step:s7",
+      "given:loss#2"
+     ],
+     "values": [
+      48,
+      2,
+      4
+     ],
+     "out": [
+      194
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "step:s5#0",
+      "step:s9#0"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      192
+     ]
+    },
+    {
+     "id": 8,
+     "name": "partial_products",
+     "parent": 7,
+     "params": [
+      "step:s5#0",
+      "step:s9#0"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      192
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s10#1",
+      "step:s9#0"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s10#0",
+      "step:s9#0"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      32
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "add_many",
+     "parent": 8,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      160,
+      32
+     ],
+     "out": [
+      192
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": 11,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      160,
+      32
+     ],
+     "out": [
+      192
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      160,
+      32
+     ],
+     "out": [
+      192
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 14,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s20",
+      "step:s7"
+     ],
+     "values": [
+      192,
+      2
+     ],
+     "out": [
+      194
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
+     "name": "column_add_many",
+     "parent": 14,
+     "params": [
+      "step:s20",
+      "step:s7"
+     ],
+     "values": [
+      192,
+      2
+     ],
+     "out": [
+      194
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 16,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:loss#0",
+      "given:loss#1",
+      "given:loss#2"
+     ],
+     "values": [
+      1,
+      3,
+      4
+     ],
+     "out": [
+      7
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 17,
+     "name": "add_any",
+     "parent": 16,
+     "params": [
+      "step:s9#0",
+      "given:loss#1"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s26",
+      "step:s27"
+     ],
+     "values": [
+      194,
+      7
+     ],
+     "out": [
+      187
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "column_sub",
+     "parent": 18,
+     "params": [
+      "step:s26",
+      "step:s27"
+     ],
+     "values": [
+      194,
+      7
+     ],
+     "out": [
+      187
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 20,
+     "name": "sub_digits",
+     "parent": 19,
+     "params": [
+      "step:s32",
+      "step:s28#0"
+     ],
+     "values": [
+      14,
+      7
+     ],
+     "out": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 21,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s36",
+      "given:loss#2"
+     ],
+     "values": [
+      187,
+      4
+     ],
+     "out": [
+      46,
+      3
+     ]
+    },
+    {
+     "id": 22,
+     "name": "divide",
+     "parent": 21,
+     "params": [
+      "step:s36",
+      "given:loss#2"
+     ],
+     "values": [
+      187,
+      4
+     ],
+     "out": [
+      46,
+      3
+     ]
+    },
+    {
+     "id": 23,
+     "name": "fact_or_one",
+     "parent": 22,
+     "params": [
+      "step:s41",
+      "given:loss#2"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 24,
+     "name": "sub_any",
+     "parent": 22,
+     "params": [
+      "step:s39",
+      "step:s42"
+     ],
+     "values": [
+      18,
+      16
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 25,
+     "name": "column_sub",
+     "parent": 24,
+     "params": [
+      "step:s39",
+      "step:s42"
+     ],
+     "values": [
+      18,
+      16
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 26,
+     "name": "sub_digits",
+     "parent": 25,
+     "params": [
+      "step:s34",
+      "step:s43#0"
+     ],
+     "values": [
+      8,
+      6
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 27,
+     "name": "sub_digits",
+     "parent": 25,
+     "params": [
+      "step:s35",
+      "step:s43#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 28,
+     "name": "fact_or_one",
+     "parent": 22,
+     "params": [
+      "step:s50",
+      "given:loss#2"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 29,
+     "name": "sub_any",
+     "parent": 22,
+     "params": [
+      "step:s48",
+      "step:s51"
+     ],
+     "values": [
+      27,
+      24
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 30,
+     "name": "column_sub",
+     "parent": 29,
+     "params": [
+      "step:s48",
+      "step:s51"
+     ],
+     "values": [
+      27,
+      24
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 31,
+     "name": "sub_digits",
+     "parent": 30,
+     "params": [
+      "step:s33",
+      "step:s52#0"
+     ],
+     "values": [
+      7,
+      4
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 32,
+     "name": "sub_digits",
+     "parent": 30,
+     "params": [
+      "step:s45",
+      "step:s52#1"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

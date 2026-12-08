@@ -1,0 +1,76 @@
+{
+ "id": "qad302b128d",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 10,
+  "unit": "km",
+  "to": "m"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1",
+      "given:q"
+     ],
+     "result": 10000,
+     "reason": "1,000 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      10,
+      1000
+     ],
+     "out": [
+      10000
+     ]
+    }
+   ]
+  }
+ ]
+}

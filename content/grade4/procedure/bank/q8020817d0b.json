@@ -1,0 +1,550 @@
+{
+ "id": "q8020817d0b",
+ "family": "time_before(d,t)",
+ "givens": {
+  "t": "5:30",
+  "d": [
+   [
+    45,
+    "min"
+   ]
+  ],
+  "period": null
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "clock.read",
+     "inputs": [
+      "given:t"
+     ],
+     "result": [
+      5,
+      30
+     ],
+     "reason": "read the time",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "place:60"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write an hour's minutes, 60, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "place:60"
+        ],
+        "out": "step:s7",
+        "span": 6
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the minutes, 30, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 9,
+     "reason": "add the tens digits: 6 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 90,
+     "reason": "read the sum off the chart: 90",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "one hour fewer",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:d#0#0"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write the minutes taken away, 45, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:d#0#0"
+        ],
+        "out": "step:s17",
+        "span": 9
+       }
+      },
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4",
+      "step:s9#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 8,
+     "reason": "take one from the tens: 9 becomes 8",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s13",
+      "step:s9#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 10 − 5",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s9#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12",
+      "step:s9#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 4, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s9#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens digits: 8 − 4",
+     "after": [
+      "step:s15"
+     ],
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s9#1"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s14"
+     ],
+     "result": 45,
+     "reason": "read the difference off the chart: 45",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "clock.write",
+     "inputs": [
+      "step:s8",
+      "step:s17"
+     ],
+     "result": "4:45",
+     "reason": "the time",
+     "aux": [
+      {
+       "op": "clock.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1#1",
+      "place:60"
+     ],
+     "values": [
+      30,
+      60
+     ],
+     "out": [
+      90
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "place:60",
+      "step:s1#1"
+     ],
+     "values": [
+      60,
+      30
+     ],
+     "out": [
+      90
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "given:d#0#0"
+     ],
+     "values": [
+      90,
+      45
+     ],
+     "out": [
+      45
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "step:s7",
+      "given:d#0#0"
+     ],
+     "values": [
+      90,
+      45
+     ],
+     "out": [
+      45
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s13",
+      "step:s9#0"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s12",
+      "step:s9#1"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

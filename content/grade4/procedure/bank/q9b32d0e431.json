@@ -1,0 +1,46 @@
+{
+ "id": "q9b32d0e431",
+ "family": "decimal_to_fraction(x)",
+ "givens": {
+  "x": "0.78"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      78,
+      100
+     ],
+     "reason": "0.78: 78 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      78,
+      100
+     ],
+     "reason": "78 parts of size 1/100 is 78/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "id": "qce82ea7c17",
+ "family": "shapes_with_attributes(of,shapes)#8",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       18,
+       58
+      ],
+      [
+       113,
+       58
+      ],
+      [
+       93,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0,
+       79
+      ],
+      [
+       79,
+       79
+      ],
+      [
+       79,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       41,
+       154
+      ],
+      [
+       82,
+       114
+      ],
+      [
+       82,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       114
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       44,
+       177
+      ],
+      [
+       87,
+       122
+      ],
+      [
+       44,
+       0
+      ],
+      [
+       0,
+       122
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "sides",
+    4
+   ],
+   [
+    "perpendicular_pairs",
+    [
+     ">=",
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s1",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "4 sides: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.perpendicular_pairs",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 0,
+     "reason": "the pairs of sides that meet in a square corner",
+     "aux": [
+      {
+       "op": "geo.perpendicular_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s3",
+      "given:of#1#1"
+     ],
+     "result": false,
+     "reason": "0 perpendicular pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s5",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "4 sides: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.perpendicular_pairs",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 4,
+     "reason": "the pairs of sides that meet in a square corner",
+     "aux": [
+      {
+       "op": "geo.perpendicular_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s7",
+      "given:of#1#1"
+     ],
+     "result": true,
+     "reason": "4 perpendicular pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 5,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s9",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "5 sides: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s11",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "4 sides: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "geo.perpendicular_pairs",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 0,
+     "reason": "the pairs of sides that meet in a square corner",
+     "aux": [
+      {
+       "op": "geo.perpendicular_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s13",
+      "given:of#1#1"
+     ],
+     "result": false,
+     "reason": "0 perpendicular pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#1#0"
+     ],
+     "result": "B",
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

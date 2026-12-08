@@ -1,0 +1,153 @@
+{
+ "id": "qfcc94d8b8c",
+ "family": "polygon_perimeter_sides(sides,unit)#3",
+ "givens": {
+  "sides": [
+   [
+    1,
+    5
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "unit": "miles"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:sides#0#1",
+      "given:sides#0#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:sides#0#0",
+      "given:sides#1#0"
+     ],
+     "result": 5,
+     "reason": "add the next of the parts: 1 + 4",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:sides#2#0"
+     ],
+     "result": 6,
+     "reason": "add the next of the parts: 5 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:sides#3#0"
+     ],
+     "result": 10,
+     "reason": "add the next of the parts: 6 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "given:sides#0#1"
+     ],
+     "result": [
+      10,
+      5
+     ],
+     "reason": "10 parts of size 1/5 is 10/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:sides#0#0",
+      "given:sides#1#0",
+      "given:sides#2#0",
+      "given:sides#3#0"
+     ],
+     "values": [
+      1,
+      4,
+      1,
+      4
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

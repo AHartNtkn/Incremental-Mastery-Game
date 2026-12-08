@@ -1,0 +1,102 @@
+{
+ "id": "q1667d51512",
+ "family": "times_model_read(model)",
+ "givens": {
+  "model": [
+   {
+    "groups": 5
+   },
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.groups",
+     "inputs": [
+      "given:model#0"
+     ],
+     "result": 5,
+     "reason": "count the equal groups",
+     "aux": [
+      {
+       "op": "cnt.groups"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:model#1#0"
+     ],
+     "result": 5,
+     "reason": "5 × 1 is 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:model#1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:model#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "5 parts of size 1/2 is 5/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:model#1#0"
+     ],
+     "values": [
+      5,
+      1
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

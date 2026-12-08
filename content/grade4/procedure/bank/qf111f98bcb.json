@@ -1,0 +1,169 @@
+{
+ "id": "qf111f98bcb",
+ "family": "first_differing_place(a,b)",
+ "givens": {
+  "a": "14.56",
+  "b": "14.58"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      1456,
+      100
+     ],
+     "reason": "14.56: 1456 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      1458,
+      100
+     ],
+     "reason": "14.58: 1458 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      6,
+      5,
+      4,
+      1
+     ],
+     "reason": "write the first number's hundredths, 1,456, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      8,
+      5,
+      4,
+      1
+     ],
+     "reason": "write the second number's hundredths, 1,458, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#3",
+      "step:s4#3"
+     ],
+     "result": "=",
+     "reason": "place 3: 1 and 1",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#2",
+      "step:s4#2"
+     ],
+     "result": "=",
+     "reason": "place 2: 4 and 4",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": "=",
+     "reason": "place 1: 5 and 5",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "<",
+     "reason": "place 0: 6 and 8",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.place_name",
+     "inputs": [
+      "place:0",
+      "step:s1#1"
+     ],
+     "result": "hundredths",
+     "reason": "the place where they first differ",
+     "aux": [
+      {
+       "op": "pv.place_name"
+      }
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

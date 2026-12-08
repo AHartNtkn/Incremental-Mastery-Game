@@ -1,0 +1,955 @@
+{
+ "id": "q16790c39ca",
+ "family": "count_by(k,start,step)",
+ "givens": {
+  "start": 5000,
+  "step": 1000,
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s34",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      5
+     ],
+     "reason": "write the last number, 5,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "given:step"
+        ],
+        "out": "step:s8",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:step"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the step, 1,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 6,
+     "reason": "add the thousands digits: 5 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 6000,
+     "reason": "read the sum off the chart: 6000",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s3",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:step"
+        ],
+        "out": "step:s14",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s5",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2#3"
+     ],
+     "result": 7,
+     "reason": "add the thousands digits: 6 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11",
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 7000,
+     "reason": "read the sum off the chart: 7000",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s9",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "given:step"
+        ],
+        "out": "step:s20",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s11",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s2#3"
+     ],
+     "result": 8,
+     "reason": "add the thousands digits: 7 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17",
+      "step:s16",
+      "step:s15"
+     ],
+     "result": 8000,
+     "reason": "read the sum off the chart: 8000",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s15",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "given:step"
+        ],
+        "out": "step:s26",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s16",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s17",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18",
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "add the thousands digits: 8 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s23",
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 9000,
+     "reason": "read the sum off the chart: 9000",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s21",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s26",
+         "given:step"
+        ],
+        "out": "step:s33",
+        "span": 7
+       }
+      },
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s22",
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s23",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s2#3"
+     ],
+     "result": 10,
+     "reason": "add the thousands digits: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "copy",
+     "inputs": [
+      "step:s31#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the ten-thousands",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s32",
+      "step:s31#0",
+      "step:s29",
+      "step:s28",
+      "step:s27"
+     ],
+     "result": 10000,
+     "reason": "read the sum off the chart: 10000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8",
+      "step:s14",
+      "step:s20",
+      "step:s26",
+      "step:s33"
+     ],
+     "result": [
+      6000,
+      7000,
+      8000,
+      9000,
+      10000
+     ],
+     "reason": "the next numbers",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:step"
+     ],
+     "values": [
+      5000,
+      1000
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:start",
+      "given:step"
+     ],
+     "values": [
+      5000,
+      1000
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "given:step"
+     ],
+     "values": [
+      6000,
+      1000
+     ],
+     "out": [
+      7000
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s8",
+      "given:step"
+     ],
+     "values": [
+      6000,
+      1000
+     ],
+     "out": [
+      7000
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s14",
+      "given:step"
+     ],
+     "values": [
+      7000,
+      1000
+     ],
+     "out": [
+      8000
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s14",
+      "given:step"
+     ],
+     "values": [
+      7000,
+      1000
+     ],
+     "out": [
+      8000
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s20",
+      "given:step"
+     ],
+     "values": [
+      8000,
+      1000
+     ],
+     "out": [
+      9000
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s20",
+      "given:step"
+     ],
+     "values": [
+      8000,
+      1000
+     ],
+     "out": [
+      9000
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s26",
+      "given:step"
+     ],
+     "values": [
+      9000,
+      1000
+     ],
+     "out": [
+      10000
+     ]
+    },
+    {
+     "id": 9,
+     "name": "column_add_many",
+     "parent": 8,
+     "params": [
+      "step:s26",
+      "given:step"
+     ],
+     "values": [
+      9000,
+      1000
+     ],
+     "out": [
+      10000
+     ]
+    }
+   ]
+  }
+ ]
+}

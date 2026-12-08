@@ -1,0 +1,320 @@
+{
+ "id": "qe920fbc924",
+ "family": "nl_names(line)#1",
+ "givens": {
+  "line": [
+   11,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     [
+      1,
+      4
+     ]
+    ]
+   ],
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 1,
+     "reason": "1 gaps from the mark labelled 0 to the one labelled 1/4",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:line#1#1#1#1"
+     ],
+     "result": [
+      1,
+      4
+     ],
+     "reason": "1/4 in 1 equal gaps: each is 1/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:line#2",
+      "step:s3#0"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:line#2",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "step:s3#1"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "3 parts of size 1/4 is 3/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "step:s5#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "pick a scale: 2",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the denominator by the scale: 4 × 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s6"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s9"
+     ],
+     "result": [
+      [
+       3,
+       4
+      ],
+      [
+       6,
+       8
+      ]
+     ],
+     "reason": "two names for the point",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s3#0"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5#0",
+      "step:s6"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5#1",
+      "step:s6"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

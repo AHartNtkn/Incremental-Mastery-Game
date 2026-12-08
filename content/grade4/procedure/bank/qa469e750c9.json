@@ -1,0 +1,737 @@
+{
+ "id": "qa469e750c9",
+ "family": "hour_turn(end,start)",
+ "givens": {
+  "start": "3:00",
+  "end": "7:00",
+  "turn": "circle",
+  "hour_hand": "hour_hand"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s21",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "clock.read",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      3,
+      0
+     ],
+     "reason": "read the start time",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "clock.read",
+     "inputs": [
+      "given:end"
+     ],
+     "result": [
+      7,
+      0
+     ],
+     "reason": "read the end time",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "take the earlier hour from the later hour: 7 − 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s5",
+     "rule": "clock.hours_in_turn",
+     "inputs": [
+      "given:hour_hand"
+     ],
+     "result": 12,
+     "reason": "the hour hand goes round once in 12 hours",
+     "aux": [
+      {
+       "op": "clock.hours_in_turn"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      6,
+      3
+     ],
+     "reason": "write a full turn, 360, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s5"
+        ],
+        "out": "step:s19",
+        "span": 14
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6#2",
+      "step:s5"
+     ],
+     "result": "zero in this place",
+     "reason": "3 hundreds is less than 12: no group of 12 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6#2",
+      "step:s6#1"
+     ],
+     "result": 36,
+     "reason": "3 hundreds left and 6 tens make 36 tens",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "step:s5"
+     ],
+     "result": "divide",
+     "reason": "36 tens is at least 12: make groups of 12",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "step:s8",
+      "step:s5"
+     ],
+     "result": 3,
+     "reason": "how many 12s fit in 36 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit_2"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the divisor, 12, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s5"
+        ],
+        "out": "step:s15",
+        "span": 5
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s10",
+      "step:s11#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s10"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s12",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s10"
+     ],
+     "result": 6,
+     "reason": "the ones digit of the divisor times the ones digit of the groups: 2 × 3 = 6",
+     "in": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "step:s10"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": 36,
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 6",
+     "in": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s8",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 36 − 36: nothing is left",
+     "in": [
+      1,
+      2,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s15"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s6#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "step:s17",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit_2"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s18"
+     ],
+     "result": 30,
+     "reason": "read the quotient: the groups from each place off the chart: 30",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s3"
+     ],
+     "result": 12,
+     "reason": "the tens digit of the degrees each hour times the ones digit of the hours: 3 × 4 = 12",
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s19"
+        ],
+        "out": "step:s21",
+        "span": 2
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s3"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s20",
+      "place:1"
+     ],
+     "result": 120,
+     "reason": "3 tens × 4 = 12 tens, which is 120",
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "values": [
+      7,
+      3
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      360,
+      12
+     ],
+     "out": [
+      30
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      360,
+      12
+     ],
+     "out": [
+      30,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "step:s5"
+     ],
+     "values": [
+      3,
+      12
+     ],
+     "out": [
+      36
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 4,
+     "name": "partial_products",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s10"
+     ],
+     "values": [
+      12,
+      3
+     ],
+     "out": [
+      36
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s11#1",
+      "step:s10"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s11#0",
+      "step:s10"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s14"
+     ],
+     "values": [
+      30,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 7,
+     "params": [
+      "step:s13",
+      "step:s14"
+     ],
+     "values": [
+      30,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s8",
+      "step:s15"
+     ],
+     "values": [
+      36,
+      36
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s19"
+     ],
+     "values": [
+      4,
+      30
+     ],
+     "out": [
+      120
+     ]
+    },
+    {
+     "id": 11,
+     "name": "partial_products",
+     "parent": 10,
+     "params": [
+      "step:s19",
+      "step:s3"
+     ],
+     "values": [
+      30,
+      4
+     ],
+     "out": [
+      120
+     ]
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s10",
+      "step:s3"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

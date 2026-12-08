@@ -1,0 +1,147 @@
+{
+ "id": "qfb5f8a13ea",
+ "family": "answer_check(claim,expr)",
+ "givens": {
+  "expr": [
+   "×",
+   9,
+   9999
+  ],
+  "claim": 99999
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:expr#1"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "write the first factor, 9, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:expr#2"
+     ],
+     "result": [
+      9,
+      9,
+      9,
+      9
+     ],
+     "reason": "write the second factor, 9,999, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:claim"
+     ],
+     "result": [
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "reason": "write the claimed result, 99,999, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 81,
+     "reason": "multiply the ones digit by the other ones digit: 9 × 9",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "the product ends in the ones digit of 81",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s3#0"
+     ],
+     "result": false,
+     "reason": "the product must end in 1; the claim ends in 9",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "values": [
+      9,
+      9
+     ],
+     "out": [
+      81
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

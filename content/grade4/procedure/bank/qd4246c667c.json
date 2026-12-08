@@ -1,0 +1,48 @@
+{
+ "id": "qd4246c667c",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 800,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:2"
+     ],
+     "result": 8,
+     "reason": "800 is 8 hundreds",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      800,
+      100
+     ],
+     "out": [
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

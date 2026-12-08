@@ -1,0 +1,236 @@
+{
+ "id": "q606fb5ac95",
+ "family": "shapes_of_kind(of,shapes)#3",
+ "givens": {
+  "shapes": [
+   [
+    "X",
+    {
+     "polygon": [
+      [
+       0,
+       58
+      ],
+      [
+       58,
+       58
+      ],
+      [
+       58,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "Y",
+    {
+     "polygon": [
+      [
+       0,
+       58
+      ],
+      [
+       116,
+       58
+      ],
+      [
+       116,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "Z",
+    {
+     "polygon": [
+      [
+       28,
+       58
+      ],
+      [
+       58,
+       58
+      ],
+      [
+       30,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": "parallelogram"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 2,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.is_parallelogram",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "is it a parallelogram?",
+     "aux": [
+      {
+       "op": "geo.is_parallelogram"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 2,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.is_parallelogram",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "is it a parallelogram?",
+     "aux": [
+      {
+       "op": "geo.is_parallelogram"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 2,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "geo.is_parallelogram",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "is it a parallelogram?",
+     "aux": [
+      {
+       "op": "geo.is_parallelogram"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#0#0",
+      "given:shapes#1#0",
+      "given:shapes#2#0"
+     ],
+     "result": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "reason": "the shapes of that kind",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

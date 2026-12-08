@@ -1,0 +1,59 @@
+{
+ "id": "qf0141b8c9a",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 20,
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "20 is 5 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 4,
+     "reason": "20 ÷ 5: 5 × 4 = 20",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      20,
+      5
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

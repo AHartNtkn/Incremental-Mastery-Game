@@ -1,0 +1,359 @@
+{
+ "id": "q150c5f552d",
+ "family": "digit_ratio_among(g,m,r,xs)",
+ "givens": {
+  "m": 9176,
+  "g": 7,
+  "xs": [
+   2473,
+   3724,
+   4327,
+   7432
+  ],
+  "r": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:m"
+     ],
+     "result": [
+      6,
+      7,
+      1,
+      9
+     ],
+     "reason": "write 9,176, 9,176, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 7 in 9,176: it is in the tens",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 70,
+     "reason": "a 7 in the tens is worth 70",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s3",
+      "given:r"
+     ],
+     "result": 700,
+     "reason": "70 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:r"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      3,
+      7,
+      4,
+      2
+     ],
+     "reason": "write 2,473, 2,473, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s5",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 7 in 2,473: it is in the tens",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#1",
+      "step:s6"
+     ],
+     "result": 70,
+     "reason": "a 7 in the tens is worth 70",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      4,
+      2,
+      7,
+      3
+     ],
+     "reason": "write 3,724, 3,724, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s8",
+      "given:g"
+     ],
+     "result": 2,
+     "reason": "find the 7 in 3,724: it is in the hundreds",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s8#2",
+      "step:s9"
+     ],
+     "result": 700,
+     "reason": "a 7 in the hundreds is worth 700",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      7,
+      2,
+      3,
+      4
+     ],
+     "reason": "write 4,327, 4,327, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s11",
+      "given:g"
+     ],
+     "result": 0,
+     "reason": "find the 7 in 4,327: it is in the ones",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      2,
+      3,
+      4,
+      7
+     ],
+     "reason": "write 7,432, 7,432, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s13",
+      "given:g"
+     ],
+     "result": 3,
+     "reason": "find the 7 in 7,432: it is in the thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s13#3",
+      "step:s14"
+     ],
+     "result": 7000,
+     "reason": "a 7 in the thousands is worth 7,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "70 against 700",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s10",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "700 against 700",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s11#0",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "7 against 700",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "7,000 against 700",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": 3724,
+     "reason": "the numbers kept",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:r"
+     ],
+     "values": [
+      70,
+      10
+     ],
+     "out": [
+      700
+     ]
+    }
+   ]
+  }
+ ]
+}

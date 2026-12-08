@@ -1,0 +1,313 @@
+{
+ "id": "qecd1f9e7db",
+ "family": "nl_jump_size(jump,line)#1",
+ "givens": {
+  "line": [
+   13,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     11,
+     [
+      11,
+      6
+     ]
+    ],
+    [
+     12,
+     2
+    ]
+   ]
+  ],
+  "jump": [
+   11,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 6,
+     "reason": "6 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 cut into 6 equal parts: each is 1/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:jump#1"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write where it lands, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "count the places of where it lands: 1",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:jump#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write where it starts, 11, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "count the places of where it starts: 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:jump#1",
+      "given:jump#0"
+     ],
+     "result": 3,
+     "reason": "3 gaps",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s9",
+      "step:s2#0"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s2#0"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s10",
+      "step:s2#1"
+     ],
+     "result": [
+      3,
+      6
+     ],
+     "reason": "3 parts of size 1/6 is 3/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11",
+      "step:s7"
+     ],
+     "result": [
+      [
+       3,
+       6
+      ],
+      "<"
+     ],
+     "reason": "how far, and which way",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:jump#1",
+      "given:jump#0"
+     ],
+     "values": [
+      8,
+      11
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "given:jump#1",
+      "given:jump#0"
+     ],
+     "values": [
+      8,
+      11
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s9",
+      "step:s2#0"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

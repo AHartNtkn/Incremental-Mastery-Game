@@ -1,0 +1,51 @@
+{
+ "id": "q387877ff04",
+ "family": "convert_up(q,to,unit)",
+ "givens": {
+  "q": 500,
+  "unit": "mL",
+  "to": "L"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:to",
+      "given:unit"
+     ],
+     "result": 1000,
+     "reason": "1 L is 1,000 mL",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      500,
+      1000
+     ],
+     "reason": "one mL is 1/1,000 of a L, so 500 of them is 500/1,000",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

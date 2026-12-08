@@ -1,0 +1,83 @@
+{
+ "id": "qfae4e37e78",
+ "family": "times_missing_frac(k,p)",
+ "givens": {
+  "k": 6,
+  "p": [
+   6,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.self",
+     "inputs": [
+      "given:p#0",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "6 ÷ 6 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:p#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "each of the 6 equal groups holds 1 part of size 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:k"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

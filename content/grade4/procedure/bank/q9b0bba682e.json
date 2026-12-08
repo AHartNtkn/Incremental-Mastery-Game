@@ -1,0 +1,120 @@
+{
+ "id": "q9b0bba682e",
+ "family": "words_number(words)",
+ "givens": {
+  "words": [
+   "one",
+   "hundred",
+   "sixty-eight",
+   "thousand",
+   "twenty-one"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      [
+       "one",
+       "hundred",
+       "sixty-eight"
+      ],
+      [
+       "twenty-one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 168,
+     "reason": "read the thousands: “one hundred sixty-eight”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 168000,
+     "reason": "168 thousand is 168,000"
+    },
+    {
+     "id": "s4",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 21,
+     "reason": "read the rest: “twenty-one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 168021,
+     "reason": "add the thousands and the rest: 168000 + 21",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      168000,
+      21
+     ],
+     "out": [
+      168021
+     ]
+    }
+   ]
+  }
+ ]
+}

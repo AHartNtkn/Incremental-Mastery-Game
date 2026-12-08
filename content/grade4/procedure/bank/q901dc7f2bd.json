@@ -1,0 +1,49 @@
+{
+ "id": "q901dc7f2bd",
+ "family": "rect_side_from_area(area,side)",
+ "givens": {
+  "area": 25,
+  "side": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:area",
+      "given:side"
+     ],
+     "result": 5,
+     "reason": "25 ÷ 5: 5 × 5 = 25",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:area",
+      "given:side"
+     ],
+     "values": [
+      25,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

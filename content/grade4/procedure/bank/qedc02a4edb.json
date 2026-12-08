@@ -1,0 +1,990 @@
+{
+ "id": "qedc02a4edb",
+ "family": "multiple_index(b,v)",
+ "givens": {
+  "b": 13,
+  "v": 286
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:v"
+     ],
+     "result": [
+      6,
+      8,
+      2
+     ],
+     "reason": "write the multiple, 286, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "2 hundreds is less than 13: no group of 13 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 28,
+     "reason": "2 hundreds left and 8 tens make 28 tens",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "28 tens is at least 13: make groups of 13",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "how many 13s fit in 28 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit_2"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write the divisor, 13, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:b"
+        ],
+        "out": "step:s10",
+        "span": 5
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s7",
+      "place:1"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "the ones digit of the divisor times the ones digit of the groups: 3 × 2 = 6",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s5"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 26,
+     "reason": "add the first of the partial products and the second of the partial products: 20 + 6",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      6,
+      2
+     ],
+     "reason": "write the tens used, 26, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s10"
+        ],
+        "out": "step:s13",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#1",
+      "step:s11#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 6, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s11#0"
+     ],
+     "result": 2,
+     "reason": "subtract the tens digits: 8 − 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      0,
+      1,
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s11#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#2",
+      "step:s11#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      8,
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#2",
+      "step:s11#1"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      0,
+      1,
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "step:s11#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s1#0"
+     ],
+     "result": 26,
+     "reason": "2 tens left and 6 ones make 26 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s16",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "26 ones is at least 13: make groups of 13",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "step:s16",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "how many 13s fit in 26 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit_2"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s18",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      0,
+      1,
+      12,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:b"
+        ],
+        "out": "step:s22",
+        "span": 4
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s18"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s19",
+      "place:1"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20",
+     "in": [
+      0,
+      1,
+      12,
+      13
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s18"
+     ],
+     "result": 6,
+     "reason": "the ones digit of the divisor times the ones digit of the groups: 3 × 2 = 6",
+     "in": [
+      0,
+      1,
+      12,
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s18"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s20",
+      "step:s21"
+     ],
+     "result": 26,
+     "reason": "add the first of the partial products and the second of the partial products: 20 + 6",
+     "in": [
+      0,
+      1,
+      12,
+      13,
+      16,
+      17
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s16",
+      "step:s22"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 26 − 26: nothing is left",
+     "in": [
+      0,
+      1,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "step:s22"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s18"
+     ],
+     "result": 22,
+     "reason": "read the quotient: the groups from each place off the chart: 22",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:v",
+      "given:b"
+     ],
+     "values": [
+      286,
+      13
+     ],
+     "out": [
+      22
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:v",
+      "given:b"
+     ],
+     "values": [
+      286,
+      13
+     ],
+     "out": [
+      22,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "given:b"
+     ],
+     "values": [
+      2,
+      13
+     ],
+     "out": [
+      26
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "given:b",
+      "step:s5"
+     ],
+     "values": [
+      13,
+      2
+     ],
+     "out": [
+      26
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s6#1",
+      "step:s5"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s6#0",
+      "step:s5"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ],
+     "values": [
+      20,
+      6
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ],
+     "values": [
+      20,
+      6
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s10"
+     ],
+     "values": [
+      28,
+      26
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "column_sub",
+     "parent": 8,
+     "params": [
+      "step:s3",
+      "step:s10"
+     ],
+     "values": [
+      28,
+      26
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 9,
+     "params": [
+      "step:s1#1",
+      "step:s11#0"
+     ],
+     "values": [
+      8,
+      6
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "sub_digits",
+     "parent": 9,
+     "params": [
+      "step:s1#2",
+      "step:s11#1"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s18",
+      "given:b"
+     ],
+     "values": [
+      2,
+      13
+     ],
+     "out": [
+      26
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 13,
+     "name": "partial_products",
+     "parent": 12,
+     "params": [
+      "given:b",
+      "step:s18"
+     ],
+     "values": [
+      13,
+      2
+     ],
+     "out": [
+      26
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 14,
+     "name": "fact_or_one",
+     "parent": 13,
+     "params": [
+      "step:s6#1",
+      "step:s18"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 15,
+     "name": "fact_or_one",
+     "parent": 13,
+     "params": [
+      "step:s6#0",
+      "step:s18"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 16,
+     "name": "add_many",
+     "parent": 13,
+     "params": [
+      "step:s20",
+      "step:s21"
+     ],
+     "values": [
+      20,
+      6
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 17,
+     "name": "add_any",
+     "parent": 16,
+     "params": [
+      "step:s20",
+      "step:s21"
+     ],
+     "values": [
+      20,
+      6
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s16",
+      "step:s22"
+     ],
+     "values": [
+      26,
+      26
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

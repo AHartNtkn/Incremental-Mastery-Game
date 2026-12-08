@@ -1,5 +1,463 @@
 [
  {
+  "id": "angle_classify(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "whether it is acute, right, obtuse or straight",
+  "checker": "angle_kind_d"
+ },
+ {
+  "id": "angle_classify_drawn(angle)",
+  "givens": [
+   "angle"
+  ],
+  "notation": {
+   "angle": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it is acute, right, obtuse or straight",
+  "checker": "angle_kind_drawn"
+ },
+ {
+  "id": "angle_classify_drawn(angle)#2",
+  "givens": [
+   "angle"
+  ],
+  "notation": {
+   "angle": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it is acute, right, obtuse or straight",
+  "checker": "angle_kind_drawn"
+ },
+ {
+  "id": "angle_classify_drawn(angle)#3",
+  "givens": [
+   "angle"
+  ],
+  "notation": {
+   "angle": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it is acute, right, obtuse or straight",
+  "checker": "angle_kind_drawn"
+ },
+ {
+  "id": "angle_classify_parts(parts)",
+  "givens": [
+   "parts"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "whether that angle is acute, right, obtuse or straight",
+  "checker": "angle_kind_parts"
+ },
+ {
+  "id": "angle_measure_drawn(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "its measure in degrees",
+  "checker": "angle_measure_drawn"
+ },
+ {
+  "id": "angle_missing_part(known,n,whole)",
+  "givens": [
+   "known",
+   "n",
+   "whole"
+  ],
+  "notation": {
+   "known": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "n": "whole",
+   "whole": "whole"
+  },
+  "requested": "the measure of each unknown part",
+  "checker": "angle_missing_part"
+ },
+ {
+  "id": "angle_missing_part(known,n,whole)#1",
+  "givens": [
+   "known",
+   "n",
+   "whole"
+  ],
+  "notation": {
+   "known": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "n": "whole",
+   "whole": "whole"
+  },
+  "requested": "the measure of each unknown part",
+  "checker": "angle_missing_part"
+ },
+ {
+  "id": "angle_missing_part(known,n,whole)#2",
+  "givens": [
+   "known",
+   "n",
+   "whole"
+  ],
+  "notation": {
+   "known": [
+    "list",
+    []
+   ],
+   "n": "whole",
+   "whole": "whole"
+  },
+  "requested": "the measure of each unknown part",
+  "checker": "angle_missing_part"
+ },
+ {
+  "id": "angle_of_measure_among(angles,d)",
+  "givens": [
+   "angles",
+   "d"
+  ],
+  "notation": {
+   "angles": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "d": "whole"
+  },
+  "requested": "the angles whose measure is d",
+  "checker": "angles_of_measure"
+ },
+ {
+  "id": "angle_turn_fraction(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "what fraction of a full turn it is",
+  "checker": "turn_fraction"
+ },
+ {
+  "id": "angle_units(k,u)",
+  "givens": [
+   "k",
+   "u"
+  ],
+  "notation": {
+   "k": "whole",
+   "u": "whole"
+  },
+  "requested": "the measure of an angle made of k angles of u°",
+  "checker": "angle_units"
+ },
+ {
+  "id": "angle_whole_from_parts(parts)",
+  "givens": [
+   "parts"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the measure of that angle",
+  "checker": "angle_sum_parts"
+ },
+ {
+  "id": "angles_fill_turn(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "how many d° angles fit around one point without gaps or overlaps",
+  "checker": "angles_fill_turn"
+ },
+ {
+  "id": "angles_of_kind_among(angles,figure,kind)",
+  "givens": [
+   "angles",
+   "figure",
+   "kind"
+  ],
+  "notation": {
+   "angles": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"writing\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "kind": "writing"
+  },
+  "requested": "the angles of that kind",
+  "checker": "angles_of_kind"
+ },
+ {
+  "id": "angles_of_kind_among(angles,figure,kind)#2",
+  "givens": [
+   "angles",
+   "figure",
+   "kind"
+  ],
+  "notation": {
+   "angles": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "figure": [
+    "table",
+    [
+     "\"writing\"",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "kind": "writing"
+  },
+  "requested": "the angles of that kind",
+  "checker": "angles_of_kind"
+ },
+ {
+  "id": "angles_on_ray(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "how many different d° angles have the ray as a side",
+  "checker": "angles_on_ray"
+ },
+ {
+  "id": "answer_check(claim,expr)",
+  "givens": [
+   "claim",
+   "expr"
+  ],
+  "notation": {
+   "claim": "whole",
+   "expr": "writing"
+  },
+  "requested": "whether the result can be right (checking the last digit or the size)",
+  "checker": "answer_check"
+ },
+ {
+  "id": "area_from_attributes(figure,shape,unit)",
+  "givens": [
+   "figure",
+   "shape",
+   "unit"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "shape": "writing",
+   "unit": "writing"
+  },
+  "requested": "its area, or that it can't be found",
+  "checker": "area_from_attributes"
+ },
+ {
+  "id": "area_model_parts(areas,n,parts,side)",
+  "givens": [
+   "areas",
+   "n",
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "areas": [
+    "list",
+    [
+     "\"flag\"",
+     "\"whole\""
+    ]
+   ],
+   "n": "whole",
+   "parts": [
+    "list",
+    [
+     "\"flag\"",
+     "\"whole\""
+    ]
+   ],
+   "side": "whole"
+  },
+  "requested": "the missing parts and the product",
+  "checker": "area_model_parts"
+ },
+ {
+  "id": "area_model_parts(areas,n,parts,side)#2",
+  "givens": [
+   "areas",
+   "n",
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "areas": [
+    "list",
+    [
+     "[\"list\", [\"\\\"flag\\\"\", \"\\\"whole\\\"\"]]",
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "n": "writing",
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "side": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the missing parts and the product",
+  "checker": "area_model_parts"
+ },
+ {
+  "id": "area_model_parts(areas,n,parts,side)#3",
+  "givens": [
+   "areas",
+   "n",
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "areas": [
+    "list",
+    [
+     "\"flag\""
+    ]
+   ],
+   "n": "whole",
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "side": "whole"
+  },
+  "requested": "the missing parts and the product",
+  "checker": "area_model_parts"
+ },
+ {
+  "id": "area_model_read(parts,side)",
+  "givens": [
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "side": "whole"
+  },
+  "requested": "the product it shows and its value",
+  "checker": "area_model_read"
+ },
+ {
+  "id": "area_model_read(parts,side)#1",
+  "givens": [
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "side": "whole"
+  },
+  "requested": "the product it shows and its value",
+  "checker": "area_model_read"
+ },
+ {
+  "id": "area_model_read(parts,side)#2",
+  "givens": [
+   "parts",
+   "side"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "side": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the product it shows and its value",
+  "checker": "area_model_read"
+ },
+ {
   "id": "as_whole_times_unit(x)",
   "givens": [
    "x"
@@ -9,6 +467,63 @@
   },
   "requested": "n/d written as a whole number times a unit fraction",
   "checker": "whole_times_unit"
+ },
+ {
+  "id": "block_values(cube)",
+  "givens": [
+   "cube"
+  ],
+  "notation": {
+   "cube": "whole"
+  },
+  "requested": "the value of each larger block",
+  "checker": "block_values"
+ },
+ {
+  "id": "blocks_for(cube,n)",
+  "givens": [
+   "cube",
+   "n"
+  ],
+  "notation": {
+   "cube": "whole",
+   "n": "whole"
+  },
+  "requested": "how many of each block show n with fewest blocks",
+  "checker": "blocks_for"
+ },
+ {
+  "id": "blocks_value(blocks,cube)",
+  "givens": [
+   "blocks",
+   "cube"
+  ],
+  "notation": {
+   "blocks": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "cube": "whole"
+  },
+  "requested": "the number they show",
+  "checker": "blocks_value"
+ },
+ {
+  "id": "budget_left(budget,count,price)",
+  "givens": [
+   "budget",
+   "count",
+   "price"
+  ],
+  "notation": {
+   "budget": "whole",
+   "count": "whole",
+   "price": "whole"
+  },
+  "requested": "whether the budget covers the cost, and what is left over or short",
+  "checker": "budget_left"
  },
  {
   "id": "change_end(change,start)",
@@ -35,6 +550,337 @@
   },
   "requested": "the start amount",
   "checker": "change_start"
+ },
+ {
+  "id": "clock_angle(t)",
+  "givens": [
+   "t"
+  ],
+  "notation": {
+   "t": "writing"
+  },
+  "requested": "the measure of the smaller angle between the clock's hands",
+  "checker": "clock_angle"
+ },
+ {
+  "id": "clock_angle_compare(t1,t2)",
+  "givens": [
+   "t1",
+   "t2"
+  ],
+  "notation": {
+   "t1": "writing",
+   "t2": "writing"
+  },
+  "requested": "at which time the hands make the larger angle",
+  "checker": "clock_angle_compare"
+ },
+ {
+  "id": "clock_read(clock,period)",
+  "givens": [
+   "clock",
+   "period"
+  ],
+  "notation": {
+   "clock": [
+    "table",
+    [
+     "\"decimal\"",
+     "\"whole\""
+    ]
+   ],
+   "period": "writing"
+  },
+  "requested": "the time it shows, with a.m. or p.m.",
+  "checker": "clock_read"
+ },
+ {
+  "id": "closer_to(a,b,n)",
+  "givens": [
+   "a",
+   "b",
+   "n"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "n": "whole"
+  },
+  "requested": "which of a and b is nearer n",
+  "checker": "closer_to"
+ },
+ {
+  "id": "clue_puzzle(among,names,order,relations,unit)",
+  "givens": [
+   "among",
+   "names",
+   "order",
+   "relations",
+   "unit"
+  ],
+  "notation": {
+   "among": [
+    "table",
+    [
+     "\"writing\""
+    ]
+   ],
+   "names": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "order": "writing",
+   "relations": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "every amount",
+  "checker": "clue_puzzle"
+ },
+ {
+  "id": "clue_puzzle(among,names,relations,unit)",
+  "givens": [
+   "among",
+   "names",
+   "relations",
+   "unit"
+  ],
+  "notation": {
+   "among": [
+    "table",
+    [
+     "\"writing\"",
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "names": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "relations": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "every amount",
+  "checker": "clue_puzzle"
+ },
+ {
+  "id": "clue_puzzle(among,names,relations,unit)#2",
+  "givens": [
+   "among",
+   "names",
+   "relations",
+   "unit"
+  ],
+  "notation": {
+   "among": [
+    "table",
+    [
+     "\"writing\""
+    ]
+   ],
+   "names": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "relations": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "every amount",
+  "checker": "clue_puzzle"
+ },
+ {
+  "id": "clued_number_compare(digits,hi,lo,m)",
+  "givens": [
+   "digits",
+   "hi",
+   "lo",
+   "m"
+  ],
+  "notation": {
+   "digits": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "hi": "whole",
+   "lo": "whole",
+   "m": "whole"
+  },
+  "requested": "how a number made of the digits, between the bounds and not m, compares with m",
+  "checker": "clued_number_compare"
+ },
+ {
+  "id": "collections_compare(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "b": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "which collection's total size is greater",
+  "checker": "collections_compare"
+ },
+ {
+  "id": "collections_total(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the total size",
+  "checker": "collections_total"
+ },
+ {
+  "id": "collections_total_vs(limit,xs)",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the total size is more than the limit",
+  "checker": "collections_total_vs"
+ },
+ {
+  "id": "common_denominator_pair(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "a pair of fractions equal to x and y with one denominator",
+  "checker": "common_denominator_pair"
+ },
+ {
+  "id": "common_factor_among(candidates,ns)",
+  "givens": [
+   "candidates",
+   "ns"
+  ],
+  "notation": {
+   "candidates": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the candidates that are factors of every one of the numbers",
+  "checker": "common_factor_among"
+ },
+ {
+  "id": "common_factor_among(candidates,ns)#1",
+  "givens": [
+   "candidates",
+   "ns"
+  ],
+  "notation": {
+   "candidates": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the candidates that are factors of every one of the numbers",
+  "checker": "common_factor_among"
+ },
+ {
+  "id": "common_factor_among(candidates,ns)#2",
+  "givens": [
+   "candidates",
+   "ns"
+  ],
+  "notation": {
+   "candidates": "flag",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the candidates that are factors of every one of the numbers",
+  "checker": "common_factor_among"
+ },
+ {
+  "id": "common_multiple(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "the least whole number that is a multiple of both",
+  "checker": "common_multiple"
  },
  {
   "id": "compare_difference(a,b)",
@@ -102,6 +948,503 @@
   "checker": "amount_a_minus_b"
  },
  {
+  "id": "compare_with_conversion(b_per_a,x,y)",
+  "givens": [
+   "b_per_a",
+   "x",
+   "y"
+  ],
+  "notation": {
+   "b_per_a": "whole",
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "which quantity is greater",
+  "checker": "compare_with_conversion"
+ },
+ {
+  "id": "comparison_missing_numerator(d,sign,x)",
+  "givens": [
+   "d",
+   "sign",
+   "x"
+  ],
+  "notation": {
+   "d": "whole",
+   "sign": "writing",
+   "x": "fraction"
+  },
+  "requested": "every whole number that makes it true",
+  "checker": "comparison_missing_numerator"
+ },
+ {
+  "id": "comparison_sets_true(sets)",
+  "givens": [
+   "sets"
+  ],
+  "notation": {
+   "sets": [
+    "list",
+    [
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the sets whose statements are all true",
+  "checker": "comparison_sets_true"
+ },
+ {
+  "id": "comparison_to_equation(a,b,k)",
+  "givens": [
+   "a",
+   "b",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "the multiplication equation it states",
+  "checker": "comparison_to_equation"
+ },
+ {
+  "id": "comparison_totals_more(amounts,times)",
+  "givens": [
+   "amounts",
+   "times"
+  ],
+  "notation": {
+   "amounts": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "times": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "how many more the other group has in all",
+  "checker": "comparison_totals_more"
+ },
+ {
+  "id": "complete_symmetric(half)",
+  "givens": [
+   "half"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the whole figure that has the line as a line of symmetry",
+  "checker": "complete_symmetric"
+ },
+ {
+  "id": "complete_symmetric(half)#2",
+  "givens": [
+   "half"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the whole figure that has the line as a line of symmetry",
+  "checker": "complete_symmetric"
+ },
+ {
+  "id": "complete_symmetric(half)#3",
+  "givens": [
+   "half"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the whole figure that has the line as a line of symmetry",
+  "checker": "complete_symmetric"
+ },
+ {
+  "id": "complete_symmetric(half)#4",
+  "givens": [
+   "half"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the whole figure that has the line as a line of symmetry",
+  "checker": "complete_symmetric"
+ },
+ {
+  "id": "complete_symmetric(half)#5",
+  "givens": [
+   "half"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the whole figure that has the line as a line of symmetry",
+  "checker": "complete_symmetric"
+ },
+ {
+  "id": "complete_to_symmetry(k,segments)",
+  "givens": [
+   "k",
+   "segments"
+  ],
+  "notation": {
+   "k": "whole",
+   "segments": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "a figure containing them with exactly k lines of symmetry",
+  "checker": "complete_to_symmetry"
+ },
+ {
+  "id": "containers_needed(a,b,k)",
+  "givens": [
+   "a",
+   "b",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "the fewest containers that hold them all",
+  "checker": "containers_needed"
+ },
+ {
+  "id": "convert(q,to,unit)",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "whole",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "q in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert(q,to,unit)#1",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "whole",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "q in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert(q,to,unit)#2",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "fraction",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "q in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert(q,to,unit)#3",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "mixed",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "q in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert(q,to,unit)#4",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "decimal",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "q in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert_compound(q,to)",
+  "givens": [
+   "q",
+   "to"
+  ],
+  "notation": {
+   "q": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "to": "writing"
+  },
+  "requested": "the amount in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert_compound(q,to)#1",
+  "givens": [
+   "q",
+   "to"
+  ],
+  "notation": {
+   "q": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "to": "writing"
+  },
+  "requested": "the amount in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert_compound(q,to)#2",
+  "givens": [
+   "q",
+   "to"
+  ],
+  "notation": {
+   "q": "writing",
+   "to": "writing"
+  },
+  "requested": "the amount in the smaller unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "convert_up(q,to,unit)",
+  "givens": [
+   "q",
+   "to",
+   "unit"
+  ],
+  "notation": {
+   "q": "whole",
+   "to": "writing",
+   "unit": "writing"
+  },
+  "requested": "the amount in the larger unit",
+  "checker": "in_unit"
+ },
+ {
+  "id": "count_affordable(money,price)",
+  "givens": [
+   "money",
+   "price"
+  ],
+  "notation": {
+   "money": "whole",
+   "price": "whole"
+  },
+  "requested": "the greatest number of items the money buys",
+  "checker": "count_affordable"
+ },
+ {
+  "id": "count_angle_kind(kind,shape)",
+  "givens": [
+   "kind",
+   "shape"
+  ],
+  "notation": {
+   "kind": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "how many of its angles are of that kind",
+  "checker": "count_corner_kind"
+ },
+ {
+  "id": "count_angles(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "how many angles it has inside",
+  "checker": "count_corners"
+ },
+ {
+  "id": "count_angles(shape)#1",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "how many angles it has inside",
+  "checker": "count_corners"
+ },
+ {
+  "id": "count_angles(shape)#2",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "how many angles it has inside",
+  "checker": "count_corners"
+ },
+ {
+  "id": "count_angles(shape)#3",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "how many angles it has inside",
+  "checker": "count_corners"
+ },
+ {
+  "id": "count_by(k,start,step)",
+  "givens": [
+   "k",
+   "start",
+   "step"
+  ],
+  "notation": {
+   "k": "whole",
+   "start": "whole",
+   "step": "whole"
+  },
+  "requested": "the next k numbers counting on by the step",
+  "checker": "count_by"
+ },
+ {
+  "id": "count_combinations(units,x)",
+  "givens": [
+   "units",
+   "x"
+  ],
+  "notation": {
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "how many different combinations of the units make x",
+  "checker": "count_combinations"
+ },
+ {
+  "id": "count_multiples_upto(k,n)",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "how many multiples of k there are from 1 to n",
+  "checker": "count_multiples_upto"
+ },
+ {
+  "id": "count_right_angles(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "list",
+    [
+     "[\"list\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]",
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how many of its angles are right angles",
+  "checker": "count_right_angles"
+ },
+ {
   "id": "count_unit_in(u,x)",
   "givens": [
    "u",
@@ -154,6 +1497,241 @@
   "checker": "count_unit_in"
  },
  {
+  "id": "crossing_lines_angles(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "the measures of the other angles",
+  "checker": "crossing_angles"
+ },
+ {
+  "id": "data_count_at(data,v)",
+  "givens": [
+   "data",
+   "v"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ],
+   "v": "mixed"
+  },
+  "requested": "how many measurements equal v",
+  "checker": "data_count_at"
+ },
+ {
+  "id": "data_min_max(data,which)",
+  "givens": [
+   "data",
+   "which"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ],
+   "which": "writing"
+  },
+  "requested": "that measurement",
+  "checker": "data_min_max"
+ },
+ {
+  "id": "data_min_max(data,which)#2",
+  "givens": [
+   "data",
+   "which"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ],
+   "which": "writing"
+  },
+  "requested": "that measurement",
+  "checker": "data_min_max"
+ },
+ {
+  "id": "data_mode(data)",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "the most common measurement",
+  "checker": "data_mode"
+ },
+ {
+  "id": "data_precision(data)",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "the finest unit they are measured to (whole, 1/2, 1/4 or 1/8)",
+  "checker": "data_precision"
+ },
+ {
+  "id": "data_range(data)",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the difference between the greatest and least",
+  "checker": "data_range"
+ },
+ {
+  "id": "data_range(data)#2",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the difference between the greatest and least",
+  "checker": "data_range"
+ },
+ {
+  "id": "data_range(data)#3",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "the difference between the greatest and least",
+  "checker": "data_range"
+ },
+ {
+  "id": "data_range(plot)",
+  "givens": [
+   "plot"
+  ],
+  "notation": {
+   "plot": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the difference between the greatest and least",
+  "checker": "data_range"
+ },
+ {
+  "id": "data_sum_at(plot,v)",
+  "givens": [
+   "plot",
+   "v"
+  ],
+  "notation": {
+   "plot": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "v": "mixed"
+  },
+  "requested": "the total of the measurements equal to v",
+  "checker": "data_sum_at"
+ },
+ {
+  "id": "data_sum_greatest(k,plot)",
+  "givens": [
+   "k",
+   "plot"
+  ],
+  "notation": {
+   "k": "whole",
+   "plot": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the total of the k greatest",
+  "checker": "data_sum_greatest"
+ },
+ {
+  "id": "data_total(plot)",
+  "givens": [
+   "plot"
+  ],
+  "notation": {
+   "plot": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "their total",
+  "checker": "data_total"
+ },
+ {
+  "id": "data_trim_range(data,k,r)",
+  "givens": [
+   "data",
+   "k",
+   "r"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ],
+   "k": "whole",
+   "r": "mixed"
+  },
+  "requested": "which measurements to remove so at least k remain within a range of r",
+  "checker": "data_trim_range"
+ },
+ {
   "id": "dec_compare(x,y)",
   "givens": [
    "x",
@@ -165,6 +1743,79 @@
   },
   "requested": "which is greater (or that they are equal)",
   "checker": "dec_xy_relation"
+ },
+ {
+  "id": "dec_equal_among(x,xs)",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "decimal",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list equal to x",
+  "checker": "dec_equal_among"
+ },
+ {
+  "id": "dec_equal_among(x,xs)#1",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "decimal",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list equal to x",
+  "checker": "dec_equal_among"
+ },
+ {
+  "id": "dec_equal_among(x,xs)#2",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "decimal",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list equal to x",
+  "checker": "dec_equal_among"
+ },
+ {
+  "id": "dec_equal_among(x,xs)#3",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "fraction",
+   "xs": [
+    "list",
+    [
+     "\"decimal\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list equal to x",
+  "checker": "dec_equal_among"
  },
  {
   "id": "dec_equal_test(x,y)",
@@ -232,6 +1883,17 @@
   "checker": "dec_equal_test"
  },
  {
+  "id": "dec_model_make(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "decimal"
+  },
+  "requested": "a model of it on hundredths grids",
+  "checker": "model_of_dec"
+ },
+ {
   "id": "dec_order(order,xs)",
   "givens": [
    "order",
@@ -250,6 +1912,28 @@
   "checker": "dec_ordered"
  },
  {
+  "id": "dec_words(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "decimal"
+  },
+  "requested": "x in words",
+  "checker": "dec_words"
+ },
+ {
+  "id": "decimal_to_fraction(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "decimal"
+  },
+  "requested": "it written as a fraction in tenths or hundredths",
+  "checker": "decimal_to_fraction"
+ },
+ {
   "id": "difference(a,b)",
   "givens": [
    "a",
@@ -261,6 +1945,427 @@
   },
   "requested": "a − b",
   "checker": "difference"
+ },
+ {
+  "id": "digit_place_among(g,ns,place)",
+  "givens": [
+   "g",
+   "ns",
+   "place"
+  ],
+  "notation": {
+   "g": "whole",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "place": "writing"
+  },
+  "requested": "the number in the list with g in that place",
+  "checker": "digit_place_among"
+ },
+ {
+  "id": "digit_ratio_among(g,m,r,xs)",
+  "givens": [
+   "g",
+   "m",
+   "r",
+   "xs"
+  ],
+  "notation": {
+   "g": "whole",
+   "m": "whole",
+   "r": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list where g's value is r times its value in m",
+  "checker": "digit_ratio_among"
+ },
+ {
+  "id": "digit_ratio_pair(g,ns,r)",
+  "givens": [
+   "g",
+   "ns",
+   "r"
+  ],
+  "notation": {
+   "g": "whole",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "r": "whole"
+  },
+  "requested": "two numbers in the list where g's value in one is r times its value in the other",
+  "checker": "digit_ratio_pair"
+ },
+ {
+  "id": "digit_sum_multiple_of_9(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "whether it is a multiple of 9 (from what its places leave over)",
+  "checker": "digit_sum_multiple_of_9"
+ },
+ {
+  "id": "digit_value(g,n)",
+  "givens": [
+   "g",
+   "n"
+  ],
+  "notation": {
+   "g": "whole",
+   "n": "whole"
+  },
+  "requested": "the value of that digit",
+  "checker": "digit_value"
+ },
+ {
+  "id": "digit_value_compare(a,b,g)",
+  "givens": [
+   "a",
+   "b",
+   "g"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "g": "whole"
+  },
+  "requested": "in which the value of g is greater",
+  "checker": "digit_value_compare"
+ },
+ {
+  "id": "digit_value_compare(g,ns)",
+  "givens": [
+   "g",
+   "ns"
+  ],
+  "notation": {
+   "g": "whole",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "in which the value of g is greater",
+  "checker": "digit_value_compare"
+ },
+ {
+  "id": "digit_value_ratio(a,b,g)",
+  "givens": [
+   "a",
+   "b",
+   "g"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "g": "whole"
+  },
+  "requested": "how many times the value of g in the second is the value of g in the first",
+  "checker": "digit_ratio_g"
+ },
+ {
+  "id": "digits_number_rounding(choose,digits,t,u,which)",
+  "givens": [
+   "choose",
+   "digits",
+   "t",
+   "u",
+   "which"
+  ],
+  "notation": {
+   "choose": "whole",
+   "digits": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "t": "whole",
+   "u": "whole",
+   "which": "writing"
+  },
+  "requested": "a number made of the digits that rounds to t at the nearest u",
+  "checker": "digits_number_rounding"
+ },
+ {
+  "id": "digits_number_rounding(digits,t,u,which)",
+  "givens": [
+   "digits",
+   "t",
+   "u",
+   "which"
+  ],
+  "notation": {
+   "digits": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "t": "whole",
+   "u": "whole",
+   "which": "writing"
+  },
+  "requested": "a number made of the digits that rounds to t at the nearest u",
+  "checker": "digits_number_rounding"
+ },
+ {
+  "id": "divides_among(k,ns)",
+  "givens": [
+   "k",
+   "ns"
+  ],
+  "notation": {
+   "k": "whole",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list that are multiples of k",
+  "checker": "divides_among"
+ },
+ {
+  "id": "divides_test(k,n)",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "whether k is a factor of n (n is a multiple of k)",
+  "checker": "divides_test"
+ },
+ {
+  "id": "draw_angle(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "a second ray from the same endpoint making a d° angle",
+  "checker": "draw_angle"
+ },
+ {
+  "id": "draw_angle_between(hi,lo)",
+  "givens": [
+   "hi",
+   "lo"
+  ],
+  "notation": {
+   "hi": "whole",
+   "lo": "whole"
+  },
+  "requested": "an angle whose measure is between lo and hi",
+  "checker": "draw_angle_between"
+ },
+ {
+  "id": "draw_perpendicular(line)",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"flag\""
+    ]
+   ]
+  },
+  "requested": "the line through the point perpendicular to it",
+  "checker": "draw_perpendicular"
+ },
+ {
+  "id": "draw_shape(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": "writing"
+  },
+  "requested": "a drawing of such a shape on a grid of points",
+  "checker": "draw_shape"
+ },
+ {
+  "id": "draw_shape_with_attributes(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a drawing of such a shape on a grid of points",
+  "checker": "draw_shape_with_attributes"
+ },
+ {
+  "id": "equal_parts_with_rest(k,rest,total)",
+  "givens": [
+   "k",
+   "rest",
+   "total"
+  ],
+  "notation": {
+   "k": "whole",
+   "rest": "whole",
+   "total": "whole"
+  },
+  "requested": "the size of each part",
+  "checker": "equal_parts_with_rest"
+ },
+ {
+  "id": "equation_shows_times(eq,k)",
+  "givens": [
+   "eq",
+   "k"
+  ],
+  "notation": {
+   "eq": "writing",
+   "k": "whole"
+  },
+  "requested": "whether one of its numbers is k times another, as the equation relates them",
+  "checker": "equation_shows_times"
+ },
+ {
+  "id": "equation_to_comparison(eq)",
+  "givens": [
+   "eq"
+  ],
+  "notation": {
+   "eq": "writing"
+  },
+  "requested": "the multiplicative comparison it states",
+  "checker": "equation_to_comparison"
+ },
+ {
+  "id": "equations_for_groups_among(equations,k,x)",
+  "givens": [
+   "equations",
+   "k",
+   "x"
+  ],
+  "notation": {
+   "equations": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "k": "whole",
+   "x": "whole"
+  },
+  "requested": "the equations that find the total",
+  "checker": "equations_for_groups_among"
+ },
+ {
+  "id": "equations_for_relation_among(eqs,relation)",
+  "givens": [
+   "eqs",
+   "relation"
+  ],
+  "notation": {
+   "eqs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "relation": [
+    "table",
+    [
+     "\"whole\"",
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the equations that find the unknown",
+  "checker": "equations_for_relation_among"
+ },
+ {
+  "id": "equations_for_steps_among(sets,situation)",
+  "givens": [
+   "sets",
+   "situation"
+  ],
+  "notation": {
+   "sets": [
+    "list",
+    [
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "situation": [
+    "table",
+    [
+     "\"whole\"",
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the sets of equations that find the unknown",
+  "checker": "equations_for_steps_among"
+ },
+ {
+  "id": "equiv_among(x,xs)",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "fraction",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list equal to x",
+  "checker": "equiv_among"
+ },
+ {
+  "id": "equiv_among(x,ys)",
+  "givens": [
+   "x",
+   "ys"
+  ],
+  "notation": {
+   "x": "fraction",
+   "ys": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list equal to x",
+  "checker": "equiv_among"
  },
  {
   "id": "equiv_any(x)",
@@ -285,6 +2390,91 @@
   },
   "requested": "k different fractions equal to x",
   "checker": "equiv_k_others"
+ },
+ {
+  "id": "equiv_model_among(models,x)",
+  "givens": [
+   "models",
+   "x"
+  ],
+  "notation": {
+   "models": [
+    "table",
+    [
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the models showing a fraction equal to x",
+  "checker": "models_equal_to"
+ },
+ {
+  "id": "equiv_model_among(models,x)#2",
+  "givens": [
+   "models",
+   "x"
+  ],
+  "notation": {
+   "models": [
+    "list",
+    [
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "mixed"
+  },
+  "requested": "the models showing a fraction equal to x",
+  "checker": "models_equal_to"
+ },
+ {
+  "id": "equiv_model_among(models,x)#3",
+  "givens": [
+   "models",
+   "x"
+  ],
+  "notation": {
+   "models": [
+    "list",
+    [
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the models showing a fraction equal to x",
+  "checker": "models_equal_to"
+ },
+ {
+  "id": "equiv_pair_among(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "two fractions in the list that are equal",
+  "checker": "equiv_pair_among"
+ },
+ {
+  "id": "equiv_pairs(d1,d2,k)",
+  "givens": [
+   "d1",
+   "d2",
+   "k"
+  ],
+  "notation": {
+   "d1": "whole",
+   "d2": "whole",
+   "k": "whole"
+  },
+  "requested": "k pairs of equal fractions, one with each denominator",
+  "checker": "equiv_pairs"
  },
  {
   "id": "equiv_reduce(k,x)",
@@ -404,6 +2594,49 @@
   "checker": "equiv_with_numerator"
  },
  {
+  "id": "estimate_difference_vs(a,b,m)",
+  "givens": [
+   "a",
+   "b",
+   "m"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "m": "whole"
+  },
+  "requested": "whether a − b is more or less than m",
+  "checker": "estimate_difference_vs"
+ },
+ {
+  "id": "estimate_product_vs(a,b,m)",
+  "givens": [
+   "a",
+   "b",
+   "m"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "m": "whole"
+  },
+  "requested": "whether the product is more or less than m",
+  "checker": "estimate_product_vs"
+ },
+ {
+  "id": "estimate_quotient(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "about how many times as many a is as b",
+  "checker": "estimate_quotient"
+ },
+ {
   "id": "expanded(n)",
   "givens": [
    "n"
@@ -413,6 +2646,78 @@
   },
   "requested": "n in expanded form",
   "checker": "expanded"
+ },
+ {
+  "id": "expr_among_equal(exprs,x)",
+  "givens": [
+   "exprs",
+   "x"
+  ],
+  "notation": {
+   "exprs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "x": "writing"
+  },
+  "requested": "the expressions in the list equal to x",
+  "checker": "expr_among_equal"
+ },
+ {
+  "id": "expr_among_equal(exprs,x)#2",
+  "givens": [
+   "exprs",
+   "x"
+  ],
+  "notation": {
+   "exprs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "x": "mixed"
+  },
+  "requested": "the expressions in the list equal to x",
+  "checker": "expr_among_equal"
+ },
+ {
+  "id": "expr_among_equal(exprs,x)#3",
+  "givens": [
+   "exprs",
+   "x"
+  ],
+  "notation": {
+   "exprs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the expressions in the list equal to x",
+  "checker": "expr_among_equal"
+ },
+ {
+  "id": "expr_among_unequal(exprs,x)",
+  "givens": [
+   "exprs",
+   "x"
+  ],
+  "notation": {
+   "exprs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "x": "writing"
+  },
+  "requested": "the expressions in the list not equal to x",
+  "checker": "expr_among_unequal"
  },
  {
   "id": "expr_compare(left,right)",
@@ -530,6 +2835,50 @@
   "checker": "expr_value"
  },
  {
+  "id": "factor_count(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "how many factors n has",
+  "checker": "factor_count"
+ },
+ {
+  "id": "factor_of(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "a factor of n other than 1 and n, or say there is none",
+  "checker": "factor_of"
+ },
+ {
+  "id": "factor_pair_count(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "how many factor pairs n has",
+  "checker": "factor_pair_count"
+ },
+ {
+  "id": "factor_pairs(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "every factor pair of n",
+  "checker": "factor_pairs_n"
+ },
+ {
   "id": "factors(n)",
   "givens": [
    "n"
@@ -539,6 +2888,59 @@
   },
   "requested": "every factor of n",
   "checker": "factors"
+ },
+ {
+  "id": "figure_parts_among(candidates,figure)",
+  "givens": [
+   "candidates",
+   "figure"
+  ],
+  "notation": {
+   "candidates": [
+    "list",
+    [
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"writing\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the ones the figure is made of",
+  "checker": "figure_parts_among"
+ },
+ {
+  "id": "first_differing_place(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "decimal",
+   "b": "decimal"
+  },
+  "requested": "the place where they first differ",
+  "checker": "first_differing_place"
+ },
+ {
+  "id": "forms_match_among(pairs)",
+  "givens": [
+   "pairs"
+  ],
+  "notation": {
+   "pairs": [
+    "list",
+    [
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the pairs naming the same number",
+  "checker": "forms_match_among"
  },
  {
   "id": "frac_among_range(above,xs)",
@@ -617,6 +3019,97 @@
   },
   "requested": "the fractions in the list in that range",
   "checker": "frac_in_range"
+ },
+ {
+  "id": "frac_as_sum(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "flag",
+   "x": "fraction"
+  },
+  "requested": "k fractions with denominator d that add to n/d",
+  "checker": "frac_as_sum"
+ },
+ {
+  "id": "frac_as_sum(k,x)#1",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "flag",
+   "x": "fraction"
+  },
+  "requested": "k fractions with denominator d that add to n/d",
+  "checker": "frac_as_sum"
+ },
+ {
+  "id": "frac_as_sum(k,x)#2",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "k fractions with denominator d that add to n/d",
+  "checker": "frac_as_sum"
+ },
+ {
+  "id": "frac_as_whole_times(ways,x)",
+  "givens": [
+   "ways",
+   "x"
+  ],
+  "notation": {
+   "ways": "whole",
+   "x": "fraction"
+  },
+  "requested": "n/d written as a whole number times a fraction other than a unit fraction (or several ways)",
+  "checker": "frac_as_whole_times"
+ },
+ {
+  "id": "frac_as_whole_times(ways,x)#1",
+  "givens": [
+   "ways",
+   "x"
+  ],
+  "notation": {
+   "ways": "whole",
+   "x": "fraction"
+  },
+  "requested": "n/d written as a whole number times a fraction other than a unit fraction (or several ways)",
+  "checker": "frac_as_whole_times"
+ },
+ {
+  "id": "frac_as_whole_times(ways,x)#2",
+  "givens": [
+   "ways",
+   "x"
+  ],
+  "notation": {
+   "ways": "flag",
+   "x": "fraction"
+  },
+  "requested": "n/d written as a whole number times a fraction other than a unit fraction (or several ways)",
+  "checker": "frac_as_whole_times"
+ },
+ {
+  "id": "frac_between(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "a fraction between them",
+  "checker": "frac_between"
  },
  {
   "id": "frac_compare(x,y)",
@@ -804,6 +3297,17 @@
   "checker": "frac_greatest"
  },
  {
+  "id": "frac_less_than(b)",
+  "givens": [
+   "b"
+  ],
+  "notation": {
+   "b": "fraction"
+  },
+  "requested": "a fraction less than b",
+  "checker": "frac_less_than"
+ },
+ {
   "id": "frac_meeting_clues(clues,xs)",
   "givens": [
    "clues",
@@ -849,6 +3353,28 @@
   },
   "requested": "the fraction in the list that meets every clue",
   "checker": "frac_meeting_clues"
+ },
+ {
+  "id": "frac_meeting_conditions(equal_to,numerator_above,numerator_factor,numerator_pair)",
+  "givens": [
+   "equal_to",
+   "numerator_above",
+   "numerator_factor",
+   "numerator_pair"
+  ],
+  "notation": {
+   "equal_to": "fraction",
+   "numerator_above": "whole",
+   "numerator_factor": "whole",
+   "numerator_pair": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the fraction",
+  "checker": "frac_meeting_conditions"
  },
  {
   "id": "frac_missing_addend(a,s)",
@@ -968,6 +3494,51 @@
   "checker": "missing_addend_amount"
  },
  {
+  "id": "frac_model_make(d,n)",
+  "givens": [
+   "d",
+   "n"
+  ],
+  "notation": {
+   "d": "whole",
+   "n": "whole"
+  },
+  "requested": "a model of it: wholes cut into d equal parts, n of them shaded",
+  "checker": "model_of"
+ },
+ {
+  "id": "frac_model_names(model)",
+  "givens": [
+   "model"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "two or more fractions the shaded parts show",
+  "checker": "model_names"
+ },
+ {
+  "id": "frac_model_read(model)",
+  "givens": [
+   "model"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the fraction the shaded parts show, each whole being 1",
+  "checker": "model_value"
+ },
+ {
   "id": "frac_order(xs)",
   "givens": [
    "xs"
@@ -1050,6 +3621,22 @@
   "checker": "amount_sum"
  },
  {
+  "id": "frac_sum_model(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "a shaded model of their sum",
+  "checker": "frac_sum_model"
+ },
+ {
   "id": "frac_vs_benchmark(b,x)",
   "givens": [
    "b",
@@ -1118,6 +3705,68 @@
   "checker": "from_expanded"
  },
  {
+  "id": "from_unit_counts(counts)",
+  "givens": [
+   "counts"
+  ],
+  "notation": {
+   "counts": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the number in standard form",
+  "checker": "from_unit_counts"
+ },
+ {
+  "id": "full_groups_of_total(size,total)",
+  "givens": [
+   "size",
+   "total"
+  ],
+  "notation": {
+   "size": "whole",
+   "total": "writing"
+  },
+  "requested": "how many full groups the total makes",
+  "checker": "full_groups_of_total"
+ },
+ {
+  "id": "full_groups_of_total(size,xs)",
+  "givens": [
+   "size",
+   "xs"
+  ],
+  "notation": {
+   "size": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "how many full groups the total makes",
+  "checker": "full_groups_of_total"
+ },
+ {
+  "id": "gain_loss_missing(end,gain,start)",
+  "givens": [
+   "end",
+   "gain",
+   "start"
+  ],
+  "notation": {
+   "end": "whole",
+   "gain": "whole",
+   "start": "whole"
+  },
+  "requested": "the amount lost",
+  "checker": "gain_loss_missing"
+ },
+ {
   "id": "greatest_least(which,xs)",
   "givens": [
    "which",
@@ -1134,6 +3783,47 @@
   },
   "requested": "that number",
   "checker": "dec_extreme"
+ },
+ {
+  "id": "groups_count(t,x)",
+  "givens": [
+   "t",
+   "x"
+  ],
+  "notation": {
+   "t": "whole",
+   "x": "whole"
+  },
+  "requested": "how many groups of x make t",
+  "checker": "groups_count"
+ },
+ {
+  "id": "groups_count(t,x)#2",
+  "givens": [
+   "t",
+   "x"
+  ],
+  "notation": {
+   "t": "fraction",
+   "x": "fraction"
+  },
+  "requested": "how many groups of x make t",
+  "checker": "groups_count"
+ },
+ {
+  "id": "groups_of_groups_total(a,b,x)",
+  "givens": [
+   "a",
+   "b",
+   "x"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "x": "fraction"
+  },
+  "requested": "how much in all",
+  "checker": "groups_of_groups_total"
  },
  {
   "id": "groups_total(k,x)",
@@ -1188,6 +3878,964 @@
   "checker": "k_times_x"
  },
  {
+  "id": "has_parallel(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are parallel",
+  "checker": "has_parallel"
+ },
+ {
+  "id": "has_perpendicular(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "has_perpendicular(shape)#1",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "has_perpendicular(shape)#2",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "has_perpendicular(shape)#3",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "has_perpendicular(shape)#4",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "has_perpendicular(shape)#5",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether two of its sides are perpendicular",
+  "checker": "has_perpendicular"
+ },
+ {
+  "id": "hour_turn(end,start)",
+  "givens": [
+   "end",
+   "start"
+  ],
+  "notation": {
+   "end": "writing",
+   "start": "writing"
+  },
+  "requested": "how many degrees the hour hand turns between them",
+  "checker": "hour_turn"
+ },
+ {
+  "id": "how_many_fit(A,s)",
+  "givens": [
+   "A",
+   "s"
+  ],
+  "notation": {
+   "A": "whole",
+   "s": "writing"
+  },
+  "requested": "how many pieces of size s make A",
+  "checker": "fit_count"
+ },
+ {
+  "id": "how_many_fit(A,s)#2",
+  "givens": [
+   "A",
+   "s"
+  ],
+  "notation": {
+   "A": "writing",
+   "s": "writing"
+  },
+  "requested": "how many pieces of size s make A",
+  "checker": "fit_count"
+ },
+ {
+  "id": "how_many_fit(A,s)#3",
+  "givens": [
+   "A",
+   "s"
+  ],
+  "notation": {
+   "A": "whole",
+   "s": "whole"
+  },
+  "requested": "how many pieces of size s make A",
+  "checker": "fit_count"
+ },
+ {
+  "id": "is_angle(figure)",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "is_angle(figure)#2",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "is_angle(figure)#3",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "is_angle(figure)#4",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "is_angle(figure)#5",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "is_angle(figure)#6",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether it shows an angle",
+  "checker": "is_angle"
+ },
+ {
+  "id": "kth_multiple(b,k)",
+  "givens": [
+   "b",
+   "k"
+  ],
+  "notation": {
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "the k-th multiple of b",
+  "checker": "kth_multiple"
+ },
+ {
+  "id": "kth_multiple_base(k,v)",
+  "givens": [
+   "k",
+   "v"
+  ],
+  "notation": {
+   "k": "whole",
+   "v": "whole"
+  },
+  "requested": "the number",
+  "checker": "kth_multiple_base"
+ },
+ {
+  "id": "left_after_groups(k,start,x)",
+  "givens": [
+   "k",
+   "start",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "start": "whole",
+   "x": "fraction"
+  },
+  "requested": "how much is left",
+  "checker": "left_after_groups"
+ },
+ {
+  "id": "less_by(d,n)",
+  "givens": [
+   "d",
+   "n"
+  ],
+  "notation": {
+   "d": "whole",
+   "n": "whole"
+  },
+  "requested": "the number d less than n (the number that is d less than n)",
+  "checker": "less_by"
+ },
+ {
+  "id": "line_plot_make(data)",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_make(data)#1",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_make(data)#2",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"decimal\"",
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_make(data)#3",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_make(data)#4",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_make(data)#5",
+  "givens": [
+   "data"
+  ],
+  "notation": {
+   "data": [
+    "list",
+    [
+     "\"fraction\"",
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a line plot of them",
+  "checker": "line_plot_make"
+ },
+ {
+  "id": "line_plot_missing(plot,table)",
+  "givens": [
+   "plot",
+   "table"
+  ],
+  "notation": {
+   "plot": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "table": [
+    "table",
+    [
+     "\"fraction\"",
+     "\"mixed\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "which measurements the plot leaves out",
+  "checker": "line_plot_missing"
+ },
+ {
+  "id": "lines_relation(figure,lines)",
+  "givens": [
+   "figure",
+   "lines"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "\"writing\"",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "lines": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "whether they are parallel, perpendicular, or neither",
+  "checker": "lines_relation"
+ },
+ {
+  "id": "lines_relation(figure,lines)#1",
+  "givens": [
+   "figure",
+   "lines"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "\"writing\"",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "lines": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "whether they are parallel, perpendicular, or neither",
+  "checker": "lines_relation"
+ },
+ {
+  "id": "lines_relation(figure,lines)#2",
+  "givens": [
+   "figure",
+   "lines"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"writing\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "lines": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "whether they are parallel, perpendicular, or neither",
+  "checker": "lines_relation"
+ },
+ {
+  "id": "lists_of_multiples(k,lists)",
+  "givens": [
+   "k",
+   "lists"
+  ],
+  "notation": {
+   "k": "whole",
+   "lists": [
+    "list",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the lists made only of multiples of k",
+  "checker": "lists_of_multiples"
+ },
+ {
+  "id": "make_numbers_between(digits,hi,k,lo)",
+  "givens": [
+   "digits",
+   "hi",
+   "k",
+   "lo"
+  ],
+  "notation": {
+   "digits": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "hi": "whole",
+   "k": "whole",
+   "lo": "whole"
+  },
+  "requested": "numbers made of those digits between lo and hi",
+  "checker": "make_numbers_between"
+ },
+ {
+  "id": "make_numbers_between(digits,hi,k,lo)#2",
+  "givens": [
+   "digits",
+   "hi",
+   "k",
+   "lo"
+  ],
+  "notation": {
+   "digits": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "hi": "whole",
+   "k": "flag",
+   "lo": "whole"
+  },
+  "requested": "numbers made of those digits between lo and hi",
+  "checker": "make_numbers_between"
+ },
+ {
+  "id": "make_with_units(all_used,units,x)",
+  "givens": [
+   "all_used",
+   "units",
+   "x"
+  ],
+  "notation": {
+   "all_used": "flag",
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "whole"
+  },
+  "requested": "a number of each unit that together make x (or every such combination)",
+  "checker": "make_with_units"
+ },
+ {
+  "id": "make_with_units(units,x)",
+  "givens": [
+   "units",
+   "x"
+  ],
+  "notation": {
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "whole"
+  },
+  "requested": "a number of each unit that together make x (or every such combination)",
+  "checker": "make_with_units"
+ },
+ {
+  "id": "make_with_units(units,x)#1",
+  "givens": [
+   "units",
+   "x"
+  ],
+  "notation": {
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "whole"
+  },
+  "requested": "a number of each unit that together make x (or every such combination)",
+  "checker": "make_with_units"
+ },
+ {
+  "id": "make_with_units(units,x)#2",
+  "givens": [
+   "units",
+   "x"
+  ],
+  "notation": {
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "a number of each unit that together make x (or every such combination)",
+  "checker": "make_with_units"
+ },
+ {
+  "id": "make_with_units(units,x)#3",
+  "givens": [
+   "units",
+   "x"
+  ],
+  "notation": {
+   "units": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "x": "mixed"
+  },
+  "requested": "a number of each unit that together make x (or every such combination)",
+  "checker": "make_with_units"
+ },
+ {
+  "id": "measure_between(a,b,unit)",
+  "givens": [
+   "a",
+   "b",
+   "unit"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing",
+   "unit": "writing"
+  },
+  "requested": "an amount in that unit between them",
+  "checker": "measure_between"
+ },
+ {
+  "id": "measure_compare(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "measure_relation"
+ },
+ {
+  "id": "measure_compare(a,b)#1",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "measure_relation"
+ },
+ {
+  "id": "measure_compare(a,b)#2",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "b": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "measure_relation"
+ },
+ {
+  "id": "measure_compare(a,b)#3",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": [
+    "list",
+    [
+     "\"writing\"",
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "b": "writing"
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "measure_relation"
+ },
+ {
+  "id": "measure_difference(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "a − b in the smaller unit",
+  "checker": "measure_difference"
+ },
+ {
+  "id": "measure_greatest(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the greatest",
+  "checker": "measure_greatest"
+ },
+ {
+  "id": "measure_order(order,unit,xs)",
+  "givens": [
+   "order",
+   "unit",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "unit": "writing",
+   "xs": [
+    "list",
+    [
+     "\"writing\"",
+     "[\"list\", [\"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the amounts in that order",
+  "checker": "measure_ordered"
+ },
+ {
+  "id": "measure_order(order,xs)",
+  "givens": [
+   "order",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "xs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the amounts in that order",
+  "checker": "measure_ordered"
+ },
+ {
+  "id": "measure_sum(unit,xs)",
+  "givens": [
+   "unit",
+   "xs"
+  ],
+  "notation": {
+   "unit": "writing",
+   "xs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "their total in that unit",
+  "checker": "measure_total"
+ },
+ {
+  "id": "measure_times(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "how many times as much a is as b",
+  "checker": "measure_ratio"
+ },
+ {
+  "id": "measure_times(a,b)#2",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "b": "writing"
+  },
+  "requested": "how many times as much a is as b",
+  "checker": "measure_ratio"
+ },
+ {
+  "id": "measure_with_ruler(length,marks,unit)",
+  "givens": [
+   "length",
+   "marks",
+   "unit"
+  ],
+  "notation": {
+   "length": "mixed",
+   "marks": "fraction",
+   "unit": "writing"
+  },
+  "requested": "the object's length to the nearest mark",
+  "checker": "measure_with_ruler"
+ },
+ {
+  "id": "minute_turn(amount,unit)",
+  "givens": [
+   "amount",
+   "unit"
+  ],
+  "notation": {
+   "amount": "whole",
+   "unit": "writing"
+  },
+  "requested": "how many degrees the minute hand turns in it",
+  "checker": "minute_turn"
+ },
+ {
+  "id": "minute_turn(amount,unit)#1",
+  "givens": [
+   "amount",
+   "unit"
+  ],
+  "notation": {
+   "amount": "whole",
+   "unit": "writing"
+  },
+  "requested": "how many degrees the minute hand turns in it",
+  "checker": "minute_turn"
+ },
+ {
+  "id": "minute_turn(amount,unit)#2",
+  "givens": [
+   "amount",
+   "unit"
+  ],
+  "notation": {
+   "amount": "decimal",
+   "unit": "writing"
+  },
+  "requested": "how many degrees the minute hand turns in it",
+  "checker": "minute_turn"
+ },
+ {
+  "id": "minute_turn(end,start)",
+  "givens": [
+   "end",
+   "start"
+  ],
+  "notation": {
+   "end": "writing",
+   "start": "writing"
+  },
+  "requested": "how many degrees the minute hand turns in it",
+  "checker": "minute_turn"
+ },
+ {
+  "id": "minutes_for_minute_turn(d)",
+  "givens": [
+   "d"
+  ],
+  "notation": {
+   "d": "whole"
+  },
+  "requested": "the minutes the minute hand takes to turn d°",
+  "checker": "minutes_for_turn_d"
+ },
+ {
+  "id": "minutes_for_turn(d,start)",
+  "givens": [
+   "d",
+   "start"
+  ],
+  "notation": {
+   "d": "whole",
+   "start": "writing"
+  },
+  "requested": "the times at which the minute hand has turned d° from where it started",
+  "checker": "minutes_for_turn_time"
+ },
+ {
   "id": "missing_addend(a,s)",
   "givens": [
    "a",
@@ -1199,6 +4847,76 @@
   },
   "requested": "the unknown addend",
   "checker": "missing_addend"
+ },
+ {
+  "id": "missing_digit_compare(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "which is greater, for every value of the digit (or for which values)",
+  "checker": "missing_digit_compare"
+ },
+ {
+  "id": "missing_digits_fill(digits,statements)",
+  "givens": [
+   "digits",
+   "statements"
+  ],
+  "notation": {
+   "digits": "flag",
+   "statements": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "a placing of the digits that makes every statement true",
+  "checker": "missing_digits_fill"
+ },
+ {
+  "id": "missing_divisor(a,q)",
+  "givens": [
+   "a",
+   "q"
+  ],
+  "notation": {
+   "a": "whole",
+   "q": "whole"
+  },
+  "requested": "the unknown divisor",
+  "checker": "missing_divisor"
+ },
+ {
+  "id": "missing_factor(a,p)",
+  "givens": [
+   "a",
+   "p"
+  ],
+  "notation": {
+   "a": "whole",
+   "p": "whole"
+  },
+  "requested": "the unknown factor",
+  "checker": "missing_factor"
+ },
+ {
+  "id": "missing_factor(b,p)",
+  "givens": [
+   "b",
+   "p"
+  ],
+  "notation": {
+   "b": "whole",
+   "p": "whole"
+  },
+  "requested": "the unknown factor",
+  "checker": "missing_factor"
  },
  {
   "id": "missing_part(part,whole)",
@@ -1227,6 +4945,1890 @@
   "checker": "missing_part_amount"
  },
  {
+  "id": "missing_subtrahend(a,d)",
+  "givens": [
+   "a",
+   "d"
+  ],
+  "notation": {
+   "a": "whole",
+   "d": "whole"
+  },
+  "requested": "the unknown",
+  "checker": "missing_subtrahend"
+ },
+ {
+  "id": "missing_tenths_numerator(a,s)",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "whole",
+   "s": "whole"
+  },
+  "requested": "the numerator k",
+  "checker": "missing_tenths_numerator"
+ },
+ {
+  "id": "mixed_order(order,xs)",
+  "givens": [
+   "order",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\"",
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "the list in that order",
+  "checker": "mixed_order"
+ },
+ {
+  "id": "mixed_order(order,xs)#1",
+  "givens": [
+   "order",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\"",
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "the list in that order",
+  "checker": "mixed_order"
+ },
+ {
+  "id": "mixed_order(order,xs)#2",
+  "givens": [
+   "order",
+   "xs"
+  ],
+  "notation": {
+   "order": "writing",
+   "xs": [
+    "list",
+    [
+     "\"decimal\"",
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the list in that order",
+  "checker": "mixed_order"
+ },
+ {
+  "id": "model_comparisons_correct(pairs,x,y)",
+  "givens": [
+   "pairs",
+   "x",
+   "y"
+  ],
+  "notation": {
+   "pairs": [
+    "list",
+    [
+     "[\"table\", [\"\\\"writing\\\"\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"\\\"writing\\\"\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"\\\"writing\\\"\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"\\\"writing\\\"\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"\\\"writing\\\"\", \"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\", \\\"\\\\\\\"writing\\\\\\\"\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ],
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "the pairs that show x and y (same-size wholes) with the right sign",
+  "checker": "model_comparisons_correct"
+ },
+ {
+  "id": "model_decimal(model)",
+  "givens": [
+   "model"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the decimal the shaded parts show",
+  "checker": "model_value"
+ },
+ {
+  "id": "model_decimal_among(model,xs)",
+  "givens": [
+   "model",
+   "xs"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the decimals in the list equal to the shaded part",
+  "checker": "model_decimal_among"
+ },
+ {
+  "id": "model_decimal_less(model)",
+  "givens": [
+   "model"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a decimal less than the shaded part",
+  "checker": "model_decimal_less"
+ },
+ {
+  "id": "model_equiv_among(model,xs)",
+  "givens": [
+   "model",
+   "xs"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "the fractions in the list equal to the shaded part",
+  "checker": "fracs_equal_to_model"
+ },
+ {
+  "id": "models_as_hundredths_sum(hundredths,tenths)",
+  "givens": [
+   "hundredths",
+   "tenths"
+  ],
+  "notation": {
+   "hundredths": "whole",
+   "tenths": "whole"
+  },
+  "requested": "their sum written as hundredths",
+  "checker": "models_as_hundredths_sum"
+ },
+ {
+  "id": "models_sum(models)",
+  "givens": [
+   "models"
+  ],
+  "notation": {
+   "models": [
+    "list",
+    [
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the total fraction of a whole the shaded parts make",
+  "checker": "models_total"
+ },
+ {
+  "id": "more_by(d,n)",
+  "givens": [
+   "d",
+   "n"
+  ],
+  "notation": {
+   "d": "whole",
+   "n": "whole"
+  },
+  "requested": "the number d more than n",
+  "checker": "more_by"
+ },
+ {
+  "id": "most_factors_upto(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "the numbers from 1 to n with the most factors",
+  "checker": "most_factors_upto"
+ },
+ {
+  "id": "multiple_index(b,v)",
+  "givens": [
+   "b",
+   "v"
+  ],
+  "notation": {
+   "b": "whole",
+   "v": "whole"
+  },
+  "requested": "which multiple of b v is (v = k × b; k)",
+  "checker": "multiple_index"
+ },
+ {
+  "id": "multiple_of(above,k)",
+  "givens": [
+   "above",
+   "k"
+  ],
+  "notation": {
+   "above": "whole",
+   "k": "whole"
+  },
+  "requested": "a multiple of k greater than `above`",
+  "checker": "multiple_of"
+ },
+ {
+  "id": "multiples_around(n,u)",
+  "givens": [
+   "n",
+   "u"
+  ],
+  "notation": {
+   "n": "whole",
+   "u": "whole"
+  },
+  "requested": "the multiples of u just below and just above n",
+  "checker": "multiples_around"
+ },
+ {
+  "id": "multiples_upto(k,ks,until_multiple_of)",
+  "givens": [
+   "k",
+   "ks",
+   "until_multiple_of"
+  ],
+  "notation": {
+   "k": "flag",
+   "ks": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "until_multiple_of": "whole"
+  },
+  "requested": "every multiple of k from k up to the limit",
+  "checker": "multiples_upto"
+ },
+ {
+  "id": "multiples_upto(k,n)",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "every multiple of k from k up to the limit",
+  "checker": "multiples_upto"
+ },
+ {
+  "id": "nearest_among(x,xs)",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "writing",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the number in the list nearest x",
+  "checker": "nearest_among"
+ },
+ {
+  "id": "nearest_among(x,xs)#2",
+  "givens": [
+   "x",
+   "xs"
+  ],
+  "notation": {
+   "x": "decimal",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the number in the list nearest x",
+  "checker": "nearest_among"
+ },
+ {
+  "id": "needs_regroup(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "whether subtracting place by place needs a unit decomposed",
+  "checker": "needs_regroup"
+ },
+ {
+  "id": "nl_between_marks(between,line,nearer)",
+  "givens": [
+   "between",
+   "line",
+   "nearer"
+  ],
+  "notation": {
+   "between": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "nearer": "whole"
+  },
+  "requested": "a fraction the point could show (between the two marks' numbers, nearer the one it is nearer)",
+  "checker": "line_between"
+ },
+ {
+  "id": "nl_between_marks(between,line,nearer)#1",
+  "givens": [
+   "between",
+   "line",
+   "nearer"
+  ],
+  "notation": {
+   "between": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "nearer": "whole"
+  },
+  "requested": "a fraction the point could show (between the two marks' numbers, nearer the one it is nearer)",
+  "checker": "line_between"
+ },
+ {
+  "id": "nl_between_marks(between,line,nearer)#2",
+  "givens": [
+   "between",
+   "line",
+   "nearer"
+  ],
+  "notation": {
+   "between": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "nearer": "whole"
+  },
+  "requested": "a fraction the point could show (between the two marks' numbers, nearer the one it is nearer)",
+  "checker": "line_between"
+ },
+ {
+  "id": "nl_choose_line(lines,x)",
+  "givens": [
+   "lines",
+   "x"
+  ],
+  "notation": {
+   "lines": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "a line on which 1/d can be marked by cutting each part equally",
+  "checker": "line_for_unit"
+ },
+ {
+  "id": "nl_distance_to(b,line)",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "fraction",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the point's number is from b",
+  "checker": "line_distance"
+ },
+ {
+  "id": "nl_distance_to(b,line)#1",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "fraction",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the point's number is from b",
+  "checker": "line_distance"
+ },
+ {
+  "id": "nl_distance_to(b,line)#2",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "whole",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the point's number is from b",
+  "checker": "line_distance"
+ },
+ {
+  "id": "nl_distance_to(b,line)#3",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "fraction",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the point's number is from b",
+  "checker": "line_distance"
+ },
+ {
+  "id": "nl_distance_to(b,line)#4",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "whole",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the point's number is from b",
+  "checker": "line_distance"
+ },
+ {
+  "id": "nl_jump_size(jump,line)",
+  "givens": [
+   "jump",
+   "line"
+  ],
+  "notation": {
+   "jump": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the jump goes, and which way",
+  "checker": "line_jump"
+ },
+ {
+  "id": "nl_jump_size(jump,line)#1",
+  "givens": [
+   "jump",
+   "line"
+  ],
+  "notation": {
+   "jump": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the jump goes, and which way",
+  "checker": "line_jump"
+ },
+ {
+  "id": "nl_jump_size(jump,line)#2",
+  "givens": [
+   "jump",
+   "line"
+  ],
+  "notation": {
+   "jump": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "how far the jump goes, and which way",
+  "checker": "line_jump"
+ },
+ {
+  "id": "nl_label_ticks(line)",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the number at every mark",
+  "checker": "line_labels"
+ },
+ {
+  "id": "nl_locate(line,x)",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "decimal"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#1",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "decimal"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#2",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "decimal"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#3",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"decimal\"",
+     "\"whole\""
+    ]
+   ],
+   "x": "decimal"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#4",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "whole"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#5",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#6",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#7",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"decimal\"",
+     "\"whole\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_locate(line,x)#8",
+  "givens": [
+   "line",
+   "x"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "x": "decimal"
+  },
+  "requested": "the mark (or place between marks) where x lies",
+  "checker": "line_mark"
+ },
+ {
+  "id": "nl_names(line)",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "two or more fractions the point shows",
+  "checker": "line_names"
+ },
+ {
+  "id": "nl_names(line)#1",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "two or more fractions the point shows",
+  "checker": "line_names"
+ },
+ {
+  "id": "nl_names(line)#2",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "two or more fractions the point shows",
+  "checker": "line_names"
+ },
+ {
+  "id": "nl_read(line)",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the number at the point",
+  "checker": "line_value"
+ },
+ {
+  "id": "nl_read(line)#1",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the number at the point",
+  "checker": "line_value"
+ },
+ {
+  "id": "nl_read(line)#2",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the number at the point",
+  "checker": "line_value"
+ },
+ {
+  "id": "nl_read(line)#3",
+  "givens": [
+   "line"
+  ],
+  "notation": {
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the number at the point",
+  "checker": "line_value"
+ },
+ {
+  "id": "nl_vs_benchmark(b,between,line,nearer)",
+  "givens": [
+   "b",
+   "between",
+   "line",
+   "nearer"
+  ],
+  "notation": {
+   "b": "decimal",
+   "between": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "nearer": "whole"
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "nl_vs_benchmark(b,line)",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "whole",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "nl_vs_benchmark(b,line)#2",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "fraction",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "nl_vs_benchmark(b,line)#3",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "whole",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"fraction\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "nl_vs_benchmark(b,line)#4",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "fraction",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "nl_vs_benchmark(b,line)#5",
+  "givens": [
+   "b",
+   "line"
+  ],
+  "notation": {
+   "b": "decimal",
+   "line": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"table\", [\"\\\"decimal\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the point's number is less than, equal to or greater than b",
+  "checker": "line_vs_b"
+ },
+ {
+  "id": "non_multiple_of(k)",
+  "givens": [
+   "k"
+  ],
+  "notation": {
+   "k": "whole"
+  },
+  "requested": "a whole number that is not a multiple of k",
+  "checker": "non_multiple_of"
+ },
+ {
+  "id": "nth_in_order(k,xs)",
+  "givens": [
+   "k",
+   "xs"
+  ],
+  "notation": {
+   "k": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the k-th least",
+  "checker": "nth_in_order"
+ },
+ {
+  "id": "nth_in_order(k,xs)#1",
+  "givens": [
+   "k",
+   "xs"
+  ],
+  "notation": {
+   "k": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the k-th least",
+  "checker": "nth_in_order"
+ },
+ {
+  "id": "nth_in_order(k,xs)#2",
+  "givens": [
+   "k",
+   "xs"
+  ],
+  "notation": {
+   "k": "whole",
+   "xs": [
+    "list",
+    [
+     "\"decimal\""
+    ]
+   ]
+  },
+  "requested": "the k-th least",
+  "checker": "nth_in_order"
+ },
+ {
+  "id": "number_words(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "n in words",
+  "checker": "number_words"
+ },
+ {
+  "id": "numbers_meeting_among(factor,multiple_of,xs)",
+  "givens": [
+   "factor",
+   "multiple_of",
+   "xs"
+  ],
+  "notation": {
+   "factor": "whole",
+   "multiple_of": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list meeting every condition",
+  "checker": "numbers_meeting_among"
+ },
+ {
+  "id": "numbers_meeting_among(multiple_of,not_factor_of,xs)",
+  "givens": [
+   "multiple_of",
+   "not_factor_of",
+   "xs"
+  ],
+  "notation": {
+   "multiple_of": "whole",
+   "not_factor_of": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list meeting every condition",
+  "checker": "numbers_meeting_among"
+ },
+ {
+  "id": "numbers_with_factor_count(c,n)",
+  "givens": [
+   "c",
+   "n"
+  ],
+  "notation": {
+   "c": "whole",
+   "n": "whole"
+  },
+  "requested": "every whole number from 1 to n with exactly c factors",
+  "checker": "numbers_with_factor_count"
+ },
+ {
+  "id": "odd_factor_count_upto(n)",
+  "givens": [
+   "n"
+  ],
+  "notation": {
+   "n": "whole"
+  },
+  "requested": "every whole number from 1 to n with an odd number of factors",
+  "checker": "odd_factor_count_upto"
+ },
+ {
+  "id": "off_by(d,x)",
+  "givens": [
+   "d",
+   "x"
+  ],
+  "notation": {
+   "d": "fraction",
+   "x": "mixed"
+  },
+  "requested": "the amounts it could really be",
+  "checker": "off_by"
+ },
+ {
+  "id": "packages_for_rounded(need,size,u)",
+  "givens": [
+   "need",
+   "size",
+   "u"
+  ],
+  "notation": {
+   "need": "whole",
+   "size": "whole",
+   "u": "whole"
+  },
+  "requested": "how many packages are surely enough",
+  "checker": "packages_for_rounded"
+ },
+ {
+  "id": "packages_needed(k,n)",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "the least number of packages holding at least n",
+  "checker": "packages_needed"
+ },
+ {
+  "id": "packages_needed(k,n)#1",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "the least number of packages holding at least n",
+  "checker": "packages_needed"
+ },
+ {
+  "id": "packages_needed(k,n)#2",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "writing"
+  },
+  "requested": "the least number of packages holding at least n",
+  "checker": "packages_needed"
+ },
+ {
+  "id": "packages_spare(k,n)",
+  "givens": [
+   "k",
+   "n"
+  ],
+  "notation": {
+   "k": "whole",
+   "n": "whole"
+  },
+  "requested": "how many places are left empty in the least number of packages holding n",
+  "checker": "packages_spare"
+ },
+ {
+  "id": "pair_meeting(condition,xs)",
+  "givens": [
+   "condition",
+   "xs"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "[\"list\", [\"\\\"fraction\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "two of the fractions meeting it",
+  "checker": "pair_meeting"
+ },
+ {
+  "id": "pair_meeting(condition,xs)#2",
+  "givens": [
+   "condition",
+   "xs"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "two of the fractions meeting it",
+  "checker": "pair_meeting"
+ },
+ {
+  "id": "pairs_within(d,ns)",
+  "givens": [
+   "d",
+   "ns"
+  ],
+  "notation": {
+   "d": "whole",
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the pairs in the list less than d apart",
+  "checker": "pairs_within"
+ },
+ {
+  "id": "part_plus_less(a,d)",
+  "givens": [
+   "a",
+   "d"
+  ],
+  "notation": {
+   "a": "whole",
+   "d": "whole"
+  },
+  "requested": "the two amounts together",
+  "checker": "part_plus_less"
+ },
+ {
+  "id": "part_plus_times(a,k)",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "whole"
+  },
+  "requested": "the two amounts together",
+  "checker": "part_plus_times"
+ },
+ {
+  "id": "pattern_contains(start,step,v)",
+  "givens": [
+   "start",
+   "step",
+   "v"
+  ],
+  "notation": {
+   "start": "whole",
+   "step": "whole",
+   "v": "whole"
+  },
+  "requested": "whether v is a term (and at which step)",
+  "checker": "pattern_contains"
+ },
+ {
+  "id": "pattern_has_parity(parity,start,step)",
+  "givens": [
+   "parity",
+   "start",
+   "step"
+  ],
+  "notation": {
+   "parity": "writing",
+   "start": "whole",
+   "step": "whole"
+  },
+  "requested": "whether any term is even (or odd)",
+  "checker": "pattern_has_parity"
+ },
+ {
+  "id": "pattern_next_from_terms(terms)",
+  "givens": [
+   "terms"
+  ],
+  "notation": {
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the next term",
+  "checker": "pattern_next_from_terms"
+ },
+ {
+  "id": "pattern_rule_from_terms(terms)",
+  "givens": [
+   "terms"
+  ],
+  "notation": {
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the rule (one operation applied each step) that makes them",
+  "checker": "pattern_rule_from_terms"
+ },
+ {
+  "id": "pattern_term(n,start,step)",
+  "givens": [
+   "n",
+   "start",
+   "step"
+  ],
+  "notation": {
+   "n": "whole",
+   "start": "whole",
+   "step": "whole"
+  },
+  "requested": "the n-th term",
+  "checker": "pattern_term"
+ },
+ {
+  "id": "pattern_term_parity(n,terms)",
+  "givens": [
+   "n",
+   "terms"
+  ],
+  "notation": {
+   "n": "whole",
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "whether the n-th term is even or odd",
+  "checker": "pattern_term_parity"
+ },
+ {
+  "id": "pattern_terms(after,k,start,step)",
+  "givens": [
+   "after",
+   "k",
+   "start",
+   "step"
+  ],
+  "notation": {
+   "after": "whole",
+   "k": "whole",
+   "start": "whole",
+   "step": "whole"
+  },
+  "requested": "the first k terms (or the next k after given terms)",
+  "checker": "pattern_terms"
+ },
+ {
+  "id": "pattern_terms(k,start,step)",
+  "givens": [
+   "k",
+   "start",
+   "step"
+  ],
+  "notation": {
+   "k": "whole",
+   "start": "whole",
+   "step": "whole"
+  },
+  "requested": "the first k terms (or the next k after given terms)",
+  "checker": "pattern_terms"
+ },
+ {
+  "id": "patterns_same_rule_among(patterns,terms)",
+  "givens": [
+   "patterns",
+   "terms"
+  ],
+  "notation": {
+   "patterns": [
+    "list",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the patterns in the list made by the same rule",
+  "checker": "patterns_same_rule_among"
+ },
+ {
+  "id": "per_each_total(each,n)",
+  "givens": [
+   "each",
+   "n"
+  ],
+  "notation": {
+   "each": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "n": "whole"
+  },
+  "requested": "the total for all n",
+  "checker": "per_each_total"
+ },
+ {
+  "id": "per_each_total(each,n)#2",
+  "givens": [
+   "each",
+   "n"
+  ],
+  "notation": {
+   "each": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "n": "whole"
+  },
+  "requested": "the total for all n",
+  "checker": "per_each_total"
+ },
+ {
+  "id": "perimeter_expr_match(exprs,shapes)",
+  "givens": [
+   "exprs",
+   "shapes"
+  ],
+  "notation": {
+   "exprs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\", \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\", \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\", \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "which expression gives which shape's perimeter",
+  "checker": "perimeter_expr_match"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "\"writing\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#1",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "\"writing\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#2",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#3",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#4",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#5",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#6",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "\"writing\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape)#7",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_from_attributes(shape,unit)",
+  "givens": [
+   "shape",
+   "unit"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"\\\"whole\\\"\"]]",
+     "[\"table\", [\"[\\\"table\\\", [\\\"\\\\\\\"mixed\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its perimeter, or that it can't be found",
+  "checker": "perimeter_from_attributes"
+ },
+ {
+  "id": "perimeter_of_kind(shape,side)",
+  "givens": [
+   "shape",
+   "side"
+  ],
+  "notation": {
+   "shape": "writing",
+   "side": "whole"
+  },
+  "requested": "its perimeter",
+  "checker": "perimeter_of_kind"
+ },
+ {
+  "id": "perimeters_compare(r1,r2)",
+  "givens": [
+   "r1",
+   "r2"
+  ],
+  "notation": {
+   "r1": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "r2": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "whether their perimeters are equal, or which is greater",
+  "checker": "perimeters_compare"
+ },
+ {
+  "id": "place_value_ratio(n,places)",
+  "givens": [
+   "n",
+   "places"
+  ],
+  "notation": {
+   "n": "whole",
+   "places": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "how many times the value of the digit in one place is its value in the other",
+  "checker": "place_value_ratio"
+ },
+ {
+  "id": "polygon_angle_classify(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether that angle is acute, right, obtuse or straight",
+  "checker": "polygon_angle_classify"
+ },
+ {
+  "id": "polygon_perimeter(sides,unit)",
+  "givens": [
+   "sides",
+   "unit"
+  ],
+  "notation": {
+   "sides": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its perimeter in a given unit",
+  "checker": "polygon_perimeter_units"
+ },
+ {
+  "id": "polygon_perimeter_sides(sides,unit)",
+  "givens": [
+   "sides",
+   "unit"
+  ],
+  "notation": {
+   "sides": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its perimeter",
+  "checker": "polygon_perimeter_sides"
+ },
+ {
+  "id": "polygon_perimeter_sides(sides,unit)#2",
+  "givens": [
+   "sides",
+   "unit"
+  ],
+  "notation": {
+   "sides": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its perimeter",
+  "checker": "polygon_perimeter_sides"
+ },
+ {
+  "id": "polygon_perimeter_sides(sides,unit)#3",
+  "givens": [
+   "sides",
+   "unit"
+  ],
+  "notation": {
+   "sides": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its perimeter",
+  "checker": "polygon_perimeter_sides"
+ },
+ {
   "id": "prime_test(n)",
   "givens": [
    "n"
@@ -1236,6 +6838,22 @@
   },
   "requested": "whether n is prime or composite",
   "checker": "prime_or_composite"
+ },
+ {
+  "id": "primes_among(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the prime numbers in the list",
+  "checker": "primes_among"
  },
  {
   "id": "product(a,b)",
@@ -1266,6 +6884,38 @@
   "checker": "product"
  },
  {
+  "id": "protractor_read(rays)",
+  "givens": [
+   "rays"
+  ],
+  "notation": {
+   "rays": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the angle's measure",
+  "checker": "protractor_read"
+ },
+ {
+  "id": "protractor_read(rays)#2",
+  "givens": [
+   "rays"
+  ],
+  "notation": {
+   "rays": [
+    "list",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the angle's measure",
+  "checker": "protractor_read"
+ },
+ {
   "id": "quotient(a,b)",
   "givens": [
    "a",
@@ -1292,6 +6942,390 @@
   "checker": "quotient_remainder"
  },
  {
+  "id": "ratio_of(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "how many times b is a",
+  "checker": "times_k_ab"
+ },
+ {
+  "id": "rect_area(c,r)",
+  "givens": [
+   "c",
+   "r"
+  ],
+  "notation": {
+   "c": "whole",
+   "r": "whole"
+  },
+  "requested": "its area in square units",
+  "checker": "rect_area_rc"
+ },
+ {
+  "id": "rect_area_lw(l,w)",
+  "givens": [
+   "l",
+   "w"
+  ],
+  "notation": {
+   "l": "whole",
+   "w": "whole"
+  },
+  "requested": "its area",
+  "checker": "rect_area_lw"
+ },
+ {
+  "id": "rect_area_lw(l,w)#1",
+  "givens": [
+   "l",
+   "w"
+  ],
+  "notation": {
+   "l": "whole",
+   "w": "whole"
+  },
+  "requested": "its area",
+  "checker": "rect_area_lw"
+ },
+ {
+  "id": "rect_area_lw(l,w)#2",
+  "givens": [
+   "l",
+   "w"
+  ],
+  "notation": {
+   "l": "writing",
+   "w": "writing"
+  },
+  "requested": "its area",
+  "checker": "rect_area_lw"
+ },
+ {
+  "id": "rect_from_area_and_difference(A,d)",
+  "givens": [
+   "A",
+   "d"
+  ],
+  "notation": {
+   "A": "whole",
+   "d": "whole"
+  },
+  "requested": "its side lengths and perimeter",
+  "checker": "rect_from_area_and_difference"
+ },
+ {
+  "id": "rect_from_product(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "a rectangle on the grid whose area the product gives (a by b)",
+  "checker": "rect_from_product"
+ },
+ {
+  "id": "rect_perimeter(l,w)",
+  "givens": [
+   "l",
+   "w"
+  ],
+  "notation": {
+   "l": "whole",
+   "w": "whole"
+  },
+  "requested": "its perimeter",
+  "checker": "rect_perimeter"
+ },
+ {
+  "id": "rect_same_perimeter_less_area(r1,r2)",
+  "givens": [
+   "r1",
+   "r2"
+  ],
+  "notation": {
+   "r1": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "r2": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a rectangle with R1's perimeter and less area than R2",
+  "checker": "rect_same_perimeter_less_area"
+ },
+ {
+  "id": "rect_side_from_area(A,side)",
+  "givens": [
+   "A",
+   "side"
+  ],
+  "notation": {
+   "A": "whole",
+   "side": "whole"
+  },
+  "requested": "the other side length",
+  "checker": "rect_side_from_area"
+ },
+ {
+  "id": "rect_side_from_area(area,side)",
+  "givens": [
+   "area",
+   "side"
+  ],
+  "notation": {
+   "area": "whole",
+   "side": "whole"
+  },
+  "requested": "the other side length",
+  "checker": "rect_side_from_area"
+ },
+ {
+  "id": "rect_side_from_perimeter(P,l)",
+  "givens": [
+   "P",
+   "l"
+  ],
+  "notation": {
+   "P": "writing",
+   "l": "writing"
+  },
+  "requested": "its width",
+  "checker": "rect_side_from_perimeter"
+ },
+ {
+  "id": "rect_side_from_perimeter(P,l)#2",
+  "givens": [
+   "P",
+   "l"
+  ],
+  "notation": {
+   "P": "whole",
+   "l": "whole"
+  },
+  "requested": "its width",
+  "checker": "rect_side_from_perimeter"
+ },
+ {
+  "id": "rect_sides_for_perimeter(P,whole)",
+  "givens": [
+   "P",
+   "whole"
+  ],
+  "notation": {
+   "P": "whole",
+   "whole": "flag"
+  },
+  "requested": "every length and width of a rectangle with perimeter P",
+  "checker": "rect_sides_for_perimeter"
+ },
+ {
+  "id": "rectilinear_area(sides,unit)",
+  "givens": [
+   "sides",
+   "unit"
+  ],
+  "notation": {
+   "sides": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "unit": "writing"
+  },
+  "requested": "its area",
+  "checker": "rectilinear_area"
+ },
+ {
+  "id": "rects_same_area_other_perimeter_among(r,rects)",
+  "givens": [
+   "r",
+   "rects"
+  ],
+  "notation": {
+   "r": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "rects": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the rectangles with R's area and a different perimeter",
+  "checker": "rects_same_area_other_perimeter"
+ },
+ {
+  "id": "related_mult_fact(eq)",
+  "givens": [
+   "eq"
+  ],
+  "notation": {
+   "eq": "writing"
+  },
+  "requested": "the multiplication equation relating the same numbers",
+  "checker": "related_mult_fact"
+ },
+ {
+  "id": "repeat_count(extra,k,repeats)",
+  "givens": [
+   "extra",
+   "k",
+   "repeats"
+  ],
+  "notation": {
+   "extra": "whole",
+   "k": "whole",
+   "repeats": "whole"
+  },
+  "requested": "how many items in all",
+  "checker": "repeat_count"
+ },
+ {
+  "id": "repeat_extend(count,unit)",
+  "givens": [
+   "count",
+   "unit"
+  ],
+  "notation": {
+   "count": "whole",
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the pattern continued to that many items (or one more repeat)",
+  "checker": "repeat_extend"
+ },
+ {
+  "id": "repeat_nth(n,unit)",
+  "givens": [
+   "n",
+   "unit"
+  ],
+  "notation": {
+   "n": "whole",
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the item at position n",
+  "checker": "repeat_nth"
+ },
+ {
+  "id": "repeat_pattern_meet(a,after,b)",
+  "givens": [
+   "a",
+   "after",
+   "b"
+  ],
+  "notation": {
+   "a": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "after": "whole",
+   "b": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the next position where both have the same item",
+  "checker": "repeat_pattern_meet"
+ },
+ {
+  "id": "repeat_positions(after,item,k,next,unit)",
+  "givens": [
+   "after",
+   "item",
+   "k",
+   "next",
+   "unit"
+  ],
+  "notation": {
+   "after": "whole",
+   "item": "writing",
+   "k": "flag",
+   "next": "whole",
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the positions of that item up to the limit (or its first k positions)",
+  "checker": "repeat_positions"
+ },
+ {
+  "id": "repeat_positions(item,k,unit)",
+  "givens": [
+   "item",
+   "k",
+   "unit"
+  ],
+  "notation": {
+   "item": "writing",
+   "k": "whole",
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the positions of that item up to the limit (or its first k positions)",
+  "checker": "repeat_positions"
+ },
+ {
+  "id": "repeat_positions(item,limit,unit)",
+  "givens": [
+   "item",
+   "limit",
+   "unit"
+  ],
+  "notation": {
+   "item": "writing",
+   "limit": "whole",
+   "unit": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the positions of that item up to the limit (or its first k positions)",
+  "checker": "repeat_positions"
+ },
+ {
   "id": "round(n,u)",
   "givens": [
    "n",
@@ -1305,6 +7339,1142 @@
   "checker": "rounded_u"
  },
  {
+  "id": "round_among(ns,t,u)",
+  "givens": [
+   "ns",
+   "t",
+   "u"
+  ],
+  "notation": {
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "t": "whole",
+   "u": "whole"
+  },
+  "requested": "the numbers in the list that round to t at the nearest u",
+  "checker": "round_among"
+ },
+ {
+  "id": "round_among(t,u,xs)",
+  "givens": [
+   "t",
+   "u",
+   "xs"
+  ],
+  "notation": {
+   "t": "whole",
+   "u": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list that round to t at the nearest u",
+  "checker": "round_among"
+ },
+ {
+  "id": "round_preimage(t,u)",
+  "givens": [
+   "t",
+   "u"
+  ],
+  "notation": {
+   "t": "whole",
+   "u": "whole"
+  },
+  "requested": "every whole number that rounds to t at the nearest u",
+  "checker": "round_preimage"
+ },
+ {
+  "id": "round_range_preimage(a,b,d,u)",
+  "givens": [
+   "a",
+   "b",
+   "d",
+   "u"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "d": "whole",
+   "u": "whole"
+  },
+  "requested": "two numbers, one rounding to each, within d of each other (or why none can be)",
+  "checker": "round_range_preimage"
+ },
+ {
+  "id": "round_riddle(values)",
+  "givens": [
+   "values"
+  ],
+  "notation": {
+   "values": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a number that rounds to both",
+  "checker": "round_riddle"
+ },
+ {
+  "id": "round_to_both(targets)",
+  "givens": [
+   "targets"
+  ],
+  "notation": {
+   "targets": [
+    "list",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "a whole number that rounds to both",
+  "checker": "round_to_both"
+ },
+ {
+  "id": "rule_meeting_condition(condition,terms)",
+  "givens": [
+   "condition",
+   "terms"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "a rule of two operations giving those terms and meeting the condition",
+  "checker": "rule_meeting_condition"
+ },
+ {
+  "id": "rule_pattern_term(n,rule,start)",
+  "givens": [
+   "n",
+   "rule",
+   "start"
+  ],
+  "notation": {
+   "n": "whole",
+   "rule": "writing",
+   "start": "whole"
+  },
+  "requested": "the n-th term",
+  "checker": "rule_pattern_term"
+ },
+ {
+  "id": "rule_pattern_terms(k,rule,terms)",
+  "givens": [
+   "k",
+   "rule",
+   "terms"
+  ],
+  "notation": {
+   "k": "whole",
+   "rule": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the next k terms",
+  "checker": "rule_pattern_terms"
+ },
+ {
+  "id": "same_fraction_different_wholes(wholes,x)",
+  "givens": [
+   "wholes",
+   "x"
+  ],
+  "notation": {
+   "wholes": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "x": "fraction"
+  },
+  "requested": "whether that fraction of each is the same amount",
+  "checker": "same_fraction_different_wholes"
+ },
+ {
+  "id": "scale_read(labels,level,marks_every,unit)",
+  "givens": [
+   "labels",
+   "level",
+   "marks_every",
+   "unit"
+  ],
+  "notation": {
+   "labels": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "level": "whole",
+   "marks_every": "whole",
+   "unit": "writing"
+  },
+  "requested": "the amount the level shows",
+  "checker": "scale_read_level"
+ },
+ {
+  "id": "shape_angle_classify(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": "writing"
+  },
+  "requested": "whether that angle is acute, right, obtuse or straight",
+  "checker": "shape_angle_classify"
+ },
+ {
+  "id": "shape_cut_kind(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the kind of shape each piece is",
+  "checker": "shape_cut_kind"
+ },
+ {
+  "id": "shape_is(of,shape)",
+  "givens": [
+   "of",
+   "shape"
+  ],
+  "notation": {
+   "of": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the shape is of that kind",
+  "checker": "shape_is"
+ },
+ {
+  "id": "shape_is(of,shape)#1",
+  "givens": [
+   "of",
+   "shape"
+  ],
+  "notation": {
+   "of": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the shape is of that kind",
+  "checker": "shape_is"
+ },
+ {
+  "id": "shape_is(of,shape)#2",
+  "givens": [
+   "of",
+   "shape"
+  ],
+  "notation": {
+   "of": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the shape is of that kind",
+  "checker": "shape_is"
+ },
+ {
+  "id": "shape_is(of,shape)#3",
+  "givens": [
+   "of",
+   "shape"
+  ],
+  "notation": {
+   "of": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the shape is of that kind",
+  "checker": "shape_is"
+ },
+ {
+  "id": "shape_is(of,shape)#4",
+  "givens": [
+   "of",
+   "shape"
+  ],
+  "notation": {
+   "of": "writing",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the shape is of that kind",
+  "checker": "shape_is"
+ },
+ {
+  "id": "shape_kind_from_attributes(attributes,kinds)",
+  "givens": [
+   "attributes",
+   "kinds"
+  ],
+  "notation": {
+   "attributes": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "kinds": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the kind it could be",
+  "checker": "shape_kind_from_attributes"
+ },
+ {
+  "id": "shape_meeting_angle_counts(acute,obtuse,shapes)",
+  "givens": [
+   "acute",
+   "obtuse",
+   "shapes"
+  ],
+  "notation": {
+   "acute": "whole",
+   "obtuse": "whole",
+   "shapes": [
+    "list",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes with those counts",
+  "checker": "shape_meeting_angle_counts"
+ },
+ {
+  "id": "shape_meeting_angle_counts(obtuse,shapes)",
+  "givens": [
+   "obtuse",
+   "shapes"
+  ],
+  "notation": {
+   "obtuse": "whole",
+   "shapes": [
+    "list",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes with those counts",
+  "checker": "shape_meeting_angle_counts"
+ },
+ {
+  "id": "shape_possible(condition,shape)",
+  "givens": [
+   "condition",
+   "shape"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shape": "writing"
+  },
+  "requested": "whether a shape of that kind can meet it",
+  "checker": "shape_possible"
+ },
+ {
+  "id": "shape_possible(condition,shape)#1",
+  "givens": [
+   "condition",
+   "shape"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shape": "writing"
+  },
+  "requested": "whether a shape of that kind can meet it",
+  "checker": "shape_possible"
+ },
+ {
+  "id": "shape_possible(condition,shape)#2",
+  "givens": [
+   "condition",
+   "shape"
+  ],
+  "notation": {
+   "condition": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shape": "writing"
+  },
+  "requested": "whether a shape of that kind can meet it",
+  "checker": "shape_possible"
+ },
+ {
+  "id": "shapes_of_kind(of,shapes)",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": "writing",
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes of that kind",
+  "checker": "shapes_of_kind"
+ },
+ {
+  "id": "shapes_of_kind(of,shapes)#1",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": "writing",
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes of that kind",
+  "checker": "shapes_of_kind"
+ },
+ {
+  "id": "shapes_of_kind(of,shapes)#2",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": "writing",
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes of that kind",
+  "checker": "shapes_of_kind"
+ },
+ {
+  "id": "shapes_of_kind(of,shapes)#3",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": "writing",
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes of that kind",
+  "checker": "shapes_of_kind"
+ },
+ {
+  "id": "shapes_of_kind(of,shapes)#4",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": "writing",
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes of that kind",
+  "checker": "shapes_of_kind"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#1",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#10",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#2",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"table\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#3",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#4",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#5",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#6",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\", \\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\", \\\\\\\"[\\\\\\\\\\\\\\\"list\\\\\\\\\\\\\\\", [\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\"]]\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#7",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#8",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "shapes_with_attributes(of,shapes)#9",
+  "givens": [
+   "of",
+   "shapes"
+  ],
+  "notation": {
+   "of": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ],
+   "shapes": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the shapes meeting the condition",
+  "checker": "shapes_with_attributes"
+ },
+ {
+  "id": "share_equally(k,t)",
+  "givens": [
+   "k",
+   "t"
+  ],
+  "notation": {
+   "k": "whole",
+   "t": "whole"
+  },
+  "requested": "how many in each group, and how many are left over",
+  "checker": "share_equally"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)#2",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)#3",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)#4",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)#5",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"whole\\\"\", \"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_from_perimeter_attributes(P,shape)#6",
+  "givens": [
+   "P",
+   "shape"
+  ],
+  "notation": {
+   "P": "whole",
+   "shape": [
+    "table",
+    [
+     "\"whole\"",
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"writing\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "the unknown side lengths",
+  "checker": "side_from_perimeter_attributes"
+ },
+ {
+  "id": "side_pair_describe(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": [
+    "table",
+    [
+     "\"writing\"",
+     "[\"table\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "a pair of its sides and whether they are parallel, perpendicular or neither",
+  "checker": "side_pair_describe"
+ },
+ {
+  "id": "sides_parallel(pair,shape)",
+  "givens": [
+   "pair",
+   "shape"
+  ],
+  "notation": {
+   "pair": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "shape": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the two sides are parallel",
+  "checker": "sides_parallel"
+ },
+ {
+  "id": "signs_to_make(target,xs)",
+  "givens": [
+   "target",
+   "xs"
+  ],
+  "notation": {
+   "target": "whole",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "a way to combine all of them, each once, with + and − to make the target",
+  "checker": "signs_to_make"
+ },
+ {
+  "id": "square_area(s)",
+  "givens": [
+   "s"
+  ],
+  "notation": {
+   "s": "whole"
+  },
+  "requested": "its area",
+  "checker": "square_area"
+ },
+ {
+  "id": "square_side_from_perimeter(P)",
+  "givens": [
+   "P"
+  ],
+  "notation": {
+   "P": "whole"
+  },
+  "requested": "its side length",
+  "checker": "square_side_from_perimeter"
+ },
+ {
+  "id": "square_side_from_perimeter(p)",
+  "givens": [
+   "p"
+  ],
+  "notation": {
+   "p": "whole"
+  },
+  "requested": "its side length",
+  "checker": "square_side_from_perimeter"
+ },
+ {
+  "id": "start_gain_loss(gain,loss,start)",
+  "givens": [
+   "gain",
+   "loss",
+   "start"
+  ],
+  "notation": {
+   "gain": "whole",
+   "loss": "whole",
+   "start": "whole"
+  },
+  "requested": "the end amount",
+  "checker": "start_gain_loss"
+ },
+ {
+  "id": "start_gain_loss(gain,loss,start)#2",
+  "givens": [
+   "gain",
+   "loss",
+   "start"
+  ],
+  "notation": {
+   "gain": "fraction",
+   "loss": "mixed",
+   "start": "whole"
+  },
+  "requested": "the end amount",
+  "checker": "start_gain_loss"
+ },
+ {
+  "id": "start_gain_loss(gain,loss,start)#3",
+  "givens": [
+   "gain",
+   "loss",
+   "start"
+  ],
+  "notation": {
+   "gain": "mixed",
+   "loss": "mixed",
+   "start": "whole"
+  },
+  "requested": "the end amount",
+  "checker": "start_gain_loss"
+ },
+ {
+  "id": "subset_sum(k,sizes,t)",
+  "givens": [
+   "k",
+   "sizes",
+   "t"
+  ],
+  "notation": {
+   "k": "whole",
+   "sizes": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "t": "fraction"
+  },
+  "requested": "k of the sizes that add to t",
+  "checker": "subset_sum"
+ },
+ {
+  "id": "subset_sum(k,sizes,t)#2",
+  "givens": [
+   "k",
+   "sizes",
+   "t"
+  ],
+  "notation": {
+   "k": "flag",
+   "sizes": [
+    "list",
+    [
+     "\"fraction\"",
+     "\"mixed\""
+    ]
+   ],
+   "t": "whole"
+  },
+  "requested": "k of the sizes that add to t",
+  "checker": "subset_sum"
+ },
+ {
+  "id": "subset_sum_between(hi,lo,xs)",
+  "givens": [
+   "hi",
+   "lo",
+   "xs"
+  ],
+  "notation": {
+   "hi": "writing",
+   "lo": "writing",
+   "xs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "the selections of amounts whose total is between lo and hi",
+  "checker": "subset_sum_between"
+ },
+ {
   "id": "sum(a,b)",
   "givens": [
    "a",
@@ -1316,6 +8486,1138 @@
   },
   "requested": "a + b",
   "checker": "sum"
+ },
+ {
+  "id": "sum_many(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "their sum",
+  "checker": "sum_xs"
+ },
+ {
+  "id": "sum_then_times(a,b,k)",
+  "givens": [
+   "a",
+   "b",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "k times as much as a and b together",
+  "checker": "sum_then_times"
+ },
+ {
+  "id": "sum_vs(limit,xs)",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#1",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#2",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#3",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#4",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "mixed",
+   "xs": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#5",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "whole",
+   "xs": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sum_vs(limit,xs)#6",
+  "givens": [
+   "limit",
+   "xs"
+  ],
+  "notation": {
+   "limit": "decimal",
+   "xs": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "whether their total is less than, equal to or more than the limit",
+  "checker": "sum_vs"
+ },
+ {
+  "id": "sums_compare(xs,ys)",
+  "givens": [
+   "xs",
+   "ys"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ],
+   "ys": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "which list's total is less, and by how much",
+  "checker": "sums_compare"
+ },
+ {
+  "id": "symmetric_outline_enough(half,have,unit)",
+  "givens": [
+   "half",
+   "have",
+   "unit"
+  ],
+  "notation": {
+   "half": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]",
+     "[\"table\", [\"\\\"mixed\\\"\", \"\\\"whole\\\"\"]]"
+    ]
+   ],
+   "have": "writing",
+   "unit": "writing"
+  },
+  "requested": "whether the length is enough for the whole outline",
+  "checker": "symmetric_outline_enough"
+ },
+ {
+  "id": "symmetry_line_test(figure,line)",
+  "givens": [
+   "figure",
+   "line"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ],
+   "line": [
+    "list",
+    [
+     "[\"list\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "whether the line is a line of symmetry of the figure",
+  "checker": "symmetry_line_test"
+ },
+ {
+  "id": "symmetry_lines(figure)",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#1",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#2",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#3",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#4",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#5",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#6",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\", \\\"\\\\\\\"whole\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"decimal\\\\\\\"\\\"]]\", \"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#7",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#8",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\", \\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines(figure)#9",
+  "givens": [
+   "figure"
+  ],
+  "notation": {
+   "figure": [
+    "table",
+    [
+     "[\"list\", [\"[\\\"list\\\", [\\\"\\\\\\\"whole\\\\\\\"\\\"]]\"]]",
+     "[\"list\", [\"\\\"whole\\\"\"]]",
+     "[\"table\", [\"\\\"whole\\\"\"]]"
+    ]
+   ]
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines"
+ },
+ {
+  "id": "symmetry_lines_among(figures)",
+  "givens": [
+   "figures"
+  ],
+  "notation": {
+   "figures": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the figures whose line is a line of symmetry",
+  "checker": "symmetry_lines_among"
+ },
+ {
+  "id": "symmetry_lines_among(figures)#2",
+  "givens": [
+   "figures"
+  ],
+  "notation": {
+   "figures": [
+    "table",
+    [
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"decimal\\\\\\\\\\\\\\\"\\\\\\\"]]\\\", \\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\", \"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]",
+     "[\"table\", [\"[\\\"list\\\", [\\\"[\\\\\\\"list\\\\\\\", [\\\\\\\"\\\\\\\\\\\\\\\"whole\\\\\\\\\\\\\\\"\\\\\\\"]]\\\"]]\"]]"
+    ]
+   ]
+  },
+  "requested": "the figures whose line is a line of symmetry",
+  "checker": "symmetry_lines_among"
+ },
+ {
+  "id": "symmetry_lines_of_kind(shape)",
+  "givens": [
+   "shape"
+  ],
+  "notation": {
+   "shape": "writing"
+  },
+  "requested": "its lines of symmetry",
+  "checker": "symmetry_lines_of_kind"
+ },
+ {
+  "id": "take_away(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "whole",
+   "y": "fraction"
+  },
+  "requested": "how much is left",
+  "checker": "amount_left"
+ },
+ {
+  "id": "take_away(x,y)#1",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "whole",
+   "y": "fraction"
+  },
+  "requested": "how much is left",
+  "checker": "amount_left"
+ },
+ {
+  "id": "take_away(x,y)#2",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "whole",
+   "y": "mixed"
+  },
+  "requested": "how much is left",
+  "checker": "amount_left"
+ },
+ {
+  "id": "take_away_many(unit,x,ys)",
+  "givens": [
+   "unit",
+   "x",
+   "ys"
+  ],
+  "notation": {
+   "unit": "writing",
+   "x": "writing",
+   "ys": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ]
+  },
+  "requested": "how much is left (or how much short)",
+  "checker": "amount_left_many"
+ },
+ {
+  "id": "take_away_many(x,ys)",
+  "givens": [
+   "x",
+   "ys"
+  ],
+  "notation": {
+   "x": "whole",
+   "ys": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "how much is left (or how much short)",
+  "checker": "amount_left_many"
+ },
+ {
+  "id": "take_away_many(x,ys)#1",
+  "givens": [
+   "x",
+   "ys"
+  ],
+  "notation": {
+   "x": "whole",
+   "ys": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "how much is left (or how much short)",
+  "checker": "amount_left_many"
+ },
+ {
+  "id": "take_away_many(x,ys)#2",
+  "givens": [
+   "x",
+   "ys"
+  ],
+  "notation": {
+   "x": "whole",
+   "ys": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "how much is left (or how much short)",
+  "checker": "amount_left_many"
+ },
+ {
+  "id": "take_away_model(parts,whole)",
+  "givens": [
+   "parts",
+   "whole"
+  ],
+  "notation": {
+   "parts": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ],
+   "whole": "whole"
+  },
+  "requested": "a shaded model of what remains",
+  "checker": "take_away_model"
+ },
+ {
+  "id": "tape_compare_parts(given,m,n)",
+  "givens": [
+   "given",
+   "m",
+   "n"
+  ],
+  "notation": {
+   "given": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ],
+   "m": "whole",
+   "n": "whole"
+  },
+  "requested": "the other values",
+  "checker": "tape_compare_parts"
+ },
+ {
+  "id": "time_after(d,t)",
+  "givens": [
+   "d",
+   "t"
+  ],
+  "notation": {
+   "d": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "t": "writing"
+  },
+  "requested": "the time that long after it",
+  "checker": "time_after"
+ },
+ {
+  "id": "time_before(d,t)",
+  "givens": [
+   "d",
+   "t"
+  ],
+  "notation": {
+   "d": "writing",
+   "t": "writing"
+  },
+  "requested": "the time that long before it",
+  "checker": "time_before"
+ },
+ {
+  "id": "timeline_from_clues(clues,known)",
+  "givens": [
+   "clues",
+   "known"
+  ],
+  "notation": {
+   "clues": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "known": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the year of each event",
+  "checker": "timeline_from_clues"
+ },
+ {
+  "id": "times_as_many(a,k)",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "whole"
+  },
+  "requested": "the amount that is k times as many as a",
+  "checker": "times_larger"
+ },
+ {
+  "id": "times_as_many(a,k)#1",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "whole"
+  },
+  "requested": "the amount that is k times as many as a",
+  "checker": "times_larger"
+ },
+ {
+  "id": "times_as_many(a,k)#2",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "decimal"
+  },
+  "requested": "the amount that is k times as many as a",
+  "checker": "times_larger"
+ },
+ {
+  "id": "times_as_many(a,k)#3",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "writing",
+   "k": "whole"
+  },
+  "requested": "the amount that is k times as many as a",
+  "checker": "times_larger"
+ },
+ {
+  "id": "times_as_many(a,k,unit)",
+  "givens": [
+   "a",
+   "k",
+   "unit"
+  ],
+  "notation": {
+   "a": "writing",
+   "k": "whole",
+   "unit": "writing"
+  },
+  "requested": "the amount that is k times as many as a",
+  "checker": "times_larger"
+ },
+ {
+  "id": "times_as_many_chain(a,k1,k2)",
+  "givens": [
+   "a",
+   "k1",
+   "k2"
+  ],
+  "notation": {
+   "a": "whole",
+   "k1": "whole",
+   "k2": "whole"
+  },
+  "requested": "c",
+  "checker": "times_as_many_chain"
+ },
+ {
+  "id": "times_as_many_find_k(a,about,b)",
+  "givens": [
+   "a",
+   "about",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "about": "flag",
+   "b": "whole"
+  },
+  "requested": "how many times as many b is as a",
+  "checker": "times_k"
+ },
+ {
+  "id": "times_as_many_find_k(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "how many times as many b is as a",
+  "checker": "times_k"
+ },
+ {
+  "id": "times_as_many_find_k(a,b)#2",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "how many times as many b is as a",
+  "checker": "times_k"
+ },
+ {
+  "id": "times_as_many_find_small(b,k)",
+  "givens": [
+   "b",
+   "k"
+  ],
+  "notation": {
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "the unknown amount",
+  "checker": "times_smaller"
+ },
+ {
+  "id": "times_as_many_find_small(b,k)#1",
+  "givens": [
+   "b",
+   "k"
+  ],
+  "notation": {
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "the unknown amount",
+  "checker": "times_smaller"
+ },
+ {
+  "id": "times_as_many_find_small(b,k)#2",
+  "givens": [
+   "b",
+   "k"
+  ],
+  "notation": {
+   "b": [
+    "list",
+    [
+     "\"writing\""
+    ]
+   ],
+   "k": "whole"
+  },
+  "requested": "the unknown amount",
+  "checker": "times_smaller"
+ },
+ {
+  "id": "times_as_many_find_small(b,k,unit)",
+  "givens": [
+   "b",
+   "k",
+   "unit"
+  ],
+  "notation": {
+   "b": "writing",
+   "k": "whole",
+   "unit": "writing"
+  },
+  "requested": "the unknown amount",
+  "checker": "times_smaller"
+ },
+ {
+  "id": "times_as_many_find_small_array(columns,k,rows)",
+  "givens": [
+   "columns",
+   "k",
+   "rows"
+  ],
+  "notation": {
+   "columns": "whole",
+   "k": "whole",
+   "rows": "whole"
+  },
+  "requested": "the unknown amount",
+  "checker": "times_smaller_array"
+ },
+ {
+  "id": "times_as_many_model(a,k)",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "whole"
+  },
+  "requested": "a diagram comparing a with k times as many",
+  "checker": "times_as_many_model"
+ },
+ {
+  "id": "times_as_many_more_than(a,k)",
+  "givens": [
+   "a",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "k": "whole"
+  },
+  "requested": "how many more k times as many as a is than a",
+  "checker": "times_as_many_more_than"
+ },
+ {
+  "id": "times_as_many_test(a,b,k)",
+  "givens": [
+   "a",
+   "b",
+   "k"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "k": "whole"
+  },
+  "requested": "whether b is k times as many as a",
+  "checker": "times_as_many_test"
+ },
+ {
+  "id": "times_missing_frac(k,p)",
+  "givens": [
+   "k",
+   "p"
+  ],
+  "notation": {
+   "k": "whole",
+   "p": "fraction"
+  },
+  "requested": "the fraction ?",
+  "checker": "times_missing_frac"
+ },
+ {
+  "id": "times_missing_whole(p,x)",
+  "givens": [
+   "p",
+   "x"
+  ],
+  "notation": {
+   "p": "fraction",
+   "x": "fraction"
+  },
+  "requested": "the whole number ?",
+  "checker": "times_missing_whole"
+ },
+ {
+  "id": "times_missing_whole(p,x)#1",
+  "givens": [
+   "p",
+   "x"
+  ],
+  "notation": {
+   "p": "fraction",
+   "x": "fraction"
+  },
+  "requested": "the whole number ?",
+  "checker": "times_missing_whole"
+ },
+ {
+  "id": "times_missing_whole(p,x)#2",
+  "givens": [
+   "p",
+   "x"
+  ],
+  "notation": {
+   "p": "writing",
+   "x": "fraction"
+  },
+  "requested": "the whole number ?",
+  "checker": "times_missing_whole"
+ },
+ {
+  "id": "times_model_make(expr)",
+  "givens": [
+   "expr"
+  ],
+  "notation": {
+   "expr": "writing"
+  },
+  "requested": "a model of k groups of x",
+  "checker": "groups_model_of"
+ },
+ {
+  "id": "times_model_make(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "a model of k groups of x",
+  "checker": "groups_model_of"
+ },
+ {
+  "id": "times_model_read(model)",
+  "givens": [
+   "model"
+  ],
+  "notation": {
+   "model": [
+    "table",
+    [
+     "\"fraction\"",
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the value it shows",
+  "checker": "groups_model_value"
+ },
+ {
+  "id": "to_decimal(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "fraction"
+  },
+  "requested": "it written as a decimal",
+  "checker": "to_decimal"
+ },
+ {
+  "id": "to_mixed(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "fraction"
+  },
+  "requested": "n/d as a whole number and a fraction (a mixed number)",
+  "checker": "to_mixed_x"
+ },
+ {
+  "id": "triangle_kind_by_angles(angles)",
+  "givens": [
+   "angles"
+  ],
+  "notation": {
+   "angles": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "whether it is an acute, right or obtuse triangle",
+  "checker": "triangle_kind_by_angles"
+ },
+ {
+  "id": "turn_fraction_angle(f)",
+  "givens": [
+   "f"
+  ],
+  "notation": {
+   "f": "fraction"
+  },
+  "requested": "the measure in degrees",
+  "checker": "turn_degrees_f"
+ },
+ {
+  "id": "unit_ratio(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "how many times as much the larger is as the smaller",
+  "checker": "unit_ratio"
+ },
+ {
+  "id": "units_in(n,u)",
+  "givens": [
+   "n",
+   "u"
+  ],
+  "notation": {
+   "n": "whole",
+   "u": "whole"
+  },
+  "requested": "how many u are in n",
+  "checker": "units_in"
+ },
+ {
+  "id": "units_value(k,u)",
+  "givens": [
+   "k",
+   "u"
+  ],
+  "notation": {
+   "k": "whole",
+   "u": "whole"
+  },
+  "requested": "the value of k units of u",
+  "checker": "units_value"
+ },
+ {
+  "id": "weighted_total(table)",
+  "givens": [
+   "table"
+  ],
+  "notation": {
+   "table": [
+    "table",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the total of all values",
+  "checker": "weighted_total"
+ },
+ {
+  "id": "which_divide(n,sizes)",
+  "givens": [
+   "n",
+   "sizes"
+  ],
+  "notation": {
+   "n": "whole",
+   "sizes": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
+  "requested": "the numbers in the list that are factors of n, and for each, n divided by it",
+  "checker": "which_divide"
+ },
+ {
+  "id": "whole_between(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "a whole number between them",
+  "checker": "whole_between"
+ },
+ {
+  "id": "whole_compare(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "which is greater (or that they are equal)",
+  "checker": "relation_ab"
+ },
+ {
+  "id": "whole_order(ns,order)",
+  "givens": [
+   "ns",
+   "order"
+  ],
+  "notation": {
+   "ns": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ],
+   "order": "writing"
+  },
+  "requested": "the list in that order",
+  "checker": "whole_order"
  },
  {
   "id": "whole_times_frac(k,order,x)",
@@ -1344,5 +9646,44 @@
   },
   "requested": "its value as a fraction",
   "checker": "k_times_x"
+ },
+ {
+  "id": "whole_whole_frac(a,b,x)",
+  "givens": [
+   "a",
+   "b",
+   "x"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "x": "fraction"
+  },
+  "requested": "its value as a fraction",
+  "checker": "whole_whole_frac"
+ },
+ {
+  "id": "words_compare(n,words)",
+  "givens": [
+   "n",
+   "words"
+  ],
+  "notation": {
+   "n": "whole",
+   "words": "writing"
+  },
+  "requested": "which is greater",
+  "checker": "words_compare"
+ },
+ {
+  "id": "words_number(words)",
+  "givens": [
+   "words"
+  ],
+  "notation": {
+   "words": "writing"
+  },
+  "requested": "it in standard form",
+  "checker": "from_words_g"
  }
 ]

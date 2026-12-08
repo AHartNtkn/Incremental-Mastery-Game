@@ -1,0 +1,306 @@
+{
+ "id": "q8a40138090",
+ "family": "shapes_with_attributes(of,shapes)#1",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       39
+      ],
+      [
+       35,
+       60
+      ],
+      [
+       35,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0,
+       50
+      ],
+      [
+       32,
+       58
+      ],
+      [
+       30,
+       0
+      ],
+      [
+       10,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0,
+       56
+      ],
+      [
+       42,
+       56
+      ],
+      [
+       55,
+       26
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       48
+      ],
+      [
+       32,
+       32
+      ],
+      [
+       32,
+       0
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       20,
+       49
+      ],
+      [
+       48,
+       49
+      ],
+      [
+       68,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "parallel_pairs",
+    [
+     ">=",
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 1,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s1",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "1 parallel pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 0,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s3",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 parallel pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 0,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s5",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 parallel pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 1,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s7",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "1 parallel pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shapes#4#1"
+     ],
+     "result": 1,
+     "reason": "the pairs of sides that look parallel",
+     "aux": [
+      {
+       "op": "geo.parallel_pairs"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s9",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "1 parallel pairs: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#0#0",
+      "given:shapes#3#0",
+      "given:shapes#4#0"
+     ],
+     "result": [
+      "A",
+      "D",
+      "E"
+     ],
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

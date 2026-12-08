@@ -1,0 +1,511 @@
+{
+ "id": "q789af6c1ab",
+ "family": "area_model_read(parts,side)#2",
+ "givens": {
+  "side": [
+   10,
+   6
+  ],
+  "parts": [
+   10,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:side#0",
+      "given:side#1"
+     ],
+     "result": 16,
+     "reason": "no two of them share a place: write each digit in its place, 16",
+     "aux": [
+      {
+       "op": "pv.combine"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:parts#0",
+      "given:parts#1"
+     ],
+     "result": 18,
+     "reason": "no two of them share a place: write each digit in its place, 18",
+     "aux": [
+      {
+       "op": "pv.combine"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:parts#0",
+      "given:side#0"
+     ],
+     "result": 100,
+     "reason": "10 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side#0",
+         "given:parts#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:parts#1",
+      "given:side#0"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side#0",
+         "given:parts#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:side#1",
+      "given:parts#0"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side#1",
+         "given:parts#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:side#1",
+      "given:parts#1"
+     ],
+     "result": 48,
+     "reason": "multiply one side's part by the other's: 6 × 8",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side#1",
+         "given:parts#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the parts' areas, 100, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one of the parts' areas, 80, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one of the parts' areas, 60, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write one of the parts' areas, 48, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#0",
+      "step:s7#0",
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": 8,
+     "reason": "8 and only 0s in the ones: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": 14,
+     "reason": "add the tens digits: 8 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s12",
+      "step:s10#1"
+     ],
+     "result": 18,
+     "reason": "and the next tens digit: 14 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "18 is 10 or more: keep the 8 in the tens and carry 1 to the hundreds",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#2",
+      "step:s14#1"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the hundreds: 1 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14#0",
+      "step:s11"
+     ],
+     "result": 288,
+     "reason": "read the sum off the chart: 288",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s17"
+     ],
+     "result": [
+      16,
+      18,
+      288
+     ],
+     "reason": "the product it shows, and its value",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side#0",
+      "given:parts#0"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      100
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side#0",
+      "given:parts#1"
+     ],
+     "values": [
+      10,
+      8
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side#1",
+      "given:parts#0"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side#1",
+      "given:parts#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      100,
+      80,
+      60,
+      48
+     ],
+     "out": [
+      288
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      100,
+      80,
+      60,
+      48
+     ],
+     "out": [
+      288
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

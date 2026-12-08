@@ -1,0 +1,1225 @@
+{
+ "id": "qf0a87a8773",
+ "family": "measure_compare(a,b)#1",
+ "givens": {
+  "a": [
+   "qty",
+   220,
+   "yd"
+  ],
+  "b": [
+   "×",
+   [
+    1,
+    8
+   ],
+   [
+    "qty",
+    5280,
+    "ft"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s39",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a#2",
+      "given:b#2#2"
+     ],
+     "result": 3,
+     "reason": "1 yd is 3 ft",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a#1"
+     ],
+     "result": [
+      0,
+      2,
+      2
+     ],
+     "reason": "write the number of larger units, 220, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "step:s1"
+        ],
+        "out": "step:s7",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#2",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "the hundreds digit of the number of larger units times the ones digit of the smaller units in one: 2 × 3 = 6",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#2",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:2"
+     ],
+     "result": 600,
+     "reason": "2 hundreds × 3 = 6 hundreds, which is 600",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "the tens digit of the number of larger units times the ones digit of the smaller units in one: 2 × 3 = 6",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5",
+      "place:1"
+     ],
+     "result": 60,
+     "reason": "2 tens × 3 = 6 tens, which is 60",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": 660,
+     "reason": "add the first of the partial products and the second of the partial products: 600 + 60",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b#2#1",
+      "given:b#1#0"
+     ],
+     "result": 5280,
+     "reason": "5,280 × 1 is 5,280",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:b#2#1",
+         "given:b#1#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "given:b#1#1"
+     ],
+     "result": [
+      5280,
+      8
+     ],
+     "reason": "5280 parts of size 1/8 is 5280/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      6
+     ],
+     "reason": "write the wholes, 660, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10#0"
+        ],
+        "out": "step:s24",
+        "span": 14
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11#2",
+      "step:s10#0"
+     ],
+     "result": 48,
+     "reason": "the hundreds digit of the wholes times the ones digit of the parts in one whole: 6 × 8 = 48",
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#2",
+         "step:s10#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s12",
+      "place:2"
+     ],
+     "result": 4800,
+     "reason": "6 hundreds × 8 = 48 hundreds, which is 4,800",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s10#0"
+     ],
+     "result": 48,
+     "reason": "the tens digit of the wholes times the ones digit of the parts in one whole: 6 × 8 = 48",
+     "in": [
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11#1",
+         "step:s10#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s14",
+      "place:1"
+     ],
+     "result": 480,
+     "reason": "6 tens × 8 = 48 tens, which is 480",
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      0,
+      0,
+      8,
+      4
+     ],
+     "reason": "write the first of the partial products, 4,800, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      0,
+      8,
+      4
+     ],
+     "reason": "write the second of the partial products, 480, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s17#1",
+      "step:s16#1"
+     ],
+     "result": 8,
+     "reason": "8 and a 0 in the tens: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#2",
+      "step:s17#2"
+     ],
+     "result": 12,
+     "reason": "add the hundreds digits: 8 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "12 is 10 or more: keep the 2 in the hundreds and carry 1 to the thousands",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#3",
+      "step:s21#1"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the thousands: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s21#0",
+      "step:s19",
+      "step:s18"
+     ],
+     "result": 5280,
+     "reason": "read the sum off the chart: 5280",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7,
+      8,
+      11,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s9#1",
+      "step:s9#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in eighths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": [
+      0,
+      8,
+      2,
+      5
+     ],
+     "reason": "write one number, 5,280, in the place-value chart, one digit per place",
+     "after": [
+      "step:s25"
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s9#0"
+        ],
+        "out": "step:s38",
+        "span": 13
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": [
+      0,
+      8,
+      2,
+      5
+     ],
+     "reason": "write the other number, 5,280, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27",
+      "step:s29"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26#3",
+      "step:s28#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 5 and 5",
+     "after": [
+      "step:s31"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26#2",
+      "step:s28#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 2 and 2",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26#1",
+      "step:s28#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 8 and 8",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s26#0",
+      "step:s28#0"
+     ],
+     "result": "=",
+     "reason": "compare the ones: 0 and 0",
+     "after": [
+      "step:s37"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      16,
+      17
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s39",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s38",
+      "step:s9#1",
+      "step:s9#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 5280 = 5280, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      14
+     ],
+     "base": "compare_same_part"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "step:s1"
+     ],
+     "values": [
+      220,
+      3
+     ],
+     "out": [
+      660
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:a#1",
+      "step:s1"
+     ],
+     "values": [
+      220,
+      3
+     ],
+     "out": [
+      660
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#2",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "step:s6"
+     ],
+     "values": [
+      600,
+      60
+     ],
+     "out": [
+      660
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s4",
+      "step:s6"
+     ],
+     "values": [
+      600,
+      60
+     ],
+     "out": [
+      660
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:b#2#1",
+      "given:b#1#0"
+     ],
+     "values": [
+      5280,
+      1
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s10#0"
+     ],
+     "values": [
+      660,
+      8
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 8,
+     "name": "partial_products",
+     "parent": 7,
+     "params": [
+      "step:s7",
+      "step:s10#0"
+     ],
+     "values": [
+      660,
+      8
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s11#2",
+      "step:s10#0"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s11#1",
+      "step:s10#0"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "add_many",
+     "parent": 8,
+     "params": [
+      "step:s13",
+      "step:s15"
+     ],
+     "values": [
+      4800,
+      480
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": 11,
+     "params": [
+      "step:s13",
+      "step:s15"
+     ],
+     "values": [
+      4800,
+      480
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s13",
+      "step:s15"
+     ],
+     "values": [
+      4800,
+      480
+     ],
+     "out": [
+      5280
+     ]
+    },
+    {
+     "id": 14,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s24",
+      "step:s9#1",
+      "step:s9#0",
+      "step:s9#1"
+     ],
+     "values": [
+      5280,
+      8,
+      5280,
+      8
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 15,
+     "name": "common_scale",
+     "parent": 14,
+     "params": [
+      "step:s24",
+      "step:s9#1",
+      "step:s9#0",
+      "step:s9#1"
+     ],
+     "values": [
+      5280,
+      8,
+      5280,
+      8
+     ],
+     "out": [
+      5280,
+      5280,
+      8
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare",
+     "parent": 14,
+     "params": [
+      "step:s24",
+      "step:s9#0"
+     ],
+     "values": [
+      5280,
+      5280
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare_big",
+     "parent": 16,
+     "params": [
+      "step:s24",
+      "step:s9#0"
+     ],
+     "values": [
+      5280,
+      5280
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

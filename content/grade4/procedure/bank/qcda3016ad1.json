@@ -1,0 +1,90 @@
+{
+ "id": "qcda3016ad1",
+ "family": "packages_needed(k,n)#1",
+ "givens": {
+  "k": 10,
+  "n": 50
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the number being divided, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:n"
+     ],
+     "result": 5,
+     "reason": "50 has 5 tens: 5 groups of ten, and the ones digit, 0, is left",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rem.groups_to_hold",
+     "inputs": [
+      "step:s2",
+      "step:s1#0"
+     ],
+     "result": 5,
+     "reason": "5 full packages",
+     "aux": [
+      {
+       "op": "rem.groups_to_hold"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      5,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

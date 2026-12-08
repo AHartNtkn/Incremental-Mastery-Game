@@ -1,0 +1,1397 @@
+{
+ "id": "q16fa439b1e",
+ "family": "expr_compare(left,right)#2",
+ "givens": {
+  "left": [
+   "+",
+   [
+    "×",
+    [
+     "×",
+     3,
+     11
+    ],
+    17
+   ],
+   54
+  ],
+  "right": 600
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s47",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:left#1#1#2"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the second factor, 11, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:left#1#1#1",
+         "given:left#1#1#2"
+        ],
+        "out": "step:s5",
+        "span": 5
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "given:left#1#1#1",
+      "step:s1#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "given:left#1#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30",
+     "in": [
+      0,
+      1
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:left#1#1#1",
+      "step:s1#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:left#1#1#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 33,
+     "reason": "add the first of the partial products and the second of the partial products: 30 + 3",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "write the first factor, 33, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:left#1#2"
+        ],
+        "out": "step:s28",
+        "span": 23
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:left#1#2"
+     ],
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write the second factor, 17, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s7#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6#1",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "3 tens is 30",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s7#1",
+      "place:1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 300,
+     "reason": "3 hundreds: 30 × 10 = 300",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#0"
+     ],
+     "result": 21,
+     "reason": "the tens digit of the first factor times the ones digit of the second factor: 3 × 7 = 21",
+     "in": [
+      6,
+      7,
+      9
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s7#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s13",
+      "place:1"
+     ],
+     "result": 210,
+     "reason": "3 tens × 7 = 21 tens, which is 210",
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#1"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      6,
+      7,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s7#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s15",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "3 × 1 ten = 3 tens, which is 30",
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": 21,
+     "reason": "the ones digit of the first factor times the ones digit of the second factor: 3 × 7 = 21",
+     "in": [
+      6,
+      7,
+      11
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s7#0"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 300, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      1,
+      2
+     ],
+     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "write one of the partial products, 21, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s21#0",
+      "step:s18#0",
+      "step:s19#0",
+      "step:s20#0"
+     ],
+     "result": 1,
+     "reason": "1 and only 0s in the ones: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19#1",
+      "step:s20#1"
+     ],
+     "result": 4,
+     "reason": "add the tens digits: 1 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23",
+      "step:s21#1"
+     ],
+     "result": 6,
+     "reason": "and the next tens digit: 4 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#2",
+      "step:s19#2"
+     ],
+     "result": 5,
+     "reason": "add the hundreds digits: 3 + 2",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s24",
+      "step:s22"
+     ],
+     "result": 561,
+     "reason": "read the sum off the chart: 561",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "given:left#2"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "write the second of the numbers, 54, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s29#0"
+     ],
+     "result": 5,
+     "reason": "add the ones digits: 1 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s29#1"
+     ],
+     "result": 11,
+     "reason": "add the tens digits: 6 + 5",
+     "after": [
+      "step:s31"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the tens and carry 1 to the hundreds",
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26",
+      "step:s33#1"
+     ],
+     "result": 6,
+     "reason": "and the 1 carried into the hundreds: 5 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34",
+      "step:s33#0",
+      "step:s30"
+     ],
+     "result": 615,
+     "reason": "read the sum off the chart: 615",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": [
+      5,
+      1,
+      6
+     ],
+     "reason": "write one number, 615, in the place-value chart, one digit per place",
+     "in": [
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s36",
+         "given:right"
+        ],
+        "out": "step:s45",
+        "span": 10
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "in": [
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "given:right"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write the other number, 600, in the place-value chart, one digit per place",
+     "in": [
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s40"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#2",
+      "step:s39#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 6 and 6",
+     "after": [
+      "step:s42"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#1",
+      "step:s39#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 1 and 0",
+     "after": [
+      "step:s44"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": false,
+     "reason": "equal only if the relation is =: it is >",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "op": "test.rel_equal"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:left#1#1#1",
+      "given:left#1#1#2"
+     ],
+     "values": [
+      3,
+      11
+     ],
+     "out": [
+      33
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:left#1#1#2",
+      "given:left#1#1#1"
+     ],
+     "values": [
+      11,
+      3
+     ],
+     "out": [
+      33
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "given:left#1#1#1"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:left#1#1#1"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      30,
+      3
+     ],
+     "out": [
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      30,
+      3
+     ],
+     "out": [
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:left#1#2"
+     ],
+     "values": [
+      33,
+      17
+     ],
+     "out": [
+      561
+     ]
+    },
+    {
+     "id": 7,
+     "name": "partial_products",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "given:left#1#2"
+     ],
+     "values": [
+      33,
+      17
+     ],
+     "out": [
+      561
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s6#1",
+      "step:s7#0"
+     ],
+     "values": [
+      3,
+      7
+     ],
+     "out": [
+      21
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s6#0",
+      "step:s7#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "values": [
+      3,
+      7
+     ],
+     "out": [
+      21
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 12,
+     "name": "add_many",
+     "parent": 7,
+     "params": [
+      "step:s12",
+      "step:s14",
+      "step:s16",
+      "step:s17"
+     ],
+     "values": [
+      300,
+      210,
+      30,
+      21
+     ],
+     "out": [
+      561
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s12",
+      "step:s14",
+      "step:s16",
+      "step:s17"
+     ],
+     "values": [
+      300,
+      210,
+      30,
+      21
+     ],
+     "out": [
+      561
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 14,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s28",
+      "given:left#2"
+     ],
+     "values": [
+      561,
+      54
+     ],
+     "out": [
+      615
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
+     "name": "add_any",
+     "parent": 14,
+     "params": [
+      "step:s28",
+      "given:left#2"
+     ],
+     "values": [
+      561,
+      54
+     ],
+     "out": [
+      615
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 16,
+     "name": "column_add_many",
+     "parent": 15,
+     "params": [
+      "step:s28",
+      "given:left#2"
+     ],
+     "values": [
+      561,
+      54
+     ],
+     "out": [
+      615
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s36",
+      "given:right"
+     ],
+     "values": [
+      615,
+      600
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s36",
+      "given:right"
+     ],
+     "values": [
+      615,
+      600
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "qf336034a4d",
+ "family": "rect_area(c,r)",
+ "givens": {
+  "r": 4,
+  "c": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:r",
+      "given:c"
+     ],
+     "result": 28,
+     "reason": "multiply the rows by the squares in each row: 4 × 7",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:r",
+      "given:c"
+     ],
+     "values": [
+      4,
+      7
+     ],
+     "out": [
+      28
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

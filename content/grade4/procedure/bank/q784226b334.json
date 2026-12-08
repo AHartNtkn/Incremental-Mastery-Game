@@ -1,0 +1,379 @@
+{
+ "id": "q784226b334",
+ "family": "angle_missing_part(known,n,whole)#1",
+ "givens": {
+  "whole": 180,
+  "known": [
+   108
+  ],
+  "n": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:whole"
+     ],
+     "result": [
+      0,
+      8,
+      1
+     ],
+     "reason": "write the whole angle, 180, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:whole",
+         "given:known#0"
+        ],
+        "out": "step:s11",
+        "span": 11
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:known#0"
+     ],
+     "result": [
+      8,
+      0,
+      1
+     ],
+     "reason": "write the known part, 108, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 8, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 8: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 7,
+     "reason": "take one from the tens: 8 becomes 7",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 10 − 8",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s2#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s5",
+      "step:s2#1"
+     ],
+     "result": 7,
+     "reason": "7 and a 0 in the tens: bring the 7 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s9"
+     ],
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "step:s2#2"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 72,
+     "reason": "read the difference off the chart: 72",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:whole",
+      "given:known#0"
+     ],
+     "values": [
+      180,
+      108
+     ],
+     "out": [
+      72
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "given:whole",
+      "given:known#0"
+     ],
+     "values": [
+      180,
+      108
+     ],
+     "out": [
+      72
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s2#0"
+     ],
+     "values": [
+      10,
+      8
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "qeb26de615e",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 9900,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:2"
+     ],
+     "result": 99,
+     "reason": "9,900 is 99 hundreds",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      9900,
+      100
+     ],
+     "out": [
+      99
+     ]
+    }
+   ]
+  }
+ ]
+}

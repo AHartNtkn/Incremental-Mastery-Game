@@ -1,0 +1,39 @@
+{
+ "id": "q825e249d93",
+ "family": "same_fraction_different_wholes(wholes,x)",
+ "givens": {
+  "x": [
+   5,
+   6
+  ],
+  "wholes": [
+   "larger",
+   "smaller"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.same_amount_of",
+     "inputs": [
+      "given:x",
+      "given:wholes#0",
+      "given:wholes#1"
+     ],
+     "result": false,
+     "reason": "the same fraction of different-size wholes is a different amount",
+     "aux": [
+      {
+       "op": "frac.same_amount_of"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

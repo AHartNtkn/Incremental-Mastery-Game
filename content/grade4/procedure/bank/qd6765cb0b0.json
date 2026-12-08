@@ -1,0 +1,63 @@
+{
+ "id": "qd6765cb0b0",
+ "family": "nl_read(line)#1",
+ "givens": {
+  "line": [
+   7,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ],
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 6,
+     "reason": "6 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 cut into 6 equal parts: each is 1/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

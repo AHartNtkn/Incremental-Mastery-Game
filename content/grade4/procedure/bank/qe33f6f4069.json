@@ -1,0 +1,47 @@
+{
+ "id": "qe33f6f4069",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 98000,
+  "u": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:3"
+     ],
+     "result": 98,
+     "reason": "98,000 is 98 thousands",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      98000,
+      1000
+     ],
+     "out": [
+      98
+     ]
+    }
+   ]
+  }
+ ]
+}

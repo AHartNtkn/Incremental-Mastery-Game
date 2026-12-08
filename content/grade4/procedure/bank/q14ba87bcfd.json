@@ -1,0 +1,589 @@
+{
+ "id": "q14ba87bcfd",
+ "family": "take_away(x,y)#2",
+ "givens": {
+  "x": 3,
+  "y": [
+   2,
+   2,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 2,
+     "reason": "one whole fewer: 3 − 1",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:y#1"
+     ],
+     "result": 2,
+     "reason": "take the parts taken away from the parts: 4 − 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:y#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1",
+      "given:y#0"
+     ],
+     "result": 0,
+     "reason": "take the wholes taken away from the wholes: 2 − 2: nothing is left",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:y#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:y#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "given:y#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:y#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x",
+      "step:s1#0"
+     ],
+     "result": 12,
+     "reason": "multiply the wholes by the parts in one whole: 3 × 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x",
+         "step:s1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:y#0",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "multiply the wholes by the parts in one whole: 2 × 4",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:y#1"
+     ],
+     "result": 10,
+     "reason": "add the parts in the wholes and the extra parts: 8 + 2",
+     "in": [
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:y#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the first number's parts, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s4"
+        ],
+        "out": "step:s7",
+        "span": 5
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the parts taken away, 10, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s6#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s7",
+      "given:y#2"
+     ],
+     "result": "keep the fraction",
+     "reason": "2 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:y#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x",
+      "step:s2#0"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:y#0",
+      "given:y#1",
+      "given:y#2"
+     ],
+     "values": [
+      2,
+      2,
+      4
+     ],
+     "out": [
+      10
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:y#0",
+      "step:s2#0"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "given:y#1"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s5"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s5"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "given:y#2"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

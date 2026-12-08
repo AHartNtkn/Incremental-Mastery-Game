@@ -1,0 +1,137 @@
+{
+ "id": "q9abd86221b",
+ "family": "frac_sum_model(xs)",
+ "givens": {
+  "xs": [
+   [
+    1,
+    10
+   ],
+   [
+    7,
+    10
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in tenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#0#0"
+     ],
+     "result": 8,
+     "reason": "add the second of the parts and the first of the parts: 7 + 1",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#1"
+     ],
+     "result": [
+      8,
+      10
+     ],
+     "reason": "8 parts of size 1/10 is 8/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": {
+      "wholes": 1,
+      "parts": 10,
+      "shaded": 8
+     },
+     "reason": "shade 8 of 10 parts",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ],
+     "values": [
+      1,
+      7
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ],
+     "values": [
+      1,
+      7
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

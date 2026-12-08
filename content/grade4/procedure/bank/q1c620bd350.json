@@ -1,0 +1,367 @@
+{
+ "id": "q1c620bd350",
+ "family": "convert(q,to,unit)#2",
+ "givens": {
+  "q": [
+   1,
+   2
+  ],
+  "unit": "min",
+  "to": "s"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 60,
+     "reason": "1 min is 60 s",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:q#0"
+     ],
+     "result": 60,
+     "reason": "1 × 60 is 60",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "given:q#1"
+     ],
+     "result": "make a whole",
+     "reason": "60 parts are at least 2: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the parts, 60, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "given:q#1"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s4#1",
+      "given:q#1"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 6 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "given:q#1"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:q#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "in": [
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s9",
+      "given:q#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s10"
+     ],
+     "result": 30,
+     "reason": "read the quotient: the groups from each place off the chart: 30",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q#0",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      60
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:q#1"
+     ],
+     "values": [
+      60,
+      2
+     ],
+     "out": [
+      30,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:q#1"
+     ],
+     "values": [
+      60,
+      2
+     ],
+     "out": [
+      30,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "given:q#1"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

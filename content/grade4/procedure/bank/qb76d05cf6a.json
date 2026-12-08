@@ -1,0 +1,219 @@
+{
+ "id": "qb76d05cf6a",
+ "family": "nl_read(line)#3",
+ "givens": {
+  "line": [
+   11,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     "0.1"
+    ]
+   ],
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "0.1: 1 tenth",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 tenth is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 1,
+     "reason": "1 gaps from the mark labelled 0 to the one labelled 1/10",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.one",
+     "inputs": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1/10 in 1 equal gaps: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "given:line#2",
+      "step:s5#0"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:line#2",
+         "step:s5#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "step:s5#1"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "4 parts of size 1/10 is 4/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": "0.4",
+     "reason": "4/10 as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s5#0"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

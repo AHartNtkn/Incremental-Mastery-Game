@@ -1,0 +1,423 @@
+{
+ "id": "q614cf835d1",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 70,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "70 is 3 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write the number being divided, 70, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#1",
+      "given:k"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "given:k"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:k"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 7 − 6",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "1 ten left and 0 ones make 10 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "10 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": 3,
+     "reason": "how many 3s fit in 10 ones? 3, so 3 in the ones of the quotient",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:k"
+     ],
+     "result": 9,
+     "reason": "3 × 3 = 9 ones used",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "take the ones used from the ones there are: 10 − 9",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9"
+     ],
+     "result": 23,
+     "reason": "read the quotient: the groups from each place off the chart: 23",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s11",
+      "given:k"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "1 part of size 1/3 is 1/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s14",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": [
+      23,
+      1,
+      3
+     ],
+     "reason": "23 and 1/3: 23 1/3",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      70,
+      3
+     ],
+     "out": [
+      23,
+      1
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "given:k"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s5"
+     ],
+     "values": [
+      7,
+      6
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "given:k"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      9
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ],
+     "values": [
+      10,
+      9
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

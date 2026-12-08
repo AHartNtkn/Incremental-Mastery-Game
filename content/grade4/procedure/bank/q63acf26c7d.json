@@ -1,0 +1,47 @@
+{
+ "id": "q63acf26c7d",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 10000,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_in",
+     "inputs": [
+      "given:n",
+      "given:u"
+     ],
+     "result": 100,
+     "reason": "how many 100s in one 10,000? 100",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      10000,
+      100
+     ],
+     "out": [
+      100
+     ]
+    }
+   ]
+  }
+ ]
+}

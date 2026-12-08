@@ -1,0 +1,141 @@
+{
+ "id": "q95303aeccc",
+ "family": "dec_equal_among(x,xs)#2",
+ "givens": {
+  "x": "0.30",
+  "xs": [
+   "0.003",
+   "0.03",
+   "0.3",
+   "3.0"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.pad",
+     "inputs": [
+      "given:x",
+      "place:3"
+     ],
+     "result": "0.300",
+     "reason": "0.30 with 3 places",
+     "aux": [
+      {
+       "op": "dec.pad"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "given:xs#0"
+     ],
+     "result": false,
+     "reason": "0.300 and 0.003: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.same",
+     "inputs": [
+      "given:x",
+      "given:xs#1"
+     ],
+     "result": false,
+     "reason": "0.30 and 0.03: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "dec.pad",
+     "inputs": [
+      "given:xs#2",
+      "place:2"
+     ],
+     "result": "0.30",
+     "reason": "0.3 with 2 places",
+     "aux": [
+      {
+       "op": "dec.pad"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.same",
+     "inputs": [
+      "given:x",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "0.30 and 0.30: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "dec.pad",
+     "inputs": [
+      "given:xs#3",
+      "place:2"
+     ],
+     "result": "3.00",
+     "reason": "3.0 with 2 places",
+     "aux": [
+      {
+       "op": "dec.pad"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "test.same",
+     "inputs": [
+      "given:x",
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "0.30 and 3.00: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": "0.3",
+     "reason": "the equal numbers",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

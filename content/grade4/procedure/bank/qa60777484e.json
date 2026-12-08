@@ -1,0 +1,128 @@
+{
+ "id": "qa60777484e",
+ "family": "whole_whole_frac(a,b,x)",
+ "givens": {
+  "a": 3,
+  "b": 2,
+  "x": [
+   1,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "multiply the first factor by the second factor: 3 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a",
+         "given:b"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:x#0"
+     ],
+     "result": 6,
+     "reason": "6 × 1 is 6",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:x#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:x#1"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "6 parts of size 1/10 is 6/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

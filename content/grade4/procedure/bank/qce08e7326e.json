@@ -1,0 +1,2726 @@
+{
+ "id": "qce08e7326e",
+ "family": "sum_vs(limit,xs)#6",
+ "givens": {
+  "xs": [
+   [
+    10,
+    25,
+    100
+   ],
+   [
+    11,
+    40,
+    100
+   ],
+   [
+    9,
+    7,
+    10
+   ],
+   [
+    10,
+    5,
+    100
+   ]
+  ],
+  "limit": "40.27"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s47",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:xs#2#1"
+     ],
+     "result": 70,
+     "reason": "7 tenths is 70 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write one of the parts, 25, in the place-value chart, one digit per place",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1#1"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write one of the parts, 40, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one of the parts, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3#1"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write one of the parts, 5, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 5 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 2 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s5#1"
+     ],
+     "result": 13,
+     "reason": "and the next tens digit: 6 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "step:s8#1"
+     ],
+     "result": 14,
+     "reason": "and the 1 carried into the tens: 13 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s12#0",
+      "step:s8#0"
+     ],
+     "result": 140,
+     "reason": "read the sum off the chart: 140",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0#0"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write one of the wholes, 10, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1#0"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write one of the wholes, 11, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2#0"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "write one of the wholes, 9, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3#0"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write one of the wholes, 10, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 1 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21",
+      "step:s18#1"
+     ],
+     "result": 3,
+     "reason": "and the next tens digit: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s20#1"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the tens: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s20#0"
+     ],
+     "result": 40,
+     "reason": "read the sum off the chart: 40",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s14",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "140 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s14",
+      "given:xs#0#2"
+     ],
+     "result": [
+      1,
+      40
+     ],
+     "reason": "140 hundredths: 1 whole and 40 hundredths",
+     "after": [
+      "step:s26"
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s25",
+      "step:s27#0"
+     ],
+     "result": 41,
+     "reason": "add the wholes and the wholes the parts make: 40 + 1",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s25",
+         "step:s27#0"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s27#1",
+      "given:xs#0#2"
+     ],
+     "result": [
+      40,
+      100
+     ],
+     "reason": "40 parts of size 1/100 are 40/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s28",
+      "step:s29"
+     ],
+     "result": [
+      41,
+      40,
+      100
+     ],
+     "reason": "41 and 40/100: 41 40/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "dec.read",
+     "inputs": [
+      "given:limit"
+     ],
+     "result": [
+      4027,
+      100
+     ],
+     "reason": "40.27: 4027 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s31#0",
+      "step:s31#1"
+     ],
+     "result": [
+      4027,
+      100
+     ],
+     "reason": "4027 parts of size 1/100 is 4027/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s30#2"
+     ],
+     "result": [
+      100,
+      100
+     ],
+     "reason": "a whole is 100/100",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s30#0",
+      "step:s33#0"
+     ],
+     "result": 4100,
+     "reason": "41 × 100: each digit moves 2 places up",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s30#0",
+         "step:s33#0"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s34",
+      "step:s30#1"
+     ],
+     "result": 4140,
+     "reason": "add the parts in the wholes and the extra parts: 4100 + 40",
+     "in": [
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s34",
+         "step:s30#1"
+        ],
+        "out": "step:s35",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s30#2",
+      "step:s32#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": [
+      0,
+      4,
+      1,
+      4
+     ],
+     "reason": "write one number, 4,140, in the place-value chart, one digit per place",
+     "after": [
+      "step:s36"
+     ],
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s35",
+         "step:s32#0"
+        ],
+        "out": "step:s45",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s32#0"
+     ],
+     "result": [
+      7,
+      2,
+      0,
+      4
+     ],
+     "reason": "write the other number, 4,027, in the place-value chart, one digit per place",
+     "in": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38",
+      "step:s40"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#3",
+      "step:s39#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 4 and 4",
+     "after": [
+      "step:s42"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s37#2",
+      "step:s39#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 1 and 0",
+     "after": [
+      "step:s44"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s45",
+      "step:s30#2",
+      "step:s30#2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4140 > 4027, so the fractions compare the same way",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      9
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#1",
+      "step:s1",
+      "given:xs#3#1"
+     ],
+     "values": [
+      25,
+      40,
+      70,
+      5
+     ],
+     "out": [
+      140
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#1",
+      "step:s1",
+      "given:xs#3#1"
+     ],
+     "values": [
+      25,
+      40,
+      70,
+      5
+     ],
+     "out": [
+      140
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0",
+      "given:xs#2#0",
+      "given:xs#3#0"
+     ],
+     "values": [
+      10,
+      11,
+      9,
+      10
+     ],
+     "out": [
+      40
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0",
+      "given:xs#2#0",
+      "given:xs#3#0"
+     ],
+     "values": [
+      10,
+      11,
+      9,
+      10
+     ],
+     "out": [
+      40
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s15",
+      "given:xs#0#2"
+     ],
+     "values": [
+      140,
+      100
+     ],
+     "out": [
+      1,
+      40
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s26",
+      "step:s28#0"
+     ],
+     "values": [
+      40,
+      1
+     ],
+     "out": [
+      41
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "step:s31#0",
+      "step:s31#1",
+      "step:s31#2"
+     ],
+     "values": [
+      41,
+      40,
+      100
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "step:s31#0",
+      "step:s34#0"
+     ],
+     "values": [
+      41,
+      100
+     ],
+     "out": [
+      4100
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s35",
+      "step:s31#1"
+     ],
+     "values": [
+      4100,
+      40
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 9,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s36",
+      "step:s31#2",
+      "step:s33#0",
+      "step:s33#1"
+     ],
+     "values": [
+      4140,
+      100,
+      4027,
+      100
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "common_scale",
+     "parent": 9,
+     "params": [
+      "step:s36",
+      "step:s31#2",
+      "step:s33#0",
+      "step:s33#1"
+     ],
+     "values": [
+      4140,
+      100,
+      4027,
+      100
+     ],
+     "out": [
+      4140,
+      4027,
+      100
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 9,
+     "params": [
+      "step:s36",
+      "step:s33#0"
+     ],
+     "values": [
+      4140,
+      4027
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s36",
+      "step:s33#0"
+     ],
+     "values": [
+      4140,
+      4027
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s50",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:xs#2#1"
+     ],
+     "result": 70,
+     "reason": "7 tenths is 70 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#2"
+     ],
+     "result": [
+      100,
+      100
+     ],
+     "reason": "a whole is 100/100",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s3#0",
+      "given:xs#0#0"
+     ],
+     "result": 1000,
+     "reason": "100 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#1"
+     ],
+     "result": 1025,
+     "reason": "add the parts in the wholes and the extra parts: 1000 + 25",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:xs#0#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s3#0"
+     ],
+     "result": 1100,
+     "reason": "11 × 100: each digit moves 2 places up",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s3#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s6",
+      "given:xs#1#1"
+     ],
+     "result": 1140,
+     "reason": "add the parts in the wholes and the extra parts: 1100 + 40",
+     "in": [
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:xs#1#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#2#0",
+      "step:s3#0"
+     ],
+     "result": 900,
+     "reason": "9 × 100: each digit moves 2 places up",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s8",
+      "step:s1"
+     ],
+     "result": 970,
+     "reason": "add the parts in the wholes and the extra parts: 900 + 70",
+     "in": [
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s3#0",
+      "given:xs#3#0"
+     ],
+     "result": 1000,
+     "reason": "100 × 10: each digit moves 1 place up",
+     "in": [
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s10",
+      "given:xs#3#1"
+     ],
+     "result": 1005,
+     "reason": "add the parts in the wholes and the extra parts: 1000 + 5",
+     "in": [
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:xs#3#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      5,
+      2,
+      0,
+      1
+     ],
+     "reason": "write one of the parts, 1,025, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      4,
+      1,
+      1
+     ],
+     "reason": "write one of the parts, 1,140, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      7,
+      9
+     ],
+     "reason": "write one of the parts, 970, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      5,
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the parts, 1,005, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s15#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 5 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s13#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 2 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18",
+      "step:s14#1"
+     ],
+     "result": 13,
+     "reason": "and the next tens digit: 6 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s19",
+      "step:s17#1"
+     ],
+     "result": 14,
+     "reason": "and the 1 carried into the tens: 13 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#2",
+      "step:s14#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 1 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s22",
+      "step:s21#1"
+     ],
+     "result": 11,
+     "reason": "and the 1 carried into the hundreds: 10 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the hundreds and carry 1 to the thousands",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#3",
+      "step:s13#3"
+     ],
+     "result": 2,
+     "reason": "add the thousands digits: 1 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s25",
+      "step:s15#3"
+     ],
+     "result": 3,
+     "reason": "and the next thousands digit: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26",
+      "step:s24#1"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the thousands: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s24#0",
+      "step:s21#0",
+      "step:s17#0"
+     ],
+     "result": 4140,
+     "reason": "read the sum off the chart: 4140",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s29",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "4140 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      14
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s29",
+      "given:xs#0#2"
+     ],
+     "result": [
+      41,
+      40
+     ],
+     "reason": "4,140 hundredths: 41 wholes and 40 hundredths",
+     "after": [
+      "step:s30"
+     ],
+     "in": [
+      14
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s31#1",
+      "given:xs#0#2"
+     ],
+     "result": [
+      40,
+      100
+     ],
+     "reason": "40 parts of size 1/100 are 40/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s31#0",
+      "step:s32"
+     ],
+     "result": [
+      41,
+      40,
+      100
+     ],
+     "reason": "41 and 40/100: 41 40/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "dec.read",
+     "inputs": [
+      "given:limit"
+     ],
+     "result": [
+      4027,
+      100
+     ],
+     "reason": "40.27: 4027 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34#0",
+      "step:s34#1"
+     ],
+     "result": [
+      4027,
+      100
+     ],
+     "reason": "4027 parts of size 1/100 is 4027/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s33#2"
+     ],
+     "result": [
+      100,
+      100
+     ],
+     "reason": "a whole is 100/100",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s33#0",
+      "step:s36#0"
+     ],
+     "result": 4100,
+     "reason": "41 × 100: each digit moves 2 places up",
+     "in": [
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s33#0",
+         "step:s36#0"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s37",
+      "step:s33#1"
+     ],
+     "result": 4140,
+     "reason": "add the parts in the wholes and the extra parts: 4100 + 40",
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s37",
+         "step:s33#1"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s33#2",
+      "step:s35#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      0,
+      4,
+      1,
+      4
+     ],
+     "reason": "write one number, 4,140, in the place-value chart, one digit per place",
+     "after": [
+      "step:s39"
+     ],
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s38",
+         "step:s35#0"
+        ],
+        "out": "step:s48",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s35#0"
+     ],
+     "result": [
+      7,
+      2,
+      0,
+      4
+     ],
+     "reason": "write the other number, 4,027, in the place-value chart, one digit per place",
+     "in": [
+      18,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s41",
+      "step:s43"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      18,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40#3",
+      "step:s42#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 4 and 4",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      18,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40#2",
+      "step:s42#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 1 and 0",
+     "after": [
+      "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      18,
+      20,
+      21
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      18,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s48",
+      "step:s33#2",
+      "step:s33#2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 4140 > 4027, so the fractions compare the same way",
+     "after": [
+      "step:s49"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      18
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:xs#0#2"
+     ],
+     "values": [
+      10,
+      25,
+      100
+     ],
+     "out": [
+      1025
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "step:s4#0"
+     ],
+     "values": [
+      10,
+      100
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "given:xs#0#1"
+     ],
+     "values": [
+      1000,
+      25
+     ],
+     "out": [
+      1025
+     ]
+    },
+    {
+     "id": 3,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "given:xs#0#2"
+     ],
+     "values": [
+      11,
+      40,
+      100
+     ],
+     "out": [
+      1140
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "given:xs#1#0",
+      "step:s4#0"
+     ],
+     "values": [
+      11,
+      100
+     ],
+     "out": [
+      1100
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "step:s7",
+      "given:xs#1#1"
+     ],
+     "values": [
+      1100,
+      40
+     ],
+     "out": [
+      1140
+     ]
+    },
+    {
+     "id": 6,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "step:s1",
+      "given:xs#0#2"
+     ],
+     "values": [
+      9,
+      70,
+      100
+     ],
+     "out": [
+      970
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#2#0",
+      "step:s4#0"
+     ],
+     "values": [
+      9,
+      100
+     ],
+     "out": [
+      900
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s9",
+      "step:s1"
+     ],
+     "values": [
+      900,
+      70
+     ],
+     "out": [
+      970
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "given:xs#0#2"
+     ],
+     "values": [
+      10,
+      5,
+      100
+     ],
+     "out": [
+      1005
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:xs#3#0",
+      "step:s4#0"
+     ],
+     "values": [
+      10,
+      100
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 11,
+     "name": "add_any",
+     "parent": 9,
+     "params": [
+      "step:s11",
+      "given:xs#3#1"
+     ],
+     "values": [
+      1000,
+      5
+     ],
+     "out": [
+      1005
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s8",
+      "step:s10",
+      "step:s12"
+     ],
+     "values": [
+      1025,
+      1140,
+      970,
+      1005
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s6",
+      "step:s8",
+      "step:s10",
+      "step:s12"
+     ],
+     "values": [
+      1025,
+      1140,
+      970,
+      1005
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 14,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s30",
+      "given:xs#0#2"
+     ],
+     "values": [
+      4140,
+      100
+     ],
+     "out": [
+      41,
+      40
+     ]
+    },
+    {
+     "id": 15,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "step:s34#0",
+      "step:s34#1",
+      "step:s34#2"
+     ],
+     "values": [
+      41,
+      40,
+      100
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 16,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "step:s34#0",
+      "step:s37#0"
+     ],
+     "values": [
+      41,
+      100
+     ],
+     "out": [
+      4100
+     ]
+    },
+    {
+     "id": 17,
+     "name": "add_any",
+     "parent": 15,
+     "params": [
+      "step:s38",
+      "step:s34#1"
+     ],
+     "values": [
+      4100,
+      40
+     ],
+     "out": [
+      4140
+     ]
+    },
+    {
+     "id": 18,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s39",
+      "step:s34#2",
+      "step:s36#0",
+      "step:s36#1"
+     ],
+     "values": [
+      4140,
+      100,
+      4027,
+      100
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "common_scale",
+     "parent": 18,
+     "params": [
+      "step:s39",
+      "step:s34#2",
+      "step:s36#0",
+      "step:s36#1"
+     ],
+     "values": [
+      4140,
+      100,
+      4027,
+      100
+     ],
+     "out": [
+      4140,
+      4027,
+      100
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare",
+     "parent": 18,
+     "params": [
+      "step:s39",
+      "step:s36#0"
+     ],
+     "values": [
+      4140,
+      4027
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "compare_big",
+     "parent": 20,
+     "params": [
+      "step:s39",
+      "step:s36#0"
+     ],
+     "values": [
+      4140,
+      4027
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

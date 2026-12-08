@@ -1,0 +1,1230 @@
+{
+ "id": "qf1955d2178",
+ "family": "make_numbers_between(digits,hi,k,lo)",
+ "givens": {
+  "digits": [
+   1,
+   0,
+   5,
+   9,
+   3
+  ],
+  "lo": 3000,
+  "hi": 3500,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s59",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:lo"
+     ],
+     "result": 3001,
+     "reason": "the least number above 3,000",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      1,
+      0,
+      0,
+      3
+     ],
+     "reason": "write 3,001, 3,001, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 3,001: 3 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s2#3"
+     ],
+     "result": "=",
+     "reason": "3 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "the least card that keeps the number at least 3,001: 0 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5#0",
+      "step:s2#2"
+     ],
+     "result": "=",
+     "reason": "0 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "the least card that keeps the number at least 3,001: 1 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#0",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "1 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "the least card that keeps the number at least 3,001: 5 in the ones",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3#0",
+      "step:s5#0",
+      "step:s7#0",
+      "step:s9#0"
+     ],
+     "result": 3015,
+     "reason": "read the number off the chart: 3015",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      5,
+      1,
+      0,
+      3
+     ],
+     "reason": "write one number, 3,015, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:hi"
+        ],
+        "out": "step:s19",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:hi"
+     ],
+     "result": [
+      0,
+      0,
+      5,
+      3
+     ],
+     "reason": "write the other number, 3,500, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#3",
+      "step:s13#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 3 and 3",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#2",
+      "step:s13#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 0 and 5",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 3016,
+     "reason": "the next number to beat: 3,016",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      6,
+      1,
+      0,
+      3
+     ],
+     "reason": "write 3,016, 3,016, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 3,016: 3 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#0",
+      "step:s22#3"
+     ],
+     "result": "=",
+     "reason": "3 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "the least card that keeps the number at least 3,016: 0 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s25#0",
+      "step:s22#2"
+     ],
+     "result": "=",
+     "reason": "0 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "the least card that keeps the number at least 3,016: 1 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27#0",
+      "step:s22#1"
+     ],
+     "result": "=",
+     "reason": "1 against 1",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "the least card that keeps the number at least 3,016: 9 in the ones",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29#0",
+      "step:s22#0"
+     ],
+     "result": ">",
+     "reason": "9 against 6",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23#0",
+      "step:s25#0",
+      "step:s27#0",
+      "step:s29#0"
+     ],
+     "result": 3019,
+     "reason": "read the number off the chart: 3019",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": [
+      9,
+      1,
+      0,
+      3
+     ],
+     "reason": "write one number, 3,019, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "given:hi"
+        ],
+        "out": "step:s38",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#3",
+      "step:s13#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 3 and 3",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#2",
+      "step:s13#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 0 and 5",
+     "after": [
+      "step:s37"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 3020,
+     "reason": "the next number to beat: 3,020",
+     "after": [
+      "step:s39"
+     ],
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": [
+      0,
+      2,
+      0,
+      3
+     ],
+     "reason": "write 3,020, 3,020, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s42",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 3,020: 3 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s42#0",
+      "step:s41#3"
+     ],
+     "result": "=",
+     "reason": "3 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "the least card that keeps the number at least 3,020: 0 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s44#0",
+      "step:s41#2"
+     ],
+     "result": "=",
+     "reason": "0 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "the least card that keeps the number at least 3,020: 5 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s46#0",
+      "step:s41#1"
+     ],
+     "result": ">",
+     "reason": "5 against 2",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "the least card that keeps the number at least 3,020: 1 in the ones",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s42#0",
+      "step:s44#0",
+      "step:s46#0",
+      "step:s48#0"
+     ],
+     "result": 3051,
+     "reason": "read the number off the chart: 3051",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": [
+      1,
+      5,
+      0,
+      3
+     ],
+     "reason": "write one number, 3,051, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s49",
+         "given:hi"
+        ],
+        "out": "step:s56",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s52",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s51",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#3",
+      "step:s13#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 3 and 3",
+     "after": [
+      "step:s53"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s50#2",
+      "step:s13#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 0 and 5",
+     "after": [
+      "step:s55"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s57",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 3052,
+     "reason": "the next number to beat: 3,052",
+     "after": [
+      "step:s57"
+     ],
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s59",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s10",
+      "step:s31",
+      "step:s49"
+     ],
+     "result": [
+      3015,
+      3019,
+      3051
+     ],
+     "reason": "the numbers between the bounds",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:hi"
+     ],
+     "values": [
+      3015,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "step:s10",
+      "given:hi"
+     ],
+     "values": [
+      3015,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s31",
+      "given:hi"
+     ],
+     "values": [
+      3019,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "step:s31",
+      "given:hi"
+     ],
+     "values": [
+      3019,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s49",
+      "given:hi"
+     ],
+     "values": [
+      3051,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "step:s49",
+      "given:hi"
+     ],
+     "values": [
+      3051,
+      3500
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "qe185169f72",
+ "family": "model_decimal(model)",
+ "givens": {
+  "model": {
+   "wholes": 2,
+   "parts": 100,
+   "shaded": 133
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:model"
+     ],
+     "result": [
+      133,
+      100
+     ],
+     "reason": "133 of the 100 squares in each whole are shaded"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": "1.33",
+     "reason": "133/100 as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "qdd4369889c",
+ "family": "dec_words(x)",
+ "givens": {
+  "x": "0.22"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      22,
+      100
+     ],
+     "reason": "0.22: 22 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "twenty-two"
+     ],
+     "reason": "22 in words",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.parts",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": [
+      "twenty-two",
+      "hundredths"
+     ],
+     "reason": "followed by the size of the parts: hundredths",
+     "aux": [
+      {
+       "op": "name.parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

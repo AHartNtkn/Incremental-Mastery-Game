@@ -1,0 +1,129 @@
+{
+ "id": "q661f7f7c54",
+ "family": "nl_locate(line,x)#4",
+ "givens": {
+  "x": 100000,
+  "line": [
+   3,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     200000
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 2,
+     "reason": "2 gaps from the mark labelled 0 to the one labelled 200000",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": 100000,
+     "reason": "200,000 is 2 with its digits moved 5 places left: 100,000 times",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.self",
+     "inputs": [
+      "given:x",
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "100000 ÷ 100000 is 1",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "values": [
+      200000,
+      2
+     ],
+     "out": [
+      100000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x",
+      "step:s2"
+     ],
+     "values": [
+      100000,
+      100000
+     ],
+     "out": [
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

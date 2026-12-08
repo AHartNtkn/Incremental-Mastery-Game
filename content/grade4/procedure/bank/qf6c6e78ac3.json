@@ -1,0 +1,273 @@
+{
+ "id": "qf6c6e78ac3",
+ "family": "common_denominator_pair(x,y)",
+ "givens": {
+  "x": [
+   2,
+   6
+  ],
+  "y": [
+   4,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 10 is a multiple of the other: use 6 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:x#0",
+      "given:y#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:y#0",
+      "given:x#1"
+     ],
+     "result": 24,
+     "reason": "multiply the second numerator by the first denominator: 4 × 6",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "given:x#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "step:s2"
+     ],
+     "result": [
+      20,
+      60
+     ],
+     "reason": "20 parts of size 1/60 is 20/60",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": [
+      24,
+      60
+     ],
+     "reason": "24 parts of size 1/60 is 24/60",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      [
+       20,
+       60
+      ],
+      [
+       24,
+       60
+      ]
+     ],
+     "reason": "the two fractions over one denominator",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "common_scale",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "values": [
+      2,
+      6,
+      4,
+      10
+     ],
+     "out": [
+      20,
+      24,
+      60
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#1"
+     ],
+     "values": [
+      2,
+      10
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:x#1"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

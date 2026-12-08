@@ -1,0 +1,204 @@
+{
+ "id": "q97363f355d",
+ "family": "frac_model_make(d,n)",
+ "givens": {
+  "n": 4,
+  "d": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "4 parts are at least 2: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "how many 2s fit in 4? 2",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "2 groups of 2 use up 4",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:d"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.self",
+     "inputs": [
+      "given:n",
+      "step:s3"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 4 − 4: nothing is left",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s5",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "given:n",
+      "given:d",
+      "step:s2"
+     ],
+     "result": {
+      "wholes": 2,
+      "parts": 2,
+      "shaded": 4
+     },
+     "reason": "cut 2 wholes into 2 equal parts each and shade 4",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:d"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2,
+      0
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "given:d"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:d"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s3"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

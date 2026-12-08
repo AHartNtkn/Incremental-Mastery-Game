@@ -1,0 +1,83 @@
+{
+ "id": "qa13ad4ac81",
+ "family": "non_multiple_of(k)",
+ "givens": {
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:k"
+     ],
+     "result": 4,
+     "reason": "one more than 3",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 4 in the 3s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:k"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,583 @@
+{
+ "id": "q1774ae6fe1",
+ "family": "digits_number_rounding(choose,digits,t,u,which)",
+ "givens": {
+  "cards": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "target": 9700,
+  "unit": 100,
+  "want": "any",
+  "places": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s25",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50",
+     "aux": [
+      {
+       "op": "pv.half_unit"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      7,
+      9
+     ],
+     "reason": "write the target, 9,700, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 7: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 10 − 5",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s3#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 6,
+     "reason": "nothing else in the hundreds: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing else in the thousands: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s10",
+      "step:s9",
+      "step:s4"
+     ],
+     "result": 9650,
+     "reason": "read the least number that rounds to the target off the chart: 9650",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:target",
+      "step:s1"
+     ],
+     "result": 9750,
+     "reason": "add the target and half the unit: 9700 + 50",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:target",
+         "step:s1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 9749,
+     "reason": "9,750 already rounds up"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      9,
+      4,
+      7,
+      9
+     ],
+     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "given:cards#4",
+      "given:cards#5",
+      "given:cards#6",
+      "given:cards#7",
+      "given:cards#8",
+      "given:cards#9"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "try the 9 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16#0",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,650",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16#0",
+      "step:s15#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,749",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "given:cards#4",
+      "given:cards#5",
+      "given:cards#6",
+      "given:cards#7",
+      "given:cards#8"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "try the 6 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#0",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "6 against 6, the hundreds of 9,650",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s19#0",
+      "step:s15#2"
+     ],
+     "result": "<",
+     "reason": "6 against 7, the hundreds of 9,749",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "given:cards#4",
+      "given:cards#5",
+      "given:cards#7",
+      "given:cards#8"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "try the 7 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22#0",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "7 against 5, the tens of 9,650",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "given:cards#4",
+      "given:cards#5",
+      "given:cards#8"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "try the 0 in the ones",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16#0",
+      "step:s19#0",
+      "step:s22#0",
+      "step:s24#0"
+     ],
+     "result": 9670,
+     "reason": "read the number off the chart: 9670",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:target",
+      "step:s1"
+     ],
+     "values": [
+      9700,
+      50
+     ],
+     "out": [
+      9650
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:target",
+      "step:s1"
+     ],
+     "values": [
+      9700,
+      50
+     ],
+     "out": [
+      9750
+     ]
+    }
+   ]
+  }
+ ]
+}

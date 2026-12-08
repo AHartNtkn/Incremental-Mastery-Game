@@ -1,0 +1,521 @@
+{
+ "id": "qf1cc12caee",
+ "family": "answer_check(claim,expr)",
+ "givens": {
+  "expr": [
+   "×",
+   7,
+   8419
+  ],
+  "claim": 54253
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:expr#1"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write the first factor, 7, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:expr#2"
+     ],
+     "result": [
+      9,
+      1,
+      4,
+      8
+     ],
+     "reason": "write the second factor, 8,419, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:claim"
+     ],
+     "result": [
+      3,
+      5,
+      2,
+      4,
+      5
+     ],
+     "reason": "write the claimed result, 54,253, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 63,
+     "reason": "multiply the ones digit by the other ones digit: 7 × 9",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 3,
+     "reason": "the product ends in the ones digit of 63",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s3#0"
+     ],
+     "result": true,
+     "reason": "the product must end in 3; the claim ends in 3",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2#3",
+      "place:3"
+     ],
+     "result": 8000,
+     "reason": "8,419 is at least 8,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      8
+     ],
+     "reason": "write the second, rounded down, 8,000, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:expr#1",
+         "step:s7"
+        ],
+        "out": "step:s10",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#3",
+      "given:expr#1"
+     ],
+     "result": 56,
+     "reason": "the thousands digit of the second, rounded down times the ones digit of the first factor: 8 × 7 = 56",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#3",
+         "given:expr#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9",
+      "place:3"
+     ],
+     "result": 56000,
+     "reason": "8 thousands × 7 = 56 thousands, which is 56,000",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:claim",
+         "step:s10"
+        ],
+        "out": "step:s18",
+        "span": 9
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      6,
+      5
+     ],
+     "reason": "write the other number, 56,000, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#4",
+      "step:s12#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 5 and 5",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#3",
+      "step:s12#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 4 and 6",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "test.at_least",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": false,
+     "reason": "the claim is too small",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "op": "test.at_least"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "values": [
+      7,
+      9
+     ],
+     "out": [
+      63
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:expr#1",
+      "step:s7"
+     ],
+     "values": [
+      7,
+      8000
+     ],
+     "out": [
+      56000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "step:s7",
+      "given:expr#1"
+     ],
+     "values": [
+      8000,
+      7
+     ],
+     "out": [
+      56000
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s8#3",
+      "given:expr#1"
+     ],
+     "values": [
+      8,
+      7
+     ],
+     "out": [
+      56
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:claim",
+      "step:s10"
+     ],
+     "values": [
+      54253,
+      56000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "given:claim",
+      "step:s10"
+     ],
+     "values": [
+      54253,
+      56000
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "qcb3e79b6bc",
+ "family": "has_parallel(shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     77,
+     75
+    ],
+    [
+     77,
+     0
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.parallel_pairs",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 0,
+     "reason": "the pairs of sides that look parallel"
+    },
+    {
+     "id": "s2",
+     "rule": "test.positive",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": false,
+     "reason": "0 such pairs"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

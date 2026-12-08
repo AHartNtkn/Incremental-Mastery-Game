@@ -1,0 +1,108 @@
+{
+ "id": "q2ef9c47481",
+ "family": "frac_model_make(d,n)",
+ "givens": {
+  "n": 107,
+  "d": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "107 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": [
+      1,
+      7
+     ],
+     "reason": "107 hundredths: 1 whole and 7 hundredths",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 2,
+     "reason": "1 whole and some parts: 2 wholes",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "given:n",
+      "given:d",
+      "step:s3"
+     ],
+     "result": {
+      "wholes": 2,
+      "parts": 100,
+      "shaded": 107
+     },
+     "reason": "cut 2 wholes into 100 equal parts each and shade 107",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:d"
+     ],
+     "values": [
+      107,
+      100
+     ],
+     "out": [
+      1,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

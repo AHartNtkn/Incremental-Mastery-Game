@@ -1,0 +1,111 @@
+{
+ "id": "q6ae11eb38c",
+ "family": "count_combinations(units,x)",
+ "givens": {
+  "x": [
+   89,
+   100
+  ],
+  "units": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    100
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:units#0#0"
+     ],
+     "result": 10,
+     "reason": "1 tenth is 10 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      9,
+      8
+     ],
+     "reason": "write the hundredths, 89, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 8,
+     "reason": "89 has 8 tens: 8 groups of ten, and the ones digit, 9, is left",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 9,
+     "reason": "0 to 8 of the largest: 9 ways",
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "values": [
+      89,
+      10
+     ],
+     "out": [
+      8,
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

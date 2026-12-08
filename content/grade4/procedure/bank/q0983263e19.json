@@ -1,0 +1,63 @@
+{
+ "id": "q0983263e19",
+ "family": "area_from_attributes(figure,shape,unit)",
+ "givens": {
+  "shape": "rectangle",
+  "figure": {
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     45.3
+    ],
+    [
+     113.4,
+     45.3
+    ],
+    [
+     113.4,
+     0.0
+    ]
+   ],
+   "side_labels": [
+    null,
+    19,
+    null,
+    19
+   ]
+  },
+  "unit": "ft"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.adjacent",
+     "inputs": [
+      "place:1",
+      "place:3",
+      "place:4"
+     ],
+     "result": false,
+     "reason": "do sides 2 and 4 meet at a corner?"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.cannot",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "cannot",
+     "reason": "no two labelled sides meet at a corner: the length and the width are not both known"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

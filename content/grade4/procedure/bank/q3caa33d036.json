@@ -1,0 +1,197 @@
+{
+ "id": "q3caa33d036",
+ "family": "nl_locate(line,x)#1",
+ "givens": {
+  "x": "0.15",
+  "line": [
+   13,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 cut into 10 equal parts: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      15,
+      100
+     ],
+     "reason": "0.15: 15 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      15,
+      100
+     ],
+     "reason": "15 hundredths is 15/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "1 tenth is 10 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the parts past the first label, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 1,
+     "reason": "15 has 1 ten: 1 group of ten, and the ones digit, 5, is left",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "so it lies between mark 1 and mark 2",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "between these marks",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "values": [
+      15,
+      10
+     ],
+     "out": [
+      1,
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

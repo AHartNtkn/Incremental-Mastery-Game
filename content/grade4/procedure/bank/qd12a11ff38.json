@@ -1,0 +1,282 @@
+{
+ "id": "qd12a11ff38",
+ "family": "line_plot_make(data)#1",
+ "givens": {
+  "data": [
+   9,
+   [
+    9,
+    1,
+    8
+   ],
+   [
+    8,
+    6,
+    8
+   ],
+   [
+    7,
+    6,
+    8
+   ],
+   [
+    9,
+    2,
+    8
+   ],
+   [
+    8,
+    1,
+    8
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "plot.mark",
+     "inputs": [
+      "given:data#0"
+     ],
+     "result": [
+      [
+       9,
+       1
+      ]
+     ],
+     "reason": "an X above 9",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "plot.mark",
+     "inputs": [
+      "step:s1",
+      "given:data#1"
+     ],
+     "result": [
+      [
+       9,
+       1
+      ],
+      [
+       [
+        9,
+        1,
+        8
+       ],
+       1
+      ]
+     ],
+     "reason": "an X above [9, 1, 8]",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "plot.mark",
+     "inputs": [
+      "step:s2",
+      "given:data#2"
+     ],
+     "result": [
+      [
+       [
+        8,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       [
+        9,
+        1,
+        8
+       ],
+       1
+      ]
+     ],
+     "reason": "an X above [8, 6, 8]",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "plot.mark",
+     "inputs": [
+      "step:s3",
+      "given:data#3"
+     ],
+     "result": [
+      [
+       [
+        7,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        8,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       [
+        9,
+        1,
+        8
+       ],
+       1
+      ]
+     ],
+     "reason": "an X above [7, 6, 8]",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "plot.mark",
+     "inputs": [
+      "step:s4",
+      "given:data#4"
+     ],
+     "result": [
+      [
+       [
+        7,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        8,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       [
+        9,
+        1,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        9,
+        2,
+        8
+       ],
+       1
+      ]
+     ],
+     "reason": "an X above [9, 2, 8]",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "plot.mark",
+     "inputs": [
+      "step:s5",
+      "given:data#5"
+     ],
+     "result": [
+      [
+       [
+        7,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        8,
+        1,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        8,
+        6,
+        8
+       ],
+       1
+      ],
+      [
+       9,
+       1
+      ],
+      [
+       [
+        9,
+        1,
+        8
+       ],
+       1
+      ],
+      [
+       [
+        9,
+        2,
+        8
+       ],
+       1
+      ]
+     ],
+     "reason": "an X above [8, 1, 8]",
+     "aux": [
+      {
+       "op": "plot.mark"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

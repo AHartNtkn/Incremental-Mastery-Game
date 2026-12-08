@@ -1,0 +1,1755 @@
+{
+ "id": "qff8114a375",
+ "family": "divides_among(k,ns)",
+ "givens": {
+  "k": 10,
+  "ns": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s21",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#0"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write 5, 5, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write 10, 10, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#2"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write 15, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#3"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write 20, 20, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s7#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#4"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write 25, 25, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#5"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write 30, 30, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#6"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write 35, 35, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s13#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#7"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write 40, 40, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s15#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#8"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write 45, 45, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s17#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#9"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write 50, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s19#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "ans.state",
+     "inputs": [
+      "given:ns#1",
+      "given:ns#3",
+      "given:ns#5",
+      "given:ns#7",
+      "given:ns#9"
+     ],
+     "result": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "reason": "the multiples of 10",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "values": [
+      5,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "by_ones_digit",
+     "parent": 0,
+     "params": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "values": [
+      5,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 3,
+     "name": "by_ones_digit",
+     "parent": 2,
+     "params": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "values": [
+      15,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 5,
+     "name": "by_ones_digit",
+     "parent": 4,
+     "params": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "values": [
+      15,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "values": [
+      20,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 7,
+     "name": "by_ones_digit",
+     "parent": 6,
+     "params": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "values": [
+      20,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "values": [
+      25,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 9,
+     "name": "by_ones_digit",
+     "parent": 8,
+     "params": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "values": [
+      25,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "values": [
+      30,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 11,
+     "name": "by_ones_digit",
+     "parent": 10,
+     "params": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "values": [
+      30,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 12,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 13,
+     "name": "by_ones_digit",
+     "parent": 12,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 14,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      40,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 15,
+     "name": "by_ones_digit",
+     "parent": 14,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      40,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 16,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#8",
+      "given:k"
+     ],
+     "values": [
+      45,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 17,
+     "name": "by_ones_digit",
+     "parent": 16,
+     "params": [
+      "given:ns#8",
+      "given:k"
+     ],
+     "values": [
+      45,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 18,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#9",
+      "given:k"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 19,
+     "name": "by_ones_digit",
+     "parent": 18,
+     "params": [
+      "given:ns#9",
+      "given:k"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 10 divides 5 by divide",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "result": 0,
+     "reason": "how many 10s fit in 5? 0",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#0",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": 0,
+     "reason": "0 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "given:ns#0",
+      "step:s2"
+     ],
+     "result": 5,
+     "reason": "take what is used from what there is: 5 − 0",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:ns#0",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "5 left over: it does not divide",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write 10, 10, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#1",
+         "given:k"
+        ],
+        "out": "step:s6",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#2"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write 15, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#2",
+         "given:k"
+        ],
+        "out": "step:s8",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s7#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#3"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write 20, 20, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#3",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#4"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write 25, 25, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#4",
+         "given:k"
+        ],
+        "out": "step:s12",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#5"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write 30, 30, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#5",
+         "given:k"
+        ],
+        "out": "step:s14",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s13#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#6"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write 35, 35, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#6",
+         "given:k"
+        ],
+        "out": "step:s16",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s15#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#7"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write 40, 40, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#7",
+         "given:k"
+        ],
+        "out": "step:s18",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s17#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#8"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write 45, 45, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#8",
+         "given:k"
+        ],
+        "out": "step:s20",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s19#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#9"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write 50, 50, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#9",
+         "given:k"
+        ],
+        "out": "step:s22",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s21#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "given:ns#1",
+      "given:ns#3",
+      "given:ns#5",
+      "given:ns#7",
+      "given:ns#9"
+     ],
+     "result": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "reason": "the multiples of 10",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "values": [
+      5,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "values": [
+      5,
+      10
+     ],
+     "out": [
+      0,
+      5
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s1",
+      "given:k"
+     ],
+     "values": [
+      0,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "given:ns#0",
+      "step:s2"
+     ],
+     "values": [
+      5,
+      0
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 5,
+     "name": "by_ones_digit",
+     "parent": 4,
+     "params": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "values": [
+      15,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 7,
+     "name": "by_ones_digit",
+     "parent": 6,
+     "params": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "values": [
+      15,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "values": [
+      20,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 9,
+     "name": "by_ones_digit",
+     "parent": 8,
+     "params": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "values": [
+      20,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "values": [
+      25,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 11,
+     "name": "by_ones_digit",
+     "parent": 10,
+     "params": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "values": [
+      25,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 12,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "values": [
+      30,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 13,
+     "name": "by_ones_digit",
+     "parent": 12,
+     "params": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "values": [
+      30,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 14,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 15,
+     "name": "by_ones_digit",
+     "parent": 14,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 16,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      40,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 17,
+     "name": "by_ones_digit",
+     "parent": 16,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      40,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 18,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#8",
+      "given:k"
+     ],
+     "values": [
+      45,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 19,
+     "name": "by_ones_digit",
+     "parent": 18,
+     "params": [
+      "given:ns#8",
+      "given:k"
+     ],
+     "values": [
+      45,
+      10
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 20,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#9",
+      "given:k"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 21,
+     "name": "by_ones_digit",
+     "parent": 20,
+     "params": [
+      "given:ns#9",
+      "given:k"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

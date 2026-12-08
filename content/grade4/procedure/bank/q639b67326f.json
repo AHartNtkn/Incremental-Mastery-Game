@@ -1,0 +1,83 @@
+{
+ "id": "q639b67326f",
+ "family": "frac_as_sum(k,x)#1",
+ "givens": {
+  "x": [
+   7,
+   3
+  ],
+  "k": null
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "place:1",
+      "given:x#1"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "one part of size 1/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s1",
+      "step:s1",
+      "step:s1",
+      "step:s1",
+      "step:s1",
+      "step:s1"
+     ],
+     "result": [
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "reason": "7/3 is 7 parts of size 1/3: add them one by one"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

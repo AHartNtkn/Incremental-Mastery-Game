@@ -1,0 +1,283 @@
+{
+ "id": "qabe63139de",
+ "family": "frac_between(x,y)",
+ "givens": {
+  "x": [
+   3,
+   10
+  ],
+  "y": [
+   4,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "<",
+     "reason": "3 against 4 parts",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "place:2"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by two: 3 × 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "place:2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:y#0",
+      "place:2"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by two: 4 × 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "place:2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "place:2",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "place:2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 7,
+     "reason": "one part more than 6/20 is still below 8/20",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": [
+      7,
+      20
+     ],
+     "reason": "7 parts of size 1/20 is 7/20",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "common_scale",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "values": [
+      3,
+      10,
+      4,
+      10
+     ],
+     "out": [
+      3,
+      4,
+      10
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "place:2"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:y#0",
+      "place:2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "place:2"
+     ],
+     "values": [
+      10,
+      2
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "q85d42af403",
+ "family": "protractor_read(rays)#2",
+ "givens": {
+  "rays": [
+   [
+    180,
+    0
+   ],
+   [
+    110,
+    70
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.read_scale",
+     "inputs": [
+      "given:rays#0#1",
+      "given:rays#1#1"
+     ],
+     "result": 70,
+     "reason": "one ray is at 0: read the other on that scale, 70°",
+     "aux": [
+      {
+       "op": "ang.read_scale"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

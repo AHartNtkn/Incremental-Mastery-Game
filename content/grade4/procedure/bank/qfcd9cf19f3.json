@@ -1,0 +1,1095 @@
+{
+ "id": "qfcd9cf19f3",
+ "family": "make_numbers_between(digits,hi,k,lo)#2",
+ "givens": {
+  "digits": [
+   1,
+   0,
+   5,
+   9,
+   3
+  ],
+  "lo": 39500,
+  "hi": 40000,
+  "k": null
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s52",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:lo"
+     ],
+     "result": 39501,
+     "reason": "the least number above 39,500",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      1,
+      0,
+      5,
+      9,
+      3
+     ],
+     "reason": "write 39,501, 39,501, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 39,501: 3 in the ten-thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s2#4"
+     ],
+     "result": "=",
+     "reason": "3 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "the least card that keeps the number at least 39,501: 9 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5#0",
+      "step:s2#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "the least card that keeps the number at least 39,501: 5 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#0",
+      "step:s2#2"
+     ],
+     "result": "=",
+     "reason": "5 against 5",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "the least card that keeps the number at least 39,501: 0 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#0",
+      "step:s2#1"
+     ],
+     "result": "=",
+     "reason": "0 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:digits#0",
+      "step:s2#0"
+     ],
+     "result": "=",
+     "reason": "1 against 1",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3#0",
+      "step:s5#0",
+      "step:s7#0",
+      "step:s9#0",
+      "given:digits#0"
+     ],
+     "result": 39501,
+     "reason": "read the number off the chart: 39501",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      1,
+      0,
+      5,
+      9,
+      3
+     ],
+     "reason": "write one number, 39,501, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "given:hi"
+        ],
+        "out": "step:s19",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "given:hi"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      4
+     ],
+     "reason": "write the other number, 40,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s16"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13#4",
+      "step:s15#4"
+     ],
+     "result": "<",
+     "reason": "compare the ten-thousands: 3 and 4",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 39502,
+     "reason": "the next number to beat: 39,502",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      2,
+      0,
+      5,
+      9,
+      3
+     ],
+     "reason": "write 39,502, 39,502, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 39,502: 3 in the ten-thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#0",
+      "step:s22#4"
+     ],
+     "result": "=",
+     "reason": "3 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "the least card that keeps the number at least 39,502: 9 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s25#0",
+      "step:s22#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "the least card that keeps the number at least 39,502: 5 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27#0",
+      "step:s22#2"
+     ],
+     "result": "=",
+     "reason": "5 against 5",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "the least card that keeps the number at least 39,502: 1 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29#0",
+      "step:s22#1"
+     ],
+     "result": ">",
+     "reason": "1 against 0",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23#0",
+      "step:s25#0",
+      "step:s27#0",
+      "step:s29#0",
+      "given:digits#1"
+     ],
+     "result": 39510,
+     "reason": "read the number off the chart: 39510",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": [
+      0,
+      1,
+      5,
+      9,
+      3
+     ],
+     "reason": "write one number, 39,510, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "given:hi"
+        ],
+        "out": "step:s36",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s33",
+      "step:s16"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s32#4",
+      "step:s15#4"
+     ],
+     "result": "<",
+     "reason": "compare the ten-thousands: 3 and 4",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 39511,
+     "reason": "the next number to beat: 39,511",
+     "after": [
+      "step:s37"
+     ],
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      1,
+      1,
+      5,
+      9,
+      3
+     ],
+     "reason": "write 39,511, 39,511, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s40",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#2",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "the least card that keeps the number at least 39,511: 5 in the ten-thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40#0",
+      "step:s39#4"
+     ],
+     "result": ">",
+     "reason": "5 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#1",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "the least card that keeps the number at least 39,511: 0 in the thousands",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#0",
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "the least card that keeps the number at least 39,511: 1 in the hundreds",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:digits#3",
+      "given:digits#4"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "the least card that keeps the number at least 39,511: 3 in the tens",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s40#0",
+      "step:s42#0",
+      "step:s43#0",
+      "step:s44#0",
+      "given:digits#3"
+     ],
+     "result": 50139,
+     "reason": "read the number off the chart: 50139",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": [
+      9,
+      3,
+      1,
+      0,
+      5
+     ],
+     "reason": "write one number, 50,139, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s45",
+         "given:hi"
+        ],
+        "out": "step:s50",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s47",
+      "step:s16"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s46#4",
+      "step:s15#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 5 and 4",
+     "after": [
+      "step:s49"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s51",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s12",
+      "step:s31"
+     ],
+     "result": [
+      39501,
+      39510
+     ],
+     "reason": "the numbers between the bounds",
+     "after": [
+      "step:s51"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:hi"
+     ],
+     "values": [
+      39501,
+      40000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "step:s12",
+      "given:hi"
+     ],
+     "values": [
+      39501,
+      40000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s31",
+      "given:hi"
+     ],
+     "values": [
+      39510,
+      40000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "step:s31",
+      "given:hi"
+     ],
+     "values": [
+      39510,
+      40000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s45",
+      "given:hi"
+     ],
+     "values": [
+      50139,
+      40000
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "step:s45",
+      "given:hi"
+     ],
+     "values": [
+      50139,
+      40000
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

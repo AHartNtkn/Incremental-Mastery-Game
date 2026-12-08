@@ -4,11 +4,11 @@ import re
 
 from teacher import (Ref, ans, chart, multiply, quotient, divide, divides, compare, add_any, sub_any, column_sub, column_add,
                      factor_pairs)
-from collected import form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay, OPS
+from collected import none_kept, form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay, OPS
 from collected_fracs import equal_test
 from collected_tail import eq_tree, eq_holds
 from collected_whole2 import round_range
-from collected_measure import parse_q, value_in
+from collected_measure import parse_q, value_in, common_unit
 
 
 @form("equations_for_steps_among", "equations_for_steps_among", lambda g: {"situation": g["situation"], "sets": [[eq_tree(e) for e in s] for s in g["sets"]]})
@@ -29,7 +29,7 @@ def _equations_for_steps_among(t):
                 break
         if good:
             keep.append(st)
-    return ans(t, keep or [Ref("place:none", "none")], "the sets that hold")
+    return ans(t, keep or none_kept(), "the sets that hold")
 
 
 @form("gain_loss_missing", "gain_loss_missing")
@@ -73,7 +73,7 @@ def _timeline_from_clues(t):
             r = compare(t, a, b, f"{a.value} against {b.value}")
             hi, lo = (a, b) if r.value == ">" else (b, a)
             d = sub_any(t, hi, lo, "the later year", "the earlier")
-            checks.append(t.step("test.equal", [d, t.g("clues")[i][-1]], f"{d.value} years apart, as the clue says").ref)
+            checks.append(t.step("test.equal", [d, t.g("clues")[i][len(t.givens["clues"][i]) - 1]], f"{d.value} years apart, as the clue says").ref)
     names = sorted(years)
     out = ans(t, [years[k] for k in names], "the year of each event, " + ", ".join(names))
     t.steps[-1]["after"] = checks
@@ -94,7 +94,7 @@ def _common_multiple(t):
 def _collections_total_vs(t):
     vals = [t.g("xs")[i][1] if t.givens["xs"][i][0] == 1 else times_amount(t, t.g("xs")[i][0], t.g("xs")[i][1]) for i in range(len(t.givens["xs"]))]
     rel = compare_amounts(t, add_amounts(t, vals), t.g("limit"))
-    return ans(t, [t.step("test.rel_matches", [rel, Ref("place:above", "above")], "more than the limit?")])
+    return ans(t, [t.step("test.greater", [rel], "more than the limit?")])
 
 
 @form("part_plus_less", "part_plus_less")
@@ -105,8 +105,9 @@ def _part_plus_less(t):
 
 @form("subset_sum_between", "subset_sum_between", lambda g: {k: ([parse_q(x) for x in v] if k == "xs" else parse_q(v)) for k, v in g.items()})
 def _subset_sum_between(t):
-    xs = [value_in(t, t.g("xs")[i], "m") for i in range(len(t.givens["xs"]))]
-    lo, hi = value_in(t, t.g("lo"), "m"), value_in(t, t.g("hi"), "m")
+    u = common_unit(t, ("lo", "hi"), ("xs",))
+    xs = [value_in(t, t.g("xs")[i], u) for i in range(len(t.givens["xs"]))]
+    lo, hi = value_in(t, t.g("lo"), u), value_in(t, t.g("hi"), u)
     keep = []
     for k in range(1, len(xs) + 1):
         for c in itertools.combinations(range(len(xs)), k):
@@ -156,19 +157,15 @@ def _packages_for_rounded(t):
 def _shape_cut_kind(t):
     """Each piece named by its sides and corners, the most exact name first: a triangle with a square corner is a
     right triangle."""
-    from collected_shapes import is_kind
+    from collected_shapes import attribute
     ps = t.step("geo.cut", [t.g("shape")], "the pieces the cut makes")
-    names, tests = [], []
+    names = []
     for i in range(len(ps.value)):
-        for kind in ("right_triangle", "triangle", "square", "rectangle", "quadrilateral"):
-            r = is_kind(t, ps[i], kind)
-            if r.value:
-                names.append(Ref(f"place:{kind}", kind))
-                tests.append(r.ref)
-                break
-    out = ans(t, names, "the kind of each piece")
-    t.steps[-1]["after"] = tests
-    return out
+        vals = [attribute(t, ps[i], "sides"), attribute(t, ps[i], "right")]
+        if vals[0].value == 4 and vals[1].value == 4:
+            vals.append(attribute(t, ps[i], "equal"))
+        names.append(t.step("geo.name_shape", vals, f"piece {i + 1}: its most exact name"))
+    return ans(t, names, "the kind of each piece")
 
 
 @form("count_affordable", "count_affordable")
@@ -211,7 +208,7 @@ def _numbers_meeting_among(t):
             ok = not divides(t, t.g("not_factor_of"), x, f"{t.givens['not_factor_of']}").value
         if ok:
             keep.append(x)
-    return ans(t, keep or [Ref("place:none", "none")], "the numbers meeting every condition")
+    return ans(t, keep or none_kept(), "the numbers meeting every condition")
 
 
 @form("times_as_many_chain", "times_as_many_chain")
@@ -225,7 +222,7 @@ def _needs_regroup(t):
     A, B = chart(t, t.g("a"), "the first number"), chart(t, t.g("b"), "the number taken away")
     for k in range(len(B)):
         rel = t.step("cmp.digits", [A[k], B[k]], f"place {k}: {A[k].value} against {B[k].value}")
-        r = t.step("test.rel_matches", [rel, Ref("place:less", "less")], "too few to take away?")
+        r = t.step("test.less", [rel], "too few to take away?")
         if r.value:
             return ans(t, [r])
     return ans(t, [r])
@@ -267,8 +264,8 @@ def _budget_left(t):
     cost = multiply(t, t.g("count"), t.g("price"))
     rel = compare(t, t.g("budget"), cost, f"{t.givens['budget']:,} against {cost.value:,}")
     if rel.value == "<":
-        return ans(t, [t.step("test.rel_matches", [rel, Ref("place:at_least", "at_least")], "the budget is short"), sub_any(t, cost, t.g("budget"), "the cost", "the budget")])
-    return ans(t, [t.step("test.rel_matches", [rel, Ref("place:at_least", "at_least")], "the budget covers it"), sub_any(t, t.g("budget"), cost, "the budget", "the cost")])
+        return ans(t, [t.step("test.at_least", [rel], "the budget is short"), sub_any(t, cost, t.g("budget"), "the cost", "the budget")])
+    return ans(t, [t.step("test.at_least", [rel], "the budget covers it"), sub_any(t, t.g("budget"), cost, "the budget", "the cost")])
 
 
 @form("most_factors_upto", "most_factors_upto")

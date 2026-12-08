@@ -1,0 +1,144 @@
+{
+ "id": "qd9d9eec756",
+ "family": "multiple_of(above,k)",
+ "givens": {
+  "k": 20,
+  "above": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:k"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the number, 20, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "place:2"
+        ],
+        "out": "step:s3",
+        "span": 3
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "place:2"
+     ],
+     "result": 4,
+     "reason": "the tens digit of the number times the ones digit of two: 2 × 2 = 4",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "place:2"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "2 tens × 2 = 4 tens, which is 40",
+     "in": [
+      0,
+      1
+     ],
+     "base": "properties_within_100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "place:2"
+     ],
+     "values": [
+      20,
+      2
+     ],
+     "out": [
+      40
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:k",
+      "place:2"
+     ],
+     "values": [
+      20,
+      2
+     ],
+     "out": [
+      40
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "place:2"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

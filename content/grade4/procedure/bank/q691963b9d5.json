@@ -1,0 +1,79 @@
+{
+ "id": "q691963b9d5",
+ "family": "needs_regroup(a,b)",
+ "givens": {
+  "a": 1972,
+  "b": 63
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      7,
+      9,
+      1
+     ],
+     "reason": "write the first number, 1,972, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      3,
+      6
+     ],
+     "reason": "write the number taken away, 63, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "<",
+     "reason": "place 0: 2 against 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "test.less",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "too few to take away?"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

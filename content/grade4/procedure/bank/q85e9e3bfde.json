@@ -1,0 +1,1881 @@
+{
+ "id": "q85e9e3bfde",
+ "family": "polygon_perimeter_sides(sides,unit)",
+ "givens": {
+  "sides": [
+   [
+    6,
+    1,
+    3
+   ],
+   [
+    6,
+    1,
+    3
+   ],
+   [
+    6,
+    1,
+    3
+   ],
+   [
+    6,
+    1,
+    3
+   ]
+  ],
+  "unit": "centimeters"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:sides#0#2",
+      "given:sides#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:sides#0#1",
+      "given:sides#1#1"
+     ],
+     "result": 2,
+     "reason": "add the next of the parts: 1 + 1",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:sides#2#1"
+     ],
+     "result": 3,
+     "reason": "add the next of the parts: 2 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:sides#3#1"
+     ],
+     "result": 4,
+     "reason": "add the next of the parts: 3 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "given:sides#0#0",
+      "given:sides#1#0"
+     ],
+     "result": 12,
+     "reason": "add the next of the wholes: 6 + 6",
+     "in": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "given:sides#2#0"
+     ],
+     "result": 18,
+     "reason": "add the next of the wholes: 12 + 6",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "given:sides#3#0"
+     ],
+     "result": 24,
+     "reason": "add the next of the wholes: 18 + 6",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s4",
+      "given:sides#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "4 parts are at least 3: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4",
+      "given:sides#0#2"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 4? 1",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sides#0#2",
+      "step:s9"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3: that is what is used",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:sides#0#2"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "take what is used from what there is: 4 − 3",
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": 25,
+     "reason": "add the wholes and the wholes the parts make: 24 + 1",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s9"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s11",
+      "given:sides#0#2"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "1 part of size 1/3 is 1/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s14",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": [
+      25,
+      1,
+      3
+     ],
+     "reason": "25 and 1/3: 25 1/3",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:sides#0#1",
+      "given:sides#1#1",
+      "given:sides#2#1",
+      "given:sides#3#1"
+     ],
+     "values": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:sides#0#0",
+      "given:sides#1#0",
+      "given:sides#2#0",
+      "given:sides#3#0"
+     ],
+     "values": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:sides#0#2"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": 2,
+     "params": [
+      "step:s5",
+      "given:sides#0#2"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "given:sides#0#2"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s11"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s10"
+     ],
+     "values": [
+      24,
+      1
+     ],
+     "out": [
+      25
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s41",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:sides#0#2",
+      "given:sides#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:sides#0#2"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "a whole is 3/3",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:sides#0#0",
+      "step:s2#0"
+     ],
+     "result": 18,
+     "reason": "multiply the wholes by the parts in one whole: 6 × 3",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:sides#0#0",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s4",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s3",
+      "given:sides#0#1"
+     ],
+     "result": 19,
+     "reason": "add the parts in the wholes and the extra parts: 18 + 1",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:sides#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:sides#1#0",
+      "step:s2#0"
+     ],
+     "result": 18,
+     "reason": "multiply the wholes by the parts in one whole: 6 × 3",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:sides#1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "given:sides#1#1"
+     ],
+     "result": 19,
+     "reason": "add the parts in the wholes and the extra parts: 18 + 1",
+     "in": [
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:sides#1#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:sides#2#0",
+      "step:s2#0"
+     ],
+     "result": 18,
+     "reason": "multiply the wholes by the parts in one whole: 6 × 3",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:sides#2#0",
+         "step:s2#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s8",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "given:sides#2#1"
+     ],
+     "result": 19,
+     "reason": "add the parts in the wholes and the extra parts: 18 + 1",
+     "in": [
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:sides#2#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:sides#3#0",
+      "step:s2#0"
+     ],
+     "result": 18,
+     "reason": "multiply the wholes by the parts in one whole: 6 × 3",
+     "in": [
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:sides#3#0",
+         "step:s2#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s10",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s9",
+      "given:sides#3#1"
+     ],
+     "result": 19,
+     "reason": "add the parts in the wholes and the extra parts: 18 + 1",
+     "in": [
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:sides#3#1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write one of the parts, 19, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write one of the parts, 19, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write one of the parts, 19, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write one of the parts, 19, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s12#0"
+     ],
+     "result": 18,
+     "reason": "add the ones digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s15",
+      "step:s13#0"
+     ],
+     "result": 27,
+     "reason": "and the next ones digit: 18 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s16",
+      "step:s14#0"
+     ],
+     "result": 36,
+     "reason": "and the next ones digit: 27 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "36 is 10 or more: keep the 6 in the ones and carry 3 to the tens",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s12#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s13#1"
+     ],
+     "result": 3,
+     "reason": "and the next tens digit: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s14#1"
+     ],
+     "result": 4,
+     "reason": "and the next tens digit: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21",
+      "step:s18#1"
+     ],
+     "result": 7,
+     "reason": "and the 3 carried into the tens: 4 + 3",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s18#0"
+     ],
+     "result": 76,
+     "reason": "read the sum off the chart: 76",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s24",
+      "given:sides#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "76 parts are at least 3: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      14
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s22",
+      "given:sides#0#2"
+     ],
+     "result": "divide",
+     "reason": "7 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s22",
+      "given:sides#0#2"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s26"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s27",
+      "given:sides#0#2"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used",
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "given:sides#0#2"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s29",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s28"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 7 − 6",
+     "in": [
+      14,
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s22",
+         "step:s28"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s29",
+      "step:s18#0"
+     ],
+     "result": 16,
+     "reason": "1 ten left and 6 ones make 16 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s30",
+      "given:sides#0#2"
+     ],
+     "result": "divide",
+     "reason": "16 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s30",
+      "given:sides#0#2"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 16 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s31"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s32",
+      "given:sides#0#2"
+     ],
+     "result": 15,
+     "reason": "5 × 3 = 15 ones used",
+     "in": [
+      14,
+      15,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s32",
+         "given:sides#0#2"
+        ],
+        "out": "step:s33",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the ones used, 15, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      15,
+      19,
+      20
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s30",
+         "step:s33"
+        ],
+        "out": "step:s36",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s18#0",
+      "step:s34#0"
+     ],
+     "result": "no regroup",
+     "reason": "6 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      19,
+      20
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s34#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 6 − 5",
+     "after": [
+      "step:s35"
+     ],
+     "in": [
+      14,
+      15,
+      19,
+      20,
+      21
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s18#0",
+         "step:s34#0"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s29",
+      "step:s34#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      14,
+      15,
+      19,
+      20
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s29",
+      "step:s34#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s37"
+     ],
+     "in": [
+      14,
+      15,
+      19,
+      20,
+      22
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s29",
+         "step:s34#1"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s32"
+     ],
+     "result": 25,
+     "reason": "read the quotient: the groups from each place off the chart: 25",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s36",
+      "given:sides#0#2"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "1 part of size 1/3 is 1/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s41",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s39",
+      "step:s40"
+     ],
+     "result": [
+      25,
+      1,
+      3
+     ],
+     "reason": "25 and 1/3: 25 1/3",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:sides#0#0",
+      "given:sides#0#1",
+      "given:sides#0#2"
+     ],
+     "values": [
+      6,
+      1,
+      3
+     ],
+     "out": [
+      19
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:sides#0#0",
+      "step:s3#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "given:sides#0#1"
+     ],
+     "values": [
+      18,
+      1
+     ],
+     "out": [
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:sides#1#0",
+      "given:sides#1#1",
+      "given:sides#0#2"
+     ],
+     "values": [
+      6,
+      1,
+      3
+     ],
+     "out": [
+      19
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "given:sides#1#0",
+      "step:s3#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "given:sides#1#1"
+     ],
+     "values": [
+      18,
+      1
+     ],
+     "out": [
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:sides#2#0",
+      "given:sides#2#1",
+      "given:sides#0#2"
+     ],
+     "values": [
+      6,
+      1,
+      3
+     ],
+     "out": [
+      19
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:sides#2#0",
+      "step:s3#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s8",
+      "given:sides#2#1"
+     ],
+     "values": [
+      18,
+      1
+     ],
+     "out": [
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:sides#3#0",
+      "given:sides#3#1",
+      "given:sides#0#2"
+     ],
+     "values": [
+      6,
+      1,
+      3
+     ],
+     "out": [
+      19
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:sides#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "add_any",
+     "parent": 9,
+     "params": [
+      "step:s10",
+      "given:sides#3#1"
+     ],
+     "values": [
+      18,
+      1
+     ],
+     "out": [
+      19
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s7",
+      "step:s9",
+      "step:s11"
+     ],
+     "values": [
+      19,
+      19,
+      19,
+      19
+     ],
+     "out": [
+      76
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "column_add_many",
+     "parent": 12,
+     "params": [
+      "step:s5",
+      "step:s7",
+      "step:s9",
+      "step:s11"
+     ],
+     "values": [
+      19,
+      19,
+      19,
+      19
+     ],
+     "out": [
+      76
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 14,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s25",
+      "given:sides#0#2"
+     ],
+     "values": [
+      76,
+      3
+     ],
+     "out": [
+      25,
+      1
+     ]
+    },
+    {
+     "id": 15,
+     "name": "divide",
+     "parent": 14,
+     "params": [
+      "step:s25",
+      "given:sides#0#2"
+     ],
+     "values": [
+      76,
+      3
+     ],
+     "out": [
+      25,
+      1
+     ]
+    },
+    {
+     "id": 16,
+     "name": "fact_or_one",
+     "parent": 15,
+     "params": [
+      "step:s28",
+      "given:sides#0#2"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 17,
+     "name": "sub_any",
+     "parent": 15,
+     "params": [
+      "step:s23",
+      "step:s29"
+     ],
+     "values": [
+      7,
+      6
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "fact_or_one",
+     "parent": 15,
+     "params": [
+      "step:s33",
+      "given:sides#0#2"
+     ],
+     "values": [
+      5,
+      3
+     ],
+     "out": [
+      15
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 19,
+     "name": "sub_any",
+     "parent": 15,
+     "params": [
+      "step:s31",
+      "step:s34"
+     ],
+     "values": [
+      16,
+      15
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 20,
+     "name": "column_sub",
+     "parent": 19,
+     "params": [
+      "step:s31",
+      "step:s34"
+     ],
+     "values": [
+      16,
+      15
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 21,
+     "name": "sub_digits",
+     "parent": 20,
+     "params": [
+      "step:s19#0",
+      "step:s35#0"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 22,
+     "name": "sub_digits",
+     "parent": 20,
+     "params": [
+      "step:s30",
+      "step:s35#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

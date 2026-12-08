@@ -1,0 +1,593 @@
+{
+ "id": "q487a45b590",
+ "family": "measure_times(a,b)",
+ "givens": {
+  "a": [
+   "qty",
+   2,
+   "gal"
+  ],
+  "b": [
+   "qty",
+   8,
+   "c"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:a#2"
+     ],
+     "result": "qt",
+     "reason": "gal is told in qt",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a#2",
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "1 gal is 4 qt",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a#1",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "multiply the number of larger units by the smaller units in one: 2 × 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "unit.smaller",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "pt",
+     "reason": "qt is told in pt",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s1",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "1 qt is 2 pt",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": 16,
+     "reason": "multiply the number of larger units by the smaller units in one: 8 × 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s4",
+      "given:b#2"
+     ],
+     "result": 2,
+     "reason": "1 pt is 2 c",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the number of larger units, 16, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s7"
+        ],
+        "out": "step:s17",
+        "span": 10
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s7",
+      "step:s8#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#1",
+         "step:s7"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9",
+      "place:1"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20",
+     "in": [
+      2,
+      3
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s7"
+     ],
+     "result": 12,
+     "reason": "the ones digit of the number of larger units times the ones digit of the smaller units in one: 6 × 2 = 12",
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#0",
+         "step:s7"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the first of the partial products, 20, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13#0",
+      "step:s12#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s13#1"
+     ],
+     "result": 3,
+     "reason": "add the tens digits: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 32,
+     "reason": "read the sum off the chart: 32",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s18",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s17",
+      "given:b#1"
+     ],
+     "result": 4,
+     "reason": "32 ÷ 8: 8 × 4 = 32",
+     "in": [
+      9
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "given:b#1"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s5"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ],
+     "values": [
+      16,
+      2
+     ],
+     "out": [
+      32
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ],
+     "values": [
+      16,
+      2
+     ],
+     "out": [
+      32
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s8#1",
+      "step:s7"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s8#0",
+      "step:s7"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ],
+     "values": [
+      20,
+      12
+     ],
+     "out": [
+      32
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ],
+     "values": [
+      20,
+      12
+     ],
+     "out": [
+      32
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ],
+     "values": [
+      20,
+      12
+     ],
+     "out": [
+      32
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s17",
+      "given:b#1"
+     ],
+     "values": [
+      32,
+      8
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

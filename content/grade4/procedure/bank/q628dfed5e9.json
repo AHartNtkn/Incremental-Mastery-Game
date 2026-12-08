@@ -1,0 +1,110 @@
+{
+ "id": "q628dfed5e9",
+ "family": "nl_read(line)#2",
+ "givens": {
+  "line": [
+   5,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     [
+      12,
+      12
+     ]
+    ]
+   ],
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 4,
+     "reason": "4 gaps from the mark labelled 0 to the one labelled 12/12",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "result": 3,
+     "reason": "12 ÷ 4: 4 × 3 = 12",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:line#1#1#1#1"
+     ],
+     "result": [
+      3,
+      12
+     ],
+     "reason": "12/12 in 4 equal gaps: each is 3/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

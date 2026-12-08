@@ -1,0 +1,475 @@
+{
+ "id": "q858ec8529e",
+ "family": "less_by(d,n)",
+ "givens": {
+  "n": 10000,
+  "d": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the number, 10,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write the amount less, 1, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 1, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "look further left",
+     "reason": "the hundreds hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "look further left",
+     "reason": "the thousands hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "take one here",
+     "reason": "the ten-thousands hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 0,
+     "reason": "take one from the ten-thousands: 1 becomes 0",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 10,
+     "reason": "that one is ten thousands: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the hundreds: 10 becomes 9",
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 10,
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s15",
+      "step:s2#0"
+     ],
+     "result": 9,
+     "reason": "subtract the ones digits: 10 − 1",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s2#0"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 9,
+     "reason": "nothing else in the tens: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 9,
+     "reason": "nothing else in the hundreds: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "copy",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 9,
+     "reason": "nothing else in the thousands: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s18",
+      "step:s17",
+      "step:s16"
+     ],
+     "result": 9999,
+     "reason": "read the number that is less off the chart: 9999",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_sub",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:d"
+     ],
+     "values": [
+      10000,
+      1
+     ],
+     "out": [
+      9999
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_digits",
+     "parent": 0,
+     "params": [
+      "step:s15",
+      "step:s2#0"
+     ],
+     "values": [
+      10,
+      1
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

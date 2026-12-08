@@ -1,0 +1,47 @@
+{
+ "id": "qb3373e10c1",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 2000,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:2"
+     ],
+     "result": 20,
+     "reason": "2,000 is 20 hundreds",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      2000,
+      100
+     ],
+     "out": [
+      20
+     ]
+    }
+   ]
+  }
+ ]
+}

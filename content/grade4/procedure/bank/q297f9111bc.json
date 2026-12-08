@@ -1,0 +1,48 @@
+{
+ "id": "q297f9111bc",
+ "family": "square_area(s)",
+ "givens": {
+  "s": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:s",
+      "given:s"
+     ],
+     "result": 36,
+     "reason": "multiply the side by the side: 6 × 6",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:s",
+      "given:s"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

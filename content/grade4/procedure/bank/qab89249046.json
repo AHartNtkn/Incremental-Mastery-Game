@@ -1,0 +1,147 @@
+{
+ "id": "qab89249046",
+ "family": "blocks_value(blocks,cube)",
+ "givens": {
+  "blocks": [
+   4,
+   9,
+   8,
+   3
+  ],
+  "cube": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#0",
+      "place:3"
+     ],
+     "result": 4000,
+     "reason": "4 blocks of 1,000 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#1",
+      "place:2"
+     ],
+     "result": 900,
+     "reason": "9 blocks of 100 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#2",
+      "place:1"
+     ],
+     "result": 80,
+     "reason": "8 blocks of 10 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "given:blocks#3"
+     ],
+     "result": 4983,
+     "reason": "no two of them share a place: write each digit in its place, 4,983",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s4",
+      "given:cube"
+     ],
+     "result": 49830,
+     "reason": "4,983 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:cube"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "given:blocks#3"
+     ],
+     "values": [
+      4000,
+      900,
+      80,
+      3
+     ],
+     "out": [
+      4983
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:cube"
+     ],
+     "values": [
+      4983,
+      10
+     ],
+     "out": [
+      49830
+     ]
+    }
+   ]
+  }
+ ]
+}

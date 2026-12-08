@@ -1,0 +1,2713 @@
+{
+ "id": "q26595c1c29",
+ "family": "forms_match_among(pairs)",
+ "givens": {
+  "pairs": [
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       [
+        "×",
+        6,
+        10000
+       ],
+       [
+        "×",
+        3,
+        100
+       ]
+      ],
+      [
+       "×",
+       8,
+       10
+      ]
+     ],
+     [
+      "×",
+      1,
+      1
+     ]
+    ],
+    [
+     "sixty",
+     "thousand",
+     "three",
+     "hundred",
+     "eighty-one"
+    ]
+   ],
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       [
+        "×",
+        6,
+        10000
+       ],
+       [
+        "×",
+        3,
+        100
+       ]
+      ],
+      [
+       "×",
+       8,
+       10
+      ]
+     ],
+     [
+      "×",
+      1,
+      1
+     ]
+    ],
+    [
+     "sixty-three",
+     "thousand",
+     "eight",
+     "hundred",
+     "one"
+    ]
+   ],
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       60000,
+       3000
+      ],
+      800
+     ],
+     1
+    ],
+    [
+     "six",
+     "thousand",
+     "three",
+     "hundred",
+     "eighty-one"
+    ]
+   ],
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       60000,
+       3000
+      ],
+      800
+     ],
+     1
+    ],
+    [
+     "sixty-three",
+     "thousand",
+     "eight",
+     "hundred",
+     "one"
+    ]
+   ],
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       [
+        "×",
+        6,
+        1000
+       ],
+       [
+        "×",
+        3,
+        100
+       ]
+      ],
+      [
+       "×",
+       8,
+       10
+      ]
+     ],
+     [
+      "×",
+      1,
+      1
+     ]
+    ],
+    [
+     "six",
+     "thousand",
+     "three",
+     "hundred",
+     "eighty-one"
+    ]
+   ],
+   [
+    [
+     "+",
+     [
+      "+",
+      [
+       "+",
+       [
+        "×",
+        6,
+        1000
+       ],
+       [
+        "×",
+        3,
+        100
+       ]
+      ],
+      [
+       "×",
+       8,
+       10
+      ]
+     ],
+     [
+      "×",
+      1,
+      1
+     ]
+    ],
+    [
+     "sixty",
+     "thousand",
+     "three",
+     "hundred",
+     "eighty-one"
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s75",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:pairs#0#0#1#1#1#2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the second factor, 10,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#0#0#1#1#1#1",
+         "given:pairs#0#0#1#1#1#2"
+        ],
+        "out": "step:s3",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#0#0#1#1#1#1",
+      "step:s1#4"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#4",
+         "given:pairs#0#0#1#1#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:4"
+     ],
+     "result": 60000,
+     "reason": "1 ten-thousand × 6 = 6 ten-thousands, which is 60,000",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#0#0#1#1#2#1",
+      "given:pairs#0#0#1#1#2#2"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#0#0#1#1#2#1",
+         "given:pairs#0#0#1#1#2#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 60300,
+     "reason": "add the first of the numbers and the second of the numbers: 60000 + 300",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#0#0#1#2#1",
+      "given:pairs#0#0#1#2#2"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#0#0#1#2#1",
+         "given:pairs#0#0#1#2#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": 60380,
+     "reason": "add the first of the numbers and the second of the numbers: 60300 + 80",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#0#0#2#2",
+      "given:pairs#0#0#2#1"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1",
+     "in": [
+      9
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#0#0#2#1",
+         "given:pairs#0#0#2#2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 60381,
+     "reason": "add the first of the numbers and the second of the numbers: 60380 + 1",
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#0#1"
+     ],
+     "result": [
+      [
+       "sixty"
+      ],
+      [
+       "three",
+       "hundred",
+       "eighty-one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "name.read",
+     "inputs": [
+      "step:s10#0"
+     ],
+     "result": 60,
+     "reason": "read the thousands: “sixty”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 60000,
+     "reason": "60 thousand is 60,000"
+    },
+    {
+     "id": "s13",
+     "rule": "name.read",
+     "inputs": [
+      "step:s10#1"
+     ],
+     "result": 381,
+     "reason": "read the rest: “three hundred eighty-one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": 60381,
+     "reason": "add the thousands and the rest: 60000 + 381",
+     "in": [
+      12
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s13"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s9",
+      "step:s14"
+     ],
+     "result": true,
+     "reason": "60,381 against 60,381",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "given:pairs#1#0#1#1#1#2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the second factor, 10,000, in the place-value chart, one digit per place",
+     "in": [
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#1#0#1#1#1#1",
+         "given:pairs#1#0#1#1#1#2"
+        ],
+        "out": "step:s18",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#1#0#1#1#1#1",
+      "step:s16#4"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6",
+     "in": [
+      13,
+      14,
+      15
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s16#4",
+         "given:pairs#1#0#1#1#1#1"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s17",
+      "place:4"
+     ],
+     "result": 60000,
+     "reason": "1 ten-thousand × 6 = 6 ten-thousands, which is 60,000",
+     "in": [
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#1#0#1#1#2#1",
+      "given:pairs#1#0#1#1#2#2"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      16
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#1#0#1#1#2#1",
+         "given:pairs#1#0#1#1#2#2"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s18",
+      "step:s19"
+     ],
+     "result": 60300,
+     "reason": "add the first of the numbers and the second of the numbers: 60000 + 300",
+     "in": [
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#1#0#1#2#1",
+      "given:pairs#1#0#1#2#2"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      19
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#1#0#1#2#1",
+         "given:pairs#1#0#1#2#2"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s20",
+      "step:s21"
+     ],
+     "result": 60380,
+     "reason": "add the first of the numbers and the second of the numbers: 60300 + 80",
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#1#0#2#2",
+      "given:pairs#1#0#2#1"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1",
+     "in": [
+      22
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#1#0#2#1",
+         "given:pairs#1#0#2#2"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s22",
+      "step:s23"
+     ],
+     "result": 60381,
+     "reason": "add the first of the numbers and the second of the numbers: 60380 + 1",
+     "in": [
+      23,
+      24
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#1#1"
+     ],
+     "result": [
+      [
+       "sixty-three"
+      ],
+      [
+       "eight",
+       "hundred",
+       "one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "name.read",
+     "inputs": [
+      "step:s25#0"
+     ],
+     "result": 63,
+     "reason": "read the thousands: “sixty-three”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": 63000,
+     "reason": "63 thousand is 63,000"
+    },
+    {
+     "id": "s28",
+     "rule": "name.read",
+     "inputs": [
+      "step:s25#1"
+     ],
+     "result": 801,
+     "reason": "read the rest: “eight hundred one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s27",
+      "step:s28"
+     ],
+     "result": 63801,
+     "reason": "add the thousands and the rest: 63000 + 801",
+     "in": [
+      25
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s28"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s24",
+      "step:s29"
+     ],
+     "result": false,
+     "reason": "60,381 against 63,801",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:pairs#2#0#1#1#1",
+      "given:pairs#2#0#1#1#2"
+     ],
+     "result": 63000,
+     "reason": "add the first of the numbers and the second of the numbers: 60000 + 3000",
+     "in": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s31",
+      "given:pairs#2#0#1#2"
+     ],
+     "result": 63800,
+     "reason": "add the first of the numbers and the second of the numbers: 63000 + 800",
+     "in": [
+      28,
+      29
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s32",
+      "given:pairs#2#0#2"
+     ],
+     "result": 63801,
+     "reason": "add the first of the numbers and the second of the numbers: 63800 + 1",
+     "in": [
+      30,
+      31
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#2#1"
+     ],
+     "result": [
+      [
+       "six"
+      ],
+      [
+       "three",
+       "hundred",
+       "eighty-one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "name.read",
+     "inputs": [
+      "step:s34#0"
+     ],
+     "result": 6,
+     "reason": "read the thousands: “six”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": 6000,
+     "reason": "6 thousand is 6,000"
+    },
+    {
+     "id": "s37",
+     "rule": "name.read",
+     "inputs": [
+      "step:s34#1"
+     ],
+     "result": 381,
+     "reason": "read the rest: “three hundred eighty-one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s36",
+      "step:s37"
+     ],
+     "result": 6381,
+     "reason": "add the thousands and the rest: 6000 + 381",
+     "in": [
+      32
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s36",
+         "step:s37"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s33",
+      "step:s38"
+     ],
+     "result": false,
+     "reason": "63,801 against 6,381",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:pairs#3#0#1#1#1",
+      "given:pairs#3#0#1#1#2"
+     ],
+     "result": 63000,
+     "reason": "add the first of the numbers and the second of the numbers: 60000 + 3000",
+     "in": [
+      33,
+      34
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s40",
+      "given:pairs#3#0#1#2"
+     ],
+     "result": 63800,
+     "reason": "add the first of the numbers and the second of the numbers: 63000 + 800",
+     "in": [
+      35,
+      36
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s41",
+      "given:pairs#3#0#2"
+     ],
+     "result": 63801,
+     "reason": "add the first of the numbers and the second of the numbers: 63800 + 1",
+     "in": [
+      37,
+      38
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#3#1"
+     ],
+     "result": [
+      [
+       "sixty-three"
+      ],
+      [
+       "eight",
+       "hundred",
+       "one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "name.read",
+     "inputs": [
+      "step:s43#0"
+     ],
+     "result": 63,
+     "reason": "read the thousands: “sixty-three”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": 63000,
+     "reason": "63 thousand is 63,000"
+    },
+    {
+     "id": "s46",
+     "rule": "name.read",
+     "inputs": [
+      "step:s43#1"
+     ],
+     "result": 801,
+     "reason": "read the rest: “eight hundred one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s45",
+      "step:s46"
+     ],
+     "result": 63801,
+     "reason": "add the thousands and the rest: 63000 + 801",
+     "in": [
+      39
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s45",
+         "step:s46"
+        ],
+        "out": "step:s47",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s42",
+      "step:s47"
+     ],
+     "result": true,
+     "reason": "63,801 against 63,801",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#4#0#1#1#1#1",
+      "given:pairs#4#0#1#1#1#2"
+     ],
+     "result": 6000,
+     "reason": "6 × 1,000: each digit moves 3 places up",
+     "in": [
+      40
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#4#0#1#1#1#1",
+         "given:pairs#4#0#1#1#1#2"
+        ],
+        "out": "step:s49",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#4#0#1#1#2#1",
+      "given:pairs#4#0#1#1#2#2"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      41
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#4#0#1#1#2#1",
+         "given:pairs#4#0#1#1#2#2"
+        ],
+        "out": "step:s50",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s49",
+      "step:s50"
+     ],
+     "result": 6300,
+     "reason": "add the first of the numbers and the second of the numbers: 6000 + 300",
+     "in": [
+      42,
+      43
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#4#0#1#2#1",
+      "given:pairs#4#0#1#2#2"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      44
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#4#0#1#2#1",
+         "given:pairs#4#0#1#2#2"
+        ],
+        "out": "step:s52",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s53",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s51",
+      "step:s52"
+     ],
+     "result": 6380,
+     "reason": "add the first of the numbers and the second of the numbers: 6300 + 80",
+     "in": [
+      45,
+      46
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#4#0#2#2",
+      "given:pairs#4#0#2#1"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1",
+     "in": [
+      47
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#4#0#2#1",
+         "given:pairs#4#0#2#2"
+        ],
+        "out": "step:s54",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s55",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s53",
+      "step:s54"
+     ],
+     "result": 6381,
+     "reason": "add the first of the numbers and the second of the numbers: 6380 + 1",
+     "in": [
+      48,
+      49
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#4#1"
+     ],
+     "result": [
+      [
+       "six"
+      ],
+      [
+       "three",
+       "hundred",
+       "eighty-one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "name.read",
+     "inputs": [
+      "step:s56#0"
+     ],
+     "result": 6,
+     "reason": "read the thousands: “six”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": 6000,
+     "reason": "6 thousand is 6,000"
+    },
+    {
+     "id": "s59",
+     "rule": "name.read",
+     "inputs": [
+      "step:s56#1"
+     ],
+     "result": 381,
+     "reason": "read the rest: “three hundred eighty-one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s58",
+      "step:s59"
+     ],
+     "result": 6381,
+     "reason": "add the thousands and the rest: 6000 + 381",
+     "in": [
+      50
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s58",
+         "step:s59"
+        ],
+        "out": "step:s60",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s55",
+      "step:s60"
+     ],
+     "result": true,
+     "reason": "6,381 against 6,381",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#5#0#1#1#1#1",
+      "given:pairs#5#0#1#1#1#2"
+     ],
+     "result": 6000,
+     "reason": "6 × 1,000: each digit moves 3 places up",
+     "in": [
+      51
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#5#0#1#1#1#1",
+         "given:pairs#5#0#1#1#1#2"
+        ],
+        "out": "step:s62",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#5#0#1#1#2#1",
+      "given:pairs#5#0#1#1#2#2"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      52
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#5#0#1#1#2#1",
+         "given:pairs#5#0#1#1#2#2"
+        ],
+        "out": "step:s63",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s62",
+      "step:s63"
+     ],
+     "result": 6300,
+     "reason": "add the first of the numbers and the second of the numbers: 6000 + 300",
+     "in": [
+      53,
+      54
+     ]
+    },
+    {
+     "id": "s65",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:pairs#5#0#1#2#1",
+      "given:pairs#5#0#1#2#2"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      55
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#5#0#1#2#1",
+         "given:pairs#5#0#1#2#2"
+        ],
+        "out": "step:s65",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s66",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s64",
+      "step:s65"
+     ],
+     "result": 6380,
+     "reason": "add the first of the numbers and the second of the numbers: 6300 + 80",
+     "in": [
+      56,
+      57
+     ]
+    },
+    {
+     "id": "s67",
+     "rule": "mul.one",
+     "inputs": [
+      "given:pairs#5#0#2#2",
+      "given:pairs#5#0#2#1"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1",
+     "in": [
+      58
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:pairs#5#0#2#1",
+         "given:pairs#5#0#2#2"
+        ],
+        "out": "step:s67",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s68",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s66",
+      "step:s67"
+     ],
+     "result": 6381,
+     "reason": "add the first of the numbers and the second of the numbers: 6380 + 1",
+     "in": [
+      59,
+      60
+     ]
+    },
+    {
+     "id": "s69",
+     "rule": "name.periods",
+     "inputs": [
+      "given:pairs#5#1"
+     ],
+     "result": [
+      [
+       "sixty"
+      ],
+      [
+       "three",
+       "hundred",
+       "eighty-one"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”",
+     "aux": [
+      {
+       "op": "name.periods"
+      }
+     ]
+    },
+    {
+     "id": "s70",
+     "rule": "name.read",
+     "inputs": [
+      "step:s69#0"
+     ],
+     "result": 60,
+     "reason": "read the thousands: “sixty”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s71",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s70"
+     ],
+     "result": 60000,
+     "reason": "60 thousand is 60,000"
+    },
+    {
+     "id": "s72",
+     "rule": "name.read",
+     "inputs": [
+      "step:s69#1"
+     ],
+     "result": 381,
+     "reason": "read the rest: “three hundred eighty-one”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s71",
+      "step:s72"
+     ],
+     "result": 60381,
+     "reason": "add the thousands and the rest: 60000 + 381",
+     "in": [
+      61
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s71",
+         "step:s72"
+        ],
+        "out": "step:s73",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s74",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s68",
+      "step:s73"
+     ],
+     "result": false,
+     "reason": "6,381 against 60,381",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s75",
+     "rule": "ans.state",
+     "inputs": [
+      "given:pairs#0",
+      "given:pairs#3",
+      "given:pairs#4"
+     ],
+     "result": [
+      [
+       [
+        "+",
+        [
+         "+",
+         [
+          "+",
+          [
+           "×",
+           6,
+           10000
+          ],
+          [
+           "×",
+           3,
+           100
+          ]
+         ],
+         [
+          "×",
+          8,
+          10
+         ]
+        ],
+        [
+         "×",
+         1,
+         1
+        ]
+       ],
+       [
+        "sixty",
+        "thousand",
+        "three",
+        "hundred",
+        "eighty-one"
+       ]
+      ],
+      [
+       [
+        "+",
+        [
+         "+",
+         [
+          "+",
+          60000,
+          3000
+         ],
+         800
+        ],
+        1
+       ],
+       [
+        "sixty-three",
+        "thousand",
+        "eight",
+        "hundred",
+        "one"
+       ]
+      ],
+      [
+       [
+        "+",
+        [
+         "+",
+         [
+          "+",
+          [
+           "×",
+           6,
+           1000
+          ],
+          [
+           "×",
+           3,
+           100
+          ]
+         ],
+         [
+          "×",
+          8,
+          10
+         ]
+        ],
+        [
+         "×",
+         1,
+         1
+        ]
+       ],
+       [
+        "six",
+        "thousand",
+        "three",
+        "hundred",
+        "eighty-one"
+       ]
+      ]
+     ],
+     "reason": "the pairs naming the same number",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#0#0#1#1#1#1",
+      "given:pairs#0#0#1#1#1#2"
+     ],
+     "values": [
+      6,
+      10000
+     ],
+     "out": [
+      60000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:pairs#0#0#1#1#1#2",
+      "given:pairs#0#0#1#1#1#1"
+     ],
+     "values": [
+      10000,
+      6
+     ],
+     "out": [
+      60000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#4",
+      "given:pairs#0#0#1#1#1#1"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#0#0#1#1#2#1",
+      "given:pairs#0#0#1#1#2#2"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      60000,
+      300
+     ],
+     "out": [
+      60300
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      60000,
+      300
+     ],
+     "out": [
+      60300
+     ]
+    },
+    {
+     "id": 6,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#0#0#1#2#1",
+      "given:pairs#0#0#1#2#2"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      60300,
+      80
+     ],
+     "out": [
+      60380
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 7,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      60300,
+      80
+     ],
+     "out": [
+      60380
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#0#0#2#1",
+      "given:pairs#0#0#2#2"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s8"
+     ],
+     "values": [
+      60380,
+      1
+     ],
+     "out": [
+      60381
+     ]
+    },
+    {
+     "id": 11,
+     "name": "add_any",
+     "parent": 10,
+     "params": [
+      "step:s7",
+      "step:s8"
+     ],
+     "values": [
+      60380,
+      1
+     ],
+     "out": [
+      60381
+     ]
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      60000,
+      381
+     ],
+     "out": [
+      60381
+     ]
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#1#0#1#1#1#1",
+      "given:pairs#1#0#1#1#1#2"
+     ],
+     "values": [
+      6,
+      10000
+     ],
+     "out": [
+      60000
+     ]
+    },
+    {
+     "id": 14,
+     "name": "partial_products",
+     "parent": 13,
+     "params": [
+      "given:pairs#1#0#1#1#1#2",
+      "given:pairs#1#0#1#1#1#1"
+     ],
+     "values": [
+      10000,
+      6
+     ],
+     "out": [
+      60000
+     ]
+    },
+    {
+     "id": 15,
+     "name": "fact_or_one",
+     "parent": 14,
+     "params": [
+      "step:s16#4",
+      "given:pairs#1#0#1#1#1#1"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 16,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#1#0#1#1#2#1",
+      "given:pairs#1#0#1#1#2#2"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 17,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ],
+     "values": [
+      60000,
+      300
+     ],
+     "out": [
+      60300
+     ]
+    },
+    {
+     "id": 18,
+     "name": "add_any",
+     "parent": 17,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ],
+     "values": [
+      60000,
+      300
+     ],
+     "out": [
+      60300
+     ]
+    },
+    {
+     "id": 19,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#1#0#1#2#1",
+      "given:pairs#1#0#1#2#2"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 20,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s20",
+      "step:s21"
+     ],
+     "values": [
+      60300,
+      80
+     ],
+     "out": [
+      60380
+     ]
+    },
+    {
+     "id": 21,
+     "name": "add_any",
+     "parent": 20,
+     "params": [
+      "step:s20",
+      "step:s21"
+     ],
+     "values": [
+      60300,
+      80
+     ],
+     "out": [
+      60380
+     ]
+    },
+    {
+     "id": 22,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#1#0#2#1",
+      "given:pairs#1#0#2#2"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 23,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s22",
+      "step:s23"
+     ],
+     "values": [
+      60380,
+      1
+     ],
+     "out": [
+      60381
+     ]
+    },
+    {
+     "id": 24,
+     "name": "add_any",
+     "parent": 23,
+     "params": [
+      "step:s22",
+      "step:s23"
+     ],
+     "values": [
+      60380,
+      1
+     ],
+     "out": [
+      60381
+     ]
+    },
+    {
+     "id": 25,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s27",
+      "step:s28"
+     ],
+     "values": [
+      63000,
+      801
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 26,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:pairs#2#0#1#1#1",
+      "given:pairs#2#0#1#1#2"
+     ],
+     "values": [
+      60000,
+      3000
+     ],
+     "out": [
+      63000
+     ]
+    },
+    {
+     "id": 27,
+     "name": "add_any",
+     "parent": 26,
+     "params": [
+      "given:pairs#2#0#1#1#1",
+      "given:pairs#2#0#1#1#2"
+     ],
+     "values": [
+      60000,
+      3000
+     ],
+     "out": [
+      63000
+     ]
+    },
+    {
+     "id": 28,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s31",
+      "given:pairs#2#0#1#2"
+     ],
+     "values": [
+      63000,
+      800
+     ],
+     "out": [
+      63800
+     ]
+    },
+    {
+     "id": 29,
+     "name": "add_any",
+     "parent": 28,
+     "params": [
+      "step:s31",
+      "given:pairs#2#0#1#2"
+     ],
+     "values": [
+      63000,
+      800
+     ],
+     "out": [
+      63800
+     ]
+    },
+    {
+     "id": 30,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s32",
+      "given:pairs#2#0#2"
+     ],
+     "values": [
+      63800,
+      1
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 31,
+     "name": "add_any",
+     "parent": 30,
+     "params": [
+      "step:s32",
+      "given:pairs#2#0#2"
+     ],
+     "values": [
+      63800,
+      1
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 32,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s36",
+      "step:s37"
+     ],
+     "values": [
+      6000,
+      381
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 33,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:pairs#3#0#1#1#1",
+      "given:pairs#3#0#1#1#2"
+     ],
+     "values": [
+      60000,
+      3000
+     ],
+     "out": [
+      63000
+     ]
+    },
+    {
+     "id": 34,
+     "name": "add_any",
+     "parent": 33,
+     "params": [
+      "given:pairs#3#0#1#1#1",
+      "given:pairs#3#0#1#1#2"
+     ],
+     "values": [
+      60000,
+      3000
+     ],
+     "out": [
+      63000
+     ]
+    },
+    {
+     "id": 35,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s40",
+      "given:pairs#3#0#1#2"
+     ],
+     "values": [
+      63000,
+      800
+     ],
+     "out": [
+      63800
+     ]
+    },
+    {
+     "id": 36,
+     "name": "add_any",
+     "parent": 35,
+     "params": [
+      "step:s40",
+      "given:pairs#3#0#1#2"
+     ],
+     "values": [
+      63000,
+      800
+     ],
+     "out": [
+      63800
+     ]
+    },
+    {
+     "id": 37,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s41",
+      "given:pairs#3#0#2"
+     ],
+     "values": [
+      63800,
+      1
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 38,
+     "name": "add_any",
+     "parent": 37,
+     "params": [
+      "step:s41",
+      "given:pairs#3#0#2"
+     ],
+     "values": [
+      63800,
+      1
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 39,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s45",
+      "step:s46"
+     ],
+     "values": [
+      63000,
+      801
+     ],
+     "out": [
+      63801
+     ]
+    },
+    {
+     "id": 40,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#4#0#1#1#1#1",
+      "given:pairs#4#0#1#1#1#2"
+     ],
+     "values": [
+      6,
+      1000
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 41,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#4#0#1#1#2#1",
+      "given:pairs#4#0#1#1#2#2"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 42,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s49",
+      "step:s50"
+     ],
+     "values": [
+      6000,
+      300
+     ],
+     "out": [
+      6300
+     ]
+    },
+    {
+     "id": 43,
+     "name": "add_any",
+     "parent": 42,
+     "params": [
+      "step:s49",
+      "step:s50"
+     ],
+     "values": [
+      6000,
+      300
+     ],
+     "out": [
+      6300
+     ]
+    },
+    {
+     "id": 44,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#4#0#1#2#1",
+      "given:pairs#4#0#1#2#2"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 45,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s51",
+      "step:s52"
+     ],
+     "values": [
+      6300,
+      80
+     ],
+     "out": [
+      6380
+     ]
+    },
+    {
+     "id": 46,
+     "name": "add_any",
+     "parent": 45,
+     "params": [
+      "step:s51",
+      "step:s52"
+     ],
+     "values": [
+      6300,
+      80
+     ],
+     "out": [
+      6380
+     ]
+    },
+    {
+     "id": 47,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#4#0#2#1",
+      "given:pairs#4#0#2#2"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 48,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s53",
+      "step:s54"
+     ],
+     "values": [
+      6380,
+      1
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 49,
+     "name": "add_any",
+     "parent": 48,
+     "params": [
+      "step:s53",
+      "step:s54"
+     ],
+     "values": [
+      6380,
+      1
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 50,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s58",
+      "step:s59"
+     ],
+     "values": [
+      6000,
+      381
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 51,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#5#0#1#1#1#1",
+      "given:pairs#5#0#1#1#1#2"
+     ],
+     "values": [
+      6,
+      1000
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 52,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#5#0#1#1#2#1",
+      "given:pairs#5#0#1#1#2#2"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 53,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s62",
+      "step:s63"
+     ],
+     "values": [
+      6000,
+      300
+     ],
+     "out": [
+      6300
+     ]
+    },
+    {
+     "id": 54,
+     "name": "add_any",
+     "parent": 53,
+     "params": [
+      "step:s62",
+      "step:s63"
+     ],
+     "values": [
+      6000,
+      300
+     ],
+     "out": [
+      6300
+     ]
+    },
+    {
+     "id": 55,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#5#0#1#2#1",
+      "given:pairs#5#0#1#2#2"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 56,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s64",
+      "step:s65"
+     ],
+     "values": [
+      6300,
+      80
+     ],
+     "out": [
+      6380
+     ]
+    },
+    {
+     "id": 57,
+     "name": "add_any",
+     "parent": 56,
+     "params": [
+      "step:s64",
+      "step:s65"
+     ],
+     "values": [
+      6300,
+      80
+     ],
+     "out": [
+      6380
+     ]
+    },
+    {
+     "id": 58,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:pairs#5#0#2#1",
+      "given:pairs#5#0#2#2"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 59,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s66",
+      "step:s67"
+     ],
+     "values": [
+      6380,
+      1
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 60,
+     "name": "add_any",
+     "parent": 59,
+     "params": [
+      "step:s66",
+      "step:s67"
+     ],
+     "values": [
+      6380,
+      1
+     ],
+     "out": [
+      6381
+     ]
+    },
+    {
+     "id": 61,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s71",
+      "step:s72"
+     ],
+     "values": [
+      60000,
+      381
+     ],
+     "out": [
+      60381
+     ]
+    }
+   ]
+  }
+ ]
+}

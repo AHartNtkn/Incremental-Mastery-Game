@@ -1,0 +1,8709 @@
+{
+ "id": "q10a1804642",
+ "family": "model_equiv_among(model,xs)",
+ "givens": {
+  "model": {
+   "wholes": 1,
+   "parts": 4,
+   "shaded": 2
+  },
+  "xs": [
+   [
+    4,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    4
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s29",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s13"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s13"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s3#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s20",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s20"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s3#0"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s22",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s24",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s25",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s25"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s26",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s28",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s29",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "step:s15"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s16",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s23"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s24",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:xs#0#0"
+     ],
+     "result": 8,
+     "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "8 against the 2 parts of the whole: the first fraction is more than one half",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:xs#0#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      3
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "4 against the 4 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s12"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s3#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s18"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s19",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s19"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s3#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s24"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "given:xs#0#1"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "step:s14"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s15",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s22"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s23",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 4 parts against the 2 parts of the whole, so it is more than 1",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": "<",
+     "reason": "the second fraction against one whole: 2 parts against the 4 parts of the whole, so it is less than 1",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s9"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s10"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s3#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s12",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s17",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s16"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s17",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s17"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s3#0"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s19",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s22"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s23",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s26",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "step:s12"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s13",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s20"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s21",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s3#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s3#0"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s3#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s5"
+     ],
+     "result": 8,
+     "reason": "multiply the denominator by the scale: 4 × 2",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s6",
+      "step:s7"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: halves are larger than eighths, so 4/2 is greater than 4/8",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s12"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      4,
+      8
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s3#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s14",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      9,
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      9,
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s18"
+     ],
+     "in": [
+      9,
+      10,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s19",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      9,
+      10,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s19"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      9,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s3#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      9
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s24"
+     ],
+     "in": [
+      14,
+      16
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      14
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "step:s3#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s3#1",
+      "step:s6"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "common_scale",
+     "parent": 4,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": 5,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "step:s14"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s15",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 10,
+     "name": "common_scale",
+     "parent": 9,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 11,
+     "name": "quotient",
+     "parent": 10,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "step:s22"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 9,
+     "params": [
+      "step:s23",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 14,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 15,
+     "name": "common_scale",
+     "parent": 14,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare",
+     "parent": 14,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half (2)",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.double",
+     "inputs": [
+      "given:xs#1#0"
+     ],
+     "result": 4,
+     "reason": "the first fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "given:xs#1#1"
+     ],
+     "result": ">",
+     "reason": "4 against the 1 part of the whole: the first fraction is more than one half",
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:xs#1#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      5,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s13",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "4 against the 4 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      5,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s3#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s18"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s19",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s19"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s3#0"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s21",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s24"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "against_half",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s13",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "against_half",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s15",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s22"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s23",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole (2)",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#1#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 2 parts against the 1 part of the whole, so it is more than 1",
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": "<",
+     "reason": "the second fraction against one whole: 2 parts against the 4 parts of the whole, so it is less than 1",
+     "in": [
+      5,
+      8,
+      9
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s17",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s16"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s17",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s17"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s3#0"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s19",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s22"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s23",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s26",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "against_one",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "against_one",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s20"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s21",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts (2)",
+   "answer": "step:s25",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s3#0"
+     ],
+     "result": "already the same",
+     "reason": "both have 2 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: parts of size 1/1 is larger than fourths, so 2/1 is greater than 2/4",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s15",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s16",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s15"
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s17",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s16",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      6,
+      7,
+      9
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s16"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      6,
+      10
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "step:s3#0"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s18",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      6
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s21",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s21"
+     ],
+     "in": [
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s23",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s22",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      11
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s24",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 7,
+     "name": "common_scale",
+     "parent": 6,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 8,
+     "name": "quotient",
+     "parent": 7,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": 7,
+     "params": [
+      "given:xs#2#0",
+      "step:s19"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s20",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 11,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 12,
+     "name": "common_scale",
+     "parent": 11,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 11,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half (3)",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s13"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s13"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s3#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.double",
+     "inputs": [
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "given:xs#2#1"
+     ],
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the first fraction is exactly one half",
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:xs#2#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      10,
+      13
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "4 against the 4 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      10,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s3#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s19",
+      "step:s21"
+     ],
+     "result": "=",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s24",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 2",
+     "after": [
+      "step:s24"
+     ],
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#3#0",
+         "step:s3#0"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "given:xs#3#1",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "step:s15"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s16",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "against_half",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": 11,
+     "params": [
+      "step:s21",
+      "given:xs#2#1"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 13,
+     "name": "against_half",
+     "parent": 10,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 13,
+     "params": [
+      "step:s23",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "step:s3#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half (4)",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 4,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 is 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 4 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "4/2 > 2/4"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: rewrite the fraction in parts of size 1/1 as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in parts of size 1/1, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.one",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "result": 4,
+     "reason": "4 ÷ 1 is 4",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s13"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s13"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s3#0"
+     ],
+     "result": ">",
+     "reason": "both in fourths: compare how many, 8 and 2",
+     "in": [
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "step:s3#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 8 > 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": false,
+     "reason": "2/1 > 2/4"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: rewrite the fraction in halves as fourths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s3#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in halves, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s20",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:xs#2#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s20",
+      "given:xs#2#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#0",
+         "step:s20"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s3#0"
+     ],
+     "result": "=",
+     "reason": "both in fourths: compare how many, 2 and 2",
+     "in": [
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s3#0"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s23",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s22",
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 2 = 2, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      10
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": "s24",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": true,
+     "reason": "1/2 = 2/4"
+    },
+    {
+     "id": "s25",
+     "rule": "mul.double",
+     "inputs": [
+      "given:xs#3#0"
+     ],
+     "result": 2,
+     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s25",
+      "given:xs#3#1"
+     ],
+     "result": "<",
+     "reason": "2 against the 4 parts of the whole: the first fraction is less than one half",
+     "in": [
+      15,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s25",
+         "given:xs#3#1"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s27",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      15,
+      18
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27",
+      "step:s3#1"
+     ],
+     "result": "=",
+     "reason": "4 against the 4 parts of the whole: the second fraction is exactly one half",
+     "in": [
+      15,
+      18,
+      19
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s3#1"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s29",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s26",
+      "step:s28"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      15
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s30",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": false,
+     "reason": "1/4 < 2/4"
+    },
+    {
+     "id": "s31",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the fractions equal to the model",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      1,
+      2,
+      4
+     ],
+     "out": [
+      8,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
+     "params": [
+      "step:s3#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 6,
+     "params": [
+      "given:xs#1#0",
+      "step:s15"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s16",
+      "step:s3#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
+    },
+    {
+     "id": 11,
+     "name": "common_scale",
+     "parent": 10,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      2,
+      2,
+      4
+     ],
+     "out": [
+      2,
+      2,
+      4
+     ]
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": 11,
+     "params": [
+      "step:s3#1",
+      "given:xs#2#1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 11,
+     "params": [
+      "given:xs#2#0",
+      "step:s23"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s24",
+      "step:s3#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 16,
+     "name": "against_half",
+     "parent": 15,
+     "params": [
+      "given:xs#3#0",
+      "given:xs#3#1"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 16,
+     "params": [
+      "step:s29",
+      "given:xs#3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "against_half",
+     "parent": 15,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 18,
+     "params": [
+      "step:s31",
+      "step:s3#1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

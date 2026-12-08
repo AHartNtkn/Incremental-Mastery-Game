@@ -1,0 +1,122 @@
+{
+ "id": "qdcb0d34f54",
+ "family": "pattern_term(n,start,step)",
+ "givens": {
+  "start": 6,
+  "step": 2,
+  "n": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:n"
+     ],
+     "result": 9,
+     "reason": "the 10th term is 9 steps past the first",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "given:step"
+     ],
+     "result": 18,
+     "reason": "multiply the steps by the amount added each step: 9 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:step"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s2",
+      "given:start"
+     ],
+     "result": 24,
+     "reason": "add what the steps add and the first term: 18 + 6",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:step"
+     ],
+     "values": [
+      9,
+      2
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:start",
+      "step:s2"
+     ],
+     "values": [
+      6,
+      18
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

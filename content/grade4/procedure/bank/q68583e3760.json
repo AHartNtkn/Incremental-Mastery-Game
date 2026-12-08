@@ -1,0 +1,218 @@
+{
+ "id": "q68583e3760",
+ "family": "multiples_upto(k,n)",
+ "givens": {
+  "k": 4,
+  "n": 20
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:k",
+      "given:k"
+     ],
+     "result": 8,
+     "reason": "add the last multiple and the number: 4 + 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": 12,
+     "reason": "add the last multiple and the number: 8 + 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s2",
+      "given:k"
+     ],
+     "result": 16,
+     "reason": "add the last multiple and the number: 12 + 4",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:k"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s3",
+      "given:k"
+     ],
+     "result": 20,
+     "reason": "add the last multiple and the number: 16 + 4",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:k",
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      12,
+      16,
+      20
+     ],
+     "reason": "the multiples, skip counting",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:k"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:k"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:k"
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:k"
+     ],
+     "values": [
+      16,
+      4
+     ],
+     "out": [
+      20
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

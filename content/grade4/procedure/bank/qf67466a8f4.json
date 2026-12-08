@@ -1,0 +1,110 @@
+{
+ "id": "qf67466a8f4",
+ "family": "nl_read(line)#2",
+ "givens": {
+  "line": [
+   6,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     [
+      5,
+      5
+     ]
+    ]
+   ],
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 5,
+     "reason": "5 gaps from the mark labelled 0 to the one labelled 5/5",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.self",
+     "inputs": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "result": 1,
+     "reason": "5 ÷ 5 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:line#1#1#1#1"
+     ],
+     "result": [
+      1,
+      5
+     ],
+     "reason": "5/5 in 5 equal gaps: each is 1/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

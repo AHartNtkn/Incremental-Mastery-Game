@@ -1,0 +1,44 @@
+{
+ "id": "q51d439d14d",
+ "family": "measure_with_ruler(length,marks,unit)",
+ "givens": {
+  "length": [
+   4,
+   1,
+   4
+  ],
+  "unit": "in",
+  "marks": [
+   1,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ruler.read",
+     "inputs": [
+      "given:length",
+      "given:marks"
+     ],
+     "result": [
+      4,
+      1,
+      4
+     ],
+     "reason": "the mark at the object's end",
+     "aux": [
+      {
+       "op": "ruler.read"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

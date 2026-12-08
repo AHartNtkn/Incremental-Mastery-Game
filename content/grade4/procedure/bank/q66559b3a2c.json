@@ -1,0 +1,568 @@
+{
+ "id": "q66559b3a2c",
+ "family": "area_model_read(parts,side)#1",
+ "givens": {
+  "side": 8,
+  "parts": [
+   500,
+   70,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:parts#0",
+      "given:parts#1",
+      "given:parts#2"
+     ],
+     "result": 573,
+     "reason": "no two of them share a place: write each digit in its place, 573",
+     "aux": [
+      {
+       "op": "pv.combine"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#0"
+     ],
+     "result": [
+      0,
+      0,
+      5
+     ],
+     "reason": "write the other's, 500, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#0"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#2",
+      "given:side"
+     ],
+     "result": 40,
+     "reason": "the hundreds digit of the other's times the ones digit of one side's part: 5 × 8 = 40",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#2",
+         "given:side"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:2"
+     ],
+     "result": 4000,
+     "reason": "5 hundreds × 8 = 40 hundreds, which is 4,000",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#1"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write the other's, 70, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#1"
+        ],
+        "out": "step:s7",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#1",
+      "given:side"
+     ],
+     "result": 56,
+     "reason": "the tens digit of the other's times the ones digit of one side's part: 7 × 8 = 56",
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "given:side"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6",
+      "place:1"
+     ],
+     "result": 560,
+     "reason": "7 tens × 8 = 56 tens, which is 560",
+     "in": [
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:side",
+      "given:parts#2"
+     ],
+     "result": 24,
+     "reason": "multiply one side's part by the other's: 8 × 3",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the parts' areas, 4,000, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      5
+     ],
+     "reason": "write one of the parts' areas, 560, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write one of the parts' areas, 24, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s11#0",
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 4,
+     "reason": "4 and only 0s in the ones: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s11#1"
+     ],
+     "result": 8,
+     "reason": "add the tens digits: 6 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      7,
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#2",
+      "step:s9#2"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the hundreds: bring the 5 down",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": 4,
+     "reason": "nothing else in the thousands: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s15",
+      "step:s13",
+      "step:s12"
+     ],
+     "result": 4584,
+     "reason": "read the sum off the chart: 4584",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "given:side",
+      "step:s1",
+      "step:s17"
+     ],
+     "result": [
+      8,
+      573,
+      4584
+     ],
+     "reason": "the product it shows, and its value",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#0"
+     ],
+     "values": [
+      8,
+      500
+     ],
+     "out": [
+      4000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:parts#0",
+      "given:side"
+     ],
+     "values": [
+      500,
+      8
+     ],
+     "out": [
+      4000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#2",
+      "given:side"
+     ],
+     "values": [
+      5,
+      8
+     ],
+     "out": [
+      40
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#1"
+     ],
+     "values": [
+      8,
+      70
+     ],
+     "out": [
+      560
+     ]
+    },
+    {
+     "id": 4,
+     "name": "partial_products",
+     "parent": 3,
+     "params": [
+      "given:parts#1",
+      "given:side"
+     ],
+     "values": [
+      70,
+      8
+     ],
+     "out": [
+      560
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s5#1",
+      "given:side"
+     ],
+     "values": [
+      7,
+      8
+     ],
+     "out": [
+      56
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#2"
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s7",
+      "step:s8"
+     ],
+     "values": [
+      4000,
+      560,
+      24
+     ],
+     "out": [
+      4584
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s4",
+      "step:s7",
+      "step:s8"
+     ],
+     "values": [
+      4000,
+      560,
+      24
+     ],
+     "out": [
+      4584
+     ]
+    }
+   ]
+  }
+ ]
+}

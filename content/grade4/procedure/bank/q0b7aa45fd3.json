@@ -1,0 +1,72 @@
+{
+ "id": "q0b7aa45fd3",
+ "family": "times_as_many_model(a,k)",
+ "givens": {
+  "a": 4,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "draw.groups",
+     "inputs": [
+      "place:1",
+      "given:a"
+     ],
+     "result": {
+      "groups": 1,
+      "each": 4
+     },
+     "reason": "one bar of 4",
+     "aux": [
+      {
+       "op": "draw.groups"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "draw.groups",
+     "inputs": [
+      "given:k",
+      "given:a"
+     ],
+     "result": {
+      "groups": 3,
+      "each": 4
+     },
+     "reason": "3 bars of 4, side by side"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      {
+       "groups": 1,
+       "each": 4
+      },
+      {
+       "groups": 3,
+       "each": 4
+      }
+     ],
+     "reason": "the two tapes",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

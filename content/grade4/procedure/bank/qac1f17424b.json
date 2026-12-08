@@ -1,0 +1,221 @@
+{
+ "id": "qac1f17424b",
+ "family": "nl_locate(line,x)#2",
+ "givens": {
+  "x": "0.6",
+  "line": [
+   10,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     "0.1"
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "0.1: 1 tenth",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 tenth is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 1,
+     "reason": "1 gaps from the mark labelled 0 to the one labelled 1/10",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.one",
+     "inputs": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1/10 in 1 equal gaps: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "0.6: 6 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6#0",
+      "step:s6#1"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "6 tenths is 6/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.one",
+     "inputs": [
+      "step:s7#0",
+      "step:s5#0"
+     ],
+     "result": 6,
+     "reason": "6 ÷ 1 is 6",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s7#0",
+         "step:s5#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s7#0",
+      "step:s5#0"
+     ],
+     "values": [
+      6,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

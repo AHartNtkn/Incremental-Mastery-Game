@@ -1,0 +1,65 @@
+{
+ "id": "q88128308c7",
+ "family": "equation_shows_times(eq,k)",
+ "givens": {
+  "eq": "30 ÷ 3 = 10",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.as_product",
+     "inputs": [
+      "given:eq"
+     ],
+     "result": [
+      30,
+      3,
+      10
+     ],
+     "reason": "the equation as a product of two factors",
+     "aux": [
+      {
+       "op": "eq.as_product"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 30 10 times 10?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 30 10 times 3?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

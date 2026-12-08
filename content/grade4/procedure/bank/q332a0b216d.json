@@ -1,0 +1,47 @@
+{
+ "id": "q332a0b216d",
+ "family": "divides_test(k,n)",
+ "givens": {
+  "k": 4,
+  "n": 20
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 20 in the 4s facts?",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

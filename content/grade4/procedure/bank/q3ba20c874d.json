@@ -1,0 +1,158 @@
+{
+ "id": "q3ba20c874d",
+ "family": "minute_turn(amount,unit)",
+ "givens": {
+  "amount": 4,
+  "unit": "minutes",
+  "turn": "circle",
+  "minute_hand": "minute_hand"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s2",
+     "rule": "clock.minutes_in_turn",
+     "inputs": [
+      "given:minute_hand"
+     ],
+     "result": 60,
+     "reason": "the minute hand goes round once in 60 minutes",
+     "aux": [
+      {
+       "op": "clock.minutes_in_turn"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s1",
+      "place:1"
+     ],
+     "result": 36,
+     "reason": "360 is 36 tens",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s2"
+        ],
+        "out": "step:s5",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 6,
+     "reason": "60 is 6 tens",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:amount",
+      "step:s5"
+     ],
+     "result": 24,
+     "reason": "multiply the minutes by the degrees each minute: 4 × 6",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:amount",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2"
+     ],
+     "values": [
+      360,
+      60
+     ],
+     "out": [
+      6
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:amount",
+      "step:s5"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "id": "q73fb217ddf",
+ "family": "sum_many(xs)",
+ "givens": {
+  "xs": [
+   1,
+   2,
+   4,
+   6,
+   4,
+   2,
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#0",
+      "given:xs#1"
+     ],
+     "result": 3,
+     "reason": "add the next of the numbers: 1 + 2",
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1",
+      "given:xs#2"
+     ],
+     "result": 7,
+     "reason": "add the next of the numbers: 3 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:xs#3"
+     ],
+     "result": 13,
+     "reason": "add the next of the numbers: 7 + 6",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s3",
+      "given:xs#4"
+     ],
+     "result": 17,
+     "reason": "add the next of the numbers: 13 + 4",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s4",
+      "given:xs#5"
+     ],
+     "result": 19,
+     "reason": "add the next of the numbers: 17 + 2",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "given:xs#6"
+     ],
+     "result": 20,
+     "reason": "add the next of the numbers: 19 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#4",
+      "given:xs#5",
+      "given:xs#6"
+     ],
+     "values": [
+      1,
+      2,
+      4,
+      6,
+      4,
+      2,
+      1
+     ],
+     "out": [
+      20
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

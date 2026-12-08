@@ -1,0 +1,430 @@
+{
+ "id": "q1caad0c101",
+ "family": "measure_compare(a,b)",
+ "givens": {
+  "a": [
+   "qty",
+   14,
+   "km"
+  ],
+  "b": [
+   "qty",
+   14000,
+   "m"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a#2",
+      "given:b#2"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a#1",
+      "step:s1"
+     ],
+     "result": 14000,
+     "reason": "14 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      4,
+      1
+     ],
+     "reason": "write one number, 14,000, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:b#1"
+        ],
+        "out": "step:s17",
+        "span": 15
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b#1"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      4,
+      1
+     ],
+     "reason": "write the other number, 14,000, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#4",
+      "step:s5#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 1 and 1",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#3",
+      "step:s5#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 4 and 4",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#2",
+      "step:s5#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 0 and 0",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#1",
+      "step:s5#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 0 and 0",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3#0",
+      "step:s5#0"
+     ],
+     "result": "=",
+     "reason": "compare the ones: 0 and 0",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "step:s1"
+     ],
+     "values": [
+      14,
+      1000
+     ],
+     "out": [
+      14000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:b#1"
+     ],
+     "values": [
+      14000,
+      14000
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:b#1"
+     ],
+     "values": [
+      14000,
+      14000
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

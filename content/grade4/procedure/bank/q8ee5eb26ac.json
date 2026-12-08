@@ -1,0 +1,47 @@
+{
+ "id": "q8ee5eb26ac",
+ "family": "dec_model_make(x)",
+ "givens": {
+  "x": "0.44"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      44,
+      100
+     ],
+     "reason": "0.44: 44 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": {
+      "wholes": 1,
+      "parts": 100,
+      "shaded": 44
+     },
+     "reason": "cut a whole into 100 equal parts and shade 44",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

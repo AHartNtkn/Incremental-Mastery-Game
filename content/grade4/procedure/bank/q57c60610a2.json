@@ -1,0 +1,394 @@
+{
+ "id": "q57c60610a2",
+ "family": "share_equally(k,t)",
+ "givens": {
+  "t": 95,
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:t"
+     ],
+     "result": [
+      5,
+      9
+     ],
+     "reason": "write the total, 95, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "9 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 9 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "take the tens used from the tens there are: 9 − 5",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "result": 45,
+     "reason": "4 tens left and 5 ones make 45 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "45 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s6",
+      "given:k"
+     ],
+     "result": 9,
+     "reason": "how many 5s fit in 45 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:k"
+     ],
+     "result": 45,
+     "reason": "9 × 5 = 45 ones used",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:k"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 45 − 45: nothing is left",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s8"
+     ],
+     "result": 19,
+     "reason": "read the quotient: the groups from each place off the chart: 19",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": [
+      19,
+      0
+     ],
+     "reason": "19 in each group, 0 left over",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:t",
+      "given:k"
+     ],
+     "values": [
+      95,
+      5
+     ],
+     "out": [
+      19,
+      0
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "given:k"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s1#1",
+      "step:s4"
+     ],
+     "values": [
+      9,
+      5
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:k"
+     ],
+     "values": [
+      9,
+      5
+     ],
+     "out": [
+      45
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "step:s9"
+     ],
+     "values": [
+      45,
+      45
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

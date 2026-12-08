@@ -1,0 +1,137 @@
+{
+ "id": "q3e61e9df5a",
+ "family": "count_angle_kind(kind,shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     77,
+     75
+    ],
+    [
+     77,
+     0
+    ]
+   ]
+  },
+  "kind": "acute"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:0"
+     ],
+     "result": "acute",
+     "reason": "corner 1 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "given:kind"
+     ],
+     "result": true,
+     "reason": "it is acute",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:1"
+     ],
+     "result": "acute",
+     "reason": "corner 2 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.same",
+     "inputs": [
+      "step:s3",
+      "given:kind"
+     ],
+     "result": true,
+     "reason": "it is acute",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:2"
+     ],
+     "result": "right",
+     "reason": "corner 3 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.same",
+     "inputs": [
+      "step:s5",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is right",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "2 of them",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

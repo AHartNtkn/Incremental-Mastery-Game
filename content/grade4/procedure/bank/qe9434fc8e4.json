@@ -1,0 +1,65 @@
+{
+ "id": "qe9434fc8e4",
+ "family": "equation_shows_times(eq,k)",
+ "givens": {
+  "eq": "16 × 100 = 1,600",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.as_product",
+     "inputs": [
+      "given:eq"
+     ],
+     "result": [
+      1600,
+      16,
+      100
+     ],
+     "reason": "the equation as a product of two factors",
+     "aux": [
+      {
+       "op": "eq.as_product"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 1,600 10 times 100?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#2",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 1,600 10 times 16?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

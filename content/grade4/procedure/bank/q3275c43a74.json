@@ -1,0 +1,287 @@
+{
+ "id": "q3275c43a74",
+ "family": "digit_value_compare(a,b,g)",
+ "givens": {
+  "a": 265,
+  "b": 652,
+  "g": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      6,
+      2
+     ],
+     "reason": "write 265, 265, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 6 in 265: it is in the tens",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 60,
+     "reason": "a 6 in the tens is worth 60",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      5,
+      6
+     ],
+     "reason": "write 652, 652, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:g"
+     ],
+     "result": 2,
+     "reason": "find the 6 in 652: it is in the hundreds",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4#2",
+      "step:s5"
+     ],
+     "result": 600,
+     "reason": "a 6 in the hundreds is worth 600",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one number, 600, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s11",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the other number, 60, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "3 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:b",
+      "step:s11"
+     ],
+     "result": 652,
+     "reason": "the 6 is worth most in 652",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ],
+     "values": [
+      600,
+      60
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ],
+     "values": [
+      600,
+      60
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

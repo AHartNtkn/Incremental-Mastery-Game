@@ -1,0 +1,47 @@
+{
+ "id": "qd4479324a5",
+ "family": "polygon_angle_classify(shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     24.2,
+     33.9
+    ],
+    [
+     107.6,
+     0.0
+    ]
+   ],
+   "marked": 2
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "given:shape#marked"
+     ],
+     "result": "acute",
+     "reason": "the marked corner against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

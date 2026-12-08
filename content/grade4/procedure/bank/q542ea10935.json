@@ -1,0 +1,489 @@
+{
+ "id": "q542ea10935",
+ "family": "make_with_units(units,x)#1",
+ "givens": {
+  "x": 1,
+  "units": [
+   [
+    3,
+    4
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  "all_used": false
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:units#1#1",
+      "given:units#0#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:units#1#0",
+      "given:units#0#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 1 and 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:units#1#0",
+         "given:units#0#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s2",
+      "given:units#1#1",
+      "given:units#1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 1 < 3, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s4",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:units#1",
+      "step:s3"
+     ],
+     "result": [
+      1,
+      4
+     ],
+     "reason": "the one kept after every comparison, 1/4, is the least",
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0",
+      "step:s5#0"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "how many of each unit",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:units#1#0",
+      "given:units#1#1",
+      "given:units#0#0",
+      "given:units#0#1"
+     ],
+     "values": [
+      1,
+      4,
+      3,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:units#1#0",
+      "given:units#1#1",
+      "given:units#0#0",
+      "given:units#0#1"
+     ],
+     "values": [
+      1,
+      4,
+      3,
+      4
+     ],
+     "out": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:units#1#0",
+      "given:units#0#0"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:units#1#0"
+     ],
+     "result": 2,
+     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1",
+      "given:units#1#1"
+     ],
+     "result": "<",
+     "reason": "2 against the 4 parts of the whole: the first fraction is less than one half",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:units#1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.double",
+     "inputs": [
+      "given:units#0#0"
+     ],
+     "result": 6,
+     "reason": "the second fraction against one half: double its 3 parts, 3 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      0,
+      3
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s3",
+      "given:units#0#1"
+     ],
+     "result": ">",
+     "reason": "6 against the 4 parts of the whole: the second fraction is more than one half",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:units#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s6",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:units#1",
+      "step:s5"
+     ],
+     "result": [
+      1,
+      4
+     ],
+     "reason": "the one kept after every comparison, 1/4, is the least",
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0",
+      "step:s7#0"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "how many of each unit",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:units#1#0",
+      "given:units#1#1",
+      "given:units#0#0",
+      "given:units#0#1"
+     ],
+     "values": [
+      1,
+      4,
+      3,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 1,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:units#1#0",
+      "given:units#1#1"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "step:s2",
+      "given:units#1#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_half",
+     "parent": 0,
+     "params": [
+      "given:units#0#0",
+      "given:units#0#1"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:units#0#1"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

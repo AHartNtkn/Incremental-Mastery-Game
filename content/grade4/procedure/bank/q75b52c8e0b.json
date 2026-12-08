@@ -1,0 +1,175 @@
+{
+ "id": "q75b52c8e0b",
+ "family": "figure_parts_among(candidates,figure)",
+ "givens": {
+  "figure": {
+   "points": {
+    "P": [
+     0,
+     58
+    ],
+    "S": [
+     85,
+     58
+    ],
+    "R": [
+     123,
+     0
+    ],
+    "Q": [
+     0,
+     0
+    ]
+   },
+   "segments": [
+    [
+     "P",
+     "S"
+    ],
+    [
+     "S",
+     "R"
+    ],
+    [
+     "R",
+     "Q"
+    ],
+    [
+     "Q",
+     "P"
+    ]
+   ]
+  },
+  "candidates": [
+   [
+    "segment",
+    "P",
+    "R"
+   ],
+   [
+    "segment",
+    "P",
+    "Q"
+   ],
+   [
+    "segment",
+    "Q",
+    "S"
+   ],
+   [
+    "angle",
+    "S",
+    "P",
+    "Q"
+   ],
+   [
+    "angle",
+    "S",
+    "Q",
+    "R"
+   ],
+   [
+    "angle",
+    "Q",
+    "S",
+    "R"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#0"
+     ],
+     "result": false,
+     "reason": "is P R part of the figure?"
+    },
+    {
+     "id": "s2",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is P Q part of the figure?"
+    },
+    {
+     "id": "s3",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#2"
+     ],
+     "result": false,
+     "reason": "is Q S part of the figure?"
+    },
+    {
+     "id": "s4",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#3"
+     ],
+     "result": true,
+     "reason": "is S P Q part of the figure?"
+    },
+    {
+     "id": "s5",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#4"
+     ],
+     "result": false,
+     "reason": "is S Q R part of the figure?"
+    },
+    {
+     "id": "s6",
+     "rule": "geo.has_part",
+     "inputs": [
+      "given:figure",
+      "given:candidates#5"
+     ],
+     "result": false,
+     "reason": "is Q S R part of the figure?"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "given:candidates#1",
+      "given:candidates#3"
+     ],
+     "result": [
+      [
+       "segment",
+       "P",
+       "Q"
+      ],
+      [
+       "angle",
+       "S",
+       "P",
+       "Q"
+      ]
+     ],
+     "reason": "the parts the figure is made of",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

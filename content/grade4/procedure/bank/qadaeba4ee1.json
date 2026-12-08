@@ -1,0 +1,46 @@
+{
+ "id": "qadaeba4ee1",
+ "family": "decimal_to_fraction(x)",
+ "givens": {
+  "x": "0.44"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      44,
+      100
+     ],
+     "reason": "0.44: 44 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      44,
+      100
+     ],
+     "reason": "44 parts of size 1/100 is 44/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

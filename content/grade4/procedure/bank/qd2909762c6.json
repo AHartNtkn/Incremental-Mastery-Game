@@ -1,0 +1,49 @@
+{
+ "id": "qd2909762c6",
+ "family": "rect_area_lw(l,w)#1",
+ "givens": {
+  "l": 8,
+  "w": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": 40,
+     "reason": "multiply the length by the width: 8 × 5",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:l",
+      "given:w"
+     ],
+     "values": [
+      8,
+      5
+     ],
+     "out": [
+      40
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

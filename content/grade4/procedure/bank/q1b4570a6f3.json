@@ -1,0 +1,111 @@
+{
+ "id": "q1b4570a6f3",
+ "family": "nl_read(line)#2",
+ "givens": {
+  "line": [
+   5,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     [
+      8,
+      8
+     ]
+    ]
+   ],
+   1
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 4,
+     "reason": "4 gaps from the mark labelled 0 to the one labelled 8/8",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "8 ÷ 4: 4 × 2 = 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:line#1#1#1#1"
+     ],
+     "result": [
+      2,
+      8
+     ],
+     "reason": "8/8 in 4 equal gaps: each is 2/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1#0",
+      "step:s1"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

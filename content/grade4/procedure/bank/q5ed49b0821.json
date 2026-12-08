@@ -1,0 +1,135 @@
+{
+ "id": "q5ed49b0821",
+ "family": "times_missing_whole(p,x)#2",
+ "givens": {
+  "x": [
+   3,
+   6
+  ],
+  "p": [
+   "×",
+   15,
+   [
+    1,
+    6
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:p#1",
+      "given:p#2#0"
+     ],
+     "result": 15,
+     "reason": "15 × 1 is 15",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:p#1",
+         "given:p#2#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:p#2#1"
+     ],
+     "result": [
+      15,
+      6
+     ],
+     "reason": "15 parts of size 1/6 is 15/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:x#0"
+     ],
+     "result": 5,
+     "reason": "15 ÷ 3: 3 × 5 = 15",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:x#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:p#1",
+      "given:p#2#0"
+     ],
+     "values": [
+      15,
+      1
+     ],
+     "out": [
+      15
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "given:x#0"
+     ],
+     "values": [
+      15,
+      3
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

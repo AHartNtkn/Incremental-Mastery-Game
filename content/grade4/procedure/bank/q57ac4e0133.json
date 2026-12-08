@@ -1,0 +1,192 @@
+{
+ "id": "q57ac4e0133",
+ "family": "models_sum(models)",
+ "givens": {
+  "models": [
+   {
+    "wholes": 1,
+    "parts": 5,
+    "shaded": 4
+   },
+   {
+    "wholes": 1,
+    "parts": 5,
+    "shaded": 4
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "4 parts of size 1/5 is 4/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "4 parts of size 1/5 is 4/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6#0"
+     ],
+     "result": 8,
+     "reason": "add the first of the parts and the second of the parts: 4 + 4",
+     "after": [
+      "step:s7"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "result": [
+      8,
+      5
+     ],
+     "reason": "8 parts of size 1/5 is 8/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s6#0"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s6#0"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

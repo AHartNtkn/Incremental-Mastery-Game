@@ -1,0 +1,791 @@
+{
+ "id": "qbe0b2b6f5a",
+ "family": "minute_turn(end,start)",
+ "givens": {
+  "start": "2:05",
+  "end": "2:30",
+  "turn": "circle",
+  "minute_hand": "minute_hand"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "clock.read",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "read the start time",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "clock.read",
+     "inputs": [
+      "given:end"
+     ],
+     "result": [
+      2,
+      30
+     ],
+     "reason": "read the end time",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the later minutes, 30, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#1"
+        ],
+        "out": "step:s11",
+        "span": 9
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write the earlier minutes, 5, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 3: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "take one from the tens: 3 becomes 2",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 10 − 5",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s4#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "nothing else in the tens: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 25,
+     "reason": "read the difference off the chart: 25",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s13",
+     "rule": "clock.minutes_in_turn",
+     "inputs": [
+      "given:minute_hand"
+     ],
+     "result": 60,
+     "reason": "the minute hand goes round once in 60 minutes",
+     "aux": [
+      {
+       "op": "clock.minutes_in_turn"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s12",
+      "place:1"
+     ],
+     "result": 36,
+     "reason": "360 is 36 tens",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s13"
+        ],
+        "out": "step:s16",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s13",
+      "place:1"
+     ],
+     "result": 6,
+     "reason": "60 is 6 tens",
+     "in": [
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s14",
+      "step:s15"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36",
+     "in": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s17",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s16"
+     ],
+     "result": 12,
+     "reason": "the tens digit of the minutes times the ones digit of the degrees each minute: 2 × 6 = 12",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s16"
+        ],
+        "out": "step:s26",
+        "span": 10
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s16"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s17",
+      "place:1"
+     ],
+     "result": 120,
+     "reason": "2 tens × 6 = 12 tens, which is 120",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s16"
+     ],
+     "result": 30,
+     "reason": "the ones digit of the minutes times the ones digit of the degrees each minute: 5 × 6 = 30",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s16"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      0,
+      2,
+      1
+     ],
+     "reason": "write the first of the partial products, 120, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the second of the partial products, 30, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s20#0",
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#1",
+      "step:s21#1"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 2 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "copy",
+     "inputs": [
+      "step:s20#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 150,
+     "reason": "read the sum off the chart: 150",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      8,
+      9,
+      10
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "values": [
+      30,
+      5
+     ],
+     "out": [
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "values": [
+      30,
+      5
+     ],
+     "out": [
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      360,
+      60
+     ],
+     "out": [
+      6
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "step:s16"
+     ],
+     "values": [
+      25,
+      6
+     ],
+     "out": [
+      150
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "step:s11",
+      "step:s16"
+     ],
+     "values": [
+      25,
+      6
+     ],
+     "out": [
+      150
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s10",
+      "step:s16"
+     ],
+     "values": [
+      2,
+      6
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "step:s16"
+     ],
+     "values": [
+      5,
+      6
+     ],
+     "out": [
+      30
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "add_many",
+     "parent": 5,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ],
+     "values": [
+      120,
+      30
+     ],
+     "out": [
+      150
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "add_any",
+     "parent": 8,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ],
+     "values": [
+      120,
+      30
+     ],
+     "out": [
+      150
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "column_add_many",
+     "parent": 9,
+     "params": [
+      "step:s18",
+      "step:s19"
+     ],
+     "values": [
+      120,
+      30
+     ],
+     "out": [
+      150
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

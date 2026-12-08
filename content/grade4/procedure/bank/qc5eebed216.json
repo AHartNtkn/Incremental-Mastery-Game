@@ -1,0 +1,269 @@
+{
+ "id": "qc5eebed216",
+ "family": "digit_value_compare(a,b,g)",
+ "givens": {
+  "a": 265,
+  "b": 652,
+  "g": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      6,
+      2
+     ],
+     "reason": "write 265, 265, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 0,
+     "reason": "find the 5 in 265: it is in the ones",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      5,
+      6
+     ],
+     "reason": "write 652, 652, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s3",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 5 in 652: it is in the tens",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3#1",
+      "step:s4"
+     ],
+     "result": 50,
+     "reason": "a 5 in the tens is worth 50",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write one number, 50, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s1#0"
+        ],
+        "out": "step:s10",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write the other number, 5, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:b",
+      "step:s10"
+     ],
+     "result": 652,
+     "reason": "the 5 is worth most in 652",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "values": [
+      50,
+      5
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "values": [
+      50,
+      5
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

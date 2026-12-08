@@ -1,0 +1,678 @@
+{
+ "id": "qf367fe0102",
+ "family": "multiples_upto(k,n)",
+ "givens": {
+  "k": 2,
+  "n": 30
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:k",
+      "given:k"
+     ],
+     "result": 4,
+     "reason": "add the last multiple and the number: 2 + 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": 6,
+     "reason": "add the last multiple and the number: 4 + 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:k"
+     ],
+     "result": 8,
+     "reason": "add the last multiple and the number: 6 + 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:k"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:k"
+     ],
+     "result": 10,
+     "reason": "add the last multiple and the number: 8 + 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "given:k"
+     ],
+     "result": 12,
+     "reason": "add the last multiple and the number: 10 + 2",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:k"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "given:k"
+     ],
+     "result": 14,
+     "reason": "add the last multiple and the number: 12 + 2",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:k"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "given:k"
+     ],
+     "result": 16,
+     "reason": "add the last multiple and the number: 14 + 2",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:k"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "given:k"
+     ],
+     "result": 18,
+     "reason": "add the last multiple and the number: 16 + 2",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:k"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "given:k"
+     ],
+     "result": 20,
+     "reason": "add the last multiple and the number: 18 + 2",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:k"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "given:k"
+     ],
+     "result": 22,
+     "reason": "add the last multiple and the number: 20 + 2",
+     "in": [
+      9
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "given:k"
+     ],
+     "result": 24,
+     "reason": "add the last multiple and the number: 22 + 2",
+     "in": [
+      10
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:k"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "given:k"
+     ],
+     "result": 26,
+     "reason": "add the last multiple and the number: 24 + 2",
+     "in": [
+      11
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:k"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s12",
+      "given:k"
+     ],
+     "result": 28,
+     "reason": "add the last multiple and the number: 26 + 2",
+     "in": [
+      12
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "given:k"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "given:k"
+     ],
+     "result": 30,
+     "reason": "add the last multiple and the number: 28 + 2",
+     "in": [
+      13
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:k"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "given:k",
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6",
+      "step:s7",
+      "step:s8",
+      "step:s9",
+      "step:s10",
+      "step:s11",
+      "step:s12",
+      "step:s13",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+     ],
+     "reason": "the multiples, skip counting",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:k"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:k"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:k"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:k"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:k"
+     ],
+     "values": [
+      10,
+      2
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:k"
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      14
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "given:k"
+     ],
+     "values": [
+      14,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "given:k"
+     ],
+     "values": [
+      16,
+      2
+     ],
+     "out": [
+      18
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "given:k"
+     ],
+     "values": [
+      18,
+      2
+     ],
+     "out": [
+      20
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s9",
+      "given:k"
+     ],
+     "values": [
+      20,
+      2
+     ],
+     "out": [
+      22
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:k"
+     ],
+     "values": [
+      22,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "given:k"
+     ],
+     "values": [
+      24,
+      2
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:k"
+     ],
+     "values": [
+      26,
+      2
+     ],
+     "out": [
+      28
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s13",
+      "given:k"
+     ],
+     "values": [
+      28,
+      2
+     ],
+     "out": [
+      30
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

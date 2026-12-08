@@ -1,0 +1,57 @@
+{
+ "id": "qac82f535a7",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 11000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      11,
+      0
+     ],
+     "reason": "11,000 is 11 thousand and 0"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "eleven"
+     ],
+     "reason": "11 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "eleven",
+      "thousand"
+     ],
+     "reason": "the thousands' name, then “thousand”; nothing is left over"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

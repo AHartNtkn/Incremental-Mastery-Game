@@ -1,0 +1,372 @@
+{
+ "id": "qfb5db4081a",
+ "family": "polygon_perimeter_sides(sides,unit)#2",
+ "givens": {
+  "sides": [
+   798,
+   798,
+   798
+  ],
+  "unit": "inches"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:sides#0"
+     ],
+     "result": [
+      8,
+      9,
+      7
+     ],
+     "reason": "write one of the numbers, 798, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:sides#1"
+     ],
+     "result": [
+      8,
+      9,
+      7
+     ],
+     "reason": "write one of the numbers, 798, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:sides#2"
+     ],
+     "result": [
+      8,
+      9,
+      7
+     ],
+     "reason": "write one of the numbers, 798, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 16,
+     "reason": "add the ones digits: 8 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s4",
+      "step:s3#0"
+     ],
+     "result": 24,
+     "reason": "and the next ones digit: 16 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "24 is 10 or more: keep the 4 in the ones and carry 2 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 18,
+     "reason": "add the tens digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 27,
+     "reason": "and the next tens digit: 18 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s6#1"
+     ],
+     "result": 29,
+     "reason": "and the 2 carried into the tens: 27 + 2",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      9,
+      2
+     ],
+     "reason": "29 is 10 or more: keep the 9 in the tens and carry 2 to the hundreds",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 14,
+     "reason": "add the hundreds digits: 7 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "step:s3#2"
+     ],
+     "result": 21,
+     "reason": "and the next hundreds digit: 14 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s12",
+      "step:s10#1"
+     ],
+     "result": 23,
+     "reason": "and the 2 carried into the hundreds: 21 + 2",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      3,
+      2
+     ],
+     "reason": "23 is 10 or more: keep the 3 in the hundreds and carry 2 to the thousands",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "step:s14#1"
+     ],
+     "result": 2,
+     "reason": "write the carried 2 in the thousands",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14#0",
+      "step:s10#0",
+      "step:s6#0"
+     ],
+     "result": 2394,
+     "reason": "read the sum off the chart: 2394",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:sides#0",
+      "given:sides#1",
+      "given:sides#2"
+     ],
+     "values": [
+      798,
+      798,
+      798
+     ],
+     "out": [
+      2394
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:sides#0",
+      "given:sides#1",
+      "given:sides#2"
+     ],
+     "values": [
+      798,
+      798,
+      798
+     ],
+     "out": [
+      2394
+     ]
+    }
+   ]
+  }
+ ]
+}

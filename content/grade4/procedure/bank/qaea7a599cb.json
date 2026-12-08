@@ -1,0 +1,56 @@
+{
+ "id": "qaea7a599cb",
+ "family": "frac_model_read(model)",
+ "givens": {
+  "model": {
+   "wholes": 1,
+   "parts": 12,
+   "shaded": 5
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 5,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      5,
+      12
+     ],
+     "reason": "5 parts of size 1/12 is 5/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

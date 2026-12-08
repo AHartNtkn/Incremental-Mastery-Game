@@ -1,0 +1,84 @@
+{
+ "id": "q17c9f37cf5",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 59361
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      59,
+      361
+     ],
+     "reason": "59,361 is 59 thousand and 361"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "fifty-nine"
+     ],
+     "reason": "59 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      "three",
+      "hundred",
+      "sixty-one"
+     ],
+     "reason": "361 in words",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "fifty-nine",
+      "thousand",
+      "three",
+      "hundred",
+      "sixty-one"
+     ],
+     "reason": "the thousands' name, “thousand”, then the rest",
+     "aux": [
+      {
+       "op": "name.join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

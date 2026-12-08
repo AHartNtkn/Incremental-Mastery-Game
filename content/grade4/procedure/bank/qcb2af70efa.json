@@ -1,0 +1,131 @@
+{
+ "id": "qcb2af70efa",
+ "family": "count_angle_kind(kind,shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     77,
+     75
+    ],
+    [
+     77,
+     0
+    ]
+   ]
+  },
+  "kind": "obtuse"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:0"
+     ],
+     "result": "acute",
+     "reason": "corner 1 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is acute",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:1"
+     ],
+     "result": "acute",
+     "reason": "corner 2 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.same",
+     "inputs": [
+      "step:s3",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is acute",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "place:2"
+     ],
+     "result": "right",
+     "reason": "corner 3 against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.same",
+     "inputs": [
+      "step:s5",
+      "given:kind"
+     ],
+     "result": false,
+     "reason": "it is right",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "write the answer"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

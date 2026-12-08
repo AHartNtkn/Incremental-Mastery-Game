@@ -1,0 +1,68 @@
+{
+ "id": "q9871c46db2",
+ "family": "times_missing_whole(p,x)#1",
+ "givens": {
+  "x": [
+   1,
+   12
+  ],
+  "p": [
+   7,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.one",
+     "inputs": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "result": 7,
+     "reason": "7 ÷ 1 is 7",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "values": [
+      7,
+      1
+     ],
+     "out": [
+      7
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "qd1c9d94e5a",
+ "family": "convert(q,to,unit)#4",
+ "givens": {
+  "q": "3.5",
+  "unit": "kg",
+  "to": "g"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:q"
+     ],
+     "result": [
+      35,
+      10
+     ],
+     "reason": "3.5: 35 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      35,
+      10
+     ],
+     "reason": "35 tenths is 35/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "1 kg is 1,000 g",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "result": 35000,
+     "reason": "35 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": "make a whole",
+     "reason": "35000 parts are at least 10: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": [
+      3500,
+      0
+     ],
+     "reason": "35,000 tenths: 3500 wholes and 0 tenths",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": 3500,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "values": [
+      35,
+      1000
+     ],
+     "out": [
+      35000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "values": [
+      35000,
+      10
+     ],
+     "out": [
+      3500,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

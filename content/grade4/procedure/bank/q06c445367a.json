@@ -1,0 +1,59 @@
+{
+ "id": "q06c445367a",
+ "family": "times_as_many(a,k)",
+ "givens": {
+  "a": 3,
+  "k": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_larger",
+     "inputs": [
+      "given:a",
+      "given:k"
+     ],
+     "result": "×",
+     "reason": "7 times as many as 3: multiply"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a"
+     ],
+     "result": 21,
+     "reason": "multiply how many times by the amount: 7 × 3",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a"
+     ],
+     "values": [
+      7,
+      3
+     ],
+     "out": [
+      21
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

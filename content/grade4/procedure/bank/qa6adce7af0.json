@@ -1,0 +1,267 @@
+{
+ "id": "qa6adce7af0",
+ "family": "nl_locate(line,x)#1",
+ "givens": {
+  "x": "0.08",
+  "line": [
+   13,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 cut into 10 equal parts: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      8,
+      100
+     ],
+     "reason": "0.08: 8 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      8,
+      100
+     ],
+     "reason": "8 hundredths is 8/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "1 tenth is 10 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "how many 10s fit in 8? 0",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "0 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s4#0",
+      "step:s7"
+     ],
+     "result": 8,
+     "reason": "take what is used from what there is: 8 − 0",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "so it lies between mark 0 and mark 1",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "between these marks",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      0,
+      8
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s6",
+      "step:s5"
+     ],
+     "values": [
+      0,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "step:s4#0",
+      "step:s7"
+     ],
+     "values": [
+      8,
+      0
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

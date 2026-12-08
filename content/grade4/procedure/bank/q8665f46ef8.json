@@ -1,0 +1,174 @@
+{
+ "id": "q8665f46ef8",
+ "family": "repeat_nth(n,unit)",
+ "givens": {
+  "unit": [
+   "a",
+   "s",
+   "d",
+   "f"
+  ],
+  "n": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:n",
+      "step:s1"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 5? 1",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:n",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "take what is used from what there is: 5 − 4",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s4"
+     ],
+     "result": "a",
+     "reason": "1 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s2",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s3"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2284 @@
+{
+ "id": "q483518f4b8",
+ "family": "which_divide(n,sizes)",
+ "givens": {
+  "n": 126,
+  "sizes": [
+   6,
+   8,
+   9
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s65",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      6,
+      2,
+      1
+     ],
+     "reason": "write the number, 126, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s13",
+        "span": 13
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:sizes#0"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 6: no group of 6 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3",
+      "given:sizes#0"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 12 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:sizes#0"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12 tens used",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:sizes#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#0"
+     ],
+     "result": 6,
+     "reason": "nothing left over, so the ones are just the 6 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "6 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.self",
+     "inputs": [
+      "step:s8",
+      "given:sizes#0"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 6 ones? 1, so 1 in the ones of the quotient",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#0",
+      "step:s10"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 ones used",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:sizes#0"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 6 − 6: nothing is left",
+     "in": [
+      0,
+      1,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s11"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:sizes#0"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 6: no group of 6 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s25",
+        "span": 12
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s15",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s15",
+      "given:sizes#0"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 12 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:sizes#0"
+     ],
+     "result": 12,
+     "reason": "2 × 6 = 12 tens used",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "given:sizes#0"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s15",
+      "step:s18"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 12 − 12: nothing is left",
+     "in": [
+      6,
+      7,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s18"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s1#0"
+     ],
+     "result": 6,
+     "reason": "nothing left over, so the ones are just the 6 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s20",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "6 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "div.self",
+     "inputs": [
+      "step:s20",
+      "given:sizes#0"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 6 ones? 1, so 1 in the ones of the quotient",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s23",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#0",
+      "step:s22"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 ones used",
+     "in": [
+      6,
+      7,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s22",
+         "given:sizes#0"
+        ],
+        "out": "step:s23",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s20",
+      "step:s23"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 6 − 6: nothing is left",
+     "in": [
+      6,
+      7,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s23"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s22"
+     ],
+     "result": 21,
+     "reason": "read the quotient: the groups from each place off the chart: 21",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:sizes#1"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 8: no group of 8 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#1"
+        ],
+        "out": "step:s40",
+        "span": 15
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s26"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s27",
+      "given:sizes#1"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s27",
+      "given:sizes#1"
+     ],
+     "result": 1,
+     "reason": "how many 8s fit in 12 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#1",
+      "step:s29"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8 tens used",
+     "in": [
+      12,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s29",
+         "given:sizes#1"
+        ],
+        "out": "step:s30",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s31",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s27",
+      "step:s30"
+     ],
+     "result": 4,
+     "reason": "take the tens used from the tens there are: 12 − 8",
+     "in": [
+      12,
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s30"
+        ],
+        "out": "step:s31",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s31",
+      "step:s1#0"
+     ],
+     "result": 46,
+     "reason": "4 tens left and 6 ones make 46 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s32",
+      "given:sizes#1"
+     ],
+     "result": "divide",
+     "reason": "46 ones is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s32",
+      "given:sizes#1"
+     ],
+     "result": 5,
+     "reason": "how many 8s fit in 46 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s34",
+      "given:sizes#1"
+     ],
+     "result": 40,
+     "reason": "5 × 8 = 40 ones used",
+     "in": [
+      12,
+      13,
+      16
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s34",
+         "given:sizes#1"
+        ],
+        "out": "step:s35",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the ones used, 40, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      13,
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s32",
+         "step:s35"
+        ],
+        "out": "step:s37",
+        "span": 4
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#0",
+      "step:s36#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      12,
+      13,
+      17,
+      18
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s31",
+      "step:s36#1"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 4, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      12,
+      13,
+      17,
+      18
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s31",
+      "step:s36#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 4 − 4: nothing is left",
+     "after": [
+      "step:s38"
+     ],
+     "in": [
+      12,
+      13,
+      17,
+      18,
+      19
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s31",
+         "step:s36#1"
+        ],
+        "out": "step:s39",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": false,
+     "reason": "6 left over: it does not divide",
+     "in": [
+      12
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:sizes#2"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 9: no group of 9 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#2"
+        ],
+        "out": "step:s52",
+        "span": 12
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s41"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s42",
+      "given:sizes#2"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s42",
+      "given:sizes#2"
+     ],
+     "result": 1,
+     "reason": "how many 9s fit in 12 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#2",
+      "step:s44"
+     ],
+     "result": 9,
+     "reason": "1 × 9 is 9 tens used",
+     "in": [
+      20,
+      21,
+      22
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s44",
+         "given:sizes#2"
+        ],
+        "out": "step:s45",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s46",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s42",
+      "step:s45"
+     ],
+     "result": 3,
+     "reason": "take the tens used from the tens there are: 12 − 9",
+     "in": [
+      20,
+      21,
+      23
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s42",
+         "step:s45"
+        ],
+        "out": "step:s46",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s46",
+      "step:s1#0"
+     ],
+     "result": 36,
+     "reason": "3 tens left and 6 ones make 36 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s47",
+      "given:sizes#2"
+     ],
+     "result": "divide",
+     "reason": "36 ones is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s47",
+      "given:sizes#2"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 36 ones? 4, so 4 in the ones of the quotient",
+     "after": [
+      "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      20,
+      21
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s50",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s49",
+      "given:sizes#2"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 ones used",
+     "in": [
+      20,
+      21,
+      24
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s49",
+         "given:sizes#2"
+        ],
+        "out": "step:s50",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s47",
+      "step:s50"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 36 − 36: nothing is left",
+     "in": [
+      20,
+      21,
+      25
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s47",
+         "step:s50"
+        ],
+        "out": "step:s51",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s52",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      20
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:sizes#2"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 9: no group of 9 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#2"
+        ],
+        "out": "step:s64",
+        "span": 12
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s53"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s54",
+      "given:sizes#2"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s54",
+      "given:sizes#2"
+     ],
+     "result": 1,
+     "reason": "how many 9s fit in 12 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s55"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#2",
+      "step:s56"
+     ],
+     "result": 9,
+     "reason": "1 × 9 is 9 tens used",
+     "in": [
+      26,
+      27,
+      28
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s56",
+         "given:sizes#2"
+        ],
+        "out": "step:s57",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s58",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s54",
+      "step:s57"
+     ],
+     "result": 3,
+     "reason": "take the tens used from the tens there are: 12 − 9",
+     "in": [
+      26,
+      27,
+      29
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s54",
+         "step:s57"
+        ],
+        "out": "step:s58",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s58",
+      "step:s1#0"
+     ],
+     "result": 36,
+     "reason": "3 tens left and 6 ones make 36 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s60",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s59",
+      "given:sizes#2"
+     ],
+     "result": "divide",
+     "reason": "36 ones is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s59",
+      "given:sizes#2"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 36 ones? 4, so 4 in the ones of the quotient",
+     "after": [
+      "step:s60"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s62",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s61",
+      "given:sizes#2"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 ones used",
+     "in": [
+      26,
+      27,
+      30
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s61",
+         "given:sizes#2"
+        ],
+        "out": "step:s62",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s63",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s59",
+      "step:s62"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 36 − 36: nothing is left",
+     "in": [
+      26,
+      27,
+      31
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s59",
+         "step:s62"
+        ],
+        "out": "step:s63",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s64",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s56",
+      "step:s61"
+     ],
+     "result": 14,
+     "reason": "read the quotient: the groups from each place off the chart: 14",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      26,
+      27
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s65",
+     "rule": "ans.state",
+     "inputs": [
+      "given:sizes#0",
+      "step:s25",
+      "given:sizes#2",
+      "step:s64"
+     ],
+     "result": [
+      6,
+      21,
+      9,
+      14
+     ],
+     "reason": "each size that divides, and how many",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      126,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      126,
+      6
+     ],
+     "out": [
+      2,
+      1,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "given:sizes#0"
+     ],
+     "values": [
+      2,
+      6
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ],
+     "values": [
+      12,
+      12
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s10",
+      "given:sizes#0"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s8",
+      "step:s11"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      126,
+      6
+     ],
+     "out": [
+      21
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divide",
+     "parent": 6,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      126,
+      6
+     ],
+     "out": [
+      21,
+      0
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s17",
+      "given:sizes#0"
+     ],
+     "values": [
+      2,
+      6
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "sub_any",
+     "parent": 7,
+     "params": [
+      "step:s15",
+      "step:s18"
+     ],
+     "values": [
+      12,
+      12
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s22",
+      "given:sizes#0"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 7,
+     "params": [
+      "step:s20",
+      "step:s23"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      126,
+      8
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 13,
+     "name": "divide",
+     "parent": 12,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      126,
+      8
+     ],
+     "out": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": 14,
+     "name": "fact_or_one",
+     "parent": 13,
+     "params": [
+      "step:s29",
+      "given:sizes#1"
+     ],
+     "values": [
+      1,
+      8
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 15,
+     "name": "sub_any",
+     "parent": 13,
+     "params": [
+      "step:s27",
+      "step:s30"
+     ],
+     "values": [
+      12,
+      8
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 16,
+     "name": "fact_or_one",
+     "parent": 13,
+     "params": [
+      "step:s34",
+      "given:sizes#1"
+     ],
+     "values": [
+      5,
+      8
+     ],
+     "out": [
+      40
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 17,
+     "name": "sub_any",
+     "parent": 13,
+     "params": [
+      "step:s32",
+      "step:s35"
+     ],
+     "values": [
+      46,
+      40
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "column_sub",
+     "parent": 17,
+     "params": [
+      "step:s32",
+      "step:s35"
+     ],
+     "values": [
+      46,
+      40
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "sub_digits",
+     "parent": 18,
+     "params": [
+      "step:s31",
+      "step:s36#1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 20,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#2"
+     ],
+     "values": [
+      126,
+      9
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 21,
+     "name": "divide",
+     "parent": 20,
+     "params": [
+      "given:n",
+      "given:sizes#2"
+     ],
+     "values": [
+      126,
+      9
+     ],
+     "out": [
+      1,
+      4,
+      0
+     ]
+    },
+    {
+     "id": 22,
+     "name": "fact_or_one",
+     "parent": 21,
+     "params": [
+      "step:s44",
+      "given:sizes#2"
+     ],
+     "values": [
+      1,
+      9
+     ],
+     "out": [
+      9
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 23,
+     "name": "sub_any",
+     "parent": 21,
+     "params": [
+      "step:s42",
+      "step:s45"
+     ],
+     "values": [
+      12,
+      9
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 24,
+     "name": "fact_or_one",
+     "parent": 21,
+     "params": [
+      "step:s49",
+      "given:sizes#2"
+     ],
+     "values": [
+      4,
+      9
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 25,
+     "name": "sub_any",
+     "parent": 21,
+     "params": [
+      "step:s47",
+      "step:s50"
+     ],
+     "values": [
+      36,
+      36
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 26,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#2"
+     ],
+     "values": [
+      126,
+      9
+     ],
+     "out": [
+      14
+     ]
+    },
+    {
+     "id": 27,
+     "name": "divide",
+     "parent": 26,
+     "params": [
+      "given:n",
+      "given:sizes#2"
+     ],
+     "values": [
+      126,
+      9
+     ],
+     "out": [
+      14,
+      0
+     ]
+    },
+    {
+     "id": 28,
+     "name": "fact_or_one",
+     "parent": 27,
+     "params": [
+      "step:s56",
+      "given:sizes#2"
+     ],
+     "values": [
+      1,
+      9
+     ],
+     "out": [
+      9
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 29,
+     "name": "sub_any",
+     "parent": 27,
+     "params": [
+      "step:s54",
+      "step:s57"
+     ],
+     "values": [
+      12,
+      9
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 30,
+     "name": "fact_or_one",
+     "parent": 27,
+     "params": [
+      "step:s61",
+      "given:sizes#2"
+     ],
+     "values": [
+      4,
+      9
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 31,
+     "name": "sub_any",
+     "parent": 27,
+     "params": [
+      "step:s59",
+      "step:s62"
+     ],
+     "values": [
+      36,
+      36
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

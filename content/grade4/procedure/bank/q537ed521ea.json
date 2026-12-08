@@ -1,0 +1,68 @@
+{
+ "id": "q537ed521ea",
+ "family": "times_missing_whole(p,x)",
+ "givens": {
+  "x": [
+   5,
+   3
+  ],
+  "p": [
+   10,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

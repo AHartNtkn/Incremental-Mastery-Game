@@ -1,0 +1,44 @@
+{
+ "id": "qcde70ef867",
+ "family": "angle_turn_fraction(d)",
+ "givens": {
+  "d": 45,
+  "turn": "circle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:d",
+      "step:s1"
+     ],
+     "result": [
+      45,
+      360
+     ],
+     "reason": "45 of the 360 one-degree turns: 45/360 of a turn",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,635 @@
+{
+ "id": "q16ed26905b",
+ "family": "shape_meeting_angle_counts(acute,obtuse,shapes)",
+ "givens": {
+  "shapes": [
+   [
+    0,
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       18.5,
+       32.0
+      ],
+      [
+       37.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    1,
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       18.3,
+       32.0
+      ],
+      [
+       53.9,
+       32.0
+      ],
+      [
+       72.3,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    2,
+    {
+     "polygon": [
+      [
+       0.0,
+       32.1
+      ],
+      [
+       18.5,
+       64.3
+      ],
+      [
+       37.0,
+       32.1
+      ],
+      [
+       18.5,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    3,
+    {
+     "polygon": [
+      [
+       0.0,
+       32.0
+      ],
+      [
+       17.7,
+       64.1
+      ],
+      [
+       56.3,
+       64.1
+      ],
+      [
+       74.0,
+       32.0
+      ],
+      [
+       56.3,
+       0.0
+      ],
+      [
+       17.7,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    4,
+    {
+     "polygon": [
+      [
+       0.0,
+       37.0
+      ],
+      [
+       37.0,
+       37.0
+      ],
+      [
+       37.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   ]
+  ],
+  "counts": [
+   [
+    "acute",
+    2
+   ],
+   [
+    "obtuse",
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s42",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "3 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s4",
+      "given:counts#0#1"
+     ],
+     "result": false,
+     "reason": "acute corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s7",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s8",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s9",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:3"
+     ],
+     "result": true,
+     "reason": "corner 4 against a square corner: is it acute?"
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "2 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s10",
+      "given:counts#0#1"
+     ],
+     "result": true,
+     "reason": "acute corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s13",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s14",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s15",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": 2,
+     "reason": "2 obtuse corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s16",
+      "given:counts#1#1"
+     ],
+     "result": true,
+     "reason": "obtuse corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s19",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s20",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s21",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:3"
+     ],
+     "result": true,
+     "reason": "corner 4 against a square corner: is it acute?"
+    },
+    {
+     "id": "s22",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s19",
+      "step:s21"
+     ],
+     "result": 2,
+     "reason": "2 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s22",
+      "given:counts#0#1"
+     ],
+     "result": true,
+     "reason": "acute corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s25",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s26",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s27",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s28",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s24",
+      "step:s26"
+     ],
+     "result": 2,
+     "reason": "2 obtuse corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s28",
+      "given:counts#1#1"
+     ],
+     "result": true,
+     "reason": "obtuse corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s31",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s32",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s33",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it acute?"
+    },
+    {
+     "id": "s34",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:4"
+     ],
+     "result": false,
+     "reason": "corner 5 against a square corner: is it acute?"
+    },
+    {
+     "id": "s35",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:5"
+     ],
+     "result": false,
+     "reason": "corner 6 against a square corner: is it acute?"
+    },
+    {
+     "id": "s36",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:counts#0#1"
+     ],
+     "result": false,
+     "reason": "acute corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s38",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s39",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s40",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:3"
+     ],
+     "result": false,
+     "reason": "corner 4 against a square corner: is it acute?"
+    },
+    {
+     "id": "s41",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:counts#0#1"
+     ],
+     "result": false,
+     "reason": "acute corners",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#1#0",
+      "given:shapes#2#0"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "the shapes with those counts",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,2339 @@
+{
+ "id": "q0009c21ac7",
+ "family": "repeat_extend(count,unit)",
+ "givens": {
+  "unit": [
+   "triangle",
+   "circle",
+   "triangle",
+   "square"
+  ],
+  "count": 16
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s77",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:5",
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 5? 1",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:5",
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "take what is used from what there is: 5 − 4",
+     "in": [
+      0,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s5"
+     ],
+     "result": "triangle",
+     "reason": "1 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:6",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 6? 1",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s7"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:6",
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 6 − 4",
+     "in": [
+      3,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s10"
+     ],
+     "result": "circle",
+     "reason": "2 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:7",
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 7? 1",
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s12"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:7",
+      "step:s14"
+     ],
+     "result": 3,
+     "reason": "take what is used from what there is: 7 − 4",
+     "in": [
+      6,
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s15"
+     ],
+     "result": "triangle",
+     "reason": "3 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "div.fact",
+     "inputs": [
+      "place:8",
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 8? 2",
+     "in": [
+      9
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s19",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s17"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.self",
+     "inputs": [
+      "place:8",
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 8 − 8: nothing is left",
+     "in": [
+      9,
+      11
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s21",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s17"
+     ],
+     "result": "square",
+     "reason": "8 is a whole number of repeats: the last item of the unit",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:9",
+      "step:s22"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 9? 2",
+     "in": [
+      12
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      12,
+      13
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "step:s22"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:9",
+      "step:s24"
+     ],
+     "result": 1,
+     "reason": "take what is used from what there is: 9 − 8",
+     "in": [
+      12,
+      14
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s25"
+     ],
+     "result": "triangle",
+     "reason": "1 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:10",
+      "step:s27"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 10? 2",
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s28",
+      "step:s27"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s28",
+         "step:s27"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s30",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:10",
+      "step:s29"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 10 − 8",
+     "in": [
+      15,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s30"
+     ],
+     "result": "circle",
+     "reason": "2 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:11",
+      "step:s32"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 11? 2",
+     "in": [
+      18
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s33",
+      "step:s32"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      18,
+      19
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s33",
+         "step:s32"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s35",
+     "rule": "sub.fact",
+     "inputs": [
+      "place:11",
+      "step:s34"
+     ],
+     "result": 3,
+     "reason": "take what is used from what there is: 11 − 8",
+     "in": [
+      18,
+      20
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s35"
+     ],
+     "result": "triangle",
+     "reason": "3 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "div.fact",
+     "inputs": [
+      "place:12",
+      "step:s37"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 12? 3",
+     "in": [
+      21
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s39",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s38",
+      "step:s37"
+     ],
+     "result": 12,
+     "reason": "3 groups of 4 use up 12",
+     "in": [
+      21,
+      22
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s38",
+         "step:s37"
+        ],
+        "out": "step:s39",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s40",
+     "rule": "sub.self",
+     "inputs": [
+      "place:12",
+      "step:s39"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 12 − 12: nothing is left",
+     "in": [
+      21,
+      23
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s41",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s37"
+     ],
+     "result": "square",
+     "reason": "12 is a whole number of repeats: the last item of the unit",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:13",
+      "step:s42"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 13? 3",
+     "in": [
+      24
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s43",
+      "step:s42"
+     ],
+     "result": 12,
+     "reason": "3 groups of 4 use up 12",
+     "in": [
+      24,
+      25
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s43",
+         "step:s42"
+        ],
+        "out": "step:s44",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s45",
+     "rule": "pv.split",
+     "inputs": [
+      "place:13"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write what there is, 13, in the place-value chart, one digit per place",
+     "in": [
+      24,
+      26,
+      27
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is used, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      24,
+      26,
+      27
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s45#0",
+      "step:s46#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      24,
+      26,
+      27
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s45#0",
+      "step:s46#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 3 − 2",
+     "after": [
+      "step:s47"
+     ],
+     "in": [
+      24,
+      26,
+      27,
+      28
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s45#0",
+         "step:s46#0"
+        ],
+        "out": "step:s48",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s45#1",
+      "step:s46#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      24,
+      26,
+      27
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s50",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s45#1",
+      "step:s46#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s49"
+     ],
+     "in": [
+      24,
+      26,
+      27,
+      29
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s45#1",
+         "step:s46#1"
+        ],
+        "out": "step:s50",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s51",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s48"
+     ],
+     "result": "triangle",
+     "reason": "1 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:14",
+      "step:s52"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 14? 3",
+     "in": [
+      30
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s53",
+      "step:s52"
+     ],
+     "result": 12,
+     "reason": "3 groups of 4 use up 12",
+     "in": [
+      30,
+      31
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s53",
+         "step:s52"
+        ],
+        "out": "step:s54",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s55",
+     "rule": "pv.split",
+     "inputs": [
+      "place:14"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write what there is, 14, in the place-value chart, one digit per place",
+     "in": [
+      30,
+      32,
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is used, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      30,
+      32,
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s57",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s55#0",
+      "step:s56#0"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      30,
+      32,
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s58",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s55#0",
+      "step:s56#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 4 − 2",
+     "after": [
+      "step:s57"
+     ],
+     "in": [
+      30,
+      32,
+      33,
+      34
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s55#0",
+         "step:s56#0"
+        ],
+        "out": "step:s58",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s55#1",
+      "step:s56#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      30,
+      32,
+      33
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s60",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s55#1",
+      "step:s56#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s59"
+     ],
+     "in": [
+      30,
+      32,
+      33,
+      35
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s55#1",
+         "step:s56#1"
+        ],
+        "out": "step:s60",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s61",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s58"
+     ],
+     "result": "circle",
+     "reason": "2 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "div.qdigit",
+     "inputs": [
+      "place:15",
+      "step:s62"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 15? 3",
+     "in": [
+      36
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s63",
+      "step:s62"
+     ],
+     "result": 12,
+     "reason": "3 groups of 4 use up 12",
+     "in": [
+      36,
+      37
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s63",
+         "step:s62"
+        ],
+        "out": "step:s64",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s65",
+     "rule": "pv.split",
+     "inputs": [
+      "place:15"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write what there is, 15, in the place-value chart, one digit per place",
+     "in": [
+      36,
+      38,
+      39
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s66",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s64"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write what is used, 12, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      36,
+      38,
+      39
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s67",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s65#0",
+      "step:s66#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      36,
+      38,
+      39
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s68",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s65#0",
+      "step:s66#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones digits: 5 − 2",
+     "after": [
+      "step:s67"
+     ],
+     "in": [
+      36,
+      38,
+      39,
+      40
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s65#0",
+         "step:s66#0"
+        ],
+        "out": "step:s68",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s69",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s65#1",
+      "step:s66#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      36,
+      38,
+      39
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s70",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s65#1",
+      "step:s66#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s69"
+     ],
+     "in": [
+      36,
+      38,
+      39,
+      41
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s65#1",
+         "step:s66#1"
+        ],
+        "out": "step:s70",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s71",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s68"
+     ],
+     "result": "triangle",
+     "reason": "3 into the next repeat",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s72",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s73",
+     "rule": "div.fact",
+     "inputs": [
+      "place:16",
+      "step:s72"
+     ],
+     "result": 4,
+     "reason": "how many 4s fit in 16? 4",
+     "in": [
+      42
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s74",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s73",
+      "step:s72"
+     ],
+     "result": 16,
+     "reason": "4 groups of 4 use up 16",
+     "in": [
+      42,
+      43
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s73",
+         "step:s72"
+        ],
+        "out": "step:s74",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s75",
+     "rule": "sub.self",
+     "inputs": [
+      "place:16",
+      "step:s74"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 16 − 16: nothing is left",
+     "in": [
+      42,
+      44
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s76",
+     "rule": "seq.item_at",
+     "inputs": [
+      "given:unit",
+      "step:s72"
+     ],
+     "result": "square",
+     "reason": "16 is a whole number of repeats: the last item of the unit",
+     "aux": [
+      {
+       "op": "seq.item_at"
+      }
+     ]
+    },
+    {
+     "id": "s77",
+     "rule": "ans.state",
+     "inputs": [
+      "given:unit#0",
+      "given:unit#1",
+      "given:unit#2",
+      "given:unit#3",
+      "step:s6",
+      "step:s11",
+      "step:s16",
+      "step:s21",
+      "step:s26",
+      "step:s31",
+      "step:s36",
+      "step:s41",
+      "step:s51",
+      "step:s61",
+      "step:s71",
+      "step:s76"
+     ],
+     "result": [
+      "triangle",
+      "circle",
+      "triangle",
+      "square",
+      "triangle",
+      "circle",
+      "triangle",
+      "square",
+      "triangle",
+      "circle",
+      "triangle",
+      "square",
+      "triangle",
+      "circle",
+      "triangle",
+      "square"
+     ],
+     "reason": "the pattern continued",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:5",
+      "step:s2"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "step:s2"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "place:5",
+      "step:s4"
+     ],
+     "values": [
+      5,
+      4
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:6",
+      "step:s7"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s8",
+      "step:s7"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "place:6",
+      "step:s9"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:7",
+      "step:s12"
+     ],
+     "values": [
+      7,
+      4
+     ],
+     "out": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 6,
+     "params": [
+      "step:s13",
+      "step:s12"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": 6,
+     "params": [
+      "place:7",
+      "step:s14"
+     ],
+     "values": [
+      7,
+      4
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:8",
+      "step:s17"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      2,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s18",
+      "step:s17"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 9,
+     "params": [
+      "place:8",
+      "step:s19"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:9",
+      "step:s22"
+     ],
+     "values": [
+      9,
+      4
+     ],
+     "out": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": 13,
+     "name": "fact_or_one",
+     "parent": 12,
+     "params": [
+      "step:s23",
+      "step:s22"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "sub_any",
+     "parent": 12,
+     "params": [
+      "place:9",
+      "step:s24"
+     ],
+     "values": [
+      9,
+      8
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:10",
+      "step:s27"
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": 16,
+     "name": "fact_or_one",
+     "parent": 15,
+     "params": [
+      "step:s28",
+      "step:s27"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 17,
+     "name": "sub_any",
+     "parent": 15,
+     "params": [
+      "place:10",
+      "step:s29"
+     ],
+     "values": [
+      10,
+      8
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 18,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:11",
+      "step:s32"
+     ],
+     "values": [
+      11,
+      4
+     ],
+     "out": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": 19,
+     "name": "fact_or_one",
+     "parent": 18,
+     "params": [
+      "step:s33",
+      "step:s32"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 20,
+     "name": "sub_any",
+     "parent": 18,
+     "params": [
+      "place:11",
+      "step:s34"
+     ],
+     "values": [
+      11,
+      8
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 21,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:12",
+      "step:s37"
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      3,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 22,
+     "name": "fact_or_one",
+     "parent": 21,
+     "params": [
+      "step:s38",
+      "step:s37"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 23,
+     "name": "sub_any",
+     "parent": 21,
+     "params": [
+      "place:12",
+      "step:s39"
+     ],
+     "values": [
+      12,
+      12
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 24,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:13",
+      "step:s42"
+     ],
+     "values": [
+      13,
+      4
+     ],
+     "out": [
+      3,
+      1
+     ]
+    },
+    {
+     "id": 25,
+     "name": "fact_or_one",
+     "parent": 24,
+     "params": [
+      "step:s43",
+      "step:s42"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 26,
+     "name": "sub_any",
+     "parent": 24,
+     "params": [
+      "place:13",
+      "step:s44"
+     ],
+     "values": [
+      13,
+      12
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 27,
+     "name": "column_sub",
+     "parent": 26,
+     "params": [
+      "place:13",
+      "step:s44"
+     ],
+     "values": [
+      13,
+      12
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 28,
+     "name": "sub_digits",
+     "parent": 27,
+     "params": [
+      "step:s45#0",
+      "step:s46#0"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 29,
+     "name": "sub_digits",
+     "parent": 27,
+     "params": [
+      "step:s45#1",
+      "step:s46#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 30,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:14",
+      "step:s52"
+     ],
+     "values": [
+      14,
+      4
+     ],
+     "out": [
+      3,
+      2
+     ]
+    },
+    {
+     "id": 31,
+     "name": "fact_or_one",
+     "parent": 30,
+     "params": [
+      "step:s53",
+      "step:s52"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 32,
+     "name": "sub_any",
+     "parent": 30,
+     "params": [
+      "place:14",
+      "step:s54"
+     ],
+     "values": [
+      14,
+      12
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 33,
+     "name": "column_sub",
+     "parent": 32,
+     "params": [
+      "place:14",
+      "step:s54"
+     ],
+     "values": [
+      14,
+      12
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 34,
+     "name": "sub_digits",
+     "parent": 33,
+     "params": [
+      "step:s55#0",
+      "step:s56#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 35,
+     "name": "sub_digits",
+     "parent": 33,
+     "params": [
+      "step:s55#1",
+      "step:s56#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 36,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:15",
+      "step:s62"
+     ],
+     "values": [
+      15,
+      4
+     ],
+     "out": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": 37,
+     "name": "fact_or_one",
+     "parent": 36,
+     "params": [
+      "step:s63",
+      "step:s62"
+     ],
+     "values": [
+      3,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 38,
+     "name": "sub_any",
+     "parent": 36,
+     "params": [
+      "place:15",
+      "step:s64"
+     ],
+     "values": [
+      15,
+      12
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 39,
+     "name": "column_sub",
+     "parent": 38,
+     "params": [
+      "place:15",
+      "step:s64"
+     ],
+     "values": [
+      15,
+      12
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 40,
+     "name": "sub_digits",
+     "parent": 39,
+     "params": [
+      "step:s65#0",
+      "step:s66#0"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 41,
+     "name": "sub_digits",
+     "parent": 39,
+     "params": [
+      "step:s65#1",
+      "step:s66#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 42,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "place:16",
+      "step:s72"
+     ],
+     "values": [
+      16,
+      4
+     ],
+     "out": [
+      4,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 43,
+     "name": "fact_or_one",
+     "parent": 42,
+     "params": [
+      "step:s73",
+      "step:s72"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 44,
+     "name": "sub_any",
+     "parent": 42,
+     "params": [
+      "place:16",
+      "step:s74"
+     ],
+     "values": [
+      16,
+      16
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

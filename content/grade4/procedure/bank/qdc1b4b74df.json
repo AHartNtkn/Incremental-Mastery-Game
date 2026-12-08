@@ -1,0 +1,524 @@
+{
+ "id": "qdc1b4b74df",
+ "family": "lists_of_multiples(k,lists)",
+ "givens": {
+  "k": 7,
+  "lists": [
+   [
+    1,
+    7,
+    14,
+    21
+   ],
+   [
+    7,
+    17,
+    27,
+    37
+   ],
+   [
+    7,
+    14,
+    21,
+    28
+   ],
+   [
+    14,
+    21,
+    28,
+    36
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#0#0",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 1 in the 7s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#0#0",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#1#0",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 7 in the 7s facts?",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#1#0",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#1#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 17 in the 7s facts?",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#1#1",
+         "given:k"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#2#0",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 7 in the 7s facts?",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#2#0",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#2#1",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 14 in the 7s facts?",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#2#1",
+         "given:k"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#2#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 21 in the 7s facts?",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#2#2",
+         "given:k"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#2#3",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 28 in the 7s facts?",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#2#3",
+         "given:k"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#3#0",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 14 in the 7s facts?",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#3#0",
+         "given:k"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#3#1",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 21 in the 7s facts?",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#3#1",
+         "given:k"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#3#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 28 in the 7s facts?",
+     "in": [
+      9
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#3#2",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.divides",
+     "inputs": [
+      "given:lists#3#3",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 36 in the 7s facts?",
+     "in": [
+      10
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:lists#3#3",
+         "given:k"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "given:lists#2"
+     ],
+     "result": [
+      7,
+      14,
+      21,
+      28
+     ],
+     "reason": "the lists of multiples only",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#0#0",
+      "given:k"
+     ],
+     "values": [
+      1,
+      7
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#1#0",
+      "given:k"
+     ],
+     "values": [
+      7,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#1#1",
+      "given:k"
+     ],
+     "values": [
+      17,
+      7
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#2#0",
+      "given:k"
+     ],
+     "values": [
+      7,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#2#1",
+      "given:k"
+     ],
+     "values": [
+      14,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#2#2",
+      "given:k"
+     ],
+     "values": [
+      21,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#2#3",
+      "given:k"
+     ],
+     "values": [
+      28,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#3#0",
+      "given:k"
+     ],
+     "values": [
+      14,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#3#1",
+      "given:k"
+     ],
+     "values": [
+      21,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#3#2",
+      "given:k"
+     ],
+     "values": [
+      28,
+      7
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:lists#3#3",
+      "given:k"
+     ],
+     "values": [
+      36,
+      7
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "id": "q08c6ad749c",
+ "family": "nl_label_ticks(line)",
+ "givens": {
+  "line": [
+   6,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 5,
+     "reason": "5 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      5
+     ],
+     "reason": "1 cut into 5 equal parts: each is 1/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "place:2",
+      "step:s2#0"
+     ],
+     "result": 2,
+     "reason": "2 × 1 is 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "place:2",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "2 parts of size 1/5 is 2/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "place:3",
+      "step:s2#0"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "place:3",
+         "step:s2#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "step:s2#1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "place:4",
+      "step:s2#0"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "place:4",
+         "step:s2#0"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "step:s2#1"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "4 parts of size 1/5 is 4/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "given:line#1#0#1",
+      "step:s2",
+      "step:s4",
+      "step:s6",
+      "step:s8",
+      "given:line#1#1#1"
+     ],
+     "result": [
+      0,
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      1
+     ],
+     "reason": "the number at each mark",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "place:2",
+      "step:s2#0"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "place:3",
+      "step:s2#0"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "place:4",
+      "step:s2#0"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

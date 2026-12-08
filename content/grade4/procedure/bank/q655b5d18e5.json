@@ -1,0 +1,114 @@
+{
+ "id": "q655b5d18e5",
+ "family": "to_mixed(x)",
+ "givens": {
+  "x": [
+   17,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "make a whole",
+     "reason": "17 parts are at least 10: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": [
+      1,
+      7
+     ],
+     "reason": "17 tenths: 1 whole and 7 tenths",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2#1",
+      "given:x#1"
+     ],
+     "result": [
+      7,
+      10
+     ],
+     "reason": "the 7 parts over, of size 1/10, are 7/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "result": [
+      1,
+      [
+       7,
+       10
+      ]
+     ],
+     "reason": "1 7/10",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      17,
+      10
+     ],
+     "out": [
+      1,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

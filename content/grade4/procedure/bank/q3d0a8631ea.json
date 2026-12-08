@@ -1,0 +1,108 @@
+{
+ "id": "q3d0a8631ea",
+ "family": "angle_of_measure_among(angles,d)",
+ "givens": {
+  "angles": [
+   [
+    "A",
+    6
+   ],
+   [
+    "B",
+    90
+   ],
+   [
+    "C",
+    120
+   ],
+   [
+    "D",
+    60
+   ]
+  ],
+  "d": 60
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.equal",
+     "inputs": [
+      "given:angles#0#1",
+      "given:d"
+     ],
+     "result": false,
+     "reason": "angle A measures 6°",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:angles#1#1",
+      "given:d"
+     ],
+     "result": false,
+     "reason": "angle B measures 90°",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "given:angles#2#1",
+      "given:d"
+     ],
+     "result": false,
+     "reason": "angle C measures 120°",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "given:angles#3#1",
+      "given:d"
+     ],
+     "result": true,
+     "reason": "angle D measures 60°",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:angles#3#0"
+     ],
+     "result": "D",
+     "reason": "the angles of that measure",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

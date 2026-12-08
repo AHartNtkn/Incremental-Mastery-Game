@@ -1,0 +1,627 @@
+{
+ "id": "q5b1a773665",
+ "family": "blocks_value(blocks,cube)",
+ "givens": {
+  "blocks": [
+   10,
+   20,
+   4,
+   5
+  ],
+  "cube": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#0",
+      "place:3"
+     ],
+     "result": 10000,
+     "reason": "10 blocks of 1,000 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#1",
+      "place:2"
+     ],
+     "result": 2000,
+     "reason": "20 blocks of 100 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "given:blocks#2",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "4 blocks of 10 small cubes",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "given:blocks#3"
+     ],
+     "result": 12045,
+     "reason": "no two of them share a place: write each digit in its place, 12,045",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      5,
+      4,
+      0,
+      2,
+      1
+     ],
+     "reason": "write the small cubes, 12,045, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:cube"
+        ],
+        "out": "step:s22",
+        "span": 18
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:cube"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write what one is worth, 10, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s6#1",
+      "step:s5#4"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#4",
+         "step:s6#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#4",
+      "place:4"
+     ],
+     "result": 10000,
+     "reason": "1 ten-thousand is 10,000",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6#1",
+      "place:1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 100000,
+     "reason": "ten-thousands times tens make hundred-thousands",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 100000,
+     "reason": "1 hundred-thousand: 10,000 × 10 = 100,000",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#3",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "2 × 1 is 2",
+     "in": [
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#3",
+         "step:s6#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#3",
+      "place:3"
+     ],
+     "result": 2000,
+     "reason": "2 thousands is 2,000",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s13",
+      "step:s9"
+     ],
+     "result": 10000,
+     "reason": "thousands times tens make ten-thousands",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": 20000,
+     "reason": "2 ten-thousands: 2,000 × 10 = 20,000",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      1,
+      2,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s6#1"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#1",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "4 tens is 40",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s17",
+      "step:s9"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s16",
+      "step:s18"
+     ],
+     "result": 400,
+     "reason": "4 hundreds: 40 × 10 = 400",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#1"
+     ],
+     "result": 5,
+     "reason": "5 × 1 is 5",
+     "in": [
+      1,
+      2,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#0",
+         "step:s6#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s20",
+      "place:1"
+     ],
+     "result": 50,
+     "reason": "5 × 1 ten = 5 tens, which is 50",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s11",
+      "step:s15",
+      "step:s19",
+      "step:s21"
+     ],
+     "result": 120450,
+     "reason": "no two of them share a place: write each digit in its place, 120,450",
+     "in": [
+      1,
+      2,
+      7
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "given:blocks#3"
+     ],
+     "values": [
+      10000,
+      2000,
+      40,
+      5
+     ],
+     "out": [
+      12045
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:cube"
+     ],
+     "values": [
+      12045,
+      10
+     ],
+     "out": [
+      120450
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "step:s4",
+      "given:cube"
+     ],
+     "values": [
+      12045,
+      10
+     ],
+     "out": [
+      120450
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#4",
+      "step:s6#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#3",
+      "step:s6#1"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s6#1"
+     ],
+     "values": [
+      5,
+      1
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s11",
+      "step:s15",
+      "step:s19",
+      "step:s21"
+     ],
+     "values": [
+      100000,
+      20000,
+      400,
+      50
+     ],
+     "out": [
+      120450
+     ]
+    }
+   ]
+  }
+ ]
+}

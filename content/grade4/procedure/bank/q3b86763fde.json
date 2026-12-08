@@ -1,0 +1,587 @@
+{
+ "id": "q3b86763fde",
+ "family": "nl_locate(line,x)#4",
+ "givens": {
+  "x": 347,
+  "line": [
+   11,
+   [
+    [
+     0,
+     300
+    ],
+    [
+     10,
+     400
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 300 to the one labelled 400",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write the first number, 400, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1",
+         "given:line#1#0#1"
+        ],
+        "out": "step:s8",
+        "span": 7
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:line#1#0#1"
+     ],
+     "result": [
+      0,
+      0,
+      3
+     ],
+     "reason": "write the number taken away, 300, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#2",
+      "step:s3#2"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 3, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#2",
+      "step:s3#2"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds digits: 4 − 3",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#2",
+         "step:s3#2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 100,
+     "reason": "read the difference off the chart: 100",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.units_in",
+     "inputs": [
+      "step:s8",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      7,
+      4,
+      3
+     ],
+     "reason": "write the first number, 347, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x",
+         "given:line#1#0#1"
+        ],
+        "out": "step:s15",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#0",
+      "step:s3#0"
+     ],
+     "result": 7,
+     "reason": "7 and a 0 in the ones: bring the 7 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#1",
+      "step:s3#1"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the tens: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s10#2",
+      "step:s3#2"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s10#2",
+      "step:s3#2"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s13"
+     ],
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s10#2",
+         "step:s3#2"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 47,
+     "reason": "read the difference off the chart: 47",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 4,
+     "reason": "47 has 4 tens: 4 groups of ten, and the ones digit, 7, is left",
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 5,
+     "reason": "so it lies between mark 4 and mark 5",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "between these marks",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1",
+      "given:line#1#0#1"
+     ],
+     "values": [
+      400,
+      300
+     ],
+     "out": [
+      100
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "given:line#1#1#1",
+      "given:line#1#0#1"
+     ],
+     "values": [
+      400,
+      300
+     ],
+     "out": [
+      100
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s2#2",
+      "step:s3#2"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s1"
+     ],
+     "values": [
+      100,
+      10
+     ],
+     "out": [
+      10
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:x",
+      "given:line#1#0#1"
+     ],
+     "values": [
+      347,
+      300
+     ],
+     "out": [
+      47
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "column_sub",
+     "parent": 4,
+     "params": [
+      "given:x",
+      "given:line#1#0#1"
+     ],
+     "values": [
+      347,
+      300
+     ],
+     "out": [
+      47
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 5,
+     "params": [
+      "step:s10#2",
+      "step:s3#2"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "step:s15",
+      "step:s9"
+     ],
+     "values": [
+      47,
+      10
+     ],
+     "out": [
+      4,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

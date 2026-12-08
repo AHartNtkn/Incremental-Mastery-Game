@@ -1,0 +1,910 @@
+{
+ "id": "qf8d27f82eb",
+ "family": "count_by(k,start,step)",
+ "givens": {
+  "start": 594,
+  "step": 99,
+  "k": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s35",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      4,
+      9,
+      5
+     ],
+     "reason": "write the last number, 594, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "given:step"
+        ],
+        "out": "step:s10",
+        "span": 10
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:step"
+     ],
+     "result": [
+      9,
+      9
+     ],
+     "reason": "write the step, 99, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 13,
+     "reason": "add the ones digits: 4 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "13 is 10 or more: keep the 3 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 18,
+     "reason": "add the tens digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "step:s4#1"
+     ],
+     "result": 19,
+     "reason": "and the 1 carried into the tens: 18 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "19 is 10 or more: keep the 9 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s7#1"
+     ],
+     "result": 6,
+     "reason": "and the 1 carried into the hundreds: 5 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7#0",
+      "step:s4#0"
+     ],
+     "result": 693,
+     "reason": "read the sum off the chart: 693",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "add the ones digits: 3 + 9",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "given:step"
+        ],
+        "out": "step:s18",
+        "span": 8
+       }
+      },
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s2#1"
+     ],
+     "result": 18,
+     "reason": "add the tens digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s12#1"
+     ],
+     "result": 19,
+     "reason": "and the 1 carried into the tens: 18 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "19 is 10 or more: keep the 9 in the tens and carry 1 to the hundreds",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8",
+      "step:s15#1"
+     ],
+     "result": 7,
+     "reason": "and the 1 carried into the hundreds: 6 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s15#0",
+      "step:s12#0"
+     ],
+     "result": 792,
+     "reason": "read the sum off the chart: 792",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s2#0"
+     ],
+     "result": 11,
+     "reason": "add the ones digits: 2 + 9",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:step"
+        ],
+        "out": "step:s26",
+        "span": 8
+       }
+      },
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the ones and carry 1 to the tens",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s2#1"
+     ],
+     "result": 18,
+     "reason": "add the tens digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s21",
+      "step:s20#1"
+     ],
+     "result": 19,
+     "reason": "and the 1 carried into the tens: 18 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "19 is 10 or more: keep the 9 in the tens and carry 1 to the hundreds",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s23#1"
+     ],
+     "result": 8,
+     "reason": "and the 1 carried into the hundreds: 7 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s23#0",
+      "step:s20#0"
+     ],
+     "result": 891,
+     "reason": "read the sum off the chart: 891",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 1 + 9",
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s26",
+         "given:step"
+        ],
+        "out": "step:s34",
+        "span": 8
+       }
+      },
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#0",
+      "step:s2#1"
+     ],
+     "result": 18,
+     "reason": "add the tens digits: 9 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s29",
+      "step:s28#1"
+     ],
+     "result": 19,
+     "reason": "and the 1 carried into the tens: 18 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "19 is 10 or more: keep the 9 in the tens and carry 1 to the hundreds",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s31#1"
+     ],
+     "result": 9,
+     "reason": "and the 1 carried into the hundreds: 8 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s32",
+      "step:s31#0",
+      "step:s28#0"
+     ],
+     "result": 990,
+     "reason": "read the sum off the chart: 990",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s10",
+      "step:s18",
+      "step:s26",
+      "step:s34"
+     ],
+     "result": [
+      693,
+      792,
+      891,
+      990
+     ],
+     "reason": "the next numbers",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:step"
+     ],
+     "values": [
+      594,
+      99
+     ],
+     "out": [
+      693
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:start",
+      "given:step"
+     ],
+     "values": [
+      594,
+      99
+     ],
+     "out": [
+      693
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:step"
+     ],
+     "values": [
+      693,
+      99
+     ],
+     "out": [
+      792
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
+     "params": [
+      "step:s10",
+      "given:step"
+     ],
+     "values": [
+      693,
+      99
+     ],
+     "out": [
+      792
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s18",
+      "given:step"
+     ],
+     "values": [
+      792,
+      99
+     ],
+     "out": [
+      891
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s18",
+      "given:step"
+     ],
+     "values": [
+      792,
+      99
+     ],
+     "out": [
+      891
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s26",
+      "given:step"
+     ],
+     "values": [
+      891,
+      99
+     ],
+     "out": [
+      990
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s26",
+      "given:step"
+     ],
+     "values": [
+      891,
+      99
+     ],
+     "out": [
+      990
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

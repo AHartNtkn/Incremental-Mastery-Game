@@ -1,0 +1,44 @@
+{
+ "id": "qbd6b11d72e",
+ "family": "times_model_make(expr)",
+ "givens": {
+  "expr": [
+   "×",
+   4,
+   [
+    1,
+    3
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "draw.groups",
+     "inputs": [
+      "given:expr#1",
+      "given:expr#2"
+     ],
+     "result": {
+      "groups": 4,
+      "each": [
+       1,
+       3
+      ]
+     },
+     "reason": "draw 4 equal groups, each 1/3",
+     "aux": [
+      {
+       "op": "draw.groups"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

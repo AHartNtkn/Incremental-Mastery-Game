@@ -1,0 +1,530 @@
+{
+ "id": "q9b74c9021e",
+ "family": "how_many_fit(A,s)#2",
+ "givens": {
+  "A": [
+   "qty",
+   60,
+   "in"
+  ],
+  "s": [
+   "qty",
+   12,
+   "in"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "given:A#1",
+      "given:s#1"
+     ],
+     "result": 5,
+     "reason": "how many 12s fit in 60? 5",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:A#1",
+         "given:s#1"
+        ],
+        "out": "step:s1",
+        "span": 12
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the divisor, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:s#1"
+        ],
+        "out": "step:s11",
+        "span": 10
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "step:s2#1"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 50,
+     "reason": "1 ten × 5 = 5 tens, which is 50",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "the ones digit of the divisor times the ones digit of the groups: 2 × 5 = 10",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the second of the partial products, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 5 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": 60,
+     "reason": "read the sum off the chart: 60",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "given:A#1",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 60 − 60: nothing is left",
+     "in": [
+      0,
+      1,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:A#1",
+         "step:s11"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 5,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:A#1",
+      "given:s#1"
+     ],
+     "values": [
+      60,
+      12
+     ],
+     "out": [
+      5
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:A#1",
+      "given:s#1"
+     ],
+     "values": [
+      60,
+      12
+     ],
+     "out": [
+      5,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s1",
+      "given:s#1"
+     ],
+     "values": [
+      5,
+      12
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "given:s#1",
+      "step:s1"
+     ],
+     "values": [
+      12,
+      5
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      5
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s4",
+      "step:s5"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "given:A#1",
+      "step:s11"
+     ],
+     "values": [
+      60,
+      60
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -32,6 +32,20 @@ class Form:
         return catalog._admitted(lambda gg: catalog._run_all(lambda t: self.solve(t), gg))(g)
 
 
+def says(prepare=None, **words):
+    """A prepare that also lays out the words the problem's statement names and a step works on (a full turn,
+    the minute hand): each is a given, since a step works only on what the problem gives or on earlier results
+    (P step 2)."""
+    return lambda g: {**(prepare(g) if prepare else dict(g)), **words}
+
+
+def none_kept():
+    """No item passed: stating "none" is a step that works on the tests that failed (sel.none), so a form whose
+    items can all fail must pass those tests; until one does, such a problem is refused here rather than given a
+    step that works on nothing."""
+    raise ValueError("no item kept: write the answer 'none' with sel.none on the tests that failed")
+
+
 def form(name, checker, prepare=None):
     def deco(fn):
         FORMS[name] = Form(name, checker, fn, prepare)
@@ -638,7 +652,15 @@ def _frac_order(t):
     return ans(t, placed, "least to greatest")
 
 
-@form("frac_among_range", "frac_in_range", amounts("below", "above", "at_least", "at_most", lists=("xs", "between")))
+def _range_prep(g):
+    """The fractions and the bound, and the word for the range the problem asks about (below, above, at least, at
+    most), which the problem states."""
+    out = amounts("below", "above", "at_least", "at_most", lists=("xs", "between"))(g)
+    word = next(k for k in ("below", "above", "at_least", "at_most", "between") if k in g)
+    return {**out, "range": word} if word != "between" else out
+
+
+@form("frac_among_range", "frac_in_range", _range_prep)
 def _frac_among_range(t):
     word = next(k for k in ("below", "above", "at_least", "at_most", "between") if k in t.givens)
     keep = []
@@ -653,10 +675,10 @@ def _frac_among_range(t):
                 keep.append(x)
             continue
         rel = compare_amounts(t, x, t.g(word))
-        ok = t.step("test.rel_matches", [rel, Ref(f"place:{word}", word)], f"{fsay(x)} is {rel.value} the bound: {word.replace('_', ' ')}?")
+        ok = t.step("test.rel_matches", [rel, t.g("range")], f"{fsay(x)} is {rel.value} the bound: {word.replace('_', ' ')}?")
         if ok.value:
             keep.append(x)
-    return ans(t, keep or [Ref("place:none", "none")], "the fractions in the range")
+    return ans(t, keep or none_kept(), "the fractions in the range")
 
 
 @form("frac_meeting_clues", "frac_meeting_clues", lambda g: {"xs": [amount(x) for x in g["xs"]], "clues": [[w, amount(v)] for w, v in g["clues"]]})

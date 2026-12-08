@@ -1,0 +1,354 @@
+{
+ "id": "q44dc46589c",
+ "family": "shapes_with_attributes(of,shapes)#4",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0.0,
+       45.3
+      ],
+      [
+       45.3,
+       0.0
+      ],
+      [
+       102.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0.0,
+       73.7
+      ],
+      [
+       45.3,
+       0.0
+      ],
+      [
+       68.0,
+       73.7
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       68.0,
+       56.7
+      ],
+      [
+       0.0,
+       56.7
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       45.4,
+       0.0
+      ],
+      [
+       90.7,
+       45.3
+      ],
+      [
+       0.0,
+       45.3
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "acute_angles",
+    3
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s21",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "2 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s4",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "2 acute angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s7",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s8",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s6",
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 3,
+     "reason": "3 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s9",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "3 acute angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s12",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s13",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s14",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "2 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s14",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "2 acute angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it acute?"
+    },
+    {
+     "id": "s17",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it acute?"
+    },
+    {
+     "id": "s18",
+     "rule": "ang.is_acute",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:2"
+     ],
+     "result": true,
+     "reason": "corner 3 against a square corner: is it acute?"
+    },
+    {
+     "id": "s19",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": 2,
+     "reason": "2 acute corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s19",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "2 acute angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#1#0"
+     ],
+     "result": "B",
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

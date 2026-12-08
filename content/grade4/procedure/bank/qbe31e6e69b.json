@@ -1,0 +1,69 @@
+{
+ "id": "qbe31e6e69b",
+ "family": "symmetry_lines(figure)#8",
+ "givens": {
+  "figure": {
+   "paths": [
+    [
+     [
+      40.1,
+      40.1
+     ],
+     [
+      0.0,
+      40.1
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      40.1,
+      0.0
+     ],
+     [
+      48.4,
+      20.0
+     ]
+    ],
+    [
+     [
+      18.8,
+      18.8
+     ],
+     [
+      47.2,
+      18.8
+     ]
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:figure"
+     ],
+     "result": [],
+     "reason": "fold the figure: the lines it folds onto itself along"
+    },
+    {
+     "id": "s2",
+     "rule": "sel.none",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "none",
+     "reason": "it folds onto itself along no line"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

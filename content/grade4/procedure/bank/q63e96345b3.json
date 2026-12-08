@@ -1,0 +1,59 @@
+{
+ "id": "q63e96345b3",
+ "family": "polygon_angle_classify(shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     32.0
+    ],
+    [
+     17.7,
+     64.1
+    ],
+    [
+     56.3,
+     64.1
+    ],
+    [
+     74.0,
+     32.0
+    ],
+    [
+     56.3,
+     0.0
+    ],
+    [
+     17.7,
+     0.0
+    ]
+   ],
+   "marked": 2
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind_seen",
+     "inputs": [
+      "given:shape",
+      "given:shape#marked"
+     ],
+     "result": "obtuse",
+     "reason": "the marked corner against a square corner",
+     "aux": [
+      {
+       "op": "ang.kind_seen"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

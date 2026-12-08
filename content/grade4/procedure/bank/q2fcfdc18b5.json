@@ -1,0 +1,82 @@
+{
+ "id": "q2fcfdc18b5",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 8500
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      8,
+      500
+     ],
+     "reason": "8,500 is 8 thousand and 500"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "eight"
+     ],
+     "reason": "8 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      "five",
+      "hundred"
+     ],
+     "reason": "500 in words",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "eight",
+      "thousand",
+      "five",
+      "hundred"
+     ],
+     "reason": "the thousands' name, “thousand”, then the rest",
+     "aux": [
+      {
+       "op": "name.join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

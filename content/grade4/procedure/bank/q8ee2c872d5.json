@@ -1,0 +1,66 @@
+{
+ "id": "q8ee2c872d5",
+ "family": "times_missing_whole(p,x)#1",
+ "givens": {
+  "x": [
+   1,
+   3
+  ],
+  "p": [
+   10,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.one",
+     "inputs": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "result": 10,
+     "reason": "10 ÷ 1 is 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "values": [
+      10,
+      1
+     ],
+     "out": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

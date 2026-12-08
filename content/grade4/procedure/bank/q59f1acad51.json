@@ -1,0 +1,84 @@
+{
+ "id": "q59f1acad51",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 310060
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      310,
+      60
+     ],
+     "reason": "310,060 is 310 thousand and 60"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "three",
+      "hundred",
+      "ten"
+     ],
+     "reason": "310 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      "sixty"
+     ],
+     "reason": "60 in words",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "three",
+      "hundred",
+      "ten",
+      "thousand",
+      "sixty"
+     ],
+     "reason": "the thousands' name, “thousand”, then the rest",
+     "aux": [
+      {
+       "op": "name.join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

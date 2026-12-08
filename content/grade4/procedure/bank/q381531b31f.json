@@ -1,0 +1,84 @@
+{
+ "id": "q381531b31f",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 784003
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      784,
+      3
+     ],
+     "reason": "784,003 is 784 thousand and 3"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "seven",
+      "hundred",
+      "eighty-four"
+     ],
+     "reason": "784 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      "three"
+     ],
+     "reason": "3 in words",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "seven",
+      "hundred",
+      "eighty-four",
+      "thousand",
+      "three"
+     ],
+     "reason": "the thousands' name, “thousand”, then the rest",
+     "aux": [
+      {
+       "op": "name.join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,490 @@
+{
+ "id": "q6c3303e202",
+ "family": "pattern_contains(start,step,v)",
+ "givens": {
+  "start": 10,
+  "step": 5,
+  "v": 35
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:v"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write one number, 35, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:v",
+         "given:start"
+        ],
+        "out": "step:s7",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#1",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 3 and 1",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#0",
+      "step:s3#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:v",
+         "given:start"
+        ],
+        "out": "step:s12",
+        "span": 4
+       }
+      },
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#1",
+      "step:s3#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "subtract the tens digits: 3 − 1",
+     "after": [
+      "step:s10"
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s3#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 25,
+     "reason": "read the difference off the chart: 25",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "test.divides",
+     "inputs": [
+      "step:s12",
+      "given:step"
+     ],
+     "result": true,
+     "reason": "is 25 in the 5s facts?",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "given:step"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s12",
+      "given:step"
+     ],
+     "result": 5,
+     "reason": "25 ÷ 5: 5 × 5 = 25",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "given:step"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 6,
+     "reason": "5 steps past the first: term 6",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s13",
+      "step:s15"
+     ],
+     "result": [
+      true,
+      6
+     ],
+     "reason": "it is a term, at this step",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:v",
+      "given:start"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "given:v",
+      "given:start"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:v",
+      "given:start"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "given:v",
+      "given:start"
+     ],
+     "values": [
+      35,
+      10
+     ],
+     "out": [
+      25
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s1#1",
+      "step:s3#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:step"
+     ],
+     "values": [
+      25,
+      5
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:step"
+     ],
+     "values": [
+      25,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

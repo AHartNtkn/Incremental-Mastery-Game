@@ -1,0 +1,107 @@
+{
+ "id": "q20b1b53432",
+ "family": "repeat_count(extra,k,repeats)",
+ "givens": {
+  "k": 4,
+  "repeats": 5,
+  "extra": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:repeats"
+     ],
+     "result": 20,
+     "reason": "multiply the items in the unit by the repeats: 4 × 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:repeats"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "given:extra"
+     ],
+     "result": 22,
+     "reason": "add the items in the repeats and the items after: 20 + 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:extra"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:repeats"
+     ],
+     "values": [
+      4,
+      5
+     ],
+     "out": [
+      20
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:extra"
+     ],
+     "values": [
+      20,
+      2
+     ],
+     "out": [
+      22
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

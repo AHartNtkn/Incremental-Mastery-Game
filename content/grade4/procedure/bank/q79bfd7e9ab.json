@@ -1,0 +1,788 @@
+{
+ "id": "q79bfd7e9ab",
+ "family": "start_gain_loss(gain,loss,start)",
+ "givens": {
+  "start": 29036,
+  "gain": 15870,
+  "loss": 970
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      6,
+      3,
+      0,
+      9,
+      2
+     ],
+     "reason": "write the first of the numbers, 29,036, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:gain"
+     ],
+     "result": [
+      0,
+      7,
+      8,
+      5,
+      1
+     ],
+     "reason": "write the second of the numbers, 15,870, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 3 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#2",
+      "step:s5#1"
+     ],
+     "result": 9,
+     "reason": "and the 1 carried into the hundreds: 8 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 14,
+     "reason": "add the thousands digits: 9 + 5",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "14 is 10 or more: keep the 4 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": 3,
+     "reason": "add the ten-thousands digits: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10",
+      "step:s9#1"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the ten-thousands: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ten-thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9#0",
+      "step:s6",
+      "step:s5#0",
+      "step:s3"
+     ],
+     "result": 44906,
+     "reason": "read the sum off the chart: 44906",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "given:loss"
+     ],
+     "result": [
+      0,
+      7,
+      9
+     ],
+     "reason": "write the number taken away, 970, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:loss"
+        ],
+        "out": "step:s28",
+        "span": 15
+       }
+      },
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s3",
+      "step:s14#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s14#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 7, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 8,
+     "reason": "take one from the hundreds: 9 becomes 8",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s19",
+      "step:s14#1"
+     ],
+     "result": 3,
+     "reason": "subtract the tens digits: 10 − 7",
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s19",
+         "step:s14#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s18",
+      "step:s14#2"
+     ],
+     "result": "regroup",
+     "reason": "8 is less than 9, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 4: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": 3,
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 18,
+     "reason": "the ten you took joins the hundreds: 8 becomes 18",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s24",
+      "step:s14#2"
+     ],
+     "result": 9,
+     "reason": "subtract the hundreds digits: 18 − 9",
+     "in": [
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s14#2"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "copy",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 3,
+     "reason": "nothing else in the thousands: bring the 3 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "copy",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "nothing else in the ten-thousands: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s26",
+      "step:s25",
+      "step:s20",
+      "step:s15"
+     ],
+     "result": 43936,
+     "reason": "read the difference off the chart: 43936",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:start",
+      "given:gain"
+     ],
+     "values": [
+      29036,
+      15870
+     ],
+     "out": [
+      44906
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:start",
+      "given:gain"
+     ],
+     "values": [
+      29036,
+      15870
+     ],
+     "out": [
+      44906
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_add_many",
+     "parent": 1,
+     "params": [
+      "given:start",
+      "given:gain"
+     ],
+     "values": [
+      29036,
+      15870
+     ],
+     "out": [
+      44906
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s13",
+      "given:loss"
+     ],
+     "values": [
+      44906,
+      970
+     ],
+     "out": [
+      43936
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_sub",
+     "parent": 3,
+     "params": [
+      "step:s13",
+      "given:loss"
+     ],
+     "values": [
+      44906,
+      970
+     ],
+     "out": [
+      43936
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s19",
+      "step:s14#1"
+     ],
+     "values": [
+      10,
+      7
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s24",
+      "step:s14#2"
+     ],
+     "values": [
+      18,
+      9
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

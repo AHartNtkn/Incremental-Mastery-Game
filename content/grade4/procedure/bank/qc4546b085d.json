@@ -1,0 +1,63 @@
+{
+ "id": "qc4546b085d",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 16803,
+  "g": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      3,
+      0,
+      8,
+      6,
+      1
+     ],
+     "reason": "write the number, 16,803, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 3,
+     "reason": "find the 6 in the number: it is in the thousands",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "step:s2"
+     ],
+     "result": 6000,
+     "reason": "a 6 in the thousands is worth 6,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

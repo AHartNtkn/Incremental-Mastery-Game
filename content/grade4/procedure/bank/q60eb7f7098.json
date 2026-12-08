@@ -1,0 +1,362 @@
+{
+ "id": "q60eb7f7098",
+ "family": "common_factor_among(candidates,ns)#1",
+ "givens": {
+  "ns": [
+   16,
+   32,
+   24,
+   20,
+   12
+  ],
+  "candidates": [
+   3,
+   4,
+   6,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#0",
+      "given:candidates#0"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#0",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#1",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is 32 in the 4s facts?",
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#2",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is 24 in the 4s facts?",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#3",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is 20 in the 4s facts?",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#4",
+      "given:candidates#1"
+     ],
+     "result": true,
+     "reason": "is 12 in the 4s facts?",
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#0",
+      "given:candidates#2"
+     ],
+     "result": false,
+     "reason": "is 16 in the 6s facts?",
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#0",
+      "given:candidates#3"
+     ],
+     "result": true,
+     "reason": "is 16 in the 8s facts?",
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#1",
+      "given:candidates#3"
+     ],
+     "result": true,
+     "reason": "is 32 in the 8s facts?",
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#2",
+      "given:candidates#3"
+     ],
+     "result": true,
+     "reason": "is 24 in the 8s facts?",
+     "in": [
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#3",
+      "given:candidates#3"
+     ],
+     "result": false,
+     "reason": "is 20 in the 8s facts?",
+     "in": [
+      10
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "given:candidates#1"
+     ],
+     "result": 4,
+     "reason": "the factors of every number",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:candidates#0"
+     ],
+     "values": [
+      16,
+      3
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:candidates#1"
+     ],
+     "values": [
+      16,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#1",
+      "given:candidates#1"
+     ],
+     "values": [
+      32,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#2",
+      "given:candidates#1"
+     ],
+     "values": [
+      24,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#3",
+      "given:candidates#1"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#4",
+      "given:candidates#1"
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:candidates#2"
+     ],
+     "values": [
+      16,
+      6
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:candidates#3"
+     ],
+     "values": [
+      16,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#1",
+      "given:candidates#3"
+     ],
+     "values": [
+      32,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#2",
+      "given:candidates#3"
+     ],
+     "values": [
+      24,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#3",
+      "given:candidates#3"
+     ],
+     "values": [
+      20,
+      8
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

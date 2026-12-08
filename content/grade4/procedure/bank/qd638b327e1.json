@@ -1,0 +1,93 @@
+{
+ "id": "qd638b327e1",
+ "family": "part_plus_times(a,k)",
+ "givens": {
+  "a": 8,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a"
+     ],
+     "result": 24,
+     "reason": "multiply how many times by the first amount: 3 × 8",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s2",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s1",
+      "given:a"
+     ],
+     "result": 32,
+     "reason": "add the second and the first amount: 24 + 8",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:a",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a"
+     ],
+     "values": [
+      3,
+      8
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:a",
+      "step:s1"
+     ],
+     "values": [
+      8,
+      24
+     ],
+     "out": [
+      32
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

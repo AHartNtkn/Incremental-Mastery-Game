@@ -1,0 +1,238 @@
+{
+ "id": "qb21ac4bee4",
+ "family": "minute_turn(amount,unit)#1",
+ "givens": {
+  "amount": 80,
+  "unit": "minutes",
+  "turn": "circle",
+  "minute_hand": "minute_hand"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s2",
+     "rule": "clock.minutes_in_turn",
+     "inputs": [
+      "given:minute_hand"
+     ],
+     "result": 60,
+     "reason": "the minute hand goes round once in 60 minutes",
+     "aux": [
+      {
+       "op": "clock.minutes_in_turn"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s1",
+      "place:1"
+     ],
+     "result": 36,
+     "reason": "360 is 36 tens",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s2"
+        ],
+        "out": "step:s5",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 6,
+     "reason": "60 is 6 tens",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:amount"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the minutes, 80, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:amount",
+         "step:s5"
+        ],
+        "out": "step:s8",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s5"
+     ],
+     "result": 48,
+     "reason": "the tens digit of the minutes times the ones digit of the degrees each minute: 8 × 6 = 48",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s7",
+      "place:1"
+     ],
+     "result": 480,
+     "reason": "8 tens × 6 = 48 tens, which is 480",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s2"
+     ],
+     "values": [
+      360,
+      60
+     ],
+     "out": [
+      6
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:amount",
+      "step:s5"
+     ],
+     "values": [
+      80,
+      6
+     ],
+     "out": [
+      480
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "given:amount",
+      "step:s5"
+     ],
+     "values": [
+      80,
+      6
+     ],
+     "out": [
+      480
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6#1",
+      "step:s5"
+     ],
+     "values": [
+      8,
+      6
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

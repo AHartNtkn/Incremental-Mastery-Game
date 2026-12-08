@@ -1,0 +1,339 @@
+{
+ "id": "qeb5698e703",
+ "family": "dec_model_make(x)",
+ "givens": {
+  "x": "1.6"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      16,
+      10
+     ],
+     "reason": "1.6: 16 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.units_in",
+     "inputs": [
+      "place:100",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "place:100",
+         "step:s1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s2"
+     ],
+     "result": 160,
+     "reason": "16 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s3",
+      "place:100"
+     ],
+     "result": "make a whole",
+     "reason": "160 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s3",
+      "place:100"
+     ],
+     "result": [
+      1,
+      60
+     ],
+     "reason": "160 hundredths: 1 whole and 60 hundredths",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "make_wholes:d,n",
+       "op": "pv.wholes_and_rest"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": 2,
+     "reason": "1 whole and some parts: 2 wholes",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "step:s3",
+      "place:100",
+      "step:s6"
+     ],
+     "result": {
+      "wholes": 2,
+      "parts": 100,
+      "shaded": 160
+     },
+     "reason": "cut 2 wholes into 100 equal parts each and shade 160",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "place:100",
+      "step:s1#1"
+     ],
+     "values": [
+      100,
+      10
+     ],
+     "out": [
+      10
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "step:s3"
+     ],
+     "values": [
+      16,
+      10
+     ],
+     "out": [
+      160
+     ]
+    },
+    {
+     "id": 2,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "place:100"
+     ],
+     "values": [
+      160,
+      100
+     ],
+     "out": [
+      1,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: 16 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      16,
+      10
+     ],
+     "reason": "1.6: 16 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 160,
+     "reason": "each tenth is ten hundredths: 16 tenths = 160 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "place:100"
+     ],
+     "result": "make a whole",
+     "reason": "160 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s2",
+      "place:100"
+     ],
+     "result": [
+      1,
+      60
+     ],
+     "reason": "160 hundredths: 1 whole and 60 hundredths",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "make_wholes:d,n",
+       "op": "pv.wholes_and_rest"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 2,
+     "reason": "1 whole and some parts: 2 wholes",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "draw.frac_model",
+     "inputs": [
+      "step:s2",
+      "place:100",
+      "step:s5"
+     ],
+     "result": {
+      "wholes": 2,
+      "parts": 100,
+      "shaded": 160
+     },
+     "reason": "cut 2 wholes into 100 equal parts each and shade 160",
+     "aux": [
+      {
+       "op": "draw.frac_model"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "place:100"
+     ],
+     "values": [
+      160,
+      100
+     ],
+     "out": [
+      1,
+      60
+     ]
+    }
+   ]
+  }
+ ]
+}

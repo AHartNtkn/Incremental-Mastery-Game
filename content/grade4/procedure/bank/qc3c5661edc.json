@@ -1,0 +1,53 @@
+{
+ "id": "qc3c5661edc",
+ "family": "has_perpendicular(shape)#4",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     47.7
+    ],
+    [
+     87.9,
+     47.7
+    ],
+    [
+     87.9,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.perpendicular_pairs",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "the pairs of sides that meet in a square corner"
+    },
+    {
+     "id": "s2",
+     "rule": "test.positive",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": true,
+     "reason": "4 such pairs"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

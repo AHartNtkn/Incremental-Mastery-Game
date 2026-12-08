@@ -3,7 +3,7 @@ import re
 
 from teacher import (Ref, ans, chart, multiply, quotient, divide, divides, compare, add_any, add_many, sub_any, column_sub,
                      round_to, factor_pairs, frac_compare, PLACE)
-from collected import (form, amount, items, add_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay, OPS)
+from collected import (none_kept, form, amount, items, add_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay, OPS)
 from collected_fracs import equal_test
 from collected_whole import digit_value, words
 from collected_whole2 import round_range
@@ -78,7 +78,7 @@ def _digit_ratio_among(t):
     want = multiply(t, m, t.g("r"), f"the {t.givens['g']}'s value", "the ratio")
     keep = [x for x, v in zip(items(t, "xs"), g_values(t, items(t, "xs")))
             if t.step("test.equal", [v, want], f"{v.value:,} against {want.value:,}").value]
-    return ans(t, keep or [Ref("place:none", "none")], "the numbers kept")
+    return ans(t, keep or none_kept(), "the numbers kept")
 
 
 @form("estimate_product_vs", "estimate_product_vs")
@@ -152,7 +152,7 @@ def _pairs_within(t):
                 gap = column_sub(t, hi, lo, "the larger", "the smaller", read="the distance")
             if compare(t, gap, t.g("d"), f"{gap.value:,} against {t.givens['d']:,}").value == "<":
                 out += [a, b]
-    return ans(t, out or [Ref("place:none", "none")], "the pairs")
+    return ans(t, out or none_kept(), "the pairs")
 
 
 @form("round_to_both", "round_to_both")
@@ -177,7 +177,7 @@ def _forms_match_among(t):
         b = catalog.from_words(t, p[1])
         if t.step("test.equal", [a, b], f"{a.value:,} against {b.value:,}").value:
             keep.append(p)
-    return ans(t, keep or [Ref("place:none", "none")], "the pairs naming the same number")
+    return ans(t, keep or none_kept(), "the pairs naming the same number")
 
 
 @form("collections_total", "collections_total", lambda g: {"xs": [[c, amount(s)] for c, s in g["xs"]]})
@@ -241,7 +241,7 @@ def _model_comparisons_correct(t):
             continue
         if t.step("test.same", [p["sign"], rel], f"the sign shown against {rel.value}").value:
             keep.append(p)
-    return ans(t, keep or [Ref("place:none", "none")], "the pairs that are right")
+    return ans(t, keep or none_kept(), "the pairs that are right")
 
 
 @form("estimate_quotient", "estimate_quotient")
@@ -273,7 +273,7 @@ def _patterns_same_rule_among(t):
                 break
         if good:
             keep.append(p)
-    return ans(t, keep or [Ref("place:none", "none")], "the patterns with the same rule")
+    return ans(t, keep or none_kept(), "the patterns with the same rule")
 
 
 @form("numbers_with_factor_count", "numbers_with_factor_count")
@@ -313,6 +313,7 @@ def _round_range_preimage(t):
     (alo, ahi), (blo, bhi) = round_range(t, t.g("a"), t.g("u")), round_range(t, t.g("b"), t.g("u"))
     gap = column_sub(t, blo, ahi, "the least that rounds to the larger", "the greatest that rounds to the smaller", read="the gap")
     rel = compare(t, gap, t.g("d"), f"the closest two are {gap.value:,} apart; at most {t.givens['d']:,}?")
-    if rel.value == ">":
-        return ans(t, [Ref("place:none", "none")], "no two are that close")
+    ok = t.step("test.at_most", [rel], f"{gap.value:,} against {t.givens['d']:,}: at most?")
+    if not ok.value:
+        return ans(t, [t.step("sel.none", [ok], "even the closest two are too far apart")], "no two are that close")
     return ans(t, [ahi, blo], "the closest pair")

@@ -1,0 +1,65 @@
+{
+ "id": "q475c18eb21",
+ "family": "equation_shows_times(eq,k)",
+ "givens": {
+  "eq": "80 × 10 = 800",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.as_product",
+     "inputs": [
+      "given:eq"
+     ],
+     "result": [
+      800,
+      80,
+      10
+     ],
+     "reason": "the equation as a product of two factors",
+     "aux": [
+      {
+       "op": "eq.as_product"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 800 10 times 10?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 800 10 times 80?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

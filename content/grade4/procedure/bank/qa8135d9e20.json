@@ -1,0 +1,79 @@
+{
+ "id": "qa8135d9e20",
+ "family": "shape_is(of,shape)#4",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  "of": "rhombus"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.equal_sides",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": true,
+     "reason": "do all the sides look the same length?",
+     "aux": [
+      {
+       "op": "geo.equal_sides"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "is it a rhombus?",
+     "aux": [
+      {
+       "op": "geo.is_rhombus"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

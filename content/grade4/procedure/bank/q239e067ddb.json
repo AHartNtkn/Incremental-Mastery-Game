@@ -1,0 +1,47 @@
+{
+ "id": "q239e067ddb",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 6400,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:2"
+     ],
+     "result": 64,
+     "reason": "6,400 is 64 hundreds",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      6400,
+      100
+     ],
+     "out": [
+      64
+     ]
+    }
+   ]
+  }
+ ]
+}

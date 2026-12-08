@@ -1,0 +1,80 @@
+{
+ "id": "q9d196ab4c6",
+ "family": "sides_parallel(pair,shape)",
+ "givens": {
+  "sides": [
+   [
+    [
+     108.0,
+     72.3
+    ],
+    [
+     80.8,
+     0.0
+    ]
+   ],
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     72.3
+    ]
+   ]
+  ],
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     72.3
+    ],
+    [
+     108.0,
+     72.3
+    ],
+    [
+     80.8,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "right": [
+    0,
+    3
+   ]
+  },
+  "pair": [
+   1,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.are_parallel",
+     "inputs": [
+      "given:sides#0",
+      "given:sides#1"
+     ],
+     "result": false,
+     "reason": "do the two sides look parallel?",
+     "aux": [
+      {
+       "op": "geo.are_parallel"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

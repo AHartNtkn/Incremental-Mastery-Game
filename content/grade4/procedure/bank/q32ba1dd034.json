@@ -1,0 +1,110 @@
+{
+ "id": "q32ba1dd034",
+ "family": "nl_locate(line,x)#5",
+ "givens": {
+  "x": [
+   6,
+   10
+  ],
+  "line": [
+   11,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 cut into 10 equal parts: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.one",
+     "inputs": [
+      "given:x#0",
+      "step:s2#0"
+     ],
+     "result": 6,
+     "reason": "6 ÷ 1 is 6",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s2#0"
+     ],
+     "values": [
+      6,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

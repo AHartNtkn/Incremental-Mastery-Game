@@ -1,0 +1,178 @@
+{
+ "id": "qe03a00dd24",
+ "family": "comparison_missing_numerator(d,sign,x)",
+ "givens": {
+  "x": [
+   4,
+   6
+  ],
+  "sign": ">",
+  "d": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.next",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 1,
+     "reason": "the next whole number: 1",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "the next whole number: 2",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": "=",
+     "reason": "2 reaches 2: 2/3 is no longer less",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0",
+      "step:s3"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "the numerators below 2",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:d"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "id": "qa32f944958",
+ "family": "multiples_around(n,u)",
+ "givens": {
+  "n": 215300,
+  "u": 100000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "given:u"
+     ],
+     "result": [
+      2,
+      15300
+     ],
+     "reason": "215,300 is 2 groups of 100,000 and 15,300 more",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:u"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the unit, 100,000, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:u"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#5"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#5",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:5"
+     ],
+     "result": 200000,
+     "reason": "1 hundred-thousand × 2 = 2 hundred-thousands, which is 200,000",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 3,
+     "reason": "one more 100,000: 3",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5",
+      "step:s2#5"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:u"
+        ],
+        "out": "step:s7",
+        "span": 2
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#5",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6",
+      "place:5"
+     ],
+     "result": 300000,
+     "reason": "1 hundred-thousand × 3 = 3 hundred-thousands, which is 300,000",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      200000,
+      300000
+     ],
+     "reason": "the multiples just below and just above",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      215300,
+      100000
+     ],
+     "out": [
+      2,
+      15300
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:u"
+     ],
+     "values": [
+      2,
+      100000
+     ],
+     "out": [
+      200000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "given:u",
+      "step:s1#0"
+     ],
+     "values": [
+      100000,
+      2
+     ],
+     "out": [
+      200000
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s2#5",
+      "step:s1#0"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:u"
+     ],
+     "values": [
+      3,
+      100000
+     ],
+     "out": [
+      300000
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "given:u",
+      "step:s5"
+     ],
+     "values": [
+      100000,
+      3
+     ],
+     "out": [
+      300000
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s2#5",
+      "step:s5"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

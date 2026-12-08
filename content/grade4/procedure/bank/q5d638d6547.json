@@ -1,0 +1,291 @@
+{
+ "id": "q5d638d6547",
+ "family": "angle_whole_from_parts(parts)",
+ "givens": {
+  "parts": [
+   87,
+   38,
+   17
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#0"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "write one of the parts, 87, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#1"
+     ],
+     "result": [
+      8,
+      3
+     ],
+     "reason": "write one of the parts, 38, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#2"
+     ],
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write one of the parts, 17, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 15,
+     "reason": "add the ones digits: 7 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s4",
+      "step:s3#0"
+     ],
+     "result": 22,
+     "reason": "and the next ones digit: 15 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "22 is 10 or more: keep the 2 in the ones and carry 2 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 11,
+     "reason": "add the tens digits: 8 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 12,
+     "reason": "and the next tens digit: 11 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s6#1"
+     ],
+     "result": 14,
+     "reason": "and the 2 carried into the tens: 12 + 2",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "14 is 10 or more: keep the 4 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s10#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s10#0",
+      "step:s6#0"
+     ],
+     "result": 142,
+     "reason": "read the sum off the chart: 142",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:parts#0",
+      "given:parts#1",
+      "given:parts#2"
+     ],
+     "values": [
+      87,
+      38,
+      17
+     ],
+     "out": [
+      142
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:parts#0",
+      "given:parts#1",
+      "given:parts#2"
+     ],
+     "values": [
+      87,
+      38,
+      17
+     ],
+     "out": [
+      142
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

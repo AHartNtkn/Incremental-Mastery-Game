@@ -1,0 +1,119 @@
+{
+ "id": "q6c1c28c3cf",
+ "family": "side_pair_describe(shape)",
+ "givens": {
+  "shape": {
+   "points": {
+    "A": [
+     32,
+     67
+    ],
+    "D": [
+     112,
+     67
+    ],
+    "C": [
+     80,
+     0
+    ],
+    "B": [
+     0,
+     0
+    ]
+   },
+   "polygon_names": "ABCD"
+  },
+  "sides": [
+   [
+    [
+     32,
+     67
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     0
+    ]
+   ],
+   [
+    [
+     80,
+     0
+    ],
+    [
+     112,
+     67
+    ]
+   ],
+   [
+    [
+     112,
+     67
+    ],
+    [
+     32,
+     67
+    ]
+   ]
+  ],
+  "names": [
+   "AB",
+   "BC",
+   "CD",
+   "DA"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.relation",
+     "inputs": [
+      "given:sides#0",
+      "given:sides#2"
+     ],
+     "result": "parallel",
+     "reason": "how two opposite sides sit",
+     "aux": [
+      {
+       "op": "geo.relation"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "given:names#0",
+      "given:names#2",
+      "step:s1"
+     ],
+     "result": [
+      "AB",
+      "CD",
+      "parallel"
+     ],
+     "reason": "a pair of sides and how they sit",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

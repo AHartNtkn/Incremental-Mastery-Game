@@ -1,0 +1,111 @@
+{
+ "id": "qd249924528",
+ "family": "nl_locate(line,x)#5",
+ "givens": {
+  "x": [
+   1,
+   6
+  ],
+  "line": [
+   7,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 6,
+     "reason": "6 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 cut into 6 equal parts: each is 1/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s3",
+     "rule": "div.one",
+     "inputs": [
+      "given:x#0",
+      "step:s2#0"
+     ],
+     "result": 1,
+     "reason": "1 ÷ 1 is 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s2#0"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

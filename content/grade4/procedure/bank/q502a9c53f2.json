@@ -1,0 +1,392 @@
+{
+ "id": "q502a9c53f2",
+ "family": "shapes_with_attributes(of,shapes)#1",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       41,
+       72
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       90,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       73,
+       29
+      ],
+      [
+       192,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       25,
+       49
+      ],
+      [
+       50,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       44
+      ],
+      [
+       86,
+       44
+      ],
+      [
+       42,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       0,
+       95
+      ],
+      [
+       24,
+       13
+      ],
+      [
+       108,
+       0
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "obtuse_angles",
+    [
+     ">=",
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#0#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s4",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 obtuse angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s6",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s7",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#1#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "1 obtuse corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s8",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "1 obtuse angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s11",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s12",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#2#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s13",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 obtuse angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s15",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s16",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#3#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s17",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 obtuse angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s19",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s20",
+     "rule": "ang.is_obtuse",
+     "inputs": [
+      "given:shapes#4#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it obtuse?"
+    },
+    {
+     "id": "s21",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "1 obtuse corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s21",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "1 obtuse angles: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#1#0",
+      "given:shapes#4#0"
+     ],
+     "result": [
+      "B",
+      "E"
+     ],
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "id": "q127b6bbf64",
+ "family": "repeat_positions(item,k,unit)",
+ "givens": {
+  "unit": [
+   "triangle",
+   "circle",
+   "square"
+  ],
+  "item": "square",
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 3,
+     "reason": "the unit has 3 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "seq.places_of",
+     "inputs": [
+      "given:unit",
+      "given:item"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "where square is in the unit",
+     "aux": [
+      {
+       "op": "seq.places_of"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "add a place and one repeat: 3 + 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s1"
+     ],
+     "result": 9,
+     "reason": "add a place and one repeat: 6 + 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "add a place and one repeat: 9 + 3",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": 15,
+     "reason": "add a place and one repeat: 12 + 3",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2#0",
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      3,
+      6,
+      9,
+      12,
+      15
+     ],
+     "reason": "the places",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s1"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s1"
+     ],
+     "values": [
+      9,
+      3
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s1"
+     ],
+     "values": [
+      12,
+      3
+     ],
+     "out": [
+      15
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

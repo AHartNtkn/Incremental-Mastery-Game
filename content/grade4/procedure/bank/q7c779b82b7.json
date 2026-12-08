@@ -1,0 +1,57 @@
+{
+ "id": "q7c779b82b7",
+ "family": "frac_model_read(model)",
+ "givens": {
+  "model": {
+   "wholes": 1,
+   "parts": 8,
+   "shaded": 6
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

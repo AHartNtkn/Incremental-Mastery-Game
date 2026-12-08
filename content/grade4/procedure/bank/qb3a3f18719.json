@@ -1,0 +1,49 @@
+{
+ "id": "qb3a3f18719",
+ "family": "rect_side_from_area(area,side)",
+ "givens": {
+  "area": 24,
+  "side": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:area",
+      "given:side"
+     ],
+     "result": 4,
+     "reason": "24 ÷ 6: 6 × 4 = 24",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:area",
+      "given:side"
+     ],
+     "values": [
+      24,
+      6
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

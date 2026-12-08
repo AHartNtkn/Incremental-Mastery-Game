@@ -1,0 +1,158 @@
+{
+ "id": "qbc02710ff9",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 5,
+  "unit": "min",
+  "to": "s"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 60,
+     "reason": "1 min is 60 s",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the smaller units in one, 60, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:q"
+     ],
+     "result": 30,
+     "reason": "the tens digit of the smaller units in one times the ones digit of the number of larger units: 6 × 5 = 30",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "given:q"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 300,
+     "reason": "6 tens × 5 = 30 tens, which is 300",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      60
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "given:q"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#1",
+      "given:q"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      30
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

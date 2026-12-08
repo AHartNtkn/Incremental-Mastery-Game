@@ -1,0 +1,122 @@
+{
+ "id": "q723f1bfdeb",
+ "family": "pattern_term(n,start,step)",
+ "givens": {
+  "start": 1,
+  "step": 1,
+  "n": 32
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:n"
+     ],
+     "result": 31,
+     "reason": "the 32th term is 31 steps past the first",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:step"
+     ],
+     "result": 31,
+     "reason": "31 × 1 is 31",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:step"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s2",
+      "given:start"
+     ],
+     "result": 32,
+     "reason": "add what the steps add and the first term: 31 + 1",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:start",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:step"
+     ],
+     "values": [
+      31,
+      1
+     ],
+     "out": [
+      31
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:start",
+      "step:s2"
+     ],
+     "values": [
+      1,
+      31
+     ],
+     "out": [
+      32
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

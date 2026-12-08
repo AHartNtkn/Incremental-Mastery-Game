@@ -1,0 +1,157 @@
+{
+ "id": "qe9158045c9",
+ "family": "packages_needed(k,n)#1",
+ "givens": {
+  "k": 8,
+  "n": 72
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "given:k"
+     ],
+     "result": 9,
+     "reason": "how many 8s fit in 72? 9",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": 72,
+     "reason": "9 groups of 8 use up 72",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.self",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 72 − 72: nothing is left",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s4",
+     "rule": "rem.groups_to_hold",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 9,
+     "reason": "9 full packages",
+     "aux": [
+      {
+       "op": "rem.groups_to_hold"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      72,
+      8
+     ],
+     "out": [
+      9,
+      0
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "fact_or_one",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "given:k"
+     ],
+     "values": [
+      9,
+      8
+     ],
+     "out": [
+      72
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      72,
+      72
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

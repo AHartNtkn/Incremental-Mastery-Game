@@ -1,0 +1,89 @@
+{
+ "id": "q21a2fa2e9c",
+ "family": "lines_relation(figure,lines)#1",
+ "givens": {
+  "figure": {
+   "points": {
+    "A": [
+     0,
+     81
+    ],
+    "G": [
+     73,
+     81
+    ],
+    "F": [
+     73,
+     106
+    ],
+    "E": [
+     133,
+     53
+    ],
+    "D": [
+     73,
+     0
+    ],
+    "C": [
+     73,
+     25
+    ],
+    "B": [
+     0,
+     25
+    ]
+   },
+   "polygon_names": "AGFEDCB"
+  },
+  "lines": [
+   [
+    [
+     73,
+     106
+    ],
+    [
+     73,
+     81
+    ]
+   ],
+   [
+    [
+     133,
+     53
+    ],
+    [
+     73,
+     106
+    ]
+   ]
+  ],
+  "names": [
+   "FG",
+   "EF"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.relation",
+     "inputs": [
+      "given:lines#0",
+      "given:lines#1"
+     ],
+     "result": "neither",
+     "reason": "how the two sit: parallel, perpendicular or neither",
+     "aux": [
+      {
+       "op": "geo.relation"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

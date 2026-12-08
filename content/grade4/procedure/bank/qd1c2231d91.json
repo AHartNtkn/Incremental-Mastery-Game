@@ -1,0 +1,49 @@
+{
+ "id": "qd1c2231d91",
+ "family": "missing_factor(b,p)",
+ "givens": {
+  "b": 8,
+  "p": 32
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:p",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "32 ÷ 8: 8 × 4 = 32",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p",
+      "given:b"
+     ],
+     "values": [
+      32,
+      8
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

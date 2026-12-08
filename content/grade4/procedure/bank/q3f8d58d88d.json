@@ -1,0 +1,76 @@
+{
+ "id": "q3f8d58d88d",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 5,
+  "unit": "m",
+  "to": "cm"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 100,
+     "reason": "1 m is 100 cm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": 500,
+     "reason": "5 × 100: each digit moves 2 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      100
+     ],
+     "out": [
+      500
+     ]
+    }
+   ]
+  }
+ ]
+}

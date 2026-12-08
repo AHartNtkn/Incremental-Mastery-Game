@@ -1,0 +1,120 @@
+{
+ "id": "q396179fe3e",
+ "family": "shape_is(of,shape)#3",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     21.5,
+     61.9
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     68.5,
+     45.6
+    ]
+   ]
+  },
+  "of": "right_triangle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shape",
+      "place:0"
+     ],
+     "result": true,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shape",
+      "place:1"
+     ],
+     "result": false,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ang.is_right",
+     "inputs": [
+      "given:shape",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "1 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.is_right_triangle",
+     "inputs": [
+      "step:s1",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "is it a right triangle?",
+     "aux": [
+      {
+       "op": "geo.is_right_triangle"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

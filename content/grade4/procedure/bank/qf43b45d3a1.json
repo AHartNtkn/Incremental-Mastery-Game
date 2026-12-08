@@ -1,0 +1,57 @@
+{
+ "id": "qf43b45d3a1",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 10000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      10,
+      0
+     ],
+     "reason": "10,000 is 10 thousand and 0"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "ten"
+     ],
+     "reason": "10 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "ten",
+      "thousand"
+     ],
+     "reason": "the thousands' name, then “thousand”; nothing is left over"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

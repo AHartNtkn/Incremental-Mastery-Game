@@ -6,18 +6,26 @@ import catalog
 from teacher import (Ref, ans, chart, multiply, quotient, divide, divides, compare, compare_big, factor_pairs, add_any,
                      add_many, sub_any, round_to, missing_part_of, P, PLACE)
 from collected import form, amount, nums, items, add_amounts, sub_amounts, compare_amounts, fsay, parse_expr
-from collected_measure import parse_q, value_in, units_in, smallest, is_qty
+from collected_measure import parse_q, value_in, units_in, smallest, is_qty, unit_ref, common_unit
 
 
 def comparison(t, rule, a, b, why):
     return t.step(rule, [a, b], why)
 
 
+def unit_for(t, *keys):
+    """The unit to work in: the one the problem names, else the smallest the amounts are written in (None when
+    they have none)."""
+    if t.givens.get("unit"):
+        return t.g("unit")
+    return common_unit(t, keys) if any(units_in(t.givens[k]) for k in keys) else None
+
+
 def plain(t, key, unit=None):
     """A given amount, worked into `unit` where it carries one."""
     v = t.givens[key]
     if is_qty(v) or (isinstance(v, list) and v and v[0] in ("+", "−", "×", "÷")):
-        return value_in(t, t.g(key), unit or units_in(v)[0])
+        return value_in(t, t.g(key), unit or unit_ref(t, units_in(v)[0]))
     return t.g(key)
 
 
@@ -28,7 +36,7 @@ def q_prep(*keys):
 # ---------------------------------------------------------------- multiplicative comparison
 @form("times_as_many", "times_larger", lambda g: {**q_prep("a")(g), "k": g["k"] if isinstance(g["k"], int) else str(g["k"])})
 def _times_as_many(t):
-    a, k = plain(t, "a", t.givens.get("unit")), t.g("k")
+    a, k = plain(t, "a", unit_for(t, "a")), t.g("k")
     if isinstance(k.value, str):
         from collected_measure import as_amount
         from collected import times_amount
@@ -43,8 +51,7 @@ def _times_as_many(t):
 
 @form("times_as_many_find_small", "times_smaller", q_prep("b"))
 def _times_as_many_find_small(t):
-    us = units_in(t.givens["b"])
-    b, k = plain(t, "b", t.givens.get("unit") or (smallest(us) if us else None)), t.g("k")
+    b, k = plain(t, "b", unit_for(t, "b")), t.g("k")
     comparison(t, "mcmp.find_smaller", b, k, f"{fsay(b)} is {k.value} times as many as the unknown: divide")
     if b.value % k.value:
         q, r = divide(t, b, k)
@@ -62,8 +69,7 @@ def _times_as_many_find_small_array(t):
 
 @form("times_as_many_find_k", "times_k", q_prep("a", "b"))
 def _times_as_many_find_k(t):
-    us = units_in(t.givens["a"]) + units_in(t.givens["b"])
-    u = smallest(us) if us else None
+    u = unit_for(t, "a", "b")
     a, b = plain(t, "a", u), plain(t, "b", u)
     comparison(t, "mcmp.find_times", b, a, f"how many times as many {fsay(b)} is as {fsay(a)}: divide")
     if t.givens.get("about"):
@@ -170,7 +176,9 @@ def _number_words(t):
         return ans(t, [t.step("name.write", [n], f"{n.value} in words")])
     r = t.step("pv.wholes_and_rest", [n, Ref("place:1000", 1000)], f"{n.value:,} is {n.value // 1000} thousand and {n.value % 1000}")
     th = t.step("name.write", [r[0]], f"{n.value // 1000} in words, then “thousand”")
-    rest = t.step("name.write", [r[1]], f"{n.value % 1000} in words") if r.value[1] else Ref("place:none", [])
+    if not r.value[1]:
+        return ans(t, [t.step("name.join", [th], "the thousands' name, then “thousand”; nothing is left over")])
+    rest = t.step("name.write", [r[1]], f"{n.value % 1000} in words")
     return ans(t, [t.step("name.join", [th, rest], "the thousands' name, “thousand”, then the rest")])
 
 
@@ -229,11 +237,12 @@ def _factor_of(t):
 @form("which_divide", "which_divide", nums(n=1))
 def _which_divide(t):
     n = t.g("n")
-    out = []
+    out, tests = [], []
     for s in items(t, "sizes"):
-        if divides(t, n, s).value:
+        tests.append(divides(t, n, s))
+        if tests[-1].value:
             out += [s, quotient(t, n, s)]
-    return ans(t, out or [Ref("place:none", "none")], "each size that divides, and how many")
+    return ans(t, out or [t.step("sel.none", tests, "no size divides it")], "each size that divides, and how many")
 
 
 @form("multiples_upto", "multiples_upto")
@@ -289,7 +298,7 @@ def _take_away(t):
 def _take_away_many(t):
     u = t.givens.get("unit")
     us = units_in(t.givens["x"]) + [w for y in t.givens["ys"] for w in units_in(y)]
-    u = u or (smallest(us) if us else None)
+    u = t.g("unit") if u else (unit_ref(t, smallest(us)) if us else None)
     x = value_in(t, t.g("x"), u) if u else t.g("x")
     ys = [value_in(t, t.g("ys")[i], u) if u else t.g("ys")[i] for i in range(len(t.givens["ys"]))]
     if all(isinstance(v.value, int) for v in [x, *ys]):
@@ -338,9 +347,9 @@ def _pattern_contains(t):
     v, a, s = t.g("v"), t.g("start"), t.g("step")
     r = compare(t, v, a, "is it past the first term?")
     if r.value == "<":
-        return ans(t, [Ref("place:False", False)], "it is below the first term")
+        return ans(t, [t.step("test.at_least", [r], "is it at least the first term? no: the terms only grow")])
     if r.value == "=":
-        return ans(t, [Ref("place:True", True), Ref("place:1", 1)], "it is the first term")
+        return ans(t, [t.step("test.rel_equal", [r], "it is the first term"), Ref("place:1", 1)], "it is the first term")
     past = sub_any(t, v, a, "the value", "the first term")
     ok = divides(t, past, s, "how far past the first term")
     if not ok.value:

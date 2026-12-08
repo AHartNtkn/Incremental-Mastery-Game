@@ -1,0 +1,63 @@
+{
+ "id": "qdfb32f0ab0",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 14800,
+  "g": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      0,
+      8,
+      4,
+      1
+     ],
+     "reason": "write the number, 14,800, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 3,
+     "reason": "find the 4 in the number: it is in the thousands",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "step:s2"
+     ],
+     "result": 4000,
+     "reason": "a 4 in the thousands is worth 4,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

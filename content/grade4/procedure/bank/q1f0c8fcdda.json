@@ -1,0 +1,487 @@
+{
+ "id": "q1f0c8fcdda",
+ "family": "area_model_read(parts,side)",
+ "givens": {
+  "side": 3,
+  "parts": [
+   100,
+   30,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:parts#0",
+      "given:parts#1",
+      "given:parts#2"
+     ],
+     "result": 135,
+     "reason": "no two of them share a place: write each digit in its place, 135",
+     "aux": [
+      {
+       "op": "pv.combine"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:side",
+      "given:parts#0"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#1"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the other's, 30, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#1"
+        ],
+        "out": "step:s5",
+        "span": 3
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "given:side"
+     ],
+     "result": 9,
+     "reason": "the tens digit of the other's times the ones digit of one side's part: 3 × 3 = 9",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "given:side"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4",
+      "place:1"
+     ],
+     "result": 90,
+     "reason": "3 tens × 3 = 9 tens, which is 90",
+     "in": [
+      1,
+      2
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:side",
+      "given:parts#2"
+     ],
+     "result": 15,
+     "reason": "multiply one side's part by the other's: 3 × 5",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      0,
+      3
+     ],
+     "reason": "write one of the parts' areas, 300, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write one of the parts' areas, 90, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one of the parts' areas, 15, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s9#0",
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 5,
+     "reason": "5 and only 0s in the ones: bring the 5 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#2",
+      "step:s12#1"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the hundreds: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s12#0",
+      "step:s10"
+     ],
+     "result": 405,
+     "reason": "read the sum off the chart: 405",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "given:side",
+      "step:s1",
+      "step:s15"
+     ],
+     "result": [
+      3,
+      135,
+      405
+     ],
+     "reason": "the product it shows, and its value",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#0"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#1"
+     ],
+     "values": [
+      3,
+      30
+     ],
+     "out": [
+      90
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "given:parts#1",
+      "given:side"
+     ],
+     "values": [
+      30,
+      3
+     ],
+     "out": [
+      90
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s3#1",
+      "given:side"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      9
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#2"
+     ],
+     "values": [
+      3,
+      5
+     ],
+     "out": [
+      15
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      300,
+      90,
+      15
+     ],
+     "out": [
+      405
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s2",
+      "step:s5",
+      "step:s6"
+     ],
+     "values": [
+      300,
+      90,
+      15
+     ],
+     "out": [
+      405
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

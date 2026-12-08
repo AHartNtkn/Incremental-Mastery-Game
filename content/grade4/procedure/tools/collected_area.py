@@ -2,9 +2,9 @@
 and shapes whose unlabelled sides follow from stated facts (a line of symmetry, parallel sides, congruent parts)."""
 import catalog
 from teacher import Ref, ans, multiply, quotient, divide, add_any, add_many, sub_any, combine, compare, P
-from collected import (form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, write_amount, fsay,
+from collected import (none_kept, form, says, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, write_amount, fsay,
                        parse_expr, evaluate, Amt)
-from collected_measure import parse_q, value_in
+from collected_measure import parse_q, value_in, unit_ref
 
 PERIM = catalog.PERIM
 
@@ -44,10 +44,9 @@ def half_of(t, x, what):
 # ---------------------------------------------------------------- rectangles and squares
 @form("rect_area_lw", "rect_area_lw", lambda g: {k: parse_q(v) if isinstance(v, str) else v for k, v in g.items()})
 def _rect_area_lw(t):
-    from collected_measure import units_in, smallest
-    us = units_in(t.givens["l"]) + units_in(t.givens["w"])
-    if us:
-        u = smallest(us)
+    from collected_measure import units_in, common_unit
+    if units_in(t.givens["l"]) + units_in(t.givens["w"]):
+        u = common_unit(t, ("l", "w"))
         return ans(t, [multiply(t, value_in(t, t.g("l"), u), value_in(t, t.g("w"), u), "the length", "the width")])
     return ans(t, [multiply(t, t.g("l"), t.g("w"), "the length", "the width")])
 
@@ -80,10 +79,10 @@ def _rect_side_from_area(t):
     return ans(t, [quotient(t, A, t.g("side"), "the area")])
 
 
-@form("square_side_from_perimeter", "square_side_from_perimeter")
+@form("square_side_from_perimeter", "square_side_from_perimeter", says(shape="square"))
 def _square_side_from_perimeter(t):
     P_ = t.g("P" if "P" in t.givens else "p")
-    four = t.step("geo.side_count", [Ref("place:square", "square")], "a square has 4 equal sides")
+    four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
     if P_.value % 4:
         q, r = divide(t, P_, four, "the perimeter")
         return ans(t, [write_amount(t, q, r, four)])
@@ -155,7 +154,7 @@ def _rects_same_area_other_perimeter_among(t):
             p = perimeter(t, x[1][0], x[1][1], f"rectangle {x.value[0]}")
             if not t.step("test.equal", [p, P0], f"perimeter {p.value}").value:
                 keep.append(x[0])
-    return ans(t, keep or [Ref("place:none", "none")], "the rectangles with that area and another perimeter")
+    return ans(t, keep or none_kept(), "the rectangles with that area and another perimeter")
 
 
 @form("rect_from_product", "rect_from_product")
@@ -181,12 +180,12 @@ def sides_in(t, unit):
 
 @form("polygon_perimeter", "polygon_perimeter_units", lambda g: {"sides": [parse_q(x) for x in g["sides"]], "unit": g["unit"]})
 def _polygon_perimeter(t):
-    return ans(t, [add_amounts(t, sides_in(t, t.givens["unit"]))])
+    return ans(t, [add_amounts(t, sides_in(t, t.g("unit")))])
 
 
 @form("rectilinear_area", "rectilinear_area", lambda g: {"sides": [parse_q(x) for x in g["sides"]], "unit": g["unit"]})
 def _rectilinear_area(t):
-    s = sides_in(t, t.givens["unit"].rstrip("²"))
+    s = sides_in(t, unit_ref(t, t.givens["unit"].rstrip("²")))
     # cut along the inner corner into two rectangles: the first side by the second, the fifth by the fourth
     a = multiply(t, s[0], s[1], "the first rectangle's length", "its width")
     b = multiply(t, s[4], s[3], "the second rectangle's length", "its width")
@@ -244,13 +243,15 @@ def _area_from_attributes(t):
     lab = t.givens["figure"]["side_labels"]
     have = [i for i, v in enumerate(lab) if v is not None]
     n = len(lab)
+    tests = []
     for a in range(len(have)):
         for b in range(a + 1, len(have)):
             adj = t.step("geo.adjacent", [Ref(f"place:{have[a]}", have[a]), Ref(f"place:{have[b]}", have[b]), Ref(f"place:{n}", n)], f"do sides {have[a] + 1} and {have[b] + 1} meet at a corner?")
+            tests.append(adj)
             if adj.value:
                 L = t.g("figure")["side_labels"]
                 return ans(t, [multiply(t, L[have[a]], L[have[b]], "the length", "the width")])
-    return ans(t, [Ref("place:cannot", "cannot be found")], "the labelled sides are opposite: the other side's length is not known")
+    return ans(t, [t.step("ans.cannot", tests, "no two labelled sides meet at a corner: the length and the width are not both known")])
 
 
 @form("symmetric_outline_enough", "symmetric_outline_enough", lambda g: {"half": sides_prep(g["half"]), "unit": g["unit"], "have": parse_q(g["have"])})
@@ -260,7 +261,7 @@ def _symmetric_outline_enough(t):
     half = add_amounts(t, [L[i] for i in range(len(h.value["side_labels"])) if h.value["side_labels"][i] is not None])
     whole = add_amounts(t, [half, half])
     r = compare_amounts(t, t.g("have")[1], whole)
-    return ans(t, [t.step("test.rel_matches", [r, Ref("place:at_least", "at_least")], f"{fsay(t.g('have')[1])} against {fsay(whole)} needed")])
+    return ans(t, [t.step("test.at_least", [r], f"{fsay(t.g('have')[1])} against {fsay(whole)} needed")])
 
 
 @form("perimeter_expr_match", "perimeter_expr_match", lambda g: {"shapes": [[k, sides_prep(v)] for k, v in g["shapes"].items()], "exprs": g["exprs"]})
@@ -269,7 +270,7 @@ def _perimeter_expr_match(t):
     shapes = items(t, "shapes")
     lens = {}
     for s in shapes:
-        got, _ = side_lengths(t, s[1])
+        got, _, _ = side_lengths(t, s[1])
         lens[s.value[0]] = got
     for e in items(t, "exprs"):
         for s in shapes:
@@ -314,25 +315,29 @@ def is_kind_poly(t, sh, k):
 
 def side_lengths(t, sh):
     """Each side's length: its label, or a labelled side's that a stated fact makes equal to it. Returns the
-    lengths (None where nothing settles one) and the facts' pairs."""
+    lengths (None where nothing settles one), the facts' pairs, and the steps and givens that state them."""
     f = sh.value
-    pairs = []
+    pairs, srcs = [], []
+
+    def found(r):
+        srcs.append(r)
+        return r.value
     for i in range(len(f.get("lines", []))):
-        pairs += t.step("geo.mirror_sides", [sh, sh["lines"][i]], "fold on the line of symmetry: the sides that land on each other are equal").value
+        pairs += found(t.step("geo.mirror_sides", [sh, sh["lines"][i]], "fold on the line of symmetry: the sides that land on each other are equal"))
     if f.get("symmetry_lines") and not f.get("lines"):
         L = t.step("geo.stated_symmetry", [sh, sh["symmetry_lines"]], f"where its {f['symmetry_lines']} line{'s' if f['symmetry_lines'] > 1 else ''} of symmetry lie")
         for i in range(len(L.value)):
-            pairs += t.step("geo.mirror_sides", [sh, L[i]], "the sides that land on each other are equal").value
+            pairs += found(t.step("geo.mirror_sides", [sh, L[i]], "the sides that land on each other are equal"))
     if f.get("parallel_pairs") == 2 and len(f.get("polygon", [])) == 4:
-        pairs += t.step("geo.opposite_equal", [sh], "two pairs of parallel sides: opposite sides are equal").value
-    for e in f.get("equal", []):
-        pairs.append(e)
+        pairs += found(t.step("geo.opposite_equal", [sh], "two pairs of parallel sides: opposite sides are equal"))
+    if f.get("equal"):
+        pairs += found(sh["equal"])
     if "congruent" in f:
-        pairs += t.step("geo.congruent_sides", [sh], "the congruent shapes' matching sides are equal").value
+        pairs += found(t.step("geo.congruent_sides", [sh], "the congruent shapes' matching sides are equal"))
     for k, poly in enumerate(f.get("polygons", [])):
         # a piece that is a rectangle (four square corners) has its opposite sides equal
         if len(poly) == 4 and is_kind_poly(t, sh, k):
-            pairs += t.step("geo.opposite_equal", [sh, Ref(f"place:{k}", k)], f"piece {k + 1} is a rectangle: its opposite sides are equal").value
+            pairs += found(t.step("geo.opposite_equal", [sh, Ref(f"place:{k}", k)], f"piece {k + 1} is a rectangle: its opposite sides are equal"))
     n = len(f["side_labels"])
     got = [sh["side_labels"][i] if f["side_labels"][i] not in (None, "?") else None for i in range(n)]
     changed = True
@@ -343,23 +348,25 @@ def side_lengths(t, sh):
                 if got[a] is not None and got[b] is None:
                     got[b] = t.step("copy", [got[a]], f"side {b + 1} equals side {a + 1}: {fsay(got[a])}")
                     changed = True
-    return got, pairs
+    return got, pairs, srcs
 
 
 @form("perimeter_from_attributes", "perimeter_from_attributes", lambda g: {"shape": sides_prep(g["shape"]), **({"unit": g["unit"]} if "unit" in g else {})})
 def _perimeter_from_attributes(t):
     sh = t.g("shape")
-    got, _ = side_lengths(t, sh)
+    got, _, srcs = side_lengths(t, sh)
     use = t.step("geo.outline", [sh], "the sides on the outside").value if "polygons" in sh.value else range(len(got))
-    if any(got[i] is None for i in use):
-        return ans(t, [Ref("place:cannot", "cannot be found")], "a side's length is not known")
+    gap = next((i for i in use if got[i] is None), None)
+    if gap is not None:
+        return ans(t, [t.step("geo.length_unknown", [sh["side_labels"], Ref(f"place:{gap}", gap), *srcs],
+                              f"side {gap + 1} has no length, and no side it equals has one: the perimeter cannot be found")])
     return ans(t, [add_amounts(t, [got[i] for i in use])])
 
 
 @form("side_from_perimeter_attributes", "side_from_perimeter_attributes", lambda g: {"P": g["P"], "shape": sides_prep(g["shape"])})
 def _side_from_perimeter_attributes(t):
     sh = t.g("shape")
-    got, pairs = side_lengths(t, sh)
+    got, pairs, _ = side_lengths(t, sh)
     unknown = [i for i, x in enumerate(got) if x is None]
     known = [x for x in got if x is not None]
     rest = sub_amounts(t, t.g("P"), add_amounts(t, known)) if known else t.g("P")

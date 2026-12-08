@@ -1,0 +1,49 @@
+{
+ "id": "q72661e97b8",
+ "family": "missing_factor(a,p)",
+ "givens": {
+  "a": 8,
+  "p": 16
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:p",
+      "given:a"
+     ],
+     "result": 2,
+     "reason": "16 ÷ 8: 8 × 2 = 16",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p",
+      "given:a"
+     ],
+     "values": [
+      16,
+      8
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

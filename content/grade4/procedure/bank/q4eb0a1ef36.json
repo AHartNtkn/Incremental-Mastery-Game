@@ -1,0 +1,1667 @@
+{
+ "id": "q4eb0a1ef36",
+ "family": "data_range(data)#2",
+ "givens": {
+  "data": [
+   6285,
+   9312,
+   9587,
+   7403,
+   8169
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s57",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:data#1"
+     ],
+     "result": [
+      2,
+      1,
+      3,
+      9
+     ],
+     "reason": "write one number, 9,312, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:data#0"
+     ],
+     "result": [
+      5,
+      8,
+      2,
+      6
+     ],
+     "reason": "write the other number, 6,285, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s3#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 9 and 6",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:data#2"
+     ],
+     "result": [
+      7,
+      8,
+      5,
+      9
+     ],
+     "reason": "write one number, 9,587, in the place-value chart, one digit per place",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#3",
+      "step:s3#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 9 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "given:data#3"
+     ],
+     "result": [
+      3,
+      0,
+      4,
+      7
+     ],
+     "reason": "write one number, 7,403, in the place-value chart, one digit per place",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s15#3",
+      "step:s3#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 7 and 6",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "given:data#4"
+     ],
+     "result": [
+      9,
+      6,
+      1,
+      8
+     ],
+     "reason": "write one number, 8,169, in the place-value chart, one digit per place",
+     "after": [
+      "step:s20"
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 4,
+     "reason": "count the places of one number: 4",
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#3",
+      "step:s3#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 8 and 6",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:data#0",
+      "step:s7",
+      "step:s13",
+      "step:s19",
+      "step:s25"
+     ],
+     "result": 6285,
+     "reason": "the one kept after every comparison, 6285, is the least",
+     "after": [
+      "step:s26"
+     ],
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:data#1",
+         "given:data#0"
+        ],
+        "out": "step:s30",
+        "span": 4
+       }
+      },
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s3#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 9 and 6",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10",
+      "step:s2"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "after": [
+      "step:s31"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:data#2",
+         "given:data#1"
+        ],
+        "out": "step:s36",
+        "span": 6
+       }
+      },
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#3",
+      "step:s1#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 9 and 9",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#2",
+      "step:s1#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 5 and 3",
+     "after": [
+      "step:s35"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "after": [
+      "step:s37"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:data#3",
+         "given:data#2"
+        ],
+        "out": "step:s40",
+        "span": 4
+       }
+      },
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s15#3",
+      "step:s9#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 7 and 9",
+     "after": [
+      "step:s39"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "after": [
+      "step:s41"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:data#4",
+         "given:data#2"
+        ],
+        "out": "step:s44",
+        "span": 4
+       }
+      },
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21#3",
+      "step:s9#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 8 and 9",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "sel.extreme",
+     "inputs": [
+      "given:data#2",
+      "step:s30",
+      "step:s36",
+      "step:s40",
+      "step:s44"
+     ],
+     "result": 9587,
+     "reason": "the one kept after every comparison, 9587, is the greatest",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "op": "sel.extreme"
+      }
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": [
+      7,
+      8,
+      5,
+      9
+     ],
+     "reason": "write the first number, 9,587, in the place-value chart, one digit per place",
+     "in": [
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s46",
+         "step:s27"
+        ],
+        "out": "step:s57",
+        "span": 11
+       }
+      }
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      5,
+      8,
+      2,
+      6
+     ],
+     "reason": "write the number taken away, 6,285, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s47#0",
+      "step:s48#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s50",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s47#0",
+      "step:s48#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 7 − 5",
+     "after": [
+      "step:s49"
+     ],
+     "in": [
+      16,
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s47#0",
+         "step:s48#0"
+        ],
+        "out": "step:s50",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s51",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s47#1",
+      "step:s48#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s52",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s47#1",
+      "step:s48#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s51"
+     ],
+     "in": [
+      16,
+      17,
+      19
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s47#1",
+         "step:s48#1"
+        ],
+        "out": "step:s52",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s53",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s47#2",
+      "step:s48#2"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 2, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s54",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s47#2",
+      "step:s48#2"
+     ],
+     "result": 3,
+     "reason": "subtract the hundreds digits: 5 − 2",
+     "after": [
+      "step:s53"
+     ],
+     "in": [
+      16,
+      17,
+      20
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s47#2",
+         "step:s48#2"
+        ],
+        "out": "step:s54",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s47#3",
+      "step:s48#3"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 6, so subtract the thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s47#3",
+      "step:s48#3"
+     ],
+     "result": 3,
+     "reason": "subtract the thousands digits: 9 − 6",
+     "after": [
+      "step:s55"
+     ],
+     "in": [
+      16,
+      17,
+      21
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s47#3",
+         "step:s48#3"
+        ],
+        "out": "step:s56",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s57",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s56",
+      "step:s54",
+      "step:s52",
+      "step:s50"
+     ],
+     "result": 3302,
+     "reason": "read the difference off the chart: 3302",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#1",
+      "given:data#0"
+     ],
+     "values": [
+      9312,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare_big",
+     "parent": 0,
+     "params": [
+      "given:data#1",
+      "given:data#0"
+     ],
+     "values": [
+      9312,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#2",
+      "given:data#0"
+     ],
+     "values": [
+      9587,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:data#2",
+      "given:data#0"
+     ],
+     "values": [
+      9587,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#3",
+      "given:data#0"
+     ],
+     "values": [
+      7403,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "given:data#3",
+      "given:data#0"
+     ],
+     "values": [
+      7403,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#4",
+      "given:data#0"
+     ],
+     "values": [
+      8169,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare_big",
+     "parent": 6,
+     "params": [
+      "given:data#4",
+      "given:data#0"
+     ],
+     "values": [
+      8169,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#1",
+      "given:data#0"
+     ],
+     "values": [
+      9312,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare_big",
+     "parent": 8,
+     "params": [
+      "given:data#1",
+      "given:data#0"
+     ],
+     "values": [
+      9312,
+      6285
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#2",
+      "given:data#1"
+     ],
+     "values": [
+      9587,
+      9312
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare_big",
+     "parent": 10,
+     "params": [
+      "given:data#2",
+      "given:data#1"
+     ],
+     "values": [
+      9587,
+      9312
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#3",
+      "given:data#2"
+     ],
+     "values": [
+      7403,
+      9587
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare_big",
+     "parent": 12,
+     "params": [
+      "given:data#3",
+      "given:data#2"
+     ],
+     "values": [
+      7403,
+      9587
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:data#4",
+      "given:data#2"
+     ],
+     "values": [
+      8169,
+      9587
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare_big",
+     "parent": 14,
+     "params": [
+      "given:data#4",
+      "given:data#2"
+     ],
+     "values": [
+      8169,
+      9587
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s46",
+      "step:s27"
+     ],
+     "values": [
+      9587,
+      6285
+     ],
+     "out": [
+      3302
+     ]
+    },
+    {
+     "id": 17,
+     "name": "column_sub",
+     "parent": 16,
+     "params": [
+      "step:s46",
+      "step:s27"
+     ],
+     "values": [
+      9587,
+      6285
+     ],
+     "out": [
+      3302
+     ]
+    },
+    {
+     "id": 18,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s47#0",
+      "step:s48#0"
+     ],
+     "values": [
+      7,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s47#1",
+      "step:s48#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 20,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s47#2",
+      "step:s48#2"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 21,
+     "name": "sub_digits",
+     "parent": 17,
+     "params": [
+      "step:s47#3",
+      "step:s48#3"
+     ],
+     "values": [
+      9,
+      6
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

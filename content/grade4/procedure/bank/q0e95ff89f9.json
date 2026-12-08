@@ -1,0 +1,727 @@
+{
+ "id": "q0e95ff89f9",
+ "family": "equations_for_relation_among(eqs,relation)",
+ "givens": {
+  "relation": {
+   "a": 6,
+   "k": 2,
+   "b": "f"
+  },
+  "eqs": [
+   [
+    [
+     "÷",
+     6,
+     2
+    ],
+    "f"
+   ],
+   [
+    [
+     "−",
+     6,
+     2
+    ],
+    "f"
+   ],
+   [
+    [
+     "+",
+     6,
+     2
+    ],
+    "f"
+   ],
+   [
+    [
+     "×",
+     6,
+     2
+    ],
+    "f"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:relation#a",
+      "given:relation#k"
+     ],
+     "result": "÷",
+     "reason": "6 is 2 times as many as the unknown: divide",
+     "aux": [
+      {
+       "op": "mcmp.find_smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:relation#a",
+      "given:relation#k"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:relation#a",
+         "given:relation#k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.put_value",
+     "inputs": [
+      "given:eqs#0",
+      "given:relation#b",
+      "step:s2"
+     ],
+     "result": [
+      [
+       "÷",
+       6,
+       2
+      ],
+      3
+     ],
+     "reason": "put 3 for f",
+     "aux": [
+      {
+       "op": "eq.put_value"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#0#2"
+     ],
+     "result": 6,
+     "reason": "multiply the quotient by the divisor: 3 × 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#0#2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s3#0#1"
+     ],
+     "result": "=",
+     "reason": "6 against 6",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s3#0#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "the two sides: equal only if the relation is =: it is"
+    },
+    {
+     "id": "s7",
+     "rule": "eq.put_value",
+     "inputs": [
+      "given:eqs#1",
+      "given:relation#b",
+      "step:s2"
+     ],
+     "result": [
+      [
+       "−",
+       6,
+       2
+      ],
+      3
+     ],
+     "reason": "put 3 for f",
+     "aux": [
+      {
+       "op": "eq.put_value"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7#0#1",
+      "step:s7#0#2"
+     ],
+     "result": 4,
+     "reason": "take the number taken away from the first number: 6 − 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7#0#1",
+         "step:s7#0#2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s7#1"
+     ],
+     "result": ">",
+     "reason": "compare 4 and 3",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s7#1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "the two sides: equal only if the relation is =: it is >"
+    },
+    {
+     "id": "s11",
+     "rule": "eq.put_value",
+     "inputs": [
+      "given:eqs#2",
+      "given:relation#b",
+      "step:s2"
+     ],
+     "result": [
+      [
+       "+",
+       6,
+       2
+      ],
+      3
+     ],
+     "reason": "put 3 for f",
+     "aux": [
+      {
+       "op": "eq.put_value"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#0#1",
+      "step:s11#0#2"
+     ],
+     "result": 8,
+     "reason": "add the first of the numbers and the second of the numbers: 6 + 2",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s11#1"
+     ],
+     "result": ">",
+     "reason": "compare 8 and 3",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s11#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "the two sides: equal only if the relation is =: it is >"
+    },
+    {
+     "id": "s15",
+     "rule": "eq.put_value",
+     "inputs": [
+      "given:eqs#3",
+      "given:relation#b",
+      "step:s2"
+     ],
+     "result": [
+      [
+       "×",
+       6,
+       2
+      ],
+      3
+     ],
+     "reason": "put 3 for f",
+     "aux": [
+      {
+       "op": "eq.put_value"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s15#0#1",
+      "step:s15#0#2"
+     ],
+     "result": 12,
+     "reason": "multiply the first factor by the second factor: 6 × 2",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s15#0#1",
+         "step:s15#0#2"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one number, 12, in the place-value chart, one digit per place",
+     "in": [
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "step:s15#1"
+        ],
+        "out": "step:s21",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15#1"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write the other number, 3, in the place-value chart, one digit per place",
+     "in": [
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "count the places of the other number: 1",
+     "in": [
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      10
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": false,
+     "reason": "the two sides: equal only if the relation is =: it is >",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "op": "test.rel_equal"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "given:eqs#0"
+     ],
+     "result": [
+      [
+       "÷",
+       6,
+       2
+      ],
+      "f"
+     ],
+     "reason": "the equations that hold",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:relation#a",
+      "given:relation#k"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3#1",
+      "step:s3#0#2"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s3#0#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s7#0#1",
+      "step:s7#0#2"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s7#1"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s11#0#1",
+      "step:s11#0#2"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s11#0#1",
+      "step:s11#0#2"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "step:s11#1"
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s15#0#1",
+      "step:s15#0#2"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s16",
+      "step:s15#1"
+     ],
+     "values": [
+      12,
+      3
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s16",
+      "step:s15#1"
+     ],
+     "values": [
+      12,
+      3
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

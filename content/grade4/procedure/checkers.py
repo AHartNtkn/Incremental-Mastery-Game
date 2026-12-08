@@ -732,7 +732,7 @@ def _perim_attr(g, r):
     got = _side_lengths(f)
     use = _outline_sides(f) if "polygons" in f else range(len(got))
     if any(got[i] is None for i in use):
-        return r == "cannot be found"
+        return r == "cannot"
     return _amt(r) == sum(got[i] for i in use)
 
 
@@ -786,7 +786,7 @@ def _amp(g):
 CHECKERS.update({
     "area_model_parts": lambda g, p, r: r == _amp(g),
     "area_from_attributes": lambda g, p, r: r == (lambda lab: (lambda have: next((lab[a] * lab[b] for a in have for b in have
-        if a < b and (b - a) % len(lab) in (1, len(lab) - 1)), "cannot be found"))([i for i, v in enumerate(lab) if v is not None]))(g["figure"]["side_labels"]),
+        if a < b and (b - a) % len(lab) in (1, len(lab) - 1)), "cannot"))([i for i, v in enumerate(lab) if v is not None]))(g["figure"]["side_labels"]),
     "symmetric_outline_enough": lambda g, p, r: r == (_qv(g["have"]) / _SIZE[g["have"][2]] >= 2 * sum(_amt(x) for x in g["half"]["side_labels"] if x is not None)),
     "perimeter_expr_match": lambda g, p, r: r == [x for e in g["exprs"] for x in next(([e, k] for k, f in g["shapes"]
         if None not in _side_lengths(f) and _lengths_match(_side_lengths(f), e)), [])],
@@ -861,7 +861,7 @@ CHECKERS.update({
     "frac_as_sum": lambda g, p, r: _frac_as_sum(g, r),
     "to_decimal": lambda g, p, r: _dec_str(r) and _dv(r) == _amt(g["x"]),
     "decimal_to_fraction": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and r[1] in (10, 100) and _amt(r) == _dv(g["x"]),
-    "to_mixed": lambda g, p, r: isinstance(r, list) and len(r) == 2 and isinstance(r[0], int) and _fracs(r[1]) and 0 < r[1][0] < r[1][1] and _amt(r) == _amt(g["x"]),
+    "to_mixed_x": lambda g, p, r: isinstance(r, list) and len(r) == 2 and isinstance(r[0], int) and _fracs(r[1]) and 0 < r[1][0] < r[1][1] and _amt(r) == _amt(g["x"]),
     "dec_words": lambda g, p, r: isinstance(r, list) and " ".join(r) == (lambda n, d: _words999(n) + " " + ("tenth" if d == 10 else "hundredth") + ("" if n == 1 else "s"))(*_dec_read(g["x"])),
     "frac_as_whole_times": lambda g, p, r: _whole_times(g, r),
     "times_missing_frac": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and g["k"] * _amt(r) == _amt(g["p"]),
@@ -1307,14 +1307,14 @@ def _nearest(g):
 
 def _sums_ck(g, r):
     a, b = sum(_amt(x) for x in g["xs"]), sum(_amt(x) for x in g["ys"])
-    return isinstance(r, list) and len(r) == 2 and r[0] == ("xs" if a < b else "ys") and _amt(r[1]) == abs(a - b)
+    return isinstance(r, list) and len(r) == 2 and r[0] == g["xs" if a < b else "ys"] and _amt(r[1]) == abs(a - b)
 
 
 CHECKERS.update({
     "time_before": lambda g, p, r: _time_ok(g, r, True),
     "time_after": lambda g, p, r: _time_ok(g, r, False),
     "clock_read": lambda g, p, r: r == [f"{int(g['clock']['hour_hand_at']) or 12}:{int(g['clock']['minute_hand_at'] * 5):02d}", g["period"]],
-    "scale_read": lambda g, p, r: r == g["level"] * g["marks_every"],
+    "scale_read_level": lambda g, p, r: r == g["level"] * g["marks_every"],
     "sums_compare": lambda g, p, r: _sums_ck(g, r),
     "take_away_model": lambda g, p, r: isinstance(r, dict) and r.get("wholes", 1) == 1 and _amt([r["shaded"], r["parts"]]) == g["whole"] - sum(_amt(x) for x in g["parts"]),
     "left_after_groups": lambda g, p, r: _num_val(r) == g["start"] - g["k"] * _amt(g["x"]),
@@ -1360,7 +1360,7 @@ def PLACE_IX(name):
     return ["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands"].index(name)
 
 
-def _cards_ok(g, r):
+def _round_cards_ok(g, r):
     if not isinstance(r, int) or r <= 0:
         return False
     s = [int(c) for c in str(r)]
@@ -1377,33 +1377,36 @@ def _cards_ok(g, r):
     return r == (max(ok) if g["want"] == "greatest" else min(ok))
 
 
-CHECKERS["digits_number_rounding"] = lambda g, p, r: _cards_ok(g, r)
+CHECKERS["digits_number_rounding"] = lambda g, p, r: _round_cards_ok(g, r)
 
 
 def _puzzle_ok(g, r):
-    import sys
-    sys.path.insert(0, __import__("pathlib").Path(__file__).parent.joinpath("tools").as_posix())
-    from collected_tail3 import _propagate
+    """Every relation holds when the names take the answer's amounts, each known amount is one of them, and the
+    greatest and least are the greatest and least of them."""
     from fractions import Fraction
-    if not isinstance(r, list) or len(r) != len(g["names"]) or not all(isinstance(x, int) for x in r):
+    if not isinstance(r, list) or len(r) != len(g["names"]) or not all(isinstance(x, int) and x > 0 for x in r):
         return False
-    vals = dict(zip(g["names"], map(Fraction, r)))
-    kv = {k: _qv(v) / _SIZE[g["unit"]] for k, v in g["among"].items()}
-    place = []
-    for k, v in kv.items():
-        hits = [n for n in g["names"] if vals[n] == v]
-        if not hits:
+    val = dict(zip(g["names"], map(Fraction, r)))
+    if len(set(r)) != len(r):
+        return False
+    val.update({k: _qv(v) / _SIZE[g["unit"]] for k, v in g["among"].items()})
+    if any(val[k] not in r for k in g["among"]):
+        return False
+    val["max"], val["min"] = Fraction(max(r)), Fraction(min(r))
+    for rel in g["relations"]:
+        side = [val[x] if isinstance(x, str) and x in val else x for x in rel]
+        if "×" in rel:
+            ok = side[0] == side[2] * side[4]
+        elif ">" in rel:
+            ok = all(side[i] > side[i + 2] for i in range(0, len(rel) - 2, 2))
+        else:
+            ok = side[0] == side[2]
+        if not ok:
             return False
-        place.append((hits[0], k))
-    if any("max" in rr for rr in g["relations"]):
-        place.append((max(vals, key=vals.get), "max"))
-    if any("min" in rr for rr in g["relations"]):
-        place.append((min(vals, key=vals.get), "min"))
-    v = _propagate(g, place, kv)
-    return v is not None and all(v[n] == vals[n] for n in g["names"])
+    return True
 
 
-def _between_ok(g, r):
+def _cards_between_ok(g, r):
     if not isinstance(r, list) and isinstance(r, int):
         r = [r]
     places = len(str(g["lo"]))
@@ -1415,4 +1418,4 @@ def _between_ok(g, r):
     return len(r) == g["k"] and len(set(r)) == len(r) and all(ok(n) for n in r)
 
 
-CHECKERS.update({"clue_puzzle": lambda g, p, r: _puzzle_ok(g, r), "make_numbers_between": lambda g, p, r: _between_ok(g, r)})
+CHECKERS.update({"clue_puzzle": lambda g, p, r: _puzzle_ok(g, r), "make_numbers_between": lambda g, p, r: _cards_between_ok(g, r)})

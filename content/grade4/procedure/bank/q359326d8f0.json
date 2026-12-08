@@ -1,0 +1,59 @@
+{
+ "id": "q359326d8f0",
+ "family": "times_as_many(a,k)#1",
+ "givens": {
+  "a": 4,
+  "k": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_larger",
+     "inputs": [
+      "given:a",
+      "given:k"
+     ],
+     "result": "×",
+     "reason": "4 times as many as 4: multiply"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a"
+     ],
+     "result": 16,
+     "reason": "multiply how many times by the amount: 4 × 4",
+     "in": [
+      0
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:a"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

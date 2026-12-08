@@ -1,0 +1,47 @@
+{
+ "id": "qdcd8f781de",
+ "family": "divides_test(k,n)",
+ "givens": {
+  "k": 6,
+  "n": 24
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 24 in the 6s facts?",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      24,
+      6
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

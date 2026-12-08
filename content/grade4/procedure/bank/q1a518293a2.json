@@ -1,0 +1,63 @@
+{
+ "id": "q1a518293a2",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 65247,
+  "g": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      7,
+      4,
+      2,
+      5,
+      6
+     ],
+     "reason": "write the number, 65,247, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 4,
+     "reason": "find the 6 in the number: it is in the ten-thousands",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#4",
+      "step:s2"
+     ],
+     "result": 60000,
+     "reason": "a 6 in the ten-thousands is worth 60,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

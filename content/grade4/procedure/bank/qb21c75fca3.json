@@ -1,0 +1,2303 @@
+{
+ "id": "qb21c75fca3",
+ "family": "round_among(t,u,xs)",
+ "givens": {
+  "xs": [
+   34124,
+   35021,
+   37826,
+   32788,
+   36249
+  ],
+  "u": 10000,
+  "t": 30000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s51",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      2,
+      1,
+      4,
+      3
+     ],
+     "reason": "write the number, 34,124, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "round down",
+     "reason": "the digit after the ten-thousands is 4, less than 5: round down, the ten-thousands stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 3,
+     "reason": "the ten-thousands stay 3",
+     "aux": [
+      {
+       "key": "round_digit:digits[i]",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 30000,
+     "reason": "read the rounded number off the chart: 30000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s9",
+      "given:t"
+     ],
+     "result": true,
+     "reason": "34,124 rounds to 30,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      1,
+      2,
+      0,
+      5,
+      3
+     ],
+     "reason": "write the number, 35,021, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s11#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 5, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s11#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s18",
+      "step:s17",
+      "step:s16",
+      "step:s15"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s19",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "35,021 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      6,
+      2,
+      8,
+      7,
+      3
+     ],
+     "reason": "write the number, 37,826, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s21#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 7, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s21#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s21#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s21#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s21#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s28",
+      "step:s27",
+      "step:s26",
+      "step:s25"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s29",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "37,826 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      8,
+      8,
+      7,
+      2,
+      3
+     ],
+     "reason": "write the number, 32,788, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s31#3"
+     ],
+     "result": "round down",
+     "reason": "the digit after the ten-thousands is 2, less than 5: round down, the ten-thousands stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s31#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s33"
+     ],
+     "in": [
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s31#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s31#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s31#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "copy",
+     "inputs": [
+      "step:s31#4"
+     ],
+     "result": 3,
+     "reason": "the ten-thousands stay 3",
+     "aux": [
+      {
+       "key": "round_digit:digits[i]",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s38",
+      "step:s37",
+      "step:s36",
+      "step:s35",
+      "step:s34"
+     ],
+     "result": 30000,
+     "reason": "read the rounded number off the chart: 30000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s39",
+      "given:t"
+     ],
+     "result": true,
+     "reason": "32,788 rounds to 30,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      9,
+      4,
+      2,
+      6,
+      3
+     ],
+     "reason": "write the number, 36,249, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s41#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 6, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s41#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s41#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s41#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s41#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s41#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s44",
+      "step:s48",
+      "step:s47",
+      "step:s46",
+      "step:s45"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s49",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "36,249 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0",
+      "given:xs#3"
+     ],
+     "result": [
+      34124,
+      32788
+     ],
+     "reason": "the numbers that round to the target",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:u"
+     ],
+     "values": [
+      34124,
+      10000
+     ],
+     "out": [
+      30000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#1",
+      "given:u"
+     ],
+     "values": [
+      35021,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#2",
+      "given:u"
+     ],
+     "values": [
+      37826,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    },
+    {
+     "id": 3,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#3",
+      "given:u"
+     ],
+     "values": [
+      32788,
+      10000
+     ],
+     "out": [
+      30000
+     ]
+    },
+    {
+     "id": 4,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#4",
+      "given:u"
+     ],
+     "values": [
+      36249,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 34,124 by find the halfway number",
+   "answer": "step:s62",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      4,
+      2,
+      1,
+      4,
+      3
+     ],
+     "reason": "write the number, 34,124, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the hundreds",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the thousands",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the ten-thousands stay 3",
+     "aux": [
+      {
+       "key": "round_half:digits[i]",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 30000,
+     "reason": "read the multiple below off the chart: 30000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 5000,
+     "reason": "half of 10,000 is 5,000",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 35000,
+     "reason": "add the multiple below and half the unit: 30000 + 5000",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "round_half:half,low",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 5,
+     "reason": "count the places of the number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "round_half:mid,n",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:xs#0",
+         "step:s10"
+        ],
+        "out": "step:s18",
+        "span": 9
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      5,
+      3
+     ],
+     "reason": "write the halfway number, 35,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 5,
+     "reason": "count the places of the halfway number: 5",
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#4",
+      "step:s12#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 3 and 3",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s12#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 4 and 5",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "round down",
+     "reason": "34,124 is below the halfway number 35,000: round down to 30,000",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "round_half:rel",
+       "op": "rnd.decide_down_half"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s8",
+      "given:t"
+     ],
+     "result": true,
+     "reason": "34,124 rounds to 30,000",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      1,
+      2,
+      0,
+      5,
+      3
+     ],
+     "reason": "write the number, 35,021, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s22#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 5, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s22#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s22#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s22#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s22#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s22#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s29",
+      "step:s28",
+      "step:s27",
+      "step:s26"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s30",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "35,021 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      6,
+      2,
+      8,
+      7,
+      3
+     ],
+     "reason": "write the number, 37,826, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s32#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 7, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s32#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s32#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s32#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s32#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s32#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s35",
+      "step:s39",
+      "step:s38",
+      "step:s37",
+      "step:s36"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s40",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "37,826 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s42",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      8,
+      8,
+      7,
+      2,
+      3
+     ],
+     "reason": "write the number, 32,788, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s42#3"
+     ],
+     "result": "round down",
+     "reason": "the digit after the ten-thousands is 2, less than 5: round down, the ten-thousands stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s42#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s44"
+     ],
+     "in": [
+      6
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s42#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      6
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s42#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      6
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s42#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      6
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "copy",
+     "inputs": [
+      "step:s42#4"
+     ],
+     "result": 3,
+     "reason": "the ten-thousands stay 3",
+     "aux": [
+      {
+       "key": "round_digit:digits[i]",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s49",
+      "step:s48",
+      "step:s47",
+      "step:s46",
+      "step:s45"
+     ],
+     "result": 30000,
+     "reason": "read the rounded number off the chart: 30000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s50",
+      "given:t"
+     ],
+     "result": true,
+     "reason": "32,788 rounds to 30,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      9,
+      4,
+      2,
+      6,
+      3
+     ],
+     "reason": "write the number, 36,249, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s52#3"
+     ],
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 6, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s52#4"
+     ],
+     "result": 4,
+     "reason": "one more in the ten-thousands: 3 becomes 4",
+     "after": [
+      "step:s54"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s52#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s57",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s52#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s58",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s52#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s52#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s60",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s55",
+      "step:s59",
+      "step:s58",
+      "step:s57",
+      "step:s56"
+     ],
+     "result": 40000,
+     "reason": "read the rounded number off the chart: 40000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s60",
+      "given:t"
+     ],
+     "result": false,
+     "reason": "36,249 rounds to 40,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#0",
+      "given:xs#3"
+     ],
+     "result": [
+      34124,
+      32788
+     ],
+     "reason": "the numbers that round to the target",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_half",
+     "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:u"
+     ],
+     "values": [
+      34124,
+      10000
+     ],
+     "out": [
+      30000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s9",
+      "step:s10"
+     ],
+     "values": [
+      30000,
+      5000
+     ],
+     "out": [
+      35000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:xs#0",
+      "step:s11"
+     ],
+     "values": [
+      34124,
+      35000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:xs#0",
+      "step:s11"
+     ],
+     "values": [
+      34124,
+      35000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#1",
+      "given:u"
+     ],
+     "values": [
+      35021,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    },
+    {
+     "id": 5,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#2",
+      "given:u"
+     ],
+     "values": [
+      37826,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    },
+    {
+     "id": 6,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#3",
+      "given:u"
+     ],
+     "values": [
+      32788,
+      10000
+     ],
+     "out": [
+      30000
+     ]
+    },
+    {
+     "id": 7,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:xs#4",
+      "given:u"
+     ],
+     "values": [
+      36249,
+      10000
+     ],
+     "out": [
+      40000
+     ]
+    }
+   ]
+  }
+ ]
+}

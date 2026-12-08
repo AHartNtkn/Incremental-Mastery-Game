@@ -1,0 +1,168 @@
+{
+ "id": "q36a5c49188",
+ "family": "area_model_read(parts,side)#1",
+ "givens": {
+  "side": 10,
+  "parts": [
+   10,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:parts#0",
+      "given:parts#1"
+     ],
+     "result": 18,
+     "reason": "no two of them share a place: write each digit in its place, 18",
+     "aux": [
+      {
+       "op": "pv.combine"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:parts#0",
+      "given:side"
+     ],
+     "result": 100,
+     "reason": "10 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:parts#1",
+      "given:side"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 180,
+     "reason": "add the first of the parts' areas and the second of the parts' areas: 100 + 80",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:side",
+      "step:s1",
+      "step:s4"
+     ],
+     "result": [
+      10,
+      18,
+      180
+     ],
+     "reason": "the product it shows, and its value",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#0"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      100
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#1"
+     ],
+     "values": [
+      10,
+      8
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s3"
+     ],
+     "values": [
+      100,
+      80
+     ],
+     "out": [
+      180
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s2",
+      "step:s3"
+     ],
+     "values": [
+      100,
+      80
+     ],
+     "out": [
+      180
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

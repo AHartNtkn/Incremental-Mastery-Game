@@ -1,0 +1,249 @@
+{
+ "id": "qfa968aeae4",
+ "family": "measure_compare(a,b)#1",
+ "givens": {
+  "a": [
+   "qty",
+   828,
+   "m"
+  ],
+  "b": [
+   "qty",
+   1,
+   "km"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:b#2",
+      "given:a#2"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:b#1"
+     ],
+     "result": 1000,
+     "reason": "1 × 1,000 is 1,000",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:b#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a#1"
+     ],
+     "result": [
+      8,
+      2,
+      8
+     ],
+     "reason": "write one number, 828, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the other number, 1,000, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": "<",
+     "reason": "3 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "<",
+     "reason": "write the answer",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:b#1",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      1000
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "step:s2"
+     ],
+     "values": [
+      828,
+      1000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "given:a#1",
+      "step:s2"
+     ],
+     "values": [
+      828,
+      1000
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  }
+ ]
+}

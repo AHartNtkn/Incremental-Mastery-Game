@@ -1,0 +1,169 @@
+{
+ "id": "qd1e5f4459c",
+ "family": "missing_digit_compare(a,b)",
+ "givens": {
+  "a": "49_",
+  "b": "3_9"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      "_",
+      9,
+      4
+     ],
+     "reason": "49_ in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      "_",
+      3
+     ],
+     "reason": "3_9 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 4 and 3",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      [
+       0,
+       ">"
+      ],
+      [
+       1,
+       ">"
+      ],
+      [
+       2,
+       ">"
+      ],
+      [
+       3,
+       ">"
+      ],
+      [
+       4,
+       ">"
+      ],
+      [
+       5,
+       ">"
+      ],
+      [
+       6,
+       ">"
+      ],
+      [
+       7,
+       ">"
+      ],
+      [
+       8,
+       ">"
+      ],
+      [
+       9,
+       ">"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

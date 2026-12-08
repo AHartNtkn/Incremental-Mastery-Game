@@ -1,0 +1,59 @@
+{
+ "id": "qda8ab6a0c8",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 36,
+  "k": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "36 is 4 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 9,
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      36,
+      4
+     ],
+     "out": [
+      9
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

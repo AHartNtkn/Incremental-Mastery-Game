@@ -2,7 +2,7 @@
 from catalog import items
 from teacher import (Ref, ans, multiply, quotient, add_many, add_any, sub_any, compare, factor_pairs, frac_compare,
                      of_parts, to_improper, make_wholes, mixed_answer, read_dec, insert_all, common_scale, divides)
-from collected import (form, amount, amounts, frac, fracs, Amt, as_parts, same_size, add_amounts, sub_amounts, times_amount,
+from collected import (none_kept, form, amount, amounts, frac, fracs, Amt, as_parts, same_size, add_amounts, sub_amounts, times_amount,
                        parse_expr, evaluate, compare_amounts, least, fsay, OPS)
 
 
@@ -54,7 +54,7 @@ def _decimal_to_fraction(t):
     return ans(t, [of_parts(t, n, d)])
 
 
-@form("to_mixed", "to_mixed", fracs("x"))
+@form("to_mixed", "to_mixed_x", fracs("x"))
 def _to_mixed(t):
     x = t.g("x")
     w, n = make_wholes(t, x[0], x[1])
@@ -182,7 +182,7 @@ def _equiv_among(t):
         rel = frac_compare(t, x[0], x[1], y[0], y[1])
         if equal_test(t, rel, f"{fsay(x)} against {fsay(y)}").value:
             keep.append(y)
-    return ans(t, keep or [Ref("place:none", "none")], "the equal fractions")
+    return ans(t, keep or none_kept(), "the equal fractions")
 
 
 @form("equiv_pair_among", "equiv_pair_among", lambda g: {"xs": [frac(x) for x in g["xs"]]})
@@ -229,7 +229,7 @@ def _dec_equal_among(t):
             same = equal_test(t, compare_amounts(t, amount_of(t, x), amount_of(t, y)), f"{fsay(x)} against {fsay(y)}")
         if same.value:
             keep.append(y)
-    return ans(t, keep or [Ref("place:none", "none")], "the equal numbers")
+    return ans(t, keep or none_kept(), "the equal numbers")
 
 
 @form("model_decimal_among", "model_decimal_among", lambda g: {"model": {"parts": g["model"]["grid"], "shaded": g["model"]["shaded"]}, "xs": g["xs"]})
@@ -248,7 +248,7 @@ def among_exprs(t, equal):
         rel = compare_amounts(t, evaluate(t, e), x)
         if equal_test(t, rel, "the expression against the number").value == equal:
             keep.append(e)
-    return ans(t, keep or [Ref("place:none", "none")], "the expressions kept")
+    return ans(t, keep or none_kept(), "the expressions kept")
 
 
 EXPRS = lambda g: {"x": expr_or_amount(g["x"]), "exprs": [expr_or_amount(e) for e in g["exprs"]]}

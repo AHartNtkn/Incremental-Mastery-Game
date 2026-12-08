@@ -1,0 +1,439 @@
+{
+ "id": "q02dfa1c643",
+ "family": "digit_ratio_pair(g,ns,r)",
+ "givens": {
+  "ns": [
+   784003,
+   59361,
+   803099,
+   310060,
+   934900
+  ],
+  "g": 3,
+  "r": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#0"
+     ],
+     "result": [
+      3,
+      0,
+      0,
+      4,
+      8,
+      7
+     ],
+     "reason": "write 784,003, 784,003, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 0,
+     "reason": "find the 3 in 784,003: it is in the ones",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#1"
+     ],
+     "result": [
+      1,
+      6,
+      3,
+      9,
+      5
+     ],
+     "reason": "write 59,361, 59,361, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s3",
+      "given:g"
+     ],
+     "result": 2,
+     "reason": "find the 3 in 59,361: it is in the hundreds",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3#2",
+      "step:s4"
+     ],
+     "result": 300,
+     "reason": "a 3 in the hundreds is worth 300",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#2"
+     ],
+     "result": [
+      9,
+      9,
+      0,
+      3,
+      0,
+      8
+     ],
+     "reason": "write 803,099, 803,099, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s6",
+      "given:g"
+     ],
+     "result": 3,
+     "reason": "find the 3 in 803,099: it is in the thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6#3",
+      "step:s7"
+     ],
+     "result": 3000,
+     "reason": "a 3 in the thousands is worth 3,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#3"
+     ],
+     "result": [
+      0,
+      6,
+      0,
+      0,
+      1,
+      3
+     ],
+     "reason": "write 310,060, 310,060, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s9",
+      "given:g"
+     ],
+     "result": 5,
+     "reason": "find the 3 in 310,060: it is in the hundred-thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9#5",
+      "step:s10"
+     ],
+     "result": 300000,
+     "reason": "a 3 in the hundred-thousands is worth 300,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#4"
+     ],
+     "result": [
+      0,
+      0,
+      9,
+      4,
+      3,
+      9
+     ],
+     "reason": "write 934,900, 934,900, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s12",
+      "given:g"
+     ],
+     "result": 4,
+     "reason": "find the 3 in 934,900: it is in the ten-thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s12#4",
+      "step:s13"
+     ],
+     "result": 30000,
+     "reason": "a 3 in the ten-thousands is worth 30,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "given:r"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:r"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s5"
+     ],
+     "result": false,
+     "reason": "30 against 300",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s8"
+     ],
+     "result": false,
+     "reason": "30 against 3,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "30 against 300,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "30 against 30,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s5",
+      "given:r"
+     ],
+     "result": 3000,
+     "reason": "300 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:r"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s20",
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "3,000 against 3",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s20",
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "3,000 against 3,000",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "given:ns#2",
+      "given:ns#1"
+     ],
+     "result": [
+      803099,
+      59361
+     ],
+     "reason": "the pair",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1#0",
+      "given:r"
+     ],
+     "values": [
+      3,
+      10
+     ],
+     "out": [
+      30
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:r"
+     ],
+     "values": [
+      300,
+      10
+     ],
+     "out": [
+      3000
+     ]
+    }
+   ]
+  }
+ ]
+}

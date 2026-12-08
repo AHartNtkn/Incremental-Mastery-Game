@@ -1,0 +1,78 @@
+{
+ "id": "q988246ecdc",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 5,
+  "unit": "yd",
+  "to": "ft"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 3,
+     "reason": "1 yd is 3 ft",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": 15,
+     "reason": "multiply the number of larger units by the smaller units in one: 5 × 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      5,
+      3
+     ],
+     "out": [
+      15
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

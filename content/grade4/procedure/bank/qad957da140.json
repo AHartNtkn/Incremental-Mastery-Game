@@ -1,0 +1,1405 @@
+{
+ "id": "qad957da140",
+ "family": "closer_to(a,b,n)",
+ "givens": {
+  "n": 573816,
+  "a": 500000,
+  "b": 600000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s48",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      6,
+      1,
+      8,
+      3,
+      7,
+      5
+     ],
+     "reason": "write the number, 573,816, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:a"
+        ],
+        "out": "step:s10",
+        "span": 10
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+     ],
+     "reason": "write the lower one, 500,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 1,
+     "reason": "1 and a 0 in the tens: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 8,
+     "reason": "8 and a 0 in the hundreds: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 3,
+     "reason": "3 and a 0 in the thousands: bring the 3 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": 7,
+     "reason": "7 and a 0 in the ten-thousands: bring the 7 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#5",
+      "step:s2#5"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the hundred-thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#5",
+      "step:s2#5"
+     ],
+     "result": 0,
+     "reason": "subtract the hundred-thousands digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#5",
+         "step:s2#5"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 73816,
+     "reason": "read the difference off the chart: 73816",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+     ],
+     "reason": "write the upper one, 600,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:b",
+         "given:n"
+        ],
+        "out": "step:s39",
+        "span": 29
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11#0",
+      "step:s1#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s11#2"
+     ],
+     "result": "look further left",
+     "reason": "the hundreds hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s11#3"
+     ],
+     "result": "look further left",
+     "reason": "the thousands hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s11#4"
+     ],
+     "result": "look further left",
+     "reason": "the ten-thousands hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s11#5"
+     ],
+     "result": "take one here",
+     "reason": "the hundred-thousands hold 6: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s11#5"
+     ],
+     "result": 5,
+     "reason": "take one from the hundred-thousands: 6 becomes 5",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s11#4"
+     ],
+     "result": 10,
+     "reason": "that one is ten ten-thousands: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the thousands: 10 becomes 9",
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s11#3"
+     ],
+     "result": 10,
+     "reason": "that one is ten thousands: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the hundreds: 10 becomes 9",
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s11#2"
+     ],
+     "result": 10,
+     "reason": "that one is ten hundreds: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the tens: 10 becomes 9",
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s27",
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "subtract the ones digits: 10 − 6",
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s1#0"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s26",
+      "step:s1#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s26",
+      "step:s1#1"
+     ],
+     "result": 8,
+     "reason": "subtract the tens digits: 9 − 1",
+     "after": [
+      "step:s29"
+     ],
+     "in": [
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s26",
+         "step:s1#1"
+        ],
+        "out": "step:s30",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s24",
+      "step:s1#2"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s24",
+      "step:s1#2"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds digits: 9 − 8",
+     "after": [
+      "step:s31"
+     ],
+     "in": [
+      3,
+      4,
+      7
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "step:s1#2"
+        ],
+        "out": "step:s32",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s22",
+      "step:s1#3"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 3, so subtract the thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s1#3"
+     ],
+     "result": 6,
+     "reason": "subtract the thousands digits: 9 − 3",
+     "after": [
+      "step:s33"
+     ],
+     "in": [
+      3,
+      4,
+      8
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s22",
+         "step:s1#3"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s20",
+      "step:s1#4"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 7, so subtract the ten-thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s20",
+      "step:s1#4"
+     ],
+     "result": 2,
+     "reason": "subtract the ten-thousands digits: 9 − 7",
+     "after": [
+      "step:s35"
+     ],
+     "in": [
+      3,
+      4,
+      9
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s1#4"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s18",
+      "step:s1#5"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the hundred-thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s18",
+      "step:s1#5"
+     ],
+     "result": 0,
+     "reason": "subtract the hundred-thousands digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s37"
+     ],
+     "in": [
+      3,
+      4,
+      10
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s1#5"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s36",
+      "step:s34",
+      "step:s32",
+      "step:s30",
+      "step:s28"
+     ],
+     "result": 26184,
+     "reason": "read the difference off the chart: 26184",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      6,
+      1,
+      8,
+      3,
+      7
+     ],
+     "reason": "write one number, 73,816, in the place-value chart, one digit per place",
+     "in": [
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s39"
+        ],
+        "out": "step:s46",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": 5,
+     "reason": "count the places of one number: 5",
+     "in": [
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": [
+      4,
+      8,
+      1,
+      6,
+      2
+     ],
+     "reason": "write the other number, 26,184, in the place-value chart, one digit per place",
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5",
+     "in": [
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s41",
+      "step:s43"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40#4",
+      "step:s42#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 7 and 2",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "ans.state",
+     "inputs": [
+      "given:b"
+     ],
+     "result": 600000,
+     "reason": "the nearer one",
+     "after": [
+      "step:s47"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:a"
+     ],
+     "values": [
+      573816,
+      500000
+     ],
+     "out": [
+      73816
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "given:a"
+     ],
+     "values": [
+      573816,
+      500000
+     ],
+     "out": [
+      73816
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s1#5",
+      "step:s2#5"
+     ],
+     "values": [
+      5,
+      5
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:n"
+     ],
+     "values": [
+      600000,
+      573816
+     ],
+     "out": [
+      26184
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_sub",
+     "parent": 3,
+     "params": [
+      "given:b",
+      "given:n"
+     ],
+     "values": [
+      600000,
+      573816
+     ],
+     "out": [
+      26184
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s27",
+      "step:s1#0"
+     ],
+     "values": [
+      10,
+      6
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s26",
+      "step:s1#1"
+     ],
+     "values": [
+      9,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s24",
+      "step:s1#2"
+     ],
+     "values": [
+      9,
+      8
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s22",
+      "step:s1#3"
+     ],
+     "values": [
+      9,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s20",
+      "step:s1#4"
+     ],
+     "values": [
+      9,
+      7
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s18",
+      "step:s1#5"
+     ],
+     "values": [
+      5,
+      5
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "step:s39"
+     ],
+     "values": [
+      73816,
+      26184
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "step:s10",
+      "step:s39"
+     ],
+     "values": [
+      73816,
+      26184
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

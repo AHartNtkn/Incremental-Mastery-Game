@@ -1,0 +1,125 @@
+{
+ "id": "qb75fc92f2e",
+ "family": "nl_read(line)#1",
+ "givens": {
+  "line": [
+   13,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 12,
+     "reason": "12 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      12
+     ],
+     "reason": "1 cut into 12 equal parts: each is 1/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "given:line#2",
+      "step:s2#0"
+     ],
+     "result": 8,
+     "reason": "8 × 1 is 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:line#2",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": [
+      8,
+      12
+     ],
+     "reason": "8 parts of size 1/12 is 8/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2#0"
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

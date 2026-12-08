@@ -1,0 +1,559 @@
+{
+ "id": "q21832ac142",
+ "family": "side_from_perimeter_attributes(P,shape)",
+ "givens": {
+  "P": 64,
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     45.4
+    ],
+    [
+     117.4,
+     22.7
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "symmetry_lines": 1,
+   "side_labels": [
+    26,
+    null,
+    "?"
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.stated_symmetry",
+     "inputs": [
+      "given:shape",
+      "given:shape#symmetry_lines"
+     ],
+     "result": [
+      [
+       [
+        39.1,
+        22.7
+       ],
+       [
+        0.0,
+        22.7
+       ]
+      ]
+     ],
+     "reason": "where its 1 line of symmetry lie",
+     "aux": [
+      {
+       "op": "geo.stated_symmetry"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shape",
+      "step:s1#0"
+     ],
+     "result": [
+      [
+       0,
+       1
+      ]
+     ],
+     "reason": "the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "copy",
+     "inputs": [
+      "given:shape#side_labels#0"
+     ],
+     "result": 26,
+     "reason": "side 2 equals side 1: 26",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:shape#side_labels#0"
+     ],
+     "result": [
+      6,
+      2
+     ],
+     "reason": "write the first of the numbers, 26, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      6,
+      2
+     ],
+     "reason": "write the second of the numbers, 26, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 12,
+     "reason": "add the ones digits: 6 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "12 is 10 or more: keep the 2 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 4,
+     "reason": "add the tens digits: 2 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8",
+      "step:s7#1"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the tens: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s7#0"
+     ],
+     "result": 52,
+     "reason": "read the sum off the chart: 52",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:P"
+     ],
+     "result": [
+      4,
+      6
+     ],
+     "reason": "write the first number, 64, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:P",
+         "step:s11"
+        ],
+        "out": "step:s17",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12#0",
+      "step:s7#0"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s7#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 4 − 2",
+     "after": [
+      "step:s13"
+     ],
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12#0",
+         "step:s7#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12#1",
+      "step:s9"
+     ],
+     "result": "no regroup",
+     "reason": "6 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 6 − 5",
+     "after": [
+      "step:s15"
+     ],
+     "in": [
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12#1",
+         "step:s9"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s14"
+     ],
+     "result": 12,
+     "reason": "read the difference off the chart: 12",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:shape#side_labels#0",
+      "step:s3"
+     ],
+     "values": [
+      26,
+      26
+     ],
+     "out": [
+      52
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:shape#side_labels#0",
+      "step:s3"
+     ],
+     "values": [
+      26,
+      26
+     ],
+     "out": [
+      52
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "column_add_many",
+     "parent": 1,
+     "params": [
+      "given:shape#side_labels#0",
+      "step:s3"
+     ],
+     "values": [
+      26,
+      26
+     ],
+     "out": [
+      52
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:P",
+      "step:s11"
+     ],
+     "values": [
+      64,
+      52
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "column_sub",
+     "parent": 3,
+     "params": [
+      "given:P",
+      "step:s11"
+     ],
+     "values": [
+      64,
+      52
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s12#0",
+      "step:s7#0"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s12#1",
+      "step:s9"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

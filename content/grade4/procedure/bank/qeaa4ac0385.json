@@ -1,0 +1,163 @@
+{
+ "id": "qeaa4ac0385",
+ "family": "repeat_positions(item,k,unit)",
+ "givens": {
+  "unit": [
+   "triangle",
+   "circle",
+   "triangle",
+   "square"
+  ],
+  "item": "square",
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "seq.places_of",
+     "inputs": [
+      "given:unit",
+      "given:item"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "where square is in the unit",
+     "aux": [
+      {
+       "op": "seq.places_of"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "result": 8,
+     "reason": "add a place and one repeat: 4 + 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "add a place and one repeat: 8 + 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2#0",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      12
+     ],
+     "reason": "the places",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s1"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      12
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

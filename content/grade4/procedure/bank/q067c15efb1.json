@@ -1,0 +1,154 @@
+{
+ "id": "q067c15efb1",
+ "family": "nl_locate(line,x)",
+ "givens": {
+  "x": "0.80",
+  "line": [
+   13,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 cut into 10 equal parts: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      80,
+      100
+     ],
+     "reason": "0.80: 80 hundredths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      80,
+      100
+     ],
+     "reason": "80 hundredths is 80/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "1 tenth is 10 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "result": 8,
+     "reason": "80 ÷ 10: each digit moves one place down, 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s5"
+     ],
+     "values": [
+      80,
+      10
+     ],
+     "out": [
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "id": "q407e0c4cab",
+ "family": "which_divide(n,sizes)",
+ "givens": {
+  "n": 48,
+  "sizes": [
+   6,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "result": true,
+     "reason": "is 48 in the 6s facts?",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "result": 8,
+     "reason": "48 ÷ 6: 6 × 8 = 48",
+     "in": [
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s3",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "result": true,
+     "reason": "is 48 in the 8s facts?",
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "result": 6,
+     "reason": "48 ÷ 8: 8 × 6 = 48",
+     "in": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:sizes#0",
+      "step:s2",
+      "given:sizes#1",
+      "step:s4"
+     ],
+     "result": [
+      6,
+      8,
+      8,
+      6
+     ],
+     "reason": "each size that divides, and how many",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      48,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      48,
+      8
+     ],
+     "out": [
+      6
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "q683cfa4ee6",
+ "family": "frac_less_than(b)",
+ "givens": {
+  "b": [
+   1,
+   2
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:b#1"
+     ],
+     "result": 3,
+     "reason": "parts of size 1/3 are smaller than parts of size 1/2",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:b#0",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "1 of the smaller parts: less than 1/2",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

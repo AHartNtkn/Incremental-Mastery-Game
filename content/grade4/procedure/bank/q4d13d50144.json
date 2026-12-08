@@ -1,0 +1,898 @@
+{
+ "id": "q4d13d50144",
+ "family": "sum_vs(limit,xs)",
+ "givens": {
+  "xs": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    6
+   ]
+  ],
+  "limit": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#0#1"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:xs#0#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#1#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "given:xs#1#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#2#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": 5,
+     "reason": "add the next of the parts: 3 + 2",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6",
+      "given:xs#2#0"
+     ],
+     "result": 6,
+     "reason": "add the next of the parts: 5 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:xs#2#1"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "6 parts of size 1/6 is 6/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s8#1"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "a whole is 6/6",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s8#1",
+      "step:s8#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in sixths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": "=",
+     "reason": "both in sixths: compare how many, 6 and 6",
+     "after": [
+      "step:s10"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s8#0",
+         "step:s9#0"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s11",
+      "step:s8#1",
+      "step:s8#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ],
+     "base": "compare_same_part"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:xs#2#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:xs#2#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4",
+      "given:xs#2#0"
+     ],
+     "values": [
+      3,
+      2,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s8#0",
+      "step:s8#1",
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s8#0",
+      "step:s8#1",
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "out": [
+      6,
+      6,
+      6
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#0#1"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#1",
+         "given:xs#0#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:xs#0#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#1#1"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:xs#2#1",
+         "given:xs#1#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "given:xs#1#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#2#1",
+      "given:xs#2#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": 5,
+     "reason": "add the next of the parts: 3 + 2",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6",
+      "given:xs#2#0"
+     ],
+     "result": 6,
+     "reason": "add the next of the parts: 5 + 1",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:xs#2#1"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "6 parts of size 1/6 is 6/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s8#1"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "a whole is 6/6",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8#0",
+      "step:s8#1"
+     ],
+     "result": "=",
+     "reason": "the first fraction against one whole: 6 parts against the 6 parts of the whole, so it is exactly 1",
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "result": "=",
+     "reason": "the second fraction against one whole: 6 parts against the 6 parts of the whole, so it is exactly 1",
+     "in": [
+      5,
+      8,
+      9
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s10",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      5
+     ],
+     "base": "compare_same_part"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:xs#2#1",
+      "given:xs#0#1"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:xs#2#1",
+      "given:xs#1#1"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4",
+      "given:xs#2#0"
+     ],
+     "values": [
+      3,
+      2,
+      1
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s8#0",
+      "step:s8#1",
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
+    },
+    {
+     "id": 6,
+     "name": "against_one",
+     "parent": 5,
+     "params": [
+      "step:s8#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s8#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 8,
+     "name": "against_one",
+     "parent": 5,
+     "params": [
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s9#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

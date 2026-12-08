@@ -1,0 +1,485 @@
+{
+ "id": "qa582dc5488",
+ "family": "repeat_positions(item,k,unit)",
+ "givens": {
+  "unit": [
+   "triangle",
+   "circle",
+   "triangle",
+   "square"
+  ],
+  "item": "circle",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 4,
+     "reason": "the unit has 4 items",
+     "aux": [
+      {
+       "op": "cnt.items"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "seq.places_of",
+     "inputs": [
+      "given:unit",
+      "given:item"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "where circle is in the unit",
+     "aux": [
+      {
+       "op": "seq.places_of"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1",
+      "step:s2#0"
+     ],
+     "result": 6,
+     "reason": "add one repeat and a place: 4 + 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "add a place and one repeat: 6 + 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": 14,
+     "reason": "add a place and one repeat: 10 + 4",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": 18,
+     "reason": "add a place and one repeat: 14 + 4",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s6",
+      "step:s1"
+     ],
+     "result": 22,
+     "reason": "add a place and one repeat: 18 + 4",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s7",
+      "step:s1"
+     ],
+     "result": 26,
+     "reason": "add a place and one repeat: 22 + 4",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s1"
+     ],
+     "result": 30,
+     "reason": "add a place and one repeat: 26 + 4",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s1"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s1"
+     ],
+     "result": 34,
+     "reason": "add a place and one repeat: 30 + 4",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s1"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "step:s1"
+     ],
+     "result": 38,
+     "reason": "add a place and one repeat: 34 + 4",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2#0",
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6",
+      "step:s7",
+      "step:s8",
+      "step:s9",
+      "step:s10",
+      "step:s11"
+     ],
+     "result": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22,
+      26,
+      30,
+      34,
+      38
+     ],
+     "reason": "the places",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s1"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s1"
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      14
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s1"
+     ],
+     "values": [
+      14,
+      4
+     ],
+     "out": [
+      18
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s1"
+     ],
+     "values": [
+      18,
+      4
+     ],
+     "out": [
+      22
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s7",
+      "step:s1"
+     ],
+     "values": [
+      22,
+      4
+     ],
+     "out": [
+      26
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s1"
+     ],
+     "values": [
+      26,
+      4
+     ],
+     "out": [
+      30
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s9",
+      "step:s1"
+     ],
+     "values": [
+      30,
+      4
+     ],
+     "out": [
+      34
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "step:s1"
+     ],
+     "values": [
+      34,
+      4
+     ],
+     "out": [
+      38
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "qf98d859d9e",
+ "family": "frac_as_sum(k,x)#2",
+ "givens": {
+  "x": [
+   9,
+   5
+  ],
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "place:1",
+      "given:x#1"
+     ],
+     "result": [
+      1,
+      5
+     ],
+     "reason": "one part of size 1/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:k"
+     ],
+     "result": 2,
+     "reason": "all but one addend are one part each: 3 − 1",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "result": 7,
+     "reason": "take the parts already used from the parts: 9 − 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:x#1"
+     ],
+     "result": [
+      7,
+      5
+     ],
+     "reason": "the last addend holds the other 7 parts: 7/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s1",
+      "step:s4"
+     ],
+     "result": [
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       7,
+       5
+      ]
+     ],
+     "reason": "the addends",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "values": [
+      9,
+      2
+     ],
+     "out": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "q0f30f709e5",
+ "family": "nl_locate(line,x)#4",
+ "givens": {
+  "x": 3470,
+  "line": [
+   5,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     400000
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 4,
+     "reason": "4 gaps from the mark labelled 0 to the one labelled 400000",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": 100000,
+     "reason": "400,000 is 4 with its digits moved 5 places left: 100,000 times",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:line#1#1#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:x",
+      "step:s2"
+     ],
+     "result": [
+      0,
+      3470
+     ],
+     "reason": "3,470 is 0 groups of 100,000 and 3,470 more",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 1,
+     "reason": "so it lies between mark 0 and mark 1",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3#0",
+      "step:s4"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "between these marks",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "values": [
+      400000,
+      4
+     ],
+     "out": [
+      100000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:x",
+      "step:s2"
+     ],
+     "values": [
+      3470,
+      100000
+     ],
+     "out": [
+      0,
+      3470
+     ]
+    }
+   ]
+  }
+ ]
+}

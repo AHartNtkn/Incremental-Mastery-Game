@@ -1,0 +1,142 @@
+{
+ "id": "qb137b9357a",
+ "family": "nl_locate(line,x)#1",
+ "givens": {
+  "x": "0.5",
+  "line": [
+   11,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 10,
+     "reason": "10 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      10
+     ],
+     "reason": "1 cut into 10 equal parts: each is 1/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      5,
+      10
+     ],
+     "reason": "0.5: 5 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      5,
+      10
+     ],
+     "reason": "5 tenths is 5/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s2#0"
+     ],
+     "result": 5,
+     "reason": "5 ÷ 1 is 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s2#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s4#0",
+      "step:s2#0"
+     ],
+     "values": [
+      5,
+      1
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

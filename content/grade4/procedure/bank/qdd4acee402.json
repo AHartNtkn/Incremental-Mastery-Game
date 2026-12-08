@@ -1,0 +1,76 @@
+{
+ "id": "qdd4acee402",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 7,
+  "unit": "kg",
+  "to": "g"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "1 kg is 1,000 g",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": 7000,
+     "reason": "7 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      7,
+      1000
+     ],
+     "out": [
+      7000
+     ]
+    }
+   ]
+  }
+ ]
+}

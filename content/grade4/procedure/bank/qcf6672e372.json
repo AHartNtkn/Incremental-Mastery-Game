@@ -1,0 +1,125 @@
+{
+ "id": "qcf6672e372",
+ "family": "how_many_fit(A,s)#2",
+ "givens": {
+  "A": [
+   "qty",
+   1,
+   "L"
+  ],
+  "s": [
+   "qty",
+   1,
+   "mL"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:A#2",
+      "given:s#2"
+     ],
+     "result": 1000,
+     "reason": "1 L is 1,000 mL",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:A#1"
+     ],
+     "result": 1000,
+     "reason": "1 × 1,000 is 1,000",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:A#1",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.one",
+     "inputs": [
+      "step:s2",
+      "given:s#1"
+     ],
+     "result": 1000,
+     "reason": "1000 ÷ 1 is 1000",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:s#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:A#1",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      1000
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "given:s#1"
+     ],
+     "values": [
+      1000,
+      1
+     ],
+     "out": [
+      1000
+     ]
+    }
+   ]
+  }
+ ]
+}

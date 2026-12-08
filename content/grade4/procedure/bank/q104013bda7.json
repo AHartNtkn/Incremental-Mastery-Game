@@ -1,0 +1,194 @@
+{
+ "id": "q104013bda7",
+ "family": "per_each_total(each,n)",
+ "givens": {
+  "n": 80,
+  "each": [
+   3,
+   2
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.fact",
+     "inputs": [
+      "given:each#0",
+      "given:each#1"
+     ],
+     "result": 5,
+     "reason": "add the first of the numbers and the second of the numbers: 3 + 2",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write how many, 80, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "result": 40,
+     "reason": "the tens digit of how many times the ones digit of the amount for each: 8 × 5 = 40",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 400,
+     "reason": "8 tens × 5 = 40 tens, which is 400",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:each#0",
+      "given:each#1"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:each#0",
+      "given:each#1"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:n",
+      "step:s1"
+     ],
+     "values": [
+      80,
+      5
+     ],
+     "out": [
+      400
+     ]
+    },
+    {
+     "id": 3,
+     "name": "partial_products",
+     "parent": 2,
+     "params": [
+      "given:n",
+      "step:s1"
+     ],
+     "values": [
+      80,
+      5
+     ],
+     "out": [
+      400
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "values": [
+      8,
+      5
+     ],
+     "out": [
+      40
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

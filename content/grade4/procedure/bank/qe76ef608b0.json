@@ -1,0 +1,79 @@
+{
+ "id": "qe76ef608b0",
+ "family": "shape_kind_from_attributes(attributes,kinds)",
+ "givens": {
+  "attributes": {
+   "right_angles": 0,
+   "parallel_pairs": 1
+  },
+  "kinds": [
+   "rectangle",
+   "rhombus",
+   "square",
+   "trapezoid"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.can_have",
+     "inputs": [
+      "given:kinds#0",
+      "given:attributes"
+     ],
+     "result": false,
+     "reason": "can a rectangle have these?"
+    },
+    {
+     "id": "s2",
+     "rule": "geo.can_have",
+     "inputs": [
+      "given:kinds#1",
+      "given:attributes"
+     ],
+     "result": false,
+     "reason": "can a rhombus have these?"
+    },
+    {
+     "id": "s3",
+     "rule": "geo.can_have",
+     "inputs": [
+      "given:kinds#2",
+      "given:attributes"
+     ],
+     "result": false,
+     "reason": "can a square have these?"
+    },
+    {
+     "id": "s4",
+     "rule": "geo.can_have",
+     "inputs": [
+      "given:kinds#3",
+      "given:attributes"
+     ],
+     "result": true,
+     "reason": "can a trapezoid have these?"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:kinds#3"
+     ],
+     "result": "trapezoid",
+     "reason": "the kinds that can have them",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,800 @@
+{
+ "id": "q325cdb5c36",
+ "family": "perimeter_expr_match(exprs,shapes)",
+ "givens": {
+  "shapes": [
+   [
+    "V",
+    {
+     "polygon": [
+      [
+       0.0,
+       22.4
+      ],
+      [
+       55.5,
+       0.0
+      ],
+      [
+       85.9,
+       21.4
+      ],
+      [
+       10.6,
+       52.5
+      ]
+     ],
+     "parallel_pairs": 1,
+     "side_labels": [
+      [
+       6,
+       1,
+       2
+      ],
+      [
+       3,
+       1,
+       4
+      ],
+      null,
+      null
+     ]
+    }
+   ],
+   [
+    "W",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       10.8,
+       34.0
+      ],
+      [
+       77.2,
+       34.0
+      ],
+      [
+       66.5,
+       0.0
+      ]
+     ],
+     "parallel_pairs": 2,
+     "side_labels": [
+      null,
+      [
+       6,
+       1,
+       2
+      ],
+      [
+       3,
+       1,
+       4
+      ],
+      null
+     ]
+    }
+   ],
+   [
+    "X",
+    {
+     "polygon": [
+      [
+       0.0,
+       80.5
+      ],
+      [
+       19.2,
+       11.4
+      ],
+      [
+       38.5,
+       80.5
+      ]
+     ],
+     "lines": [
+      [
+       [
+        19.1,
+        0.0
+       ],
+       [
+        19.1,
+        93.3
+       ]
+      ]
+     ],
+     "parallel_pairs": 0,
+     "side_labels": [
+      [
+       6,
+       1,
+       2
+      ],
+      null,
+      [
+       3,
+       1,
+       4
+      ]
+     ]
+    }
+   ],
+   [
+    "Y",
+    {
+     "polygon": [
+      [
+       67.1,
+       17.4
+      ],
+      [
+       9.9,
+       46.3
+      ],
+      [
+       74.2,
+       47.0
+      ],
+      [
+       131.4,
+       18.1
+      ]
+     ],
+     "lines": [
+      [
+       [
+        0.0,
+        48.4
+       ],
+       [
+        144.6,
+        14.6
+       ]
+      ],
+      [
+       [
+        63.1,
+        0.0
+       ],
+       [
+        78.2,
+        62.9
+       ]
+      ]
+     ],
+     "side_labels": [
+      null,
+      null,
+      null,
+      [
+       6,
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   [
+    "Z",
+    {
+     "polygon": [
+      [
+       39.1,
+       11.3
+      ],
+      [
+       9.9,
+       25.9
+      ],
+      [
+       9.9,
+       87.4
+      ],
+      [
+       39.1,
+       102.0
+      ],
+      [
+       68.2,
+       87.4
+      ],
+      [
+       68.2,
+       25.9
+      ]
+     ],
+     "lines": [
+      [
+       [
+        39.1,
+        0.0
+       ],
+       [
+        39.1,
+        112.5
+       ]
+      ],
+      [
+       [
+        75.0,
+        58.0
+       ],
+       [
+        0.0,
+        58.0
+       ]
+      ]
+     ],
+     "side_labels": [
+      null,
+      [
+       6,
+       1,
+       2
+      ],
+      [
+       3,
+       1,
+       4
+      ],
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  ],
+  "exprs": [
+   "(2 × 6 1/2) + 3 1/4",
+   "4 × 6 1/2",
+   "(2 × 6 1/2) + (4 × 3 1/4)",
+   "(2 × 6 1/2) + (2 × 3 1/4)"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.opposite_equal",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "reason": "two pairs of parallel sides: opposite sides are equal",
+     "aux": [
+      {
+       "op": "geo.opposite_equal"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#1#1#side_labels#2"
+     ],
+     "result": [
+      3,
+      1,
+      4
+     ],
+     "reason": "side 1 equals side 3: [3, 1, 4]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#1#1#side_labels#1"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 4 equals side 2: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shapes#2#1",
+      "given:shapes#2#1#lines#0"
+     ],
+     "result": [
+      [
+       0,
+       1
+      ]
+     ],
+     "reason": "fold on the line of symmetry: the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#2#1#side_labels#0"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 2 equals side 1: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shapes#3#1",
+      "given:shapes#3#1#lines#0"
+     ],
+     "result": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "reason": "fold on the line of symmetry: the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shapes#3#1",
+      "given:shapes#3#1#lines#1"
+     ],
+     "result": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "reason": "fold on the line of symmetry: the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#3#1#side_labels#3"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 3 equals side 4: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#3#1#side_labels#3"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 1 equals side 4: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 2 equals side 3: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shapes#4#1",
+      "given:shapes#4#1#lines#0"
+     ],
+     "result": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "reason": "fold on the line of symmetry: the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "geo.mirror_sides",
+     "inputs": [
+      "given:shapes#4#1",
+      "given:shapes#4#1#lines#1"
+     ],
+     "result": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "reason": "fold on the line of symmetry: the sides that land on each other are equal",
+     "aux": [
+      {
+       "op": "geo.mirror_sides"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#4#1#side_labels#1"
+     ],
+     "result": [
+      6,
+      1,
+      2
+     ],
+     "reason": "side 5 equals side 2: [6, 1, 2]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#4#1#side_labels#2"
+     ],
+     "result": [
+      3,
+      1,
+      4
+     ],
+     "reason": "side 4 equals side 3: [3, 1, 4]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "given:shapes#4#1#side_labels#2"
+     ],
+     "result": [
+      3,
+      1,
+      4
+     ],
+     "reason": "side 1 equals side 3: [3, 1, 4]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "copy",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      3,
+      1,
+      4
+     ],
+     "reason": "side 6 equals side 4: [3, 1, 4]",
+     "aux": [
+      {
+       "op": "copy"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#0",
+      "step:s2",
+      "given:shapes#1#1#side_labels#1",
+      "given:shapes#1#1#side_labels#2",
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "does (2 × 6 1/2) + 3 1/4 name shape W's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#0",
+      "given:shapes#2#1#side_labels#0",
+      "step:s5",
+      "given:shapes#2#1#side_labels#2"
+     ],
+     "result": true,
+     "reason": "does (2 × 6 1/2) + 3 1/4 name shape X's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#1",
+      "step:s2",
+      "given:shapes#1#1#side_labels#1",
+      "given:shapes#1#1#side_labels#2",
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "does 4 × 6 1/2 name shape W's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#1",
+      "given:shapes#2#1#side_labels#0",
+      "step:s5",
+      "given:shapes#2#1#side_labels#2"
+     ],
+     "result": false,
+     "reason": "does 4 × 6 1/2 name shape X's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#1",
+      "step:s9",
+      "step:s10",
+      "step:s8",
+      "given:shapes#3#1#side_labels#3"
+     ],
+     "result": true,
+     "reason": "does 4 × 6 1/2 name shape Y's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#2",
+      "step:s2",
+      "given:shapes#1#1#side_labels#1",
+      "given:shapes#1#1#side_labels#2",
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "does (2 × 6 1/2) + (4 × 3 1/4) name shape W's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#2",
+      "given:shapes#2#1#side_labels#0",
+      "step:s5",
+      "given:shapes#2#1#side_labels#2"
+     ],
+     "result": false,
+     "reason": "does (2 × 6 1/2) + (4 × 3 1/4) name shape X's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#2",
+      "step:s9",
+      "step:s10",
+      "step:s8",
+      "given:shapes#3#1#side_labels#3"
+     ],
+     "result": false,
+     "reason": "does (2 × 6 1/2) + (4 × 3 1/4) name shape Y's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#2",
+      "step:s15",
+      "given:shapes#4#1#side_labels#1",
+      "given:shapes#4#1#side_labels#2",
+      "step:s14",
+      "step:s13",
+      "step:s16"
+     ],
+     "result": true,
+     "reason": "does (2 × 6 1/2) + (4 × 3 1/4) name shape Z's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "geo.lengths_match",
+     "inputs": [
+      "given:exprs#3",
+      "step:s2",
+      "given:shapes#1#1#side_labels#1",
+      "given:shapes#1#1#side_labels#2",
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "does (2 × 6 1/2) + (2 × 3 1/4) name shape W's sides?",
+     "aux": [
+      {
+       "op": "geo.lengths_match"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "given:exprs#0",
+      "given:shapes#2#0",
+      "given:exprs#1",
+      "given:shapes#3#0",
+      "given:exprs#2",
+      "given:shapes#4#0",
+      "given:exprs#3",
+      "given:shapes#1#0"
+     ],
+     "result": [
+      "(2 × 6 1/2) + 3 1/4",
+      "X",
+      "4 × 6 1/2",
+      "Y",
+      "(2 × 6 1/2) + (4 × 3 1/4)",
+      "Z",
+      "(2 × 6 1/2) + (2 × 3 1/4)",
+      "W"
+     ],
+     "reason": "each expression with its shape",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

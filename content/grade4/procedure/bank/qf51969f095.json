@@ -1,0 +1,154 @@
+{
+ "id": "qf51969f095",
+ "family": "dec_equal_among(x,xs)#3",
+ "givens": {
+  "x": [
+   38,
+   100
+  ],
+  "xs": [
+   "0.038",
+   "0.38",
+   "38.0",
+   "380"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.write",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "0.38",
+     "reason": "38/100 as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "dec.pad",
+     "inputs": [
+      "step:s1",
+      "place:3"
+     ],
+     "result": "0.380",
+     "reason": "0.38 with 3 places"
+    },
+    {
+     "id": "s3",
+     "rule": "test.same",
+     "inputs": [
+      "step:s2",
+      "given:xs#0"
+     ],
+     "result": false,
+     "reason": "0.380 and 0.038: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "given:xs#1"
+     ],
+     "result": true,
+     "reason": "0.38 and 0.38: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "dec.pad",
+     "inputs": [
+      "given:xs#2",
+      "place:2"
+     ],
+     "result": "38.00",
+     "reason": "38.0 with 2 places",
+     "aux": [
+      {
+       "op": "dec.pad"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "step:s5"
+     ],
+     "result": false,
+     "reason": "0.38 and 38.00: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "dec.pad",
+     "inputs": [
+      "given:xs#3",
+      "place:2"
+     ],
+     "result": "380.00",
+     "reason": "380 with 2 places",
+     "aux": [
+      {
+       "op": "dec.pad"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.same",
+     "inputs": [
+      "step:s1",
+      "step:s7"
+     ],
+     "result": false,
+     "reason": "0.38 and 380.00: the same digits in the same places?",
+     "aux": [
+      {
+       "op": "test.same"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": "0.38",
+     "reason": "the equal numbers",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

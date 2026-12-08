@@ -1,0 +1,384 @@
+{
+ "id": "qbf801052ad",
+ "family": "shapes_of_kind(of,shapes)#1",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       55.3,
+       0.0
+      ],
+      [
+       27.6,
+       47.9
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       55.3,
+       0.0
+      ],
+      [
+       55.3,
+       36.9
+      ],
+      [
+       0.0,
+       36.9
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       36.9
+      ],
+      [
+       73.7,
+       36.9
+      ],
+      [
+       73.7,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0.0,
+       18.4
+      ],
+      [
+       46.1,
+       0.0
+      ],
+      [
+       92.1,
+       18.4
+      ],
+      [
+       46.1,
+       36.9
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       55.3
+      ],
+      [
+       55.2,
+       55.3
+      ],
+      [
+       55.2,
+       0.0
+      ]
+     ]
+    }
+   ],
+   [
+    "F",
+    {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       73.7,
+       0.0
+      ],
+      [
+       92.1,
+       36.9
+      ],
+      [
+       18.4,
+       36.9
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": "rhombus"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": false,
+     "reason": "is it a rhombus?"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "is it a rhombus?"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.equal_sides",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": false,
+     "reason": "do all the sides look the same length?",
+     "aux": [
+      {
+       "op": "geo.equal_sides"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "is it a rhombus?",
+     "aux": [
+      {
+       "op": "geo.is_rhombus"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "geo.equal_sides",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": true,
+     "reason": "do all the sides look the same length?",
+     "aux": [
+      {
+       "op": "geo.equal_sides"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "is it a rhombus?",
+     "aux": [
+      {
+       "op": "geo.is_rhombus"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#4#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "geo.equal_sides",
+     "inputs": [
+      "given:shapes#4#1"
+     ],
+     "result": true,
+     "reason": "do all the sides look the same length?",
+     "aux": [
+      {
+       "op": "geo.equal_sides"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "is it a rhombus?",
+     "aux": [
+      {
+       "op": "geo.is_rhombus"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shapes#5#1"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "geo.equal_sides",
+     "inputs": [
+      "given:shapes#5#1"
+     ],
+     "result": false,
+     "reason": "do all the sides look the same length?",
+     "aux": [
+      {
+       "op": "geo.equal_sides"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "geo.is_rhombus",
+     "inputs": [
+      "step:s14",
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "is it a rhombus?",
+     "aux": [
+      {
+       "op": "geo.is_rhombus"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#3#0",
+      "given:shapes#4#0"
+     ],
+     "result": [
+      "D",
+      "E"
+     ],
+     "reason": "the shapes of that kind",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

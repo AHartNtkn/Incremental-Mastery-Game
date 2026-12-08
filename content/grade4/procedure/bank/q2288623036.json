@@ -1,0 +1,310 @@
+{
+ "id": "q2288623036",
+ "family": "rect_sides_for_perimeter(P,whole)",
+ "givens": {
+  "P": 16,
+  "whole": true
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:P",
+      "place:2"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:P",
+         "place:2"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "place:1"
+     ],
+     "result": 7,
+     "reason": "take the width from a length and a width: 8 − 1",
+     "in": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.next",
+     "inputs": [
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "the next width: 2",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "take the width from a length and a width: 8 − 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "the next width: 3",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "step:s5"
+     ],
+     "result": 5,
+     "reason": "take the width from a length and a width: 8 − 3",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "the next width: 4",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "take the width from a length and a width: 8 − 4",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 5,
+     "reason": "the next width: 5",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "place:1",
+      "step:s4",
+      "step:s3",
+      "step:s6",
+      "step:s5",
+      "step:s8",
+      "step:s7"
+     ],
+     "result": [
+      7,
+      1,
+      6,
+      2,
+      5,
+      3,
+      4,
+      4
+     ],
+     "reason": "each length with its width",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:P",
+      "place:2"
+     ],
+     "values": [
+      16,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "place:1"
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s3"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s5"
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "step:s7"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

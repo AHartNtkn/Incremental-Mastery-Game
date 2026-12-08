@@ -1,0 +1,238 @@
+{
+ "id": "qc8186d9eeb",
+ "family": "missing_digit_compare(a,b)",
+ "givens": {
+  "a": "1,_72",
+  "b": "1,_85"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      7,
+      "_",
+      1
+     ],
+     "reason": "1,_72 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      5,
+      8,
+      "_",
+      1
+     ],
+     "reason": "1,_85 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 1 and 1",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.same_blank",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": "=",
+     "reason": "the blank in both hundreds: equal whatever it is",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "op": "cmp.same_blank"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 7 and 8",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s3",
+      "step:s8"
+     ],
+     "result": [
+      [
+       0,
+       "<"
+      ],
+      [
+       1,
+       "<"
+      ],
+      [
+       2,
+       "<"
+      ],
+      [
+       3,
+       "<"
+      ],
+      [
+       4,
+       "<"
+      ],
+      [
+       5,
+       "<"
+      ],
+      [
+       6,
+       "<"
+      ],
+      [
+       7,
+       "<"
+      ],
+      [
+       8,
+       "<"
+      ],
+      [
+       9,
+       "<"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

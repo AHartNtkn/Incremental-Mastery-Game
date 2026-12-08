@@ -1,0 +1,69 @@
+{
+ "id": "qc4c44cddbe",
+ "family": "angles_fill_turn(d)",
+ "givens": {
+  "d": 10,
+  "turn": "circle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.full_turn",
+     "inputs": [
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360°"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": 36,
+     "reason": "360 ÷ 10: each digit moves one place down, 36",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:d"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:d"
+     ],
+     "values": [
+      360,
+      10
+     ],
+     "out": [
+      36
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "id": "qe298bbd7a9",
+ "family": "symmetry_lines_among(figures)#2",
+ "givens": {
+  "figures": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       26
+      ],
+      [
+       76,
+       49
+      ],
+      [
+       76,
+       7
+      ]
+     ],
+     "line": [
+      [
+       30,
+       0
+      ],
+      [
+       85,
+       56
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       3,
+       10
+      ],
+      [
+       58,
+       10
+      ],
+      [
+       30.5,
+       57.6
+      ]
+     ],
+     "line": [
+      [
+       0,
+       45
+      ],
+      [
+       75,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       73,
+       73
+      ],
+      [
+       73,
+       0
+      ]
+     ],
+     "line": [
+      [
+       0,
+       35
+      ],
+      [
+       90,
+       35
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       10
+      ],
+      [
+       123,
+       52
+      ],
+      [
+       105,
+       10
+      ]
+     ],
+     "line": [
+      [
+       68,
+       47
+      ],
+      [
+       112,
+       0
+      ]
+     ]
+    }
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#0#1",
+      "given:figures#0#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure A on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#1#1",
+      "given:figures#1#1#line"
+     ],
+     "result": true,
+     "reason": "fold figure B on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#2#1",
+      "given:figures#2#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure C on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#3#1",
+      "given:figures#3#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure D on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:figures#1#0"
+     ],
+     "result": "B",
+     "reason": "the figures whose line is a line of symmetry",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

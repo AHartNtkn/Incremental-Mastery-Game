@@ -1,0 +1,59 @@
+{
+ "id": "q55a3cd2218",
+ "family": "times_as_many_find_k(a,b)#2",
+ "givens": {
+  "a": 4,
+  "b": 36
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_times",
+     "inputs": [
+      "given:b",
+      "given:a"
+     ],
+     "result": "÷",
+     "reason": "how many times as many 36 is as 4: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:a"
+     ],
+     "result": 9,
+     "reason": "36 ÷ 4: 4 × 9 = 36",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:a"
+     ],
+     "values": [
+      36,
+      4
+     ],
+     "out": [
+      9
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

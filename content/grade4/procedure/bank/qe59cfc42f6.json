@@ -1,0 +1,300 @@
+{
+ "id": "qe59cfc42f6",
+ "family": "missing_digit_compare(a,b)",
+ "givens": {
+  "a": "27,_95",
+  "b": "2_,745"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      9,
+      "_",
+      7,
+      2
+     ],
+     "reason": "27,_95 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split_blank",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      5,
+      4,
+      7,
+      "_",
+      2
+     ],
+     "reason": "2_,745 in the place-value chart",
+     "aux": [
+      {
+       "op": "pv.split_blank"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.blank_values",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "reason": "the digits the blank can be",
+     "aux": [
+      {
+       "op": "cmp.blank_values"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 2 and 2",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.blank_cases",
+     "inputs": [
+      "step:s3",
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": {
+      "settled": [
+       [
+        0,
+        ">"
+       ],
+       [
+        1,
+        ">"
+       ],
+       [
+        2,
+        ">"
+       ],
+       [
+        3,
+        ">"
+       ],
+       [
+        4,
+        ">"
+       ],
+       [
+        5,
+        ">"
+       ],
+       [
+        6,
+        ">"
+       ],
+       [
+        8,
+        "<"
+       ],
+       [
+        9,
+        "<"
+       ]
+      ],
+      "open": [
+       7
+      ]
+     },
+     "reason": "the blank against 7 in the thousands: above 7 settles it one way, below the other",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "op": "cmp.blank_cases"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 7 and 7",
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 9 and 4",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits"
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.cases_join",
+     "inputs": [
+      "step:s3",
+      "step:s6",
+      "step:s9"
+     ],
+     "result": [
+      [
+       0,
+       ">"
+      ],
+      [
+       1,
+       ">"
+      ],
+      [
+       2,
+       ">"
+      ],
+      [
+       3,
+       ">"
+      ],
+      [
+       4,
+       ">"
+      ],
+      [
+       5,
+       ">"
+      ],
+      [
+       6,
+       ">"
+      ],
+      [
+       7,
+       ">"
+      ],
+      [
+       8,
+       "<"
+      ],
+      [
+       9,
+       "<"
+      ]
+     ],
+     "reason": "every digit with how the numbers compare",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "op": "cmp.cases_join"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

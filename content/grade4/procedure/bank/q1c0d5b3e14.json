@@ -1,0 +1,68 @@
+{
+ "id": "q1c0d5b3e14",
+ "family": "times_missing_whole(p,x)",
+ "givens": {
+  "x": [
+   1,
+   4
+  ],
+  "p": [
+   3,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.one",
+     "inputs": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "result": 3,
+     "reason": "3 ÷ 1 is 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "qb17754afde",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 1,
+  "unit": "h",
+  "to": "min"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 60,
+     "reason": "1 h is 60 min",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:q"
+     ],
+     "result": 60,
+     "reason": "1 × 60 is 60",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      60
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    }
+   ]
+  }
+ ]
+}

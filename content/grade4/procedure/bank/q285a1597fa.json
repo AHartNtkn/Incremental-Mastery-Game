@@ -1,0 +1,59 @@
+{
+ "id": "q285a1597fa",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 12,
+  "k": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "12 is 4 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 3,
+     "reason": "12 ÷ 4: 4 × 3 = 12",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "id": "q4e8490c7ea",
+ "family": "models_sum(models)",
+ "givens": {
+  "models": [
+   {
+    "wholes": 1,
+    "parts": 8,
+    "shaded": 8
+   },
+   {
+    "wholes": 1,
+    "parts": 8,
+    "shaded": 8
+   },
+   {
+    "wholes": 1,
+    "parts": 8,
+    "shaded": 8
+   },
+   {
+    "wholes": 1,
+    "parts": 8,
+    "shaded": 3
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "8 parts of size 1/8 is 8/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole"
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": [
+      3,
+      8
+     ],
+     "reason": "3 parts of size 1/8 is 3/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6#0"
+     ],
+     "result": 16,
+     "reason": "add the next of the parts: 8 + 8",
+     "after": [
+      "step:s13"
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s14",
+      "step:s9#0"
+     ],
+     "result": 24,
+     "reason": "add the next of the parts: 16 + 8",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s15",
+      "step:s12#0"
+     ],
+     "result": 27,
+     "reason": "add the next of the parts: 24 + 3",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s16",
+      "step:s3#1"
+     ],
+     "result": [
+      27,
+      8
+     ],
+     "reason": "27 parts of size 1/8 is 27/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s6#0",
+      "step:s9#0",
+      "step:s12#0"
+     ],
+     "values": [
+      8,
+      8,
+      8,
+      3
+     ],
+     "out": [
+      27
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

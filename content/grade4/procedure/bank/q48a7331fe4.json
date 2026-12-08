@@ -1,0 +1,756 @@
+{
+ "id": "q48a7331fe4",
+ "family": "measure_times(a,b)",
+ "givens": {
+  "a": [
+   "qty",
+   10,
+   "yd"
+  ],
+  "b": [
+   "qty",
+   9,
+   "in"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:a#2"
+     ],
+     "result": "ft",
+     "reason": "yd is told in ft",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a#2",
+      "step:s1"
+     ],
+     "result": 3,
+     "reason": "1 yd is 3 ft",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2",
+      "given:a#1"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:a#1",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s4",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s1",
+      "given:b#2"
+     ],
+     "result": 12,
+     "reason": "1 ft is 12 in",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the number of larger units, 30, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s14",
+        "span": 10
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the smaller units in one, 12, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s6#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#1",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "3 tens is 30",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6#1",
+      "place:1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 300,
+     "reason": "3 hundreds: 30 × 10 = 300",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#0"
+     ],
+     "result": 6,
+     "reason": "the tens digit of the number of larger units times the ones digit of the smaller units in one: 3 × 2 = 6",
+     "in": [
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s6#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s12",
+      "place:1"
+     ],
+     "result": 60,
+     "reason": "3 tens × 2 = 6 tens, which is 60",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": 360,
+     "reason": "add the first of the partial products and the second of the partial products: 300 + 60",
+     "in": [
+      1,
+      2,
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      6,
+      3
+     ],
+     "reason": "write the larger amount, 360, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "given:b#1"
+        ],
+        "out": "step:s24",
+        "span": 10
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s15#2",
+      "given:b#1"
+     ],
+     "result": "zero in this place",
+     "reason": "3 hundreds is less than 9: no group of 9 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15#2",
+      "step:s15#1"
+     ],
+     "result": 36,
+     "reason": "3 hundreds left and 6 tens make 36 tens",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s17",
+      "given:b#1"
+     ],
+     "result": "divide",
+     "reason": "36 tens is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s17",
+      "given:b#1"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 36 tens? 4, so 4 in the tens of the quotient",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s20",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s19",
+      "given:b#1"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 tens used",
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s19",
+         "given:b#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s17",
+      "step:s20"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 36 − 36: nothing is left",
+     "in": [
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "step:s20"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s21",
+      "step:s15#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s22",
+      "given:b#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s23"
+     ],
+     "result": 40,
+     "reason": "read the quotient: the groups from each place off the chart: 40",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a#1",
+      "step:s2"
+     ],
+     "values": [
+      10,
+      3
+     ],
+     "out": [
+      30
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      30,
+      12
+     ],
+     "out": [
+      360
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      30,
+      12
+     ],
+     "out": [
+      360
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s5#1",
+      "step:s6#0"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s11",
+      "step:s13"
+     ],
+     "values": [
+      300,
+      60
+     ],
+     "out": [
+      360
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "step:s13"
+     ],
+     "values": [
+      300,
+      60
+     ],
+     "out": [
+      360
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s14",
+      "given:b#1"
+     ],
+     "values": [
+      360,
+      9
+     ],
+     "out": [
+      40
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divide",
+     "parent": 7,
+     "params": [
+      "step:s14",
+      "given:b#1"
+     ],
+     "values": [
+      360,
+      9
+     ],
+     "out": [
+      40,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s19",
+      "given:b#1"
+     ],
+     "values": [
+      4,
+      9
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "sub_any",
+     "parent": 8,
+     "params": [
+      "step:s17",
+      "step:s20"
+     ],
+     "values": [
+      36,
+      36
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

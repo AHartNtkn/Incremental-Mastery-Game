@@ -3,7 +3,7 @@ candidates, rounding ranges, comparison diagrams and checks."""
 import catalog
 from teacher import (Ref, ans, chart, multiply, quotient, divide, divides, compare, add_any, sub_any, column_sub,
                      round_to, insert_all, factor_pairs, PLACE)
-from collected import form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay
+from collected import none_kept, form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate, fsay
 from collected import dec_counts
 from collected_whole import digit_value, words
 
@@ -138,7 +138,7 @@ def _tape_compare_parts(t):
 @form("divides_among", "divides_among")
 def _divides_among(t):
     keep = [n for n in items(t, "ns") if divides(t, n, t.g("k"), f"{n.value}").value]
-    return ans(t, keep or [Ref("place:none", "none")], f"the multiples of {t.givens['k']}")
+    return ans(t, keep or none_kept(), f"the multiples of {t.givens['k']}")
 
 
 @form("common_factor_among", "common_factor_among")
@@ -158,7 +158,7 @@ def _common_factor_among(t):
                 break
         if ok:
             keep.append(c)
-    return ans(t, keep or [Ref("place:none", "none")], "the factors of every number")
+    return ans(t, keep or none_kept(), "the factors of every number")
 
 
 # ---------------------------------------------------------------- rounding
@@ -223,7 +223,7 @@ def _answer_check(t):
     least = multiply(t, a, lead, "the first factor", "the second, rounded down")
     rel = compare(t, claim, least, f"the product is at least {least.value:,}; the claim is {claim.value:,}")
     if rel.value == "<":
-        return ans(t, [t.step("test.rel_matches", [rel, Ref("place:at_least", "at_least")], "the claim is too small")])
+        return ans(t, [t.step("test.at_least", [rel], "the claim is too small")])
     return ans(t, [t.step("test.equal", [multiply(t, a, b), claim], "work the product and compare")])
 
 
@@ -253,8 +253,8 @@ def blank_compare(t, a, b):
         if x.value == "_" and y.value == "_":
             rel = t.step("cmp.same_blank", [x, y], f"the blank in both {PLACE[k]}: equal whatever it is")
         elif "_" in (x.value, y.value):
-            side, c = ("a", y) if x.value == "_" else ("b", x)
-            case = t.step("cmp.blank_cases", [cases[-1][1] if cases else ds, c, Ref(f"place:{side}", side)],
+            c = y if x.value == "_" else x
+            case = t.step("cmp.blank_cases", [cases[-1][1] if cases else ds, x, y],
                           f"the blank against {c.value} in the {PLACE[k]}: above {c.value} settles it one way, below the other")
             cases.append((case, case["open"]))
             val = c

@@ -1,0 +1,68 @@
+{
+ "id": "qd4be9c0b5e",
+ "family": "groups_count(t,x)#2",
+ "givens": {
+  "t": [
+   8,
+   3
+  ],
+  "x": [
+   2,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:t#0",
+      "given:x#0"
+     ],
+     "result": 4,
+     "reason": "8 ÷ 2: 2 × 4 = 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:t#0",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:t#0",
+      "given:x#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

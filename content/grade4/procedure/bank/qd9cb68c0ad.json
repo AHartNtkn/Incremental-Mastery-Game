@@ -1,0 +1,940 @@
+{
+ "id": "qd9cb68c0ad",
+ "family": "convert(q,to,unit)#3",
+ "givens": {
+  "q": [
+   8,
+   1,
+   2
+  ],
+  "unit": "km",
+  "to": "m"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:q#2"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "a whole is 2/2",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:q#0",
+      "step:s2#0"
+     ],
+     "result": 16,
+     "reason": "multiply the wholes by the parts in one whole: 8 × 2",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q#0",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s4",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s3",
+      "given:q#1"
+     ],
+     "result": 17,
+     "reason": "add the parts in the wholes and the extra parts: 16 + 1",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:q#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": 17000,
+     "reason": "17 × 1,000: each digit moves 3 places up",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s5",
+      "given:q#2"
+     ],
+     "result": "make a whole",
+     "reason": "17000 parts are at least 2: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      7,
+      1
+     ],
+     "reason": "write the parts, 17,000, in the place-value chart, one digit per place",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7#4",
+      "given:q#2"
+     ],
+     "result": "zero in this place",
+     "reason": "1 ten-thousand is less than 2: no group of 2 ten-thousands",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7#4",
+      "step:s7#3"
+     ],
+     "result": 17,
+     "reason": "1 ten-thousand left and 7 thousands make 17 thousands",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "given:q#2"
+     ],
+     "result": "divide",
+     "reason": "17 thousands is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "given:q#2"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 17 thousands? 8, so 8 in the thousands of the quotient",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "given:q#2"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 thousands used",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:q#2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the thousands used, 16, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s12"
+        ],
+        "out": "step:s15",
+        "span": 5
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7#3",
+      "step:s13#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      7,
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7#3",
+      "step:s13#0"
+     ],
+     "result": 1,
+     "reason": "subtract the thousands digits: 7 − 6",
+     "after": [
+      "step:s14"
+     ],
+     "in": [
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7#3",
+         "step:s13#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7#4",
+      "step:s13#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the ten-thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      4,
+      5,
+      7,
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7#4",
+      "step:s13#1"
+     ],
+     "result": 0,
+     "reason": "subtract the ten-thousands digits: 1 − 1: nothing is left",
+     "after": [
+      "step:s16"
+     ],
+     "in": [
+      4,
+      5,
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7#4",
+         "step:s13#1"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s7#2"
+     ],
+     "result": 10,
+     "reason": "1 thousand left and 0 hundreds make 10 hundreds",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s18",
+      "given:q#2"
+     ],
+     "result": "divide",
+     "reason": "10 hundreds is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s18",
+      "given:q#2"
+     ],
+     "result": 5,
+     "reason": "how many 2s fit in 10 hundreds? 5, so 5 in the hundreds of the quotient",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s20",
+      "given:q#2"
+     ],
+     "result": 10,
+     "reason": "5 × 2 = 10 hundreds used",
+     "in": [
+      4,
+      5,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "given:q#2"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s18",
+      "step:s21"
+     ],
+     "result": 0,
+     "reason": "take the hundreds used from the hundreds there are: 10 − 10: nothing is left",
+     "in": [
+      4,
+      5,
+      12
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "step:s21"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s7#1"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the tens are just the 0 tens",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s23",
+      "given:q#2"
+     ],
+     "result": 0,
+     "reason": "so 0 in the tens of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s7#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s25",
+      "given:q#2"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s20",
+      "step:s24",
+      "step:s26"
+     ],
+     "result": 8500,
+     "reason": "read the quotient: the groups from each place off the chart: 8500",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:q#0",
+      "given:q#1",
+      "given:q#2"
+     ],
+     "values": [
+      8,
+      1,
+      2
+     ],
+     "out": [
+      17
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:q#0",
+      "step:s2#0"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "given:q#1"
+     ],
+     "values": [
+      16,
+      1
+     ],
+     "out": [
+      17
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s1"
+     ],
+     "values": [
+      17,
+      1000
+     ],
+     "out": [
+      17000
+     ]
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:q#2"
+     ],
+     "values": [
+      17000,
+      2
+     ],
+     "out": [
+      8500,
+      0
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divide",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "given:q#2"
+     ],
+     "values": [
+      17000,
+      2
+     ],
+     "out": [
+      8500,
+      0
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "given:q#2"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ],
+     "values": [
+      17,
+      16
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "column_sub",
+     "parent": 7,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ],
+     "values": [
+      17,
+      16
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "sub_digits",
+     "parent": 8,
+     "params": [
+      "step:s7#3",
+      "step:s13#0"
+     ],
+     "values": [
+      7,
+      6
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 8,
+     "params": [
+      "step:s7#4",
+      "step:s13#1"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s20",
+      "given:q#2"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s18",
+      "step:s21"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

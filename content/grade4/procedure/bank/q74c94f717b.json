@@ -1,0 +1,83 @@
+{
+ "id": "q74c94f717b",
+ "family": "times_missing_frac(k,p)",
+ "givens": {
+  "k": 6,
+  "p": [
+   12,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:p#0",
+      "given:k"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:p#0",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:p#1"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "each of the 6 equal groups holds 2 parts of size 1/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p#0",
+      "given:k"
+     ],
+     "values": [
+      12,
+      6
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

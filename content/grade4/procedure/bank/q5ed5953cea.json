@@ -1,0 +1,598 @@
+{
+ "id": "q5ed5953cea",
+ "family": "frac_as_whole_times(ways,x)#1",
+ "givens": {
+  "x": [
+   8,
+   3
+  ],
+  "ways": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "1 is a factor of every number: 1 × 8 = 8",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1",
+      "given:x#0"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 8 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "is 8 in the 2s facts?",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "2 × what is 8? 4",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "given:x#0"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 4 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#0",
+      "step:s7"
+     ],
+     "result": false,
+     "reason": "is 8 in the 3s facts?",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s7"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s11",
+      "step:s6",
+      "given:x#0"
+     ],
+     "result": "stop",
+     "reason": "4 has reached the partner 4: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.one",
+     "inputs": [
+      "given:x#0",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "8 ÷ 1 is 8",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s13",
+      "given:x#1"
+     ],
+     "result": [
+      8,
+      3
+     ],
+     "reason": "8 parts are 1 group of 8 parts: 1 × 8/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s15",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "8 ÷ 2: 2 × 4 = 8",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s16",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s15",
+      "given:x#1"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "8 parts are 2 groups of 4 parts: 2 × 4/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s17",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "8 ÷ 4: 4 × 2 = 8",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s6"
+        ],
+        "out": "step:s17",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "given:x#1"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "8 parts are 4 groups of 2 parts: 4 × 2/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s14",
+      "step:s2",
+      "step:s16",
+      "step:s6",
+      "step:s18"
+     ],
+     "result": [
+      1,
+      [
+       8,
+       3
+      ],
+      2,
+      [
+       4,
+       3
+      ],
+      4,
+      [
+       2,
+       3
+      ]
+     ],
+     "reason": "each whole number with its fraction",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:x#0"
+     ],
+     "values": [
+      8
+     ],
+     "out": [
+      1,
+      2,
+      4,
+      8,
+      true,
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      4
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s7"
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 4,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1#0"
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 5,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s6"
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

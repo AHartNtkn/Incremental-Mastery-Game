@@ -1,0 +1,811 @@
+{
+ "id": "qfd9a1a0f89",
+ "family": "data_sum_greatest(k,plot)",
+ "givens": {
+  "plot": [
+   [
+    [
+     1,
+     4
+    ],
+    3
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    4
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:k",
+      "given:plot#3#1"
+     ],
+     "result": 2,
+     "reason": "take those above this value from the measurements still to take: 3 − 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:plot#3#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "given:plot#2#0#0"
+     ],
+     "result": 6,
+     "reason": "multiply the number of groups by the parts in each: 2 × 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:plot#2#0#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:plot#2#0#1"
+     ],
+     "result": [
+      6,
+      4
+     ],
+     "reason": "6 parts of size 1/4 is 6/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": "make a whole",
+     "reason": "6 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 6? 1",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3#1",
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 6 − 4",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "given:plot#3#0",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "add the wholes and the wholes the parts make: 1 + 1",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:plot#3#0",
+         "step:s5"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s10",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      2,
+      2,
+      4
+     ],
+     "reason": "2 and 2/4: 2 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:plot#3#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:plot#2#0#0"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s3#0"
+     ],
+     "values": [
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:plot#3#0"
+     ],
+     "values": [
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divide",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s6",
+      "step:s3#1"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:plot#3#0",
+      "step:s6"
+     ],
+     "values": [
+      1,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:k",
+      "given:plot#3#1"
+     ],
+     "result": 2,
+     "reason": "take those above this value from the measurements still to take: 3 − 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:plot#3#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "given:plot#2#0#0"
+     ],
+     "result": 6,
+     "reason": "multiply the number of groups by the parts in each: 2 × 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:plot#2#0#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:plot#2#0#1"
+     ],
+     "result": [
+      6,
+      4
+     ],
+     "reason": "6 parts of size 1/4 is 6/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ],
+     "base": "whole_numbers_as_fractions"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 10,
+     "reason": "add the second of the parts and the first of the parts: 6 + 4",
+     "in": [
+      2,
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s5",
+      "step:s3#1"
+     ],
+     "result": "make a whole",
+     "reason": "10 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s5",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 10? 2",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s3#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 10 − 8",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s9",
+      "step:s3#1"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s11",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      2,
+      2,
+      4
+     ],
+     "reason": "2 and 2/4: 2 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:plot#3#1"
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:plot#2#0#0"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s5#0",
+      "step:s3#0"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      10
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divide",
+     "parent": 4,
+     "params": [
+      "step:s6",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s6",
+      "step:s9"
+     ],
+     "values": [
+      10,
+      8
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

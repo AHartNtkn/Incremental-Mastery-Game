@@ -1,0 +1,57 @@
+{
+ "id": "q9116627865",
+ "family": "number_words(n)",
+ "givens": {
+  "n": 98000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      98,
+      0
+     ],
+     "reason": "98,000 is 98 thousand and 0"
+    },
+    {
+     "id": "s2",
+     "rule": "name.write",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      "ninety-eight"
+     ],
+     "reason": "98 in words, then “thousand”",
+     "aux": [
+      {
+       "op": "name.write"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.join",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "ninety-eight",
+      "thousand"
+     ],
+     "reason": "the thousands' name, then “thousand”; nothing is left over"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

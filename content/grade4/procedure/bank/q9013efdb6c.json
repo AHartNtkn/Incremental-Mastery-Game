@@ -1,0 +1,63 @@
+{
+ "id": "q9013efdb6c",
+ "family": "triangle_kind_by_angles(angles)",
+ "givens": {
+  "angles": [
+   36,
+   72,
+   72
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.kind",
+     "inputs": [
+      "given:angles#0"
+     ],
+     "result": "acute",
+     "reason": "36°"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.kind",
+     "inputs": [
+      "given:angles#1"
+     ],
+     "result": "acute",
+     "reason": "72°"
+    },
+    {
+     "id": "s3",
+     "rule": "ang.kind",
+     "inputs": [
+      "given:angles#2"
+     ],
+     "result": "acute",
+     "reason": "72°"
+    },
+    {
+     "id": "s4",
+     "rule": "geo.triangle_kind",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3"
+     ],
+     "result": "acute",
+     "reason": "a right angle makes it right, an obtuse one obtuse, otherwise acute",
+     "aux": [
+      {
+       "op": "geo.triangle_kind"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

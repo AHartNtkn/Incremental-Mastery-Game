@@ -1,0 +1,47 @@
+{
+ "id": "qc6dae9ec0d",
+ "family": "divides_test(k,n)",
+ "givens": {
+  "k": 8,
+  "n": 50
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 50 in the 8s facts?",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      50,
+      8
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

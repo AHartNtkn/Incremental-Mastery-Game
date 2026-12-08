@@ -1,0 +1,49 @@
+{
+ "id": "q5d435e4a60",
+ "family": "units_value(k,u)",
+ "givens": {
+  "k": 9,
+  "u": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:k",
+      "given:u"
+     ],
+     "result": 90,
+     "reason": "9 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "base": "properties_within_100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:u"
+     ],
+     "values": [
+      9,
+      10
+     ],
+     "out": [
+      90
+     ],
+     "base": "properties_within_100"
+    }
+   ]
+  }
+ ]
+}

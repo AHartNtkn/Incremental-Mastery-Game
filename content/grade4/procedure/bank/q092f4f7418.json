@@ -1,0 +1,734 @@
+{
+ "id": "q092f4f7418",
+ "family": "subset_sum(k,sizes,t)",
+ "givens": {
+  "sizes": [
+   [
+    12,
+    100
+   ],
+   [
+    22,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    25,
+    100
+   ]
+  ],
+  "k": 3,
+  "t": [
+   50,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sel.choose",
+     "inputs": [
+      "given:sizes#0",
+      "given:sizes#1",
+      "given:sizes#2",
+      "given:sizes#3",
+      "given:sizes#4",
+      "given:sizes#5"
+     ],
+     "result": [
+      [
+       12,
+       100
+      ],
+      [
+       22,
+       100
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "reason": "try these sizes",
+     "aux": [
+      {
+       "op": "sel.choose"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#0#1",
+      "step:s1#0#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0#0"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the parts, 12, in the place-value chart, one digit per place",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1#0"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "write one of the parts, 22, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#2#0"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write one of the parts, 16, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6",
+      "step:s5#0"
+     ],
+     "result": 10,
+     "reason": "and the next ones digit: 4 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 3,
+     "reason": "add the tens digits: 1 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s5#1"
+     ],
+     "result": 4,
+     "reason": "and the next tens digit: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10",
+      "step:s8#1"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the tens: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s8#0"
+     ],
+     "result": 50,
+     "reason": "read the sum off the chart: 50",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s13",
+      "step:s1#0#1"
+     ],
+     "result": [
+      50,
+      100
+     ],
+     "reason": "50 parts of size 1/100 is 50/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s14#1",
+      "given:t#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14#0"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write one number, 50, in the place-value chart, one digit per place",
+     "after": [
+      "step:s15"
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s14#0",
+         "given:t#0"
+        ],
+        "out": "step:s24",
+        "span": 9
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "given:t#0"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the other number, 50, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17",
+      "step:s19"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16#1",
+      "step:s18#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 5 and 5",
+     "after": [
+      "step:s21"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s16#0",
+      "step:s18#0"
+     ],
+     "result": "=",
+     "reason": "compare the ones: 0 and 0",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      4,
+      5
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s24",
+      "step:s14#1",
+      "step:s14#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 50 = 50, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": true,
+     "reason": "the sum against the total: equal only if the relation is =: it is"
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s1#2"
+     ],
+     "result": [
+      [
+       12,
+       100
+      ],
+      [
+       22,
+       100
+      ],
+      [
+       16,
+       100
+      ]
+     ],
+     "reason": "these add to the total",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ],
+     "after": [
+      "step:s26"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1#0#0",
+      "step:s1#1#0",
+      "step:s1#2#0"
+     ],
+     "values": [
+      12,
+      22,
+      16
+     ],
+     "out": [
+      50
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s1#0#0",
+      "step:s1#1#0",
+      "step:s1#2#0"
+     ],
+     "values": [
+      12,
+      22,
+      16
+     ],
+     "out": [
+      50
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 2,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s14#0",
+      "step:s14#1",
+      "given:t#0",
+      "given:t#1"
+     ],
+     "values": [
+      50,
+      100,
+      50,
+      100
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 3,
+     "name": "common_scale",
+     "parent": 2,
+     "params": [
+      "step:s14#0",
+      "step:s14#1",
+      "given:t#0",
+      "given:t#1"
+     ],
+     "values": [
+      50,
+      100,
+      50,
+      100
+     ],
+     "out": [
+      50,
+      50,
+      100
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 2,
+     "params": [
+      "step:s14#0",
+      "given:t#0"
+     ],
+     "values": [
+      50,
+      50
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare_big",
+     "parent": 4,
+     "params": [
+      "step:s14#0",
+      "given:t#0"
+     ],
+     "values": [
+      50,
+      50
+     ],
+     "out": [
+      "="
+     ]
+    }
+   ]
+  }
+ ]
+}

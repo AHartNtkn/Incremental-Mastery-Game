@@ -14,6 +14,7 @@ import itertools, json, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(PROC))
 import base_map, collected, teacher
 sys.path.insert(0, str(HERE.parents[3] / "procedure"))
 import construct  # noqa: E402
@@ -108,10 +109,10 @@ def _value(t, ref):
     kind, _, rest = ref.partition(":")
     name, _, comp = rest.partition("#")
     if kind == "place":
-        return int(name)
+        return int(name) if name.lstrip("-").isdigit() else name
     v = t.givens[name] if kind == "given" else next(x["result"] for x in t.steps if x["id"] == name)
     for c in comp.split("#") if comp else []:
-        v = v[int(c)]
+        v = v[int(c)] if isinstance(v, list) else v[c]
     return v
 
 

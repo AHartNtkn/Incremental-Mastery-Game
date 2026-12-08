@@ -1,0 +1,112 @@
+{
+ "id": "q993c240f0c",
+ "family": "clock_read(clock,period)",
+ "givens": {
+  "clock": {
+   "hour_hand_at": 7.08,
+   "minute_hand_at": 1
+  },
+  "period": "a.m."
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "clock.hour_hand",
+     "inputs": [
+      "given:clock#hour_hand_at"
+     ],
+     "result": 7,
+     "reason": "the number the hour hand has passed",
+     "aux": [
+      {
+       "op": "clock.hour_hand"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "place:5",
+      "given:clock#minute_hand_at"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:clock#minute_hand_at",
+         "place:5"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "clock.write",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "7:05",
+     "reason": "the time",
+     "aux": [
+      {
+       "op": "clock.write"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:period"
+     ],
+     "result": [
+      "7:05",
+      "a.m."
+     ],
+     "reason": "the time, in the morning or afternoon",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:clock#minute_hand_at",
+      "place:5"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

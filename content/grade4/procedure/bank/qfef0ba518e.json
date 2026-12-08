@@ -1,0 +1,96 @@
+{
+ "id": "qfef0ba518e",
+ "family": "pattern_has_parity(parity,start,step)",
+ "givens": {
+  "start": 3,
+  "step": 2,
+  "parity": "even"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write 3, 3, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "test.even",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "3 ends in 3",
+     "aux": [
+      {
+       "op": "test.even"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:step"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write 2, 2, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "test.even",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": true,
+     "reason": "2 ends in 2",
+     "aux": [
+      {
+       "op": "test.even"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pat.has_parity",
+     "inputs": [
+      "step:s2",
+      "step:s4",
+      "given:parity"
+     ],
+     "result": false,
+     "reason": "adding an even amount keeps the parity; adding an odd one changes it each time",
+     "aux": [
+      {
+       "op": "pat.has_parity"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

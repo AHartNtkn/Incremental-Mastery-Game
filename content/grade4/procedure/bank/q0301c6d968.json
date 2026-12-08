@@ -1,0 +1,112 @@
+{
+ "id": "q0301c6d968",
+ "family": "times_as_many_find_k(a,b)",
+ "givens": {
+  "a": [
+   "qty",
+   40,
+   "km"
+  ],
+  "b": [
+   "qty",
+   200,
+   "km"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_times",
+     "inputs": [
+      "given:b#1",
+      "given:a#1"
+     ],
+     "result": "÷",
+     "reason": "how many times as many 200 is as 40: divide",
+     "aux": [
+      {
+       "op": "mcmp.find_times"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:b#1",
+      "place:1"
+     ],
+     "result": 20,
+     "reason": "200 is 20 tens",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:b#1",
+         "given:a#1"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:a#1",
+      "place:1"
+     ],
+     "result": 4,
+     "reason": "40 is 4 tens",
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "20 ÷ 4: 4 × 5 = 20",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b#1",
+      "given:a#1"
+     ],
+     "values": [
+      200,
+      40
+     ],
+     "out": [
+      5
+     ]
+    }
+   ]
+  }
+ ]
+}

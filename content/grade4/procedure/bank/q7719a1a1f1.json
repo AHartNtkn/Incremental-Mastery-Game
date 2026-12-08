@@ -1,0 +1,62 @@
+{
+ "id": "q7719a1a1f1",
+ "family": "multiple_of(above,k)",
+ "givens": {
+  "k": 10,
+  "above": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "place:2",
+      "given:k"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "place:2"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "place:2"
+     ],
+     "values": [
+      10,
+      2
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    }
+   ]
+  }
+ ]
+}

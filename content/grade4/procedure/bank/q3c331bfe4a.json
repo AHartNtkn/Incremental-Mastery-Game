@@ -1,0 +1,86 @@
+{
+ "id": "q3c331bfe4a",
+ "family": "place_value_ratio(n,places)",
+ "givens": {
+  "n": 24473,
+  "places": [
+   "thousands",
+   "hundreds"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      3,
+      7,
+      4,
+      4,
+      2
+     ],
+     "reason": "write 24,473, 24,473, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "place:3"
+     ],
+     "result": 4000,
+     "reason": "the 4 in the thousands is worth 4,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#2",
+      "place:2"
+     ],
+     "result": 400,
+     "reason": "the 4 in the hundreds is worth 400",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "4,000 is 10 times 400",
+     "aux": [
+      {
+       "op": "pv.place_ratio"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

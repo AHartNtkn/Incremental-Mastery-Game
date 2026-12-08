@@ -1,0 +1,59 @@
+{
+ "id": "qfecba20baf",
+ "family": "times_as_many_find_small(b,k)#1",
+ "givens": {
+  "b": 81,
+  "k": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "81 is 9 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 9,
+     "reason": "81 ÷ 9: 9 × 9 = 81",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      81,
+      9
+     ],
+     "out": [
+      9
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

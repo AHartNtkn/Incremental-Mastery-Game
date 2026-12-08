@@ -1,0 +1,9718 @@
+{
+ "id": "qa34a3a78ab",
+ "family": "equiv_model_among(models,x)#3",
+ "givens": {
+  "x": [
+   6,
+   10
+  ],
+  "models": [
+   {
+    "wholes": 1,
+    "parts": 5,
+    "shaded": 3
+   },
+   {
+    "wholes": 1,
+    "parts": 10,
+    "shaded": 3
+   },
+   {
+    "wholes": 1,
+    "parts": 8,
+    "shaded": 6
+   },
+   {
+    "wholes": 1,
+    "parts": 6,
+    "shaded": 2
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s50",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s11#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "given:x#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s11#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#1",
+         "given:x#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#0",
+         "given:x#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s18#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      8,
+      9,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s18#1"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s22"
+        ],
+        "out": "step:s29",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s24",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#1",
+      "step:s25#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s29",
+      "step:s20",
+      "step:s20"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s33",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s36",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s35#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 10 is a multiple of the other: use 6 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s35#1",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s36"
+     ],
+     "in": [
+      15,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s35#1",
+         "given:x#1"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s35#0",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      15,
+      16,
+      18
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s35#0",
+         "given:x#1"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s39",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s35#1"
+     ],
+     "result": 36,
+     "reason": "multiply the second numerator by the first denominator: 6 × 6",
+     "in": [
+      15,
+      16,
+      19
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s35#1"
+        ],
+        "out": "step:s39",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one number, 20, in the place-value chart, one digit per place",
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s38",
+         "step:s39"
+        ],
+        "out": "step:s46",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s41",
+      "step:s43"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      15,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40#1",
+      "step:s42#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      15,
+      20,
+      21
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      15,
+      20,
+      21
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s46",
+      "step:s37",
+      "step:s37"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 20 < 36, so the fractions compare the same way",
+     "after": [
+      "step:s47"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s50",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "common_scale",
+     "parent": 8,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:x#0",
+      "step:s20#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s38#0",
+      "step:s38#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "common_scale",
+     "parent": 15,
+     "params": [
+      "step:s38#0",
+      "step:s38#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      20,
+      36,
+      60
+     ]
+    },
+    {
+     "id": 17,
+     "name": "multiply",
+     "parent": 16,
+     "params": [
+      "step:s38#1",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 18,
+     "name": "multiply",
+     "parent": 16,
+     "params": [
+      "step:s38#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      10
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 19,
+     "name": "multiply",
+     "parent": 16,
+     "params": [
+      "given:x#0",
+      "step:s38#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 20,
+     "name": "compare",
+     "parent": 15,
+     "params": [
+      "step:s42",
+      "step:s43"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "compare_big",
+     "parent": 20,
+     "params": [
+      "step:s42",
+      "step:s43"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s49",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s3#0",
+      "given:x#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s3#0"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s3#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s5"
+     ],
+     "result": 10,
+     "reason": "multiply the denominator by the scale: 5 × 2",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s6",
+      "step:s7",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in tenths: the parts are the same size, so the fractions are equal",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s10",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s10#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s10#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s10#0",
+         "given:x#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s12",
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s15",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s18",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s17#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s17#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s18"
+     ],
+     "in": [
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17#1",
+         "given:x#1"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s17#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17#0",
+         "given:x#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s17#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      7,
+      8,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s17#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s21"
+        ],
+        "out": "step:s28",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23",
+      "step:s25"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      7,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s22#1",
+      "step:s24#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      7,
+      12,
+      13
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      7,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s28",
+      "step:s19",
+      "step:s19"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      7
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s32",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s33",
+      "step:s32"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s35",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s34#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 10 is a multiple of the other: use 6 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s34#1",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s35"
+     ],
+     "in": [
+      14,
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s34#1",
+         "given:x#1"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s34#0",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      14,
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s34#0",
+         "given:x#1"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s38",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s34#1"
+     ],
+     "result": 36,
+     "reason": "multiply the second numerator by the first denominator: 6 × 6",
+     "in": [
+      14,
+      15,
+      18
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s34#1"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one number, 20, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s37",
+         "step:s38"
+        ],
+        "out": "step:s45",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40",
+      "step:s42"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      14,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s39#1",
+      "step:s41#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s44"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      14,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      14,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s45",
+      "step:s36",
+      "step:s36"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 20 < 36, so the fractions compare the same way",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      14
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s49",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s3#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "step:s3#1",
+      "step:s6"
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s11#0",
+      "step:s11#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "common_scale",
+     "parent": 4,
+     "params": [
+      "step:s11#0",
+      "step:s11#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s19#0",
+      "step:s19#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "common_scale",
+     "parent": 7,
+     "params": [
+      "step:s19#0",
+      "step:s19#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "step:s19#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "step:s19#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 8,
+     "params": [
+      "given:x#0",
+      "step:s19#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s23",
+      "step:s24"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare_big",
+     "parent": 12,
+     "params": [
+      "step:s23",
+      "step:s24"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s37#0",
+      "step:s37#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "common_scale",
+     "parent": 14,
+     "params": [
+      "step:s37#0",
+      "step:s37#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      20,
+      36,
+      60
+     ]
+    },
+    {
+     "id": 16,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "step:s37#1",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 17,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "step:s37#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      10
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 18,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "given:x#0",
+      "step:s37#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 14,
+     "params": [
+      "step:s41",
+      "step:s42"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s41",
+      "step:s42"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s65",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write one number, 6, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s11#1"
+        ],
+        "out": "step:s17",
+        "span": 6
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14",
+      "step:s16"
+     ],
+     "result": "<",
+     "reason": "1 place and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mul.double",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 12,
+     "reason": "the second fraction against one half: double its 6 parts, 6 × 2",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      5,
+      9
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one number, 12, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s19",
+         "given:x#1"
+        ],
+        "out": "step:s28",
+        "span": 9
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s21",
+      "step:s23"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#1",
+      "step:s22#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s20#0",
+      "step:s22#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 2 and 0",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      5,
+      9,
+      10,
+      11
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s17",
+      "step:s28"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s31",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s32",
+      "step:s31"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s34",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s33#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s33#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s34"
+     ],
+     "in": [
+      12,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s33#1",
+         "given:x#1"
+        ],
+        "out": "step:s35",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s33#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      12,
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s33#0",
+         "given:x#1"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s37",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s33#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      12,
+      13,
+      16
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s33#1"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s36",
+         "step:s37"
+        ],
+        "out": "step:s44",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s39",
+      "step:s41"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      12,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s38#1",
+      "step:s40#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      12,
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      12,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s44",
+      "step:s35",
+      "step:s35"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      12
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s48",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s49",
+      "step:s48"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s51",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s50#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 10 is a multiple of the other: use 6 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s50#1",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s51"
+     ],
+     "in": [
+      19,
+      20,
+      21
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s50#1",
+         "given:x#1"
+        ],
+        "out": "step:s52",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s53",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s50#0",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      19,
+      20,
+      22
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s50#0",
+         "given:x#1"
+        ],
+        "out": "step:s53",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s54",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s50#1"
+     ],
+     "result": 36,
+     "reason": "multiply the second numerator by the first denominator: 6 × 6",
+     "in": [
+      19,
+      20,
+      23
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s50#1"
+        ],
+        "out": "step:s54",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s55",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one number, 20, in the place-value chart, one digit per place",
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s53",
+         "step:s54"
+        ],
+        "out": "step:s61",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s57",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s58",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s57"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s56",
+      "step:s58"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      19,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s55#1",
+      "step:s57#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s60"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      19,
+      24,
+      25
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      19,
+      24,
+      25
+     ]
+    },
+    {
+     "id": "s63",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s61",
+      "step:s52",
+      "step:s52"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 20 < 36, so the fractions compare the same way",
+     "after": [
+      "step:s62"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      19
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s63"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s65",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "against_half",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1"
+     ],
+     "values": [
+      3,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 6,
+     "params": [
+      "step:s14",
+      "step:s12#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare_big",
+     "parent": 7,
+     "params": [
+      "step:s14",
+      "step:s12#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "against_half",
+     "parent": 5,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare",
+     "parent": 9,
+     "params": [
+      "step:s21",
+      "given:x#1"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare_big",
+     "parent": 10,
+     "params": [
+      "step:s21",
+      "given:x#1"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s35#0",
+      "step:s35#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "common_scale",
+     "parent": 12,
+     "params": [
+      "step:s35#0",
+      "step:s35#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 14,
+     "name": "multiply",
+     "parent": 13,
+     "params": [
+      "step:s35#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 15,
+     "name": "multiply",
+     "parent": 13,
+     "params": [
+      "step:s35#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 16,
+     "name": "multiply",
+     "parent": 13,
+     "params": [
+      "given:x#0",
+      "step:s35#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 12,
+     "params": [
+      "step:s39",
+      "step:s40"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s39",
+      "step:s40"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s53#0",
+      "step:s53#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "common_scale",
+     "parent": 19,
+     "params": [
+      "step:s53#0",
+      "step:s53#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      20,
+      36,
+      60
+     ]
+    },
+    {
+     "id": 21,
+     "name": "multiply",
+     "parent": 20,
+     "params": [
+      "step:s53#1",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 22,
+     "name": "multiply",
+     "parent": 20,
+     "params": [
+      "step:s53#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      10
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 23,
+     "name": "multiply",
+     "parent": 20,
+     "params": [
+      "given:x#0",
+      "step:s53#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 24,
+     "name": "compare",
+     "parent": 19,
+     "params": [
+      "step:s57",
+      "step:s58"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 25,
+     "name": "compare_big",
+     "parent": 24,
+     "params": [
+      "step:s57",
+      "step:s58"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts (2)",
+   "answer": "step:s39",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s11#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "given:x#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s11#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s18#0",
+      "given:x#0"
+     ],
+     "result": "already the same",
+     "reason": "both have 6 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: eighths are larger than tenths, so 6/8 is greater than 6/10",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s22",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s23",
+      "step:s22"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s25",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s24#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 10 is a multiple of the other: use 6 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s24#1",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s25"
+     ],
+     "in": [
+      9,
+      10,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s24#1",
+         "given:x#1"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s24#0",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      9,
+      10,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s24#0",
+         "given:x#1"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s28",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s24#1"
+     ],
+     "result": 36,
+     "reason": "multiply the second numerator by the first denominator: 6 × 6",
+     "in": [
+      9,
+      10,
+      13
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s24#1"
+        ],
+        "out": "step:s28",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one number, 20, in the place-value chart, one digit per place",
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s28"
+        ],
+        "out": "step:s35",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the other number, 36, in the place-value chart, one digit per place",
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s30",
+      "step:s32"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      9,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s29#1",
+      "step:s31#1"
+     ],
+     "result": "<",
+     "reason": "compare the tens: 2 and 3",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      9,
+      14,
+      15
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      9,
+      14,
+      15
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s35",
+      "step:s26",
+      "step:s26"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 20 < 36, so the fractions compare the same way",
+     "after": [
+      "step:s36"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      9
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s39",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s27#0",
+      "step:s27#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "common_scale",
+     "parent": 9,
+     "params": [
+      "step:s27#0",
+      "step:s27#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      20,
+      36,
+      60
+     ]
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 10,
+     "params": [
+      "step:s27#1",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 10,
+     "params": [
+      "step:s27#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      10
+     ],
+     "out": [
+      20
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 13,
+     "name": "multiply",
+     "parent": 10,
+     "params": [
+      "given:x#0",
+      "step:s27#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      36
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "compare",
+     "parent": 9,
+     "params": [
+      "step:s31",
+      "step:s32"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare_big",
+     "parent": 14,
+     "params": [
+      "step:s31",
+      "step:s32"
+     ],
+     "values": [
+      20,
+      36
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half (2)",
+   "answer": "step:s50",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s11#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "given:x#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s11#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#1",
+         "given:x#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#0",
+         "given:x#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s18#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      8,
+      9,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s18#1"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s22"
+        ],
+        "out": "step:s29",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s24",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#1",
+      "step:s25#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s29",
+      "step:s20",
+      "step:s20"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s33",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s36",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s35#0"
+     ],
+     "result": 4,
+     "reason": "the first fraction against one half: double its 2 parts, 2 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s36",
+      "step:s35#1"
+     ],
+     "result": "<",
+     "reason": "4 against the 6 parts of the whole: the first fraction is less than one half",
+     "in": [
+      15,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s36",
+         "step:s35#1"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "mul.double",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 12,
+     "reason": "the second fraction against one half: double its 6 parts, 6 × 2",
+     "aux": [
+      {
+       "key": "against_half:n",
+       "op": "mul.double"
+      }
+     ],
+     "in": [
+      15,
+      18
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one number, 12, in the place-value chart, one digit per place",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "aux": [
+      {
+       "key": "against_half:d,dbl",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s38",
+         "given:x#1"
+        ],
+        "out": "step:s47",
+        "span": 9
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the other number, 10, in the place-value chart, one digit per place",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40",
+      "step:s42"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s39#1",
+      "step:s41#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s44"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s39#0",
+      "step:s41#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 2 and 0",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      15,
+      18,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s37",
+      "step:s47"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s48"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s50",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "common_scale",
+     "parent": 8,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:x#0",
+      "step:s20#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s38#0",
+      "step:s38#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "against_half",
+     "parent": 15,
+     "params": [
+      "step:s38#0",
+      "step:s38#1"
+     ],
+     "values": [
+      2,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 16,
+     "params": [
+      "step:s40",
+      "step:s38#1"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "against_half",
+     "parent": 15,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 18,
+     "params": [
+      "step:s42",
+      "given:x#1"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s42",
+      "given:x#1"
+     ],
+     "values": [
+      12,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole",
+   "answer": "step:s41",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s11#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "given:x#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s11#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#1",
+         "given:x#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#0",
+         "given:x#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s18#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      8,
+      9,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s18#1"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s22"
+        ],
+        "out": "step:s29",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s24",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#1",
+      "step:s25#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s29",
+      "step:s20",
+      "step:s20"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s33",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s35#1",
+      "step:s35#0"
+     ],
+     "result": 4,
+     "reason": "take the first fraction's parts from the parts in a whole: 6 − 2",
+     "in": [
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s35#1",
+         "step:s35#0"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:x#1",
+      "given:x#0"
+     ],
+     "result": 4,
+     "reason": "take the second fraction's parts from the parts in a whole: 10 − 6",
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:x#0"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s36",
+      "step:s35#1",
+      "step:s37",
+      "given:x#1"
+     ],
+     "result": ">",
+     "reason": "each is 4 parts short of a whole: sixths are larger than tenths, so the first piece missing is larger",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,c_d,g1,g2",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "<",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction",
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s41",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "common_scale",
+     "parent": 8,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:x#0",
+      "step:s20#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s38#0",
+      "step:s38#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "sub_any",
+     "parent": 15,
+     "params": [
+      "step:s38#1",
+      "step:s38#0"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 17,
+     "name": "sub_any",
+     "parent": 15,
+     "params": [
+      "given:x#1",
+      "given:x#0"
+     ],
+     "values": [
+      10,
+      6
+     ],
+     "out": [
+      4
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts (3)",
+   "answer": "step:s42",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 5,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5
+     ],
+     "reason": "3 parts of size 1/5 is 3/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: rewrite the fraction in fifths as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "step:s3#1",
+      "given:x#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fifths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7",
+      "given:x#0"
+     ],
+     "result": "=",
+     "reason": "both in tenths: compare how many, 6 and 6",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#0"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 6 = 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "model 1: 3/5 = 6/10"
+    },
+    {
+     "id": "s11",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      3,
+      10
+     ],
+     "reason": "3 of the 10 squares in each whole are shaded"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s11#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in tenths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s11#0",
+      "given:x#0"
+     ],
+     "result": "<",
+     "reason": "both in tenths: compare how many, 3 and 6",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s11#0",
+         "given:x#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s13",
+      "step:s11#1",
+      "step:s11#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 6, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "model 2: 3/10 < 6/10"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#2"
+     ],
+     "result": 6,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s19",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 10 is a multiple of the other: use 8 × 10",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#1",
+      "given:x#1"
+     ],
+     "result": 80,
+     "reason": "8 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#1",
+         "given:x#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s18#0",
+      "given:x#1"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18#0",
+         "given:x#1"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s18#1"
+     ],
+     "result": 48,
+     "reason": "multiply the second numerator by the first denominator: 6 × 8",
+     "in": [
+      8,
+      9,
+      12
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s18#1"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write one number, 60, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s22"
+        ],
+        "out": "step:s29",
+        "span": 8
+       }
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the other number, 48, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s24",
+      "step:s26"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23#1",
+      "step:s25#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 6 and 4",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s29",
+      "step:s20",
+      "step:s20"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 60 > 48, so the fractions compare the same way",
+     "after": [
+      "step:s30"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": false,
+     "reason": "model 3: 6/8 > 6/10"
+    },
+    {
+     "id": "s33",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 6,
+     "reason": "count the equal parts in one whole",
+     "aux": [
+      {
+       "op": "cnt.parts"
+      }
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#3"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts",
+     "aux": [
+      {
+       "op": "cnt.shaded"
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s36",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s35#0",
+      "given:x#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s35#0"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "after": [
+      "step:s36"
+     ],
+     "in": [
+      15,
+      16
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s35#0"
+        ],
+        "out": "step:s37",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s38",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s35#0",
+      "step:s37"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 2 × 3",
+     "in": [
+      15,
+      17
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s35#0",
+         "step:s37"
+        ],
+        "out": "step:s38",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s39",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s35#1",
+      "step:s37"
+     ],
+     "result": 18,
+     "reason": "multiply the denominator by the scale: 6 × 3",
+     "in": [
+      15,
+      18
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s35#1",
+         "step:s37"
+        ],
+        "out": "step:s39",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s40",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s38",
+      "step:s39",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: eighteenths are smaller than tenths, so 6/18 is less than 6/10",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      15
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": false,
+     "reason": "model 4: 2/6 < 6/10"
+    },
+    {
+     "id": "s42",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "the models that show it, counted from the first as 0"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      5,
+      6,
+      10
+     ],
+     "out": [
+      6,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "step:s3#1"
+     ],
+     "values": [
+      10,
+      5
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s7"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s8",
+      "given:x#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 5,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "common_scale",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "step:s12#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      3,
+      10,
+      6,
+      10
+     ],
+     "out": [
+      3,
+      6,
+      10
+     ]
+    },
+    {
+     "id": 7,
+     "name": "compare",
+     "parent": 5,
+     "params": [
+      "step:s12#0",
+      "given:x#0"
+     ],
+     "values": [
+      3,
+      6
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "common_scale",
+     "parent": 8,
+     "params": [
+      "step:s20#0",
+      "step:s20#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      8,
+      6,
+      10
+     ],
+     "out": [
+      60,
+      48,
+      80
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#1",
+      "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      80
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 11,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "step:s20#0",
+      "given:x#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:x#0",
+      "step:s20#1"
+     ],
+     "values": [
+      6,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "step:s24",
+      "step:s25"
+     ],
+     "values": [
+      60,
+      48
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "step:s38#0",
+      "step:s38#1",
+      "given:x#0",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      6,
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "quotient",
+     "parent": 15,
+     "params": [
+      "given:x#0",
+      "step:s38#0"
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 17,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "step:s38#0",
+      "step:s41"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 18,
+     "name": "multiply",
+     "parent": 15,
+     "params": [
+      "step:s38#1",
+      "step:s41"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

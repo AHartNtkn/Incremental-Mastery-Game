@@ -1,0 +1,47 @@
+{
+ "id": "qb841a970ab",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 20000,
+  "u": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:3"
+     ],
+     "result": 20,
+     "reason": "20,000 is 20 thousands",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      20000,
+      1000
+     ],
+     "out": [
+      20
+     ]
+    }
+   ]
+  }
+ ]
+}

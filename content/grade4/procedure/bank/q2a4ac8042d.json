@@ -1,0 +1,47 @@
+{
+ "id": "q2a4ac8042d",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 10000,
+  "u": 10000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.self",
+     "inputs": [
+      "given:n",
+      "given:u"
+     ],
+     "result": 1,
+     "reason": "10000 ÷ 10000 is 1",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      10000,
+      10000
+     ],
+     "out": [
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

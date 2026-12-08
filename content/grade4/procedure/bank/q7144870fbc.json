@@ -1,0 +1,113 @@
+{
+ "id": "q7144870fbc",
+ "family": "digit_sum_multiple_of_9(n)",
+ "givens": {
+  "n": 648
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write 648, 648, in the place-value chart, one digit per place",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "add the next of the digits: 6 + 4",
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s2",
+      "step:s1#0"
+     ],
+     "result": 18,
+     "reason": "add the next of the digits: 10 + 8",
+     "aux": [
+      {
+       "key": "add_many:s_,x",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "step:s3",
+      "place:9"
+     ],
+     "result": true,
+     "reason": "is 18 in the 9s facts?",
+     "in": [
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1#2",
+      "step:s1#1",
+      "step:s1#0"
+     ],
+     "values": [
+      6,
+      4,
+      8
+     ],
+     "out": [
+      18
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "place:9"
+     ],
+     "values": [
+      18,
+      9
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

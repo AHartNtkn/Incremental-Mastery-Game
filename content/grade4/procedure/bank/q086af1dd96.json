@@ -1,0 +1,81 @@
+{
+ "id": "q086af1dd96",
+ "family": "nl_choose_line(lines,x)",
+ "givens": {
+  "x": [
+   1,
+   6
+  ],
+  "lines": [
+   3,
+   4,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:x#1",
+      "given:lines#0"
+     ],
+     "result": true,
+     "reason": "is 6 in the 3s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:lines#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "given:lines#0"
+     ],
+     "result": 3,
+     "reason": "this line's parts can each be cut equally into the new parts",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:lines#0"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      true
+     ]
+    }
+   ]
+  }
+ ]
+}

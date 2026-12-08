@@ -1,0 +1,983 @@
+{
+ "id": "qdd57561cbe",
+ "family": "divides_among(k,ns)",
+ "givens": {
+  "k": 8,
+  "ns": [
+   16,
+   28,
+   40,
+   54,
+   66,
+   72,
+   84,
+   96
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 16 in the 8s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#0",
+         "given:k"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 28 in the 8s facts?",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 40 in the 8s facts?",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#2",
+         "given:k"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 54 in the 8s facts?",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#3",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 66 in the 8s facts?",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#4",
+         "given:k"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.divides",
+     "inputs": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 72 in the 8s facts?",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#5",
+         "given:k"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#6"
+     ],
+     "result": [
+      4,
+      8
+     ],
+     "reason": "write 84, 84, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#6",
+         "given:k"
+        ],
+        "out": "step:s15",
+        "span": 9
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "8 tens is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.self",
+     "inputs": [
+      "step:s7#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 8s fit in 8 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s9"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8 tens used",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:k"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7#1",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 8 − 8: nothing is left",
+     "in": [
+      6,
+      7,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7#1",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s7#0"
+     ],
+     "result": 4,
+     "reason": "nothing left over, so the ones are just the 4 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s12",
+      "given:k"
+     ],
+     "result": "zero in this place",
+     "reason": "4 ones is less than 8: no group of 8 ones",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "given:k"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": false,
+     "reason": "4 left over: it does not divide",
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "given:ns#7"
+     ],
+     "result": [
+      6,
+      9
+     ],
+     "reason": "write 96, 96, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:ns#7",
+         "given:k"
+        ],
+        "out": "step:s26",
+        "span": 11
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s16#1",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "9 tens is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s16#1",
+      "given:k"
+     ],
+     "result": 1,
+     "reason": "how many 8s fit in 9 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s18"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8 tens used",
+     "in": [
+      10,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:k"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 9 − 8",
+     "in": [
+      10,
+      11,
+      13
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s16#1",
+         "step:s19"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s16#0"
+     ],
+     "result": 16,
+     "reason": "1 ten left and 6 ones make 16 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s21",
+      "given:k"
+     ],
+     "result": "divide",
+     "reason": "16 ones is at least 8: make groups of 8",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s21",
+      "given:k"
+     ],
+     "result": 2,
+     "reason": "how many 8s fit in 16 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s24",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s23",
+      "given:k"
+     ],
+     "result": 16,
+     "reason": "2 × 8 = 16 ones used",
+     "in": [
+      10,
+      11,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "given:k"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s21",
+      "step:s24"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 16 − 16: nothing is left",
+     "in": [
+      10,
+      11,
+      15
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s21",
+         "step:s24"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      10
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "given:ns#0",
+      "given:ns#2",
+      "given:ns#5",
+      "given:ns#7"
+     ],
+     "result": [
+      16,
+      40,
+      72,
+      96
+     ],
+     "reason": "the multiples of 8",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#0",
+      "given:k"
+     ],
+     "values": [
+      16,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#1",
+      "given:k"
+     ],
+     "values": [
+      28,
+      8
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#2",
+      "given:k"
+     ],
+     "values": [
+      40,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#3",
+      "given:k"
+     ],
+     "values": [
+      54,
+      8
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#4",
+      "given:k"
+     ],
+     "values": [
+      66,
+      8
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#5",
+      "given:k"
+     ],
+     "values": [
+      72,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 6,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      84,
+      8
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divide",
+     "parent": 6,
+     "params": [
+      "given:ns#6",
+      "given:k"
+     ],
+     "values": [
+      84,
+      8
+     ],
+     "out": [
+      1,
+      0,
+      4
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s9",
+      "given:k"
+     ],
+     "values": [
+      1,
+      8
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "sub_any",
+     "parent": 7,
+     "params": [
+      "step:s7#1",
+      "step:s10"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      96,
+      8
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 11,
+     "name": "divide",
+     "parent": 10,
+     "params": [
+      "given:ns#7",
+      "given:k"
+     ],
+     "values": [
+      96,
+      8
+     ],
+     "out": [
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s18",
+      "given:k"
+     ],
+     "values": [
+      1,
+      8
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 13,
+     "name": "sub_any",
+     "parent": 11,
+     "params": [
+      "step:s16#1",
+      "step:s19"
+     ],
+     "values": [
+      9,
+      8
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 14,
+     "name": "fact_or_one",
+     "parent": 11,
+     "params": [
+      "step:s23",
+      "given:k"
+     ],
+     "values": [
+      2,
+      8
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 15,
+     "name": "sub_any",
+     "parent": 11,
+     "params": [
+      "step:s21",
+      "step:s24"
+     ],
+     "values": [
+      16,
+      16
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

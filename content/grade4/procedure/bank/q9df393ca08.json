@@ -1,0 +1,445 @@
+{
+ "id": "q9df393ca08",
+ "family": "shapes_with_attributes(of,shapes)#6",
+ "givens": {
+  "shapes": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       10
+      ],
+      [
+       50,
+       10
+      ],
+      [
+       50,
+       0
+      ],
+      [
+       80,
+       25
+      ],
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       0,
+       40
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       39
+      ],
+      [
+       84,
+       39
+      ],
+      [
+       84,
+       24
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       0,
+       20
+      ],
+      [
+       15,
+       40
+      ],
+      [
+       65,
+       40
+      ],
+      [
+       80,
+       20
+      ],
+      [
+       65,
+       0
+      ],
+      [
+       15,
+       0
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "curves": [
+      [
+       [
+        0.0,
+        40.0
+       ],
+       [
+        1.4,
+        29.6
+       ],
+       [
+        5.4,
+        20.0
+       ],
+       [
+        11.7,
+        11.7
+       ],
+       [
+        20.0,
+        5.4
+       ],
+       [
+        29.6,
+        1.4
+       ],
+       [
+        40.0,
+        0.0
+       ],
+       [
+        50.4,
+        1.4
+       ],
+       [
+        60.0,
+        5.4
+       ],
+       [
+        68.3,
+        11.7
+       ],
+       [
+        74.6,
+        20.0
+       ],
+       [
+        78.6,
+        29.6
+       ],
+       [
+        80.0,
+        40.0
+       ],
+       [
+        64.0,
+        40.0
+       ],
+       [
+        63.2,
+        33.8
+       ],
+       [
+        60.8,
+        28.0
+       ],
+       [
+        57.0,
+        23.0
+       ],
+       [
+        52.0,
+        19.2
+       ],
+       [
+        46.2,
+        16.8
+       ],
+       [
+        40.0,
+        16.0
+       ],
+       [
+        33.8,
+        16.8
+       ],
+       [
+        28.0,
+        19.2
+       ],
+       [
+        23.0,
+        23.0
+       ],
+       [
+        19.2,
+        28.0
+       ],
+       [
+        16.8,
+        33.8
+       ],
+       [
+        16.0,
+        40.0
+       ],
+       [
+        0.0,
+        40.0
+       ]
+      ]
+     ]
+    }
+   ]
+  ],
+  "of": [
+   [
+    "symmetry_lines",
+    2
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#0#1"
+     ],
+     "result": [
+      [
+       [
+        40.0,
+        25.0
+       ],
+       [
+        25.0,
+        25.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 1,
+     "reason": "1 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s2",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "1 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#1#1"
+     ],
+     "result": [],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.meets",
+     "inputs": [
+      "place:0",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "0 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#2#1"
+     ],
+     "result": [
+      [
+       [
+        40.0,
+        20.0
+       ],
+       [
+        0.0,
+        20.0
+       ]
+      ],
+      [
+       [
+        40.0,
+        20.0
+       ],
+       [
+        40.0,
+        100.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s6#0",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "2 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s7",
+      "given:of#0#1"
+     ],
+     "result": true,
+     "reason": "2 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:shapes#3#1"
+     ],
+     "result": [
+      [
+       [
+        40.0,
+        40.0
+       ],
+       [
+        40.0,
+        120.0
+       ]
+      ]
+     ],
+     "reason": "the lines the shape folds onto itself along",
+     "aux": [
+      {
+       "op": "geo.symmetry_lines"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": 1,
+     "reason": "1 lines",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.meets",
+     "inputs": [
+      "step:s10",
+      "given:of#0#1"
+     ],
+     "result": false,
+     "reason": "1 symmetry lines: does it meet the condition?",
+     "aux": [
+      {
+       "op": "test.meets"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "given:shapes#2#0"
+     ],
+     "result": "C",
+     "reason": "the shapes that meet it",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

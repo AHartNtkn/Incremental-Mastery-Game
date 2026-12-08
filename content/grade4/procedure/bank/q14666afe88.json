@@ -1,0 +1,47 @@
+{
+ "id": "q14666afe88",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 27000,
+  "u": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:3"
+     ],
+     "result": 27,
+     "reason": "27,000 is 27 thousands",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      27000,
+      1000
+     ],
+     "out": [
+      27
+     ]
+    }
+   ]
+  }
+ ]
+}

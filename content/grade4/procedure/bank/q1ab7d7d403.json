@@ -1,0 +1,76 @@
+{
+ "id": "q1ab7d7d403",
+ "family": "nl_read(line)",
+ "givens": {
+  "line": [
+   16,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 5,
+     "reason": "5 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      5
+     ],
+     "reason": "1 cut into 5 equal parts: each is 1/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "given:line#1#1#1"
+     ],
+     "result": 1,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

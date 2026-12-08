@@ -1,0 +1,65 @@
+{
+ "id": "q108d094c53",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 100080,
+  "g": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      8,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the number, 100,080, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 8 in the number: it is in the tens",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 80,
+     "reason": "a 8 in the tens is worth 80",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

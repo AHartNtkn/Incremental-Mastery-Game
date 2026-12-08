@@ -1,0 +1,34 @@
+{
+ "id": "qe41a98d7dc",
+ "family": "to_decimal(x)",
+ "givens": {
+  "x": [
+   5,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.write",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "0.5",
+     "reason": "5 tenths as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

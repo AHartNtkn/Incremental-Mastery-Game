@@ -1407,8 +1407,8 @@ PRODUCTIONS = {
     "rem.groups_to_hold": dict(role="infer", arity=2, run=lambda v: v[0] + (v[1] > 0), in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 0),
     # a number from 1 to 999 in words (input: the number); the words before "thousand" and after it joined
     "name.write": dict(role="execute", arity=1, run=lambda v: _words999(v[0]).split(), in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 999),
-    "name.join": dict(role="execute", arity=2, run=lambda v: list(v[0]) + ["thousand"] + list(v[1]),
-                      in_bounds=lambda v: isinstance(v[0], list) and isinstance(v[1], list) and v[0]),
+    "name.join": dict(role="execute", arity=None, run=lambda v: list(v[0]) + ["thousand"] + (list(v[1]) if len(v) == 2 else []),
+                      in_bounds=lambda v: len(v) in (1, 2) and all(isinstance(x, list) for x in v) and v[0]),
     # a count's name followed by the size of its parts: "seventy-nine" and 100 is seventy-nine hundredths (inputs: the count's name, 10 or 100)
     "name.parts": dict(role="execute", arity=2, run=lambda v: list(v[0]) + [("tenth" if v[1] == 10 else "hundredth") + ("" if v[0] == ["one"] else "s")],
                        in_bounds=lambda v: isinstance(v[0], list) and v[0] and v[1] in (10, 100)),
@@ -1433,8 +1433,8 @@ PRODUCTIONS = {
     "cmp.same_blank": dict(role="infer", arity=2, run=lambda v: "=", in_bounds=lambda v: v[0] == v[1] == "_"),
     # the blank against a digit c in one place (inputs: the digits the blank may still be, c, the blank's number "a" or "b"):
     # digits above c settle it one way, digits below the other, and c itself leaves it open
-    "cmp.blank_cases": dict(role="infer", arity=3, run=lambda v: _blank_cases(*v),
-                            in_bounds=lambda v: isinstance(v[0], list) and _digit(v[1]) and v[2] in ("a", "b")),
+    "cmp.blank_cases": dict(role="infer", arity=3, run=lambda v: _blank_cases(v[0], v[2], "a") if v[1] == "_" else _blank_cases(v[0], v[1], "b"),
+                            in_bounds=lambda v: isinstance(v[0], list) and [v[1], v[2]].count("_") == 1 and _digit(v[2] if v[1] == "_" else v[1])),
     # every digit the blank can be with how the numbers compare (inputs: the digits, the cases found, and the
     # relation that settles the digits still open, if a later place settles them)
     "cmp.cases_join": dict(role="infer", arity=None, run=lambda v: _cases_join(v),
@@ -1492,7 +1492,9 @@ PRODUCTIONS = {
     # a digit the blank can be that makes a comparison true (inputs: every digit with how the numbers compare, the sign wanted)
     "cmp.pick_case": dict(role="recognize", arity=2, check=lambda v, r: [r, v[1]] in v[0], accepted_runs=lambda v: [[d, d] for d, r in v[0] if r == v[1]], in_bounds=lambda v: isinstance(v[0], list) and v[1] in ("<", ">", "=")),
     # one operation of a rule written from its sign and amount (inputs: "+", "−", "×" or "÷", the amount)
-    "pat.rule_write": dict(role="execute", arity=2, run=lambda v: f"{v[0]} {v[1]}", in_bounds=lambda v: v[0] in ("+", "−", "×", "÷") and _int(v[1])),
+    # a pattern's rule written as its operation and amount: add d, take away d (input: the amount)
+    "pat.rule_add": dict(role="execute", arity=1, run=lambda v: f"+ {v[0]}", in_bounds=lambda v: _int(v[0]) and v[0] >= 1),
+    "pat.rule_sub": dict(role="execute", arity=1, run=lambda v: f"− {v[0]}", in_bounds=lambda v: _int(v[0]) and v[0] >= 1),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
@@ -1583,8 +1585,8 @@ PRODUCTIONS = {
     "draw.angle": dict(role="execute", arity=1, run=lambda v: {"angle": v[0]}, in_bounds=lambda v: _int(v[0]) and 0 < v[0] < 360),
     # a straight angle is 180°; the minute hand turns a full turn in 60 minutes, the hour hand in 12 hours
     "ang.straight_is": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: v[0] == "straight"),
-    "clock.minutes_in_turn": dict(role="recognize", arity=1, run=lambda v: 60, in_bounds=lambda v: v[0] == "minute hand"),
-    "clock.hours_in_turn": dict(role="recognize", arity=1, run=lambda v: 12, in_bounds=lambda v: v[0] == "hour hand"),
+    "clock.minutes_in_turn": dict(role="recognize", arity=1, run=lambda v: 60, in_bounds=lambda v: v[0] == "minute_hand"),
+    "clock.hours_in_turn": dict(role="recognize", arity=1, run=lambda v: 12, in_bounds=lambda v: v[0] == "hour_hand"),
     # a clock time read as hours and minutes (input: the time as written)
     "clock.read": dict(role="execute", arity=1, run=lambda v: list(_clock(v[0])), in_bounds=lambda v: isinstance(v[0], str) and ":" in v[0]),
     # a time written from hours and minutes (inputs: the hours, the minutes)
@@ -1995,6 +1997,73 @@ PRODUCTIONS["pv.all_zero"]["domain"] = [[0] * k for k in range(2, 7)]
 # less than the digit), so what is left is 0 to 8 (note 137 §5)
 PRODUCTIONS["test.zero"]["domain"] = [[v] for v in range(9)]
 
+# ---- steps that work on what the problem gives (P step 2): a word the problem states is a given, and a test
+# whose criterion the question fixes is a skill of its own, so no step takes a word the problem never shows
+# whether a relation found is one fixed criterion (input: the relation): at least, more than, less than
+for _w, _say in (("at_least", "at least"), ("at_most", "at most"), ("greater", "more than"), ("less", "less than")):
+    PRODUCTIONS[f"test.{_w}"] = dict(role="infer", arity=1, run=lambda v, _w=_w: v[0] in _REL_WORDS[_w],
+                                     in_bounds=lambda v: v[0] in ("<", ">", "="), domain=[[a] for a in "<=>"])
+# whether a corner of a drawn polygon is of one kind, seen against a square corner (inputs: the drawing, the corner)
+for _k in ("right", "acute", "obtuse"):
+    PRODUCTIONS[f"ang.is_{_k}"] = dict(role="recognize", arity=2, run=lambda v, _k=_k: _kind(_corner(v[0]["polygon"], v[1])) == _k,
+                                       in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[0].get("polygon"), list)
+                                       and _int(v[1]) and 0 <= v[1] < len(v[0]["polygon"]))
+# whether a shape is of one kind, from the attributes that define the kind, found in order until one fails
+# (inputs: each attribute found); each kind's definition is a skill of its own
+for _k in KIND_DEF:
+    PRODUCTIONS[f"geo.is_{_k}"] = dict(role="infer", arity=None, run=lambda v, _k=_k: _is_kind([_k, *v]),
+                                       in_bounds=lambda v, _k=_k: 1 <= len(v) <= len(KIND_DEF[_k]))
+# the most exact name of a drawn shape among triangle, right triangle, quadrilateral, rectangle and square, from its
+# sides, its square corners and (for four sides) whether they are all equal (inputs: those counts, in that order)
+_NAME_ORDER = ("right_triangle", "triangle", "square", "rectangle", "quadrilateral")
+
+
+def _shape_name(v):
+    for k in _NAME_ORDER:
+        preds = KIND_DEF[k]
+        vals = {"sides": v[0], "right": v[1] if len(v) > 1 else None, "equal": v[2] if len(v) > 2 else None}
+        if all(vals[a] is not None and p(vals[a]) for a, p in preds):
+            return k
+    return None
+
+
+PRODUCTIONS["geo.name_shape"] = dict(role="infer", arity=None, run=_shape_name,
+                                     in_bounds=lambda v: 2 <= len(v) <= 3 and _int(v[0], v[1]) and v[0] in (3, 4)
+                                     and (len(v) == 3) == (v[0] == 4 and v[1] == 4) and (len(v) == 2 or isinstance(v[2], bool)))
+# whether two drawn sides look parallel (inputs: the two, each two points)
+PRODUCTIONS["geo.are_parallel"] = dict(role="recognize", arity=2, run=lambda v: _rel_seen(v[0], v[1]) == "parallel",
+                                       in_bounds=lambda v: all(isinstance(x, list) and len(x) == 2 for x in v))
+# none of several meets the test: every test failed, or the search found nothing (inputs: the tests, or what
+# the search found)
+PRODUCTIONS["sel.none"] = dict(role="infer", arity=None, run=lambda v: "none" if v == [[]] or not any(v) else None,
+                               in_bounds=lambda v: v == [[]] or (len(v) >= 1 and all(isinstance(x, bool) for x in v)))
+# a length that is not given and cannot be found from the marks: the amount asked for cannot be found (inputs: the
+# tests that failed to find it)
+PRODUCTIONS["ans.cannot"] = dict(role="infer", arity=None, run=lambda v: "cannot" if not any(v) else None,
+                                 in_bounds=lambda v: len(v) >= 1 and all(isinstance(x, bool) for x in v))
+# a side's length cannot be found: it has no label, and no side it is equal to (through the stated facts, in a
+# chain) has one (inputs: the sides' labels, the side, then each list of equal pairs the facts give)
+def _length_unknown(v):
+    labels, i, pairs = v[0], v[1], [p for ps in v[2:] for p in ps]
+    seen, todo = {i}, [i]
+    while todo:
+        a = todo.pop()
+        for x, y in pairs:
+            for b, c in ((x, y), (y, x)):
+                if b == a and c not in seen:
+                    seen.add(c)
+                    todo.append(c)
+    return "cannot" if all(labels[k] in (None, "?") for k in seen) else None
+
+
+PRODUCTIONS["geo.length_unknown"] = dict(role="infer", arity=None, run=_length_unknown,
+                                         in_bounds=lambda v: len(v) >= 2 and isinstance(v[0], list) and _int(v[1]) and 0 <= v[1] < len(v[0])
+                                         and all(isinstance(ps, list) and all(isinstance(p, list) and len(p) == 2 for p in ps) for ps in v[2:]))
+# the next smaller unit a unit is told in, as in "1 gal is 4 qt" (input: the larger unit)
+_SMALLER = {a: b for a, b in _UNIT_FACTOR}
+PRODUCTIONS["unit.smaller"] = dict(role="recognize", arity=1, run=lambda v: _SMALLER[v[0]], in_bounds=lambda v: v[0] in _SMALLER,
+                                   domain=[[u] for u in _SMALLER])
+
 # ---- port sorts (note 69 §5; procedure/construct.py 'port sorts'): the sort of carrier each input takes
 # A sort is the shape of a value as the display carries it. Each production's signatures are the sorts its
 # in_bounds admits, as its steps use them in the bank and in the families' draws over Θ; a variadic tail
@@ -2013,7 +2082,14 @@ SORTS = {
     'figure': lambda x: isinstance(x, dict) and 'asks' not in x and set(x) != {'square'},
     # a square unit of area, the square of a length unit (unit.area)
     'area_unit': lambda x: isinstance(x, dict) and set(x) == {'square'} and isinstance(x['square'], str),
+    # an amount: a whole number, a fraction [n, d] or a mixed number [w, n, d]
+    'amount': lambda x: (isinstance(x, int) and not isinstance(x, bool)) or (isinstance(x, list) and len(x) in (2, 3)
+                                                                         and all(isinstance(y, int) and not isinstance(y, bool) for y in x)),
+    # an amount with its unit, as the problem writes it: ['qty', amount, unit]
+    'quantity': lambda x: isinstance(x, list) and len(x) == 3 and x[0] == 'qty' and isinstance(x[2], str),
 }
+# a value of any sort: what an answer states, or a value carried to another place unchanged
+SORTS['value'] = lambda x, _s=dict(SORTS): any(t(x) for t in _s.values())
 PORTS = {
     'add.decide_carry': [["number"]],
     'add.decide_no_carry': [["number"]],
@@ -2220,6 +2296,23 @@ PORTS = {
     'qty.how_many': [["number", "number"]],
     'geo.rect_sides_from': [["number", "number"]],
 }
+# the answer states any value, and a value carried to another place keeps its sort; a count of items counts any
+# list; a value placed in order is any amount, the relations found on the way after it
+PORTS['ans.state'] = PORTS['ans.state'] + [["value*"]]
+PORTS['copy'] = PORTS['copy'] + [["value"]]
+PORTS['cnt.items'] = PORTS['cnt.items'] + [["words"]]
+PORTS['ord.place'] = PORTS['ord.place'] + [["amount{1,None}", "word*"]]
+PORTS.update({f"test.{w}": [["word"]] for w in ("at_least", "at_most", "greater", "less")})
+PORTS.update({f"ang.is_{k}": [["figure", "number"]] for k in ("right", "acute", "obtuse")})
+PORTS.update({f"geo.is_{k}": [["truth" if a == "equal" else "number" for a, _ in KIND_DEF[k][:n]] for n in range(1, len(KIND_DEF[k]) + 1)]
+              for k in KIND_DEF})
+PORTS['geo.name_shape'] = [["number", "number"], ["number", "number", "truth"]]
+PORTS['geo.are_parallel'] = [["table", "table"]]
+PORTS['sel.none'] = [["truth*"], ["numbers"]]
+PORTS['ans.cannot'] = [["truth*"]]
+PORTS['geo.length_unknown'] = [["value", "number"], ["value", "number", "value*"]]
+PORTS['unit.smaller'] = [["word"]]
+PORTS['pat.rule_add'] = PORTS['pat.rule_sub'] = [["number"]]
 for _k, _sigs in PORTS.items():
     _to = MERGED.get(_k, (_k,))[0]
     PRODUCTIONS[_to]['ports'] = PRODUCTIONS[_to].get('ports', []) + [s for s in _sigs if s not in PRODUCTIONS[_to].get('ports', [])]

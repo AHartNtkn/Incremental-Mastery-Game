@@ -1,0 +1,179 @@
+{
+ "id": "q1ddd8ddd39",
+ "family": "unit_ratio(a,b)",
+ "givens": {
+  "a": "gal",
+  "b": "c"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:a"
+     ],
+     "result": "qt",
+     "reason": "gal is told in qt",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a",
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "1 gal is 4 qt",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "unit.smaller",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "pt",
+     "reason": "qt is told in pt",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "1 qt is 2 pt",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "1 pt is 2 c",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": 8,
+     "reason": "multiply the qt in one gal by the pt in one qt: 4 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s4"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 16,
+     "reason": "multiply the pt in one gal by the c in one pt: 8 × 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s5"
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      16
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

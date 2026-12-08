@@ -1,0 +1,47 @@
+{
+ "id": "qce3c10272b",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 11000,
+  "u": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:3"
+     ],
+     "result": 11,
+     "reason": "11,000 is 11 thousands",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      11000,
+      1000
+     ],
+     "out": [
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}

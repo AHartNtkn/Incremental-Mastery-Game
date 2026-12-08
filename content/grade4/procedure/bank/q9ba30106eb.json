@@ -1,0 +1,283 @@
+{
+ "id": "q9ba30106eb",
+ "family": "symmetry_lines_among(figures)",
+ "givens": {
+  "figures": [
+   [
+    "A",
+    {
+     "polygon": [
+      [
+       0,
+       16
+      ],
+      [
+       8,
+       24
+      ],
+      [
+       24,
+       24
+      ],
+      [
+       32,
+       16
+      ],
+      [
+       16,
+       6
+      ]
+     ],
+     "line": [
+      [
+       16,
+       0
+      ],
+      [
+       16,
+       30
+      ]
+     ]
+    }
+   ],
+   [
+    "B",
+    {
+     "polygon": [
+      [
+       30,
+       0
+      ],
+      [
+       70,
+       0
+      ],
+      [
+       30,
+       75
+      ]
+     ],
+     "line": [
+      [
+       0,
+       37
+      ],
+      [
+       100,
+       37
+      ]
+     ]
+    }
+   ],
+   [
+    "C",
+    {
+     "polygon": [
+      [
+       10,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       65,
+       22
+      ],
+      [
+       25,
+       22
+      ]
+     ],
+     "line": [
+      [
+       0,
+       11
+      ],
+      [
+       90,
+       11
+      ]
+     ]
+    }
+   ],
+   [
+    "D",
+    {
+     "polygon": [
+      [
+       0,
+       21
+      ],
+      [
+       30,
+       32
+      ],
+      [
+       92,
+       21
+      ],
+      [
+       30,
+       10
+      ]
+     ],
+     "line": [
+      [
+       30,
+       0
+      ],
+      [
+       30,
+       42
+      ]
+     ]
+    }
+   ],
+   [
+    "E",
+    {
+     "polygon": [
+      [
+       8,
+       12
+      ],
+      [
+       20,
+       24
+      ],
+      [
+       88,
+       24
+      ],
+      [
+       100,
+       12
+      ],
+      [
+       88,
+       0
+      ],
+      [
+       20,
+       0
+      ]
+     ],
+     "line": [
+      [
+       0,
+       12
+      ],
+      [
+       108,
+       12
+      ]
+     ]
+    }
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#0#1",
+      "given:figures#0#1#line"
+     ],
+     "result": true,
+     "reason": "fold figure A on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#1#1",
+      "given:figures#1#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure B on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#2#1",
+      "given:figures#2#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure C on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#3#1",
+      "given:figures#3#1#line"
+     ],
+     "result": false,
+     "reason": "fold figure D on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figures#4#1",
+      "given:figures#4#1#line"
+     ],
+     "result": true,
+     "reason": "fold figure E on its line",
+     "aux": [
+      {
+       "op": "geo.folds_on"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "given:figures#0#0",
+      "given:figures#4#0"
+     ],
+     "result": [
+      "A",
+      "E"
+     ],
+     "reason": "the figures whose line is a line of symmetry",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

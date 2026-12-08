@@ -1,0 +1,129 @@
+{
+ "id": "q71a49d4b1a",
+ "family": "complete_symmetric(half)#3",
+ "givens": {
+  "half": {
+   "polygon": [
+    [
+     0.0,
+     70.5
+    ],
+    [
+     25.0,
+     114.1
+    ],
+    [
+     49.9,
+     70.5
+    ],
+    [
+     25.0,
+     27.0
+    ]
+   ],
+   "line": [
+    [
+     65.7,
+     98.2
+    ],
+    [
+     9.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "draw.reflect",
+     "inputs": [
+      "given:half#polygon",
+      "given:half#line"
+     ],
+     "result": [
+      [
+       74.6,
+       27.5
+      ],
+      [
+       99.8,
+       70.9
+      ],
+      [
+       49.6,
+       70.7
+      ],
+      [
+       24.4,
+       27.4
+      ]
+     ],
+     "reason": "draw each corner's mirror image across the line",
+     "aux": [
+      {
+       "op": "draw.reflect"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "given:half#polygon",
+      "step:s1"
+     ],
+     "result": [
+      [
+       [
+        0.0,
+        70.5
+       ],
+       [
+        25.0,
+        114.1
+       ],
+       [
+        49.9,
+        70.5
+       ],
+       [
+        25.0,
+        27.0
+       ]
+      ],
+      [
+       [
+        74.6,
+        27.5
+       ],
+       [
+        99.8,
+        70.9
+       ],
+       [
+        49.6,
+        70.7
+       ],
+       [
+        24.4,
+        27.4
+       ]
+      ]
+     ],
+     "reason": "the half and its mirror image",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

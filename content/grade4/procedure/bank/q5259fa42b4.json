@@ -1,0 +1,47 @@
+{
+ "id": "q5259fa42b4",
+ "family": "model_decimal(model)",
+ "givens": {
+  "model": {
+   "wholes": 1,
+   "parts": 100,
+   "shaded": 2
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:model"
+     ],
+     "result": [
+      2,
+      100
+     ],
+     "reason": "2 of the 100 squares in each whole are shaded"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": "0.02",
+     "reason": "2/100 as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

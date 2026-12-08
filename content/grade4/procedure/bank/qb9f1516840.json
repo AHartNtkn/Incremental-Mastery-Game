@@ -1,0 +1,50 @@
+{
+ "id": "qb9f1516840",
+ "family": "equation_shows_times(eq,k)",
+ "givens": {
+  "eq": "12,000 ÷ 10 = 1,200",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.as_product",
+     "inputs": [
+      "given:eq"
+     ],
+     "result": [
+      12000,
+      10,
+      1200
+     ],
+     "reason": "the equation as a product of two factors",
+     "aux": [
+      {
+       "op": "eq.as_product"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 12,000 10 times 1,200?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

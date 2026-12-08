@@ -1,0 +1,57 @@
+{
+ "id": "q32414d3f81",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 1000,
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "1000 is 10 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.units_in",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 100,
+     "reason": "1,000 ÷ 10: each digit moves one place down, 100",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      1000,
+      10
+     ],
+     "out": [
+      100
+     ]
+    }
+   ]
+  }
+ ]
+}

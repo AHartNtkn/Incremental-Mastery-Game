@@ -1,0 +1,52 @@
+{
+ "id": "q9094369482",
+ "family": "scale_read(labels,level,marks_every,unit)",
+ "givens": {
+  "labels": [
+   [
+    5,
+    5
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    20,
+    20
+   ]
+  ],
+  "marks_every": 1,
+  "unit": "L",
+  "level": 13
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "scale.read",
+     "inputs": [
+      "given:labels",
+      "given:marks_every",
+      "given:level"
+     ],
+     "result": 13,
+     "reason": "the label below the level and the marks past it",
+     "aux": [
+      {
+       "op": "scale.read"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

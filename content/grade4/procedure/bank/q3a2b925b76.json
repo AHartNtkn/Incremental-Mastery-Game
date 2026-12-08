@@ -1,0 +1,59 @@
+{
+ "id": "q3a2b925b76",
+ "family": "times_as_many_find_k(a,b)#2",
+ "givens": {
+  "a": 9,
+  "b": 72
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_times",
+     "inputs": [
+      "given:b",
+      "given:a"
+     ],
+     "result": "÷",
+     "reason": "how many times as many 72 is as 9: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:a"
+     ],
+     "result": 8,
+     "reason": "72 ÷ 9: 9 × 8 = 72",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:a"
+     ],
+     "values": [
+      72,
+      9
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

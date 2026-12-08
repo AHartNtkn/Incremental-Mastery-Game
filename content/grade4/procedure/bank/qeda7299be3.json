@@ -1,0 +1,61 @@
+{
+ "id": "qeda7299be3",
+ "family": "model_decimal_less(model)",
+ "givens": {
+  "model": {
+   "parts": 100,
+   "shaded": 9
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:model"
+     ],
+     "result": [
+      9,
+      100
+     ],
+     "reason": "the shaded parts and the parts of the whole"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "one part fewer than 9",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "0.08",
+     "reason": "8 hundredths as a decimal",
+     "aux": [
+      {
+       "op": "dec.write"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

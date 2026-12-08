@@ -1,0 +1,32 @@
+{
+ "id": "qa7df36f20d",
+ "family": "shape_possible(condition,shape)#1",
+ "givens": {
+  "shape": "quadrilateral",
+  "condition": {
+   "obtuse_angles": [
+    ">",
+    2
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.can_have",
+     "inputs": [
+      "given:shape",
+      "given:condition"
+     ],
+     "result": true,
+     "reason": "can a quadrilateral have this?"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

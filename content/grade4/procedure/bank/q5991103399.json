@@ -1,0 +1,243 @@
+{
+ "id": "q5991103399",
+ "family": "measure_times(a,b)",
+ "givens": {
+  "a": [
+   "qty",
+   "1.5",
+   "L"
+  ],
+  "b": [
+   "qty",
+   500,
+   "mL"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:a#1"
+     ],
+     "result": [
+      15,
+      10
+     ],
+     "reason": "1.5: 15 tenths",
+     "aux": [
+      {
+       "op": "dec.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      15,
+      10
+     ],
+     "reason": "15 tenths is 15/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a#2",
+      "given:b#2"
+     ],
+     "result": 1000,
+     "reason": "1 L is 1,000 mL",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "result": 15000,
+     "reason": "15 × 1,000: each digit moves 3 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": "make a whole",
+     "reason": "15000 parts are at least 10: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "result": [
+      1500,
+      0
+     ],
+     "reason": "15,000 tenths: 1500 wholes and 0 tenths",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6#0",
+      "place:2"
+     ],
+     "result": 15,
+     "reason": "1,500 is 15 hundreds",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "given:b#1"
+        ],
+        "out": "step:s9",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:b#1",
+      "place:2"
+     ],
+     "result": 5,
+     "reason": "500 is 5 hundreds",
+     "in": [
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 3,
+     "reason": "15 ÷ 5: 5 × 3 = 15",
+     "in": [
+      2
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "step:s3"
+     ],
+     "values": [
+      15,
+      1000
+     ],
+     "out": [
+      15000
+     ]
+    },
+    {
+     "id": 1,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "step:s2#1"
+     ],
+     "values": [
+      15000,
+      10
+     ],
+     "out": [
+      1500,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s6#0",
+      "given:b#1"
+     ],
+     "values": [
+      1500,
+      500
+     ],
+     "out": [
+      3
+     ]
+    }
+   ]
+  }
+ ]
+}

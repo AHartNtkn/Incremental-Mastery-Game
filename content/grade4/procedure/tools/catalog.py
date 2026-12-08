@@ -103,14 +103,18 @@ def _run(solve, g, *a, forced=None):
 
 def _run_all(solve, g, *a):
     """Every taught method, each where it applies (§7.16 rule 11): the solution with the first method at every
-    choice, then, for each choice it makes, one solution with each other method there and the first everywhere
-    else. Every method that applies anywhere in the problem is written once, without writing every combination
-    of them, which grows as the product of the choices (a list of 25 fractions to order). The first is named
-    "taught"; the others by their choice."""
+    choice, then, for each kind of choice it makes, one solution with each other method at the first place that
+    kind of choice is made and the first everywhere else. Every method that applies anywhere in the problem is
+    written once, without writing every combination of them, which grows as the product of the choices (a list
+    of 25 fractions to order), and without writing it again at every place the same kind of choice recurs (a
+    divisibility test made for each of 100 numbers). The first is named "taught"; the others by their choice."""
     first = _run(solve, g, *a)
-    out = [("taught", first)]
+    out, seen = [("taught", first)], set()
     for key, o, opts, label in first.taken:
         for alt in opts[1:]:
+            if (key.split("/")[0], alt) in seen:
+                continue
+            seen.add((key.split("/")[0], alt))
             t = _run(solve, g, *a, forced={key: alt})
             out.append((f"taught: {label} by {alt}", t))
     return out

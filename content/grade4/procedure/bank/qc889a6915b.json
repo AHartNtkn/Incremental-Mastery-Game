@@ -1,0 +1,47 @@
+{
+ "id": "qc889a6915b",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 90000,
+  "u": 10000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:4"
+     ],
+     "result": 9,
+     "reason": "90,000 is 9 ten-thousands",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      90000,
+      10000
+     ],
+     "out": [
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

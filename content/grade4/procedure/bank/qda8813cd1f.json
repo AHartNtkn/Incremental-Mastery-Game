@@ -1,0 +1,71 @@
+{
+ "id": "qda8813cd1f",
+ "family": "square_side_from_perimeter(P)",
+ "givens": {
+  "P": 24,
+  "shape": "square"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.side_count",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "a square has 4 equal sides"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:P",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "24 ÷ 4: 4 × 6 = 24",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:P",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:P",
+      "step:s1"
+     ],
+     "values": [
+      24,
+      4
+     ],
+     "out": [
+      6
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

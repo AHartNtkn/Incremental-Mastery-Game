@@ -1,0 +1,994 @@
+{
+ "id": "q1baed6698b",
+ "family": "area_model_parts(areas,n,parts,side)",
+ "givens": {
+  "side": 3,
+  "parts": [
+   null,
+   100,
+   null,
+   5
+  ],
+  "areas": [
+   null,
+   null,
+   90,
+   null
+  ],
+  "n": 2135
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s32",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      5,
+      3,
+      1,
+      2
+     ],
+     "reason": "write the number, 2,135, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "write a term",
+     "reason": "2 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "place:3"
+     ],
+     "result": 2000,
+     "reason": "2 thousands is 2,000",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "write a term",
+     "reason": "1 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#2",
+      "place:2"
+     ],
+     "result": 100,
+     "reason": "1 hundred is 100",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "3 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "place:1"
+     ],
+     "result": 30,
+     "reason": "3 tens is 30",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "write a term",
+     "reason": "5 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:areas#2"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write the part's area, 90, in the place-value chart, one digit per place",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:areas#2",
+         "given:side"
+        ],
+        "out": "step:s16",
+        "span": 8
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9#1",
+      "given:side"
+     ],
+     "result": "divide",
+     "reason": "9 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s9#1",
+      "given:side"
+     ],
+     "result": 3,
+     "reason": "how many 3s fit in 9 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "given:side"
+     ],
+     "result": 9,
+     "reason": "3 × 3 = 9 tens used",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:side"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9#1",
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 9 − 9: nothing is left",
+     "in": [
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s9#1",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s9#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s14",
+      "given:side"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s15"
+     ],
+     "result": 30,
+     "reason": "read the quotient: the groups from each place off the chart: 30",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      2
+     ],
+     "reason": "write the other side part, 2,000, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "step:s3"
+        ],
+        "out": "step:s19",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17#3",
+      "given:side"
+     ],
+     "result": 6,
+     "reason": "the thousands digit of the other side part times the ones digit of the side part: 2 × 3 = 6",
+     "in": [
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17#3",
+         "given:side"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s18",
+      "place:3"
+     ],
+     "result": 6000,
+     "reason": "2 thousands × 3 = 6 thousands, which is 6,000",
+     "in": [
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:side",
+      "given:parts#1"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      8
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:side",
+      "given:parts#3"
+     ],
+     "result": 15,
+     "reason": "multiply the side part by the other side part: 3 × 5",
+     "in": [
+      9
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:side",
+         "given:parts#3"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the parts' areas, 6,000, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      0,
+      0,
+      3
+     ],
+     "reason": "write one of the parts' areas, 300, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one of the parts' areas, 15, in the place-value chart, one digit per place",
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s24#0",
+      "step:s22#0",
+      "step:s23#0",
+      "step:s9#0"
+     ],
+     "result": 5,
+     "reason": "5 and only 0s in the ones: bring the 5 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s24#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      10,
+      11
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#2",
+      "step:s27#1"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the hundreds: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      10,
+      11
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "step:s22#3"
+     ],
+     "result": 6,
+     "reason": "nothing else in the thousands: bring the 6 down",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s30",
+      "step:s28",
+      "step:s27#0",
+      "step:s25"
+     ],
+     "result": 6405,
+     "reason": "read the sum off the chart: 6405",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:parts#1",
+      "step:s16",
+      "given:parts#3",
+      "step:s19",
+      "step:s20",
+      "given:areas#2",
+      "step:s21",
+      "step:s31"
+     ],
+     "result": [
+      2000,
+      100,
+      30,
+      5,
+      6000,
+      300,
+      90,
+      15,
+      6405
+     ],
+     "reason": "the parts, the areas and the product",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "expanded",
+     "parent": null,
+     "params": [
+      "given:n"
+     ],
+     "values": [
+      2135
+     ],
+     "out": [
+      2,
+      2000,
+      1,
+      100,
+      3,
+      30,
+      5,
+      5
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:areas#2",
+      "given:side"
+     ],
+     "values": [
+      90,
+      3
+     ],
+     "out": [
+      30
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:areas#2",
+      "given:side"
+     ],
+     "values": [
+      90,
+      3
+     ],
+     "out": [
+      30,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s11",
+      "given:side"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      9
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s9#1",
+      "step:s12"
+     ],
+     "values": [
+      9,
+      9
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "step:s3"
+     ],
+     "values": [
+      3,
+      2000
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 6,
+     "name": "partial_products",
+     "parent": 5,
+     "params": [
+      "step:s3",
+      "given:side"
+     ],
+     "values": [
+      2000,
+      3
+     ],
+     "out": [
+      6000
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 6,
+     "params": [
+      "step:s17#3",
+      "given:side"
+     ],
+     "values": [
+      2,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#1"
+     ],
+     "values": [
+      3,
+      100
+     ],
+     "out": [
+      300
+     ]
+    },
+    {
+     "id": 9,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:side",
+      "given:parts#3"
+     ],
+     "values": [
+      3,
+      5
+     ],
+     "out": [
+      15
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s19",
+      "step:s20",
+      "given:areas#2",
+      "step:s21"
+     ],
+     "values": [
+      6000,
+      300,
+      90,
+      15
+     ],
+     "out": [
+      6405
+     ]
+    },
+    {
+     "id": 11,
+     "name": "column_add_many",
+     "parent": 10,
+     "params": [
+      "step:s19",
+      "step:s20",
+      "given:areas#2",
+      "step:s21"
+     ],
+     "values": [
+      6000,
+      300,
+      90,
+      15
+     ],
+     "out": [
+      6405
+     ]
+    }
+   ]
+  }
+ ]
+}

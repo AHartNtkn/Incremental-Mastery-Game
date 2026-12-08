@@ -1,0 +1,102 @@
+{
+ "id": "q05fd38bfa2",
+ "family": "times_model_read(model)",
+ "givens": {
+  "model": [
+   {
+    "groups": 4
+   },
+   [
+    1,
+    3
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.groups",
+     "inputs": [
+      "given:model#0"
+     ],
+     "result": 4,
+     "reason": "count the equal groups",
+     "aux": [
+      {
+       "op": "cnt.groups"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:model#1#0"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:model#1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:model#1#1"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "4 parts of size 1/3 is 4/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:model#1#0"
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

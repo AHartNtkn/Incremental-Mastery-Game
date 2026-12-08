@@ -1,0 +1,120 @@
+{
+ "id": "qa03ac93313",
+ "family": "words_number(words)",
+ "givens": {
+  "words": [
+   "eight",
+   "hundred",
+   "three",
+   "thousand",
+   "ninety-nine"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      [
+       "eight",
+       "hundred",
+       "three"
+      ],
+      [
+       "ninety-nine"
+      ]
+     ],
+     "reason": "split the name's words at “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 803,
+     "reason": "read the thousands: “eight hundred three”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "name.thousand",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 803000,
+     "reason": "803 thousand is 803,000"
+    },
+    {
+     "id": "s4",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 99,
+     "reason": "read the rest: “ninety-nine”",
+     "aux": [
+      {
+       "op": "name.read"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 803099,
+     "reason": "add the thousands and the rest: 803000 + 99",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      803000,
+      99
+     ],
+     "out": [
+      803099
+     ]
+    }
+   ]
+  }
+ ]
+}

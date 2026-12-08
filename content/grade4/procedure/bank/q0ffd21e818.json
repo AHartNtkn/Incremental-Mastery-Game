@@ -1,0 +1,58 @@
+{
+ "id": "q0ffd21e818",
+ "family": "perimeter_from_attributes(shape)#1",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     20.4
+    ],
+    [
+     24.0,
+     107.9
+    ],
+    [
+     69.4,
+     94.6
+    ],
+    [
+     68.7,
+     0.0
+    ]
+   ],
+   "unit": "cm",
+   "parallel_pairs": 1,
+   "symmetry_lines": 0,
+   "side_labels": [
+    7,
+    4,
+    null,
+    [
+     5,
+     3,
+     4
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.length_unknown",
+     "inputs": [
+      "given:shape#side_labels",
+      "place:2"
+     ],
+     "result": "cannot",
+     "reason": "side 3 has no length, and no side it equals has one: the perimeter cannot be found"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

@@ -1,0 +1,1862 @@
+{
+ "id": "q395f137ac0",
+ "family": "which_divide(n,sizes)",
+ "givens": {
+  "n": 60,
+  "sizes": [
+   5,
+   6
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s21",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the number, 60, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s2",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0_or_5"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s12",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#0",
+      "step:s4"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used",
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:sizes#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 6 − 5",
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "1 ten left and 0 ones make 10 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "10 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s7",
+      "given:sizes#0"
+     ],
+     "result": 2,
+     "reason": "how many 5s fit in 10 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:sizes#0"
+     ],
+     "result": 10,
+     "reason": "2 × 5 = 10 ones used",
+     "in": [
+      2,
+      3,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:sizes#0"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
+     "in": [
+      2,
+      3,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the groups from each place off the chart: 12",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#1"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#1"
+        ],
+        "out": "step:s19",
+        "span": 7
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "div.self",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#1"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#1",
+      "step:s14"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 tens used",
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s14",
+         "given:sizes#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#1",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "in": [
+      8,
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s15"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s16",
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s17",
+      "given:sizes#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      8,
+      9
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s19",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "result": 10,
+     "reason": "60 is 6 with its digits moved 1 place left: 10 times",
+     "in": [
+      12
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "ans.state",
+     "inputs": [
+      "given:sizes#0",
+      "step:s12",
+      "given:sizes#1",
+      "step:s20"
+     ],
+     "result": [
+      5,
+      12,
+      6,
+      10
+     ],
+     "reason": "each size that divides, and how many",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 1,
+     "name": "by_ones_digit",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      12
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": 2,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      12,
+      0
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:sizes#0"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s1#1",
+      "step:s5"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s9",
+      "given:sizes#0"
+     ],
+     "values": [
+      2,
+      5
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": 8,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s14",
+      "given:sizes#1"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 9,
+     "params": [
+      "step:s1#1",
+      "step:s15"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 5 divides 60 by divide",
+   "answer": "step:s30",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the number, 60, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s11",
+        "span": 11
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#0",
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:sizes#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 6 − 5",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "1 ten left and 0 ones make 10 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "10 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s6",
+      "given:sizes#0"
+     ],
+     "result": 2,
+     "reason": "how many 5s fit in 10 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:sizes#0"
+     ],
+     "result": 10,
+     "reason": "2 × 5 = 10 ones used",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:sizes#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
+     "in": [
+      0,
+      1,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#0"
+        ],
+        "out": "step:s21",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#0"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#0",
+      "step:s13"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used",
+     "in": [
+      6,
+      7,
+      8
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:sizes#0"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s14"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 6 − 5",
+     "in": [
+      6,
+      7,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s14"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "1 ten left and 0 ones make 10 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s16",
+      "given:sizes#0"
+     ],
+     "result": "divide",
+     "reason": "10 ones is at least 5: make groups of 5",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s16",
+      "given:sizes#0"
+     ],
+     "result": 2,
+     "reason": "how many 5s fit in 10 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s17"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s19",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s18",
+      "given:sizes#0"
+     ],
+     "result": 10,
+     "reason": "2 × 5 = 10 ones used",
+     "in": [
+      6,
+      7,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s18",
+         "given:sizes#0"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s16",
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
+     "in": [
+      6,
+      7,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "step:s19"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s18"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the groups from each place off the chart: 12",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#1"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#1"
+        ],
+        "out": "step:s28",
+        "span": 7
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "div.self",
+     "inputs": [
+      "step:s1#1",
+      "given:sizes#1"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s24",
+     "rule": "mul.one",
+     "inputs": [
+      "given:sizes#1",
+      "step:s23"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 tens used",
+     "in": [
+      12,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "given:sizes#1"
+        ],
+        "out": "step:s24",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s1#1",
+      "step:s24"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "in": [
+      12,
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s24"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s26",
+      "given:sizes#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s28",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      12
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "result": 10,
+     "reason": "60 is 6 with its digits moved 1 place left: 10 times",
+     "in": [
+      16
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "given:sizes#1"
+        ],
+        "out": "step:s29",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "ans.state",
+     "inputs": [
+      "given:sizes#0",
+      "step:s21",
+      "given:sizes#1",
+      "step:s29"
+     ],
+     "result": [
+      5,
+      12,
+      6,
+      10
+     ],
+     "reason": "each size that divides, and how many",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "given:sizes#0"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "step:s4"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s8",
+      "given:sizes#0"
+     ],
+     "values": [
+      2,
+      5
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s9"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      12
+     ]
+    },
+    {
+     "id": 7,
+     "name": "divide",
+     "parent": 6,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      12,
+      0
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s13",
+      "given:sizes#0"
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 9,
+     "name": "sub_any",
+     "parent": 7,
+     "params": [
+      "step:s1#1",
+      "step:s14"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 7,
+     "params": [
+      "step:s18",
+      "given:sizes#0"
+     ],
+     "values": [
+      2,
+      5
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 11,
+     "name": "sub_any",
+     "parent": 7,
+     "params": [
+      "step:s16",
+      "step:s19"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 13,
+     "name": "divide",
+     "parent": 12,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 14,
+     "name": "fact_or_one",
+     "parent": 13,
+     "params": [
+      "step:s23",
+      "given:sizes#1"
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 15,
+     "name": "sub_any",
+     "parent": 13,
+     "params": [
+      "step:s1#1",
+      "step:s24"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 16,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      60,
+      6
+     ],
+     "out": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

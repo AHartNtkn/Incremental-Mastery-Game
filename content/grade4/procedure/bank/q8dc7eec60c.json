@@ -1,0 +1,375 @@
+{
+ "id": "q8dc7eec60c",
+ "family": "equiv_pairs(d1,d2,k)",
+ "givens": {
+  "d1": 6,
+  "d2": 12,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:d2",
+      "given:d1"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:d2",
+         "given:d1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "place:1",
+      "given:d1"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "1 part of size 1/6 is 1/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "place:1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:d2"
+     ],
+     "result": [
+      2,
+      12
+     ],
+     "reason": "2 parts of size 1/12 is 2/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "the next numerator: 2",
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:d1"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "2 parts of size 1/6 is 2/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:d2"
+     ],
+     "result": [
+      4,
+      12
+     ],
+     "reason": "4 parts of size 1/12 is 4/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 3,
+     "reason": "the next numerator: 3",
+     "aux": [
+      {
+       "op": "cnt.next"
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s9",
+      "given:d1"
+     ],
+     "result": [
+      3,
+      6
+     ],
+     "reason": "3 parts of size 1/6 is 3/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s11",
+      "given:d2"
+     ],
+     "result": [
+      6,
+      12
+     ],
+     "reason": "6 parts of size 1/12 is 6/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s4",
+      "step:s6",
+      "step:s8",
+      "step:s10",
+      "step:s12"
+     ],
+     "result": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       12
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       4,
+       12
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       6,
+       12
+      ]
+     ],
+     "reason": "each pair: a fraction and its equal in the other denominator",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:d2",
+      "given:d1"
+     ],
+     "values": [
+      12,
+      6
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "place:1",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s1"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s9",
+      "step:s1"
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

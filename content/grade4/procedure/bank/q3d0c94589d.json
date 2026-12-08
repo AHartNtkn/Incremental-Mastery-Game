@@ -1,0 +1,78 @@
+{
+ "id": "q3d0c94589d",
+ "family": "convert(q,to,unit)#1",
+ "givens": {
+  "q": 1,
+  "unit": "lb",
+  "to": "oz"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:unit",
+      "given:to"
+     ],
+     "result": 16,
+     "reason": "1 lb is 16 oz",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1",
+      "given:q"
+     ],
+     "result": 16,
+     "reason": "1 × 16 is 16",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      1,
+      16
+     ],
+     "out": [
+      16
+     ],
+     "base": "properties_within_100"
+    }
+   ]
+  }
+ ]
+}

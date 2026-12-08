@@ -1,0 +1,90 @@
+{
+ "id": "qa9a17b1177",
+ "family": "packages_needed(k,n)",
+ "givens": {
+  "k": 10,
+  "n": 72
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      2,
+      7
+     ],
+     "reason": "write the number being divided, 72, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:n"
+     ],
+     "result": 7,
+     "reason": "72 has 7 tens: 7 groups of ten, and the ones digit, 2, is left",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rem.groups_to_hold",
+     "inputs": [
+      "step:s2",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "7 full packages and 2 more need one more",
+     "aux": [
+      {
+       "op": "rem.groups_to_hold"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divide",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:k"
+     ],
+     "values": [
+      72,
+      10
+     ],
+     "out": [
+      7,
+      2
+     ]
+    }
+   ]
+  }
+ ]
+}

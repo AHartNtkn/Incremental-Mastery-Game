@@ -1,0 +1,47 @@
+{
+ "id": "qd2366b1d35",
+ "family": "units_in(n,u)",
+ "givens": {
+  "n": 3000,
+  "u": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:n",
+      "place:2"
+     ],
+     "result": 30,
+     "reason": "3,000 is 30 hundreds",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ],
+     "values": [
+      3000,
+      100
+     ],
+     "out": [
+      30
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "q9e514cb709",
+ "family": "times_as_many_find_small(b,k)",
+ "givens": {
+  "b": 15,
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mcmp.find_smaller",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": "÷",
+     "reason": "15 is 3 times as many as the unknown: divide"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:b",
+      "given:k"
+     ],
+     "result": 5,
+     "reason": "15 ÷ 3: 3 × 5 = 15",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:b",
+      "given:k"
+     ],
+     "values": [
+      15,
+      3
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "q525d6713c6",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 100008,
+  "g": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      8,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write the number, 100,008, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 0,
+     "reason": "find the 8 in the number: it is in the ones",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "write the answer",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

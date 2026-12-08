@@ -1,0 +1,65 @@
+{
+ "id": "qad74d72d0e",
+ "family": "equation_shows_times(eq,k)",
+ "givens": {
+  "eq": "15 × 10 = 150",
+  "k": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.as_product",
+     "inputs": [
+      "given:eq"
+     ],
+     "result": [
+      150,
+      15,
+      10
+     ],
+     "reason": "the equation as a product of two factors",
+     "aux": [
+      {
+       "op": "eq.as_product"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#1",
+      "given:k"
+     ],
+     "result": false,
+     "reason": "is 150 10 times 10?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#2",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "is 150 10 times 15?",
+     "aux": [
+      {
+       "op": "test.equal"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

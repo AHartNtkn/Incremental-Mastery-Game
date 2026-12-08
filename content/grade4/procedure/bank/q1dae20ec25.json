@@ -1,0 +1,59 @@
+{
+ "id": "q1dae20ec25",
+ "family": "shape_is(of,shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0.0,
+     38.1
+    ],
+    [
+     20.4,
+     58.5
+    ],
+    [
+     58.4,
+     58.5
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "of": "right_triangle"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.corners",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "geo.is_right_triangle",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": false,
+     "reason": "is it a right triangle?"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

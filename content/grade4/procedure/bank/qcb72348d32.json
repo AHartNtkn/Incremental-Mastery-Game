@@ -1,0 +1,126 @@
+{
+ "id": "qcb72348d32",
+ "family": "block_values(cube)",
+ "givens": {
+  "cube": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "place:10",
+      "given:cube"
+     ],
+     "result": 100,
+     "reason": "10 × 10: each digit moves 1 place up",
+     "in": [
+      0
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "place:10",
+      "step:s1"
+     ],
+     "result": 1000,
+     "reason": "10 × 100: each digit moves 2 places up",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "place:10",
+      "step:s2"
+     ],
+     "result": 10000,
+     "reason": "10 × 1,000: each digit moves 3 places up",
+     "in": [
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      100,
+      1000,
+      10000
+     ],
+     "reason": "the rod, the flat and the big cube",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:cube",
+      "place:10"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      100
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "place:10"
+     ],
+     "values": [
+      100,
+      10
+     ],
+     "out": [
+      1000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "place:10"
+     ],
+     "values": [
+      1000,
+      10
+     ],
+     "out": [
+      10000
+     ]
+    }
+   ]
+  }
+ ]
+}

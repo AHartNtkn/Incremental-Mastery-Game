@@ -1,0 +1,77 @@
+{
+ "id": "q49427b2b18",
+ "family": "blocks_for(cube,n)",
+ "givens": {
+  "n": 15710,
+  "cube": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "given:n",
+      "place:1000"
+     ],
+     "result": [
+      15,
+      710
+     ],
+     "reason": "15,710 small cubes: 15 big cubes and 710 more",
+     "aux": [
+      {
+       "op": "pv.wholes_and_rest"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      1,
+      7,
+      5,
+      1
+     ],
+     "reason": "write the small cubes, 15,710, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#2",
+      "step:s2#1",
+      "step:s2#0"
+     ],
+     "result": [
+      15,
+      7,
+      1,
+      0
+     ],
+     "reason": "big cubes, flats, rods, small cubes",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

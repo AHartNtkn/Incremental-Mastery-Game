@@ -1,0 +1,1485 @@
+{
+ "id": "q36977425d7",
+ "family": "measure_order(order,xs)",
+ "givens": {
+  "xs": [
+   [
+    "qty",
+    7,
+    "m"
+   ],
+   [
+    "qty",
+    7,
+    "km"
+   ],
+   [
+    "qty",
+    7,
+    "mm"
+   ],
+   [
+    "qty",
+    7,
+    "cm"
+   ]
+  ],
+  "order": "ascending"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s51",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:xs#0#2"
+     ],
+     "result": "cm",
+     "reason": "m is told in cm",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:xs#0#2",
+      "step:s1"
+     ],
+     "result": 100,
+     "reason": "1 m is 100 cm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#0#1",
+      "step:s2"
+     ],
+     "result": 700,
+     "reason": "7 × 100: each digit moves 2 places up",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#1",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s1",
+      "given:xs#2#2"
+     ],
+     "result": 10,
+     "reason": "1 cm is 10 mm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 7000,
+     "reason": "700 × 10: each digit moves 1 place up",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:xs#1#2"
+     ],
+     "result": "m",
+     "reason": "km is told in m",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:xs#1#2",
+      "step:s6"
+     ],
+     "result": 1000,
+     "reason": "1 km is 1,000 m",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#1#1",
+      "step:s7"
+     ],
+     "result": 7000,
+     "reason": "7 × 1,000: each digit moves 3 places up",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "unit.smaller",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "cm",
+     "reason": "m is told in cm",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 100,
+     "reason": "1 m is 100 cm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": 700000,
+     "reason": "7,000 × 100: each digit moves 2 places up",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s9",
+      "given:xs#2#2"
+     ],
+     "result": 10,
+     "reason": "1 cm is 10 mm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+     ],
+     "reason": "write the number of larger units, 700,000, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s12"
+        ],
+        "out": "step:s19",
+        "span": 7
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the smaller units in one, 10, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s13#5",
+      "step:s14#1"
+     ],
+     "result": 7,
+     "reason": "7 × 1 is 7",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13#5",
+         "step:s14#1"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s13#5",
+      "place:5"
+     ],
+     "result": 700000,
+     "reason": "7 hundred-thousands is 700,000",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s14#1",
+      "place:1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": 1000000,
+     "reason": "hundred-thousands times tens make millions",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s15",
+      "step:s18"
+     ],
+     "result": 7000000,
+     "reason": "7 millions: 700,000 × 10 = 7,000,000",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:xs#3#2",
+      "given:xs#2#2"
+     ],
+     "result": 10,
+     "reason": "1 cm is 10 mm",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#3#1",
+      "step:s20"
+     ],
+     "result": 70,
+     "reason": "7 × 10: each digit moves 1 place up",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#3#1",
+         "step:s20"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+     ],
+     "reason": "write one number, 7,000,000, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 7,
+     "reason": "count the places of one number: 7",
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      7
+     ],
+     "reason": "write the other number, 7,000, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 4,
+     "reason": "count the places of the other number: 4",
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s23",
+      "step:s25"
+     ],
+     "result": ">",
+     "reason": "7 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      9,
+      10
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "place it here",
+     "reason": "7000000 is greater than 7000: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s27"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s19",
+      "step:s5",
+      "step:s26"
+     ],
+     "result": 1,
+     "reason": "place 7000000 just after 7000: gap 1 of the row from its start",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2#1"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write one number, 7, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      8,
+      11,
+      12
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31",
+      "step:s23"
+     ],
+     "result": "<",
+     "reason": "1 place and 7 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      11,
+      12
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "go lower",
+     "reason": "7 is less than 7000000: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s31",
+      "step:s25"
+     ],
+     "result": "<",
+     "reason": "1 place and 4 places",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      13,
+      14
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "go lower",
+     "reason": "7 is less than 7000: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s36"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "ord.place",
+     "inputs": [
+      "given:xs#2#1",
+      "step:s5",
+      "step:s19",
+      "step:s32",
+      "step:s35"
+     ],
+     "result": 0,
+     "reason": "place 7 at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s37"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one number, 70, in the place-value chart, one digit per place",
+     "in": [
+      8,
+      15,
+      16
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      8,
+      15,
+      16
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40",
+      "step:s23"
+     ],
+     "result": "<",
+     "reason": "2 places and 7 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      15,
+      16
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "go lower",
+     "reason": "70 is less than 7000000: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s42"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40",
+      "step:s25"
+     ],
+     "result": "<",
+     "reason": "2 places and 4 places",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      17,
+      18
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      17,
+      18
+     ]
+    },
+    {
+     "id": "s46",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": "go lower",
+     "reason": "70 is less than 7000: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s45"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s40",
+      "step:s31"
+     ],
+     "result": ">",
+     "reason": "2 places and 1 place",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      8,
+      19,
+      20
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      8,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "place it here",
+     "reason": "70 is greater than 7: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:rel",
+       "op": "ins.decide_here"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s50",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s21",
+      "given:xs#2#1",
+      "step:s5",
+      "step:s19",
+      "step:s41",
+      "step:s44",
+      "step:s47"
+     ],
+     "result": 1,
+     "reason": "place 70 just after 7: gap 1 of the row from its start",
+     "after": [
+      "step:s49"
+     ],
+     "aux": [
+      {
+       "key": "insert_all:*placed,*seen,x",
+       "op": "ord.place"
+      }
+     ],
+     "in": [
+      8
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "ans.state",
+     "inputs": [
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#0",
+      "given:xs#1"
+     ],
+     "result": [
+      [
+       "qty",
+       7,
+       "mm"
+      ],
+      [
+       "qty",
+       7,
+       "cm"
+      ],
+      [
+       "qty",
+       7,
+       "m"
+      ],
+      [
+       "qty",
+       7,
+       "km"
+      ]
+     ],
+     "reason": "the amounts, ascending",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ],
+     "after": [
+      "step:s29",
+      "step:s38",
+      "step:s50"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#0#1",
+      "step:s2"
+     ],
+     "values": [
+      7,
+      100
+     ],
+     "out": [
+      700
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      700,
+      10
+     ],
+     "out": [
+      7000
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#1#1",
+      "step:s7"
+     ],
+     "values": [
+      7,
+      1000
+     ],
+     "out": [
+      7000
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s8",
+      "step:s10"
+     ],
+     "values": [
+      7000,
+      100
+     ],
+     "out": [
+      700000
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "step:s12"
+     ],
+     "values": [
+      700000,
+      10
+     ],
+     "out": [
+      7000000
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "step:s11",
+      "step:s12"
+     ],
+     "values": [
+      700000,
+      10
+     ],
+     "out": [
+      7000000
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s13#5",
+      "step:s14#1"
+     ],
+     "values": [
+      7,
+      1
+     ],
+     "out": [
+      7
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:xs#3#1",
+      "step:s20"
+     ],
+     "values": [
+      7,
+      10
+     ],
+     "out": [
+      70
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 8,
+     "name": "insert_all",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s19",
+      "given:xs#2#1",
+      "step:s21"
+     ],
+     "values": [
+      7000,
+      7000000,
+      7,
+      70
+     ],
+     "out": [
+      7,
+      70,
+      7000,
+      7000000
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s19",
+      "step:s5"
+     ],
+     "values": [
+      7000000,
+      7000
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s19",
+      "step:s5"
+     ],
+     "values": [
+      7000000,
+      7000
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "given:xs#2#1",
+      "step:s19"
+     ],
+     "values": [
+      7,
+      7000000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "given:xs#2#1",
+      "step:s19"
+     ],
+     "values": [
+      7,
+      7000000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "given:xs#2#1",
+      "step:s5"
+     ],
+     "values": [
+      7,
+      7000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "compare_big",
+     "parent": 13,
+     "params": [
+      "given:xs#2#1",
+      "step:s5"
+     ],
+     "values": [
+      7,
+      7000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s21",
+      "step:s19"
+     ],
+     "values": [
+      70,
+      7000000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "compare_big",
+     "parent": 15,
+     "params": [
+      "step:s21",
+      "step:s19"
+     ],
+     "values": [
+      70,
+      7000000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s21",
+      "step:s5"
+     ],
+     "values": [
+      70,
+      7000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "compare_big",
+     "parent": 17,
+     "params": [
+      "step:s21",
+      "step:s5"
+     ],
+     "values": [
+      70,
+      7000
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "compare",
+     "parent": 8,
+     "params": [
+      "step:s21",
+      "given:xs#2#1"
+     ],
+     "values": [
+      70,
+      7
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "compare_big",
+     "parent": 19,
+     "params": [
+      "step:s21",
+      "given:xs#2#1"
+     ],
+     "values": [
+      70,
+      7
+     ],
+     "out": [
+      ">"
+     ]
+    }
+   ]
+  }
+ ]
+}

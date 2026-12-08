@@ -1,0 +1,49 @@
+{
+ "id": "q7fae839b2e",
+ "family": "missing_factor(a,p)",
+ "givens": {
+  "a": 3,
+  "p": 24
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:p",
+      "given:a"
+     ],
+     "result": 8,
+     "reason": "24 ÷ 3: 3 × 8 = 24",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:p",
+      "given:a"
+     ],
+     "values": [
+      24,
+      3
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

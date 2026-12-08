@@ -1,0 +1,89 @@
+{
+ "id": "q1094bfe1fa",
+ "family": "which_divide(n,sizes)",
+ "givens": {
+  "n": 50,
+  "sizes": [
+   6,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "result": false,
+     "reason": "is 50 in the 6s facts?",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "result": false,
+     "reason": "is 50 in the 8s facts?",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "sel.none",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "none",
+     "reason": "no size divides it"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#0"
+     ],
+     "values": [
+      50,
+      6
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:sizes#1"
+     ],
+     "values": [
+      50,
+      8
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

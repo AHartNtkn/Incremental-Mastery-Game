@@ -1,0 +1,71 @@
+{
+ "id": "qda5dda7e30",
+ "family": "symmetry_line_test(figure,line)",
+ "givens": {
+  "figure": {
+   "polygon": [
+    [
+     86.4,
+     172.8
+    ],
+    [
+     72.5,
+     100.3
+    ],
+    [
+     0.0,
+     86.4
+    ],
+    [
+     72.5,
+     72.5
+    ],
+    [
+     86.4,
+     0.0
+    ],
+    [
+     100.3,
+     72.5
+    ],
+    [
+     172.8,
+     86.4
+    ],
+    [
+     100.3,
+     100.3
+    ]
+   ]
+  },
+  "line": [
+   [
+    -50,
+    50
+   ],
+   [
+    50,
+    -50
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.folds_on",
+     "inputs": [
+      "given:figure",
+      "given:line"
+     ],
+     "result": false,
+     "reason": "fold along the line: does it land on itself?"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

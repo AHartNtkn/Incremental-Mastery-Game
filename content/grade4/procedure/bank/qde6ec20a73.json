@@ -1,0 +1,164 @@
+{
+ "id": "qde6ec20a73",
+ "family": "digit_value_ratio(a,b,g)",
+ "givens": {
+  "a": 165,
+  "b": 675219,
+  "g": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      6,
+      1
+     ],
+     "reason": "write the first number, 165, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 1,
+     "reason": "find the 6 in the first number: it is in the tens",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 60,
+     "reason": "a 6 in the tens is worth 60",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      1,
+      2,
+      5,
+      7,
+      6
+     ],
+     "reason": "write the second number, 675,219, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:g"
+     ],
+     "result": 5,
+     "reason": "find the 6 in the second number: it is in the hundred-thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4#5",
+      "step:s5"
+     ],
+     "result": 600000,
+     "reason": "a 6 in the hundred-thousands is worth 600,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10000,
+     "reason": "600,000 is 60 with its digits moved 4 places left: 10,000 times",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ],
+     "values": [
+      600000,
+      60
+     ],
+     "out": [
+      10000
+     ]
+    }
+   ]
+  }
+ ]
+}

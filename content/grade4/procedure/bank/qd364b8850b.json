@@ -1,0 +1,89 @@
+{
+ "id": "qd364b8850b",
+ "family": "models_as_hundredths_sum(hundredths,tenths)",
+ "givens": {
+  "tenths": 4,
+  "hundredths": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:tenths"
+     ],
+     "result": 40,
+     "reason": "4 tenths is 40 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "given:hundredths"
+     ],
+     "result": 48,
+     "reason": "add the tenths model's hundredths and the hundredths model's: 40 + 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1",
+         "given:hundredths"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "place:100"
+     ],
+     "result": [
+      48,
+      100
+     ],
+     "reason": "48 parts of size 1/100 is 48/100"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:hundredths"
+     ],
+     "values": [
+      40,
+      8
+     ],
+     "out": [
+      48
+     ],
+     "base": "add_sub_within_1000"
+    }
+   ]
+  }
+ ]
+}

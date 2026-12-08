@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -74,21 +74,20 @@
     },
     {
      "id": "s3",
-     "rule": "div.qdigit_2",
+     "rule": "pv.count_units",
      "inputs": [
       "given:x#1",
-      "given:y#1"
+      "place:1"
      ],
-     "result": 5,
-     "reason": "how many 20s fit in 100? 5",
+     "result": 10,
+     "reason": "100 is 10 tens",
      "after": [
       "step:s2"
      ],
      "in": [
       0,
       1,
-      2,
-      3
+      2
      ],
      "aux": [
       {
@@ -99,134 +98,47 @@
          "given:x#1",
          "given:y#1"
         ],
-        "out": "step:s3",
-        "span": 5
-       }
-      }
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "given:y#1"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write the divisor, 20, in the place-value chart, one digit per place",
-     "in": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ],
-     "aux": [
-      {
-       "key": "divide:b,q",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s3",
-         "given:y#1"
-        ],
-        "out": "step:s6",
+        "out": "step:s5",
         "span": 3
        }
       }
      ],
-     "base": "properties_within_100"
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:y#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "20 is 2 tens",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "div.fact",
      "inputs": [
-      "step:s4#1",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
-     "result": 10,
-     "reason": "the tens digit of the divisor times the ones digit of the groups: 2 × 5 = 10",
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
      "in": [
       0,
       1,
-      2,
-      3,
-      4,
-      5,
-      6
+      2
      ],
-     "aux": [
-      {
-       "key": "partial_products:da,db",
-       "op": "mul.fact",
-       "call": {
-        "inputs": [
-         "step:s4#1",
-         "step:s3"
-        ],
-        "out": "step:s5",
-        "span": 1
-       }
-      }
-     ],
-     "base": "properties_within_100"
+     "base": "fact_quotient"
     },
     {
      "id": "s6",
-     "rule": "pv.term",
-     "inputs": [
-      "step:s5",
-      "place:1"
-     ],
-     "result": 100,
-     "reason": "2 tens × 5 = 10 tens, which is 100",
-     "in": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-     ],
-     "base": "properties_within_100"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.self",
-     "inputs": [
-      "given:x#1",
-      "step:s6"
-     ],
-     "result": 0,
-     "reason": "take what is used from what there is: 100 − 100: nothing is left",
-     "in": [
-      0,
-      1,
-      2,
-      3,
-      7
-     ],
-     "aux": [
-      {
-       "key": "divide:a,used",
-       "op": "sub.fact",
-       "call": {
-        "inputs": [
-         "given:x#1",
-         "step:s6"
-        ],
-        "out": "step:s7",
-        "span": 1
-       }
-      }
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s8",
      "rule": "pv.split",
      "inputs": [
       "given:y#0"
@@ -239,8 +151,8 @@
      "in": [
       0,
       1,
-      8,
-      9
+      3,
+      4
      ],
      "aux": [
       {
@@ -249,9 +161,9 @@
        "call": {
         "inputs": [
          "given:y#0",
-         "step:s3"
+         "step:s5"
         ],
-        "out": "step:s10",
+        "out": "step:s8",
         "span": 3
        }
       }
@@ -259,20 +171,20 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
-      "step:s8#1",
-      "step:s3"
+      "step:s6#1",
+      "step:s5"
      ],
      "result": 35,
      "reason": "the tens digit of the numerator times the ones digit of the scale: 7 × 5 = 35",
      "in": [
       0,
       1,
-      8,
-      9,
-      10
+      3,
+      4,
+      5
      ],
      "aux": [
       {
@@ -280,10 +192,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s8#1",
-         "step:s3"
+         "step:s6#1",
+         "step:s5"
         ],
-        "out": "step:s9",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -291,10 +203,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "pv.term",
      "inputs": [
-      "step:s9",
+      "step:s7",
       "place:1"
      ],
      "result": 350,
@@ -302,13 +214,13 @@
      "in": [
       0,
       1,
-      8,
-      9
+      3,
+      4
      ],
      "base": "place_value_within_1000"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
       "given:x#0"
@@ -320,8 +232,8 @@
      "reason": "write one number, 70, in the place-value chart, one digit per place",
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ],
      "aux": [
       {
@@ -330,9 +242,9 @@
        "call": {
         "inputs": [
          "given:x#0",
-         "step:s10"
+         "step:s8"
         ],
-        "out": "step:s15",
+        "out": "step:s13",
         "span": 6
        }
       }
@@ -340,25 +252,25 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s11"
+      "step:s9"
      ],
      "result": 2,
      "reason": "count the places of one number: 2",
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ],
      "base": "place_value_within_1000"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s8"
      ],
      "result": [
       0,
@@ -368,32 +280,32 @@
      "reason": "write the other number, 350, in the place-value chart, one digit per place",
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ],
      "base": "place_value_within_1000"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s13"
+      "step:s11"
      ],
      "result": 3,
      "reason": "count the places of the other number: 3",
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ],
      "base": "place_value_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s12",
-      "step:s14"
+      "step:s10",
+      "step:s12"
      ],
      "result": "<",
      "reason": "2 places and 3 places",
@@ -405,16 +317,16 @@
      ],
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ],
      "base": "compare_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s15"
+      "step:s13"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -426,22 +338,22 @@
      "feature": "one number has more places",
      "in": [
       0,
-      11,
-      12
+      6,
+      7
      ]
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s15",
+      "step:s13",
       "given:x#1",
       "given:x#1"
      ],
      "result": "<",
      "reason": "same-size parts: 70 < 350, so the fractions compare the same way",
      "after": [
-      "step:s16"
+      "step:s14"
      ],
      "aux": [
       {
@@ -515,96 +427,11 @@
     },
     {
      "id": 3,
-     "name": "divide",
-     "parent": 2,
-     "params": [
-      "given:x#1",
-      "given:y#1"
-     ],
-     "values": [
-      100,
-      20
-     ],
-     "out": [
-      5,
-      0
-     ]
-    },
-    {
-     "id": 4,
-     "name": "multiply",
-     "parent": 3,
-     "params": [
-      "step:s4",
-      "given:y#1"
-     ],
-     "values": [
-      5,
-      20
-     ],
-     "out": [
-      100
-     ],
-     "base": "properties_within_100"
-    },
-    {
-     "id": 5,
-     "name": "partial_products",
-     "parent": 4,
-     "params": [
-      "given:y#1",
-      "step:s4"
-     ],
-     "values": [
-      20,
-      5
-     ],
-     "out": [
-      100
-     ],
-     "base": "properties_within_100"
-    },
-    {
-     "id": 6,
-     "name": "fact_or_one",
-     "parent": 5,
-     "params": [
-      "step:s5#1",
-      "step:s4"
-     ],
-     "values": [
-      2,
-      5
-     ],
-     "out": [
-      10
-     ],
-     "base": "one_digit_product"
-    },
-    {
-     "id": 7,
-     "name": "sub_any",
-     "parent": 3,
-     "params": [
-      "given:x#1",
-      "step:s7"
-     ],
-     "values": [
-      100,
-      100
-     ],
-     "out": [
-      0
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 8,
      "name": "multiply",
      "parent": 1,
      "params": [
       "given:y#0",
-      "step:s4"
+      "step:s6"
      ],
      "values": [
       70,
@@ -615,12 +442,12 @@
      ]
     },
     {
-     "id": 9,
+     "id": 4,
      "name": "partial_products",
-     "parent": 8,
+     "parent": 3,
      "params": [
       "given:y#0",
-      "step:s4"
+      "step:s6"
      ],
      "values": [
       70,
@@ -631,12 +458,12 @@
      ]
     },
     {
-     "id": 10,
+     "id": 5,
      "name": "fact_or_one",
-     "parent": 9,
+     "parent": 4,
      "params": [
-      "step:s9#1",
-      "step:s4"
+      "step:s7#1",
+      "step:s6"
      ],
      "values": [
       7,
@@ -648,12 +475,12 @@
      "base": "one_digit_product"
     },
     {
-     "id": 11,
+     "id": 6,
      "name": "compare",
      "parent": 0,
      "params": [
       "given:x#0",
-      "step:s11"
+      "step:s9"
      ],
      "values": [
       70,
@@ -664,12 +491,12 @@
      ]
     },
     {
-     "id": 12,
+     "id": 7,
      "name": "compare_big",
-     "parent": 11,
+     "parent": 6,
      "params": [
       "given:x#0",
-      "step:s11"
+      "step:s9"
      ],
      "values": [
       70,

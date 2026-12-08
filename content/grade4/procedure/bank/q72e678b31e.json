@@ -1,0 +1,49 @@
+{
+ "id": "q72e678b31e",
+ "family": "rect_side_from_area(area,side)",
+ "givens": {
+  "area": 32,
+  "side": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:area",
+      "given:side"
+     ],
+     "result": 8,
+     "reason": "32 ÷ 4: 4 × 8 = 32",
+     "in": [
+      0
+     ],
+     "base": "fact_quotient"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:area",
+      "given:side"
+     ],
+     "values": [
+      32,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "fact_quotient"
+    }
+   ]
+  }
+ ]
+}

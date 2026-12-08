@@ -3,7 +3,7 @@ import re
 
 from teacher import (Ref, ans, chart, multiply, quotient, divide, divides, compare, add_any, add_many, sub_any, column_sub,
                      column_add, factor_pairs, read_dec, PLACE)
-from collected import (form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate,
+from collected import (none_kept, form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, parse_expr, evaluate,
                        fsay, OPS, dec_rel, dec_counts)
 from collected_fracs import equal_test, expr_or_amount
 from collected_tail import eq_tree, eq_holds
@@ -77,7 +77,7 @@ def _clock_read(t):
     return ans(t, [t.step("clock.write", [h, m], "the time"), t.g("period")], "the time, in the morning or afternoon")
 
 
-@form("scale_read", "scale_read", lambda g: {**g, "labels": sorted([[int(k), v] for k, v in g["labels"].items()])})
+@form("scale_read", "scale_read_level", lambda g: {**g, "labels": sorted([[int(k), v] for k, v in g["labels"].items()])})
 def _scale_read(t):
     return ans(t, [t.step("scale.read", [t.g("labels"), t.g("marks_every"), t.g("level")], "the label below the level and the marks past it")])
 
@@ -88,7 +88,7 @@ def _sums_compare(t):
     a, b = add_amounts(t, items(t, "xs")), add_amounts(t, items(t, "ys"))
     rel = compare_amounts(t, a, b)
     lo, hi, name = (a, b, "xs") if rel.value == "<" else (b, a, "ys")
-    return ans(t, [Ref(f"place:{name}", name), sub_amounts(t, hi, lo)], "the list with the smaller total, and by how much")
+    return ans(t, [t.g(name), sub_amounts(t, hi, lo)], "the list with the smaller total, and by how much")
 
 
 @form("take_away_model", "take_away_model", lambda g: {"whole": g["whole"], "parts": [amount(x) for x in g["parts"]]})
@@ -112,14 +112,14 @@ def _groups_of_groups_total(t):
 
 @form("measure_difference", "measure_difference", lambda g: {k: parse_q(v) for k, v in g.items()})
 def _measure_difference(t):
-    u = t.givens["b"][2] if t.givens["a"][2] in ("lb", "kg", "km", "m", "L", "ft", "yd", "h", "min") and t.givens["b"][2] != t.givens["a"][2] else t.givens["a"][2]
+    u = t.g("b")[2] if t.givens["a"][2] in ("lb", "kg", "km", "m", "L", "ft", "yd", "h", "min") and t.givens["b"][2] != t.givens["a"][2] else t.g("a")[2]
     a, b = value_in(t, t.g("a"), u), value_in(t, t.g("b"), u)
     return ans(t, [sub_any(t, a, b, "the first amount", "the second")])
 
 
 @form("measure_between", "measure_between", lambda g: {**{k: parse_q(g[k]) for k in ("a", "b")}, "unit": g["unit"]})
 def _measure_between(t):
-    a, b = value_in(t, t.g("a"), t.givens["unit"]), value_in(t, t.g("b"), t.givens["unit"])
+    a, b = value_in(t, t.g("a"), t.g("unit")), value_in(t, t.g("b"), t.g("unit"))
     rel = compare(t, a, b, f"{a.value:,} against {b.value:,}")
     lo, hi = (a, b) if rel.value == "<" else (b, a)
     x = t.step("cnt.next", [lo], f"one more than {lo.value:,}")
@@ -173,7 +173,7 @@ def _primes_among(t):
         fs, _ = factor_pairs(t, x, first_only=True)
         if t.step("fac.is_prime", fs, f"{x.value}: {'prime' if len(fs) == 2 else 'composite'}").value:
             keep.append(x)
-    return ans(t, keep or [Ref("place:none", "none")], "the primes")
+    return ans(t, keep or none_kept(), "the primes")
 
 
 @form("non_multiple_of", "non_multiple_of")
@@ -280,7 +280,7 @@ def _lists_of_multiples(t):
         L = t.g("lists")[i]
         if all(divides(t, L[j], t.g("k"), f"{L.value[j]}").value for j in range(len(L.value))):
             keep.append(L)
-    return ans(t, keep or [Ref("place:none", "none")], "the lists of multiples only")
+    return ans(t, keep or none_kept(), "the lists of multiples only")
 
 
 @form("first_differing_place", "first_differing_place")
@@ -305,12 +305,25 @@ def _missing_digits_fill(t):
 
 
 # ---------------------------------------------------------------- equations and comparisons
+def letter_in(r):
+    """Where an equation shows its letter: the cell holding the unknown."""
+    v = r.value
+    if isinstance(v, str) and v.isalpha():
+        return r
+    if isinstance(v, list):
+        for i in range(len(v)):
+            hit = letter_in(r[i])
+            if hit is not None:
+                return hit
+    return None
+
+
 @form("equations_for_groups_among", "equations_for_groups_among", lambda g: {**g, "equations": [eq_tree(e) for e in g["equations"]]})
 def _equations_for_groups_among(t):
     n = multiply(t, t.g("k"), t.g("x"), "the groups", "the size of each")
     keep = []
     for i in range(len(t.givens["equations"])):
-        e = t.step("eq.put_value", [t.g("equations")[i], Ref("place:n", "n"), n], f"put {n.value} for the total")
+        e = t.step("eq.put_value", [t.g("equations")[i], letter_in(t.g("equations")[i]), n], f"put {n.value} for the total")
         if eq_holds(t, e).value:
             keep.append(t.g("equations")[i])
     return ans(t, keep, "the equations that hold")
@@ -330,13 +343,12 @@ def _comparison_sets_true(t):
                 break
         if good:
             keep.append(st)
-    return ans(t, keep or [Ref("place:none", "none")], "the sets that are all true")
+    return ans(t, keep or none_kept(), "the sets that are all true")
 
 
 @form("pair_meeting", "pair_meeting", lambda g: {"xs": [amount(x) for x in g["xs"]], "condition": [[k, v[0], amount(v[1])] for k, v in g["condition"].items()][0]})
 def _pair_meeting(t):
     xs, c = items(t, "xs"), t.g("condition")
-    word = {">": "greater", "<": "less", "=": "equal"}[t.givens["condition"][1]]
     for i in range(len(xs)):
         for j in range(i + 1, len(xs)):
             a, b = xs[i], xs[j]
@@ -346,7 +358,7 @@ def _pair_meeting(t):
                 r = compare_amounts(t, a, b)
                 v = sub_amounts(t, a, b) if r.value != "<" else sub_amounts(t, b, a)
             rel = compare_amounts(t, v, c[2])
-            if t.step("test.rel_matches", [rel, Ref(f"place:{word}", word)], f"is it {t.givens['condition'][1]} {fsay(c[2])}?").value:
+            if t.step("test.same", [rel, c[1]], f"is it {t.givens['condition'][1]} {fsay(c[2])}?").value:
                 return ans(t, [a, b], "the pair")
     raise ValueError("no pair")
 
@@ -401,7 +413,7 @@ def _rule_meeting_condition(t):
     ts = t.g("terms")
     d = sub_any(t, ts[1], ts[0], "the second term", "the first")
     e = multiply(t, d, Ref("place:2", 2), "the step up", "two")
-    ops = [t.step("pat.rule_write", [Ref("place:+", "+"), d], f"add {d.value}"), t.step("pat.rule_write", [Ref("place:−", "−"), e], f"take away {e.value}")]
+    ops = [t.step("pat.rule_add", [d], f"add {d.value}"), t.step("pat.rule_sub", [e], f"take away {e.value}")]
     x = ts[0]
     for i in range(t.givens["condition"]["term"] - 1):
         x = apply_op(t, x, ops[i % 2])
@@ -563,10 +575,10 @@ def _sym(x, place):
 @form("clue_puzzle", "clue_puzzle", _puzzle_prep)
 def _clue_puzzle(t):
     g = t.givens
-    known = {k: value_in(t, t.g("among")[k], g["unit"]) for k in g["among"]}
+    known = {k: value_in(t, t.g("among")[k], t.g("unit")) for k in g["among"]}
     place = _puzzle_search(g, {k: r.value for k, r in known.items()})
     val, why = dict(known), []
-    names_ref = [Ref(f"place:{n}", n) for n in g["names"]]
+    names_ref = [t.g("names")[i] for i in range(len(g["names"]))]
     for n, s in place:
         forced = any(len(r) == 3 and r[1] == "=" and {r[0], r[2]} == {n, s} for r in g["relations"])
         if not forced:

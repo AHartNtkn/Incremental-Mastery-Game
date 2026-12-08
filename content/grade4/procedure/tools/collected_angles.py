@@ -1,11 +1,11 @@
 """Grade 4's collected forms on angles, turns and clock hands."""
 from teacher import Ref, ans, multiply, quotient, divide, add_many, sub_any, missing_part_of, of_parts, compare, P
-from collected import form, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, fsay
+from collected import form, says, amount, items, add_amounts, sub_amounts, compare_amounts, times_amount, fsay
 from collected_measure import as_amount
 
 
 def full_turn(t):
-    return t.step("ang.full_turn", [Ref("place:circle", "circle")], "a full turn is 360°")
+    return t.step("ang.full_turn", [t.g("turn")], "a full turn is 360°")
 
 
 def kind_of(t, d):
@@ -42,7 +42,7 @@ def _angle_units(t):
     return ans(t, [multiply(t, t.g("k"), t.g("u"), "the angles", "each one's measure")])
 
 
-@form("angles_fill_turn", "angles_fill_turn")
+@form("angles_fill_turn", "angles_fill_turn", says(turn="circle"))
 def _angles_fill_turn(t):
     full = full_turn(t)
     d = t.g("d")
@@ -52,23 +52,23 @@ def _angles_fill_turn(t):
     return ans(t, [quotient(t, full, d, "the full turn")])
 
 
-@form("angle_turn_fraction", "turn_fraction")
+@form("angle_turn_fraction", "turn_fraction", says(turn="circle"))
 def _angle_turn_fraction(t):
     full = full_turn(t)
     d = t.g("d")
     return ans(t, [of_parts(t, d, full, f"{d.value} of the 360 one-degree turns: {d.value}/360 of a turn")])
 
 
-@form("turn_fraction_angle", "turn_degrees_f", lambda g: {"f": amount(g["f"])})
+@form("turn_fraction_angle", "turn_degrees_f", says(lambda g: {"f": amount(g["f"])}, turn="circle"))
 def _turn_fraction_angle(t):
     full, f = full_turn(t), t.g("f")
     one = quotient(t, full, f[1], "the full turn")
     return ans(t, [one if f.value[0] == 1 else multiply(t, f[0], one, "the parts", "each part's degrees")])
 
 
-@form("crossing_lines_angles", "crossing_angles")
+@form("crossing_lines_angles", "crossing_angles", says(straight="straight"))
 def _crossing_lines_angles(t):
-    s = t.step("ang.straight_is", [Ref("place:straight", "straight")], "the angles on one side of a line make a straight angle, 180°")
+    s = t.step("ang.straight_is", [t.g("straight")], "the angles on one side of a line make a straight angle, 180°")
     nxt = sub_any(t, s, t.g("d"), "the straight angle", "the angle given")
     opp = sub_any(t, s, nxt, "the straight angle", "the angle next to it")
     return ans(t, [nxt, opp, nxt], "the other three angles, going round")
@@ -160,11 +160,11 @@ def _count_angle_kind(t):
 
 # ---------------------------------------------------------------- clock hands
 def per_minute(t):
-    return quotient(t, full_turn(t), t.step("clock.minutes_in_turn", [Ref("place:minute hand", "minute hand")], "the minute hand goes round once in 60 minutes"), "a full turn")
+    return quotient(t, full_turn(t), t.step("clock.minutes_in_turn", [t.g("minute_hand")], "the minute hand goes round once in 60 minutes"), "a full turn")
 
 
 def per_hour(t):
-    return quotient(t, full_turn(t), t.step("clock.hours_in_turn", [Ref("place:hour hand", "hour hand")], "the hour hand goes round once in 12 hours"), "a full turn")
+    return quotient(t, full_turn(t), t.step("clock.hours_in_turn", [t.g("hour_hand")], "the hour hand goes round once in 12 hours"), "a full turn")
 
 
 def minutes_between(t, a, b):
@@ -177,7 +177,7 @@ def minutes_between(t, a, b):
     return sub_any(t, m, a[1], "the minutes", "the earlier minutes") if a.value[1] else m
 
 
-@form("minute_turn", "minute_turn", lambda g: {**g, "amount": str(g["amount"]) if isinstance(g.get("amount"), str) else g.get("amount")} if "amount" in g else dict(g))
+@form("minute_turn", "minute_turn", says(lambda g: {**g, "amount": str(g["amount"]) if isinstance(g.get("amount"), str) else g.get("amount")} if "amount" in g else dict(g), turn="circle", minute_hand="minute_hand"))
 def _minute_turn(t):
     if "amount" in t.givens:
         a = t.g("amount")
@@ -190,7 +190,7 @@ def _minute_turn(t):
     return ans(t, [multiply(t, minutes_between(t, a, b), per_minute(t), "the minutes", "the degrees each minute")])
 
 
-@form("hour_turn", "hour_turn")
+@form("hour_turn", "hour_turn", says(turn="circle", hour_hand="hour_hand"))
 def _hour_turn(t):
     a = t.step("clock.read", [t.g("start")], "read the start time")
     b = t.step("clock.read", [t.g("end")], "read the end time")
@@ -198,12 +198,12 @@ def _hour_turn(t):
     return ans(t, [multiply(t, hrs, per_hour(t), "the hours", "the degrees each hour")])
 
 
-@form("minutes_for_minute_turn", "minutes_for_turn_d")
+@form("minutes_for_minute_turn", "minutes_for_turn_d", says(turn="circle", minute_hand="minute_hand"))
 def _minutes_for_minute_turn(t):
     return ans(t, [quotient(t, t.g("d"), per_minute(t), "the degrees")])
 
 
-@form("minutes_for_turn", "minutes_for_turn_time")
+@form("minutes_for_turn", "minutes_for_turn_time", says(turn="circle", minute_hand="minute_hand"))
 def _minutes_for_turn(t):
     m = quotient(t, t.g("d"), per_minute(t), "the degrees")
     a = t.step("clock.read", [t.g("start")], "read the start time")
@@ -225,17 +225,17 @@ def hands_angle(t, time):
         minute = Ref("place:0", 0)
     r = compare_amounts(t, hour, minute)
     d = sub_amounts(t, hour, minute) if r.value == ">" else sub_amounts(t, minute, hour) if r.value == "<" else Ref("place:0", 0)
-    if compare_amounts(t, d, t.step("ang.straight_is", [Ref("place:straight", "straight")], "half a turn is 180°")).value == ">":
+    if compare_amounts(t, d, t.step("ang.straight_is", [t.g("straight")], "half a turn is 180°")).value == ">":
         d = sub_amounts(t, full_turn(t), d)
     return d
 
 
-@form("clock_angle", "clock_angle")
+@form("clock_angle", "clock_angle", says(turn="circle", straight="straight", minute_hand="minute_hand", hour_hand="hour_hand"))
 def _clock_angle(t):
     return ans(t, [hands_angle(t, t.g("t"))])
 
 
-@form("clock_angle_compare", "clock_angle_compare")
+@form("clock_angle_compare", "clock_angle_compare", says(turn="circle", straight="straight", minute_hand="minute_hand", hour_hand="hour_hand"))
 def _clock_angle_compare(t):
     a, b = hands_angle(t, t.g("t1")), hands_angle(t, t.g("t2"))
     r = compare_amounts(t, a, b)

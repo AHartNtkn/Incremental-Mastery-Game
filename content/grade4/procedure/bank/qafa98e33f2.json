@@ -1,0 +1,1416 @@
+{
+ "id": "qafa98e33f2",
+ "family": "sum_vs(limit,xs)#3",
+ "givens": {
+  "xs": [
+   19750,
+   17855,
+   13445,
+   13190,
+   11465,
+   9735,
+   9635,
+   9615,
+   6990
+  ],
+  "limit": 166826
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s64",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0"
+     ],
+     "result": [
+      0,
+      5,
+      7,
+      9,
+      1
+     ],
+     "reason": "write one of the numbers, 19,750, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1"
+     ],
+     "result": [
+      5,
+      5,
+      8,
+      7,
+      1
+     ],
+     "reason": "write one of the numbers, 17,855, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#2"
+     ],
+     "result": [
+      5,
+      4,
+      4,
+      3,
+      1
+     ],
+     "reason": "write one of the numbers, 13,445, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3"
+     ],
+     "result": [
+      0,
+      9,
+      1,
+      3,
+      1
+     ],
+     "reason": "write one of the numbers, 13,190, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#4"
+     ],
+     "result": [
+      5,
+      6,
+      4,
+      1,
+      1
+     ],
+     "reason": "write one of the numbers, 11,465, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#5"
+     ],
+     "result": [
+      5,
+      3,
+      7,
+      9
+     ],
+     "reason": "write one of the numbers, 9,735, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#6"
+     ],
+     "result": [
+      5,
+      3,
+      6,
+      9
+     ],
+     "reason": "write one of the numbers, 9,635, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#7"
+     ],
+     "result": [
+      5,
+      1,
+      6,
+      9
+     ],
+     "reason": "write one of the numbers, 9,615, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#8"
+     ],
+     "result": [
+      0,
+      9,
+      9,
+      6
+     ],
+     "reason": "write one of the numbers, 6,990, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 5 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s10",
+      "step:s5#0"
+     ],
+     "result": 15,
+     "reason": "and the next ones digit: 10 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "step:s6#0"
+     ],
+     "result": 20,
+     "reason": "and the next ones digit: 15 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s12",
+      "step:s7#0"
+     ],
+     "result": 25,
+     "reason": "and the next ones digit: 20 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s8#0"
+     ],
+     "result": 30,
+     "reason": "and the next ones digit: 25 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "30 is 10 or more: keep the 0 in the ones and carry 3 to the tens",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 5 + 5",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s16",
+      "step:s3#1"
+     ],
+     "result": 14,
+     "reason": "and the next tens digit: 10 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s17",
+      "step:s4#1"
+     ],
+     "result": 23,
+     "reason": "and the next tens digit: 14 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s19",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s18",
+      "step:s5#1"
+     ],
+     "result": 29,
+     "reason": "and the next tens digit: 23 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s20",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s19",
+      "step:s6#1"
+     ],
+     "result": 32,
+     "reason": "and the next tens digit: 29 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s21",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s20",
+      "step:s7#1"
+     ],
+     "result": 35,
+     "reason": "and the next tens digit: 32 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s22",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s21",
+      "step:s8#1"
+     ],
+     "result": 36,
+     "reason": "and the next tens digit: 35 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s22",
+      "step:s9#1"
+     ],
+     "result": 45,
+     "reason": "and the next tens digit: 36 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s23",
+      "step:s15#1"
+     ],
+     "result": 48,
+     "reason": "and the 3 carried into the tens: 45 + 3",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s25",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "48 is 10 or more: keep the 8 in the tens and carry 4 to the hundreds",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 15,
+     "reason": "add the hundreds digits: 7 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s27",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s26",
+      "step:s3#2"
+     ],
+     "result": 19,
+     "reason": "and the next hundreds digit: 15 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s27",
+      "step:s4#2"
+     ],
+     "result": 20,
+     "reason": "and the next hundreds digit: 19 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s28",
+      "step:s5#2"
+     ],
+     "result": 24,
+     "reason": "and the next hundreds digit: 20 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s30",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s29",
+      "step:s6#2"
+     ],
+     "result": 31,
+     "reason": "and the next hundreds digit: 24 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s30",
+      "step:s7#2"
+     ],
+     "result": 37,
+     "reason": "and the next hundreds digit: 31 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s31",
+      "step:s8#2"
+     ],
+     "result": 43,
+     "reason": "and the next hundreds digit: 37 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s33",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s32",
+      "step:s9#2"
+     ],
+     "result": 52,
+     "reason": "and the next hundreds digit: 43 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s34",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s33",
+      "step:s25#1"
+     ],
+     "result": 56,
+     "reason": "and the 4 carried into the hundreds: 52 + 4",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s35",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": [
+      6,
+      5
+     ],
+     "reason": "56 is 10 or more: keep the 6 in the hundreds and carry 5 to the thousands",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s36",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 16,
+     "reason": "add the thousands digits: 9 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s36",
+      "step:s3#3"
+     ],
+     "result": 19,
+     "reason": "and the next thousands digit: 16 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s37",
+      "step:s4#3"
+     ],
+     "result": 22,
+     "reason": "and the next thousands digit: 19 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s39",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s38",
+      "step:s5#3"
+     ],
+     "result": 23,
+     "reason": "and the next thousands digit: 22 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s40",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s39",
+      "step:s6#3"
+     ],
+     "result": 32,
+     "reason": "and the next thousands digit: 23 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s41",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s40",
+      "step:s7#3"
+     ],
+     "result": 41,
+     "reason": "and the next thousands digit: 32 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s41",
+      "step:s8#3"
+     ],
+     "result": 50,
+     "reason": "and the next thousands digit: 41 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s42",
+      "step:s9#3"
+     ],
+     "result": 56,
+     "reason": "and the next thousands digit: 50 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s44",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s43",
+      "step:s35#1"
+     ],
+     "result": 61,
+     "reason": "and the 5 carried into the thousands: 56 + 5",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "61 is 10 or more: keep the 1 in the thousands and carry 6 to the ten-thousands",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": 2,
+     "reason": "add the ten-thousands digits: 1 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s47",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s46",
+      "step:s3#4"
+     ],
+     "result": 3,
+     "reason": "and the next ten-thousands digit: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s48",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s47",
+      "step:s4#4"
+     ],
+     "result": 4,
+     "reason": "and the next ten-thousands digit: 3 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s49",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s48",
+      "step:s5#4"
+     ],
+     "result": 5,
+     "reason": "and the next ten-thousands digit: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s50",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s49",
+      "step:s45#1"
+     ],
+     "result": 11,
+     "reason": "and the 6 carried into the ten-thousands: 5 + 6",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s51",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the ten-thousands and carry 1 to the hundred-thousands",
+     "in": [
+      0,
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s52",
+     "rule": "copy",
+     "inputs": [
+      "step:s51#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundred-thousands",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s52",
+      "step:s51#0",
+      "step:s45#0",
+      "step:s35#0",
+      "step:s25#0",
+      "step:s15#0"
+     ],
+     "result": 111680,
+     "reason": "read the sum off the chart: 111680",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": [
+      0,
+      8,
+      6,
+      1,
+      1,
+      1
+     ],
+     "reason": "write one number, 111,680, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s53",
+         "given:limit"
+        ],
+        "out": "step:s62",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s55",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": 6,
+     "reason": "count the places of one number: 6",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s56",
+     "rule": "pv.split",
+     "inputs": [
+      "given:limit"
+     ],
+     "result": [
+      6,
+      2,
+      8,
+      6,
+      6,
+      1
+     ],
+     "reason": "write the other number, 166,826, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": 6,
+     "reason": "count the places of the other number: 6",
+     "in": [
+      2,
+      3
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s58",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s55",
+      "step:s57"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s58"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s54#5",
+      "step:s56#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 1 and 1",
+     "after": [
+      "step:s59"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s61",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s60"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s62",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s54#4",
+      "step:s56#4"
+     ],
+     "result": "<",
+     "reason": "compare the ten-thousands: 1 and 6",
+     "after": [
+      "step:s61"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s63",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s64",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s62"
+     ],
+     "result": "<",
+     "reason": "write the answer",
+     "after": [
+      "step:s63"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#4",
+      "given:xs#5",
+      "given:xs#6",
+      "given:xs#7",
+      "given:xs#8"
+     ],
+     "values": [
+      19750,
+      17855,
+      13445,
+      13190,
+      11465,
+      9735,
+      9635,
+      9615,
+      6990
+     ],
+     "out": [
+      111680
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2",
+      "given:xs#3",
+      "given:xs#4",
+      "given:xs#5",
+      "given:xs#6",
+      "given:xs#7",
+      "given:xs#8"
+     ],
+     "values": [
+      19750,
+      17855,
+      13445,
+      13190,
+      11465,
+      9735,
+      9635,
+      9615,
+      6990
+     ],
+     "out": [
+      111680
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "step:s53",
+      "given:limit"
+     ],
+     "values": [
+      111680,
+      166826
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "step:s53",
+      "given:limit"
+     ],
+     "values": [
+      111680,
+      166826
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  }
+ ]
+}

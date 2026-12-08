@@ -1,0 +1,228 @@
+{
+ "id": "q5a9ac2782c",
+ "family": "clock_angle(t)",
+ "givens": {
+  "t": "12:00",
+  "turn": "circle",
+  "straight": "straight",
+  "minute_hand": "minute_hand",
+  "hour_hand": "hour_hand"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "clock.read",
+     "inputs": [
+      "given:t"
+     ],
+     "result": [
+      12,
+      0
+     ],
+     "reason": "read 12:00",
+     "aux": [
+      {
+       "op": "clock.read"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "place:0",
+      "place:0"
+     ],
+     "result": "=",
+     "reason": "compare 0 and 0",
+     "in": [
+      0
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "ang.straight_is",
+     "inputs": [
+      "given:straight"
+     ],
+     "result": 180,
+     "reason": "half a turn is 180°",
+     "aux": [
+      {
+       "op": "ang.straight_is"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "place:0"
+     ],
+     "result": [
+      0
+     ],
+     "reason": "write one number, 0, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "count the places of one number: 1",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      8,
+      1
+     ],
+     "reason": "write the other number, 180, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "<",
+     "reason": "1 place and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "place:0"
+     ],
+     "result": 0,
+     "reason": "write the answer",
+     "after": [
+      "step:s9"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "place:0",
+      "place:0"
+     ],
+     "values": [
+      0,
+      0
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": null,
+     "params": [
+      "place:0",
+      "step:s3"
+     ],
+     "values": [
+      0,
+      180
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "place:0",
+      "step:s3"
+     ],
+     "values": [
+      0,
+      180
+     ],
+     "out": [
+      "<"
+     ]
+    }
+   ]
+  }
+ ]
+}

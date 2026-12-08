@@ -1,0 +1,154 @@
+{
+ "id": "q607e312170",
+ "family": "nl_label_ticks(line)",
+ "givens": {
+  "line": [
+   4,
+   [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "line.gaps",
+     "inputs": [
+      "given:line#1#0#0",
+      "given:line#1#1#0"
+     ],
+     "result": 3,
+     "reason": "3 gaps from the mark labelled 0 to the one labelled 1",
+     "aux": [
+      {
+       "op": "line.gaps"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "given:line#1#1#1",
+      "step:s1"
+     ],
+     "result": [
+      1,
+      3
+     ],
+     "reason": "1 cut into 3 equal parts: each is 1/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "place:2",
+      "step:s2#0"
+     ],
+     "result": 2,
+     "reason": "2 × 1 is 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "place:2",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "2 parts of size 1/3 is 2/3",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ],
+     "base": "fraction_from_parts"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "given:line#1#0#1",
+      "step:s2",
+      "step:s4",
+      "given:line#1#1#1"
+     ],
+     "result": [
+      0,
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      1
+     ],
+     "reason": "the number at each mark",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "place:2",
+      "step:s2#0"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

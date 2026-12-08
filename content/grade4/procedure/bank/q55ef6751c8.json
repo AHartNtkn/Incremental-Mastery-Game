@@ -1,0 +1,283 @@
+{
+ "id": "q55ef6751c8",
+ "family": "shape_cut_kind(shape)",
+ "givens": {
+  "shape": {
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "segments": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.cut",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": [
+      {
+       "polygon": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      {
+       "polygon": [
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "reason": "the pieces the cut makes"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.corners",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#0",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#0",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#0",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "1 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "geo.name_shape",
+     "inputs": [
+      "step:s2",
+      "step:s6"
+     ],
+     "result": "right_triangle",
+     "reason": "piece 1: its most exact name",
+     "aux": [
+      {
+       "op": "geo.name_shape"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.corners",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 3,
+     "reason": "count the sides",
+     "aux": [
+      {
+       "op": "cnt.corners"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#1",
+      "place:0"
+     ],
+     "result": false,
+     "reason": "corner 1 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#1",
+      "place:1"
+     ],
+     "result": true,
+     "reason": "corner 2 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "ang.is_right",
+     "inputs": [
+      "step:s1#1",
+      "place:2"
+     ],
+     "result": false,
+     "reason": "corner 3 against a square corner: is it right?",
+     "aux": [
+      {
+       "op": "ang.is_right"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "1 right corners",
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "geo.name_shape",
+     "inputs": [
+      "step:s8",
+      "step:s12"
+     ],
+     "result": "right_triangle",
+     "reason": "piece 2: its most exact name",
+     "aux": [
+      {
+       "op": "geo.name_shape"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s13"
+     ],
+     "result": [
+      "right_triangle",
+      "right_triangle"
+     ],
+     "reason": "the kind of each piece",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

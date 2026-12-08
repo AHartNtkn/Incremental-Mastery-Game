@@ -1,0 +1,3947 @@
+{
+ "id": "q81aca9c851",
+ "family": "factor_pair_count(n)",
+ "givens": {
+  "n": 48
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s60",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      48
+     ],
+     "reason": "1 is a factor of every number: 1 × 48 = 48",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 48 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the number, 48, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s5",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "test.even",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 8: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s16",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "how many 2s fit in 4 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "2 × 2 = 4 tens used",
+     "in": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s2"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s9"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left",
+     "in": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s4#0"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the ones are just the 8 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "8 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "how many 2s fit in 8 ones? 4, so 4 in the ones of the quotient",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "4 × 2 = 8 ones used",
+     "in": [
+      0,
+      3,
+      4,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "step:s2"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 8 − 8: nothing is left",
+     "in": [
+      0,
+      3,
+      4,
+      8
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s14"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s13"
+     ],
+     "result": 24,
+     "reason": "read the quotient: the groups from each place off the chart: 24",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s17",
+      "step:s16",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 24 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s17"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s17"
+        ],
+        "out": "step:s28",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 4 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s17",
+      "step:s20"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 tens used",
+     "in": [
+      0,
+      9,
+      10,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s17"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s21"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 4 − 3",
+     "in": [
+      0,
+      9,
+      10,
+      12
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s21"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s4#0"
+     ],
+     "result": 18,
+     "reason": "1 ten left and 8 ones make 18 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s23",
+      "step:s17"
+     ],
+     "result": "divide",
+     "reason": "18 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s23",
+      "step:s17"
+     ],
+     "result": 6,
+     "reason": "how many 3s fit in 18 ones? 6, so 6 in the ones of the quotient",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s26",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s25",
+      "step:s17"
+     ],
+     "result": 18,
+     "reason": "6 × 3 = 18 ones used",
+     "in": [
+      0,
+      9,
+      10,
+      13
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s25",
+         "step:s17"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s27",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s23",
+      "step:s26"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 18 − 18: nothing is left",
+     "in": [
+      0,
+      9,
+      10,
+      14
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "step:s26"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      9
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s25"
+     ],
+     "result": 16,
+     "reason": "read the quotient: the partner off the chart: 16",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s31",
+      "step:s30",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 16 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s31"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s32"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s31"
+        ],
+        "out": "step:s42",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "div.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s31"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 4 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s35",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s31",
+      "step:s34"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used",
+     "in": [
+      0,
+      15,
+      16,
+      17
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s34",
+         "step:s31"
+        ],
+        "out": "step:s35",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s35"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left",
+     "in": [
+      0,
+      15,
+      16,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s35"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s36",
+      "step:s4#0"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the ones are just the 8 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s37",
+      "step:s31"
+     ],
+     "result": "divide",
+     "reason": "8 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s37",
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 8 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s38"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      15,
+      16
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s40",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s39",
+      "step:s31"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8 ones used",
+     "in": [
+      0,
+      15,
+      16,
+      19
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s39",
+         "step:s31"
+        ],
+        "out": "step:s40",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s41",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s37",
+      "step:s40"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 8 − 8: nothing is left",
+     "in": [
+      0,
+      15,
+      16,
+      20
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s37",
+         "step:s40"
+        ],
+        "out": "step:s41",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      15
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34",
+      "step:s39"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the partner off the chart: 12",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s45",
+      "step:s44",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 12 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 8: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s45"
+        ],
+        "out": "step:s47",
+        "span": 1
+       }
+      },
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0_or_5"
+      }
+     ],
+     "in": [
+      0,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s50",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s49",
+      "step:s44",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 12 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s49"
+     ],
+     "result": true,
+     "reason": "is 48 in the 6s facts?",
+     "after": [
+      "step:s50"
+     ],
+     "in": [
+      0,
+      23
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s49"
+        ],
+        "out": "step:s51",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "write the pair",
+     "reason": "6 divides it: write 6 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "step:s49"
+     ],
+     "result": 8,
+     "reason": "6 × what is 48? 8",
+     "after": [
+      "step:s52"
+     ],
+     "in": [
+      0,
+      24
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s49"
+        ],
+        "out": "step:s53",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s54",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s54",
+      "step:s53",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 8 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s54"
+     ],
+     "result": false,
+     "reason": "is 48 in the 7s facts?",
+     "after": [
+      "step:s55"
+     ],
+     "in": [
+      0,
+      25
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s54"
+        ],
+        "out": "step:s56",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": "go on",
+     "reason": "7 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8",
+     "after": [
+      "step:s57"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s58",
+      "step:s53",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "8 has reached the partner 8: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1#0",
+      "step:s2",
+      "step:s17",
+      "step:s31",
+      "step:s49"
+     ],
+     "result": 5,
+     "reason": "one pair for each smaller factor: 5",
+     "after": [
+      "step:s59"
+     ],
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ],
+     "values": [
+      48
+     ],
+     "out": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      48,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 3,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      24
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divide",
+     "parent": 3,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      24,
+      0
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s8",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s4#1",
+      "step:s9"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 8,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s11",
+      "step:s14"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s17"
+     ],
+     "values": [
+      48,
+      3
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 10,
+     "name": "divide",
+     "parent": 9,
+     "params": [
+      "given:n",
+      "step:s17"
+     ],
+     "values": [
+      48,
+      3
+     ],
+     "out": [
+      1,
+      6,
+      0
+     ]
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 10,
+     "params": [
+      "step:s20",
+      "step:s17"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": 10,
+     "params": [
+      "step:s4#1",
+      "step:s21"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "fact_or_one",
+     "parent": 10,
+     "params": [
+      "step:s25",
+      "step:s17"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 14,
+     "name": "sub_any",
+     "parent": 10,
+     "params": [
+      "step:s23",
+      "step:s26"
+     ],
+     "values": [
+      18,
+      18
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 16,
+     "name": "divide",
+     "parent": 15,
+     "params": [
+      "given:n",
+      "step:s31"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "id": 17,
+     "name": "fact_or_one",
+     "parent": 16,
+     "params": [
+      "step:s34",
+      "step:s31"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 18,
+     "name": "sub_any",
+     "parent": 16,
+     "params": [
+      "step:s4#1",
+      "step:s35"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "fact_or_one",
+     "parent": 16,
+     "params": [
+      "step:s39",
+      "step:s31"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 20,
+     "name": "sub_any",
+     "parent": 16,
+     "params": [
+      "step:s37",
+      "step:s40"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 21,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s45"
+     ],
+     "values": [
+      48,
+      5
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 22,
+     "name": "by_ones_digit",
+     "parent": 21,
+     "params": [
+      "given:n",
+      "step:s45"
+     ],
+     "values": [
+      48,
+      5
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 23,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s49"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 24,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s49"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      8
+     ]
+    },
+    {
+     "id": 25,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s54"
+     ],
+     "values": [
+      48,
+      7
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 2 divides 48 by divide",
+   "answer": "step:s60",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      48
+     ],
+     "reason": "1 is a factor of every number: 1 × 48 = 48",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 48 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the number, 48, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s14",
+        "span": 11
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "how many 2s fit in 4 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "2 × 2 = 4 tens used",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the ones are just the 8 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "8 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "how many 2s fit in 8 ones? 4, so 4 in the ones of the quotient",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "4 × 2 = 8 ones used",
+     "in": [
+      0,
+      1,
+      2,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s2"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 8 − 8: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s12"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s14",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": 24,
+     "reason": "read the quotient: the partner off the chart: 24",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s17",
+      "step:s16",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 24 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s17"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s17"
+        ],
+        "out": "step:s28",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 4 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s19"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s17",
+      "step:s20"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 tens used",
+     "in": [
+      0,
+      7,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s17"
+        ],
+        "out": "step:s21",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s21"
+     ],
+     "result": 1,
+     "reason": "take the tens used from the tens there are: 4 − 3",
+     "in": [
+      0,
+      7,
+      8,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s21"
+        ],
+        "out": "step:s22",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s4#0"
+     ],
+     "result": 18,
+     "reason": "1 ten left and 8 ones make 18 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s24",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s23",
+      "step:s17"
+     ],
+     "result": "divide",
+     "reason": "18 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s23",
+      "step:s17"
+     ],
+     "result": 6,
+     "reason": "how many 3s fit in 18 ones? 6, so 6 in the ones of the quotient",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      7,
+      8
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s26",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s25",
+      "step:s17"
+     ],
+     "result": 18,
+     "reason": "6 × 3 = 18 ones used",
+     "in": [
+      0,
+      7,
+      8,
+      11
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s25",
+         "step:s17"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s27",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s23",
+      "step:s26"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 18 − 18: nothing is left",
+     "in": [
+      0,
+      7,
+      8,
+      12
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s23",
+         "step:s26"
+        ],
+        "out": "step:s27",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s28",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      7
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s25"
+     ],
+     "result": 16,
+     "reason": "read the quotient: the partner off the chart: 16",
+     "after": [
+      "step:s29"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s31",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s32",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s31",
+      "step:s30",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 16 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s31"
+     ],
+     "result": "divide",
+     "reason": "4 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s32"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s31"
+        ],
+        "out": "step:s42",
+        "span": 10
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "div.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s31"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 4 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s33"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s35",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s31",
+      "step:s34"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used",
+     "in": [
+      0,
+      13,
+      14,
+      15
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s34",
+         "step:s31"
+        ],
+        "out": "step:s35",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s35"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 4 − 4: nothing is left",
+     "in": [
+      0,
+      13,
+      14,
+      16
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s35"
+        ],
+        "out": "step:s36",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s36",
+      "step:s4#0"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the ones are just the 8 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s38",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s37",
+      "step:s31"
+     ],
+     "result": "divide",
+     "reason": "8 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s37",
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 8 ones? 2, so 2 in the ones of the quotient",
+     "after": [
+      "step:s38"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      13,
+      14
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s40",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s39",
+      "step:s31"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8 ones used",
+     "in": [
+      0,
+      13,
+      14,
+      17
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s39",
+         "step:s31"
+        ],
+        "out": "step:s40",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": "s41",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s37",
+      "step:s40"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 8 − 8: nothing is left",
+     "in": [
+      0,
+      13,
+      14,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s37",
+         "step:s40"
+        ],
+        "out": "step:s41",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s42",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      13
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34",
+      "step:s39"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the partner off the chart: 12",
+     "after": [
+      "step:s43"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s45",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s46",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s45",
+      "step:s44",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 12 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s47",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 8: a number is a multiple of 5 when its ones digit is 0 or 5",
+     "after": [
+      "step:s46"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s45"
+        ],
+        "out": "step:s47",
+        "span": 1
+       }
+      },
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0_or_5"
+      }
+     ],
+     "in": [
+      0,
+      19,
+      20
+     ]
+    },
+    {
+     "id": "s48",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s49",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s48"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s50",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s49",
+      "step:s44",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 12 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s51",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s49"
+     ],
+     "result": true,
+     "reason": "is 48 in the 6s facts?",
+     "after": [
+      "step:s50"
+     ],
+     "in": [
+      0,
+      21
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s49"
+        ],
+        "out": "step:s51",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s52",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s51"
+     ],
+     "result": "write the pair",
+     "reason": "6 divides it: write 6 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s53",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "step:s49"
+     ],
+     "result": 8,
+     "reason": "6 × what is 48? 8",
+     "after": [
+      "step:s52"
+     ],
+     "in": [
+      0,
+      22
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s49"
+        ],
+        "out": "step:s53",
+        "span": 1
+       }
+      }
+     ],
+     "base": "fact_quotient"
+    },
+    {
+     "id": "s54",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s55",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s54",
+      "step:s53",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 8 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s56",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s54"
+     ],
+     "result": false,
+     "reason": "is 48 in the 7s facts?",
+     "after": [
+      "step:s55"
+     ],
+     "in": [
+      0,
+      23
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s54"
+        ],
+        "out": "step:s56",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s57",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s56"
+     ],
+     "result": "go on",
+     "reason": "7 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s58",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s54"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8",
+     "after": [
+      "step:s57"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s59",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s58",
+      "step:s53",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "8 has reached the partner 8: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate,n",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s60",
+     "rule": "cnt.listed",
+     "inputs": [
+      "step:s1#0",
+      "step:s2",
+      "step:s17",
+      "step:s31",
+      "step:s49"
+     ],
+     "result": 5,
+     "reason": "one pair for each smaller factor: 5",
+     "after": [
+      "step:s59"
+     ],
+     "aux": [
+      {
+       "op": "cnt.listed"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ],
+     "values": [
+      48
+     ],
+     "out": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      48,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ],
+     "values": [
+      48,
+      2
+     ],
+     "out": [
+      2,
+      4,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s11",
+      "step:s2"
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s12"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s17"
+     ],
+     "values": [
+      48,
+      3
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 8,
+     "name": "divide",
+     "parent": 7,
+     "params": [
+      "given:n",
+      "step:s17"
+     ],
+     "values": [
+      48,
+      3
+     ],
+     "out": [
+      1,
+      6,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s20",
+      "step:s17"
+     ],
+     "values": [
+      1,
+      3
+     ],
+     "out": [
+      3
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 10,
+     "name": "sub_any",
+     "parent": 8,
+     "params": [
+      "step:s4#1",
+      "step:s21"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 11,
+     "name": "fact_or_one",
+     "parent": 8,
+     "params": [
+      "step:s25",
+      "step:s17"
+     ],
+     "values": [
+      6,
+      3
+     ],
+     "out": [
+      18
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": 8,
+     "params": [
+      "step:s23",
+      "step:s26"
+     ],
+     "values": [
+      18,
+      18
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s31"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 14,
+     "name": "divide",
+     "parent": 13,
+     "params": [
+      "given:n",
+      "step:s31"
+     ],
+     "values": [
+      48,
+      4
+     ],
+     "out": [
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "id": 15,
+     "name": "fact_or_one",
+     "parent": 14,
+     "params": [
+      "step:s34",
+      "step:s31"
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 16,
+     "name": "sub_any",
+     "parent": 14,
+     "params": [
+      "step:s4#1",
+      "step:s35"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 17,
+     "name": "fact_or_one",
+     "parent": 14,
+     "params": [
+      "step:s39",
+      "step:s31"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
+    },
+    {
+     "id": 18,
+     "name": "sub_any",
+     "parent": 14,
+     "params": [
+      "step:s37",
+      "step:s40"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      0
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 19,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s45"
+     ],
+     "values": [
+      48,
+      5
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 20,
+     "name": "by_ones_digit",
+     "parent": 19,
+     "params": [
+      "given:n",
+      "step:s45"
+     ],
+     "values": [
+      48,
+      5
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 21,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s49"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 22,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s49"
+     ],
+     "values": [
+      48,
+      6
+     ],
+     "out": [
+      8
+     ]
+    },
+    {
+     "id": 23,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s54"
+     ],
+     "values": [
+      48,
+      7
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

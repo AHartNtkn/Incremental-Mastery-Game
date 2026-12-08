@@ -1,0 +1,76 @@
+{
+ "id": "q3687c678f4",
+ "family": "convert_up(q,to,unit)",
+ "givens": {
+  "q": 20000,
+  "unit": "mL",
+  "to": "L"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:to",
+      "given:unit"
+     ],
+     "result": 1000,
+     "reason": "1 L is 1,000 mL",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:q",
+      "place:3"
+     ],
+     "result": 20,
+     "reason": "20,000 is 20 thousands",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:q",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:q",
+      "step:s1"
+     ],
+     "values": [
+      20000,
+      1000
+     ],
+     "out": [
+      20
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "q00e2f351e7",
+ "family": "unit_ratio(a,b)",
+ "givens": {
+  "a": "qt",
+  "b": "c"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.smaller",
+     "inputs": [
+      "given:a"
+     ],
+     "result": "pt",
+     "reason": "qt is told in pt",
+     "aux": [
+      {
+       "op": "unit.smaller"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:a",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "1 qt is 2 pt",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "unit.factor",
+     "inputs": [
+      "step:s1",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "1 pt is 2 c",
+     "aux": [
+      {
+       "op": "unit.factor"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 4,
+     "reason": "multiply the pt in one qt by the c in one pt: 2 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ],
+     "base": "one_digit_product"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "step:s2",
+      "step:s3"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
+    }
+   ]
+  }
+ ]
+}

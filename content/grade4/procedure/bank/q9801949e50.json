@@ -1,0 +1,63 @@
+{
+ "id": "q9801949e50",
+ "family": "digit_value(g,n)",
+ "givens": {
+  "n": 21000,
+  "g": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ],
+     "reason": "write the number, 21,000, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 4,
+     "reason": "find the 2 in the number: it is in the ten-thousands",
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#4",
+      "step:s2"
+     ],
+     "result": 20000,
+     "reason": "a 2 in the ten-thousands is worth 20,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

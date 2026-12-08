@@ -1,0 +1,61 @@
+{
+ "id": "qa44489ffb1",
+ "family": "symmetry_lines(figure)#6",
+ "givens": {
+  "figure": {
+   "polygon": [
+    [
+     0.0,
+     50.3
+    ],
+    [
+     25.1,
+     50.3
+    ],
+    [
+     25.1,
+     24.4
+    ],
+    [
+     68.9,
+     24.4
+    ],
+    [
+     68.9,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.symmetry_lines",
+     "inputs": [
+      "given:figure"
+     ],
+     "result": [],
+     "reason": "fold the figure: the lines it folds onto itself along"
+    },
+    {
+     "id": "s2",
+     "rule": "sel.none",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "none",
+     "reason": "it folds onto itself along no line"
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

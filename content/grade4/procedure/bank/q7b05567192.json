@@ -1,0 +1,163 @@
+{
+ "id": "q7b05567192",
+ "family": "digit_value_ratio(a,b,g)",
+ "givens": {
+  "a": 16803,
+  "b": 65247,
+  "g": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      3,
+      0,
+      8,
+      6,
+      1
+     ],
+     "reason": "write the first number, 16,803, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:g"
+     ],
+     "result": 3,
+     "reason": "find the 6 in the first number: it is in the thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "step:s2"
+     ],
+     "result": 6000,
+     "reason": "a 6 in the thousands is worth 6,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      7,
+      4,
+      2,
+      5,
+      6
+     ],
+     "reason": "write the second number, 65,247, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "pv.split"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:g"
+     ],
+     "result": 4,
+     "reason": "find the 6 in the second number: it is in the ten-thousands",
+     "aux": [
+      {
+       "op": "pv.place_of"
+      }
+     ],
+     "base": "place_value_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4#4",
+      "step:s5"
+     ],
+     "result": 60000,
+     "reason": "a 6 in the ten-thousands is worth 60,000",
+     "aux": [
+      {
+       "op": "pv.term"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "60,000 is 6,000 with its digits moved 1 place left: 10 times",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s3"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ],
+     "values": [
+      60000,
+      6000
+     ],
+     "out": [
+      10
+     ]
+    }
+   ]
+  }
+ ]
+}

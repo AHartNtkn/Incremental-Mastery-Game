@@ -48,7 +48,8 @@
      "rule": "fac.decide_stop",
      "inputs": [
       "step:s2",
-      "step:s1#1"
+      "step:s1#1",
+      "given:n"
      ],
      "result": "try it",
      "reason": "2 is below the partner 15 and at most 9: try it",
@@ -60,7 +61,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:K,mate",
+       "key": "factor_pairs:K,mate,n",
        "op": "fac.decide_stop"
       }
      ],
@@ -144,7 +145,8 @@
      "rule": "fac.decide_stop",
      "inputs": [
       "step:s6",
-      "step:s1#1"
+      "step:s1#1",
+      "given:n"
      ],
      "result": "try it",
      "reason": "3 is below the partner 15 and at most 9: try it",
@@ -156,7 +158,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:K,mate",
+       "key": "factor_pairs:K,mate,n",
        "op": "fac.decide_stop"
       }
      ],
@@ -269,7 +271,8 @@
      "rule": "fac.decide_stop",
      "inputs": [
       "step:s11",
-      "step:s10"
+      "step:s10",
+      "given:n"
      ],
      "result": "try it",
      "reason": "4 is below the partner 5 and at most 9: try it",
@@ -281,7 +284,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:K,mate",
+       "key": "factor_pairs:K,mate,n",
        "op": "fac.decide_stop"
       }
      ],
@@ -365,7 +368,8 @@
      "rule": "fac.decide_stop",
      "inputs": [
       "step:s15",
-      "step:s10"
+      "step:s10",
+      "given:n"
      ],
      "result": "stop",
      "reason": "5 has reached the partner 5: every pair from here on is found",
@@ -377,7 +381,7 @@
      "feature": "the number to try is below the last partner found and at most 9",
      "aux": [
       {
-       "key": "factor_pairs:K,mate",
+       "key": "factor_pairs:K,mate,n",
        "op": "fac.decide_stop"
       }
      ],
