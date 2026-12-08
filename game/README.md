@@ -1,243 +1,43 @@
-# Mastery Town: the dev prototype
+# Mastery Town
 
-A browser prototype of the incremental mastery game: a town whose buildings
-are the skill DAG's lessons, each adding to the town's income, research
-bars as review timers, and the derived day planner deciding what is on offer.
-It reads its content from data: a subject's DAG file and item modules, its
-town folder (`game/content/<subject>/town/`: layout, monuments, a folder per building with its upgrades and PNG art; [TOWN.md](TOWN.md)).
-Nothing about a subject is
-hard-coded. The game runs only real subjects (grade 4 is the demo DAG); the hand-written stub course is a test fixture in `game/test-fixtures/stub/`.
+The game: a browser app that plays any subject from that subject's data. The rules it follows are in [docs/design.md](../docs/design.md).
+
+## Quick start
 
 ```
 npm install
-npm run dev        # open the printed URL; add ?dev for developer tools
-npm test           # core rules: memory model, inspiration, planner, a month of simulated play
+npm run dev         # open the printed address
+npm test
 npm run typecheck
 ```
 
-`?content=<subject>` runs that subject's DAG and `?content=stub` the small built-in stub;
-without it the game runs the only subject with a DAG (the first by name when there are several).
-The game is saved in the browser (per subject); developer tools can export
-and import the save as a file, start a new town, and move the clock forward
-by an hour, six hours, a day or a week.
+## Choosing a subject
 
-## How it plays
+Add `?content=<subject>` to the address, for example `?content=grade4`. Without it, the game runs the first subject by name. Each subject's game is saved in the browser separately.
 
-The screen is the town and one counter (inspiration and its collect button, how much the
-town makes a day and when the town center is full, and when the next day starts). There is no menu, panel or log.
-Text is only what is essential, and the test is that the player can always
-predict what happens next ([design.md](../docs/design.md), "Philosophy: the player's screen"): every bar
-shows a ticking countdown and the icon of what comes when it fills. Anything to do shows as a
-bubble over the town; tapping a bubble is the only way into a task. The
-design is in a brainstorm note (removed 2026-12-07; see git history).
+## Developer tools
 
-- **Bubbles.** Research over a built building (a review), build over a plot
-  (a lesson, showing its price and what it adds), and the harvest over the
-  town center when inspiration has gathered there. Each shows what it pays
-  before you start: how much more inspiration (✨) the town then makes a day
-  (🌾). One tap starts it, or collects; the counter's button collects too. A
-  build bubble you can't pay for yet says, when tapped, when the town center
-  will hold enough.
-- **Today.** At the first visit of each day the game lists the research
-  due today: every building whose skill FSRS-6 schedules for review (its
-  interval at desired retention 0.9 has run out). Every available plot
-  shows a build bubble at all times, with no order; take as many as you
-  want and can pay for (decision 2026-12-01 "No cap on the lessons a player
-  takes"). Nothing depends on how long you study (decision 2026-12-07).
-- **Fast forward.** The ⏩ button in the corner moves the clock on a day.
-  It is a prototype testing aid, not part of the game.
-- **A task** opens in a card over the town straight from its bubble and
-  closes when it is over. Building costs the day's posted price
-  and is the lesson: a worked example you walk through with the guide (you
-  make every move; each step shows its goal and direction together), one
-  with hints, then the ones that count, on fresh numbers. Three dots and one
-  short line show where you are and whether it counts. A miss leaves the
-  plot laid out and says when trying again (free) comes. Research is one
-  problem that counts. After a miss, "Show me how" picks up that same
-  problem where it went wrong: your sound moves stay, and the guide directs
-  the rest, explaining the steps of the skills you got wrong (note 25 C5,
-  `interfaces/src/engine/correction.ts`). A failed lesson that blames an
-  earlier skill is a failed retrieval of it: FSRS's lapse brings its research
-  due, and on a later day it takes that skill's mastery away, which closes
-  the lesson until research restores it.
-- **Inspiration** (design.md A3; theory note 160). Every built building adds
-  s·q^b·ln(1 + I) a day to the town's income: b the buildings built, I its
-  skill's review interval in days. The income gathers at the town center,
-  which holds a day's worth and stops until collected. Research pays nothing
-  at once; a good one lengthens the interval and so raises the income.
-- **Coins** (🪙, choice 14) come in all the time from the buildings whose
-  workshop you open, more from buildings whose research is up to date. A
-  coin over a building means it has something to buy now. Each building's
-  levels are flourishes that make it produce more, opened by knowledge.
-  None of this is shown yet: until the level prices can be computed
-  (choice 14) the only purchase would be the free opening, and coins would
-  pile up with no use, so the game hides the coin side.
-- **Tapping a building** gives its research countdown; tapping the town
-  hall says when the next day starts and that it brings the day's plots and
-  research.
+Add `?dev` to the address. A "dev" button then opens a panel that can:
 
-## Content contract
+- move the clock forward by an hour, six hours, a day or a week
+- export the saved game to a file, or import one
+- erase the town and start a new one
 
-> Until some subject's pipeline writes its `dag.json`, the game runs its
-> built-in stub.
+## Adding a subject
 
-The game names no subject ([`src/content/load.ts`](src/content/load.ts)). A
-subject is any `content/<subject>/dag.json` (the subject's dag stage) in schema `mastery-dag/1` (defined in
-[`src/content/schema.ts`](src/content/schema.ts); the earlier
-`content/grade4/README.md` that documented it was deleted with the old
-DAG), and item modules
-on the engine in `interfaces/src/<subject>/index.ts` (the interfaces stage), exporting `CATALOG` and
-`ITEMS` keyed by the DAG's item ids. Each module that lands replaces its
-placeholder automatically. A DAG item with no module yet runs as a
-placeholder: its worked example as one fixed typed-answer problem
-(`src/content/fallback.ts`). Views are chosen in
-`src/ui/widgets.tsx`: a compiled item draws with the interfaces' own renderer
-(`interfaces/src/render/ItemView.tsx`, drag and drop on its layout); a
-placeholder gets an answer box; an item with no view yet runs in a generic
-view (its text rendering plus the engine's offered moves as buttons).
+The game names no subject, so adding these files adds one:
 
 | Path | What it holds |
 |---|---|
-| `src/core/memory.ts` | Per-unit FSRS-6 with its stability floor and interval rule |
-| `src/core/planner.ts` | The day's plan: FSRS-6's due reviews and every available lesson |
-| `src/core/economy.ts` | Building rates, prices, the start, the town center |
-| `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
-| `src/core/blame.ts` | One attempt's log → per-unit outcomes |
-| `src/content/` | The schema, the loader, placeholders, and the stub package |
-| `src/ui/` | Town, the task card, item runner, widgets |
+| `content/<subject>/dag.json` | the skill graph |
+| `interfaces/src/<subject>/` | the problems, how they're shown, and the puzzles |
+| `game/content/<subject>/town/` | the town (see [TOWN.md](TOWN.md)) |
 
-## Choices made here (simplest reversible option; each can be changed)
+## Code layout
 
-These fill gaps no decision covers yet. None is settled design.
-
-1. **One building per DAG node.** The town is data: each subject's folder
-   `game/content/<subject>/town/`, laid out in [`TOWN.md`](TOWN.md)
-   (decision 2026-12-01 "The town is a folder per subject, with a folder
-   per building"): `layout.json` places the hall and every
-   plot; `monuments.json` the
-   monuments, each naming its one puzzle in the subject's
-   `interfaces/src/<subject>/puzzles.ts` (each opens when the units its
-   puzzle's moves use are learned, `src/content/monuments.ts`; the screen
-   draws it once open, sells it for its Rule M″ price and then runs its
-   puzzle, `src/ui/Monument.tsx`; grade 4's puzzles are written by its
-   `puzzles` stage, `content/grade4/procedure/tools/puzzles.py`, note 116); and `buildings/<node>/` holds each building's
-   own upgrades (`building.json`, the same number for every building), its
-   PNG image and one PNG per upgrade. It is the authored layout of decision
-   2026-11-23. Every skill has a plot (`game/tools/place_plots.py`
-   places new ones; the game refuses a skill without one), and a building
-   with no art yet is a placeholder house from
-   `game/content/town-defaults/stopgap/` tinted by a hash of the skill id
-   (`src/content/town.ts`). Only buildings and plots with work on
-   them are drawn.
-2. **Rate** (no longer a choice: theory note 160): a building makes
-   s·q^b·ln(1 + I) a day, b the buildings built and I its skill's FSRS-6
-   interval. `src/core/economy.ts` `skillEconomy` computes s and q from the
-   course when it loads ("The scale").
-3. **Price** (no longer a choice, same note): the first skill is free and
-   the next after n bought costs P₁·r^n, so each purchase raises the next.
-   r and P₁ make a day's income of A4's player buy the next skill, as
-   tightly as possible ("Who prices are set for"). The town starts with the
-   fund for the least start after which a day's income never buys two
-   skills ("The start"; 24 on grade 4).
-   No share is freed on a first attempt. The store has no capacity.
-4. **The town center** holds one day's income (TUNING.centerDays = 1,
-   design.md A3) and stops filling until collected.
-5. **The day's plan** (`src/core/planner.ts`; decisions 2026-12-07 "The schedule does not plan around how long a player studies" and "Scheduling is FSRS-6's own, with nothing of ours over it"; theory note 153): a unit is due on the day its FSRS-6 interval since its last practice has run out (`nextInterval`: the age at which recall falls to the desired retention 0.9, rounded, 1 to 36,500 days). The day's reviews retrieve every due unit: skills whose units are all due go first, the most due units per minute first, and each due unit left is reviewed by its own skill. Every available lesson is offered, with no order. Nothing depends on the player's minutes.
-6. **The research bar** fills from the unit's last practice to the day its
-   FSRS-6 interval runs out (`researchForecast` in `src/core/game.ts`), and
-   shows full on that day. Practice of a building that uses it resets it,
-   and the bar is recomputed from the state. A building with no research of
-   its own coming shows "🔬 –".
-7. **Blame**: a passed scored problem is success on every unit of K(node);
-   a failed one is failure on each unit with a wrong commit, success on
-   units whose commits were all right, and no update for units with no
-   commit. A failure with no wrong commit fails the units the attempt left
-   undone: the steps open where it stopped and any wasted commit
-   (`leftUndone` in `interfaces/src/engine/correction.ts`), and the node's
-   own unit only if none can be named. With one owner per commit and no
-   compact holes in any compiled item this is note 25 C7b's joint update
-   (decision 2026-12-01 "Per-unit outcomes are note 25 C7b's update on items
-   without compact holes"). A commit's compact holes would share its outcome,
-   which C7b does not allow; no item has one. *Graded since
-   2026-12-01* (decision "Lessons and reviews are graded by time against par",
-   `src/core/pace.ts`): in a passed item each unit's success is FSRS Easy, Good or
-   Hard by its own commits' time (each since the commit before it; undo takes none
-   back): Easy within the durations box (up to its slow end), Good up to r² times its
-   fast end (r the box's spread), Hard past that; a failed item's are Good.
-8. **Composition nodes** (newUnit null) are tracked as their own memory
-   unit under the node id.
-9. **Lessons** use the node's lesson items, or its gate item when none are
-   written (the gate's annotated script is the worked example). *Derived
-   since 2026-11-25 (theory/42 Q2):* worked example, one practice item with
-   feedback, then two scored items and a third only if they disagree; the
-   majority of the new unit's votes decides (`src/core/lesson.ts`). One
-   memory update per unit per lesson. During the worked example and the
-   practice item the player can skip to the scored items (note 25 C6c's
-   "advance the gate"; decision 2026-12-01 "A player who holds a skill
-   skips to the items that count"): note 42's release certificate holds
-   whatever the teaching was, so a skip changes only the time spent.
-10. **Standard minutes**: a DAG built by procedure P supplies each node's
-    lesson and review minutes as τ = U from `procedure/durations.py`
-    (theory/44). The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
-    remain only as the stopgap when the DAG gives none (the stub).
-11. **Guide delay** 0: every direction shows at once, in walkthroughs and
-    in "Show me how" (decision 2026-11-26, "The game's guide shows each
-    direction at once", from note 25 C6b). Fast guides are logged by the
-    engine but nothing reads them yet, so a hold would buy no information.
-    A positive delay, once something reads guide timing, shows a countdown
-    bar to the direction (`src/ui/ItemRunner.tsx`).
-12. **Review length**: one scored item. A review is one FSRS rating
-    (note 153); note 42 Q3's value-of-information trees priced the
-    scheduling decision by our deleted objective and a daily budget.
-13. **Days are planned as of their midnight**: `startDay` plans with the
-    clock at the day's local midnight, not from the moment the player first
-    opens the day, and practice follows
-    the model's day lattice: it is placed at the day's end, judged by the
-    recall at the next day start and stamped there, so practice on
-    consecutive days is a day apart, and a unit already practised today
-    is not updated again (planner.ts applyDay, archive/sim/mastery_sim.py
-    apply_day). The plan is then a function of the state and the day, and
-    the memory does not depend on the hour the player works, which the
-    research countdown replays (choice 6). Day numbers are whole: day d is
-    the local calendar date's UTC midnight divided by a day (`latticeDay`),
-    so a learned unit's age is a whole number of days, as note 49's prefix
-    continuation requires (choice 5).
-14. **Coins** (design.md A8, A9; notes 76 and 85). Coins come in all the time, with no
-    collection step.
-    - *Levels.* Every built building has the same line of levels
-      1..ℓ_max. Level 1 opens its workshop; each level is the building's
-      next flourish and multiplies its production by k:
-      u · k^(ℓ − 1) · m, with m = log(1 + S) · min(1, R/0.9) of the
-      building's own unit (the unit its research bar follows) and u =
-      COIN_BASE_PRODUCTION, a display scale. Level ℓ costs p(ℓ) and needs
-      the town's knowledge L ≥ τ(ℓ), the same on every building, so no
-      action of any kind changes a price.
-    - *Knowledge.* L is note 76 §3's collected node-days: each built
-      node's daily node recall, by the planner's own undiscounted daily
-      integral (`nodeDayFlat` in `src/core/value.ts`), collected at the
-      day stamp of a practice of any of its units.
-    - *Prices.* The coin prices were computed on a reference player,
-      which accepted text no longer has (design.md A8, A9). Until they are
-      derived from A8 and A9 alone ([theory/161](../docs/theory/161-coin-prices-without-a-reference-player.md)),
-      no course has a schedule: `noSchedule` offers each workshop's free
-      opening only, and the game shows no coin side (`coinsShown`).
-    - *Picking flourishes* (the project lead, 2026-11-27 00:36). A level is a count.
-      Past the opening, each building offers every flourish of its set not
-      yet bought, all at the next level's price; the player picks which,
-      in any order (`looks` in the save holds the order for the town's
-      look; price and production depend only on the count).
-    - *What the player sees.* A coin over a building marks a next level
-      that is open and affordable now (the player can always predict what happens next). A level's button shows its price, what it
-      adds to production an hour, and when it can be bought: the wait for
-      the coins at today's income, or the knowledge it still needs and
-      that research and lessons add it. A building shows what its next
-      research adds to its production.
-    - *Monuments and puzzles.* A monument is bought once for its price
-      from the schedule (note 88 §4c Rule M″) once open; buying it opens
-      its puzzle, a drag workspace offering the puzzle's moves only, in
-      the session's play mode (nothing graded, no memory, no inspiration:
-      note 76 Prop. 8 condition 2). Each solution's scores join the
-      player's non-dominated set; the puzzle's bonus is note 85's B_p(g)
-      on the hypervolume gap of that set (note 76 Prop. 8, note 82 R3),
-      and income is X·F with F = 1 + Σ B_p (`src/core/puzzles.ts`,
-      `coins.ts`). The real puzzles wait for the skill graph.
+| Path | What it holds |
+|---|---|
+| `src/core/` | the rules: memory model, the day's reviews and lessons, inspiration, coins, puzzles, game state |
+| `src/content/` | reading a subject's files |
+| `src/ui/` | the screen |
+| `tools/` | tools that write data: constants from accepted constraints, plot placement |
