@@ -179,7 +179,7 @@ def _runs(vals):
 
 
 
-TRAY = list(range(10))      # a chart cell's declared language, one digit (note 80 §3; TRANSLATE.md §1)
+TRAY = list(range(10))      # a chart cell's declared language, one digit
 
 
 def _trays(occ, R):

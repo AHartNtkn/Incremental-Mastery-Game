@@ -23,7 +23,7 @@ from teacher import PLACE as _PLACE  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
 CANVAS = {"width": 1280, "height": 720, "unit": "CSS px", "pointer": "mouse"}
-TARGET = 44                     # minimum hit target, CSS px (TRANSLATE.md §1)
+TARGET = 44                     # minimum hit target, CSS px (WCAG 2.2 SC 2.5.5)
 COLS, ROWS = CANVAS["width"] // TARGET, CANVAS["height"] // TARGET
 BOARD = COLS * (ROWS - 1)       # cells of the canvas less one row kept for the operands (the types stage's bound)
 CHARTS = (COLS + 1) // 11       # hundred charts side by side with a one-column gap (note 78 §7.3): 0..199
