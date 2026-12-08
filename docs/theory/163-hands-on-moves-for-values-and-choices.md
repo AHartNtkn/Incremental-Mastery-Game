@@ -144,9 +144,9 @@ digits and no column of its own, such as a multiplication fact with a two-digit 
 and shows that wrong value (R5 rule 1); nothing is filtered or coloured (rule 2); the scale and the supply
 are the same before every answer (rule 3).
 
-**Prior art agrees on where the line falls.** Gesture-based algebra systems (Graspable Math: Ottmar,
-Weitnauer, Landy and others, 2015-2020) let the learner pick a transformation by dragging terms and then
-carry it out themselves; they are model worlds, and they perform the arithmetic, which suits them because
+**Prior art.** Gesture-based algebra systems (Graspable Math: Ottmar, Weitnauer, Landy and others,
+2015-2020) let the learner pick a transformation by dragging terms, and the system carries it out; they
+are model worlds, and they perform the arithmetic, which suits them because
 arithmetic is not what they assess. Here R1 forbids that, which is why the player, not the interface,
 supplies the value, through a place in the work or a scale.
 
