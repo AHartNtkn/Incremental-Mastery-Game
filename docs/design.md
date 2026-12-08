@@ -129,7 +129,7 @@
 
 **How puzzles pay.** Each puzzle earns a bonus that grows with how well it's solved. The bonuses from all puzzles are added together, and the total multiplies the town's whole coin income. So a bit of extra bonus is worth the same whichever puzzle it comes from.
 
-**How a puzzle is scored.** Each puzzle shows a radial chart with one spoke per score. Every solution the player has found covers part of the chart, and the puzzle's bonus grows with the total area all of them cover together.
+**How a puzzle is scored.** Each puzzle shows the player's solutions on a chart, as an easy way to see them: a radial chart with one spoke per score, or bars when there are only two. The bonus is measured on the scores themselves, not on the drawing. Each solution covers every result that is no better than it on any score, and the bonus grows with the total that all the solutions cover together, so it never depends on how the chart is drawn.
 
 **What a monument costs.** Monuments are bought with coins and cost more than ordinary upgrades, so they're something you save up for. Their prices should be set so that a player who keeps playing can buy the last one shortly after mastering the subject's final skill, with roughly the same wait between one monument and the next.
 
