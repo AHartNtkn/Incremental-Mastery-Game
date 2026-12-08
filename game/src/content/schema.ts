@@ -92,7 +92,7 @@ export type ContentPackage = {
   dag: DagFile;
   catalog: Catalog<any>;
   items: Record<string, Item<any>>;
-  /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161 §7). Absent until
+  /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161). Absent until
    *  it is; then no coin side is shown. */
   schedule?: CoinSchedule;
   /** The subject's town (game/content/<subject>/town/), if any of it is authored. */

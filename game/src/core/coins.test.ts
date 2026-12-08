@@ -1,10 +1,10 @@
-// Coins on lesson-tied income (design.md "Two currencies, two jobs", A8, A9; docs/theory/161 §7). Each test checks
-// a property the rules state, computed independently of coins.ts where a number is compared.
+// Coins as real-time building production (design.md "Two currencies, two jobs", A8, A9). Each test checks a
+// property the rules state, computed independently of coins.ts where a number is compared.
 import { beforeAll, describe, expect, it } from "vitest";
-import { D_LESSON, nextInterval, recall, type Memory } from "./memory";
+import { D_LESSON, TARGET, recall, type Memory } from "./memory";
 import {
-  PAYMENT_DAYS, accrue, buyItem, buyMonument, canBuy, coinsShown, income, levelGain, maxLevel, memoryFactor, monumentPrice, newCoins, price,
-  production, reachMastery, setCoinSchedule, startPayment, type Coins,
+  accrue, amplifier, buildingIncome, buyItem, buyMonument, canBuy, coinsShown, income, levelGain, maxLevel, monumentPrice, newCoins, price,
+  setCoinSchedule, type Coins,
 } from "./coins";
 import { noSchedule, type CoinSchedule } from "./coin-schedule";
 import { COIN_BASE_PRODUCTION } from "./constants.generated";
@@ -25,56 +25,25 @@ beforeAll(() => setCoinSchedule(fixture()));
 /** Memory where every unit was practised at `last` with stability `s`. */
 const kept = (ids: string[], s: number, last: number): Memory => Object.fromEntries(ids.map((u) => [u, { s, d: D_LESSON, last, mastered: true }]));
 
-describe("a lesson's payment", () => {
-  it("is the town's production with the new building, paid evenly over the next day", () => {
+describe("production", () => {
+  it("runs in real time from built buildings only: c · ln(1 + S) a day each while the skill is not overdue", () => {
     const built = (id: string) => id === a.id;
-    const mem = kept([a.unit], 10, 0);
-    let c = startPayment(newCoins(0), mem, nodes, built, 0);
-    expect(PAYMENT_DAYS).toBe(1);
-    c = accrue(c, mem, 0.25);
-    expect(c.m).toBeCloseTo(COIN_BASE_PRODUCTION / 4, 9);
-    c = accrue(c, mem, 5);
-    expect(c.m).toBeCloseTo(COIN_BASE_PRODUCTION, 9);
-    expect(c.pay).toEqual([]);
+    const mem = kept([a.unit, b.unit], 10, 0);
+    expect(income(newCoins(0), mem, nodes, built, 3)).toBeCloseTo(COIN_BASE_PRODUCTION * Math.log1p(10), 9);
+    const c = accrue(newCoins(0), mem, nodes, built, 4);
+    expect(c.m).toBeCloseTo(4 * COIN_BASE_PRODUCTION * Math.log1p(10), 9);
   });
 
-  it("totals the same after each lesson whatever the days between lessons, for a player keeping up", () => {
-    const run = (gap: number) => {
-      let c = newCoins(0);
-      const learned = new Set<string>();
-      const after: number[] = [];
-      nodes.forEach((n, i) => {
-        const t = i * gap;
-        learned.add(n.id);
-        const built = (id: string) => learned.has(id);
-        const mem = kept(nodes.filter((x) => learned.has(x.id)).map((x) => x.unit), 50, t);
-        c = startPayment(accrue(c, mem, t), mem, nodes, built, t);
-        c = accrue(c, mem, t + PAYMENT_DAYS);
-        after.push(c.m);
-      });
-      return after;
-    };
-    const fast = run(1), slow = run(9);
-    fast.forEach((m, i) => expect(slow[i]).toBeCloseTo(m, 9));
-    // the n-th lesson pays n buildings' production: 1 + 2 + … + n units
-    expect(fast.at(-1)).toBeCloseTo(COIN_BASE_PRODUCTION * (nodes.length * (nodes.length + 1)) / 2, 9);
-  });
-});
-
-describe("the memory factor", () => {
-  it("is 1 while no review is overdue and falls with the overdue age", () => {
-    const s = 7;
-    const due = nextInterval(s);
-    const at = (age: number) => memoryFactor({ u: { s, d: D_LESSON, last: 0, mastered: true } }, age);
-    expect(at(0)).toBe(1);
-    expect(at(due)).toBe(1);
-    expect(at(due + 3)).toBeCloseTo(recall(s, due + 3) / recall(s, due), 12);
-    expect(at(due + 10)).toBeLessThan(at(due + 3));
-  });
-
-  it("is the mean over learned units", () => {
-    const mem: Memory = { x: { s: 7, d: D_LESSON, last: 0, mastered: true }, y: { s: 7, d: D_LESSON, last: 100, mastered: true } };
-    expect(memoryFactor(mem, 30)).toBeCloseTo((recall(7, 30) / recall(7, nextInterval(7)) + 1) / 2, 12);
+  it("falls with recall once the skill is overdue, and is integrated exactly", () => {
+    const s = 5;
+    const mem = kept([a.unit], s, 0);
+    expect(amplifier(mem, a.unit, s + 7)).toBeCloseTo((Math.log1p(s) * recall(s, s + 7)) / TARGET, 12);
+    // a fine midpoint sum of the amplifier from day 2 to day 20
+    let sum = 0;
+    const n = 20000;
+    for (let k = 0; k < n; k++) sum += amplifier(mem, a.unit, 2 + (18 * (k + 0.5)) / n) * (18 / n);
+    const c = accrue(newCoins(2), mem, nodes, (id) => id === a.id, 20);
+    expect(c.m / COIN_BASE_PRODUCTION).toBeCloseTo(sum, 6);
   });
 });
 
@@ -102,47 +71,30 @@ describe("prices (A8 'What coins buy', 'Waiting is never the best strategy')", (
   it("each upgrade is picked once, and multiplies its building's production by its k", () => {
     let c: Coins = { ...newCoins(0), m: 1e6 };
     const one = (id: string) => id === a.id;
+    const mem = kept([a.unit], 10, 0);
     for (let l = 1; l <= maxLevel(); l++) {
-      const before = production(c, nodes, one);
-      const gain = levelGain(c, a);
+      const before = buildingIncome(c, mem, a, one, 1);
+      const gain = levelGain(c, mem, a, one, 1);
       c = buyItem(c, { node: a.id, level: l, look: l - 1 }, one, 5);
-      expect(production(c, nodes, one)).toBeCloseTo(before * K[l - 1], 9);
-      expect(production(c, nodes, one) - before).toBeCloseTo(gain, 9);
+      expect(buildingIncome(c, mem, a, one, 1)).toBeCloseTo(before * K[l - 1], 9);
+      expect(buildingIncome(c, mem, a, one, 1) - before).toBeCloseTo(gain, 9);
     }
     expect(() => buyItem({ ...c, levels: {} }, { node: a.id, level: 1, look: 0 }, one, 5)).toThrow(/no such upgrade/);
   });
 });
 
-describe("after mastery", () => {
-  it("a slow tail makes a player missing any puzzle wait its wall: β_p · B / tail ≥ (1 + w_t) · M_p / minutes a day", () => {
-    setCoinSchedule({ ...fixture(), bonuses: { p: 0.5, q: 2 }, wall: { minutes: { p: 120, q: 60 }, margin: 0.25 } });
-    const mem = kept(nodes.map((n) => n.unit), 30, 40);
-    const c = reachMastery({ ...newCoins(0), t: 40, base: 1000 }, 30, 40);
-    const wall = (p: string, beta: number, minutes: number) => (beta * 1000) / c.after!.perDay - (1.25 * minutes) / 30;
-    expect(Math.min(wall("p", 0.5, 120), wall("q", 2, 60))).toBeCloseTo(0, 9);
-    expect(wall("q", 2, 60)).toBeGreaterThan(0);
-    expect(accrue(c, mem, 45).m).toBeCloseTo(5 * c.after!.perDay, 9);
-    expect(reachMastery(c, 1, 80)).toBe(c);
-    setCoinSchedule(fixture());
-  });
-
-  it("has no tail while the course has no puzzles", () => {
-    expect(reachMastery({ ...newCoins(0), base: 1000 }, 30, 40).after!.perDay).toBe(0);
-  });
-});
-
 describe("in the game", () => {
-  it("a passed lesson starts a payment of the town's production with its building; a failed one pays nothing", () => {
+  it("finishing a lesson or review pays no coins; a passed lesson's building produces from then on", () => {
     let g: GameState = newGame("stub", nodes);
     g = finishLesson(g, a, { pass: false, units: { [a.unit]: false } }, nodes).g;
-    expect(g.coins.pay).toEqual([]);
     g = finishLesson(g, a, { pass: true, units: { [a.unit]: true } }, nodes).g;
-    expect(g.coins.pay).toHaveLength(1);
-    expect(g.coins.pay[0].size).toBeCloseTo(COIN_BASE_PRODUCTION, 9);
-    g = { ...g, offsetMs: g.offsetMs + DAY_MS }; // the first skill is due, not overdue: the memory factor is 1
+    expect(g.coins.m).toBe(0);
+    const t0 = g.coins.t, m = g.mem[a.unit];
+    g = { ...g, offsetMs: g.offsetMs + DAY_MS };
     g = finishLesson(g, b, { pass: true, units: { [b.unit]: true } }, nodes).g;
-    expect(g.coins.m).toBeCloseTo(COIN_BASE_PRODUCTION, 6);
-    expect(g.coins.pay[0].size).toBeCloseTo(2 * COIN_BASE_PRODUCTION, 6);
+    const amp = (t: number) => amplifier({ [a.unit]: m }, a.unit, t);
+    expect(g.coins.m).toBeGreaterThan(0);
+    expect(g.coins.m).toBeLessThanOrEqual(COIN_BASE_PRODUCTION * amp(t0) * (g.coins.t - t0) + 1e-9);
   });
 
   it("shows no coin side while a course has no schedule", () => {

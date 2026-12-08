@@ -1,12 +1,11 @@
 // What coins buy, on the screen (design.md A8; coins.ts). Each building has its own upgrades, bought one at a
-// time in any order the player picks; each multiplies what the building adds to every later lesson's payment.
-// An upgrade's button shows its price, what it adds to each lesson's payment, and, if it can't be bought yet,
-// what it waits for: skills still to learn, or coins. Nothing here changes the state except through the buy
+// time in any order the player picks; each multiplies the building's coin production. An upgrade's button shows
+// its price, what it adds to the building's coins an hour, and, if it can't be bought yet, what it waits for:
+// skills still to learn, or coins. Nothing here changes the state except through the buy
 // callback.
 
-import { learnedCount, nowLattice, type GameState } from "../core/game";
-import { income, levelGain, maxLevel, nextLevel, price, threshold, unlocked, upgradeFactor, type CoinItem } from "../core/coins";
-import { COIN_BASE_PRODUCTION } from "../core/constants.generated";
+import { learnedCount, learnedIn, nowLattice, type GameState } from "../core/game";
+import { buildingIncome, income, levelGain, maxLevel, nextLevel, price, threshold, unlocked, type CoinItem } from "../core/coins";
 import type { Flourish, Node } from "../content/schema";
 
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
@@ -25,7 +24,7 @@ const perHour = (perDay: number) => perDay / 24;
  *  matters; the player picks which). */
 export function LevelButton({ g, n, item, onBuy }: { g: GameState; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
   const cost = price(item, g.coins);
-  const adds = levelGain(g.coins, n);
+  const adds = levelGain(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
   const picks = Array.from({ length: maxLevel() }, (_, i) => i).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
   const label = (look: number) => { const f = lookOf(n.id, look); return `${f.icon} ${f.name}`; };
   const learned = learnedCount(g);
@@ -33,7 +32,7 @@ export function LevelButton({ g, n, item, onBuy }: { g: GameState; n: Node; item
   const short = g.coins.m < cost;
   const head = locked
     ? `🔒 learn ${threshold(item) - learned} more skill${threshold(item) - learned === 1 ? "" : "s"} first`
-    : `${coins(cost)} · each lesson then pays +${coins(adds)} more${short ? ` · ${coins(cost - g.coins.m)} to go` : ""}`;
+    : `${coins(cost)} · +${coins(perHour(adds))} an hour${short ? ` · ${coins(cost - g.coins.m)} to go` : ""}`;
   return (
     <div className="levels">
       <small>{`Next upgrade, pick one: ${head}`}</small>
@@ -49,24 +48,24 @@ export function LevelButton({ g, n, item, onBuy }: { g: GameState; n: Node; item
 /** The coin line of the counter: coins held, and what is arriving now. */
 export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
   if (!nodes.some((n) => g.sites[n.id] === "built")) return null;
-  const y = income(g.coins, g.mem, nowLattice(g));
+  const y = income(g.coins, g.mem, nodes, learnedIn(g), nowLattice(g));
   return (
     <div className="coinhud">
       <div className="coinrow">
         <b>{coins(g.coins.m)}</b>
-        <span className="rate">{y > 0 ? `+${coins(perHour(y))} an hour` : "Each new building brings coins over the next day."}</span>
+        <span className="rate">{`+${coins(perHour(y))} an hour`}</span>
       </div>
     </div>
   );
 }
 
-/** A building's coin panel: what it adds to each lesson's payment, and its next upgrade. */
-export function BuildingCoins({ g, n, onBuy }: { g: GameState; n: Node; onBuy: (item: CoinItem) => void }) {
-  const own = upgradeFactor(g.coins, n.id) * COIN_BASE_PRODUCTION;
+/** A building's coin panel: what it produces now, what a review would add, and its next upgrade. */
+export function BuildingCoins({ g, n, reviewAdds, onBuy }: { g: GameState; n: Node; reviewAdds: number; onBuy: (item: CoinItem) => void }) {
+  const own = buildingIncome(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
   const next = nextLevel(g.coins, n.id);
   return (
     <div className="shop">
-      <span>{`🏭 adds ${coins(own)} to each lesson's payment, before puzzles`}</span>
+      <span>{`🏭 +${coins(perHour(own))} an hour${Math.round(perHour(reviewAdds)) > 0 ? `. A review adds +${coins(perHour(reviewAdds))}` : ""}`}</span>
       {next ? <LevelButton g={g} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${maxLevel()} upgrades built.`}</span>}
     </div>
   );

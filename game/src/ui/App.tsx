@@ -62,10 +62,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
   const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model));
-  const [open, setOpenState] = useState<Open>(null);
-  // when the open card was opened: its minutes count toward the player's study time (coins.ts tailRate)
-  const openedAt = useRef(0);
-  const setOpen = (o: Open) => { openedAt.current = nowMs(g); setOpenState(o); };
+  const [open, setOpen] = useState<Open>(null);
   const [peek, setPeek] = useState<{ id: string; x: number; y: number } | null>(null);
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
@@ -236,7 +233,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
           {g.sites[peek.id] === "built" && coinsShown() && (
-            <BuildingCoins g={g} n={byId.get(peek.id)!} onBuy={buyCoin} />
+            <BuildingCoins g={g} n={byId.get(peek.id)!} reviewAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
           )}
         </div>
       )}
@@ -276,14 +273,12 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onScored={(out) => {
             // applied to the state as it stands after the problems the card has just recorded (onMet)
             if (open.kind === "build" && !Array.isArray(out)) {
-              const minutes = (nowMs(g) - openedAt.current) / 60_000;
-              const res = finishLesson(g, card, out, nodes, minutes);
-              setG((x) => finishLesson(x, card, out, nodes, minutes).g);
+              const res = finishLesson(g, card, out, nodes);
+              setG((x) => finishLesson(x, card, out, nodes).g);
               flash(res.perDay);
             } else {
-              const minutes = (nowMs(g) - openedAt.current) / 60_000;
-              const res = finishReview(g, card, out, nodes, minutes);
-              setG((x) => finishReview(x, card, out, nodes, minutes).g);
+              const res = finishReview(g, card, out, nodes);
+              setG((x) => finishReview(x, card, out, nodes).g);
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.perDay);
             }
           }}
