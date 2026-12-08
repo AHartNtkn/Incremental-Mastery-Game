@@ -125,9 +125,13 @@
 
 **Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. The last few upgrades of a building may add only a little.
 
+**How coins come in.** Every building produces coins all the time, whether or not you play. Its upgrades multiply what it produces, and so does how well you know its skill: the longer until its next review, the more it makes, and it makes less once a review is overdue. The town's total is multiplied by how fast you're learning, which is the skills you've learned divided by the days since you started, and by the puzzle bonuses.
+
 ### A9. Monuments and puzzles
 
 **How puzzles pay.** Each puzzle earns a bonus that grows with how well it's solved. The bonuses from all puzzles are added together, and the total multiplies the town's whole coin income. So a bit of extra bonus is worth the same whichever puzzle it comes from.
+
+**How big puzzle bonuses are.** Each puzzle's best bonus is just big enough that a player who leaves it unsolved has to wait clearly longer to buy everything than solving it would take. A puzzle whose skills come late has less time left to pay, so its bonus is bigger. The same rule sets how many puzzles a subject can have, and that number grows with how long the subject takes to learn.
 
 **How a puzzle is scored.** Each puzzle shows the player's solutions on a chart, as an easy way to see them: a radial chart with one spoke per score, or bars when there are only two. The bonus is measured on the scores themselves, not on the drawing. Each solution covers every result that is no better than it on any score, and the bonus grows with the total that all the solutions cover together, so it never depends on how the chart is drawn.
 
