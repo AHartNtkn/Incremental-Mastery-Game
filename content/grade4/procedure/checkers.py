@@ -948,3 +948,73 @@ CHECKERS.update({
     "answer_check": lambda g, p, r: r == _check_claim(g),
     "missing_digit_compare": lambda g, p, r: r == _missing_digit(g),
 })
+
+
+# ---------------------------------------------------------------- measurement data and line plots
+def _data_vals(g):
+    if "plot" in g:
+        return [_num_val(v) for v, c in g["plot"] for _ in range(c)]
+    d = g["data"]
+    if d and isinstance(d[0], list) and len(d[0]) == 2 and isinstance(d[0][0], (list, str)) and not isinstance(d[0][1], list) and isinstance(d[0][1], int) and not all(isinstance(x, int) for x in d[0]):
+        return [_num_val(v) for v, c in d for _ in range(c)]
+    return [_num_val(v) for v in d]
+
+
+def _plot_ok(g, r):
+    from collections import Counter
+    try:
+        got = Counter({_num_val(v): c for v, c in r})
+    except (TypeError, ValueError):
+        return False
+    return got == Counter(_data_vals(g)) and len(got) == len(r)
+
+
+def _trim_ok(g, r):
+    from collections import Counter
+    vals = _data_vals(g)
+    out = Counter(_num_val(x) for x in _lst(r))
+    if out - Counter(vals):
+        return False
+    left = list((Counter(vals) - out).elements())
+    return len(left) >= g["k"] and max(left) - min(left) <= _amt(g["r"])
+
+
+def _missing_ok(g, r):
+    from collections import Counter
+    marks = Counter({_amt(v): c for v, c in g["plot"]})
+    want = Counter(_amt(v) for _, v in g["table"])
+    names = dict((k, _amt(v)) for k, v in g["table"])
+    got = _lst(r)
+    if not all(x in names for x in got) or len(set(got)) != len(got):
+        return False
+    left_out = Counter(names[x] for x in got)
+    return all(want[v] - marks.get(v, 0) == left_out.get(v, 0) for v in want)
+
+
+def _mode(g):
+    from collections import Counter
+    c = Counter(_data_vals(g)).most_common()
+    return c[0][0] if len(c) == 1 or c[0][1] > c[1][1] else None
+
+
+CHECKERS.update({
+    "data_range": lambda g, p, r: _num_val(r) == max(_data_vals(g)) - min(_data_vals(g)),
+    "data_min_max": lambda g, p, r: _num_val(r) == (min if g["which"] == "least" else max)(_data_vals(g)),
+    "line_plot_make": lambda g, p, r: isinstance(r, list) and _plot_ok(g, r),
+    "data_mode": lambda g, p, r: _mode(g) is not None and _num_val(r) == _mode(g),
+    "data_total": lambda g, p, r: _num_val(r) == sum(_data_vals(g)),
+    "data_sum_at": lambda g, p, r: _num_val(r) == sum(v for v in _data_vals(g) if v == _amt(g["v"])),
+    "data_count_at": lambda g, p, r: r == sum(1 for v in _data_vals(g) if v == _amt(g["v"])),
+    "data_sum_greatest": lambda g, p, r: _num_val(r) == sum(sorted(_data_vals(g))[-g["k"]:]),
+    "data_precision": lambda g, p, r: r == ([1, max(x[-1] for x in g["data"] if isinstance(x, list))] if any(isinstance(x, list) for x in g["data"]) else 1),
+    "data_trim_range": lambda g, p, r: _trim_ok(g, r),
+    "line_plot_missing": lambda g, p, r: _missing_ok(g, r),
+    "equation_shows_times": lambda g, p, r: r == (lambda c, a, b: g["k"] in (a, b))(*_as_product_ck(g["eq"])),
+})
+
+
+def _as_product_ck(s):
+    import re as _r
+    m = _r.fullmatch(r"\s*([\d,]+)\s*([×÷])\s*([\d,]+)\s*=\s*([\d,]+)\s*", s)
+    a, op, b, c = int(m[1].replace(",", "")), m[2], int(m[3].replace(",", "")), int(m[4].replace(",", ""))
+    return (c, a, b) if op == "×" else (a, b, c)

@@ -762,3 +762,4 @@ import collected_shapes  # noqa: E402,F401
 import collected_area  # noqa: E402,F401
 import collected_fracs  # noqa: E402,F401
 import collected_whole2  # noqa: E402,F401
+import collected_data  # noqa: E402,F401

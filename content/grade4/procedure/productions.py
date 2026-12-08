@@ -610,6 +610,47 @@ def _cases_join(v):
     return sorted(settled + [[d, rel] for d in open_])
 
 
+def _amount_val(v):
+    """The value of an amount as a value on the page holds it: n, [n, d], [w, n, d], or a decimal "8.13"."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return _F(v)
+    if isinstance(v, str):
+        try:
+            return _F(v)
+        except ValueError:
+            return None
+    if isinstance(v, list) and len(v) == 2 and _int(*v) and v[1]:
+        return _F(v[0], v[1])
+    if isinstance(v, list) and len(v) == 3 and _int(*v) and v[2]:
+        return v[0] + _F(v[1], v[2])
+    return None
+
+
+def _plot_mark(plot, x):
+    out = [list(e) for e in plot]
+    for e in out:
+        if _amount_val(e[0]) == _amount_val(x):
+            e[1] += 1
+            return out
+    out.append([x, 1])
+    return sorted(out, key=lambda e: _amount_val(e[0]))
+
+
+def _finest(xs):
+    ds = [x[-1] for x in xs if isinstance(x, list)]
+    return [1, max(ds)] if ds else 1
+
+
+def _as_product(s):
+    m = _re_ports.fullmatch(r"\s*([\d,]+)\s*([×÷])\s*([\d,]+)\s*=\s*([\d,]+)\s*", str(s))
+    if not m:
+        return None
+    a, op, b, c = int(m[1].replace(",", "")), m[2], int(m[3].replace(",", "")), int(m[4].replace(",", ""))
+    return [c, a, b] if op == "×" else [a, b, c]
+
+
 def _dec_pad(s, k):
     w, _, f = str(s).partition(".")
     return w + ("." + f.ljust(k, "0") if k else "")
@@ -1338,6 +1379,19 @@ PRODUCTIONS = {
     # relation that settles the digits still open, if a later place settles them)
     "cmp.cases_join": dict(role="infer", arity=None, run=lambda v: _cases_join(v),
                            in_bounds=lambda v: isinstance(v[0], list) and len(v) >= 2),
+    # ---- line plots: a plot is its marks, [[value, count], ...] in order along the line
+    # an X put above a value on a line plot, beside any already there for the same value (inputs: the plot so far, if any, and the value)
+    "plot.mark": dict(role="execute", arity=None, run=lambda v: _plot_mark(v[0] if len(v) == 2 else [], v[-1]),
+                      in_bounds=lambda v: len(v) in (1, 2) and _amount_val(v[-1]) is not None and (len(v) == 1 or isinstance(v[0], list))),
+    # the values at the two ends of a plot's marks (input: the plot): [least, greatest]
+    "plot.ends": dict(role="recognize", arity=1, run=lambda v: [v[0][0][0], v[0][-1][0]], in_bounds=lambda v: isinstance(v[0], list) and v[0]),
+    # the value with the tallest stack of marks (input: the plot)
+    "plot.tallest": dict(role="recognize", arity=1, run=lambda v: max(v[0], key=lambda e: e[1])[0],
+                         in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) >= 1 and (len(v[0]) == 1 or sorted(e[1] for e in v[0])[-1] > sorted(e[1] for e in v[0])[-2])),
+    # the finest part the measurements are written in (input: the measurements): [1, the largest denominator], or 1 for whole numbers
+    "data.unit": dict(role="recognize", arity=1, run=lambda v: _finest(v[0]), in_bounds=lambda v: isinstance(v[0], list) and v[0]),
+    # an equation's product and its two factors (input: a multiplication or division equation): [product, factor, factor]
+    "eq.as_product": dict(role="recognize", arity=1, run=lambda v: _as_product(v[0]), in_bounds=lambda v: isinstance(v[0], str) and _as_product(v[0]) is not None),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
