@@ -83,7 +83,7 @@ The game's own rules fix the unit, independently of any outside list.
   among one method's cases is that method's own content, and picking each option is the same skill
   (note 77 §2 showed that a node holding one option is passed by always answering that option).
 - **Edges come from the method, not from the problem around it.** "Doing B always involves doing A"
-  (P, philosophy) holds when B's own method uses A in every case B covers. What produced B's inputs in a
+  (P, "How skills are found") holds when B's own method uses A in every case B covers. What produced B's inputs in a
   given problem is not part of doing B, since a problem can hand B its inputs.
 - **The base is what the subject's own material expects before it starts.** The target course starts
   from an earlier course and teaches none of its facts. A base kept "as small as possible" makes the
