@@ -65,16 +65,19 @@ defines a lesson as teaching one skill. The criterion has to come from problems 
   node as something the learner can do with a checkable outcome and sample problems
   (graph-standards §2). So a skill is a way of solving one kind of problem: problems that give the same
   kinds of things and ask for the same kind of result.
-- **What a problem can ask for.** A problem asks for something about the things it is about: a number,
-  a figure, a statement about them. A step whose result is only about how its solution goes on
-  (whether to carry, which digits to take next, which pieces the next step uses) is not something a
-  problem asks for. It belongs to the skill whose solution it steers. Notes 137 §2 and 145 §1 give the
-  same line from the other side: such a step has a few possible results, and no posing of it alone holds
-  a player without it under design.md's bound ("at most 1 time in 10"). Inside the solution it steers, it
-  is tested by that solution's result.
+- **What a problem asks for.** "Something a problem could ask for" is unbounded: any number inside a
+  solution (a carried digit, one digit of a sum) could be asked for in a contrived problem. The bound is
+  the subject's material: a step is a skill of its own when the material asks for its result as the
+  whole answer of a problem, or teaches it as something to do by itself. A step whose result is only
+  about how its solution goes on (whether to carry, which digits to take next, which pieces the next step
+  uses) is never one, even where some worksheet asks it; it belongs to the skill whose solution it steers.
+  Notes 137 §2 and 145 §1 give the same line from the other side: such a step has a few possible
+  results, and no posing of it alone holds a player without it under design.md's bound ("at most 1 time
+  in 10"). Inside the solution it steers, it is tested by that solution's result.
 - **When one kind of problem is several skills.** P already makes each way of solving a problem its own
   skill. Within one way, problems are one skill unless some of them need a skill the others don't; those
-  are a skill of their own, after the simpler one. Rounding up a 9 needs regrouping, which other
+  are a skill of their own, after the simpler one, and telling the cases apart is part of the harder
+  skill (otherwise "which case is this?" comes back as a node of its own). Rounding up a 9 needs regrouping, which other
   roundings don't, so it is its own skill, as on the target list. The same kind of problem on larger
   values that needs no further skill is the same skill (note 164 §2). The rule is recursive but well
   founded: it reads only which skills solutions use, down to the base.
@@ -87,9 +90,11 @@ defines a lesson as teaching one skill. The criterion has to come from problems 
   A" (P, "How skills are found") holds when B's own way of solving uses A in every problem of B's kind.
   What produced B's inputs in a given problem is not part of doing B, since a problem can give B its
   inputs.
-- **The base is what the subject's own material expects before it starts.** The target course starts
-  from an earlier course and teaches none of its facts. A base kept "as small as possible" makes the
-  subject re-teach every earlier subject, and those earlier skills are a subject's own town in the long
+- **The base is what the subject's own material uses without teaching.** "Nothing taken as already
+  known" has no floor: read literally it reaches counting, reading digits and holding a pencil. The
+  target course starts from an earlier course and teaches none of its facts. A step is in the base when
+  the material uses it without teaching it, or only reviews it from an earlier course; the base is
+  written down as a list before skills are found, and its steps are never broken down. A base kept "as small as possible" makes the subject re-teach every earlier subject, and those earlier skills are a subject's own town in the long
   run (design.md, "The demo and the release").
 - **Collecting covers the material.** "Which skills are included" already says every skill the material
   teaches must appear in some solution. That can only be met if collecting is checked against what the
@@ -117,86 +122,128 @@ defines a lesson as teaching one skill. The criterion has to come from problems 
 - **Keep P and apply it differently.** R1, R2 and R5 to R8 state the step-sized unit outright; no
   reading of them gives the target.
 
-## 5. Proposed paragraphs
+## 5. Proposed paragraphs, and how each could be misread
 
-Each item gives the current wording that changes and its replacement. Text not quoted stays as it is.
+Each paragraph was read as a literal-minded agent trying to satisfy its words while missing its point
+would read it. "Closes" lists the failures that reading produces under the current or earlier wording,
+which the proposed wording rules out.
 
-**1. "What the search must produce".** Current first sentence: "Every skill a learner must master to
+**1. "What the search must produce", first sentence.** Current: "Every skill a learner must master to
 reach the subject's goal, each one something a learner can get wrong while doing everything else in the
-problem right, with nothing left out and nothing taken as already known." Proposed:
+problem right, with nothing left out and nothing taken as already known."
 
-> Every skill a learner must master to reach the subject's goal, with nothing left out and nothing taken
-> as already known. A skill is a way of solving one kind of problem: problems that give the same kinds of
-> things and ask for the same kind of result.
+> Every skill a learner must master to get from the subject's base to its goal, with nothing between them
+> left out. A skill is a way of solving one kind of problem; "Find skills by solving problems" says how
+> the kinds are told apart.
 
-**2. "Find skills by solving problems".** Current last three sentences: "Every step is a candidate
+Closes: "nothing taken as already known" regressing to counting and reading digits; "can get wrong while
+doing everything else right", which every step meets; "one kind of problem" left free to be any size.
+
+**2. "Find skills by solving problems", last three sentences.** Current: "Every step is a candidate
 skill. A step is its own skill when some problem needs it at a point where the learner has already
 learned everything else that problem uses. Two steps are one skill only when no problem could ever need
-one without the other." Proposed:
+one without the other."
 
-> Every step belongs to a skill, but a step isn't a skill by itself. A step is its own skill only when its
-> result is something a problem could ask for: something about the things the problem is about, such as a
-> number, a figure or a statement. A step whose result is only about how the solution goes on, such as
-> whether to carry or which digits to take next, is part of the skill that solution uses. Problems of one
-> kind, solved one way, are one skill, unless some of them need a skill the others don't; those are a
-> skill of their own. Larger values that need no further skill are the same skill.
+> Every step of a solution is either in the base or belongs to a skill. A step is a skill of its own when
+> the subject's material asks for its result as the whole answer of a problem, or teaches it as something
+> to do by itself. A step whose result is only about how the solution goes on, such as whether to carry or
+> which digits to take next, is never a skill of its own, even where some source asks it; it belongs to the
+> skill whose solution it steers. Problems that give the same kinds of things, ask for the same kind of
+> result, and whose solutions use the same skills are one skill. Where some of them use a skill the others
+> don't, those are a skill of their own, and telling them apart from the simpler ones is part of it. Larger
+> values that use no further skill are the same skill.
 
-**3. "Sources are evidence, nothing more".** Current last two sentences: "Most skills have no name and
+Closes: any number inside a solution (a carried digit, one digit of a sum) made a skill because some
+contrived problem could ask for it; a worksheet's "does this need regrouping?" making a steering step a
+skill; "one way of solving" split by line order or stretched to cover a whole strand; a "which case is
+this?" node beside each harder case; a larger size with nothing new made a new skill.
+
+**3. "Sources are evidence, nothing more", last two sentences.** Current: "Most skills have no name and
 no problem of their own in any source: they are the steps, choices and combinations that named problems
 silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown
-about the size of one has missed most of the skills." Proposed:
+about the size of one has missed most of the skills."
 
-> Many skills have no common name in any source: they sit between the things a textbook names, such as a
-> harder case that needs one more skill, or choosing between two ways of solving. So a correct breakdown
-> is finer than a textbook's headings, but each skill is still a way of solving a kind of problem, never
-> one line of a solution.
+> Many skills have no common name in any source, such as a harder case that uses one more skill, or
+> choosing between two ways of solving. So skills are never read off a source's headings or names; they
+> come from the solutions, by the rules in "Find skills by solving problems".
 
-**4. "The graph".** Current first sentence: "A skill is anything a learner can get wrong on its own: an
+Closes: "far finer than any table of contents" taken as a size target that rewards fragments; a count of
+headings used as a floor or ceiling; "never one line of a solution" rejecting a skill that is one line.
+
+**4. "The graph", first sentence.** Current: "A skill is anything a learner can get wrong on its own: an
 operation, recognising that a move applies, choosing between moves, or doing several skills together."
-Proposed:
 
-> A skill is a way of solving one kind of problem: a method, a harder case of one that needs a skill the
-> easier cases don't, recognising when a method applies, choosing between methods, or doing several
-> skills together where that needs something beyond them.
+> A skill is a way of solving one kind of problem, found by the rules in "Find skills by solving
+> problems". Choosing between ways of solving is a skill of its own only where the subject's material
+> teaches more than one way for problems of one kind and the learner has to pick.
 
-**5. "Where the graph starts"**. Current: "Anything in the base is never taught or checked,
-so it is kept as small as possible: a step belongs there only if no player the subject is meant for could
-plausibly fail it." Proposed:
+Closes: a "recognise when this applies" node made for every skill (the shape of Book I's 102 pick nodes);
+a choice node wherever some other method could in theory be used; a second definition of a skill that
+drifts from paragraph 2. Doing several skills together stays governed by "When a combination is its own
+skill".
 
-> The base is what the subject's own material expects its learners to know before they start, such as an
-> earlier course, and nothing more. Anything in the base is never taught or checked.
+**5. "Where the graph starts".** Current: "Each subject states what it assumes every player can already
+do before starting it, such as reading its notation or counting. That is the base. Anything in the base is
+never taught or checked, so it is kept as small as possible: a step belongs there only if no player the
+subject is meant for could plausibly fail it. Everything else is a skill, even when it feels obvious."
 
-**6. Step 1, one sentence added at the end:**
+> Each subject states what it assumes every player can already do before starting it, such as reading its
+> notation or counting. That is the base. It is written down as a list before any skills are found. A step
+> belongs there when the subject's material uses it without teaching it, or only reviews it from an
+> earlier course. Anything in the base is never taught or checked, and its steps are never broken down
+> further. Everything else is a skill, even when it feels obvious.
 
-> Collecting covers everything the material teaches: each part of it that teaches something, such as a
-> textbook's chapter or section, has problems collected for it. This only makes sure nothing is missed; a
-> chapter still decides no skill.
+Closes: a base shrunk toward nothing, so grade 4 re-teaches counting and single-digit facts; each thread
+guessing what players "could plausibly fail"; a base chosen after the graph to make it look right; a base
+step broken into smaller steps.
+
+**6. Step 1, one sentence added at the end.**
+
+> Collecting covers every kind of exercise and worked example in the sources that teach the subject, not
+> only in tests; a source's chapters and sections are used to check that none is missed, and decide no
+> skill.
+
+Closes: collecting from tests alone (grade 4's two state tests), so strands that tests don't pose have no
+problem and no skill; one problem per chapter standing in for a chapter that teaches several things.
 
 **7. Step 3.** Current: "Group the steps of all the solutions by the skill each one uses, and count each
 kind of choice between methods as a skill of its own. Two skills found this way are one skill only if it
 can be shown that no problem could ever need one without the other. It isn't enough that none of the
 collected problems separates them, because a problem outside the collection might. Every step of every
-solution is then labelled with its skill." Proposed:
+solution is then labelled with its skill."
 
-> Label every step of every solution with the skill it belongs to: its own skill if its result is
-> something a problem could ask for, and otherwise the skill whose solution it is part of. A choice between
-> methods that are skills of their own is a skill too, whichever method it picks.
+> Label every step of every solution with the skill it belongs to, or with the base, by the rules in "Find
+> skills by solving problems" and "Where the graph starts".
+
+Closes: step 3 restating the size rule in its own words, so the two drift apart (they did: step 3's
+merge test is the one paragraph 2 replaces).
 
 **8. Naming rules 3 and 4.** Rule 3, current: "A choice is named by what is being decided and the option
 picked. It's a step only where at least two options could actually be used at that point and the learner
 has to pick one. Picking an option shows the learner knows it applies, not that they know the others
-don't." Proposed:
+don't."
 
-> A choice between methods is named by what is being decided, not by the option picked. It's a step only
+> A choice between skills is named by what is being decided, not by the option picked. It's a step only
 > where at least two options could actually be used at that point and the learner has to pick one. A
-> choice inside one method isn't named on its own; it is part of that method.
+> choice among the cases of one skill isn't named on its own; it is part of that skill.
 
 Rule 4, "Finding the right pieces among others on the screen is a step of its own.", is removed.
 
-**9. Step 4.** Current first three sentences: "Skill A comes before skill B when every use of B in the
+Closes: one node per option picked (55 in grade 4); a node for choosing each step's inputs (143 in grade
+4, 59 in Book I); a skill's cases relabelled "methods" so the choice between them comes back.
+
+**9. Step 4, first three sentences.** Current: "Skill A comes before skill B when every use of B in the
 solutions involves A. That means following a use of B back through the steps it builds on, as far as what
 the problem gives, always passes through A. Only then is an edge drawn, and only once every collected
-problem has been solved, since an unsolved one could show B used without A." Proposed:
+problem has been solved, since an unsolved one could show B used without A."
 
-> Skill A comes before skill B when B's own method uses A, in every case B covers. What made B's inputs
-> in a particular problem doesn't count, because a problem could give B those inputs directly.
+> Skill A comes before skill B when solving B's problems, from what they give, uses A. What produced B's
+> inputs inside some larger collected problem doesn't count.
+
+Closes: edges copied from whatever came earlier in the collected problems (a place-value step with 14
+prerequisites, two of them options of a fraction choice); edges dropped on the argument that "a problem
+could give B anything directly", since what B's problems give is fixed by B's kind.
+
+**What paragraph 2 does to sizes.** Math Academy's five addition topics that differ only in the number of
+digits use the same skills, so paragraph 2 makes them one skill; a case such as rounding up a 9, which
+uses regrouping, stays its own skill as on their list.
