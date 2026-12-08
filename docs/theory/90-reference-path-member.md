@@ -1,5 +1,7 @@
 # 90. The reference member of the planner's class run
 
+**Now:** Withdrawn (2026-12-08 index correction): the reference player is removed (note 161; the project lead 12-02 00:25). The status below is the note's history.
+
 **Status:** rule (decision 2026-11-29 "The reference path is the envelope of the fastest member playing the game's loop (note 90)"; review 2 passed). Research by Claude, 2026-11-29, thread "Build the
 reference-path simulator run"; review 1 failed (F1: the planner's model has no inspiration, and on the
 stub the lesson's price holds the fastest member back on day 1;

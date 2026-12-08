@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **166**.
+Next free number: **167**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -58,8 +58,9 @@ Next free number: **166**.
 | [164](164-what-size-a-skill-is.md) | Claude's research | Applied (in P) | what size a skill is: a skill posed as its smallest whole task; a decision and its action are one step; finding-the-pieces steps stay; larger sizes only with a new case (P steps 2-4 in the redo) |
 | [163](163-tests-a-component-is-judged-by.md) | Claude's research | Answered | the general tests any component is judged by under the interfaces rules: an action on pieces, the player's part is the learner's part, wrong actions show their own result, one drag one step, same everywhere, least guessable; no handed-over answers; prescribes no presentation |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |
-| [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
+| [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied; its prices are set for the floor player, which note 166 §3 shows leaves typical players unconstrained (open with the project lead) | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
 | [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: real-time building income (§2) scaled by the learning pace n/d (§5), expected-player targets (§3); puzzle bonuses and F_max from the wall with no fixed count (§6); the end window d_0 (§6) and the price ladder (§7) open | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, the game shows no coin side |
+| [166](166-expectation-not-exactness.md) | Claude's research | Answered; two items with the project lead (§4) | the economy's targets are about the typical player: audit of every exact, every-stage or every-player requirement in the economy notes, and their restatements |
 
 ## Interfaces
 
@@ -110,14 +111,14 @@ Next free number: **166**.
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
 | [76](76-side-currency-gated-by-learning.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
 | [82](82-side-currency-incentives.md) | Claude's research | Applied in part (review 3 passed); R1, R2, R4 and the coin rate superseded by note 85 | Prices, returns and unlock cadence of the second currency (coins) |
-| [84](84-coin-investment-ceiling.md) | Claude's research | Prop. 1 used by note 85; rest superseded by note 85 | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
-| [85](85-coin-parameters-from-the-balance-objective.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
-| [88](88-puzzle-budget-and-monument-sizes.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
-| [90](90-reference-path-member.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
+| [84](84-coin-investment-ceiling.md) | Claude's research | Superseded by note 161 (its property I held in every reachable state; note 166) | — |
+| [85](85-coin-parameters-from-the-balance-objective.md) | Claude's research | Superseded by note 161: its numbers were computed on the reference player, which is removed | Puzzle bonus form B_p(g) (§1, still used by game/src/core/puzzles.ts); the rest is history |
+| [88](88-puzzle-budget-and-monument-sizes.md) | Claude's research | Superseded by note 161: computed on the reference player, which is removed | — |
+| [90](90-reference-path-member.md) | Claude's research | Withdrawn: the reference player is removed (note 161; the project lead 12-02 00:25) | — |
 | [95](95-puzzle-set-objective.md) | Claude's research | Decided 2026-11-30 (the project lead approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
 | [116](116-puzzle-procedure-stress-test.md) | Claude's research | Procedure in use (grade 4 `puzzles` stage); the design space beyond whole-number operations, M3's threshold and the count's coin side open | how monument puzzles are generated, measured and chosen (note 76 §5, note 95) |
 | [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Answered ask | Answered | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
-| [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
+| [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: one question (R3 on the gaps a solution can reach); leave-one-out judged at the curated best, so the overshoot questions are withdrawn (note 166) | ε of B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
 | [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | Applied (decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest") | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
 | [121](archive/121-ripening-and-exponential-prices-ask.md) | Answered ask | Answered, superseded by ask 123 | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
 | [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Answered ask | Answered, superseded by ask 124 | design Part D item 3: coin prices as a function of upgrades bought |

@@ -141,6 +141,9 @@ income run further ahead: with R = 3, ρ_max = 7.95, about 6.6 skills a day.
 
 - The guarantee is for the player of A4's paragraph. A player whose skills are
   better known gets more: a building reviewed monthly adds ln 31/ln 2 ≈ 5 times
-  one reviewed daily.
+  one reviewed daily. Note 166 §3 measures how much more: a steady player at 1 to
+  10 lessons a day earns 2 to 6 times the floor player, so its day buys up to 5 to 8
+  skills, and the prices here never limit it. Whether to price for steady players
+  instead is with the project lead (note 166 §4).
 - A player with a failed lesson to retake has bought one more skill than they
   have built, so their ρ is lower by about q·r·n/(n + 1) until they pass it.

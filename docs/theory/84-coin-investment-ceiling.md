@@ -1,5 +1,7 @@
 # 84. Coin investments under the knowledge ceiling: what property I can hold
 
+**Now:** Superseded by note 161 (2026-12-08 index correction): its design is gone, and its property I was required in every reachable state, a framing note 166 withdraws. The status below is the note's history.
+
 **Status:** research (Claude, 2026-11-26). Prop. 1 stands and is used by note 85; I′, R5 and R6 are superseded by note 85 (decision 2026-11-26 "Coin levels per building, priced on the reference path, and puzzle bonuses summed"), which replaces the town-wide design they refine. Governs: Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Tool review 15 of the game (`docs/reviews/tools/game-review-15.md`, finding 1) found that game/README.md choice 14's thresholds let a reachable state below the ceiling have an open goal and no open investment at M ≈ 0, so none of note 82's cases (a), (b), (c) of property I(θ, η) holds. It asked for a gating rule under which I holds whenever an open goal is unbought, or a note settling the conflict with note 76's D3 if no gating can. Finding 2 found that openings (the one additive coin purchase) can lengthen the wait. This note shows that the conflict is real (§1), states the strongest property that can hold in its place (§2), derives the two rules that give it (§3), and states what it cannot enforce (§4).

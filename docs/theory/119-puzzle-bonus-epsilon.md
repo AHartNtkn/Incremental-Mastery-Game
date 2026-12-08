@@ -1,11 +1,11 @@
 # 119. The ε of a puzzle's bonus
 
-**Status:** research (Claude, 2026-12-01); open, an ask for the outside
-researchers. The stated constraints do not fix ε (§3); the ask is §4.
-Governs: ε of note 85 §1's B_p(g); `game/src/core/puzzles.ts`
-`puzzleBonus`; `interfaces/src/engine/puzzle.ts` `epsilon`. Until it is
-answered ε stays a chosen input of each puzzle (design.md Part B, gaps).
-Promoted from the research candidates file (removed 2026-12-07; see git history) §15.
+**Status:** research (Claude, 2026-12-01; restated 2026-12-08 under note 166). Open: only question 3 of
+§4 remains. Leave-one-out is judged for the typical player, at the curated best, so the overshoot of a player
+who beats the curation no longer enters the budget (§2) and questions 1 and 2 are withdrawn. The budget of
+notes 85 and 88 that this note leaned on is itself superseded by note 161. Governs: ε of B_p(g);
+`game/src/core/puzzles.ts` `puzzleBonus`; `interfaces/src/engine/puzzle.ts` `epsilon`. Until it is
+settled ε stays a chosen input of each puzzle.
 
 **The question.** Each puzzle pays
 
@@ -27,10 +27,9 @@ From design.md Part A and the notes that derive the bonus from it:
 - **Note 82 R3, "each halving of the gap pays the same"** (a premise
   declared there, from A8's "always some incentive to build them up",
   M10). Exact only at ε = 0.
-- **A8 (b), leave one out** (note 88 §4): a player with "a really good
-  score on all but one of the puzzles" cannot buy everything within
-  h = δ₊ = 7 days. Note 88 sets the budget B̄_p with every other puzzle at
-  the curated best, so the rule is proved for that player only.
+- **A8 (b), leave one out**: a player with "a really good score on all but one of the puzzles" cannot buy
+  everything without an unreasonable wait. It is a statement about the typical player (note 166 §1), so it
+  is judged with every other puzzle at the curated best.
 - **A8 (c), balance in the limit**, read at the curated best (note 88 §4):
   ε does not enter.
 - **Note 85 Prop. 1** prefers the least budget F_max that meets (a)–(c).
@@ -56,61 +55,25 @@ the exact log scale, is log((g + ε)/(g/2 + ε)) / log 2. It tends to 1 as
 | 0.02 | 0.02 | 1.21 | 0.42 | 0.74 |
 | 0.02 | 0.002 | 1.63 | 0.87 | 0.97 |
 
-**The overshoot breaks (b) for a player who beats the curation.** With
-the other puzzles above their curated best, the leave-one-out player's
-income factor is 1 + ρ·Σ_{q≠p} B̄_q instead of 1 + Σ_{q≠p} B̄_q. At note
-85's budget (F_max ≈ 3.3, Σ B̄ ≈ 2.3) and ε = g_best = 0.1 (ρ = 1.41),
-note 88's first-order wait w_p falls to about 3.3/(1 + 1.41·2.3) ≈ 0.78
-of its value, about 5.5 days against the 7 the rule asks. Note 88 says
-the true wait is longer than w_p, so (b) may still hold, but nothing
-proves it.
+**The overshoot is a reward, not a breach.** A player who beats the curated best on the other puzzles earns
+up to ρ(ε) times their budgeted pay, and so finishes buying sooner even with one puzzle missing. That is the
+player who "perform[s] extremely well" and ends ahead, which the project lead said is not a problem to prevent
+(2026-12-08 15:57; note 166). So (b) is met at the curated best for every ε, and ε does not enter the budget.
 
-**A rule that removes the conflict, and what it costs.** Setting the
-budget of (b) with every other puzzle at its ideal-point pay ρ·B̄_q makes
-(b) hold for every player, at any ε > 0. Then the least budget (Prop. 1)
-wants ε as large as possible (ε = g_best), and R3 wants ε as small as
-possible. With ε at the gap's resolution (the smallest gap difference a
-solution can show, which is what grade 4's placeholders use: one move
-over the best), R3 holds on every step a solution can take to within the
-table's error, and the budget is finite and computable.
+## 3. What is left to decide
 
-## 3. Why the constraints do not decide it
+With (b) judged at the curated best, every constraint of §1 is met by every ε in (0, g_best] except R3, which
+improves as ε falls, and boundedness, which needs ε > 0. On [0, 1] that has no least element: R3 alone pushes ε
+toward 0 without reaching it. What settles it is how R3 is read on the gaps a solution can actually reach
+(question 3), since those are finitely many and bounded away from 0 except at the ideal point.
 
-Every constraint in §1 is met by every ε in (0, g_best] except R3 and
-Prop. 1, which pull in opposite directions, and (b), which ties ε to the
-budget once overshoot is counted. No statement of the project lead's weighs a
-closer R3 against a smaller budget, and Part B rules out choosing the
-weight ("constants are derived, never judged", 12-01 20:54). So ε is a
-research question (CLAUDE.md rule 2), not a value to type.
+## 4. The remaining question
 
-## 4. The ask (procedure only, rule 9)
+Given a puzzle's metrics, each with worst and ideal values and its resolution (the least nonzero change a
+solution can make), and its curated best g_best: if R3 ("each halving of the gap pays the same") is stated on
+the lattice of gaps a solution can reach rather than on [0, 1], what bonus function meets it exactly there and
+is bounded at the ideal point? An answer replaces B_p's formula in `game/src/core/puzzles.ts` and removes
+`epsilon` from the puzzle's chosen inputs. Questions 1 and 2 of the earlier statement (an ε for which (b) holds
+for a player who beats the curated best, and the budget that counts that overshoot) are withdrawn: note 166.
 
-Given a puzzle's metrics (each with worst and ideal values and its
-resolution, the least nonzero change a solution can make), its curated
-best g_best, and note 88 §4's rules (a)–(c) with Prop. 1's least-budget
-preference:
-
-1. Is there an ε, as a function of the metrics' resolution and g_best,
-   that is optimal for R3 ("each halving of the gap pays the same") on
-   every gap a solution can reach, while (b) holds for every player,
-   including one who beats the curated best on all other puzzles?
-2. If (b) must hold for that player, is the correct budget note 88's with
-   the other puzzles at their ideal-point pay (§2), and is the least
-   budget then reached at a determined ε, or is the trade-off between R3
-   and the budget a genuine Pareto front with no single answer?
-3. If R3 is better stated on the lattice of attainable gaps than on [0, 1]
-   (halvings that a solution can actually make), what bonus function
-   meets it exactly there, bounded at the ideal point?
-
-**What each answer changes.** An ε rule (1) removes `epsilon` from the
-puzzle's chosen inputs: `interfaces/src/engine/puzzle.ts` computes it
-from the metrics and `curated`. A yes to (2) changes note 88 §4's budget
-calculation (`game/tools/coin_schedule.ts`) to count the overshoot,
-raising F_max and k. A lattice form (3) replaces B_p's formula in
-`game/src/core/puzzles.ts` and note 85 §1. A Pareto front with no single
-point means the bonus needs one more stated rule, which would then be put
-to the project lead as a rule, never as a number.
-
-**Known.** Notes 76 (Prop. 8, hypervolume), 82 (R3), 85 (§1), 88 (§4,
-"the pay beyond the curated best … stays a bounded reward outside the
-balance").
+**Known.** Notes 76 (Prop. 8, hypervolume), 82 (R3), 85 (§1).

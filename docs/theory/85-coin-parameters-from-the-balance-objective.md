@@ -1,5 +1,7 @@
 # 85. Puzzle bonuses as one multiplier, and the coin numbers from the balance objective
 
+**Now:** Superseded by note 161 (2026-12-08 index correction): every number here was computed on the reference player, which is removed. Only §1's form of B_p(g) is still used (`game/src/core/puzzles.ts`). The status below is the note's history.
+
 **Status:** resolution (Claude, 2026-11-26). Reviews 1–4 failed and review 5
 passed (`docs/reviews/theory/85-coin-parameters-review-1.md` to
 `…-review-5.md`); every finding is applied. Adopted in the decisions log (removed 2026-12-08; see git history)

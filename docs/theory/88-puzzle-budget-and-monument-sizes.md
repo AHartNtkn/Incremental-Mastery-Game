@@ -1,5 +1,7 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
+**Now:** Superseded by note 161 (2026-12-08 index correction): computed on the reference player, which is removed. The status below is the note's history.
+
 **Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4e review 14 passed after review 13 failed; §4c's Rule M″ from the project lead's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
 review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
