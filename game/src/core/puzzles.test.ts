@@ -1,51 +1,41 @@
 import { describe, expect, it } from "vitest";
-import { addSolution, chartArea, gap, puzzleBonus, scaled } from "./puzzles";
+import { addSolution, gap, puzzleBonus, scaled, unionVolume } from "./puzzles";
 import { Session } from "../../../interfaces/src/engine/session";
 import { puzzleItem, scoresOf } from "../../../interfaces/src/engine/puzzle";
 import { puzzleUnits } from "../content/monuments";
 import { CATALOG, PUZZLES } from "../content/stub";
 import { buyMonument, canBuyMonument, newCoins, puzzleFactor, puzzleGain, recordSolution, setCoinSchedule, setPuzzles, currentSchedule } from "./coins";
 
-const B = [{ worst: 30, ideal: 24 }, { worst: 4, ideal: 1 }, { worst: 12, ideal: 6 }];
+const B = [{ worst: 30, ideal: 24 }, { worst: 4, ideal: 1 }];
 
-describe("a puzzle pays on the area its solutions cover on its radial chart (design.md A9)", () => {
+describe("a puzzle pays on the hypervolume its solutions dominate (note 76 Prop. 8, note 82 R3)", () => {
   it("scales a score into its metric's unit interval, either direction, clipped at the reference point", () => {
     expect(scaled(27, 30, 24)).toBe(0.5);
     expect(scaled(40, 30, 24)).toBe(0);
     expect(scaled(8, 0, 10)).toBe(0.8);
   });
-  it("measures the share of the chart the polygons cover together, exactly", () => {
-    expect(chartArea([[1, 1, 1]])).toBe(1);
-    expect(chartArea([[0.5, 0.5, 0.5]])).toBeCloseTo(0.25, 12);
-    // a triangle with one vertex at the centre covers one of the three sectors
-    expect(chartArea([[1, 1, 0]])).toBeCloseTo(1 / 3, 12);
-    // two such triangles: two sectors
-    expect(chartArea([[1, 1, 0], [0, 1, 1]])).toBeCloseTo(2 / 3, 12);
-    // a polygon inside another adds nothing
-    expect(chartArea([[1, 1, 1], [0.5, 0.2, 0.9]])).toBeCloseTo(1, 12);
-    // crossing edges: in each sector the union is bounded by the outer of the two edges
-    const square = chartArea([[1, 0.5, 0.5, 0.5]]), other = chartArea([[0.5, 1, 0.5, 0.5]]), both = chartArea([[1, 0.5, 0.5, 0.5], [0.5, 1, 0.5, 0.5]]);
-    expect(both).toBeGreaterThan(Math.max(square, other));
-    expect(both).toBeLessThan(square + other);
-    expect(() => chartArea([[1, 1]])).toThrow(/three spokes/);
+  it("measures the union of the dominated boxes exactly", () => {
+    expect(unionVolume([[0.5, 0.5]])).toBe(0.25);
+    expect(unionVolume([[1, 0.5], [0.5, 1]])).toBe(0.75);
+    expect(unionVolume([[0.5, 0.5, 0.5], [1, 1, 0.25]])).toBeCloseTo(0.125 + 0.25 - 0.0625, 12);
   });
   it("is 1 with no solution, 0 at the ideal point", () => {
     expect(gap([], B)).toBe(1);
-    expect(gap([[24, 1, 6]], B)).toBeCloseTo(0, 12);
+    expect(gap([[24, 1]], B)).toBe(0);
   });
   it("rises for every non-dominated solution and never falls (monotone and strict)", () => {
     let front: number[][] = [];
     let g = gap(front, B);
-    for (const s of [[28, 1, 8], [24, 3, 6], [26, 2, 9], [29, 4, 12], [25, 1, 8]]) {
+    for (const s of [[28, 1], [24, 3], [26, 2], [29, 4], [25, 1]]) {
       const next = addSolution(front, s, B);
       const g2 = gap(next, B);
-      const dominated = front.some((f) => f[0] <= s[0] && f[1] <= s[1] && f[2] <= s[2]);
+      const dominated = front.some((f) => f[0] <= s[0] && f[1] <= s[1]);
       if (dominated) expect(g2).toBe(g); else expect(g2).toBeLessThan(g);
       front = next; g = g2;
     }
-    // [28, 1, 8] is dominated by [25, 1, 8] and is dropped from what is kept
-    expect(front).toContainEqual([25, 1, 8]);
-    expect(front).not.toContainEqual([28, 1, 8]);
+    // [28, 1] is dominated by [25, 1] and is dropped from what is kept
+    expect(front).toContainEqual([25, 1]);
+    expect(front).not.toContainEqual([28, 1]);
   });
   it("pays nothing at the reference point, the full step at the curated best, and more beyond it (note 85 §1)", () => {
     expect(puzzleBonus(0.2, 1, 0.3, 0.1)).toBeCloseTo(0, 12);
@@ -66,7 +56,7 @@ describe("the puzzle slot runs the puzzle's moves only, in play mode (note 76 Pr
     expect(s.submit().ok).toBe(false);
     expect(s.commit({ kind: "resize.area", args: [4, 9] }).accepted).toBe(true);
     expect(s.submit().ok).toBe(true);
-    expect(scoresOf(p, s.state, s.moves)).toEqual([26, 2, 9]);
+    expect(scoresOf(p, s.state, s.moves)).toEqual([26, 2]);
   });
 });
 
@@ -80,18 +70,18 @@ describe("monuments are bought with coins and open their puzzle (note 88 §4c Ru
     expect(canBuyMonument(c, "m", false)).toBe(false);
     expect(() => buyMonument(c, "m", false)).toThrow(/not open/);
     expect(canBuyMonument(c, "m", true)).toBe(true);
-    expect(() => recordSolution(c, "field", [26, 1, 9])).toThrow(/not bought/);
+    expect(() => recordSolution(c, "field", [26, 1])).toThrow(/not bought/);
     c = buyMonument(c, "m", true);
     expect(c.m).toBe(50);
     expect(() => buyMonument(c, "m", true)).toThrow(/already/);
     expect(puzzleFactor(c)).toBe(1);
-    c = recordSolution(c, "field", [24, 1, 6]);
+    c = recordSolution(c, "field", [24, 1]);
     // the curated best is the ideal point here, so the full step is paid there
     expect(puzzleGain(c, "field")).toBeCloseTo(0.5, 12);
     expect(puzzleFactor(c)).toBeCloseTo(1.5, 12);
     // the 1000 base coins already paid are paid 0.5 more, over the next day (theory/161 §8)
     expect(c.catchUp).toEqual([{ from: 0, size: 500 }]);
-    expect(recordSolution(c, "field", [24, 1, 6]).catchUp).toHaveLength(1);
+    expect(recordSolution(c, "field", [24, 1]).catchUp).toHaveLength(1);
     setCoinSchedule(saved);
     setPuzzles({});
   });

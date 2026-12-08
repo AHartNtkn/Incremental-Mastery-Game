@@ -1,9 +1,6 @@
 # 76. Interactions besides learning, and a second currency that learning gates
 
-**Status:** rule (Claude, 2026-11-26). Prop. 8's hypervolume is replaced by
-design.md A9 "How a puzzle is scored": the bonus grows with the area the
-solutions cover together on the puzzle's radial chart
-(`game/src/core/puzzles.ts` `chartArea`). Governs: any outer-loop mechanism other than lessons and reviews:
+**Status:** rule (Claude, 2026-11-26). Governs: any outer-loop mechanism other than lessons and reviews:
 what it may buy, what funds it, and the knowledge index that gates it.
 
 **The question.** Lessons and reviews are the only ways to touch the

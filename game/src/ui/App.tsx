@@ -53,9 +53,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     setCoinSchedule(pkg.schedule ?? noSchedule());
     setSkillEconomy(skillEconomy(nodes));
     // Each monument's puzzle, with what its bonus reads: its metrics' bounds, the curated gap g_best and ε (puzzles.ts).
-    // A puzzle with fewer than three scores has no chart area to pay on (design.md A9 "How a puzzle is scored"), so it
-    // pays nothing until it is remade.
-    setPuzzles(Object.fromEntries(town.monuments.filter((m) => puzzles[m.puzzle].metrics.length >= 3).map((m) => {
+    setPuzzles(Object.fromEntries(town.monuments.map((m) => {
       const p = puzzles[m.puzzle], bounds = p.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal }));
       return [p.id, { monument: m.id, bounds, gBest: gap(p.curated, bounds), epsilon: p.epsilon }];
     })));
