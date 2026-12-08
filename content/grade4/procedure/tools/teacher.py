@@ -971,12 +971,12 @@ def factor_pairs(t, n, first_only=False):
     opts = (["try it", "stop"], "the number to try is below the last partner found and at most 9")
     while True:
         K = t.step("cnt.next", [K], f"the next number to try: {K.value + 1}")
-        if K.value >= mate.value or K.value >= 10:
+        if K.value >= mate.value or (K.value >= 10 and K.value * K.value > n.value):
             why = f"{K.value} has reached the partner {mate.value}: every pair from here on is found" if K.value >= mate.value \
-                else "the times tables up to 9 are done: any other pair was found as a partner"
-            t.step("fac.decide_stop", [K, mate], why, opts)
+                else f"the times tables up to 9 are done, and {K.value} × {K.value} is more than {n.value:,}: any other pair was found as a partner"
+            t.step("fac.decide_stop", [K, mate, n], why, opts)
             break
-        t.step("fac.decide_stop", [K, mate], f"{K.value} is below the partner {mate.value} and at most 9: try it", opts)
+        t.step("fac.decide_stop", [K, mate, n], f"{K.value} is below the partner {mate.value}" + (" and at most 9" if K.value < 10 else f", and {K.value} × {K.value} is at most {n.value}") + ": try it", opts)
         t.last_quotient = None
         d = divides(t, n, K)
         tests.append(d)

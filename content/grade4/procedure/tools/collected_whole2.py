@@ -230,11 +230,15 @@ def _answer_check(t):
 # ---------------------------------------------------------------- a blank digit
 @form("missing_digit_compare", "missing_digit_compare")
 def _missing_digit_compare(t):
+    return ans(t, [blank_compare(t, t.g("a"), t.g("b"))])
+
+
+def blank_compare(t, a, b):
     """Place by place from the highest: equal digits (or the blank against itself) go on to the next place; two
     different digits settle every digit still open; the blank against a digit c settles the digits above and below c,
     and leaves c open, the blank then being c in the places after."""
-    A = t.step("pv.split_blank", [t.g("a")], f"{t.givens['a']} in the place-value chart")
-    B = t.step("pv.split_blank", [t.g("b")], f"{t.givens['b']} in the place-value chart")
+    A = t.step("pv.split_blank", [a], f"{a.value} in the place-value chart")
+    B = t.step("pv.split_blank", [b], f"{b.value} in the place-value chart")
     if len(A.value) != len(B.value):
         raise ValueError("different numbers of places")
     ds = t.step("cmp.blank_values", [A, B], "the digits the blank can be")
@@ -261,7 +265,7 @@ def _missing_digit_compare(t):
             rel = t.step("cmp.digits", [x, y], f"compare the {PLACE[k]}: {x.value} and {y.value}")
         if rel.value != "=":
             t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} differ, so that settles it", opts)
-            return ans(t, [t.step("cmp.cases_join", [ds, *[c for c, _ in cases], rel], "every digit with how the numbers compare")])
+            return t.step("cmp.cases_join", [ds, *[c for c, _ in cases], rel], "every digit with how the numbers compare")
         if k:
             t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} are equal: go to the next place", opts)
-    return ans(t, [t.step("cmp.cases_join", [ds, *[c for c, _ in cases]], "every digit with how the numbers compare")])
+    return t.step("cmp.cases_join", [ds, *[c for c, _ in cases]], "every digit with how the numbers compare")

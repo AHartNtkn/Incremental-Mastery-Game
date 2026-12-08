@@ -666,6 +666,51 @@ def _from_eq(s):
     return [int(x.replace(",", "")) for x in m.groups()] if m else None
 
 
+def _ruler(x, m):
+    k = round(_amount_val(x) / _amount_val(m))
+    v = k * _amount_val(m)
+    w, f = int(v), v - int(v)
+    return int(v) if f == 0 else [f.numerator, f.denominator] if w == 0 else [w, f.numerator, f.denominator]
+
+
+def _cut(f):
+    """The pieces a polygon is cut into by one segment joining two of its corners."""
+    poly, segs = f.get("polygon"), f.get("segments", [])
+    if not poly or len(segs) != 1:
+        return None
+    a, b = [list(p) for p in segs[0]]
+    if a not in poly or b not in poly:
+        return None
+    i, j = sorted((poly.index(a), poly.index(b)))
+    return [{"polygon": poly[i:j + 1]}, {"polygon": poly[j:] + poly[:i + 1]}]
+
+
+def _has_part(f, part):
+    segs = {frozenset(s) for s in f["segments"]}
+    if part[0] == "segment":
+        return frozenset(part[1:]) in segs
+    a, v, b = part[1:]
+    return frozenset((a, v)) in segs and frozenset((v, b)) in segs
+
+
+def _with_signs(v):
+    xs, signs = v[:-1], v[-1]
+    tree = xs[0]
+    for s, x in zip(signs, xs[1:]):
+        tree = [s, tree, x]
+    return tree
+
+
+_DEC_PLACE = ["hundredths", "tenths", "ones", "tens", "hundreds", "thousands"]
+
+
+def _scale_read(labels, each, level):
+    below = max((m for m, _ in labels if m <= level), default=None)
+    if below is None:
+        return level * each
+    return dict(labels)[below] + (level - below) * each
+
+
 def _dec_pad(s, k):
     w, _, f = str(s).partition(".")
     return w + ("." + f.ljust(k, "0") if k else "")
@@ -1423,6 +1468,31 @@ PRODUCTIONS = {
     # some of the things listed, chosen to try (inputs: the things): any of them may be chosen; a check that follows keeps them or not
     "sel.choose": dict(role="recognize", arity=None, check=lambda v, r: isinstance(r, list) and len(r) >= 1 and all(r.count(x) <= v.count(x) for x in r),
                        in_bounds=lambda v: len(v) >= 2),
+    # a length read off a ruler: the mark nearest the object's end (inputs: the object's length as drawn, the marks' spacing)
+    "ruler.read": dict(role="recognize", arity=2, run=lambda v: _ruler(v[0], v[1]), in_bounds=lambda v: _amount_val(v[0]) is not None and _amount_val(v[1]) is not None and _amount_val(v[1]) > 0),
+    # the pieces a drawn shape is cut into by its segments (input: the shape with its cutting segments)
+    "geo.cut": dict(role="recognize", arity=1, run=lambda v: _cut(v[0]), in_bounds=lambda v: isinstance(v[0], dict) and _cut(v[0]) is not None),
+    # whether a figure is made of a named segment or angle (inputs: the figure, the part): a segment drawn in it, or an
+    # angle at a point where two of its segments meet
+    "geo.has_part": dict(role="recognize", arity=2, run=lambda v: _has_part(v[0], v[1]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], list) and v[1][0] in ("segment", "angle")),
+    # a + or − put between each two numbers in turn, chosen to try (inputs: the numbers): any signs may be chosen; a check follows
+    "sel.signs": dict(role="recognize", arity=None, check=lambda v, r: isinstance(r, list) and len(r) == len(v) - 1 and all(x in ("+", "−") for x in r),
+                      in_bounds=lambda v: len(v) >= 2),
+    # numbers joined by signs, as an expression (inputs: the numbers, then the signs)
+    "eq.with_signs": dict(role="execute", arity=None, run=lambda v: _with_signs(v), in_bounds=lambda v: len(v) >= 3 and isinstance(v[-1], list) and len(v[-1]) == len(v) - 2),
+    # the amount a level on a scale shows (inputs: the labels as [mark, value] pairs, the amount each mark adds, the level
+    # as a count of marks from zero): the label at or below it and the marks past that label
+    "scale.read": dict(role="recognize", arity=3, run=lambda v: _scale_read(*v), in_bounds=lambda v: isinstance(v[0], list) and _int(v[2])),
+    # the hour an hour hand shows: the number it has passed (input: where it points, in hours round the dial)
+    "clock.hour_hand": dict(role="recognize", arity=1, run=lambda v: int(v[0]) or 12, in_bounds=lambda v: isinstance(v[0], (int, float)) and 0 <= v[0] < 13),
+    # a rule written from its operation and amount (inputs: whether each term is the one before divided by k, and k)
+    "pat.rule_div": dict(role="execute", arity=2, run=lambda v: f"÷ {v[1]}", in_bounds=lambda v: v[0] is True and _int(v[1])),
+    # the name of a place in a count of hundredths, counted from the hundredths as 0 (inputs: the place, 100)
+    "pv.place_name": dict(role="recognize", arity=2, run=lambda v: _DEC_PLACE[v[0]], in_bounds=lambda v: _int(v[0]) and v[1] == 100 and 0 <= v[0] < len(_DEC_PLACE)),
+    # a digit the blank can be that makes a comparison true (inputs: every digit with how the numbers compare, the sign wanted)
+    "cmp.pick_case": dict(role="recognize", arity=2, check=lambda v, r: [r, v[1]] in v[0], accepted_runs=lambda v: [[d, d] for d, r in v[0] if r == v[1]], in_bounds=lambda v: isinstance(v[0], list) and v[1] in ("<", ">", "=")),
+    # one operation of a rule written from its sign and amount (inputs: "+", "−", "×" or "÷", the amount)
+    "pat.rule_write": dict(role="execute", arity=2, run=lambda v: f"{v[0]} {v[1]}", in_bounds=lambda v: v[0] in ("+", "−", "×", "÷") and _int(v[1])),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
@@ -1594,8 +1664,8 @@ PRODUCTIONS = {
     "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
     # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
     # partner, or when the times tables are done (10; numbers below 100, LOG item 29)
-    "fac.decide_try": _decision(lambda v: "try it" if v[0] < v[1] and v[0] < 10 else "stop", "try it", 2, lambda v: _int(*v) and 2 <= v[0] and v[1] <= 99),
-    "fac.decide_stop": _decision(lambda v: "try it" if v[0] < v[1] and v[0] < 10 else "stop", "stop", 2, lambda v: _int(*v) and 2 <= v[0] and v[1] <= 99),
+    "fac.decide_try": _decision(lambda v: "try it" if v[0] < v[1] and (v[0] < 10 or v[0] * v[0] <= v[2]) else "stop", "try it", 3, lambda v: _int(*v) and 2 <= v[0] and v[1] <= v[2] <= 100),
+    "fac.decide_stop": _decision(lambda v: "try it" if v[0] < v[1] and (v[0] < 10 or v[0] * v[0] <= v[2]) else "stop", "stop", 3, lambda v: _int(*v) and 2 <= v[0] and v[1] <= v[2] <= 100),
 
     # ---- equations
     # an equation written from a relation, one key per form (review 9 M-5; §7.15 item 13):
@@ -2005,8 +2075,8 @@ PORTS = {
     'eq.write_total': [["number", "number", "word"]],
     'fac.decide_go_on': [["truth"]],
     'fac.decide_pair': [["truth"]],
-    'fac.decide_stop': [["number", "number"]],
-    'fac.decide_try': [["number", "number"]],
+    'fac.decide_stop': [["number", "number", "number"]],
+    'fac.decide_try': [["number", "number", "number"]],
     'fac.is_prime': [["number*"]],
     'fac.one': [["number"]],
     'fac.pick_side': [["number"]],

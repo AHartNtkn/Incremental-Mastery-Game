@@ -1124,3 +1124,237 @@ def _from_eq_ck(s):
     import re as _r
     m = _r.fullmatch(r"\s*([\d,]+)\s*=\s*([\d,]+)\s*×\s*([\d,]+)\s*", s)
     return [int(x.replace(",", "")) for x in m.groups()]
+
+
+def _timeline_ok(g, r):
+    names = sorted(set(g["known"]) | {c[0] for c in g["clues"] if c[0] != "|"})
+    if not isinstance(r, list) or len(r) != len(names):
+        return False
+    y = dict(zip(names, r))
+    if any(y[k] != v for k, v in g["known"].items()):
+        return False
+    latest = max(r)
+    for c in g["clues"]:
+        if c[0] == "|":
+            if abs(y[c[1]] - y[c[3]]) != c[-1]:
+                return False
+            continue
+        base = latest if c[2] == "latest" else y[c[2]] if c[2] in y else c[2]
+        if y[c[0]] != (base - c[4] if c[3] == "−" else base + c[4]):
+            return False
+    return True
+
+
+def _sel_between(g, r):
+    import itertools
+    vals = [_q_m(x) for x in g["xs"]]
+    lo, hi = _q_m(g["lo"]), _q_m(g["hi"])
+    got = [x if isinstance(x, list) and x and isinstance(x[0], list) else [x] for x in _lst(r)] if r != "none" else []
+    def sets(incl, single):
+        out = []
+        for k in range(1 if single else 2, len(vals) + 1):
+            for c in itertools.combinations(range(len(vals)), k):
+                s = sum(vals[i] for i in c)
+                if (lo <= s <= hi) if incl else (lo < s < hi):
+                    out.append([g["xs"][i] for i in c])
+        return out
+    return any(got == sets(i, s) for i in (True, False) for s in (True, False))
+
+
+def _q_m(q):
+    return _qv(q) if isinstance(q, list) and q[:1] == ["qty"] else _amt(q)
+
+
+def _cut_ok(g, r):
+    pieces = _cut_ck(g["shape"])
+    return isinstance(r, list) and len(r) == len(pieces) and all(_kind_of_shape(p, k) for p, k in zip(pieces, r))
+
+
+def _cut_ck(f):
+    poly, (a, b) = f["polygon"], f["segments"][0]
+    i, j = sorted((poly.index(list(a)), poly.index(list(b))))
+    return [poly[i:j + 1], poly[j:] + poly[:i + 1]]
+
+
+def _signs_ok(g, r):
+    if not isinstance(r, list) or len(r) != len(g["xs"]) - 1 or not all(s in ("+", "−") for s in r):
+        return False
+    tot = _amt(g["xs"][0])
+    for s, x in zip(r, g["xs"][1:]):
+        tot = tot + _amt(x) if s == "+" else tot - _amt(x)
+    return tot == _amt(g["target"])
+
+
+def _most_factors(n):
+    m = max(_nfac(k) for k in range(1, n + 1))
+    return [k for k in range(1, n + 1) if _nfac(k) == m]
+
+
+def _has_part_ck(f, part):
+    segs = {frozenset(s) for s in f["segments"]}
+    if part[0] == "segment":
+        return frozenset(part[1:]) in segs
+    a, v, b = part[1:]
+    return frozenset((a, v)) in segs and frozenset((v, b)) in segs
+
+
+CHECKERS.update({
+    "equations_for_steps_among": lambda g, p, r: _kept(r, [s for s in g["sets"] if all(_eq_true(e, g["situation"]["unknown"], _amt(g["situation"]["groups"] * g["situation"]["size"]) / g["situation"]["shared_among"]) for e in s)]),
+    "gain_loss_missing": lambda g, p, r: g["start"] + g["gain"] - r == g["end"],
+    "timeline_from_clues": lambda g, p, r: _timeline_ok(g, r),
+    "common_multiple": lambda g, p, r: r == next(m for m in range(1, g["a"] * g["b"] + 1) if m % g["a"] == 0 and m % g["b"] == 0),
+    "collections_total_vs": lambda g, p, r: r == (sum(c * _amt(s) for c, s in g["xs"]) > _amt(g["limit"])),
+    "part_plus_less": lambda g, p, r: r == 2 * g["a"] - g["d"],
+    "subset_sum_between": lambda g, p, r: _sel_between(g, r),
+    "containers_needed": lambda g, p, r: r == -(-g["a"] * g["b"] // g["k"]),
+    "measure_with_ruler": lambda g, p, r: _num_val(r) == round(_amt(g["length"]) / _amt(g["marks"])) * _amt(g["marks"]),
+    "pattern_next_from_terms": lambda g, p, r: r == 2 * g["terms"][-1] - g["terms"][-2],
+    "packages_for_rounded": lambda g, p, r: r == -(-g["need"] // (g["size"] - g["u"] // 2)),
+    "shape_cut_kind": lambda g, p, r: _cut_ok(g, r),
+    "count_affordable": lambda g, p, r: r == g["money"] // g["price"],
+    "full_groups_of_total": lambda g, p, r: r == int(_val(g["total"]) if "total" in g else sum(g["xs"])) // g["size"],
+    "odd_factor_count_upto": lambda g, p, r: _lst(r) == [n for n in range(1, g["n"] + 1) if _nfac(n) % 2],
+    "numbers_meeting_among": lambda g, p, r: _kept(r, [x for x in g["xs"] if ("multiple_of" not in g or x % g["multiple_of"] == 0) and ("factor" not in g or x % g["factor"] == 0)
+                                                        and ("not_factor_of" not in g or g["not_factor_of"] % x)]),
+    "times_as_many_chain": lambda g, p, r: r == g["a"] * g["k1"] * g["k2"],
+    "needs_regroup": lambda g, p, r: r == any(int(a) < int(b) for a, b in zip(str(g["a"])[::-1], str(g["b"])[::-1])),
+    "signs_to_make": lambda g, p, r: _signs_ok(g, r),
+    "off_by": lambda g, p, r: isinstance(r, list) and len(r) == 2 and [_amt(r[0]), _amt(r[1])] == [_amt(g["x"]) - _amt(g["d"]), _amt(g["x"]) + _amt(g["d"])],
+    "figure_parts_among": lambda g, p, r: _kept(r, [c for c in g["candidates"] if _has_part_ck(g["figure"], c)]),
+    "budget_left": lambda g, p, r: r == [g["budget"] >= g["count"] * g["price"], abs(g["budget"] - g["count"] * g["price"])],
+    "most_factors_upto": lambda g, p, r: _lst(r) == _most_factors(g["n"]),
+    "comparison_totals_more": lambda g, p, r: r == sum((k - 1) * a for a, k in zip(g["amounts"], g["times"])),
+})
+
+
+def _clock_ck(t, d, back):
+    h, m = map(int, t.split(":"))
+    mins = sum(n * (60 if u == "h" else 1) for n, u in d)
+    tot = (h % 12) * 60 + m + (-mins if back else mins)
+    tot %= 12 * 60
+    H, M = divmod(tot, 60)
+    return f"{H or 12}:{M:02d}"
+
+
+def _time_ok(g, r, back):
+    want = _clock_ck(g["t"], g["d"], back)
+    return r == ([want, g["period"]] if g["period"] else want)
+
+
+def _apply(x, op):
+    s, k = op.split()
+    k = int(k)
+    return {"+": x + k, "−": x - k, "×": x * k, "÷": x / k}[s]
+
+
+def _rule_ok(g, r):
+    if not isinstance(r, list) or len(r) != 2 or not all(isinstance(o, str) and _re_ok(o) for o in r):
+        return False
+    xs = [g["terms"][0]]
+    for i in range(g["condition"]["term"] - 1):
+        xs.append(_apply(xs[-1], r[i % 2]))
+    return xs[:len(g["terms"])] == g["terms"] and xs[g["condition"]["term"] - 1] < xs[g["condition"]["less_than_term"] - 1]
+
+
+def _re_ok(o):
+    import re as _r
+    return _r.fullmatch(r"[+−×÷] \d+", o) is not None
+
+
+def _rule_terms(g):
+    x, out = g["terms"][-1], []
+    i = (len(g["terms"]) - 1) % len(g["rule"])
+    for _ in range(g["k"]):
+        x = _apply(x, g["rule"][i])
+        out.append(x)
+        i = (i + 1) % len(g["rule"])
+    return out
+
+
+def _fill_ok(g, r):
+    if not isinstance(r, list) or len(r) != len(g["statements"]):
+        return False
+    for d, (a, s, b) in zip(r, g["statements"]):
+        if not isinstance(d, int) or not 0 <= d <= 9:
+            return False
+        if (a.replace(",", "")[0] == "_" or b.replace(",", "")[0] == "_") and d == 0:
+            return False
+        if _rel(_blank_val(a, d), _blank_val(b, d)) != s:
+            return False
+    return True
+
+
+def _pair_cond(g, r):
+    if not isinstance(r, list) or len(r) != 2 or not all(x in g["xs"] for x in r) or r[0] is r[1] and g["xs"].count(r[0]) < 2:
+        return False
+    kind, sign, v = g["condition"]
+    a, b = _amt(r[0]), _amt(r[1])
+    val = a + b if kind == "sum" else abs(a - b)
+    return _rel(val, _amt(v)) == sign
+
+
+def _meet(g):
+    n = g["after"] + 1
+    while g["a"][(n - 1) % len(g["a"])] != g["b"][(n - 1) % len(g["b"])]:
+        n += 1
+    return n
+
+
+def _nearest(g):
+    x = _val(g["x"]) if isinstance(g["x"], list) else _dv(g["x"])
+    return min(g["xs"], key=lambda y: abs(_dv(y) - x) if isinstance(y, str) else abs(y - x))
+
+
+def _sums_ck(g, r):
+    a, b = sum(_amt(x) for x in g["xs"]), sum(_amt(x) for x in g["ys"])
+    return isinstance(r, list) and len(r) == 2 and r[0] == ("xs" if a < b else "ys") and _amt(r[1]) == abs(a - b)
+
+
+CHECKERS.update({
+    "time_before": lambda g, p, r: _time_ok(g, r, True),
+    "time_after": lambda g, p, r: _time_ok(g, r, False),
+    "clock_read": lambda g, p, r: r == [f"{int(g['clock']['hour_hand_at']) or 12}:{int(g['clock']['minute_hand_at'] * 5):02d}", g["period"]],
+    "scale_read": lambda g, p, r: r == g["level"] * g["marks_every"],
+    "sums_compare": lambda g, p, r: _sums_ck(g, r),
+    "take_away_model": lambda g, p, r: isinstance(r, dict) and r.get("wholes", 1) == 1 and _amt([r["shaded"], r["parts"]]) == g["whole"] - sum(_amt(x) for x in g["parts"]),
+    "left_after_groups": lambda g, p, r: _num_val(r) == g["start"] - g["k"] * _amt(g["x"]),
+    "groups_of_groups_total": lambda g, p, r: _num_val(r) == g["a"] * g["b"] * _amt(g["x"]),
+    "measure_difference": lambda g, p, r: r == (_qv(g["a"]) - _qv(g["b"])) / min(_SIZE[g["a"][2]], _SIZE[g["b"][2]]),
+    "measure_between": lambda g, p, r: isinstance(r, int) and min(_qv(g["a"]), _qv(g["b"])) < r * _SIZE[g["unit"]] < max(_qv(g["a"]), _qv(g["b"])),
+    "nearest_among": lambda g, p, r: r == _nearest(g),
+    "count_multiples_upto": lambda g, p, r: r == g["n"] // g["k"],
+    "digit_place_among": lambda g, p, r: r in g["ns"] and len(str(r)) > PLACE_IX(g["place"]) and str(r)[::-1][PLACE_IX(g["place"])] == str(g["g"]),
+    "primes_among": lambda g, p, r: _kept(r, [x for x in g["xs"] if _nfac(x) == 2]),
+    "non_multiple_of": lambda g, p, r: isinstance(r, int) and r > 0 and r % g["k"] != 0,
+    "whole_between": lambda g, p, r: isinstance(r, int) and g["a"] < r < g["b"],
+    "more_by": lambda g, p, r: r == g["n"] + g["d"],
+    "from_unit_counts": lambda g, p, r: r == sum(u * c for u, c in g["counts"]),
+    "kth_multiple_base": lambda g, p, r: r * g["k"] == g["v"],
+    "kth_multiple": lambda g, p, r: r == g["k"] * g["b"],
+    "multiple_index": lambda g, p, r: r * g["b"] == g["v"],
+    "missing_divisor": lambda g, p, r: isinstance(r, int) and r * g["q"] == g["a"],
+    "times_as_many_more_than": lambda g, p, r: r == (g["k"] - 1) * g["a"],
+    "block_values": lambda g, p, r: r == [g["cube"] * 10, g["cube"] * 100, g["cube"] * 1000],
+    "sum_then_times": lambda g, p, r: r == g["k"] * (g["a"] + g["b"]),
+    "weighted_total": lambda g, p, r: r == sum(v * c for v, c in g["table"]),
+    "equal_parts_with_rest": lambda g, p, r: r * g["k"] + g["rest"] == g["total"],
+    "comparison_to_equation": lambda g, p, r: r in (f"{g['k']} × {g['b']} = {g['a']}", f"{g['b']} × {g['k']} = {g['a']}", f"{g['a']} = {g['k']} × {g['b']}", f"{g['a']} = {g['b']} × {g['k']}"),
+    "clued_number_compare": lambda g, p, r: r == _rel(g["lo"], g["m"]) == _rel(g["hi"], g["m"]),
+    "lists_of_multiples": lambda g, p, r: _kept(r, [L for L in g["lists"] if all(x % g["k"] == 0 for x in L)]),
+    "first_differing_place": lambda g, p, r: r == ["hundredths", "tenths", "ones", "tens", "hundreds", "thousands"][
+        next(k for k in range(6) if round(_dv(g["a"]) * 100) // 10 ** k % 10 != round(_dv(g["b"]) * 100) // 10 ** k % 10 and
+             all(round(_dv(g["a"]) * 100) // 10 ** j % 10 == round(_dv(g["b"]) * 100) // 10 ** j % 10 for j in range(k + 1, 6)))],
+    "missing_digits_fill": lambda g, p, r: _fill_ok(g, r),
+    "equations_for_groups_among": lambda g, p, r: _kept(r, [e for e in g["equations"] if _eq_true(e, "n", _amt(g["k"] * g["x"]))]),
+    "comparison_sets_true": lambda g, p, r: _kept(r, [st for st in g["sets"] if all(_rel(_dv(a), _dv(b)) == s for a, s, b in st)]),
+    "pair_meeting": lambda g, p, r: _pair_cond(g, r),
+    "rule_pattern_terms": lambda g, p, r: _lst(r) == _rule_terms(g),
+    "rule_pattern_term": lambda g, p, r: r == (lambda x: [x := _apply(x, g["rule"]) for _ in range(g["n"] - 1)][-1])(g["start"]),
+    "pattern_rule_from_terms": lambda g, p, r: isinstance(r, str) and _re_ok(r) and all(_apply(a, r) == b for a, b in zip(g["terms"], g["terms"][1:])),
+    "rule_meeting_condition": lambda g, p, r: _rule_ok(g, r),
+    "repeat_pattern_meet": lambda g, p, r: r == _meet(g),
+})
+
+
+def PLACE_IX(name):
+    return ["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands"].index(name)

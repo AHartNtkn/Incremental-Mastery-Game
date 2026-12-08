@@ -71,8 +71,8 @@ SAY = {
     "dist.decide_from_candidate": lambda v, r: "the candidate is above the number: take the number from the candidate",
     "div.decide_divide": lambda v, r: f"{v[0]} is at least {v[1]}: make groups of {v[1]}",
     "div.decide_zero": lambda v, r: f"{v[0]} is less than {v[1]}: no group of {v[1]}, write 0",
-    "fac.decide_try": lambda v, r: f"{v[0]} is below the last partner, {v[1]}, and at most 9: try it",
-    "fac.decide_stop": lambda v, r: f"{v[0]} has reached the last partner, {v[1]}, or the tables are done: stop",
+    "fac.decide_try": lambda v, r: f"{v[0]} is below the last partner, {v[1]}, and at most 9 (or its square is at most {v[2]}): try it",
+    "fac.decide_stop": lambda v, r: f"{v[0]} has reached the last partner, {v[1]}, or the tables are done and its square is more than {v[2]}: stop",
     "fac.pick_side": lambda v, r: f"try {r} as a side of a rectangle with area {v[0]}",
     "frac.decide_scale_both": lambda v, r: f"neither {v[0]} nor {v[1]} is a multiple of the other: use {v[0]} × {v[1]}",
     "frac.meth_numerators": lambda v, r: (f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts" if v[0] == v[2] else
