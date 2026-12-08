@@ -87,12 +87,12 @@ miss what §§2-4 found. Proposed for P, "Philosophy: how skills are found":
 > learner can already do, and it is named for the task, not for the step it adds.
 
 > **A new skill is a new way to go wrong.** A task becomes a new skill where it gets harder in a way the
-> learner hasn't met before: a new action, a new case of one, or a new way of fitting actions together.
+> learner hasn't met before: a new step, a new case of a step, or a new way of fitting steps together.
 > The same task done more times or on bigger values, with nothing new to get wrong, is practice.
 
-> **One action is one step, however it is written.** A written method may spread one action over several
-> lines, such as deciding to do something and then doing it. Those lines are one step. Steps are split
-> only where a learner could do one part without the other.
+> **One step, however it is written.** A written method may spread one step over several lines, such as
+> deciding to do something and then doing it. Those lines are one step. Lines are separate steps only
+> where a learner could do one without the other.
 
 > **A skill isn't one problem's quirk.** A step that only one collected problem needs, because of something
 > unusual about that problem, is not a skill of the subject unless the subject's material teaches it in its
