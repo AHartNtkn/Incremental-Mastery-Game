@@ -314,7 +314,16 @@ def build(fams, items, P, subject="?"):
             exc = sorted(set().union(*[reg[k]["where"] for k in ks if X not in uforms(k)]) - set(inc))
             candidates.append({"case": key, "skill_families": ffam.get(M[0], []), "extra_step_families": ffam.get(X, []),
                                "problems_with_the_step": inc, "problems_without_it": exc})
-    build.candidates = candidates
+    # one case per key: a form's case is the same whichever method solves it, so its verdict covers every method
+    merged = {}
+    for c in candidates:
+        m = merged.setdefault(c["case"], {**c, "problems_with_the_step": set(), "problems_without_it": set()})
+        m["problems_with_the_step"] |= set(c["problems_with_the_step"])
+        m["problems_without_it"] |= set(c["problems_without_it"])
+    for m in merged.values():
+        m["problems_without_it"] = sorted(m["problems_without_it"] - m["problems_with_the_step"])
+        m["problems_with_the_step"] = sorted(m["problems_with_the_step"])
+    build.candidates = list(merged.values())
     # choosing between methods (P "The graph"): a problem solved by more than one method, and another problem of
     # the same form solved by just one of them
     choice2 = {}
