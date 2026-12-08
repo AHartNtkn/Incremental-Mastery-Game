@@ -153,8 +153,8 @@ const built = buildItems();
 export const STUB_LABEL = "stub (placeholder content)";
 /** The stub's catalog, exported as every subject's item module exports it (game/tools/subjects.ts reads it). */
 export const CATALOG = built.catalog;
-/** The fixture's one puzzle: a field of 36 squares, fenced with as little fence and as few moves as can be. Two
- *  metrics, so the hypervolume's trade-offs are exercised; a test fixture, not a chosen puzzle. */
+/** The fixture's one puzzle: a field of 36 squares, fenced with as little fence and as few moves as can be. Three
+ *  metrics, so the chart has an area and its trade-offs are exercised; a test fixture, not a chosen puzzle. */
 const FIELD = 36, GRID = 12;
 export const PUZZLES: Record<string, Puzzle<S>> = {
   field: {
@@ -164,8 +164,9 @@ export const PUZZLES: Record<string, Puzzle<S>> = {
     metrics: [
       { id: "fence", name: "fence", worst: 2 * (FIELD / 3 + 3), ideal: 4 * Math.sqrt(FIELD), of: (s) => 2 * ((s as RectState).w + (s as RectState).h) },
       { id: "moves", name: "moves", worst: 4, ideal: 1, of: (_s, moves) => moves.length },
+      { id: "side", name: "longest side", worst: GRID, ideal: Math.sqrt(FIELD), of: (s) => Math.max((s as RectState).w, (s as RectState).h) },
     ],
-    curated: [[24, 1]],
+    curated: [[24, 1, 6]],
     epsilon: 0.1,
   },
 };
