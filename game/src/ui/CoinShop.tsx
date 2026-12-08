@@ -49,7 +49,7 @@ export function LevelButton({ g, n, item, onBuy }: { g: GameState; n: Node; item
 /** The coin line of the counter: coins held, and what is arriving now. */
 export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
   if (!nodes.some((n) => g.sites[n.id] === "built")) return null;
-  const y = income(g.coins, g.mem, nodes, (id) => g.sites[id] === "built", nowLattice(g));
+  const y = income(g.coins, g.mem, nowLattice(g));
   return (
     <div className="coinhud">
       <div className="coinrow">

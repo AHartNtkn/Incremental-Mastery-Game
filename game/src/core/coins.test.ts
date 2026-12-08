@@ -31,9 +31,9 @@ describe("a lesson's payment", () => {
     const mem = kept([a.unit], 10, 0);
     let c = startPayment(newCoins(0), mem, nodes, built, 0);
     expect(PAYMENT_DAYS).toBe(1);
-    c = accrue(c, mem, nodes, built, 0.25);
+    c = accrue(c, mem, 0.25);
     expect(c.m).toBeCloseTo(COIN_BASE_PRODUCTION / 4, 9);
-    c = accrue(c, mem, nodes, built, 5);
+    c = accrue(c, mem, 5);
     expect(c.m).toBeCloseTo(COIN_BASE_PRODUCTION, 9);
     expect(c.pay).toEqual([]);
   });
@@ -48,8 +48,8 @@ describe("a lesson's payment", () => {
         learned.add(n.id);
         const built = (id: string) => learned.has(id);
         const mem = kept(nodes.filter((x) => learned.has(x.id)).map((x) => x.unit), 50, t);
-        c = startPayment(accrue(c, mem, nodes, built, t), mem, nodes, built, t);
-        c = accrue(c, mem, nodes, built, t + PAYMENT_DAYS);
+        c = startPayment(accrue(c, mem, t), mem, nodes, built, t);
+        c = accrue(c, mem, t + PAYMENT_DAYS);
         after.push(c.m);
       });
       return after;
@@ -114,14 +114,20 @@ describe("prices (A8 'What coins buy', 'Waiting is never the best strategy')", (
 });
 
 describe("after mastery", () => {
-  it("the town keeps producing at the player's own lessons a day, N / T", () => {
-    const built = () => true;
+  it("a slow tail makes a player missing any puzzle wait its wall: β_p · B / tail ≥ (1 + w_t) · M_p / minutes a day", () => {
+    setCoinSchedule({ ...fixture(), bonuses: { p: 0.5, q: 2 }, wall: { minutes: { p: 120, q: 60 }, margin: 0.25 } });
     const mem = kept(nodes.map((n) => n.unit), 30, 40);
-    const c = reachMastery({ ...newCoins(0), t: 40 }, nodes.length, 40);
-    expect(c.after!.perDay).toBeCloseTo(nodes.length / 40, 12);
-    expect(income(c, mem, nodes, built, 41)).toBeCloseTo((nodes.length / 40) * production(c, nodes, built), 9);
-    expect(accrue(c, mem, nodes, built, 45).m).toBeCloseTo(5 * (nodes.length / 40) * production(c, nodes, built), 9);
-    expect(reachMastery(c, nodes.length, 80)).toBe(c);
+    const c = reachMastery({ ...newCoins(0), t: 40, base: 1000 }, 30, 40);
+    const wall = (p: string, beta: number, minutes: number) => (beta * 1000) / c.after!.perDay - (1.25 * minutes) / 30;
+    expect(Math.min(wall("p", 0.5, 120), wall("q", 2, 60))).toBeCloseTo(0, 9);
+    expect(wall("q", 2, 60)).toBeGreaterThan(0);
+    expect(accrue(c, mem, 45).m).toBeCloseTo(5 * c.after!.perDay, 9);
+    expect(reachMastery(c, 1, 80)).toBe(c);
+    setCoinSchedule(fixture());
+  });
+
+  it("has no tail while the course has no puzzles", () => {
+    expect(reachMastery({ ...newCoins(0), base: 1000 }, 30, 40).after!.perDay).toBe(0);
   });
 });
 

@@ -13,6 +13,8 @@ export type CoinSchedule = {
   g: number;
   /** Each puzzle's full-score step B̄_p. */
   bonuses: Record<string, number>;
+  /** The leave-one-out wall (note 148 §6): each puzzle's minutes to a decent score, and the duration margin w_t. */
+  wall?: { minutes: Record<string, number>; margin: number };
   /** Each monument's base price: it costs g^J times this. */
   monuments: Record<string, number>;
   /** Why the course has no schedule. */

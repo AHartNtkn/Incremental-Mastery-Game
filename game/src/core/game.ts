@@ -46,6 +46,8 @@ export type GameState = {
    *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
    *  town's days"). */
   founded: number;
+  /** Minutes spent on lessons and reviews so far: the player's study time (coins.ts tailRate). */
+  studied: number;
   /** Per item, the memory of each stored problem of its family the player has met, by seed (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<number, UnitMem>>;
@@ -94,7 +96,7 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, center: 0 }, tick: 0,
-    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), founded: 0, problems: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), founded: 0, studied: 0, problems: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
@@ -118,7 +120,8 @@ export const learnedCount = (g: GameState) => Object.values(g.sites).filter((s) 
 /** The coins after a practice: once every skill is built and mastered, the town keeps producing at N / T. */
 function coinsAfterPractice(g: GameState, nodes: Node[]): Coins {
   const all = nodes.every((n) => g.sites[n.id] === "built" && g.mem[n.unit]?.mastered);
-  return all ? reachMastery(g.coins, nodes.length, nowLattice(g)) : g.coins;
+  const days = nowLattice(g) - g.coins.start;
+  return all ? reachMastery(g.coins, days > 0 ? g.studied / days : 0, nowLattice(g)) : g.coins;
 }
 
 /** Gather the town's income at the town center up to now, at the rate in force since the last tick. */
@@ -132,7 +135,7 @@ export const perDayOf = (g: GameState, nodes: Node[]) => dailyRate(rates(nodes, 
 
 /** Bring the state up to the current time: gather the income and, on a new day, plan. */
 export function advance(g: GameState, nodes: Node[], model: Model): GameState {
-  g = { ...settle(g, nodes), coins: accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g)) };
+  g = { ...settle(g, nodes), coins: accrue(g.coins, g.mem, nowLattice(g)) };
   const key = dayKey(nowMs(g));
   if (g.day?.key !== key) g = startDay(g, nodes, model, key);
   return g;
@@ -255,11 +258,11 @@ export function lessonMemory(out: Outcome): { s: number; d: number } {
 export const lessonMasters = (out: Outcome): boolean =>
   out.pass && out.taught === false && !!out.items?.length && out.items[0] !== "hard";
 
-export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[]): { g: GameState; perDay: number } {
+export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[], minutes = 0): { g: GameState; perDay: number } {
   g = settle(g, nodes);
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
-  const was = accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g));
+  const was = accrue(g.coins, g.mem, nowLattice(g));
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
   practise(mem, [out], 0, day, n.unit);
   if (out.pass) mem[n.unit] = { ...lessonMemory(out), last: day.stamp, mastered: lessonMasters(out) };
@@ -267,7 +270,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
   // coin payment at the town's production with it; a failed one builds nothing.
   const sites = { ...g.sites, [n.id]: out.pass ? "built" as const : "laid" as const };
   const coins = out.pass ? startPayment(was, mem, nodes, (id) => sites[id] === "built", nowLattice(g)) : was;
-  const next: GameState = { ...g, mem, coins, sites, lessonsDone: g.lessonsDone + 1 };
+  const next: GameState = { ...g, mem, coins, sites, lessonsDone: g.lessonsDone + 1, studied: g.studied + minutes };
   next.coins = coinsAfterPractice(next, nodes);
   const perDay = perDayOf(next, nodes) - perDayOf(g, nodes);
   const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
@@ -277,15 +280,15 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
 
 /** Finish a review of one or more items (theory/42 Q3). Items are applied in order at their
  *  standard spacing. It pays nothing at once: it changes the rates of the buildings whose units it rated. */
-export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[], nodes: Node[]): { g: GameState; perDay: number } {
+export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[], nodes: Node[], minutes = 0): { g: GameState; perDay: number } {
   g = settle(g, nodes);
   const items = Array.isArray(outs) ? outs : [outs];
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
-  const coins = accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g));
+  const coins = accrue(g.coins, g.mem, nowLattice(g));
   practise(mem, items, 0, day);
   const pass = items.every((o) => o.pass);
-  const next = { ...g, mem, coins, doneReviews: [...g.doneReviews, n.id] };
+  const next = { ...g, mem, coins, doneReviews: [...g.doneReviews, n.id], studied: g.studied + minutes };
   next.coins = coinsAfterPractice(next, nodes);
   const perDay = perDayOf(next, nodes) - perDayOf(g, nodes);
   next.events = [...next.events, { t, kind: "review", node: n.id, ok: pass, perDay, note: `${items.length} item(s)` }];
@@ -325,19 +328,19 @@ export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
 /** Buy a monument (coins.ts), `open` when its puzzle's units are learned (content/monuments.ts monumentOpen):
  *  income is added up to now first. */
 export function buyMonumentNow(g: GameState, nodes: Node[], id: string, open: boolean): GameState {
-  return { ...g, coins: buyMonument(accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g)), id, open) };
+  return { ...g, coins: buyMonument(accrue(g.coins, g.mem, nowLattice(g)), id, open) };
 }
 
 /** Record a solution to an opened puzzle (coins.ts). Income is added up to now first, at the old factor.
  *  Nothing else changes: puzzle play updates no memory, earns no inspiration and is not study time (note 76 Prop. 8
  *  condition 2). */
 export function solvePuzzle(g: GameState, nodes: Node[], puzzle: string, scores: number[]): GameState {
-  return { ...g, coins: recordSolution(accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g)), puzzle, scores) };
+  return { ...g, coins: recordSolution(accrue(g.coins, g.mem, nowLattice(g)), puzzle, scores) };
 }
 
 /** Buy a building's next coin upgrade (coins.ts): income is added up to now first, on today's memory. */
 export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState {
-  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nodes, builtIn(g), nowLattice(g)), item, builtIn(g), learnedCount(g)) };
+  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nowLattice(g)), item, builtIn(g), learnedCount(g)) };
 }
 
 /** Every unit of a node succeeds: the outcome on the forecast path. */

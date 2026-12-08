@@ -114,17 +114,12 @@ built only from recall relative to 0.9 widens the gap again (ε ≈ 1.4), becaus
 been offsetting the burst. An oracle rate K/T_B is exact. Since leave-one-out needs roughly ε < 1/P, no
 estimator here is good enough, and the question of the least ε, with the prices on top of it, is ask 126.
 
-## 6. Stopgap values this note settles
+## 5a. Stopgap values this note settles
 
-The game's code holds two coin values that nothing derives yet (`game/constants.inputs.json`, provisional):
-
-- `COIN_BASE_PRODUCTION` = 240, the coin unit u in x_i = u·k^(ℓ_i − 1)·m_i. Every price scales with it, so it
-  sets only the display scale; the schedule this note derives fixes it with the prices.
-- `CELLS` = 24, the midpoint-rule cells of a built skill's daily node recall (`value.ts` `nodeDayFlat`), which
-  is the knowledge that gates upgrades (note 76 §3). Whether knowledge is measured this way is part of the
-  "some coin upgrades can't be bought until the player has learned or reviewed more" constraint (§1, Income);
-  once that is settled the integral is either computed exactly or its cell count follows from a stated error
-  bound.
+`COIN_BASE_PRODUCTION` = 240 (`game/constants.inputs.json`, provisional) is the coin unit c of §7: one
+building's share of a lesson's payment before upgrades and puzzles. Every price scales with it, so it sets
+only the display scale; the schedule this note derives fixes it with the prices. (The knowledge measure and
+its cell count `CELLS` went with the knowledge gates: upgrades are gated on skills learned, §7.)
 
 ## 6. Ask 126's answer, checked against design.md
 
@@ -166,9 +161,7 @@ For a player who keeps up its reviews m = 1, so its coins after its n-th lesson,
 affordable" its whole purchase sequence, are functions of n alone: the same at every pace. Time inside the
 course is lessons, so prices are calculated on a deterministic sequence of N ticks, with no simulated player.
 
-**After mastery.** The ticks go on at the player's own average rate N/T, observed at its mastery. A player
-missing one puzzle is then short a fixed number of ticks whatever its pace, so its wait is a fixed fraction
-of its own course length: the relative wall of note 148 §2, which "Play time doesn't matter" requires.
+**After mastery.** A slow tail, set by the leave-one-out wall (§9, §11).
 
 **What the tick model fixes.** Given F_max, the bonuses B̄_p, the wall fraction ω and the price shape b(ℓ):
 - g from the course: the last price over the first is the income's growth over the N ticks, about
@@ -238,11 +231,8 @@ its income from p's monument on, q_p = β_p / F_max ≤ 1/P. If p's monument is 
 one "shortly after mastering"), what the full player buys after it is earned at a rate r within Δ, and the
 other player earns it at (1 − q_p)·r, so its extra wait is q_p·Δ / (1 − q_p) < Δ: no wall. With a constant
 rate the wall needs every monument open by tick N(1 − ω·P), against A9. This is ask 126's §3 obstruction in
-lesson time. Its §5 construction resolves it the only way the rate can: income after mastery comes as a
-bounded amount within the completion window, then a much slower tail, whose rate sets the wall. In lesson
-time: mastery starts one more payment, of a size fixed from the course like a lesson's, paid within the
-window, and the tail continues at a rate that makes the wall a share ω of the player's own course. The
-window, the size of the mastery payment and ω are the numbers this needs; ω is note 148's.
+lesson time. Its §5 construction resolves it with a bounded amount after mastery within the completion window, then a
+much slower tail, whose rate sets the wall. §11 removes the need for the window payment by backdating the puzzle factor.
 
 ## 10. F_max from what a player can notice
 

@@ -1,11 +1,14 @@
 // Coins: the second currency (design.md "Two currencies, two jobs", A8, A9; docs/theory/161 §6–§7, on the
 // answer to ask 126).
 //
-// - Income follows lessons (161 §7). Each passed lesson starts a payment the size of the town's production at
-//   that moment, m · F · c · Σ_i A_i, paid evenly over the new skill's first interval (FSRS-6: one day). So a
-//   player who keeps up its reviews has the same coins after its n-th lesson whatever it studies a day.
-// - After every skill is mastered, the town keeps producing at the player's own average lesson rate N / T a day,
-//   T its days from founding to mastery, so a wait measured in lessons is the same share of every player's course.
+// - Income follows lessons (161 §7). Each passed lesson starts a payment of m · c · Σ_i A_i base coins, paid
+//   evenly over the new skill's first interval (FSRS-6: one day). So a player who keeps up its reviews has the
+//   same coins after its n-th lesson whatever it studies a day.
+// - The puzzle factor F applies to every base coin, paid before or after (161 §8): income is F · B, B the base
+//   coins paid so far, and when F rises by ΔF the town is paid ΔF · B more over the next day. So when a puzzle
+//   is played makes no difference to what it brings, and it never pays to put off an available lesson for one.
+// - After every skill is mastered, a slow tail keeps income finite for a player missing a puzzle, at the rate
+//   that makes its wait the leave-one-out wall (161 §11, note 148 §6).
 // - c is the coin unit; A_i = Π_{ℓ ≤ upgrades of i} k_ℓ is building i's upgrade factor (A8 "Upgrades weigh as much
 //   as puzzles": Π k_ℓ over a building's upgrades is F_max); F = 1 + Σ_p B_p over the puzzles of the monuments
 //   bought (A9 "How puzzles pay"); m ∈ [0, 1] is how well the skills are remembered: the mean over learned units
@@ -23,7 +26,7 @@ import { S0, nextInterval, recall, type Memory } from "./memory";
 import { addSolution, gap, puzzleBonus, type MetricBounds } from "./puzzles";
 import type { Node } from "../content/schema";
 
-/** A lesson's payment: `size` coins paid evenly from `from` over PAYMENT_DAYS. */
+/** A payment: `size` paid evenly from `from` over PAYMENT_DAYS (base coins for a lesson, coins for a catch-up). */
 export type Payment = { from: number; size: number };
 
 /** How long a lesson's payment lasts: the new skill's first FSRS-6 interval (ask 126 answer §2.2 needs it at
@@ -44,9 +47,13 @@ export type Coins = {
   looks: Record<string, number[]>;
   /** J: every purchase so far, monuments included. */
   bought: number;
-  /** Lesson payments not yet fully paid. */
+  /** B: base coins paid so far, before the puzzle factor. */
+  base: number;
+  /** Lesson payments not yet fully paid, in base coins. */
   pay: Payment[];
-  /** Once every skill is mastered: from when, and the lessons a day N / T the town then keeps producing at. */
+  /** Puzzle catch-up payments not yet fully paid, in coins. */
+  catchUp: Payment[];
+  /** Once every skill is mastered: from when, and the tail's coins a day (before the memory factor). */
   after?: { from: number; perDay: number };
   /** The monuments bought, by id. */
   monuments: string[];
@@ -54,7 +61,7 @@ export type Coins = {
   fronts: Record<string, number[][]>;
 };
 
-export const newCoins = (t: number): Coins => ({ m: 0, t, start: t, levels: {}, looks: {}, bought: 0, pay: [], monuments: [], fronts: {} });
+export const newCoins = (t: number): Coins => ({ m: 0, t, start: t, levels: {}, looks: {}, bought: 0, base: 0, pay: [], catchUp: [], monuments: [], fronts: {} });
 
 /** What the coins need of a puzzle: its monument, its metrics' worst and ideal values, the gap of its curated
  *  solutions g_best and its ε (interfaces/src/engine/puzzle.ts). */
@@ -108,24 +115,28 @@ export function memoryFactor(mem: Memory, t: number): number {
   return us.reduce((a, u) => a + Math.min(1, recall(u.s, t - u.last) / recall(u.s, nextInterval(u.s))), 0) / us.length;
 }
 
-/** The town's production: what one lesson pays, before the memory factor: F · c · Σ_i A_i over built buildings. */
+/** The town's production: what one lesson pays in base coins, before the memory factor: c · Σ_i A_i. */
 export const production = (c: Coins, nodes: Node[], built: (id: string) => boolean) =>
-  puzzleFactor(c) * COIN_BASE_PRODUCTION * nodes.reduce((a, n) => a + (built(n.id) ? upgradeFactor(c, n.id) : 0), 0);
+  COIN_BASE_PRODUCTION * nodes.reduce((a, n) => a + (built(n.id) ? upgradeFactor(c, n.id) : 0), 0);
 
-/** Coins a day arriving at t (lesson payments under way, and after mastery the town's own rate). */
-export function income(c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number): number {
-  const paying = c.pay.reduce((a, p) => a + (t >= p.from && t < p.from + PAYMENT_DAYS ? p.size / PAYMENT_DAYS : 0), 0);
-  const after = c.after && t >= c.after.from ? c.after.perDay * memoryFactor(mem, t) * production(c, nodes, built) : 0;
-  return paying + after;
+const rateOf = (ps: Payment[], t: number) => ps.reduce((a, p) => a + (t >= p.from && t < p.from + PAYMENT_DAYS ? p.size / PAYMENT_DAYS : 0), 0);
+const paidIn = (ps: Payment[], t0: number, t1: number) =>
+  ps.reduce((a, p) => a + (p.size / PAYMENT_DAYS) * Math.max(0, Math.min(t1, p.from + PAYMENT_DAYS) - Math.max(t0, p.from)), 0);
+
+/** Coins a day arriving at t: lesson payments times F, catch-up payments, and after mastery the tail. */
+export function income(c: Coins, mem: Memory, t: number): number {
+  const after = c.after && t >= c.after.from ? c.after.perDay * memoryFactor(mem, t) : 0;
+  return puzzleFactor(c) * rateOf(c.pay, t) + rateOf(c.catchUp, t) + after;
 }
 
-/** Add the income from c.t to t. The memory factor after mastery is taken at c.t, the start of the span. */
-export function accrue(c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number): Coins {
+/** Add the income from c.t to t. The memory factor of the tail is taken at c.t, the start of the span. */
+export function accrue(c: Coins, mem: Memory, t: number): Coins {
   if (t <= c.t) return c;
-  let made = 0;
-  for (const p of c.pay) made += (p.size / PAYMENT_DAYS) * Math.max(0, Math.min(t, p.from + PAYMENT_DAYS) - Math.max(c.t, p.from));
-  if (c.after) made += c.after.perDay * memoryFactor(mem, c.t) * production(c, nodes, built) * Math.max(0, t - Math.max(c.t, c.after.from));
-  return { ...c, m: c.m + made, t, pay: c.pay.filter((p) => p.from + PAYMENT_DAYS > t) };
+  const base = paidIn(c.pay, c.t, t);
+  let made = puzzleFactor(c) * base + paidIn(c.catchUp, c.t, t);
+  if (c.after) made += c.after.perDay * memoryFactor(mem, c.t) * Math.max(0, t - Math.max(c.t, c.after.from));
+  const live = (p: Payment) => p.from + PAYMENT_DAYS > t;
+  return { ...c, m: c.m + made, base: c.base + base, t, pay: c.pay.filter(live), catchUp: c.catchUp.filter(live) };
 }
 
 /** A passed lesson starts its payment: the town's production with its new building, times the memory factor.
@@ -134,14 +145,24 @@ export function startPayment(c: Coins, mem: Memory, nodes: Node[], built: (id: s
   return { ...c, pay: [...c.pay, { from: t, size: memoryFactor(mem, t) * production(c, nodes, built) }] };
 }
 
-/** What a lesson would pay now, with `built` counting its new building. */
+/** What a lesson would pay now, in coins, with `built` counting its new building. */
 export const lessonPays = (c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number) =>
-  memoryFactor(mem, t) * production(c, nodes, built);
+  puzzleFactor(c) * memoryFactor(mem, t) * production(c, nodes, built);
 
-/** Every skill is mastered at t for the first time: the town keeps producing at N / T lessons a day. */
-export function reachMastery(c: Coins, lessons: number, t: number): Coins {
-  if (c.after || t <= c.start) return c;
-  return { ...c, after: { from: t, perDay: lessons / (t - c.start) } };
+/** The tail's coins a day for a player who studied `minutesPerDay` on average: the least β_p · B / W_p over the
+ *  puzzles, W_p = (1 + w_t) · M_p / minutesPerDay (note 148 §6), so a player missing any one puzzle waits at
+ *  least its wall. 0 while the schedule has no puzzles or their minutes. */
+export function tailRate(c: Coins, minutesPerDay: number): number {
+  const w = schedule.wall;
+  const ps = Object.keys(schedule.bonuses);
+  if (!w || !ps.length || !(minutesPerDay > 0)) return 0;
+  return Math.min(...ps.map((p) => (schedule.bonuses[p] * c.base * minutesPerDay) / ((1 + w.margin) * w.minutes[p])));
+}
+
+/** Every skill is mastered at t for the first time: the tail starts. */
+export function reachMastery(c: Coins, minutesPerDay: number, t: number): Coins {
+  if (c.after) return c;
+  return { ...c, after: { from: t, perDay: tailRate(c, minutesPerDay) } };
 }
 
 /** A monument's base price, or undefined while the schedule prices none. */
@@ -170,12 +191,14 @@ export function buyMonument(c: Coins, id: string, open: boolean): Coins {
 }
 
 /** Record a solution's scores on puzzle p, whose monument must be bought. Income must have been accrued to now
- *  first, since the puzzle factor changes from here. */
+ *  first. If the puzzle factor rises by ΔF, the base coins already paid are paid ΔF more, over the next day. */
 export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
   const terms = puzzles[p];
   if (!terms) throw new Error(`no puzzle ${p}`);
   if (!c.monuments.includes(terms.monument)) throw new Error("its monument is not bought");
-  return { ...c, fronts: { ...c.fronts, [p]: addSolution(c.fronts[p] ?? [], scores, terms.bounds) } };
+  const next = { ...c, fronts: { ...c.fronts, [p]: addSolution(c.fronts[p] ?? [], scores, terms.bounds) } };
+  const dF = puzzleFactor(next) - puzzleFactor(c);
+  return dF > 0 && c.base > 0 ? { ...next, catchUp: [...c.catchUp, { from: c.t, size: dF * c.base }] } : next;
 }
 
 /** Price of an upgrade now: g^J · b(ℓ), ℓ the upgrades its building already has. */

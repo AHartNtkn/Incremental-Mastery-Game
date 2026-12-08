@@ -63,10 +63,10 @@ describe("the puzzle slot runs the puzzle's moves only, in play mode (note 76 Pr
 describe("monuments are bought with coins and open their puzzle (note 88 §4c Rule M″)", () => {
   const saved = currentSchedule();
   const terms = { field: { monument: "m", bounds: PUZZLES.field.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal })), gBest: gap(PUZZLES.field.curated, B), epsilon: PUZZLES.field.epsilon } };
-  it("buys at the schedule's price once open, then pays the puzzle's bonus into F", () => {
+  it("buys at the schedule's price once open, then pays the puzzle's bonus into F, backdated to every base coin paid", () => {
     setCoinSchedule({ ...saved, bonuses: { field: 0.5 }, monuments: { m: 100 } });
     setPuzzles(terms);
-    let c = { ...newCoins(0), m: 150 };
+    let c = { ...newCoins(0), m: 150, base: 1000 };
     expect(canBuyMonument(c, "m", false)).toBe(false);
     expect(() => buyMonument(c, "m", false)).toThrow(/not open/);
     expect(canBuyMonument(c, "m", true)).toBe(true);
@@ -79,6 +79,9 @@ describe("monuments are bought with coins and open their puzzle (note 88 §4c Ru
     // the curated best is the ideal point here, so the full step is paid there
     expect(puzzleGain(c, "field")).toBeCloseTo(0.5, 12);
     expect(puzzleFactor(c)).toBeCloseTo(1.5, 12);
+    // the 1000 base coins already paid are paid 0.5 more, over the next day (theory/161 §8)
+    expect(c.catchUp).toEqual([{ from: 0, size: 500 }]);
+    expect(recordSolution(c, "field", [24, 1]).catchUp).toHaveLength(1);
     setCoinSchedule(saved);
     setPuzzles({});
   });
