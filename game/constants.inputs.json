@@ -26,50 +26,38 @@
     0.0658,
     0.1542
    ],
-   "source": "2026-12-06: The memory model is FSRS-6",
-   "why": "FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay."
+   "source": "docs/design.md",
+   "why": "FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; design.md 'When a review is due'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay."
   },
   {
    "name": "STABILITY_MIN",
    "value": 0.001,
-   "source": "2026-12-06: The memory model is FSRS-6",
+   "source": "docs/design.md",
    "why": "FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists)."
   },
   {
    "name": "DECAY",
    "value": -0.1542,
-   "source": "2026-12-06: The memory model is FSRS-6",
+   "source": "docs/design.md",
    "why": "FSRS-6 forgetting curve exponent, -w20."
-  },
-  {
-   "name": "DIFF",
-   "value": 5.0,
-   "source": "2026-12-06: The memory model is FSRS-6",
-   "why": "The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers)."
-  },
-  {
-   "name": "RHO",
-   "value": 0.9,
-   "source": "2026-12-06: The memory model is FSRS-6",
-   "why": "Lesson success ceiling rho of a ready learner (note 41 equation (8))."
   },
   {
    "name": "DESIRED_RETENTION",
    "value": "9/10",
-   "source": "2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it",
+   "source": "docs/design.md",
    "why": "fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32."
   },
   {
    "name": "MAX_INTERVAL",
    "value": 36500,
-   "source": "2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it",
+   "source": "docs/design.md",
    "why": "fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153)."
   },
   {
    "name": "MA_KP_QUESTIONS",
    "value": 5,
-   "source": "2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window",
-   "why": "Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02)."
+   "source": "docs/design.md",
+   "why": "The most answers a lesson's practice and scored problems take: with two agreeing scored problems needed, it gives LESSON_WRONG_ANSWERS = 3, design.md's mastery paragraph 'three wrong answers in all end the lesson'. Taken from Math Academy's published 2-5 question window."
   },
   {
    "name": "FIRST_LESSON_EARNS",
@@ -98,8 +86,8 @@
   {
    "name": "POOL_HORIZON_DAYS",
    "value": 3650,
-   "source": "2026-12-07: A skill's problems number 16, by \"unlikely to remember its answer\" (note 129 §3)",
-   "why": "The time over which a problem's return is held to REMEMBER_BOUND: ten years. The project lead (12-07 22:48): no player plays for ten years, so caring past ten years is already well beyond the time that matters; he chose recall 1/2 within ten years, which gives 16."
+   "source": "docs/theory/159-recall-of-a-solved-problem.md",
+   "why": "The time over which a problem's return is held to REMEMBER_BOUND: ten years, the standard the project lead set for 'unlikely to remember its answer' (note 159)."
   },
   {
    "name": "LESSON_AGREEING_SCORED",
@@ -109,6 +97,20 @@
   }
  ],
  "provisional": [
+  {
+   "name": "DIFF",
+   "value": 5.0,
+   "source": "docs/theory/162-per-skill-difficulty.md",
+   "why": "The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers).",
+   "open": "docs/theory/162-per-skill-difficulty.md"
+  },
+  {
+   "name": "RHO",
+   "value": 0.9,
+   "source": "docs/theory/162-per-skill-difficulty.md",
+   "why": "Lesson success ceiling rho of a ready learner (note 41 equation (8)).",
+   "open": "docs/theory/162-per-skill-difficulty.md"
+  },
   {
    "name": "CELLS",
    "value": 24,

@@ -164,7 +164,7 @@ gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold.md) §2: Blackwe
 
 ## 7. Consequences
 
-- **The objective is decided** (`decisions.md`, 2026-11-25, "The
+- **The objective is decided** (the decisions log (removed 2026-12-08; see git history), 2026-11-25, "The
   scheduler's objective is gain first, then bias"). Every future ask uses
   it (question standard Q11).
 - **δ is a computational device, not part of the objective.** A

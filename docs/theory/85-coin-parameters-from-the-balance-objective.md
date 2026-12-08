@@ -2,7 +2,7 @@
 
 **Status:** resolution (Claude, 2026-11-26). Reviews 1–4 failed and review 5
 passed (`docs/reviews/theory/85-coin-parameters-review-1.md` to
-`…-review-5.md`); every finding is applied. Adopted in `docs/decisions.md`
+`…-review-5.md`); every finding is applied. Adopted in the decisions log (removed 2026-12-08; see git history)
 ("Coin levels per building, priced on the reference path, and puzzle
 bonuses summed"). It supersedes note 82's R1 (the
 town-wide price index), R2 and θ, R4, and the "playtest parameters" of

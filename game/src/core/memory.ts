@@ -1,5 +1,5 @@
 // Per-unit memory model: capped component FSRS-6 with fixed difficulty (decision 2026-12-06 "The memory
-// model is FSRS-6"), as in archive/sim/mastery_sim.py (decisions.md 2026-11-24: the scheduler plans over this
+// model is FSRS-6"), as in archive/sim/mastery_sim.py (the decisions log (removed 2026-12-08; see git history) 2026-11-24: the scheduler plans over this
 // model). Time is in days.
 
 // The model's constants are written by the game-constants stage (constants.generated.ts):

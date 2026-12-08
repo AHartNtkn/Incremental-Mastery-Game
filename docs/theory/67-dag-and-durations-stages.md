@@ -7,7 +7,7 @@
 what §§7.13–7.15 of [note 15](15-skill-structure-formulation.md) and
 [note 44](archive/44-standard-durations-answer.md) leave to the builder, so that
 `procedure/dag.py` and `procedure/durations.py` implement written rules
-rather than choices made in code. Carried into `decisions.md` ("The DAG and
+rather than choices made in code. Carried into the decisions log (removed 2026-12-08; see git history) ("The DAG and
 the standard durations are built by shared stages (note 67)").
 
 > **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). C12's fresh-start declaration names a commit that holds the previous `dag.json`, not its sha256: it covers that graph while git reports it unchanged since the commit by its parsed value (`procedure/dag.py`).

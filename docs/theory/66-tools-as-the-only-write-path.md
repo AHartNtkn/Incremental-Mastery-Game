@@ -5,7 +5,7 @@
 > derived files are written by the script that derives them, run through `procedure/pipeline.py run`.
 
 **Status:** resolution (Claude, 2026-11-26). Carried into
-[`decisions.md`](../decisions.md) ("Tools are the only write path"),
+the decisions log (removed 2026-12-08; see git history)` (removed 2026-12-08; see git history) ("Tools are the only write path"),
 rules 12 and 13 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/pipeline.py`](../../procedure/pipeline.py),
 `procedure/verify.py`,
@@ -81,7 +81,7 @@ hand-editing. That part of the suspicion is wrong.
 **Verdict.** The project lead's suspicion is mostly right about rule 12 itself.
 Rule 12 is a statement about checks, plus one new constructor that nothing
 uses. Its distinctive clause ("changing a constructor or check needs a
-decisions.md entry") is a norm that nothing enforces. At the point of
+the decisions log (removed 2026-12-08; see git history) entry") is a norm that nothing enforces. At the point of
 work it made nothing easier: no tool shows the next step. It made nothing
 harder: a hand edit or a stale derived file goes unnoticed, as main shows.
 The constructions that do exist (step builders, `construct.py`) came from
@@ -204,7 +204,7 @@ act.
    produces is replayed through the kernel. The subject tools (162 KB of
    `solve.py`, for example) need no trust.
 2. **Every kernel hash is tied to governing text.** A procedure-class
-   change is blessed only with a decisions.md heading added in the same
+   change is blessed only with a the decisions log (removed 2026-12-08; see git history) heading added in the same
    commit (rule 12's clause, now enforced). A subject-class change needs a
    decision or a governing file, such as a review or a note.
 3. **The verifier before the change judges the change.** The commit hook

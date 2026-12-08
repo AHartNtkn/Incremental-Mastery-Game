@@ -16,8 +16,8 @@ bound exists.
 
 ## 1. What governs, and what is fixed
 
-- **Objective.** Note 46 §5 ([decision of
-  2026-11-25](../decisions.md#2026-11-25-the-schedulers-objective-is-gain-first-then-bias)):
+- **Objective.** Note 46 §5 (decision of
+  2026-11-25 (removed 2026-12-08; see git history)):
   gain first, then bias, read as Blackwell's criterion (Blackwell 1962;
   Veinott 1969; Puterman 1994, ch. 10). Below the hold budget the
   criterion stands. A gain-optimal policy exists, and the supremum of the
@@ -27,8 +27,8 @@ bound exists.
   component draws, ρ = 0.9 (`game/src/core/memory.ts`; problem 49's
   addendum).
 - **The planner's class.** On the first day and in its rollouts, the
-  planner observes the basket rule of problem 49 Q2(a) ([decision of
-  2026-11-25](../decisions.md#2026-11-25-course-guarantees-at-and-below-the-hold-budget);
+  planner observes the basket rule of problem 49 Q2(a) (decision of
+  2026-11-25 (removed 2026-12-08; see git history);
   `game/src/core/course-schedule.ts`):
   - It learns one frontier lesson a day until the course is acquired.
   - It then alternates a basket day with a rest day, cycling through the

@@ -244,7 +244,7 @@ in fields under rule 9 whatever their sources state, unless trace review
   to a family's work. The file is declared as an input of those stages
   in `pipeline.json`. This is grade4-tools' tool, so it goes through
   `docs/workflow-correction.md`'s eight steps with its owner and a
-  `decisions.md` entry licensing the `translate.py` change; this note
+  the decisions log (removed 2026-12-08; see git history) entry licensing the `translate.py` change; this note
   does not make it. Protected acts (rule 14) belong in the same record.
 - **Migration.** The existing `WRITTEN` entries move into the file with
   their current citations marked as standards, not checked methods, and

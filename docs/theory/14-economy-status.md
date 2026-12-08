@@ -30,7 +30,7 @@ results are the obstructions and the specific constructions below.
 |---|---|---|
 | Can any economy with **no payments at purchase or lesson time** handle a scheduler that, after the same gap, offers either one lesson or two? | **No.** Blocking B and abundance A satisfy B ≥ (1 − A)/(2 − A). In our calibration the best possible worst case is max(B, A) = (3 − √5)/2 ≈ **38%** of sessions. This holds for static and adaptive designs, and for any number of currencies. A savings cap attains it. | 12 Thm 2, 13 |
 | What fixes it? | A **small refund when a topic is bought (or its lesson completed)**, paid in the same session. Example: every topic costs 1, savings are capped just under 2, and each purchase refunds a small e. A player arrives with less than 2 (can't buy two outright: not abundant) but the refund lets a second slot clear (not blocked). Refunds can be a vanishing share of income. | 13 "One currency attains the literal target", 12 Thm 4 |
-| Cost of that cap on calendar-time income | On the calibrated worst path, 25/31 ≈ 81% of potential time income is never collected. Moot under the study-funded harvest (decisions.md), where calendar time doesn't earn anyway. | 13 |
+| Cost of that cap on calendar-time income | On the calibrated worst path, 25/31 ≈ 81% of potential time income is never collected. Moot under the study-funded harvest (the decisions log (removed 2026-12-08; see git history)), where calendar time doesn't earn anyway. | 13 |
 | Steep prices for matched fast/slow players (single slot, pointwise) | Minimum per-topic growth is **exactly κ**, and the slow player then always holds a share 1 − 1/κ of income unspent. Confirms our Corollary 1 sharply. | 12, 13 |
 | Several currencies (the project lead's idea) | **Not needed for pacing**: one currency with cap + refund already hits the target. **Can't beat the burst bound** without refunds. Fresh currencies can replace steep growth only in the narrow pointwise sense, needing ⌈N/k(h, κ)⌉ currencies. Pricing topics in their prerequisites' currencies has no uniform guarantee and doesn't make review pay track learning value. | 13 |
 | Our proposed log-potential income r = a·exp(c·knowledge) | **Fails completely**: income is bounded, so quitting earns the same long-run growth as learning. | 12 Q3 |
@@ -82,11 +82,11 @@ results are the obstructions and the specific constructions below.
 
 ## Still open
 
-- ~~Which g~~: the project lead chose log(1 + I) (decisions.md, 2026-11-24).
+- ~~Which g~~: the project lead chose log(1 + I) (the decisions log (removed 2026-12-08; see git history), 2026-11-24).
 - ~~Whether to add the refund~~: adopted, framed as resources freed when a
-  construction finishes (decisions.md, 2026-11-24).
+  construction finishes (the decisions log (removed 2026-12-08; see git history), 2026-11-24).
 - ~~How failed lessons are credited~~: no harvest credit for failed lessons;
-  resources are still freed on the attempt (decisions.md, 2026-11-24).
+  resources are still freed on the attempt (the decisions log (removed 2026-12-08; see git history), 2026-11-24).
 - A version of the pacing problem whose metrics can't be gamed: bounded
   waits per session instead of frequencies, and a choice-based definition of
   "money that matters" in place of the arrival-wallet test. Worth posing

@@ -1,4 +1,4 @@
-// Turn one scored attempt into per-unit outcomes for the memory model (decisions.md 2026-11-24, "blame is
+// Turn one scored attempt into per-unit outcomes for the memory model (the decisions log (removed 2026-12-08; see git history) 2026-11-24, "blame is
 // attributed per skill through the call tree"; note 25 C7b), following the end state (decision 2026-12-01
 // "Items are playgrounds, not replays of one stored method", rule 5; the project lead's words (file removed 2026-12-07; see git history)
 // §1 and §5: "The student should not be docked for making a wrong step", and "a failed end state is blamed on

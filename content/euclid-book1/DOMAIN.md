@@ -23,7 +23,7 @@ A weight is the number of sampled parts that ask for the problem, a part
 read in several ways sharing its one part among its readings
 (note 50 H4), so the weights are D's frequencies. A part that asks only to
 reproduce a statement of the text has weight 0 and is not listed (the
-project lead's target; decision of 2026-11-26 in `docs/decisions.md`).
+project lead's target; decision of 2026-11-26 in the decisions log (removed 2026-12-08; see git history)).
 Nothing in an entry, its id or the order of the file says where a problem
 was found.
 

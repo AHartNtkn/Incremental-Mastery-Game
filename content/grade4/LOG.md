@@ -1074,7 +1074,7 @@ failed the translation on two high findings and two medium ones.
       the row's start; it refuses comparisons that do not place the
       item, or that are false for whole numbers (`P._place_gap`).
     - *M-2 (changes without decision entries).* Recorded in
-      `docs/decisions.md`, 2026-11-26, "Grade 4 certificates: what the
+      the decisions log (removed 2026-12-08; see git history), 2026-11-26, "Grade 4 certificates: what the
       checks implement".
     - *L-1 (field counts).* `name.periods`' word-field's language is the
       name's own words; `ord.place`'s field writes the gap's number;
@@ -1113,7 +1113,7 @@ failed the translation on one high finding and three medium ones.
       (`domain/extend.json`). The certificates now fail on any such type
       and name the fix. Item 86's item support Θ′ is withdrawn.
     - *M-1 (the success predicate recorded only in the LOG).* Note 15
-      §7.17 item 4 states the reading and `docs/decisions.md` records it.
+      §7.17 item 4 states the reading and the decisions log (removed 2026-12-08; see git history) records it.
     - *M-2 (decisions committed after the steps they settle).* The step
       written right after a decision, when it does not consume the
       decision's result, records the decision in `after`; the item

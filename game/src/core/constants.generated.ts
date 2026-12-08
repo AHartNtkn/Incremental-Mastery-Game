@@ -3,28 +3,22 @@
 // sourced: fixed by a governing document. derived: computed by the rule named. PROVISIONAL: a stopgap
 // a research note still has open, or computed from one.
 
-/** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: 2026-12-06: The memory model is FSRS-6. */
+/** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; design.md 'When a review is due'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: docs/design.md. */
 export const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
 
-/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: 2026-12-06: The memory model is FSRS-6. */
+/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: docs/design.md. */
 export const STABILITY_MIN = 0.001;
 
-/** sourced: FSRS-6 forgetting curve exponent, -w20. Source: 2026-12-06: The memory model is FSRS-6. */
+/** sourced: FSRS-6 forgetting curve exponent, -w20. Source: docs/design.md. */
 export const DECAY = -0.1542;
 
-/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: 2026-12-06: The memory model is FSRS-6. */
-export const DIFF = 5;
-
-/** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: 2026-12-06: The memory model is FSRS-6. */
-export const RHO = 0.9;
-
-/** sourced: fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32. Source: 2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it. */
+/** sourced: fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32. Source: docs/design.md. */
 export const DESIRED_RETENTION = 0.9;
 
-/** sourced: fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153). Source: 2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it. */
+/** sourced: fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153). Source: docs/design.md. */
 export const MAX_INTERVAL = 36500;
 
-/** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
+/** sourced: The most answers a lesson's practice and scored problems take: with two agreeing scored problems needed, it gives LESSON_WRONG_ANSWERS = 3, design.md's mastery paragraph 'three wrong answers in all end the lesson'. Taken from Math Academy's published 2-5 question window. Source: docs/design.md. */
 export const MA_KP_QUESTIONS = 5;
 
 /** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3). Source: docs/design.md. */
@@ -36,11 +30,17 @@ export const END_HARVEST = 1000000000;
 /** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/P.md. */
 export const REMEMBER_BOUND = 0.5;
 
-/** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years. The project lead (12-07 22:48): no player plays for ten years, so caring past ten years is already well beyond the time that matters; he chose recall 1/2 within ten years, which gives 16. Source: 2026-12-07: A skill's problems number 16, by "unlikely to remember its answer" (note 129 §3). */
+/** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years, the standard the project lead set for 'unlikely to remember its answer' (note 159). Source: docs/theory/159-recall-of-a-solved-problem.md. */
 export const POOL_HORIZON_DAYS = 3650;
 
 /** sourced: design.md's locked mastery section (plain wording approved 2026-12-07): 'the player solves two scored problems correctly without help, and a third decides if those two split.' Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
 export const LESSON_AGREEING_SCORED = 2;
+
+/** provisional: PROVISIONAL (open: docs/theory/162-per-skill-difficulty.md). The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: docs/theory/162-per-skill-difficulty.md. */
+export const DIFF = 5;
+
+/** provisional: PROVISIONAL (open: docs/theory/162-per-skill-difficulty.md). Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: docs/theory/162-per-skill-difficulty.md. */
+export const RHO = 0.9;
 
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). Midpoint-rule cells for a built skill's daily node recall, the knowledge that gates coin upgrades (value.ts nodeDayFlat; note 76 §3). How knowledge is measured is open with the coin schedule. Source: game/src/core/value.ts. */
 export const CELLS = 24;
@@ -57,7 +57,7 @@ export const TARGET = 0.9;
 /** derived: note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
 export const S0 = 0.28420635927589494;
 
-/** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
+/** provisional: PROVISIONAL (derived from provisional DIFF). design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DIFF, DECAY, LESSON_AGREEING_SCORED. */
 export const S_MASTERED = 2.7157725647516875;
 
 /** derived: FSRS-6 first-Again stability w0. From W. */
@@ -81,7 +81,7 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** derived: theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation). From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+/** provisional: PROVISIONAL (derived from provisional DIFF). theory/129 §3, theory/159: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET, no sooner than daily, from a new skill's w0) within the days a problem solved Easy stays above REMEMBER_BOUND recall, or within POOL_HORIZON_DAYS where it stays above it longer (`python3 game/tools/constants.py pool` shows the calculation). From W, DIFF, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
 export const POOL_PROBLEMS = 16;
 
 export const TUNING = {
@@ -90,4 +90,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DIFF", "POOL_PROBLEMS", "RHO", "S_MASTERED"] as const;

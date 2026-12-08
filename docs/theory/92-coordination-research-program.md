@@ -122,7 +122,7 @@ refuses the run if any other file in the tree changes, so the thread that
 owns grade 4's tools could not change its own inputs. Its outputs were
 still not recorded on 2026-11-30.
 
-**Permissions.** 185 entries in `docs/decisions.md`, 81 with a
+**Permissions.** 185 entries in the decisions log (removed 2026-12-08; see git history), 81 with a
 **Licenses:** line (written so a kernel file could change); 61 kernel
 files; 16 tools in `procedure/owners.json`, each changeable by one named
 thread.
@@ -234,7 +234,7 @@ the project lead's "a way to set it up so the session length doesn't matter".
 
 **C7. What a change to a tool or rule must carry.** Lands in
 `procedure/kernel.json`, `pipeline.py bless`, `verify.py` `check_kernel`,
-CLAUDE.md rules 12–14. Options: a new `decisions.md` entry and a blessing
+CLAUDE.md rules 12–14. Options: a new the decisions log (removed 2026-12-08; see git history) entry and a blessing
 per change (status quo); the commit message names the rule and the tool's
 tests pass; the former only for changes that alter a rule's text. Depends
 on C1 (the same trade of checking time against escaped defects) and M3.
@@ -351,7 +351,7 @@ recurrence of defect kinds), and their inputs are measurement M5.
   70 hours (the builder had hit a usage limit), and three open about 74
   hours, waiting on the tree lock of C6 rather than on the builder.
   Merge conflicts resolved by hand: 41, touching 29 files, of which
-  decisions.md 29, CLAUDE.md 8, kernel.json 3, and three tool files
+  the decisions log (removed 2026-12-08; see git history) 29, CLAUDE.md 8, kernel.json 3, and three tool files
   (`game/src/core/coin-schedule.ts` and two of its tests, in one merge,
   0233dae8), all under the status quo.
 - **Quality.** First given wrongly, then measured by M6. M1 attributes each tool defect to the last

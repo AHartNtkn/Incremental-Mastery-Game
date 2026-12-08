@@ -16,8 +16,7 @@ Three kinds of constant, each marked in the generated file:
   provisional  a stopgap no result derives yet, naming the open research note (docs/theory/) whose
                question settles it.
 
-It refuses, writing nothing, when an input's source does not resolve to a file or a decisions.md
-heading, when a provisional value names no open research note, when a bound a derivation
+It refuses, writing nothing, when an input's source does not resolve to a file in the repository, when a provisional value names no open research note, when a bound a derivation
 uses does not hold, or when the research script a value depends on has no transcript. A refusal is fixed in the inputs or the research, never by editing the output.
 """
 import json, math, pathlib, re, sys
@@ -46,11 +45,9 @@ def number(v):
 
 
 def source_resolves(source):
-    """A source is a '## ' heading of docs/decisions.md or a file in the repository (optionally path#anchor)."""
+    """A source is a file in the repository (optionally path#anchor)."""
     if not source:
         return False
-    if source in {m.strip() for m in re.findall(r"^##\s+(.+)$", (ROOT / "docs" / "decisions.md").read_text(), re.M)}:
-        return True
     return (ROOT / source.split("#")[0]).is_file()
 
 
@@ -72,8 +69,7 @@ def load_inputs():
             if name in vals:
                 raise Refuse(f"{name}: declared twice")
             if not source_resolves(e.get("source", "")):
-                raise Refuse(f"{name}: source '{e.get('source')}' is neither a file in the repository nor a "
-                             f"'## ' heading of docs/decisions.md")
+                raise Refuse(f"{name}: source '{e.get('source')}' is not a file in the repository")
             if not e.get("why"):
                 raise Refuse(f"{name}: say why the value is what it is")
             if k == "provisional":
@@ -304,7 +300,7 @@ def explain_pool():
     print(f"REMEMBER_BOUND; where recall stays above that for more than POOL_HORIZON_DAYS, no problem comes back")
     print("within POOL_HORIZON_DAYS.\n")
     print("Parameters")
-    print(f"  REMEMBER_BOUND        {bound}  (constants.inputs.json; decisions.md, 'unlikely' read as less likely than not)")
+    print(f"  REMEMBER_BOUND        {bound}  (constants.inputs.json; P.md, 'unlikely' read as less likely than not)")
     print(f"  POOL_HORIZON_DAYS     {horizon} days  (constants.inputs.json; the project lead, 12-07: ten years is past any time that matters)")
     print(f"  memory of an answer   FSRS-6 card rated Easy once: stability w3 = {float(w[3])} days, decay w20 = {float(-decay)}")
     print(f"  lesson posings        {lesson} on day 0  (1 + LESSON_WRONG_ANSWERS + MAX_SCORED)")

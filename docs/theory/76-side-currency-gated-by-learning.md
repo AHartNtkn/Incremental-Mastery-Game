@@ -1,6 +1,6 @@
 # 76. Interactions besides learning, and a second currency that learning gates
 
-**Status:** rule (Claude, 2026-11-26), carried into `docs/decisions.md`
+**Status:** rule (Claude, 2026-11-26), carried into the decisions log (removed 2026-12-08; see git history)
 ("A second currency for interactions besides learning, gated by knowledge
 held"). Governs: any outer-loop mechanism other than lessons and reviews:
 what it may buy, what funds it, and the knowledge index that gates it.

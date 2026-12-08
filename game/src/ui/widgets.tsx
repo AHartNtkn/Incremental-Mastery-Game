@@ -1,5 +1,5 @@
 // Views on item states. A view only shows the state and turns gestures into
-// the engine's moves; it computes nothing that is a skill step (decisions.md
+// the engine's moves; it computes nothing that is a skill step (the decisions log (removed 2026-12-08; see git history)
 // 2026-11-24). Unknown widgets fall back to a generic view: the item's text
 // rendering plus the engine's offered moves as buttons.
 

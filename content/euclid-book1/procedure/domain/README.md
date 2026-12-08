@@ -174,7 +174,7 @@ and how the documents were decided.
 
 The project lead's target sets the weight of *reproducing* to zero and keeps *using*
 and *new* problems at the frequencies the forms give (decision of
-2026-11-26 in `docs/decisions.md`). Each item part is classed by matching
+2026-11-26 in the decisions log (removed 2026-12-08; see git history)). Each item part is classed by matching
 its requested result against its publisher's edition or admissible
 editions, as set out under "Editions" above. The class and, for
 reproducing parts, the statement matched are in `items.csv` (`class`,

@@ -161,7 +161,7 @@ across contexts (§4 items 4–5). After release they are evaluation only.
 land in:
 - CLAUDE.md's task table: the rows for skill identification, sampling,
   traces, gates, tasks and interfaces have no open question ("—").
-- `docs/decisions.md`: no entry marks a DAG rule provisional pending
+- the decisions log (removed 2026-12-08; see git history): no entry marks a DAG rule provisional pending
   research; the merge rule of 2026-11-26 ("only choices and scopes
   merge") is in force.
 - `game/README.md` "choices made here": its DAG-related entries (the

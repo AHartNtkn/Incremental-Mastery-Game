@@ -1,7 +1,7 @@
 # 56. Correct by construction: which checks become constructions
 
 **Status:** resolution (Claude, 2026-11-26). Carried into
-[`decisions.md`](../decisions.md) ("The workflow is correct by
+the decisions log (removed 2026-12-08; see git history)` (removed 2026-12-08; see git history) ("The workflow is correct by
 construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/construct.py`](../../procedure/construct.py),
 the procedure README (removed 2026-12-07; see git history) and
@@ -251,14 +251,14 @@ it needs.
 
 No check constrains its own editing, and neither does a constructor. A
 hook that refused such edits would be editable too. So the rule is about
-what an edit means, recorded in `decisions.md`:
+what an edit means, recorded in the decisions log (removed 2026-12-08; see git history):
 
 - A refusing construction or a failing reproduction is a finding about the
   inputs or the artefact. The fix is to the input (the trace, the method,
   the record) or to the subject tool that produced it, never a local
   exception.
 - Changing a constructor, a check, a test or a gate is a change to the
-  procedure. It needs a `decisions.md` entry in the same commit that names
+  procedure. It needs a the decisions log (removed 2026-12-08; see git history) entry in the same commit that names
   the governing rule the code implements and shows that the old code
   misread it. Making a failing case pass is never that reason. A test that
   plants a violation is never weakened or deleted without such an entry.
