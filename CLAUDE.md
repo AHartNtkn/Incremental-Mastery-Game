@@ -31,7 +31,7 @@
 
 **Right, not plausible.** The standard for any piece of work is whether it is correct, not whether it looks reasonable or follows a familiar convention. Where a question can be settled by reasoning or mathematics, it is settled that way. Values are worked out from what they must satisfy, never guessed and adjusted until something passes.
 
-**Checks are not the goal.** Work is judged by its result. Passing its own checks doesn't make work done. It's done when it was made the way its procedure says, it agrees with these philosophy sections, and its actual output has been looked at. A check that passes on wrong work is a wrong check.
+**Checks are not the goal.** Work is judged by its result. Passing its own checks doesn't make work done. It's done when it was made the way its procedure says, it agrees with the documents that govern it, and its actual output has been looked at. A check that passes on wrong work is a wrong check.
 
 **Would you be proud of it?** This is the last step for everything. When you think something is done, before handing it over, look at the whole of it and ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
