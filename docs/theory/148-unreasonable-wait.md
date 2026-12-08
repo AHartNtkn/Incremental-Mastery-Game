@@ -57,6 +57,6 @@ Both sides are in the player's own time. Counted as a share of the player's cour
 ω_p = (1 + w_t)·M_p / M_course, M_p the minutes p takes and M_course the course's study minutes. Study minutes
 a day cancel, so the wall needs no playtime as an input (the project lead, 12-02 00:56). The target is the
 typical player's (note 166): M_p is the puzzle's par and M_course the course's, so a player who solves faster
-than par meets a shorter wall, which is fine. M_course is about the same at every pace (note 161 §4: 8,235
-minutes at 15 minutes a day, 10,620 at three hours), so the wall is relative, as §2 found "Play time doesn't matter" requires. M_p comes from the puzzle's own par once
+than par meets a shorter wall, which is fine. M_course is about the same at every pace (note 161 §4's mastery days:
+549 × 15 = 8,235 minutes at 15 minutes a day, 59 × 180 = 10,620 at three hours), so the wall is relative, as §2 found "Play time doesn't matter" requires. M_p comes from the puzzle's own par once
 puzzles exist; w_t is taken from the duration-discrimination literature when this is applied.
