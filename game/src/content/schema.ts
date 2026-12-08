@@ -127,6 +127,9 @@ export type Node = {
    *  every problem serves some other step, design.md A5): the sets of skills one of which must also be learned
    *  before the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
   opens?: string[][];
+  /** The skill's lesson and review in standard minutes (the DAG's `minutes`, from the durations stage), when the
+   *  course gives both: what skill prices are computed from (core/economy.ts). */
+  minutes?: { lesson: number; review: number };
 };
 
 export function normalize(pkg: ContentPackage): Node[] {
@@ -150,6 +153,7 @@ export function normalize(pkg: ContentPackage): Node[] {
     return {
       id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
       lessonItems, gateItems: gate, reviewItems: review.length ? review : gate, ...(opens ? { opens } : {}),
+      ...(n.minutes?.lesson && n.minutes?.review ? { minutes: { lesson: n.minutes.lesson, review: n.minutes.review } } : {}),
     };
   });
   const ids = new Set(nodes.map((n) => n.id));

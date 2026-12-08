@@ -115,3 +115,23 @@ and the slowest sometimes buys two. This uses a range of paces as an input, whic
    > income doesn't buy two skills at once for a typical player. So the choice A4 describes, of which skill to
    > build first, matters.
 
+   Accepted 2026-12-08 16:13 and 16:14 (design.md "The typical player", A4 "Who prices are set for", "The
+   start"). Built in `game/src/core/economy.ts` (`skillEconomy`, basis "steady"): paces from PACE_LEAST_MINUTES
+   (15) to PACE_MOST_MINUTES (180, "several hours" read as three, as in note 161 §4) a day in seven geometric
+   steps, the middle one (52 minutes) the typical pace; each pace's income the mean of logs over 20 seeded runs;
+   each skill's lesson and review minutes from the DAG's `minutes`. Lesson failures are not modelled.
+
+   **Grade 4.** Its DAG carries no `minutes` yet: the durations stage (`procedure/durations.py node_minutes`)
+   computes them but nothing hands them to the DAG, and its stored table is stale against the rebuilt problems
+   (7 of 285 skills missing). Until a course gives minutes it is priced by note 160's floor rule (basis "floor").
+   With the stored table's minutes (and the 7 missing set to the mean), the steady rule gives a start of 20
+   skills (floor: 24), r = 1.0683, and one day's income between these many next prices after the start:
+
+   | Minutes a day | 15 | 23 | 34 | 52 | 79 | 119 | 180 |
+   |---|---|---|---|---|---|---|---|
+   | Least | 0.73 | 0.66 | 0.59 | 0.52 | 0.45 | 0.40 | 0.33 |
+   | Most | 3.05 | 2.72 | 2.35 | 2.06 | 1.73 | 1.49 | 1.24 |
+
+   So the typical player's day buys between half a skill and two; the three-hour player at worst waits about
+   three days for one, and the 15-minute player at best affords three.
+

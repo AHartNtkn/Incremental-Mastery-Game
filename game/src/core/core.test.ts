@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildingRate, collect, daysUntil, economy, gather, skillEconomy, skillPrice, TUNING } from "./economy";
+import { buildingRate, collect, daysUntil, economy, gather, MID_PACE, skillEconomy, skillPrice, steadyLnIncome, TUNING } from "./economy";
 import { D_LESSON, MAX_INTERVAL, nextInterval, observeSameDay, recall, S0, sLapse, STABILITY_MIN, TARGET, W, type Grade, type Memory } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
@@ -188,8 +188,20 @@ describe("skill economy (theory/160)", () => {
   it("charges nothing for the first skill", () => {
     expect(skillPrice(0)).toBe(0);
   });
-  it("meets theory/160 on the stub course", () => {
+  it("prices for steady players across paces when the course gives minutes (theory/166 §4)", () => {
+    const timed = nodes.map((n) => ({ ...n, minutes: { lesson: 5, review: 3 } }));
+    const e = skillEconomy(timed), N = timed.length;
+    expect(e.basis).toBe("steady");
+    const ly = steadyLnIncome(timed, e.s, e.q);
+    // "The start": from R on, the middle pace's day of income stays below two next prices
+    for (let n = e.R; n < N; n++) expect(ly[MID_PACE][n] - Math.log(e.P1) - n * Math.log(e.r)).toBeLessThan(Math.log(1 + e.r));
+    let cost = 0;
+    for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
+    expect(e.fund).toBeCloseTo(cost, 9);
+  });
+  it("meets theory/160 on the stub course, which gives no minutes", () => {
     const e = skillEconomy(nodes);
+    expect(e.basis).toBe("floor");
     const N = nodes.length, m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
     // the first lesson earns 1, and a day's harvest with everything just mastered is a billion
     expect(e.s * e.q * m0).toBeCloseTo(1, 12);

@@ -51,6 +51,12 @@ export const KLM_MODEL_ERROR = 0.21;
 /** sourced: design.md 'How rarely guessing can pass': a player who doesn't have a skill passes a scored test of it at most 1 time in 10, whatever they try. Source: docs/design.md. */
 export const MAX_GUESS = 0.1;
 
+/** sourced: design.md A4 'Who prices are set for': a typical player 'at any pace from 15 minutes a day to several hours'. The least daily study time skill prices are set for (theory/166 §4). Source: docs/design.md. */
+export const PACE_LEAST_MINUTES = 15;
+
+/** sourced: design.md A4 'Who prices are set for': '... to several hours', read as three hours, the reading note 161 §4 also uses. The most daily study time skill prices are set for (theory/166 §4). Source: docs/design.md. */
+export const PACE_MOST_MINUTES = 180;
+
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). c, the coin unit: a building's coins a day per unit of its memory amplifier, before upgrades and puzzles. Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule. Source: docs/theory/161-coin-prices-without-a-reference-player.md. */
 export const COIN_BASE_PRODUCTION = 240;
 

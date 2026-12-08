@@ -1,5 +1,7 @@
 # 160. The town's income and skill prices
 
+**Now (2026-12-08):** §4–§5's prices and start, set for the floor player, are replaced by note 166 §4 (design.md A4 "Who prices are set for" and "The start", accepted 12-08), for any course that gives lesson and review minutes. The floor rule here remains only for a course without them. §§1–3 and the cap stand. The status below is the note's history.
+
 **Status:** settled (Claude, 2026-12-07); its readings in §§2, 4 and 5 were put
 to the project lead as paragraphs and accepted 12-07 23:44 (design.md A3, A4
 "Who prices are set for", "The start"). Governs: `game/src/core/economy.ts`
