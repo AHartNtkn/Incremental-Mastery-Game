@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **168**.
+Next free number: **169**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -56,6 +56,7 @@ Next free number: **168**.
 | [158](158-route-search-over-the-step-library.md) | Claude's research | Rule (P §7.15 item 12) | procedure/routes.py; node status in procedure/dag.py (P §7.15 items 7, 10, 12; §7.16 rule 11) |
 | [159](159-recall-of-a-solved-problem.md) | Claude's research | Applied | POOL_PROBLEMS = 14: each problem's answer a card first rated Again and never reviewed, recall below 1/2 when it returns on the densest schedule |
 | [167](167-what-counts-as-one-skill.md) | Claude's research | In P (accepted 12-08); builder rebuild in progress | what counts as one skill: problems of one form whose solutions use the same skills; which steps are skills of their own, cases, choices, edges from methods, the base, and collecting that covers the material (P; grade 4 and Book I rebuilds) |
+| [168](168-how-established-systems-find-skills.md) | Literature review | Reference | how KLI, cognitive task analysis, Q-matrices and LFA, knowledge space theory and ALEKS, Math Academy, Khan Academy, and Bloom and Keller find skills, their prerequisites, base and grain; each of P's rules set against that precedent (input to P's redraft); corrects note 15 §7.1's reading of Math Academy's grain |
 | [164](164-what-size-a-skill-is.md) | Claude's research | Applied (in P) | what size a skill is: a skill posed as its smallest whole task; a decision and its action are one step; finding-the-pieces steps stay; larger sizes only with a new case (P steps 2-4 in the redo) |
 | [163](163-tests-a-component-is-judged-by.md) | Claude's research | Answered | the general tests any component is judged by under the interfaces rules: an action on pieces, the player's part is the learner's part, wrong actions show their own result, one drag one step, same everywhere, least guessable; no handed-over answers; prescribes no presentation |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |

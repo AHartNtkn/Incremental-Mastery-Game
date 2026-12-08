@@ -518,12 +518,14 @@ under suitable thresholds.] (note 16, Q5)
 
 Asked for the skills in a subject, an LLM (or a textbook-trained expert)
 lists the subject's *named* concepts: the section headings of a textbook.
-Math Academy's experience says the right nodes are about ten times finer.
-Skycak: "a typical calculus textbook might consist of 100 steps (10 chapters
-× 10 sections in each chapter). But in our calculus course, we have about
-1000 steps (~300 topics × 3-4 knowledge points …)"; their content is "about
-10x more finely scaffolded than what you'd find elsewhere" (*The Math
-Academy Way*, p. 217). Most of those steps have no common name. They are the
+Math Academy's experience says the right nodes are finer than a textbook's
+sections, and their stages finer still. Skycak: "a typical calculus textbook
+might consist of 100 steps (10 chapters × 10 sections in each chapter). But
+in our calculus course, we have about 1000 steps (~300 topics × 3-4 knowledge
+points …)" (*The Math Academy Way*, p. 217). The graph's nodes are the ~300
+topics, about three per textbook section; the factor of ten counts knowledge
+points, which are stages inside one topic's lesson, not nodes (note 168 §6).
+Most of those stages have no common name. They are the
 special cases, the choices between methods, and the combinations that a
 textbook leaves to "a logical leap that wasn't explicitly covered" (p. 402).
 When a lesson's pass rate falls short of their 94–95% benchmark ("75% or
