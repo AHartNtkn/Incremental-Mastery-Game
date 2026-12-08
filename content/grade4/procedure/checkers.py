@@ -4,7 +4,7 @@ written from a sampled problem crosses to it (note 147 C5; procedure/tasks.md §
 `signature` adds these to the step library's CHECKERS when it loads the subject on the skill side.
 """
 import itertools
-from productions import _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
+from productions import _sym_lines, _sym_about, _merge, _attrs_ok, _shape_attr, _kind_of_shape, _pairs_seen, _attr, _possible, _rel_seen, _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
 
 
 def _round(n, u):
@@ -605,3 +605,80 @@ CHECKERS.update({
     "clock_angle": lambda g, p, r: _amt(r) == _hands(g["t"]),
     "clock_angle_compare": lambda g, p, r: r == (g["t1"] if _hands(g["t1"]) > _hands(g["t2"]) else g["t2"]),
 })
+
+
+# ---------------------------------------------------------------- drawn shapes
+def _lst(r):
+    return r if isinstance(r, list) else [r]
+
+
+def _kept(r, xs):
+    return _lst(r) == (xs or ["none"])
+
+
+def _sym_same(r, f):
+    want = _sym_lines(f)
+    if not want:
+        return r == "none"
+    return r == want
+
+
+def _whole_symmetric(g, r):
+    half, mirror = r
+    line = g["half"]["line"]
+    return half == g["half"]["polygon"] and _sym_about({"polygons": [half, mirror]}, *line)
+
+
+def _contains_segs(big, small):
+    big = _merge(big)
+    for s in _merge(small):
+        if not any(_merge([b, s]) == [b] or _merge([b, s]) == _merge([b]) for b in big):
+            return False
+    return True
+
+
+CHECKERS.update({
+    "shape_is": lambda g, p, r: r == _kind_of_shape(g["shape"]["polygon"], g["of"]),
+    "shapes_of_kind": lambda g, p, r: _kept(r, [n for n, s in g["shapes"] if "polygon" in s and _kind_of_shape(s["polygon"], g["of"])]),
+    "shapes_with_attributes": lambda g, p, r: _kept(r, [n for n, s in g["shapes"] if all(
+        (a == "symmetry_lines" or "polygon" in s) and _attrs_ok_fig(s, {a: c}) for a, c in g["of"])]),
+    "shape_meeting_angle_counts": lambda g, p, r: _kept(r, [n for n, s in g["shapes"] if all(_attrs_ok(s["polygon"], {k + "_angles": c}) for k, c in g["counts"])]),
+    "has_perpendicular": lambda g, p, r: r == (_pairs_seen(g["shape"]["polygon"], "perpendicular") > 0),
+    "has_parallel": lambda g, p, r: r == (_pairs_seen(g["shape"]["polygon"], "parallel") > 0),
+    "count_right_angles": lambda g, p, r: r == _attr(g["shape"]["polygon"], "right"),
+    "polygon_angle_classify": lambda g, p, r: r == _kind(_corner(g["shape"]["polygon"], g["shape"]["marked"])),
+    "triangle_kind_by_angles": lambda g, p, r: r == ("right" if 90 in g["angles"] else "obtuse" if max(g["angles"]) > 90 else "acute") and sum(g["angles"]) == 180,
+    "shape_angle_classify": lambda g, p, r: r == {"acute_triangle": "acute", "rectangle": "right", "square": "right"}[g["shape"]],
+    "shape_kind_from_attributes": lambda g, p, r: _kept(r, [k for k in g["kinds"] if _possible(k, g["attributes"])]),
+    "shape_possible": lambda g, p, r: r == _possible(g["shape"], g["condition"]),
+    "lines_relation": lambda g, p, r: r == _rel_seen(*g["lines"]),
+    "sides_parallel": lambda g, p, r: r == (_rel_seen(*g["sides"]) == "parallel"),
+    "side_pair_describe": lambda g, p, r: r[2] == _rel_seen(g["sides"][g["names"].index(r[0])], g["sides"][g["names"].index(r[1])]),
+    "symmetry_lines": lambda g, p, r: _sym_same(r, g["figure"]),
+    "symmetry_lines_of_kind": lambda g, p, r: r == {"square": 4, "rectangle": 2, "rhombus": 2}[g["shape"]],
+    "symmetry_line_test": lambda g, p, r: r == _sym_about(g["figure"], *g["line"]),
+    "symmetry_lines_among": lambda g, p, r: _kept(r, [n for n, f in g["figures"] if _sym_about(f, *f["line"])]),
+    "complete_symmetric": lambda g, p, r: _whole_symmetric(g, r),
+    "complete_to_symmetry": lambda g, p, r: isinstance(r, dict) and _contains_segs(r["segments"], g["segments"]["segments"])
+        and (lambda L: (L if L == "many" else len(L)) == g["k"])(_sym_lines({"segments": _merge(r["segments"])})),
+    "draw_shape": lambda g, p, r: isinstance(r, dict) and _kind_of_shape(r["polygon"], g["shape"]),
+    "draw_shape_with_attributes": lambda g, p, r: isinstance(r, dict) and len(r["polygon"]) == g["shape"]["sides"]
+        and _attrs_ok(r["polygon"], {k: v for k, v in g["shape"].items() if k != "sides"}),
+    "draw_perpendicular": lambda g, p, r: r == {"perpendicular_to": g["line"]},
+})
+
+
+def _attrs_ok_fig(f, want):
+    """As _attrs_ok, for any drawn figure (lines of symmetry need no polygon)."""
+    import operator
+    ops = {">": operator.gt, ">=": operator.ge, "<": operator.lt, "<=": operator.le, "=": operator.eq}
+    for a, c in want.items():
+        x = _shape_attr(f, a)
+        op, n = (c[0], c[1]) if isinstance(c, list) else ("=", c)
+        if x == "many":
+            if op not in (">", ">="):
+                return False
+            continue
+        if not ops[op](x, n):
+            return False
+    return True

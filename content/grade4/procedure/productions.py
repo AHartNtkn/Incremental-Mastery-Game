@@ -121,6 +121,324 @@ def _clock(s):
     return int(h), int(m)
 
 
+
+def _pts(f):
+    """Every drawn point of a figure (vertices, path and curve points, segment ends) and its edges as index pairs."""
+    pts, edges = [], []
+    def add(seq, closed):
+        k = len(pts)
+        pts.extend(tuple(map(float, q)) for q in seq)
+        n = len(seq)
+        edges.extend((k + i, k + (i + 1) % n) for i in range(n if closed else n - 1))
+    if "polygon" in f:
+        add(f["polygon"], True)
+    for poly in f.get("polygons", []):
+        add(poly, True)
+    for key in ("paths", "curves", "segments"):
+        for seq in f.get(key, []):
+            add(seq, False)
+    if "path" in f:
+        add(f["path"], False)
+    return pts, edges
+
+
+def _reflect(q, a, b):
+    (x, y), (x1, y1), (x2, y2) = q, a, b
+    dx, dy = x2 - x1, y2 - y1
+    t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)
+    fx, fy = x1 + t * dx, y1 + t * dy
+    return (2 * fx - x, 2 * fy - y)
+
+
+def _sym_about(f, a, b):
+    """Whether folding the figure on the line through a and b puts it on itself, as a learner judges a fold."""
+    import math
+    pts, edges = _pts(f)
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    tol = 0.03 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
+    img = {}
+    for i, q in enumerate(pts):
+        r = _reflect(q, a, b)
+        j = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - r[0], pts[k][1] - r[1]))
+        if math.hypot(pts[j][0] - r[0], pts[j][1] - r[1]) > tol:
+            return False
+        img[i] = j
+    es = {frozenset(e) for e in edges}
+    return all(frozenset((img[i], img[j])) in es for i, j in edges)
+
+
+def _sym_lines(f):
+    """The figure's lines of symmetry, each as two points on it (rounded); "many" for a circle."""
+    import math
+    if "circle" in f:
+        return "many"
+    pts, _ = _pts(f)
+    n = len(pts)
+    cx, cy = sum(q[0] for q in pts) / n, sum(q[1] for q in pts) / n
+    cands = []
+    for i in range(n):
+        if math.hypot(pts[i][0] - cx, pts[i][1] - cy) > 1e-9:
+            cands.append(((cx, cy), pts[i]))
+        for j in range(i + 1, n):
+            mx, my = (pts[i][0] + pts[j][0]) / 2, (pts[i][1] + pts[j][1]) / 2
+            dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+            if math.hypot(dx, dy) < 1e-9:
+                continue
+            cands.append(((mx, my), (mx - dy, my + dx)))
+            if math.hypot(mx - cx, my - cy) > 1e-9:
+                cands.append(((cx, cy), (mx, my)))
+    out = []
+    for a, b in cands:
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])) % 180
+        if any(abs((ang - o) % 180) < 2 or abs((ang - o) % 180) > 178 for o, _ in out):
+            continue
+        if _sym_about(f, a, b):
+            out.append((ang, (a, b)))
+    return [[[round(a[0], 1), round(a[1], 1)], [round(b[0], 1), round(b[1], 1)]] for _, (a, b) in sorted(out)]
+
+
+def _sides(poly):
+    n = len(poly)
+    return [(poly[i], poly[(i + 1) % n]) for i in range(n)]
+
+
+def _dir(s):
+    import math
+    return math.degrees(math.atan2(s[1][1] - s[0][1], s[1][0] - s[0][0])) % 180
+
+
+def _rel_seen(s1, s2):
+    d = abs(_dir(s1) - _dir(s2)) % 180
+    d = min(d, 180 - d)
+    return "parallel" if d <= SEEN else "perpendicular" if abs(d - 90) <= SEEN else "neither"
+
+
+def _pairs_seen(poly, rel):
+    S = _sides(poly)
+    return sum(_rel_seen(S[i], S[j]) == rel for i in range(len(S)) for j in range(i + 1, len(S)))
+
+
+def _len(s):
+    import math
+    return math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1])
+
+
+def _all_equal_seen(poly):
+    L = [_len(s) for s in _sides(poly)]
+    return max(L) - min(L) <= 0.03 * max(L)
+
+
+# a named kind of shape: the attributes that define it, each with the test it must pass
+KIND_DEF = {
+    "triangle": [("sides", lambda x: x == 3)],
+    "right_triangle": [("sides", lambda x: x == 3), ("right", lambda x: x == 1)],
+    "acute_triangle": [("sides", lambda x: x == 3), ("acute", lambda x: x == 3)],
+    "obtuse_triangle": [("sides", lambda x: x == 3), ("obtuse", lambda x: x == 1)],
+    "quadrilateral": [("sides", lambda x: x == 4)],
+    "rectangle": [("sides", lambda x: x == 4), ("right", lambda x: x == 4)],
+    "square": [("sides", lambda x: x == 4), ("right", lambda x: x == 4), ("equal", lambda x: x is True)],
+    "rhombus": [("sides", lambda x: x == 4), ("equal", lambda x: x is True)],
+    "parallelogram": [("sides", lambda x: x == 4), ("parallel", lambda x: x == 2)],
+    "trapezoid": [("sides", lambda x: x == 4), ("parallel", lambda x: x >= 1)],
+    "pentagon": [("sides", lambda x: x == 5)], "hexagon": [("sides", lambda x: x == 6)], "octagon": [("sides", lambda x: x == 8)],
+}
+
+
+def _is_kind(v):
+    preds = KIND_DEF[v[0]]
+    return len(v) - 1 == len(preds) and all(p(x) for (_, p), x in zip(preds, v[1:]))
+
+
+def _attr(poly, a):
+    if a == "sides":
+        return len(poly)
+    if a in ("right", "acute", "obtuse"):
+        return sum(_kind(_corner(poly, i)) == a for i in range(len(poly)))
+    if a == "equal":
+        return _all_equal_seen(poly)
+    if a == "parallel":
+        return _pairs_seen(poly, "parallel")
+    raise KeyError(a)
+
+
+def _kind_of_shape(poly, kind):
+    vals = []
+    for a, p in KIND_DEF[kind]:
+        vals.append(_attr(poly, a))
+        if not p(vals[-1]):
+            break
+    return _is_kind([kind, *vals])
+
+
+
+def _attrs_ok(poly, want):
+    """Whether a polygon has the attribute counts asked: {attribute: count or [op, count]}."""
+    import operator
+    ops = {">": operator.gt, ">=": operator.ge, "<": operator.lt, "<=": operator.le, "=": operator.eq}
+    for a, c in want.items():
+        x = _shape_attr({"polygon": poly}, a)
+        op, n = (c[0], c[1]) if isinstance(c, list) else ("=", c)
+        if x == "many":
+            if op in ("<", "<=", "="):
+                return False
+            continue
+        if not ops[op](x, n):
+            return False
+    return True
+
+
+def _shape_attr(f, a):
+    """An attribute count of a drawn figure: sides, right/acute/obtuse angles, parallel or perpendicular side
+    pairs, lines of symmetry."""
+    if a == "symmetry_lines":
+        L = _sym_lines(f)
+        return L if L == "many" else len(L)
+    if "polygon" not in f:
+        return 0
+    poly = f["polygon"]
+    if a == "sides":
+        return len(poly)
+    if a.endswith("_angles"):
+        return _attr(poly, a[:-7])
+    if a in ("parallel_pairs", "perpendicular_pairs"):
+        return _pairs_seen(poly, a[:-6])
+    raise KeyError(a)
+
+
+def _grid_polygon(n, test, size=4):
+    """The first convex polygon with n corners on the points of a size-by-size grid that passes `test`, searching
+    corners in order (smallest grid points first)."""
+    import itertools, math
+    pts = [(x, y) for y in range(size + 1) for x in range(size + 1)]
+    for combo in itertools.combinations(pts, n):
+        cx, cy = sum(p[0] for p in combo) / n, sum(p[1] for p in combo) / n
+        poly = sorted(combo, key=lambda p: math.atan2(p[1] - cy, p[0] - cx))
+        ok = True
+        for i in range(n):
+            a, b, c = poly[i - 1], poly[i], poly[(i + 1) % n]
+            if (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) <= 0:
+                ok = False
+                break
+        if ok and test([list(p) for p in poly]):
+            return [list(p) for p in poly]
+    return None
+
+
+_SIDES_OF = {"triangle": 3, "right_triangle": 3, "acute_triangle": 3, "obtuse_triangle": 3, "quadrilateral": 4,
+             "rectangle": 4, "square": 4, "rhombus": 4, "parallelogram": 4, "trapezoid": 4, "pentagon": 5, "hexagon": 6, "octagon": 8}
+
+
+# the named kinds just inside each kind: a shape drawn for a kind is of none of them, so the kind is the most
+# exact name it has (a rectangle drawn is not a square)
+_INSIDE = {"rectangle": ["square"], "rhombus": ["square"], "parallelogram": ["rectangle", "rhombus"],
+           "trapezoid": ["parallelogram"], "quadrilateral": ["trapezoid"]}
+
+
+def _draw_kind(kind):
+    return _grid_polygon(_SIDES_OF[kind], lambda poly: _kind_of_shape(poly, kind) and not any(_kind_of_shape(poly, k) for k in _INSIDE.get(kind, [])),
+                         size=4 if _SIDES_OF[kind] < 8 else 6)
+
+
+def _draw_with(want):
+    return _grid_polygon(want["sides"], lambda poly: _attrs_ok(poly, {k: v for k, v in want.items() if k != "sides"}), size=4)
+
+
+def _merge(segs):
+    """A drawing of segments as its maximal segments: overlapping or touching segments on one line are one."""
+    from fractions import Fraction as Fr
+    out = []
+    for s in segs:
+        out.append(sorted([tuple(map(Fr, s[0])), tuple(map(Fr, s[1]))]))
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                (a, b), (c, d) = out[i], out[j]
+                cross = lambda o, p, q: (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+                if cross(a, b, c) == 0 and cross(a, b, d) == 0 and not (b < c or d < a):
+                    out[i] = [min(a, c), max(b, d)]
+                    del out[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return sorted([[list(map(lambda x: int(x) if x.denominator == 1 else float(x), p)) for p in s] for s in out])
+
+
+def _sym_count(segs):
+    L = _sym_lines({"segments": segs})
+    return L if L == "many" else len(L)
+
+
+def _complete_sym(segs, k):
+    """Given segments, a figure containing them with exactly k lines of symmetry, by the fewest moves: each move
+    either adds the mirror image of the whole drawing across a grid line (vertical or horizontal, through a
+    grid point or halfway between), or adds one grid segment of length 1 at an end of the drawing."""
+    import itertools
+    start = _merge(segs)
+    xs = [p[0] for s in start for p in s]
+    ys = [p[1] for s in start for p in s]
+    axes = [((c / 2, 0), (c / 2, 1)) for c in range(2 * min(xs), 2 * max(xs) + 1)] + \
+           [((0, c / 2), (1, c / 2)) for c in range(2 * min(ys), 2 * max(ys) + 1)]
+    ends = sorted({tuple(p) for s in start for p in s})
+    def moves(d):
+        for a, b in axes:
+            yield _merge(d + [[list(_reflect(p, a, b)) for p in s] for s in d])
+        for (x, y) in ends:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                yield _merge(d + [[[x, y], [x + dx, y + dy]]])
+    frontier = [start]
+    for depth in range(3):
+        for d in frontier:
+            if _sym_count(d) == k:
+                return d
+        frontier = [m for d in frontier for m in moves(d)]
+    return None
+
+
+def _simple(poly):
+    """Whether a polygon's sides cross nowhere but at shared corners, and no three corners in a row are on one line."""
+    n = len(poly)
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    for i in range(n):
+        if cr(poly[i - 1], poly[i], poly[(i + 1) % n]) == 0:
+            return False
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            c, d = poly[j], poly[(j + 1) % n]
+            if cr(a, b, c) * cr(a, b, d) < 0 and cr(c, d, a) * cr(c, d, b) < 0:
+                return False
+    return True
+
+
+def _possible(kind, cond):
+    """Whether a shape of a named kind can have the attribute counts asked: a convex or other simple polygon of
+    that kind with them, on a 4-by-4 grid of points."""
+    import itertools
+    n = _SIDES_OF[kind]
+    pts = [(x, y) for y in range(5) for x in range(5)]
+    for combo in itertools.combinations(pts, n):
+        for rest in itertools.permutations(combo[1:]):
+            if rest[0] > rest[-1]:
+                continue
+            poly = [list(combo[0]), *map(list, rest)]
+            if _simple(poly) and _kind_of_shape(poly, kind) and _attrs_ok(poly, cond):
+                return True
+    return False
+
+
+# the lines of symmetry of a named kind, as a learner recalls them for the kind in general
+_SYM_OF_KIND = {"square": 4, "rectangle": 2, "rhombus": 2, "equilateral_triangle": 3, "isosceles_triangle": 1,
+                "circle": "many", "parallelogram": 0}
+
+# what kind every angle of a named kind of shape is
+_ANGLE_OF_KIND = {"acute_triangle": "acute", "rectangle": "right", "square": "right"}
+
+
 def _int(*xs):
     return all(isinstance(x, int) and not isinstance(x, bool) for x in xs)
 
@@ -863,6 +1181,48 @@ PRODUCTIONS = {
                           in_bounds=lambda v: isinstance(v[0], list) and v[1] in v[0]),
     # whether two names (a kind, a word) are the same (inputs: the two)
     "test.same": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(isinstance(x, str) for x in v)),
+    # ---- shapes, as seen in a drawing
+    # pairs of sides that look parallel, or perpendicular (input: the drawn polygon)
+    "geo.parallel_pairs": dict(role="recognize", arity=1, run=lambda v: _pairs_seen(v[0]["polygon"], "parallel"), in_bounds=lambda v: isinstance(v[0], dict) and "polygon" in v[0]),
+    "geo.perpendicular_pairs": dict(role="recognize", arity=1, run=lambda v: _pairs_seen(v[0]["polygon"], "perpendicular"), in_bounds=lambda v: isinstance(v[0], dict) and "polygon" in v[0]),
+    # whether all the sides look the same length (input: the drawn polygon)
+    "geo.equal_sides": dict(role="recognize", arity=1, run=lambda v: _all_equal_seen(v[0]["polygon"]), in_bounds=lambda v: isinstance(v[0], dict) and "polygon" in v[0]),
+    # the lines a figure folds onto itself along (input: the drawn figure)
+    "geo.symmetry_lines": dict(role="recognize", arity=1, run=lambda v: _sym_lines(v[0]), in_bounds=lambda v: isinstance(v[0], dict)),
+    # whether folding along a drawn line puts the figure on itself (inputs: the figure, the line)
+    "geo.folds_on": dict(role="recognize", arity=2, run=lambda v: _sym_about(v[0], *v[1]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], list) and len(v[1]) == 2),
+    # how two drawn sides or lines sit: parallel, perpendicular or neither (inputs: the two, each two points)
+    "geo.relation": dict(role="recognize", arity=2, run=lambda v: _rel_seen(v[0], v[1]), in_bounds=lambda v: all(isinstance(x, list) and len(x) == 2 for x in v)),
+    # whether a shape is of a named kind, from the attributes that define the kind, checked in order until one
+    # fails (inputs: the kind, then each attribute found)
+    "geo.is_kind": dict(role="infer", arity=None, run=lambda v: _is_kind(v), in_bounds=lambda v: v[0] in KIND_DEF and 1 <= len(v) - 1 <= len(KIND_DEF[v[0]])),
+    # an attribute count of a drawn figure, seen (inputs: the figure, the attribute)
+    "geo.attribute": dict(role="recognize", arity=2, run=lambda v: _shape_attr(v[0], v[1]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], str)),
+    # whether a count meets a condition: a count, or [op, count] (inputs: the count, the condition)
+    "test.meets": dict(role="infer", arity=2, run=lambda v: (v[0] != "many" or (isinstance(v[1], list) and v[1][0] in (">", ">="))) and (v[0] == "many" or (
+        {">": v[0] > v[1][1], ">=": v[0] >= v[1][1], "<": v[0] < v[1][1], "<=": v[0] <= v[1][1], "=": v[0] == v[1][1]}[v[1][0]] if isinstance(v[1], list) else v[0] == v[1])),
+                       in_bounds=lambda v: (_int(v[0]) or v[0] == "many") and (_int(v[1]) or isinstance(v[1], list))),
+    # whether a count is more than zero (input: the count)
+    "test.positive": dict(role="infer", arity=1, run=lambda v: v[0] > 0, in_bounds=lambda v: _int(v[0]) and v[0] >= 0),
+    # a drawing on a grid of points: of a named kind, or with given attribute counts (input: the kind or counts)
+    "draw.shape_of_kind": dict(role="execute", arity=1, run=lambda v: {"polygon": _draw_kind(v[0])}, in_bounds=lambda v: v[0] in _SIDES_OF),
+    "draw.shape_with": dict(role="execute", arity=1, run=lambda v: {"polygon": _draw_with(v[0])}, in_bounds=lambda v: isinstance(v[0], dict) and _int(v[0].get("sides"))),
+    # segments added on the grid so the figure has exactly k lines of symmetry (inputs: the segments, k)
+    "draw.complete_symmetry": dict(role="execute", arity=2, run=lambda v: {"segments": _complete_sym(v[0]["segments"], v[1])},
+                                   in_bounds=lambda v: isinstance(v[0], dict) and _int(v[1])),
+    # the mirror image of a drawn half across a line (inputs: the half, the line)
+    "draw.reflect": dict(role="execute", arity=2, run=lambda v: [[round(c, 1) for c in _reflect(q, *v[1])] for q in v[0]],
+                         in_bounds=lambda v: isinstance(v[0], list) and isinstance(v[1], list) and len(v[1]) == 2),
+    # a line drawn through a point of a line, perpendicular to it (input: the line)
+    "draw.perpendicular": dict(role="execute", arity=1, run=lambda v: {"perpendicular_to": v[0]}, in_bounds=lambda v: isinstance(v[0], dict)),
+    # the lines of symmetry of a named kind, recalled; the kind of every angle of a named kind
+    "geo.symmetry_of_kind": dict(role="recognize", arity=1, run=lambda v: _SYM_OF_KIND[v[0]], in_bounds=lambda v: v[0] in _SYM_OF_KIND),
+    "geo.angle_of_kind": dict(role="recognize", arity=1, run=lambda v: _ANGLE_OF_KIND[v[0]], in_bounds=lambda v: v[0] in _ANGLE_OF_KIND),
+    # a triangle's kind from the kinds of its angles (inputs: the three kinds)
+    "geo.triangle_kind": dict(role="infer", arity=3, run=lambda v: "right" if "right" in v else "obtuse" if "obtuse" in v else "acute",
+                              in_bounds=lambda v: all(x in ("acute", "right", "obtuse") for x in v)),
+    # whether a shape of a named kind can have attribute counts (inputs: the kind, the counts)
+    "geo.can_have": dict(role="infer", arity=2, run=lambda v: _possible(v[0], v[1]), in_bounds=lambda v: v[0] in _SIDES_OF and isinstance(v[1], dict)),
     # ---- angles
     # an angle's kind from its measure: acute below 90, right at 90, obtuse between, straight at 180
     "ang.kind": dict(role="recognize", arity=1, run=lambda v: _kind_exact(v[0]), in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 180),
