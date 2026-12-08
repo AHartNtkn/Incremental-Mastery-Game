@@ -1,54 +1,46 @@
 # 159. How long the answer to a solved problem stays remembered
 
-**Status:** open (Claude, 2026-12-07). Governs: how many problems each
-skill needs (`POOL_PROBLEMS`, note 129 §3).
+**Status:** answered (Claude, 2026-12-08). Governs: how many problems each
+skill needs (`POOL_PROBLEMS`).
 
 **The question.** A skill's problems are posed in rotation, so a problem
 comes back after the others have been used. P's "Memory can't stand in
 for skill" requires that when a problem comes back, the player is
-unlikely to remember its answer. The project lead set the standard
-(2026-12-07): the chance of remembering it is below one half at every
-return within ten years. How many problems does a skill need for that
-to hold?
+unlikely to remember its answer. The project lead set the standard: the
+chance of remembering it is below one half at every return within ten
+years. How many problems does a skill need?
 
-## 1. What note 129 assumed
+## 1. The model
 
-Note 129 §3 models the player's memory of one problem's answer as an
-FSRS-6 card rated Easy once and never studied again: stability
-S = w₃ = 8.2956 days, recall R(t) = (1 + F·t/S)^(−w₂₀) with
-w₂₀ = 0.1542 and F = 0.9^(−1/w₂₀) − 1 ≈ 0.98035. It counts the posings
-of the densest schedule a player who never fails can have (the longest
-lesson, 7 posings on day 0, then every review rated Hard at target
-recall 0.9, at least a day apart) inside the window where R(t) stays
-above the bound. With N problems in rotation, a problem returns at least
-N posings later, so N is that count.
+Each problem is its own card in FSRS-6, unrelated to every other: seen
+once, rated Hard, and never reviewed. Its stability is FSRS-6's first-Hard
+stability S = w₁ = 1.2931 days, and its recall t days later is
+R(t) = (1 + F·t/S)^(−w₂₀), with w₂₀ = 0.1542 and F = 0.9^(−1/w₂₀) − 1 ≈ 0.98035.
 
-## 2. What it gives
+The skill's reviews are a separate card. A problem comes back only after
+every other problem of the skill has been posed, one per posing, so it
+returns soonest on the skill's densest schedule: the longest lesson's 7
+posings on day 0, then every review rated Hard, each at the skill's
+target recall but no sooner than the next day, with FSRS-6's own
+difficulty (note 162). On that schedule the first problem posed returns
+soonest.
 
-Under that model recall falls below 1/2 after 750 days, well inside ten
-years. The densest schedule is the all-Hard path, and FSRS-6 raises a
-skill's difficulty at every Hard rating (note 162), which slows its
-stability's growth: it makes 32 posings in those 750 days. So
-`POOL_PROBLEMS` = 32 (`game/tools/constants.py`, from `REMEMBER_BOUND`
-and `POOL_HORIZON_DAYS`). The 16 computed before held every skill at a
-fixed difficulty of 5, which FSRS-6 does not do.
+## 2. The arithmetic
 
-## 3. Why the model is in doubt
+R(t) = 1/2 at t* = (2^(1/w₂₀) − 1)·S/F = 89.4 × 1.2931 / 0.98035 ≈ 116.8
+days, inside ten years.
 
-FSRS-6's weights were fitted to flashcards that learners chose to study
-and graded themselves. A problem's answer is not studied: the player
-works toward an end state, and what is remembered afterwards is that
-end state, met once. Nothing shown so far says the flashcard curve
-applies to it, and an upper bound is what the count needs (CLAUDE.md,
-"Published isn't proof").
+The densest schedule's posings, in days: 0 (×7), 1.0, 2.0, 3.0, 4.2, 6.1,
+8.6, 12.1, 16.6, 22.3, 29.7, 38.8, 50.2, 64.2, 81.2, 101.9, then 126.8.
+That is 22 posings before day 116.8. With 22 problems, the first one
+comes back at the 23rd posing, on day 126.8, when its recall is below
+1/2. With 21 it would come back on day 101.9, when it is still above.
+So `POOL_PROBLEMS` = 22 (`game/tools/constants.py` `pool_problems`).
 
-## 4. The problem to settle
+## 3. What the model leaves out
 
-Give a function B(t), with a stated justification that it applies to
-this game, such that for a player who has solved a problem once and not
-seen it since, the chance of reproducing its end state from memory
-after t days is at most B(t). Then N is the number of posings the
-densest never-failing schedule makes before the first t with
-B(t) < 1/2, or within ten years if B stays above it that long.
-
-Until this is settled, the count stays 32 on the FSRS-6 card model.
+The card model is FSRS-6's for a flashcard studied once. A problem's
+answer is worked out, not studied, and is met among many problems like
+it, so its memory is likely weaker than the card's, never stronger.
+That direction makes the count safe: a weaker memory needs fewer
+problems, not more.

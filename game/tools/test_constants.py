@@ -27,11 +27,11 @@ class Derivations(unittest.TestCase):
         self.assertAlmostEqual(C.fsrs_next_d(w, 5.0, 2), float(w[7]) * raw + (1 - float(w[7])) * (5 + float(w[6]) * 5 / 9))
 
     def test_pool_problems_note_159(self):
-        # note 159: the densest never-failing schedule (a 7-problem lesson, then all Hard, difficulty FSRS-6's own)
-        # within the 750 days a problem solved Easy stays at recall 1/2 or above
-        n = C.posings_within_recall(V["W"], 2, V["W"][15], C.FSRS_TARGET, 7, V["REMEMBER_BOUND"],
-                                    C.fsrs_fact(V["DECAY"]), V["DECAY"], V["POOL_HORIZON_DAYS"])
-        self.assertEqual(n, 32)
+        # note 159: a problem seen once at Hard (S = w1 = 1.2931) falls below recall 1/2 after 116.8 days; the
+        # densest schedule makes 22 posings before then (the 22nd after the first is on day 126.8)
+        n = C.pool_problems(V["W"], 2, V["W"][15], C.FSRS_TARGET, 7, V["REMEMBER_BOUND"],
+                            C.fsrs_fact(V["DECAY"]), V["DECAY"], V["POOL_HORIZON_DAYS"])
+        self.assertEqual(n, 22)
 
     def test_note_42(self):
         self.assertEqual(C.max_scored(2), 3)

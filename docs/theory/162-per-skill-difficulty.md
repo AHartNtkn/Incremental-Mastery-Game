@@ -22,5 +22,5 @@ gives. It also carries `RHO`, a lesson success ceiling of 0.9 that only the plan
 
 A taught lesson now leaves difficulty 6.39 (`D_LESSON`: D₀(Again) = w₄, then two same-day Good ratings), so
 a skill grows more slowly than at the old 5: the stability at mastery falls from 2.72 to 2.15 days. On the
-all-Hard path difficulty climbs towards 10, so the densest schedule makes 32 posings in note 159's window,
-not 16; `POOL_PROBLEMS` is 32.
+all-Hard path difficulty climbs towards 10, so the densest schedule poses a skill more often; note 159
+counts its problems on that schedule.
