@@ -151,20 +151,19 @@ def _reflect(q, a, b):
 
 
 def _sym_about(f, a, b):
-    """Whether folding the figure on the line through a and b puts it on itself, as a learner judges a fold."""
+    """Whether folding the figure on the line through a and b puts it on itself, as a learner judges a fold:
+    every drawn edge lands on a drawn edge."""
     import math
     pts, edges = _pts(f)
     xs, ys = [q[0] for q in pts], [q[1] for q in pts]
     tol = 0.03 * math.hypot(max(xs) - min(xs), max(ys) - min(ys))
-    img = {}
-    for i, q in enumerate(pts):
-        r = _reflect(q, a, b)
-        j = min(range(len(pts)), key=lambda k: math.hypot(pts[k][0] - r[0], pts[k][1] - r[1]))
-        if math.hypot(pts[j][0] - r[0], pts[j][1] - r[1]) > tol:
+    near = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1]) <= tol
+    segs = [(pts[i], pts[j]) for i, j in edges]
+    for p, q in segs:
+        p2, q2 = _reflect(p, a, b), _reflect(q, a, b)
+        if not any((near(p2, r) and near(q2, s_)) or (near(p2, s_) and near(q2, r)) for r, s_ in segs):
             return False
-        img[i] = j
-    es = {frozenset(e) for e in edges}
-    return all(frozenset((img[i], img[j])) in es for i, j in edges)
+    return True
 
 
 def _sym_lines(f):
