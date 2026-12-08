@@ -294,3 +294,40 @@ U(S, 2025, {21: "fractions with denominators 10 and 100", 22: "missing addend: t
             33: "classify figures by sides and angles; justify a name", 34: "equation for a comparison word problem", 35: "six-digit numbers rounding to a hundred thousand",
             36: "mixed numbers between two mixed numbers", 37: "weight word problem", 38: "model of an equal fraction; equal fractions greater than 1",
             39: "equation for adding like fractions past one", 40: "part of a circle an angle turns through"})
+
+# ============================================================= MCAS 2026
+P(S, "2026 1", "line_plot_make", data={"1 1/2": 2, "1 3/4": 1, "2": 4, "2 1/2": 3})
+P(S, "2026 2", "shape_kind_from_attributes", attributes=["no right angles", "only one pair of parallel sides"], kinds=["rectangle", "rhombus", "square", "trapezoid"])
+P(S, "2026 3", "models_as_hundredths_sum", tenths=4, hundredths=8)
+P(S, "2026 4", "expr_among_equal", x="1 7/8", exprs=["1 + 3/8 + 3/8", "1 + 4/8 + 3/8", "1 + 8/8 + 3/8", "1/8 + 6/8 + 1/8", "2/8 + 6/8 + 1/8", "8/8 + 6/8 + 1/8"])
+P(S, "2026 5ab", "times_as_many", a=3, k=7)
+P(S, "2026 5c", "times_as_many_find_k", a=4, b=36)
+P(S, "2026 5d", "times_as_many", a=11, k=5)
+P(S, "2026 6", "nl_locate", x="5/3", line={"from": "0", "to": "2", "parts": 12})
+P(S, "2026 7", "angle_whole_from_parts", parts=[87, 38, 17])
+P(S, "2026 8", "expr_among_equal", x="9 × 5/12", exprs=["5 × 1/12", "5 × 9/12", "9 × 1/12", "45 × 1/12", "45 × 5/12"])
+P(S, "2026 9a", "pattern_term", start=4, step=4, n=5, what="pencils: step n is n separate squares of 4 pencils")
+P(S, "2026 9b", "pattern_term", start=4, step=4, n=9, what="pencils")
+P(S, "2026 10", "angles_of_kind_among", figure="octagon ABCDEFGH with a notch FGDE in its bottom side; sides AH vertical, HG horizontal",
+  angles=["BAH", "ABC", "BCD", "AHG"], kind="right")
+for i, (x, y) in enumerate([("1.32", "1.23"), ("2.33", "2.3"), ("4.03", "4.03"), ("5.89", "5.99"), ("7.92", "7.98"), ("8.9", "8.09")]):
+    P(S, f"2026 11 {i+1}", "dec_compare", x=x, y=y)
+P(S, "2026 12a", "digits_number_rounding", digits=[2, 8, 4, 0], u=1000, t=4000, which="any")
+P(S, "2026 12b", "digits_number_rounding", digits=[9, 3, 8, 5], u=1000, t=4000, which="greatest")
+P(S, "2026 12c", "digits_number_rounding", digits=[5, 9, 3, 4], u=100, t=3500, which="least")
+P(S, "2026 12d", "digits_number_rounding", digits=list(range(10)), u=100, t=9700, which="any", choose=4)
+P(S, "2026 13", "measure_order", xs=["7 m", "7 km", "7 mm", "7 cm"], direction="least to greatest")
+P(S, "2026 14", "sum", a=68713, b=4529)
+P(S, "2026 15", "protractor_read", rays=[(0, 180), (22, 158)])
+P(S, "2026 16", "shapes_of_kind", shapes={"A": "arrow", "B": "trapezoid with two right angles", "C": "hexagon, longer than tall, symmetric both ways", "D": "half ring"}, of="exactly 2 lines of symmetry")
+P(S, "2026 17", "quotient_remainder", a=1327, b=3)
+P(S, "2026 18", "frac_difference", x="8 2/4", y="2 3/4")
+P(S, "2026 19", "missing_tenths_numerator", a=19, s=39)
+P(S, "2026 20", "groups_total", k=4, x="2/3")
+U(S, 2026, {21: "rectangle area and its units", 22: "angle of a number of one-degree angles", 23: "digit worth 10 times a digit in a given number",
+            24: "fractions from models; compare unlike fractions", 25: "subtract then divide; interpret a remainder", 26: "shapes with parallel and perpendicular sides",
+            27: "six-digit minus four-digit", 28: "figure with a line of symmetry", 29: "order four six-digit numbers", 30: "three-digit divided by one-digit",
+            31: "expression for a four-digit times one-digit product", 32: "multi-step multiply and add", 33: "feature of a pattern from start and rule",
+            34: "model of an equal fraction", 35: "measure to the nearest centimeter; multiply, add, convert meters to centimeters",
+            36: "plotted point for a decimal", 37: "prime numbers", 38: "add and subtract mixed numbers", 39: "figure with only obtuse angles",
+            40: "statement for a comparison equation"})

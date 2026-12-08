@@ -344,3 +344,8 @@ form("model_decimal_less", "a shaded hundredths model", "a decimal less than the
 form("scale_read", "a scale's labels and marks, and a level on it", "the amount the level shows")
 form("measure_between", "two amounts of the same kind in different units, and a unit", "an amount in that unit between them")
 form("pattern_next_from_terms", "the first terms of a pattern made by one rule", "the next term")
+form("shape_kind_from_attributes", "attributes of a shape (right angles, parallel sides) and a list of kinds", "the kind it could be")
+form("models_as_hundredths_sum", "a tenths model and a hundredths model, each shaded", "their sum written as hundredths")
+form("angles_of_kind_among", "a figure, a list of its angles and a kind (acute, right, obtuse)", "the angles of that kind")
+form("digits_number_rounding", "digits to use once each, a unit u, a target t, and which (any, greatest or least)", "a number made of the digits that rounds to t at the nearest u")
+form("missing_tenths_numerator", "an equation a/100 + k/10 = s/100", "the numerator k")
