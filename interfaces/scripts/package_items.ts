@@ -10,6 +10,7 @@
 //   content/<subject>/procedure/translation_types.json  each step type's component (the types stage): the
 //                                                    template guessing beats least, and the instrument's laws;
 //   content/<subject>/names.json                     the player-facing words for each step type;
+//   content/<subject>/number_words.json              numbers its pages may write as words, where there are any;
 //   content/<subject>/procedure/productions.py       which step types have a finite domain (`domain`).
 //
 // Writes interfaces/src/<subject>/items.json (schema skill-items/1) and interfaces/src/<subject>/index.ts, the
@@ -88,13 +89,10 @@ for (const [r, m] of optionsOf) {
 if (components.copy) components.copy.base = true;
 for (const [r, m] of optionsOf) components[r].options = [...m.values()].sort((a, b) => canon(a).localeCompare(canon(b)));
 
-/** Numbers a page may write as words ("twice as many", "three times as many"): shown as much as a numeral is.
- *  "One" is left out: on a page it is mostly not a quantity ("one of them"). */
-const NUMBER_WORDS: Record<string, number> = Object.fromEntries([
-  ["twice", 2], ["thrice", 3],
-  ..."two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"
-    .split(" ").map((w, i) => [w, i + 2] as [string, number]),
-]);
+/** Numbers a page may write as words ("twice as many"), each with its value: content/<subject>/number_words.json,
+ *  where the subject's pages write any. */
+const NUMBER_WORDS: Record<string, number> = existsSync(join(PROC, "..", "number_words.json"))
+  ? (JSON.parse(readFileSync(join(PROC, "..", "number_words.json"), "utf8")) as { words: Record<string, number> }).words : {};
 
 /** What guessing passes one act at most. A relation (the relation field: an operation and its quantities) is
  *  guessed by taking the operation the skill's problems use most (an answer sheet) and quantities among the

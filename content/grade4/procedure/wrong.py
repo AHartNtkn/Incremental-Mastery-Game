@@ -32,6 +32,9 @@ Sources:
           Handbook of Research on Mathematics Teaching and Learning, 243-275.
 """
 
+import json
+from pathlib import Path
+
 
 def _digits(n):
     return [int(c) for c in str(n)][::-1]
@@ -59,8 +62,8 @@ class Any:
         self.ways = list(ways)
 
 
-# numbers a story may write as words ("three times as many"); "one" is left out, being mostly not a quantity
-_WORDS = dict(zip("two three four five six seven eight nine ten eleven twelve".split(), range(2, 13)))
+# numbers a story may write as words ("twice", "three times as many"): ../number_words.json
+_WORDS = json.loads((Path(__file__).resolve().parent.parent / "number_words.json").read_text())["words"]
 
 
 def _story_numbers(v):

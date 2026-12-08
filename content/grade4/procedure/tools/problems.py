@@ -177,8 +177,6 @@ def solve_steps(rule, prob):
         raise Refused("a problem of several steps writes its `page` and two or more `steps`")
     if any(not isinstance(i, int) or not 0 <= i < len(page) for st in asked for i in st.get("inputs", [])):
         raise Refused("a step's inputs name places on the page")
-    if set(range(len(page))) - {i for st in asked for i in st["inputs"]}:
-        raise Refused("every value on the page is an input of some step asked")
     steps, checks = [], []
     for k, st in enumerate(asked, 1):
         one = {"inputs": [page[i] for i in st["inputs"]], **{x: st[x] for x in ("result", "options", "feature") if x in st}}
