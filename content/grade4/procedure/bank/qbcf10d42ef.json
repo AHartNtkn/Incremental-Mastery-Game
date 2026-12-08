@@ -1,0 +1,328 @@
+{
+ "id": "qbcf10d42ef",
+ "family": "frac_difference(x,y)#5",
+ "givens": {
+  "x": [
+   1,
+   2,
+   5
+  ],
+  "y": [
+   3,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:x#1",
+      "given:y#0"
+     ],
+     "result": "trade a whole",
+     "reason": "2 parts are fewer than 3: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 0,
+     "reason": "one whole fewer: 1 − 1",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:x#2"
+     ],
+     "result": [
+      5,
+      5
+     ],
+     "reason": "a whole is 5/5",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "given:x#1"
+     ],
+     "result": 7,
+     "reason": "add one whole's parts and the parts: 5 + 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "given:y#0"
+     ],
+     "result": 4,
+     "reason": "take the parts taken away from the parts: 7 − 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:y#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:x#2"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "4 parts of size 1/5 are 4/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:x#2"
+     ],
+     "result": [
+      5,
+      5
+     ],
+     "reason": "a whole is 5/5",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:x#1"
+     ],
+     "result": 7,
+     "reason": "add the parts in the wholes and the extra parts: 5 + 2",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:x#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2",
+      "given:y#0"
+     ],
+     "result": 4,
+     "reason": "take the parts taken away from the first number's parts: 7 − 3",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:y#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s3",
+      "given:x#2"
+     ],
+     "result": "keep the fraction",
+     "reason": "4 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:x#2"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "4 parts of size 1/5 are 4/5",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:x#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s2#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:x#2"
+     ]
+    }
+   ]
+  }
+ ]
+}

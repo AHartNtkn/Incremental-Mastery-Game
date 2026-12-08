@@ -1,0 +1,214 @@
+{
+ "id": "q818495df84",
+ "family": "frac_difference(x,y)#2",
+ "givens": {
+  "x": 1,
+  "y": [
+   8,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 0,
+     "reason": "one whole fewer: 1 − 1",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "a whole is 10/10",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:y#0"
+     ],
+     "result": 2,
+     "reason": "take the parts taken away from the parts: 10 − 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:y#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:y#1"
+     ],
+     "result": [
+      2,
+      10
+     ],
+     "reason": "2 parts of size 1/10 are 2/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3#0",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "a whole is 10/10",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:y#0"
+     ],
+     "result": 2,
+     "reason": "take the parts taken away from the first number's parts: 10 − 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "given:y#1"
+     ],
+     "result": "keep the fraction",
+     "reason": "2 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:y#1"
+     ],
+     "result": [
+      2,
+      10
+     ],
+     "reason": "2 parts of size 1/10 are 2/10",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s2#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:y#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

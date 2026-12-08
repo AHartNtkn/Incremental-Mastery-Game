@@ -1,0 +1,301 @@
+{
+ "id": "q3ebfb6e99a",
+ "family": "groups_total(k,x)#2",
+ "givens": {
+  "k": 5,
+  "x": 19
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      9,
+      1
+     ],
+     "reason": "write the amount in each, 19, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "step:s1#1"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "given:k"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:1"
+     ],
+     "result": 50,
+     "reason": "1 ten × 5 = 5 tens, which is 50",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:k"
+     ],
+     "result": 45,
+     "reason": "the ones digit of the amount in each times the ones digit of the number of groups: 9 × 5 = 45",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:k"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write the second of the partial products, 45, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s6#0",
+      "step:s5#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 9,
+     "reason": "add the tens digits: 5 + 4",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 95,
+     "reason": "read the sum off the chart: 95",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:x",
+      "given:k"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "given:k"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:k"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_add_many",
+     "parent": 5,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

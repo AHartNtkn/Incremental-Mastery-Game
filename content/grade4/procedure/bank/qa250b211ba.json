@@ -1,0 +1,74 @@
+{
+ "id": "qa250b211ba",
+ "family": "whole_times_frac(k,x)",
+ "givens": {
+  "k": 2,
+  "x": [
+   3,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:x#0"
+     ],
+     "result": 6,
+     "reason": "multiply the number of groups by the parts in each: 2 × 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:x#1"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

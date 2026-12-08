@@ -1,0 +1,74 @@
+{
+ "id": "q22c32c14bd",
+ "family": "groups_total(k,x)",
+ "givens": {
+  "k": 8,
+  "x": [
+   1,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "given:x#0"
+     ],
+     "result": 8,
+     "reason": "8 × 1 is 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:x#1"
+     ],
+     "result": [
+      8,
+      10
+     ],
+     "reason": "8 parts of size 1/10 is 8/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,717 @@
+{
+ "id": "q604ca6298f",
+ "family": "frac_missing_addend(a,s)#4",
+ "givens": {
+  "a": [
+   15,
+   100
+  ],
+  "s": [
+   1,
+   55,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:s#1",
+      "given:a#0"
+     ],
+     "result": "subtract as is",
+     "reason": "55 parts are enough to take 15 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s#1"
+     ],
+     "result": [
+      5,
+      5
+     ],
+     "reason": "write the parts, 55, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:s#1",
+         "given:a#0"
+        ],
+        "out": "step:s8",
+        "span": 7
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the parts taken away, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens digits: 5 − 1",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s3#1"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s5"
+     ],
+     "result": 40,
+     "reason": "read the difference off the chart: 40",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "given:s#2"
+     ],
+     "result": [
+      40,
+      100
+     ],
+     "reason": "40 parts of size 1/100 are 40/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mix.write",
+     "inputs": [
+      "given:s#0",
+      "step:s9"
+     ],
+     "result": [
+      1,
+      40,
+      100
+     ],
+     "reason": "1 and 40/100: 1 40/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:s#1",
+      "given:a#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "given:s#1",
+      "given:a#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s3#0",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s3#1",
+      "step:s4#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:s#2"
+     ],
+     "result": [
+      100,
+      100
+     ],
+     "reason": "a whole is 100/100",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1#0",
+      "given:s#1"
+     ],
+     "result": 155,
+     "reason": "add the parts in the wholes and the extra parts: 100 + 55",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:s#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      5,
+      5,
+      1
+     ],
+     "reason": "write the first number's parts, 155, in the place-value chart, one digit per place",
+     "in": [
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:a#0"
+        ],
+        "out": "step:s10",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a#0"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the parts taken away, 15, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#0",
+         "step:s4#0"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens digits: 5 − 1",
+     "after": [
+      "step:s7"
+     ],
+     "in": [
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s4#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8",
+      "step:s6"
+     ],
+     "result": 140,
+     "reason": "read the difference off the chart: 140",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s10",
+      "given:s#2"
+     ],
+     "result": "make a whole",
+     "reason": "140 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s10",
+      "given:s#2"
+     ],
+     "result": [
+      1,
+      40
+     ],
+     "reason": "140 hundredths: 1 whole and 40 hundredths",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s12#1",
+      "given:s#2"
+     ],
+     "result": [
+      40,
+      100
+     ],
+     "reason": "40 parts of size 1/100 are 40/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s12#0",
+      "step:s13"
+     ],
+     "result": [
+      1,
+      40,
+      100
+     ],
+     "reason": "1 and 40/100: 1 40/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:s#0",
+      "given:s#1",
+      "given:s#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s2#0",
+      "given:s#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:a#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "step:s3",
+      "given:a#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s4#0",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s4#1",
+      "step:s5#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "given:s#2"
+     ]
+    }
+   ]
+  }
+ ]
+}

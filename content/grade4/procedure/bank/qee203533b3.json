@@ -1,0 +1,101 @@
+{
+ "id": "qee203533b3",
+ "family": "frac_sum(xs)#2",
+ "givens": {
+  "xs": [
+   [
+    1,
+    6
+   ],
+   [
+    9,
+    6
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#0#0"
+     ],
+     "result": 10,
+     "reason": "add the second of the parts and the first of the parts: 9 + 1",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#1"
+     ],
+     "result": [
+      10,
+      6
+     ],
+     "reason": "10 parts of size 1/6 is 10/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

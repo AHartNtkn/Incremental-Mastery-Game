@@ -1,0 +1,230 @@
+{
+ "id": "q6ff4da0341",
+ "family": "frac_sum(xs)#2",
+ "givens": {
+  "xs": [
+   [
+    4,
+    10
+   ],
+   [
+    30,
+    100
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:xs#0#0"
+     ],
+     "result": 40,
+     "reason": "4 tenths is 40 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "given:xs#1#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the first of the parts, 40, in the place-value chart, one digit per place",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1#0"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the second of the parts, 30, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 4 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 70,
+     "reason": "read the sum off the chart: 70",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "given:xs#1#1"
+     ],
+     "result": [
+      70,
+      100
+     ],
+     "reason": "70 parts of size 1/100 is 70/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_add_many",
+     "parent": 1,
+     "params": [
+      "step:s1",
+      "given:xs#1#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

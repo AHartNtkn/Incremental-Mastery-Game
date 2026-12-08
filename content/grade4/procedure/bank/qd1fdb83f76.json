@@ -1,0 +1,56 @@
+{
+ "id": "qd1fdb83f76",
+ "family": "groups_total(k,x)#3",
+ "givens": {
+  "k": 100,
+  "x": [
+   1,
+   "g"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.one",
+     "inputs": [
+      "given:k",
+      "given:x#0"
+     ],
+     "result": 100,
+     "reason": "100 × 1 is 100",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

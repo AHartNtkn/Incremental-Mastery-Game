@@ -21,11 +21,39 @@ import construct  # noqa: E402
 COLLECTED = json.loads((PROC / "domain" / "collect" / "solve_these.json").read_text())
 
 
-def family_of(q, g):
-    """The family of a collected problem: its form, and the givens it gives (two sets of givens are two forms)."""
+_FRAC = re.compile(r"^\d[\d,]*/\d[\d,]*$")
+_MIXED = re.compile(r"^\d[\d,]* \d[\d,]*/\d[\d,]*$")
+_WHOLE = re.compile(r"^\d[\d,]*$")
+_DEC = re.compile(r"^\d[\d,]*\.\d+$")
+
+
+def notation(v):
+    """How a given is written: a whole number, a fraction, a mixed number, a decimal, other writing, or a list or
+    table of these (the kinds its entries are written in). Values never enter."""
+    if isinstance(v, bool) or v is None:
+        return "flag"
+    if isinstance(v, (int, float)):
+        return "whole" if isinstance(v, int) or float(v).is_integer() else "decimal"
+    if isinstance(v, str):
+        s = v.strip()
+        return ("whole" if _WHOLE.match(s) else "fraction" if _FRAC.match(s) else "mixed" if _MIXED.match(s)
+                else "decimal" if _DEC.match(s) else "writing")
+    if isinstance(v, (list, tuple)):
+        return ["list", sorted({json.dumps(notation(x)) for x in v})]
+    if isinstance(v, dict):
+        return ["table", sorted({json.dumps(notation(x)) for x in v.values()})]
+    return type(v).__name__
+
+
+def family_of(q):
+    """The family of a collected problem: its form, the givens it gives and the notation each is written in (P:
+    problems of one form differ in the values of their givens alone)."""
     f = collected.FORMS[q["form"]]
-    keys = sorted(g)
-    return f"{q['form']}({','.join(keys)})", {"givens": keys, "requested": q["asks"], "checker": f.checker}
+    keys = sorted(q["givens"])
+    nota = {k: notation(q["givens"][k]) for k in keys}
+    sig = json.dumps(nota, sort_keys=True)
+    fid = f"{q['form']}({','.join(keys)})"
+    return fid, sig, {"givens": keys, "notation": nota, "requested": q["asks"], "checker": f.checker}
 
 
 def _accepts(rule, vals, option):
@@ -235,13 +263,18 @@ def main():
     bank.mkdir(exist_ok=True)
     for p in bank.glob("*.json"):
         p.unlink()
-    fams, written, unsolved = {}, [], {}
+    fams, written, unsolved, notations = {}, [], {}, {}
     for q in COLLECTED:
         if q["form"] not in collected.FORMS:
             unsolved[q["form"]] = unsolved.get(q["form"], 0) + 1
             continue
         g = collected.FORMS[q["form"]].prepare(q["givens"])
-        fid, fam = family_of(q, g)
+        fid, sig, fam = family_of(q)
+        sigs = notations.setdefault(fid, [])
+        if sig not in sigs:
+            sigs.append(sig)
+        if len(sigs) > 1:
+            fid = f"{fid}#{sigs.index(sig) + 1}"
         fams.setdefault(fid, {"id": fid, **fam})
         ts = list(collected.FORMS[q["form"]].solve_all(g))
         for method, t in ts:

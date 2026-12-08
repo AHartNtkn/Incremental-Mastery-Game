@@ -1,0 +1,40 @@
+{
+ "id": "q8e00b6dfc7",
+ "family": "groups_total(k,x)#2",
+ "givens": {
+  "k": 2,
+  "x": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:x"
+     ],
+     "result": 4,
+     "reason": "multiply the number of groups by the amount in each: 2 × 2",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ]
+    }
+   ]
+  }
+ ]
+}

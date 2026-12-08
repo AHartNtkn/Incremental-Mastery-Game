@@ -1,0 +1,245 @@
+{
+ "id": "q5be982f4cc",
+ "family": "frac_difference(x,y)#1",
+ "givens": {
+  "x": [
+   18,
+   5
+  ],
+  "y": [
+   7,
+   5
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the parts, 18, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s7",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      7
+     ],
+     "reason": "write the parts taken away, 7, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 7, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 1,
+     "reason": "subtract the ones digits: 8 − 7",
+     "after": [
+      "step:s4"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s3#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 1,
+     "reason": "nothing else in the tens: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 11,
+     "reason": "read the difference off the chart: 11",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:x#1"
+     ],
+     "result": [
+      11,
+      5
+     ],
+     "reason": "11 parts of size 1/5 is 11/5",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_sub",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_digits",
+     "parent": 1,
+     "params": [
+      "step:s2#0",
+      "step:s3#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+ "id": "q81ec6f048f",
+ "family": "frac_sum(xs)#2",
+ "givens": {
+  "xs": [
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    100
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    26,
+    100
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:xs#0#0"
+     ],
+     "result": 30,
+     "reason": "3 tenths is 30 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.tenths_as_hundredths",
+     "inputs": [
+      "given:xs#2#0"
+     ],
+     "result": 70,
+     "reason": "7 tenths is 70 hundredths",
+     "aux": [
+      {
+       "op": "pv.tenths_as_hundredths"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#1#1",
+      "given:xs#1#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the parts, 30, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1#0"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write one of the parts, 4, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one of the parts, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#3#0"
+     ],
+     "result": [
+      6,
+      2
+     ],
+     "reason": "write one of the parts, 26, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s7#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s6#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 3 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s10",
+      "step:s7#1"
+     ],
+     "result": 12,
+     "reason": "and the next tens digit: 10 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "step:s9#1"
+     ],
+     "result": 13,
+     "reason": "and the 1 carried into the tens: 12 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "13 is 10 or more: keep the 3 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "copy",
+     "inputs": [
+      "step:s13#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s13#0",
+      "step:s9#0"
+     ],
+     "result": 130,
+     "reason": "read the sum off the chart: 130",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s15",
+      "given:xs#1#1"
+     ],
+     "result": [
+      130,
+      100
+     ],
+     "reason": "130 parts of size 1/100 is 130/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#1#0",
+      "step:s2",
+      "given:xs#3#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "column_add_many",
+     "parent": 0,
+     "params": [
+      "step:s1",
+      "given:xs#1#0",
+      "step:s2",
+      "given:xs#3#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

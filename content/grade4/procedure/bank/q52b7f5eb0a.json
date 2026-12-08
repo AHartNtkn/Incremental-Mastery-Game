@@ -1,0 +1,594 @@
+{
+ "id": "q52b7f5eb0a",
+ "family": "frac_sum(xs)#1",
+ "givens": {
+  "xs": [
+   [
+    1,
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ],
+     "result": 6,
+     "reason": "add the first of the parts and the second of the parts: 3 + 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "6 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#2"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 6? 1",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:xs#0#2",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4: that is what is used",
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:xs#0#2"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 6 − 4",
+     "in": [
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "add the wholes and the wholes the parts make: 1 + 1",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s4"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "given:xs#0#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      2,
+      2,
+      4
+     ],
+     "reason": "2 and 2/4: 2 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divide",
+     "parent": 3,
+     "params": [
+      "step:s3",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "step:s5"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:xs#0#1"
+     ],
+     "result": 7,
+     "reason": "add the parts in the wholes and the extra parts: 4 + 3",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:xs#1#0"
+     ],
+     "result": 10,
+     "reason": "add the first of the parts and the second of the parts: 7 + 3",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "10 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#2"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 10? 2",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "given:xs#0#2"
+     ],
+     "result": 8,
+     "reason": "2 groups of 4 use up 8",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "given:xs#0#2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "take what is used from what there is: 10 − 8",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "given:xs#0#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": [
+      2,
+      2,
+      4
+     ],
+     "reason": "2 and 2/4: 2 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s4",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divide",
+     "parent": 4,
+     "params": [
+      "step:s5",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s7",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s5",
+      "step:s8"
+     ]
+    }
+   ]
+  }
+ ]
+}

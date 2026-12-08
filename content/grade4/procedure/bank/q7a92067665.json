@@ -1,0 +1,101 @@
+{
+ "id": "q7a92067665",
+ "family": "frac_sum(xs)#2",
+ "givens": {
+  "xs": [
+   [
+    5,
+    8
+   ],
+   [
+    1,
+    8
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#1",
+      "given:xs#0#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ],
+     "result": 6,
+     "reason": "add the first of the parts and the second of the parts: 5 + 1",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#1"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6 parts of size 1/8 is 6/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

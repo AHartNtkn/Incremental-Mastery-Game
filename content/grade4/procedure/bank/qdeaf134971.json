@@ -1,0 +1,123 @@
+{
+ "id": "qdeaf134971",
+ "family": "equiv_any(x)",
+ "givens": {
+  "x": [
+   3,
+   3
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "pick a scale: 2",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 3 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "multiply the denominator by the scale: 3 × 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      6,
+      6
+     ],
+     "reason": "6 parts of size 1/6 is 6/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s1"
+     ]
+    }
+   ]
+  }
+ ]
+}

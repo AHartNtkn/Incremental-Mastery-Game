@@ -1,0 +1,359 @@
+{
+ "id": "qcb8589a466",
+ "family": "equiv_with_denominator(d,x)#1",
+ "givens": {
+  "x": [
+   200,
+   100
+  ],
+  "d": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_in",
+     "inputs": [
+      "given:x#1",
+      "given:d"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:d"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      0,
+      0,
+      2
+     ],
+     "reason": "write the numerator, 200, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "test.ends_0",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 10 when its ones digit is 0",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.ends_0"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 20,
+     "reason": "200 ÷ 10: each digit moves one place down, 20",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "given:d"
+     ],
+     "result": [
+      20,
+      10
+     ],
+     "reason": "20 parts of size 1/10 is 20/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 10 divides 200 by divide",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_in",
+     "inputs": [
+      "given:x#1",
+      "given:d"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:d"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      0,
+      0,
+      2
+     ],
+     "reason": "write the numerator, 200, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 20,
+     "reason": "200 has 20 tens: 20 groups of ten, and the ones digit, 0, is left",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.div10",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 20,
+     "reason": "200 ÷ 10: each digit moves one place down, 20",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:d"
+     ],
+     "result": [
+      20,
+      10
+     ],
+     "reason": "20 parts of size 1/10 is 20/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:d"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    }
+   ]
+  }
+ ]
+}

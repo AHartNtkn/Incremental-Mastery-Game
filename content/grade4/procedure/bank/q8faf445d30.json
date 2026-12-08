@@ -1,0 +1,361 @@
+{
+ "id": "q8faf445d30",
+ "family": "equiv_many(k,x)",
+ "givens": {
+  "x": [
+   40,
+   10
+  ],
+  "k": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "pick a scale: 2",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the numerator, 40, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s4",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1"
+     ],
+     "result": 8,
+     "reason": "the tens digit of the numerator times the ones digit of the scale: 4 × 2 = 8",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 80,
+     "reason": "4 tens × 2 = 8 tens, which is 80",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      80,
+      20
+     ],
+     "reason": "80 parts of size 1/20 is 80/20",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:2"
+     ],
+     "result": 3,
+     "reason": "pick a scale: 3",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s7"
+     ],
+     "result": 12,
+     "reason": "the tens digit of the numerator times the ones digit of the scale: 4 × 3 = 12",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s7"
+        ],
+        "out": "step:s9",
+        "span": 2
+       }
+      },
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s8",
+      "place:1"
+     ],
+     "result": 120,
+     "reason": "4 tens × 3 = 12 tens, which is 120",
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s7",
+      "given:x#1"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
+     "in": [
+      7
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s7"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": [
+      120,
+      30
+     ],
+     "reason": "120 parts of size 1/30 is 120/30",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": [
+      [
+       80,
+       20
+      ],
+      [
+       120,
+       30
+      ]
+     ],
+     "reason": "the equal fractions",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s2#1",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "given:x#0",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s2#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s7"
+     ]
+    }
+   ]
+  }
+ ]
+}

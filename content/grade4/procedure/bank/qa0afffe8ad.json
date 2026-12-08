@@ -1,0 +1,436 @@
+{
+ "id": "qa0afffe8ad",
+ "family": "equiv_test(x,y)#1",
+ "givens": {
+  "x": [
+   2,
+   6
+  ],
+  "y": [
+   4,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 6: rewrite the fraction in sixths as twelfths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in sixths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "given:y#1",
+      "given:x#1"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:x#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s3"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4",
+      "given:y#0"
+     ],
+     "result": "=",
+     "reason": "both in twelfths: compare how many, 4 and 4",
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:y#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "given:y#1",
+      "given:y#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 4 = 4, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "equal only if the relation is =: it is"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:y#1",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s5",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:y#0",
+      "given:x#0"
+     ],
+     "result": 2,
+     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "given:x#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s2"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s2"
+     ],
+     "result": 12,
+     "reason": "multiply the denominator by the scale: 6 × 2",
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "test.rel_equal",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "equal only if the relation is =: it is"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "step:s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

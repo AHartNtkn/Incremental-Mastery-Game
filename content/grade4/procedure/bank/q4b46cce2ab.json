@@ -1,0 +1,359 @@
+{
+ "id": "q4b46cce2ab",
+ "family": "equiv_many(k,x)",
+ "givens": {
+  "x": [
+   2,
+   5
+  ],
+  "k": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:1"
+     ],
+     "result": 2,
+     "reason": "pick a scale: 2",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "multiply the numerator by the scale: 2 × 2",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "multiply the denominator by the scale: 5 × 2",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "4 parts of size 1/10 is 4/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:2"
+     ],
+     "result": 3,
+     "reason": "pick a scale: 3",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "multiply the numerator by the scale: 2 × 3",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s5"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s5"
+     ],
+     "result": 15,
+     "reason": "multiply the denominator by the scale: 5 × 3",
+     "in": [
+      3
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s5"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": [
+      6,
+      15
+     ],
+     "reason": "6 parts of size 1/15 is 6/15",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.pick_scale",
+     "inputs": [
+      "given:x#1",
+      "place:3"
+     ],
+     "result": 4,
+     "reason": "pick a scale: 4",
+     "aux": [
+      {
+       "op": "frac.pick_scale"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s9"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#1",
+      "step:s9"
+     ],
+     "result": 20,
+     "reason": "multiply the denominator by the scale: 5 × 4",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s9"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s10",
+      "step:s11"
+     ],
+     "result": [
+      8,
+      20
+     ],
+     "reason": "8 parts of size 1/20 is 8/20",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s8",
+      "step:s12"
+     ],
+     "result": [
+      [
+       4,
+       10
+      ],
+      [
+       6,
+       15
+      ],
+      [
+       8,
+       20
+      ]
+     ],
+     "reason": "the equal fractions",
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s9"
+     ]
+    }
+   ]
+  }
+ ]
+}

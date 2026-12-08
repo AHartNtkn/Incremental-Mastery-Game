@@ -1,0 +1,685 @@
+{
+ "id": "qefc6666767",
+ "family": "frac_difference(x,y)#5",
+ "givens": {
+  "x": [
+   10,
+   5,
+   10
+  ],
+  "y": [
+   8,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:x#1",
+      "given:y#0"
+     ],
+     "result": "trade a whole",
+     "reason": "5 parts are fewer than 8: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": 9,
+     "reason": "one whole fewer: 10 − 1",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:x#2"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "a whole is 10/10",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3#0",
+      "given:x#1"
+     ],
+     "result": 15,
+     "reason": "add one whole's parts and the parts: 10 + 5",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "given:y#0"
+     ],
+     "result": 7,
+     "reason": "take the parts taken away from the parts: 15 − 8",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:y#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:x#2"
+     ],
+     "result": [
+      7,
+      10
+     ],
+     "reason": "7 parts of size 1/10 are 7/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s2",
+      "step:s6"
+     ],
+     "result": [
+      9,
+      7,
+      10
+     ],
+     "reason": "9 and 7/10: 9 7/10",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:x#2"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "a whole is 10/10",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "given:x#0"
+     ],
+     "result": 100,
+     "reason": "10 × 10: each digit moves 1 place up",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s2",
+      "given:x#1"
+     ],
+     "result": 105,
+     "reason": "add the parts in the wholes and the extra parts: 100 + 5",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:x#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      5,
+      0,
+      1
+     ],
+     "reason": "write the first number's parts, 105, in the place-value chart, one digit per place",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:y#0"
+        ],
+        "out": "step:s15",
+        "span": 12
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write the parts taken away, 8, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": "regroup",
+     "reason": "5 is less than 8, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10",
+     "aux": [
+      {
+       "key": "columns:top[i]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones: 10 becomes 9",
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 15,
+     "reason": "the ten you took joins the ones: 5 becomes 15",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s5#0"
+     ],
+     "result": 7,
+     "reason": "subtract the ones digits: 15 − 8",
+     "in": [
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s5#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "copy",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 9,
+     "reason": "nothing else in the tens: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 97,
+     "reason": "read the difference off the chart: 97",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s15",
+      "given:x#2"
+     ],
+     "result": "make a whole",
+     "reason": "97 parts are at least 10: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s15",
+      "given:x#2"
+     ],
+     "result": [
+      9,
+      7
+     ],
+     "reason": "97 tenths: 9 wholes and 7 tenths",
+     "after": [
+      "step:s16"
+     ],
+     "in": [
+      6
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s17#1",
+      "given:x#2"
+     ],
+     "result": [
+      7,
+      10
+     ],
+     "reason": "7 parts of size 1/10 are 7/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s17#0",
+      "step:s18"
+     ],
+     "result": [
+      9,
+      7,
+      10
+     ],
+     "reason": "9 and 7/10: 9 7/10",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:x#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "column_sub",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_digits",
+     "parent": 4,
+     "params": [
+      "step:s13",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s16",
+      "given:x#2"
+     ]
+    }
+   ]
+  }
+ ]
+}

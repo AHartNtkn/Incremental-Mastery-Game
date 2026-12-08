@@ -1,0 +1,756 @@
+{
+ "id": "q239c7e5edf",
+ "family": "frac_difference(x,y)#2",
+ "givens": {
+  "x": 3,
+  "y": [
+   9,
+   8
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": "make a whole",
+     "reason": "9 parts are at least 8: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": 1,
+     "reason": "how many 8s fit in 9? 1",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "given:y#1",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8: that is what is used",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:y#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:y#0",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "take what is used from what there is: 9 − 8",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 2,
+     "reason": "one whole fewer: 3 − 1",
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s4"
+     ],
+     "result": 7,
+     "reason": "take the parts taken away from the parts: 8 − 1",
+     "in": [
+      4
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s4"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "take the wholes taken away from the wholes: 2 − 1",
+     "in": [
+      5
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s2"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s7",
+      "given:y#1"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "7 parts of size 1/8 are 7/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      1,
+      7,
+      8
+     ],
+     "reason": "1 and 7/8: 1 7/8",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "given:y#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s7#0",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "step:s3"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x",
+      "step:s1#0"
+     ],
+     "result": 24,
+     "reason": "multiply the wholes by the parts in one whole: 3 × 8",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x",
+         "step:s1#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the first number's parts, 24, in the place-value chart, one digit per place",
+     "in": [
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:y#0"
+        ],
+        "out": "step:s11",
+        "span": 9
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "write the parts taken away, 9, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "regroup",
+     "reason": "4 is less than 9, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 2: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "sub.decide_lend_here"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "take one from the tens: 2 becomes 1",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:top[j]",
+       "op": "cnt.prev"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the ones: 4 becomes 14",
+     "aux": [
+      {
+       "key": "columns:top[k]",
+       "op": "pv.add_ten"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 14 − 9",
+     "in": [
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s4#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "nothing else in the tens: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 15,
+     "reason": "read the difference off the chart: 15",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s11",
+      "given:y#1"
+     ],
+     "result": "make a whole",
+     "reason": "15 parts are at least 8: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s11",
+      "given:y#1"
+     ],
+     "result": 1,
+     "reason": "how many 8s fit in 15? 1",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.one",
+     "inputs": [
+      "given:y#1",
+      "step:s13"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8: that is what is used",
+     "in": [
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:y#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": 7,
+     "reason": "take what is used from what there is: 15 − 8",
+     "in": [
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s14"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s15",
+      "given:y#1"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "7 parts of size 1/8 are 7/8",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": [
+      1,
+      7,
+      8
+     ],
+     "reason": "1 and 7/8: 1 7/8",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_sub",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
+     "params": [
+      "step:s9",
+      "step:s5#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s12",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "divide",
+     "parent": 4,
+     "params": [
+      "step:s12",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s14",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 5,
+     "params": [
+      "step:s12",
+      "step:s15"
+     ]
+    }
+   ]
+  }
+ ]
+}

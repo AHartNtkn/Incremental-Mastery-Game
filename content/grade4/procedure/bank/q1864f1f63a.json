@@ -1,0 +1,40 @@
+{
+ "id": "q1864f1f63a",
+ "family": "as_whole_times_unit(x)",
+ "givens": {
+  "x": [
+   5,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.as_unit_times",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": [
+      5,
+      [
+       1,
+       4
+      ]
+     ],
+     "reason": "5/4 is 5 parts of size 1/4: 5 × 1/4",
+     "aux": [
+      {
+       "op": "frac.as_unit_times"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

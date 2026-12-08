@@ -242,8 +242,13 @@ class Checker:
                     # '#k': one displayed cell of a structured value (a digit in its column,
                     # a numerator). Reading a cell that is on display is a free reading (§7.16 rule 9).
                     v = vals[-1]
-                    if comp.isdigit() and isinstance(v, list) and int(comp) < len(v):
-                        vals[-1] = v[int(comp)]
+                    if all(c.isdigit() for c in comp.split("#")):
+                        # a cell of a cell (a numerator of the second amount in a list): each index in turn
+                        for c in comp.split("#"):
+                            v = v[int(c)] if isinstance(v, list) and int(c) < len(v) else None
+                        if v is None:
+                            self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
+                        vals[-1] = v
                     elif comp.isdigit() and isinstance(v, dict) and isinstance(v.get("facts"), list) \
                             and int(comp) < len(v["facts"]):
                         # a construction's result: a new point with the facts it carries

@@ -1,0 +1,40 @@
+{
+ "id": "qa0ca165391",
+ "family": "groups_total(k,x)#2",
+ "givens": {
+  "k": 6,
+  "x": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:x"
+     ],
+     "result": 24,
+     "reason": "multiply the number of groups by the amount in each: 6 × 4",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ]
+    }
+   ]
+  }
+ ]
+}

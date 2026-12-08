@@ -1,0 +1,914 @@
+{
+ "id": "q371263db49",
+ "family": "frac_sum(xs)#3",
+ "givens": {
+  "xs": [
+   [
+    3,
+    8,
+    100
+   ],
+   [
+    4,
+    93,
+    100
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#1#1"
+     ],
+     "result": [
+      3,
+      9
+     ],
+     "reason": "write the second of the parts, 93, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:xs#0#1"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write the first of the parts, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 11,
+     "reason": "add the ones digits: 3 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the ones and carry 1 to the tens",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s5#1"
+     ],
+     "result": 10,
+     "reason": "and the 1 carried into the tens: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s7#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7#0",
+      "step:s5#0"
+     ],
+     "result": 101,
+     "reason": "read the sum off the chart: 101",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#0#0"
+     ],
+     "result": 7,
+     "reason": "add the second of the wholes and the first of the wholes: 4 + 3",
+     "in": [
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s9",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "101 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s9",
+      "given:xs#0#2"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "101 hundredths: 1 whole and 1 hundredth",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      5
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10",
+      "step:s12#0"
+     ],
+     "result": 8,
+     "reason": "add the wholes and the wholes the parts make: 7 + 1",
+     "in": [
+      6
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s12#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s12#1",
+      "given:xs#0#2"
+     ],
+     "result": [
+      1,
+      100
+     ],
+     "reason": "1 part of size 1/100 is 1/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": [
+      8,
+      1,
+      100
+     ],
+     "reason": "8 and 1/100: 8 1/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "column_add_many",
+     "parent": 1,
+     "params": [
+      "given:xs#1#1",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s10",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "step:s11",
+      "step:s13#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in hundredths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#2"
+     ],
+     "result": [
+      100,
+      100
+     ],
+     "reason": "a whole is 100/100",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s2#0"
+     ],
+     "result": 300,
+     "reason": "3 × 100: each digit moves 2 places up",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#0#0",
+         "step:s2#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "given:xs#0#1"
+     ],
+     "result": 308,
+     "reason": "add the parts in the wholes and the extra parts: 300 + 8",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:xs#0#1"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:xs#1#0",
+      "step:s2#0"
+     ],
+     "result": 400,
+     "reason": "4 × 100: each digit moves 2 places up",
+     "in": [
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:xs#1#0",
+         "step:s2#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s5",
+      "given:xs#1#1"
+     ],
+     "result": 493,
+     "reason": "add the parts in the wholes and the extra parts: 400 + 93",
+     "in": [
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:xs#1#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      3,
+      9,
+      4
+     ],
+     "reason": "write the second of the parts, 493, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      8,
+      0,
+      3
+     ],
+     "reason": "write the first of the parts, 308, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 11,
+     "reason": "add the ones digits: 3 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the ones and carry 1 to the tens",
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s10#1"
+     ],
+     "result": 10,
+     "reason": "and the 1 carried into the tens: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#2",
+      "step:s8#2"
+     ],
+     "result": 7,
+     "reason": "add the hundreds digits: 4 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "step:s12#1"
+     ],
+     "result": 8,
+     "reason": "and the 1 carried into the hundreds: 7 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s12#0",
+      "step:s10#0"
+     ],
+     "result": 801,
+     "reason": "read the sum off the chart: 801",
+     "after": [
+      "step:s15"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s16",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "801 parts are at least 100: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      9
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s16",
+      "given:xs#0#2"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "801 hundredths: 8 wholes and 1 hundredth",
+     "after": [
+      "step:s17"
+     ],
+     "in": [
+      9
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s18#1",
+      "given:xs#0#2"
+     ],
+     "result": [
+      1,
+      100
+     ],
+     "reason": "1 part of size 1/100 is 1/100",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s18#0",
+      "step:s19"
+     ],
+     "result": [
+      8,
+      1,
+      100
+     ],
+     "reason": "8 and 1/100: 8 1/100",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:xs#0#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "given:xs#1#0",
+      "step:s3#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 3,
+     "params": [
+      "step:s6",
+      "given:xs#1#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_any",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "column_add_many",
+     "parent": 7,
+     "params": [
+      "step:s7",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s17",
+      "given:xs#0#2"
+     ]
+    }
+   ]
+  }
+ ]
+}

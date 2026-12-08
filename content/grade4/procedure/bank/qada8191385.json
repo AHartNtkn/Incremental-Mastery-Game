@@ -1,0 +1,74 @@
+{
+ "id": "qada8191385",
+ "family": "whole_times_frac(k,x)",
+ "givens": {
+  "k": 6,
+  "x": [
+   3,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:x#0"
+     ],
+     "result": 18,
+     "reason": "multiply the number of groups by the parts in each: 6 × 3",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:k",
+         "given:x#0"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "given:x#1"
+     ],
+     "result": [
+      18,
+      12
+     ],
+     "reason": "18 parts of size 1/12 is 18/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:k",
+      "given:x#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "id": "q83f32748d3",
+ "family": "frac_sum(xs)#1",
+ "givens": {
+  "xs": [
+   [
+    1,
+    3,
+    10
+   ],
+   [
+    6,
+    10
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in tenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:xs#1#0",
+      "given:xs#0#1"
+     ],
+     "result": 9,
+     "reason": "add the second of the parts and the first of the parts: 6 + 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#2"
+     ],
+     "result": "keep the fraction",
+     "reason": "9 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:xs#0#2"
+     ],
+     "result": [
+      9,
+      10
+     ],
+     "reason": "9 parts of size 1/10 are 9/10",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mix.write",
+     "inputs": [
+      "given:xs#0#0",
+      "step:s4"
+     ],
+     "result": [
+      1,
+      9,
+      10
+     ],
+     "reason": "1 and 9/10: 1 9/10",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "given:xs#0#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:xs#0#2"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:xs#0#2",
+      "given:xs#0#2"
+     ],
+     "result": "already the same",
+     "reason": "all are in tenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:xs#0#2"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "a whole is 10/10",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s2#0",
+      "given:xs#0#1"
+     ],
+     "result": 13,
+     "reason": "add the parts in the wholes and the extra parts: 10 + 3",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "given:xs#0#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s3",
+      "given:xs#1#0"
+     ],
+     "result": 19,
+     "reason": "add the first of the parts and the second of the parts: 13 + 6",
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#2"
+     ],
+     "result": "make a whole",
+     "reason": "19 parts are at least 10: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.wholes_and_rest",
+     "inputs": [
+      "step:s4",
+      "given:xs#0#2"
+     ],
+     "result": [
+      1,
+      9
+     ],
+     "reason": "19 tenths: 1 whole and 9 tenths",
+     "after": [
+      "step:s5"
+     ],
+     "in": [
+      4
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s6#1",
+      "given:xs#0#2"
+     ],
+     "result": [
+      9,
+      10
+     ],
+     "reason": "9 parts of size 1/10 are 9/10",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s6#0",
+      "step:s7"
+     ],
+     "result": [
+      1,
+      9,
+      10
+     ],
+     "reason": "1 and 9/10: 1 9/10",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1",
+      "given:xs#0#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s3#0",
+      "given:xs#0#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "add_many",
+     "parent": null,
+     "params": [
+      "step:s4",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "add_any",
+     "parent": 2,
+     "params": [
+      "step:s4",
+      "given:xs#1#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:xs#0#2"
+     ]
+    }
+   ]
+  }
+ ]
+}

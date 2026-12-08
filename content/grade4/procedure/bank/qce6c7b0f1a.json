@@ -1,0 +1,1532 @@
+{
+ "id": "qce6c7b0f1a",
+ "family": "missing_part(part,whole)",
+ "givens": {
+  "whole": [
+   18,
+   1,
+   4
+  ],
+  "part": [
+   2,
+   3,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:whole#1",
+      "given:part#1"
+     ],
+     "result": "trade a whole",
+     "reason": "1 part is fewer than 3: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first number's parts are fewer than the second's",
+     "aux": [
+      {
+       "op": "mix.decide_no_trade"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "given:whole#0"
+     ],
+     "result": 17,
+     "reason": "one whole fewer: 18 − 1",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "op": "cnt.prev"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:whole#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "op": "frac.whole_as"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "given:whole#1"
+     ],
+     "result": 5,
+     "reason": "add one whole's parts and the parts: 4 + 1",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "given:whole#1",
+         "step:s3#0"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "given:part#1"
+     ],
+     "result": 2,
+     "reason": "take the parts taken away from the parts: 5 − 3",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4",
+         "given:part#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write the wholes, 17, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s2",
+         "given:part#0"
+        ],
+        "out": "step:s11",
+        "span": 6
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:part#0"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write the wholes taken away, 2, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 2, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s7#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 7 − 2",
+     "after": [
+      "step:s8"
+     ],
+     "in": [
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6#0",
+         "step:s7#0"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": 1,
+     "reason": "nothing else in the tens: bring the 1 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 15,
+     "reason": "read the difference off the chart: 15",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:whole#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": [
+      15,
+      2,
+      4
+     ],
+     "reason": "15 and 2/4: 15 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "add_any",
+     "parent": null,
+     "params": [
+      "given:whole#1",
+      "step:s4#0"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s5",
+      "given:part#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:part#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "column_sub",
+     "parent": 2,
+     "params": [
+      "step:s3",
+      "given:part#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_digits",
+     "parent": 3,
+     "params": [
+      "step:s7#0",
+      "step:s8#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s37",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:whole#2"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a whole is 4/4",
+     "aux": [
+      {
+       "key": "to_improper:d",
+       "op": "frac.whole_as"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:whole#0"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the wholes, 18, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:whole#0",
+         "step:s1#0"
+        ],
+        "out": "step:s11",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#1",
+         "step:s1#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s3",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 32,
+     "reason": "the ones digit of the wholes times the ones digit of the parts in one whole: 8 × 4 = 32",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s2#0",
+         "step:s1#0"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write the second of the partial products, 32, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s7#0",
+      "step:s6#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6#1",
+      "step:s7#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 4 + 3",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": 72,
+     "reason": "read the sum off the chart: 72",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s11",
+      "given:whole#1"
+     ],
+     "result": 73,
+     "reason": "add the parts in the wholes and the extra parts: 72 + 1",
+     "in": [
+      0,
+      8
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "given:whole#1"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:part#0",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "multiply the wholes by the parts in one whole: 2 × 4",
+     "in": [
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "to_improper:one,w",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:part#0",
+         "step:s1#0"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "given:part#1"
+     ],
+     "result": 11,
+     "reason": "add the parts in the wholes and the extra parts: 8 + 3",
+     "in": [
+      9,
+      11
+     ],
+     "aux": [
+      {
+       "key": "to_improper:a,n",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:part#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      3,
+      7
+     ],
+     "reason": "write the first number's parts, 73, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "step:s14"
+        ],
+        "out": "step:s21",
+        "span": 7
+       }
+      },
+      {
+       "key": "columns:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the parts taken away, 11, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "columns:b",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 3 − 1",
+     "after": [
+      "step:s17"
+     ],
+     "in": [
+      12,
+      13,
+      14
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15#0",
+         "step:s16#0"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": 6,
+     "reason": "subtract the tens digits: 7 − 1",
+     "after": [
+      "step:s19"
+     ],
+     "in": [
+      12,
+      13,
+      15
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15#1",
+         "step:s16#1"
+        ],
+        "out": "step:s20",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 62,
+     "reason": "read the difference off the chart: 62",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s21",
+      "given:whole#2"
+     ],
+     "result": "make a whole",
+     "reason": "62 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole",
+     "in": [
+      16
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s20",
+      "given:whole#2"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s20",
+      "given:whole#2"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 6 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s23"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "mul.one",
+     "inputs": [
+      "given:whole#2",
+      "step:s24"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4 tens used",
+     "in": [
+      16,
+      17,
+      18
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s24",
+         "given:whole#2"
+        ],
+        "out": "step:s25",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s20",
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "take the tens used from the tens there are: 6 − 4",
+     "in": [
+      16,
+      17,
+      19
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s20",
+         "step:s25"
+        ],
+        "out": "step:s26",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s18"
+     ],
+     "result": 22,
+     "reason": "2 tens left and 2 ones make 22 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s27",
+      "given:whole#2"
+     ],
+     "result": "divide",
+     "reason": "22 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s27",
+      "given:whole#2"
+     ],
+     "result": 5,
+     "reason": "how many 4s fit in 22 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s28"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s29",
+      "given:whole#2"
+     ],
+     "result": 20,
+     "reason": "5 × 4 = 20 ones used",
+     "in": [
+      16,
+      17,
+      20
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s29",
+         "given:whole#2"
+        ],
+        "out": "step:s30",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the ones used, 20, in the place-value chart, one digit per place",
+     "in": [
+      16,
+      17,
+      21,
+      22
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s27",
+         "step:s30"
+        ],
+        "out": "step:s32",
+        "span": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s18",
+      "step:s31#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      16,
+      17,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s26",
+      "step:s31#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      16,
+      17,
+      21,
+      22
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s26",
+      "step:s31#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s33"
+     ],
+     "in": [
+      16,
+      17,
+      21,
+      22,
+      23
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s26",
+         "step:s31#1"
+        ],
+        "out": "step:s34",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s29"
+     ],
+     "result": 15,
+     "reason": "read the quotient: the groups from each place off the chart: 15",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      16,
+      17
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s32",
+      "given:whole#2"
+     ],
+     "result": [
+      2,
+      4
+     ],
+     "reason": "2 parts of size 1/4 are 2/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    },
+    {
+     "id": "s37",
+     "rule": "mix.write",
+     "inputs": [
+      "step:s35",
+      "step:s36"
+     ],
+     "result": [
+      15,
+      2,
+      4
+     ],
+     "reason": "15 and 2/4: 15 2/4",
+     "aux": [
+      {
+       "op": "mix.write"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:whole#0",
+      "given:whole#1",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:whole#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "partial_products",
+     "parent": 1,
+     "params": [
+      "given:whole#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s3#1",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s3#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 2,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s12",
+      "given:whole#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "to_improper",
+     "parent": null,
+     "params": [
+      "given:part#0",
+      "given:part#1",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "multiply",
+     "parent": 9,
+     "params": [
+      "given:part#0",
+      "step:s2#0"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "add_any",
+     "parent": 9,
+     "params": [
+      "step:s14",
+      "given:part#1"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "step:s13",
+      "step:s15"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "column_sub",
+     "parent": 12,
+     "params": [
+      "step:s13",
+      "step:s15"
+     ]
+    },
+    {
+     "id": 14,
+     "name": "sub_digits",
+     "parent": 13,
+     "params": [
+      "step:s16#0",
+      "step:s17#0"
+     ]
+    },
+    {
+     "id": 15,
+     "name": "sub_digits",
+     "parent": 13,
+     "params": [
+      "step:s16#1",
+      "step:s17#1"
+     ]
+    },
+    {
+     "id": 16,
+     "name": "make_wholes",
+     "parent": null,
+     "params": [
+      "step:s22",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 17,
+     "name": "divide",
+     "parent": 16,
+     "params": [
+      "step:s22",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 18,
+     "name": "fact_or_one",
+     "parent": 17,
+     "params": [
+      "step:s25",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 19,
+     "name": "sub_any",
+     "parent": 17,
+     "params": [
+      "step:s21",
+      "step:s26"
+     ]
+    },
+    {
+     "id": 20,
+     "name": "fact_or_one",
+     "parent": 17,
+     "params": [
+      "step:s30",
+      "given:whole#2"
+     ]
+    },
+    {
+     "id": 21,
+     "name": "sub_any",
+     "parent": 17,
+     "params": [
+      "step:s28",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 22,
+     "name": "column_sub",
+     "parent": 21,
+     "params": [
+      "step:s28",
+      "step:s31"
+     ]
+    },
+    {
+     "id": 23,
+     "name": "sub_digits",
+     "parent": 22,
+     "params": [
+      "step:s27",
+      "step:s32#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

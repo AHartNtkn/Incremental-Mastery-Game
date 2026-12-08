@@ -482,6 +482,22 @@ PRODUCTIONS = {
     "pv.decide_term": _decision(lambda v: "write a term" if v[0] else "no term", "write a term", 1, lambda v: _digit(v[0])),
     "pv.decide_no_term": _decision(lambda v: "write a term" if v[0] else "no term", "no term", 1, lambda v: _digit(v[0])),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
+    # a count of tenths or hundredths as wholes and what is left (inputs: the count, 10 or 100): the digits above the
+    # tens (or hundreds) place are the wholes
+    "pv.wholes_and_rest": dict(role="execute", arity=2, run=lambda v: [v[0] // v[1], v[0] % v[1]],
+                               in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and v[0] >= v[1]),
+    # wholes and a fraction written as one mixed number (inputs: the wholes, the fraction)
+    "mix.write": dict(role="execute", arity=2, run=lambda v: [v[0], v[1][0], v[1][1]],
+                      in_bounds=lambda v: _int(v[0]) and v[0] >= 1 and isinstance(v[1], list) and len(v[1]) == 2 and 0 < v[1][0] < v[1][1]),
+    # whether a relation found is equality (input: the relation)
+    "test.rel_equal": dict(role="infer", arity=1, run=lambda v: v[0] == "=", in_bounds=lambda v: v[0] in ("<", ">", "=")),
+    # a scale chosen to make an equal fraction: any whole number above 1 works (input: the fraction's denominator);
+    # the result is the scale picked, 2, 3, ... in turn
+    "frac.pick_scale": dict(role="execute", arity=2, run=lambda v: v[1] + 1, in_bounds=lambda v: _int(*v) and v[0] >= 1 and 1 <= v[1] <= 20),
+    # no fraction with this denominator equals it: the scale does not divide the numerator (input: that test)
+    "frac.none_with_denominator": dict(role="infer", arity=1, run=lambda v: "none", in_bounds=lambda v: v[0] is False),
+    # n/d is n copies of 1/d (inputs: the numerator and the denominator)
+    "frac.as_unit_times": dict(role="infer", arity=2, run=lambda v: [v[0], [1, v[1]]], in_bounds=lambda v: _int(*v) and v[0] >= 1 and v[1] >= 2),
     # the multiple of a unit just below a number smaller than the unit (inputs: the number, the unit): 0
     "rnd.below_unit": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and 0 <= v[0] < v[1]),
     # the digit of a number in the place just below a rounding place (inputs: the number, the place); a place above

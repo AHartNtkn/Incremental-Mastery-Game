@@ -51,12 +51,14 @@ class DagError(Exception):
 
 def form_of(fam):
     """A family's form: what it asks for (its checker), the givens it takes, a story left out, and where the
-    family states them, the relations it gives and the goal it asks for. Values never enter."""
+    family states them, the relations it gives, the notation each given is written in and the goal it asks for
+    (P: the same form only when one problem becomes the other by changing values alone, with no given added,
+    removed or written in a different notation). Values never enter."""
     givens = fam.get("givens") or []
     if isinstance(givens, str):
         givens = [givens]
     return (str(fam.get("checker")), tuple(sorted(g for g in givens if g not in STORY)),
-            json.dumps(fam.get("hyp"), sort_keys=True), json.dumps(fam.get("goal"), sort_keys=True))
+            json.dumps([fam.get("hyp"), fam.get("notation")], sort_keys=True), json.dumps(fam.get("goal"), sort_keys=True))
 
 
 def load(proc):

@@ -1,0 +1,65 @@
+{
+ "id": "qfe7cfbf6fb",
+ "family": "equiv_with_denominator(d,x)#1",
+ "givens": {
+  "x": [
+   2,
+   3
+  ],
+  "d": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:d",
+      "given:x#1"
+     ],
+     "result": false,
+     "reason": "is 10 in the 3s facts?",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:d",
+         "given:x#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.none_with_denominator",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "none",
+     "reason": "tenths cannot be grouped into thirds: no fraction in tenths equals it"
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "divides",
+     "parent": null,
+     "params": [
+      "given:d",
+      "given:x#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

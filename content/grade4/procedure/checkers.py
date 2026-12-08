@@ -202,8 +202,85 @@ def _fr(v):
     return _F(v[0], v[1])
 
 
+def _amt(v):
+    """The value of an amount as given ("3/4", "2 1/8", "5", 7) or as answered (n, [n, d], [w, [n, d]], [w, n, d])."""
+    from fractions import Fraction
+    if isinstance(v, bool) or v is None:
+        raise ValueError(v)
+    if isinstance(v, int):
+        return Fraction(v)
+    if isinstance(v, str):
+        s = v.replace(",", "").strip()
+        if " " in s:
+            w, f = s.split(" ")
+            return Fraction(int(w)) + _amt(f)
+        if "/" in s:
+            n, d = s.split("/")
+            return Fraction(int(n), int(d))
+        return Fraction(s)
+    if len(v) == 2 and isinstance(v[1], list):
+        return Fraction(v[0]) + _amt(v[1])
+    if len(v) == 2:
+        return Fraction(v[0], v[1])
+    if len(v) == 3:
+        return Fraction(v[0]) + Fraction(v[1], v[2])
+    raise ValueError(v)
+
+
+def _val(v):
+    """The value of an amount, or of an expression tree [op, left, right] (tools/collected.py parse_expr)."""
+    if isinstance(v, list) and v and v[0] in ("+", "−", "×", "÷"):
+        a, b = _val(v[1]), _val(v[2])
+        return {"+": a + b, "−": a - b, "×": a * b, "÷": a / b if b else None}[v[0]]
+    return _amt(v)
+
+
+def _is(f):
+    """A checker that holds when the answer's value is f(givens) (an answer of the wrong shape fails)."""
+    def check(g, p, r):
+        try:
+            return _amt(r) == f(g)
+        except (ValueError, TypeError, ZeroDivisionError):
+            return False
+    return check
+
+
+def _equiv_other(g, r):
+    try:
+        return _amt(r) == _amt(g["x"]) and r != _parse_frac(g["x"])
+    except (ValueError, TypeError, ZeroDivisionError):
+        return False
+
+
+def _parse_frac(s):
+    if isinstance(s, list):
+        return list(s)
+    n, d = str(s).split("/")
+    return [int(n), int(d)]
+
+
 CHECKERS.update({
     "quotient_ab": lambda g, p, r: r == ([g["a"] // g["b"], g["a"] % g["b"]] if g["a"] % g["b"] else g["a"] // g["b"]),
+    "amount_sum": _is(lambda g: sum(_amt(x) for x in g["xs"])),
+    "amount_difference": _is(lambda g: _val(g["x"]) - _val(g["y"])),
+    "amount_a_minus_b": _is(lambda g: _val(g["a"]) - _val(g["b"])),
+    "missing_addend_amount": _is(lambda g: _val(g["s"]) - _val(g["a"] if "a" in g else g["b"])),
+    "missing_part_amount": _is(lambda g: _amt(g["whole"]) - _amt(g["part"])),
+    "change_end": _is(lambda g: _amt(g["start"]) + _amt(g["change"])),
+    "change_start": _is(lambda g: _amt(g["end"]) - _amt(g["change"])),
+    "k_times_x": _is(lambda g: g["k"] * _amt(g["x"][0] if isinstance(g["x"], list) and isinstance(g["x"][-1], str) else g["x"])),
+    "equal_test_xy": lambda g, p, r: r == (_amt(g["x"]) == _amt(g["y"])),
+    "equiv_with_denominator": lambda g, p, r: (r == "none") if (_amt(g["x"]) * g["d"]).denominator != 1
+                                   else (r == [int(_amt(g["x"]) * g["d"]), g["d"]] if len(g["x"]) == 2
+                                         else r == [g["x"][0], int((_amt(g["x"]) - g["x"][0]) * g["d"]), g["d"]]),
+    "equiv_with_numerator": lambda g, p, r: isinstance(r, list) and r[0] == g["n"] and _amt(r) == _amt(g["x"]),
+    "equiv_scale": lambda g, p, r: r == [_parse_frac(g["x"])[0] * g["k"], _parse_frac(g["x"])[1] * g["k"]],
+    "equiv_reduce": lambda g, p, r: r == [_parse_frac(g["x"])[0] // g["k"], _parse_frac(g["x"])[1] // g["k"]],
+    "equiv_other": lambda g, p, r: _equiv_other(g, r),
+    "equiv_k_others": lambda g, p, r: isinstance(r, list) and len(r) == g["k"] and len({str(x) for x in r}) == g["k"]
+                                      and all(_equiv_other(g, x) for x in r),
+    "count_unit_in": _is(lambda g: _amt(g["x"]) / _amt(g["u"])),
+    "whole_times_unit": lambda g, p, r: r == [_parse_frac(g["x"])[0], [1, _parse_frac(g["x"])[1]]],
     "rounded_u": lambda g, p, r: r == _round(g["n"], g["u"]),
     "prime_or_composite": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
     "frac_xy_relation": lambda g, p, r: r == _rel(_fr(g["x"]), _fr(g["y"])),

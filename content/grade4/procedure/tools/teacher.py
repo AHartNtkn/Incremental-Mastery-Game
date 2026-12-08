@@ -61,7 +61,6 @@ class Ref:
         self.ref, self.value = ref, value
 
     def __getitem__(self, k):
-        assert "#" not in self.ref, self.ref
         return Ref(f"{self.ref}#{k}", self.value[k])
 
     def __repr__(self):
@@ -1297,6 +1296,9 @@ def make_wholes(t, n, d):
         t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
         return None, n
     t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make wholes", opts)
+    if d.value in (10, 100):
+        r = t.step("pv.wholes_and_rest", [n, d], f"{n.value:,} {parts_name(d.value)}: {n.value // d.value} wholes and {n.value % d.value} {parts_name(d.value)}")
+        return r[0], r[1]
     return divide(t, n, d, "the parts")
 
 

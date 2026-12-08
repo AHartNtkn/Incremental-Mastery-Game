@@ -1,0 +1,40 @@
+{
+ "id": "q6fb8f13cba",
+ "family": "as_whole_times_unit(x)",
+ "givens": {
+  "x": [
+   2,
+   15
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.as_unit_times",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": [
+      2,
+      [
+       1,
+       15
+      ]
+     ],
+     "reason": "2/15 is 2 parts of size 1/15: 2 × 1/15",
+     "aux": [
+      {
+       "op": "frac.as_unit_times"
+      }
+     ]
+    }
+   ],
+   "calls": []
+  }
+ ]
+}

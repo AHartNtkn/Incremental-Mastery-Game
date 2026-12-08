@@ -1,18 +1,320 @@
 [
  {
+  "id": "as_whole_times_unit(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "fraction"
+  },
+  "requested": "n/d written as a whole number times a unit fraction",
+  "checker": "whole_times_unit"
+ },
+ {
+  "id": "change_end(change,start)",
+  "givens": [
+   "change",
+   "start"
+  ],
+  "notation": {
+   "change": "fraction",
+   "start": "mixed"
+  },
+  "requested": "the end amount",
+  "checker": "change_end"
+ },
+ {
+  "id": "change_start(change,end)",
+  "givens": [
+   "change",
+   "end"
+  ],
+  "notation": {
+   "change": "mixed",
+   "end": "mixed"
+  },
+  "requested": "the start amount",
+  "checker": "change_start"
+ },
+ {
+  "id": "compare_difference(a,b)",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "mixed",
+   "b": "mixed"
+  },
+  "requested": "how much more a is than b",
+  "checker": "amount_a_minus_b"
+ },
+ {
+  "id": "compare_difference(a,b)#1",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "mixed",
+   "b": "mixed"
+  },
+  "requested": "how much more a is than b",
+  "checker": "amount_a_minus_b"
+ },
+ {
+  "id": "compare_difference(a,b)#2",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
+  "requested": "how much more a is than b",
+  "checker": "amount_a_minus_b"
+ },
+ {
+  "id": "compare_difference(a,b)#3",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "whole"
+  },
+  "requested": "how much more a is than b",
+  "checker": "amount_a_minus_b"
+ },
+ {
+  "id": "compare_difference(a,b)#4",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "notation": {
+   "a": "writing",
+   "b": "writing"
+  },
+  "requested": "how much more a is than b",
+  "checker": "amount_a_minus_b"
+ },
+ {
+  "id": "count_unit_in(u,x)",
+  "givens": [
+   "u",
+   "x"
+  ],
+  "notation": {
+   "u": "fraction",
+   "x": "fraction"
+  },
+  "requested": "how many u make x",
+  "checker": "count_unit_in"
+ },
+ {
+  "id": "count_unit_in(u,x)#1",
+  "givens": [
+   "u",
+   "x"
+  ],
+  "notation": {
+   "u": "fraction",
+   "x": "fraction"
+  },
+  "requested": "how many u make x",
+  "checker": "count_unit_in"
+ },
+ {
+  "id": "count_unit_in(u,x)#2",
+  "givens": [
+   "u",
+   "x"
+  ],
+  "notation": {
+   "u": "fraction",
+   "x": "whole"
+  },
+  "requested": "how many u make x",
+  "checker": "count_unit_in"
+ },
+ {
+  "id": "count_unit_in(u,x)#3",
+  "givens": [
+   "u",
+   "x"
+  ],
+  "notation": {
+   "u": "fraction",
+   "x": "mixed"
+  },
+  "requested": "how many u make x",
+  "checker": "count_unit_in"
+ },
+ {
   "id": "difference(a,b)",
   "givens": [
    "a",
    "b"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
   "requested": "a − b",
   "checker": "difference"
+ },
+ {
+  "id": "equiv_any(x)",
+  "givens": [
+   "x"
+  ],
+  "notation": {
+   "x": "fraction"
+  },
+  "requested": "a different fraction equal to x",
+  "checker": "equiv_other"
+ },
+ {
+  "id": "equiv_many(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "k different fractions equal to x",
+  "checker": "equiv_k_others"
+ },
+ {
+  "id": "equiv_reduce(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "the fraction made by dividing x's numerator and denominator by k",
+  "checker": "equiv_reduce"
+ },
+ {
+  "id": "equiv_scale(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "the fraction made by multiplying x's numerator and denominator by k",
+  "checker": "equiv_scale"
+ },
+ {
+  "id": "equiv_test(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "whether x = y",
+  "checker": "equal_test_xy"
+ },
+ {
+  "id": "equiv_test(x,y)#1",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "whether x = y",
+  "checker": "equal_test_xy"
+ },
+ {
+  "id": "equiv_test(x,y)#2",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "mixed",
+   "y": "fraction"
+  },
+  "requested": "whether x = y",
+  "checker": "equal_test_xy"
+ },
+ {
+  "id": "equiv_with_denominator(d,x)",
+  "givens": [
+   "d",
+   "x"
+  ],
+  "notation": {
+   "d": "whole",
+   "x": "fraction"
+  },
+  "requested": "the fraction with denominator d equal to x, or that there is none",
+  "checker": "equiv_with_denominator"
+ },
+ {
+  "id": "equiv_with_denominator(d,x)#1",
+  "givens": [
+   "d",
+   "x"
+  ],
+  "notation": {
+   "d": "whole",
+   "x": "fraction"
+  },
+  "requested": "the fraction with denominator d equal to x, or that there is none",
+  "checker": "equiv_with_denominator"
+ },
+ {
+  "id": "equiv_with_denominator(d,x)#2",
+  "givens": [
+   "d",
+   "x"
+  ],
+  "notation": {
+   "d": "whole",
+   "x": "mixed"
+  },
+  "requested": "the fraction with denominator d equal to x, or that there is none",
+  "checker": "equiv_with_denominator"
+ },
+ {
+  "id": "equiv_with_numerator(n,x)",
+  "givens": [
+   "n",
+   "x"
+  ],
+  "notation": {
+   "n": "whole",
+   "x": "fraction"
+  },
+  "requested": "the fraction with numerator n equal to x",
+  "checker": "equiv_with_numerator"
  },
  {
   "id": "expanded(n)",
   "givens": [
    "n"
   ],
+  "notation": {
+   "n": "whole"
+  },
   "requested": "n in expanded form",
   "checker": "expanded"
  },
@@ -21,6 +323,9 @@
   "givens": [
    "n"
   ],
+  "notation": {
+   "n": "whole"
+  },
   "requested": "every factor of n",
   "checker": "factors"
  },
@@ -30,16 +335,380 @@
    "x",
    "y"
   ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
   "requested": "which is greater (or that they are equal)",
   "checker": "frac_xy_relation"
+ },
+ {
+  "id": "frac_difference(x,y)",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#1",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "fraction"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#2",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "whole",
+   "y": "fraction"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#3",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "mixed",
+   "y": "mixed"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#4",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "whole",
+   "y": "mixed"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#5",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "mixed",
+   "y": "fraction"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#6",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "whole"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#7",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "mixed",
+   "y": "whole"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_difference(x,y)#8",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "notation": {
+   "x": "fraction",
+   "y": "mixed"
+  },
+  "requested": "x − y",
+  "checker": "amount_difference"
+ },
+ {
+  "id": "frac_missing_addend(a,s)",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "fraction",
+   "s": "fraction"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(a,s)#1",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "fraction",
+   "s": "fraction"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(a,s)#2",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "mixed",
+   "s": "mixed"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(a,s)#3",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "writing",
+   "s": "whole"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(a,s)#4",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "fraction",
+   "s": "mixed"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(a,s)#5",
+  "givens": [
+   "a",
+   "s"
+  ],
+  "notation": {
+   "a": "fraction",
+   "s": "whole"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(b,s)",
+  "givens": [
+   "b",
+   "s"
+  ],
+  "notation": {
+   "b": "fraction",
+   "s": "fraction"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(b,s)#1",
+  "givens": [
+   "b",
+   "s"
+  ],
+  "notation": {
+   "b": "fraction",
+   "s": "fraction"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_missing_addend(b,s)#2",
+  "givens": [
+   "b",
+   "s"
+  ],
+  "notation": {
+   "b": "fraction",
+   "s": "mixed"
+  },
+  "requested": "the unknown addend",
+  "checker": "missing_addend_amount"
+ },
+ {
+  "id": "frac_sum(xs)",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\"",
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "their sum",
+  "checker": "amount_sum"
+ },
+ {
+  "id": "frac_sum(xs)#1",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\"",
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "their sum",
+  "checker": "amount_sum"
+ },
+ {
+  "id": "frac_sum(xs)#2",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"fraction\""
+    ]
+   ]
+  },
+  "requested": "their sum",
+  "checker": "amount_sum"
+ },
+ {
+  "id": "frac_sum(xs)#3",
+  "givens": [
+   "xs"
+  ],
+  "notation": {
+   "xs": [
+    "list",
+    [
+     "\"mixed\""
+    ]
+   ]
+  },
+  "requested": "their sum",
+  "checker": "amount_sum"
  },
  {
   "id": "from_expanded(terms)",
   "givens": [
    "terms"
   ],
+  "notation": {
+   "terms": [
+    "list",
+    [
+     "\"whole\""
+    ]
+   ]
+  },
   "requested": "the number in standard form",
   "checker": "from_expanded"
+ },
+ {
+  "id": "groups_total(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "how much in all",
+  "checker": "k_times_x"
+ },
+ {
+  "id": "groups_total(k,x)#1",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "how much in all",
+  "checker": "k_times_x"
+ },
+ {
+  "id": "groups_total(k,x)#2",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "whole"
+  },
+  "requested": "how much in all",
+  "checker": "k_times_x"
+ },
+ {
+  "id": "groups_total(k,x)#3",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "writing"
+  },
+  "requested": "how much in all",
+  "checker": "k_times_x"
  },
  {
   "id": "missing_addend(a,s)",
@@ -47,14 +716,47 @@
    "a",
    "s"
   ],
+  "notation": {
+   "a": "whole",
+   "s": "whole"
+  },
   "requested": "the unknown addend",
   "checker": "missing_addend"
+ },
+ {
+  "id": "missing_part(part,whole)",
+  "givens": [
+   "part",
+   "whole"
+  ],
+  "notation": {
+   "part": "mixed",
+   "whole": "mixed"
+  },
+  "requested": "the other part",
+  "checker": "missing_part_amount"
+ },
+ {
+  "id": "missing_part(part,whole)#2",
+  "givens": [
+   "part",
+   "whole"
+  ],
+  "notation": {
+   "part": "fraction",
+   "whole": "mixed"
+  },
+  "requested": "the other part",
+  "checker": "missing_part_amount"
  },
  {
   "id": "prime_test(n)",
   "givens": [
    "n"
   ],
+  "notation": {
+   "n": "whole"
+  },
   "requested": "whether n is prime or composite",
   "checker": "prime_or_composite"
  },
@@ -64,6 +766,10 @@
    "a",
    "b"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
   "requested": "a × b",
   "checker": "product"
  },
@@ -74,6 +780,11 @@
    "b",
    "known"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole",
+   "known": "writing"
+  },
   "requested": "a × b",
   "checker": "product"
  },
@@ -83,6 +794,10 @@
    "a",
    "b"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
   "requested": "a ÷ b",
   "checker": "quotient_ab"
  },
@@ -92,6 +807,10 @@
    "a",
    "b"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
   "requested": "the whole-number quotient of a ÷ b and the remainder",
   "checker": "quotient_remainder"
  },
@@ -101,6 +820,10 @@
    "n",
    "u"
   ],
+  "notation": {
+   "n": "whole",
+   "u": "whole"
+  },
   "requested": "the multiple of u nearest n (n rounded to the nearest u)",
   "checker": "rounded_u"
  },
@@ -110,7 +833,39 @@
    "a",
    "b"
   ],
+  "notation": {
+   "a": "whole",
+   "b": "whole"
+  },
   "requested": "a + b",
   "checker": "sum"
+ },
+ {
+  "id": "whole_times_frac(k,order,x)",
+  "givens": [
+   "k",
+   "order",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "order": "writing",
+   "x": "fraction"
+  },
+  "requested": "its value as a fraction",
+  "checker": "k_times_x"
+ },
+ {
+  "id": "whole_times_frac(k,x)",
+  "givens": [
+   "k",
+   "x"
+  ],
+  "notation": {
+   "k": "whole",
+   "x": "fraction"
+  },
+  "requested": "its value as a fraction",
+  "checker": "k_times_x"
  }
 ]

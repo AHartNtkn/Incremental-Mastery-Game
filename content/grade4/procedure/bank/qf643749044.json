@@ -1,0 +1,83 @@
+{
+ "id": "qf643749044",
+ "family": "equiv_reduce(k,x)",
+ "givens": {
+  "x": [
+   8,
+   12
+  ],
+  "k": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#0",
+      "given:k"
+     ],
+     "result": 4,
+     "reason": "8 ÷ 2: 2 × 4 = 8",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:x#1",
+      "given:k"
+     ],
+     "result": 6,
+     "reason": "12 ÷ 2: 2 × 6 = 12",
+     "in": [
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      4,
+      6
+     ],
+     "reason": "4 parts of size 1/6 is 4/6",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:k"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:x#1",
+      "given:k"
+     ]
+    }
+   ]
+  }
+ ]
+}

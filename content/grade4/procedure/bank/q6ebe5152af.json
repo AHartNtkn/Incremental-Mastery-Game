@@ -1,0 +1,102 @@
+{
+ "id": "q6ebe5152af",
+ "family": "frac_difference(x,y)#1",
+ "givens": {
+  "x": [
+   9,
+   4
+  ],
+  "y": [
+   3,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "op": "frac.decide_same"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": 6,
+     "reason": "take the parts taken away from the parts: 9 − 3",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:x#1"
+     ],
+     "result": [
+      6,
+      4
+     ],
+     "reason": "6 parts of size 1/4 is 6/4",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "sub_any",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

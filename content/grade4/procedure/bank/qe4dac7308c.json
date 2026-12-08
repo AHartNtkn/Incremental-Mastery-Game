@@ -1,0 +1,109 @@
+{
+ "id": "qe4dac7308c",
+ "family": "equiv_with_denominator(d,x)#1",
+ "givens": {
+  "x": [
+   2,
+   3
+  ],
+  "d": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:d",
+      "given:x#1"
+     ],
+     "result": 4,
+     "reason": "12 ÷ 3: 3 × 4 = 12",
+     "in": [
+      0
+     ],
+     "aux": [
+      {
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:d",
+         "given:x#1"
+        ],
+        "out": "step:s1",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s1"
+     ],
+     "result": 8,
+     "reason": "multiply the numerator by the scale: 2 × 4",
+     "in": [
+      1
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:d"
+     ],
+     "result": [
+      8,
+      12
+     ],
+     "reason": "8 parts of size 1/12 is 8/12",
+     "aux": [
+      {
+       "op": "frac.of_parts"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:d",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "step:s1"
+     ]
+    }
+   ]
+  }
+ ]
+}
