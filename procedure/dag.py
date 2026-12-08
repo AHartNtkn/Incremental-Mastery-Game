@@ -10,8 +10,11 @@ It calls guard.require_procedure_p first, then reads the skill side only:
   content/<subject>/procedure/productions.py        the step library: the base and each rule's role
 and writes content/<subject>/dag.json in schema mastery-dag/1.
 
-Step 3: every rule a stored worked solution applies, outside the base, is a skill, and each kind of choice
-between methods (a pick, a where-to-apply) is a rule of its own. Two rules are one skill only where split.json
+Step 3: every step type a stored worked solution's lines give (construct.line_units), outside the base, is a
+skill: a choice is named by what is decided and the option picked, a line that picks a rival result and uses it
+is that one step, and finding the pieces a step uses (a where-to-apply) is a step of its own. A step type only one
+collected problem uses and the subject leaves out as that problem's quirk (ONE_PROBLEM) is no skill, and its
+lines count for nothing. Two rules are one skill only where split.json
 merges them, which construct.split allows only with a certificate that no problem could need one without the
 other. Every rule of every solution counts: a problem solved in several ways contributes every way, and no
 skill is dropped because another solves the same problems (P "Which skills are included").
@@ -19,7 +22,7 @@ skill is dropped because another solves the same problems (P "Which skills are i
 Step 4: A comes before B when every use of B in the solutions involves A. A use of B is a step applying B (or
 making a choice of B) in a worked solution of a collected problem. What it involves is followed back through
 the steps whose products it reads and the steps it waits on, as far as the givens, taking each such step's
-skill and the choices recorded on it; a choice also involves the step it is made on. Problems written to pose
+skill and the choices recorded on it; a where-to-apply choice also involves the step it is made for. Problems written to pose
 one skill are not collected problems and give no uses: they present a skill, and the graph is independent of
 how a skill is presented. Edges are drawn only once every collected problem has a stored solution, cycles are
 refused, and the published prerequisites are the transitive reduction.
@@ -45,16 +48,20 @@ class DagError(Exception):
 
 
 def route_of(method):
-    """[(sig, rule, kind, [sigs it reads or waits on])] in trace order. A step's pick and where-to-apply are rows
-    of their own on the step's inputs (construct.step_types): each choice is a rule of its own."""
+    """[(sig, step type or None, kind, [sigs it reads or waits on])] in trace order, one row per step type a line
+    gives (construct.line_units): its own step first, then its where-to-apply choices on the same inputs. A line
+    that gives none (a base step) is one row with None."""
     out = []
     for s in method["steps"]:
         deps = list(dict.fromkeys(list(s.get("deps") or []) + list(s.get("after") or [])))
-        out.append((s["sig"], s["rule"], s.get("kind", "op"), deps))
-        for j, pk in enumerate(s.get("pick") or []):
-            out.append((s["sig"] + f"#pick{j}", pk, "pick", deps))
-        for j, ax in enumerate(s.get("aux") or []):
-            out.append((s["sig"] + (f"#aux{j}" if j else "#aux"), ax, "aux", deps))
+        units = s.get("units") or []
+        own = [u for u in units if not u.startswith("aux:")]
+        aux = [u for u in units if u.startswith("aux:")]
+        out.append((s["sig"], own[0] if own else None, s.get("kind", "op"), deps))
+        for j, u in enumerate(own[1:]):
+            out.append((s["sig"] + f"#also{j}", u, s.get("kind", "op"), deps))
+        for j, u in enumerate(aux):
+            out.append((s["sig"] + (f"#aux{j}" if j else "#aux"), u, "aux", deps))
     return out
 
 
@@ -64,10 +71,11 @@ def _canon(v):
     return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
 
 
-def method_of(problem, trace):
+def method_of(problem, trace, P):
     """One stored trace as a route: each step's sig names its rule, its inputs (givens, or earlier steps'
     products by their sigs) and its result; deps are the steps whose products it reads, after the steps it
-    waits on. A supposition's argument is walked in its own scope, its arg:k and fig:name inputs carried in."""
+    waits on; its units are the step types it gives (construct.line_units). A supposition's argument is walked in
+    its own scope, its arg:k and fig:name inputs carried in."""
     import hashlib
     out, count, nfig = [], {}, [0]
 
@@ -116,30 +124,27 @@ def method_of(problem, trace):
                 after.append(scope)
             if kind == "suppose":
                 sig = sig_for(st["rule"], ins, _canon(st.get("supposed")))
-                out.append({"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after})
+                out.append({"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after,
+                            "units": [] if st["rule"] in P.BASE else ["suppose"]})
                 nfig[0] += 1
                 walk(st.get("expansion") or [], sig, [f"product:{sig}"] + ins, nfig[0])
             else:
                 sig = sig_for(st["rule"], ins, _canon(st.get("result")))
-                row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
-                if st.get("pick"):
-                    row["pick"] = construct.pick_keys(st)
-                if construct.aux_keys(st):      # an empty field is aux:<rule>
-                    row["aux"] = construct.aux_keys(st)
-                out.append(row)
+                out.append({"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after,
+                            "units": construct.line_units(st, P)})
             sig_of[st["id"]] = sig
 
     walk(trace["steps"], "", [], None)
     return {"method": trace.get("method"), "steps": out}
 
 
-def traced_problems(trace_dir):
+def traced_problems(trace_dir, P):
     """{problem id: {"family", "methods"}} for every problem in the bank: each collected problem's stored worked
     solutions, every one of its methods, and each written anchor's."""
     items = {}
     for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
         q = json.loads(f.read_text())
-        items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t) for t in q["traces"]],
+        items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t, P) for t in q["traces"]],
                           **({"anchor": q["written_anchor"]} if q.get("written_anchor") else {}),
                           **({"extends": True} if q.get("extends") else {})}
     return {"items": items}
@@ -148,9 +153,12 @@ def traced_problems(trace_dir):
 
 # ---------------------------------------------------------------- step 4: uses and what each involves
 
-def uses(items, aof, base):
+def uses(items, aof, skip=frozenset()):
     """Every use of a skill in the stored worked solutions of the collected problems (written anchors left out),
-    as (problem id, family, skill, the skills it involves, the skills of the steps it reads directly, kind)."""
+    as (problem id, family, skill, the skills it involves, the skills of the steps it reads directly, kind). A
+    base line, and a step type in `skip` (left out as one problem's quirk), is no use and involves nothing; the
+    problem's other steps still count."""
+    base = {None, *skip}
     out = []
     for i in sorted(items):
         it = items[i]
@@ -178,8 +186,8 @@ def uses(items, aof, base):
                     continue
                 own = sig.split("#")[0]
                 acc = set(back(own))
-                if own != sig and rule_of.get(own) not in (None, *base):
-                    acc.add(aof[rule_of[own]])          # a choice involves the step it is made on
+                if kind == "aux" and rule_of.get(own) not in base:
+                    acc.add(aof[rule_of[own]])          # a where-to-apply choice involves the step it is made for
                 a = aof[r]
                 acc.discard(a)
                 read = set().union(*[units_at.get(d, set()) for d in deps]) - {a}
@@ -236,6 +244,15 @@ def _where_title(v, names):
 
 
 
+def _title(v, names):
+    """A step type's name in words: its own, or for a choice its decision's name and the option picked."""
+    types = names.get("types", {})
+    if v in types or "=" not in v:
+        return types.get(v)
+    rule, _, option = v.partition("=")
+    return f"{types[rule]}: {option}" if rule in types else None
+
+
 def build(items_record, split_record, P, subject="?", names=None, separate=None, collected=None):
     """The DAG dict, or DagError listing every refusal.
 
@@ -250,10 +267,11 @@ def build(items_record, split_record, P, subject="?", names=None, separate=None,
     atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
     items = items_record["items"]
     errs = []
+    gone = construct.left_out(P)
     for i, it in sorted(items.items()):
         for m in it.get("methods") or []:
             for _, r, _, _ in route_of(m):
-                if r not in base and r not in aof:
+                if r is not None and r not in gone and r not in aof:
                     errs.append(f"{i}: step type {r} is neither base nor a skill of the split (step 3)")
     solved = {i for i, it in items.items() if it.get("methods") and not it.get("anchor")}
     if collected is not None:
@@ -264,7 +282,7 @@ def build(items_record, split_record, P, subject="?", names=None, separate=None,
                         f"skill used without another (step 4)")
     if errs:
         raise DagError(errs)
-    U = uses(items, aof, base)
+    U = uses(items, aof, gone)
     pred = {}
     for _, _, a, inv, _, _ in U:
         pred[a] = pred[a] & inv if a in pred else set(inv)
@@ -295,7 +313,7 @@ def build(items_record, split_record, P, subject="?", names=None, separate=None,
     searched = separate(jobs) if separate is not None else {}
     out_nodes = []
     for v in topo:
-        title = names.get("types", {}).get(v)
+        title = _title(v, names)
         if title is None and v.startswith("aux:"):
             title = _where_title(v, names)       # a where-step is named by the step it chooses the inputs of
         if title is None:
@@ -326,8 +344,8 @@ def build(items_record, split_record, P, subject="?", names=None, separate=None,
         notes.append(f"{prov} of {len(out_nodes)} skills are provisional, not certified (procedure/routes.py): "
                      + ("; ".join(f"{why[k]} written problems: {t}" for k, t in said.items() if why[k])
                         or "no route search was run"))
-    unit_rows = {a: {"title": names.get("types", {}).get(a) or (_where_title(a, names) if a.startswith("aux:") else a),
-                     "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")}
+    unit_rows = {a: {"title": _title(a, names) or (_where_title(a, names) if a.startswith("aux:") else a),
+                     "role": "where" if a.startswith("aux:") else P.PRODUCTIONS.get(atoms_steps[a][0].partition("=")[0], {}).get("role")}
                  for a in sorted(topo)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (P \"The procedure\", steps 3-4; routes: procedure/routes.py)",
@@ -341,8 +359,8 @@ def run(subject):
     require_procedure_p(subject)
     name = subject.resolve().name
     proc = subject / "procedure"
-    rec = traced_problems(proc / "bank")
     P = construct.signature(proc)
+    rec = traced_problems(proc / "bank", P)
     names_path = subject / "names.json"            # player-facing titles, when the subject writes them
     names = json.loads(names_path.read_text()) if names_path.exists() else {}
     split = json.loads((proc / "split.json").read_text())

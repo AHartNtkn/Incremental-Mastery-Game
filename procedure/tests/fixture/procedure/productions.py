@@ -15,3 +15,5 @@ for _k, _sig in {"base.add_digits": [["digit", "digit"]], "base.add3": [["digit{
 BASE = {"base.add_digits", "base.add3"}
 READERS = set()
 CHECKERS = {"sum": lambda g, p, r: r == 10 * g.get("a10", 0) + g["a1"] + 10 * g.get("b10", 0) + g["b1"]}
+# step types only one collected problem uses (P "A skill isn't one problem's quirk")
+ONE_PROBLEM = {"u.carry": {"taught": "the fixture's material teaches carrying in its own right"}}

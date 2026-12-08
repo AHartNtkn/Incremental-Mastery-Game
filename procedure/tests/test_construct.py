@@ -46,6 +46,27 @@ class Split(unittest.TestCase):
             construct.split({"q1/m": ["c1"], "q2/m": ["c1", "c2"]}, P, [{"id": "C", "steps": ["c1", "c2"], "certificate": "c"}])
 
 
+class Lines(unittest.TestCase):
+    def test_choice_named_by_option(self):
+        # a choice is named by what is decided and the option picked (P naming rule 3)
+        s = {"rule": "c1", "kind": "decision", "result": "carry", "options": ["carry", "no carry"]}
+        self.assertEqual(construct.line_units(s, P), ["c1=carry"])
+
+    def test_pick_and_its_step_are_one(self):
+        # a line that picks a rival result and uses it is one step, not the pick and the rule apart
+        s = {"rule": "x", "pick": {"goal": "g", "menu": ["x", "y"]}}
+        self.assertEqual(construct.line_units(s, P), ["pick:g:x"])
+
+    def test_quirk_left_out(self):
+        class Q(P):
+            ONE_PROBLEM = {"y": {"quirk": "one problem's figure"}}
+        self.assertEqual(construct.step_types([{"rule": "x"}, {"rule": "y"}], Q), ["x"])
+
+    def test_sentence(self):
+        self.assertTrue(construct.holds_sentence({"s": ["Ann has three apples"]}))
+        self.assertFalse(construct.holds_sentence({"n": 3, "u": "cm", "w": "meters"}))
+
+
 class Anchors(unittest.TestCase):
     def test_sampled_rows_place_but_written_problems_anchor(self):
         # note 147 C5: a sampled row that isolates an atom places it; the anchor is the problem written for its step

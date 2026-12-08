@@ -11,14 +11,10 @@ P = types.SimpleNamespace(BASE={"ans"}, PRODUCTIONS={k: {"role": "execute"} for 
 SPLIT = {"atoms": {k: {"steps": [k]} for k in "abcde"}}
 
 
-def st(sig, rule, ins, kind="op", after=(), pick=None, aux=None):
-    s = {"sig": sig, "rule": rule, "kind": kind, "inputs": ins,
-         "deps": [i[8:] for i in ins if i.startswith("product:")], "after": list(after)}
-    if pick:
-        s["pick"] = pick
-    if aux:
-        s["aux"] = aux
-    return s
+def st(sig, rule, ins, kind="op", after=(), aux=()):
+    return {"sig": sig, "rule": rule, "kind": kind, "inputs": ins,
+            "deps": [i[8:] for i in ins if i.startswith("product:")], "after": list(after),
+            "units": ([] if rule in P.BASE else [rule]) + list(aux)}
 
 
 def item(fam, *methods, anchor=None):
@@ -118,7 +114,7 @@ class Traces(unittest.TestCase):
         q = {"id": "p", "givens": {"x": 1}}
         tr = {"method": "m", "steps": [{"id": "s1", "rule": "a", "inputs": ["given:x"], "result": 2},
                                        {"id": "s2", "rule": "b", "inputs": ["step:s1", "given:x"], "result": 3, "after": ["step:s1"]}]}
-        m = dag.method_of(q, tr)["steps"]
+        m = dag.method_of(q, tr, P)["steps"]
         self.assertEqual(m[1]["inputs"], ["product:" + m[0]["sig"], "given:x"])
         self.assertEqual(m[1]["deps"], [m[0]["sig"]])
         self.assertEqual(m[1]["after"], [])

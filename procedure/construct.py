@@ -438,23 +438,72 @@ def aux_key(s):
     return ks[0] if ks else None
 
 
+def option_key(v):
+    """An option as it names a choice: the option itself where it is a word, else its value written out."""
+    return v if isinstance(v, str) else json.dumps(v, sort_keys=True, ensure_ascii=False)
+
+
+def choice_key(s):
+    """A choice is named by what is being decided and the option picked (P "Naming the skill each step uses",
+    rule 3): `<decision>=<option>`. Picking an option shows the learner knows it applies, not that they know the
+    others don't, so each option picked is its own step type."""
+    return f"{s['rule']}={option_key(s.get('result'))}"
+
+
+def line_units(s, P):
+    """The step types one line of a solution gives, in order: its own step, then its where-to-apply choices
+    (naming rule 4). Its own step is the choice it makes, named by the option picked, where the line is a
+    decision; the pick it makes, where it picks a rival result, since a line that decides to use a result and
+    uses it is one step (P "One step, however it is written"), not the pick and the rule apart; else its rule.
+    A base rule gives no step type of its own."""
+    if s.get("kind") == "decision":
+        own = [] if s.get("rule") in P.BASE else [choice_key(s)]
+    elif pick_keys(s):
+        own = pick_keys(s)
+    else:
+        own = [] if s.get("rule") in P.BASE else [s.get("rule")]
+    return own + aux_keys(s)
+
+
+def left_out(P):
+    """The step types the subject leaves out as one problem's quirk (P "A skill isn't one problem's quirk"):
+    `ONE_PROBLEM[type] = {"quirk": what is unusual about the one problem that needs it}`. A step type only one
+    collected problem uses is declared either so or `{"taught": where the material teaches it in its own
+    right}` (check.py, Quirk)."""
+    return {k for k, d in (getattr(P, "ONE_PROBLEM", {}) or {}).items() if isinstance(d, dict) and d.get("quirk")}
+
+
+_WORD = _re.compile(r"^[^\W\d_]{2,}[.,;:!?]?$")
+
+
+def holds_sentence(v):
+    """True when a value is, or holds, words strung together: two or more words, separated by spaces, in one
+    string (an identifier or a label is one token). A source's story
+    is presentation, so no given and no skill's input or result is one (P "A source's story is presentation";
+    "Every skill can be done with pieces")."""
+    if isinstance(v, str):
+        return sum(1 for w in v.split() if _WORD.match(w)) >= 2
+    if isinstance(v, dict):
+        return any(holds_sentence(x) for x in v.values())
+    if isinstance(v, (list, tuple)):
+        return any(holds_sentence(x) for x in v)
+    return False
+
+
 def step_types(steps, P):
     """The step types a trace uses: calls as their callee node, a supposition as the step of
-    supposing plus its argument's steps (note 51), base steps excluded."""
-    out = []
+    supposing plus its argument's steps (note 51), each other line as `line_units`, base steps and the
+    step types left out as quirks excluded."""
+    out, gone = [], left_out(P)
     for s in steps:
         if s.get("kind") == "suppose":
-            for t in ["suppose"] + step_types(s.get("expansion") or [], P):
-                if t not in out:
-                    out.append(t)
+            ts = ["suppose"] + step_types(s.get("expansion") or [], P)
         elif s.get("kind") == "call":
-            t = "node:" + s["node"]
-            if t not in out:
-                out.append(t)
-        elif s.get("rule") not in P.BASE and s.get("rule") not in out and not _negative(s):
-            out.append(s.get("rule"))
-        for t in pick_keys(s) + aux_keys(s):
-            if t and t not in out:
+            ts = ["node:" + s["node"]]
+        else:
+            ts = line_units(s, P)
+        for t in ts:
+            if t and t not in out and t not in gone:
                 out.append(t)
     return out
 

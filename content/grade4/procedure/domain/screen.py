@@ -53,14 +53,14 @@ def released():
 def uses():
     """{unit: [(problem id, family, Inv, producers, is a choice)]} over every in-scope problem's kept methods."""
     sampled = {x["id"] for x in json.loads((HERE / "statements.json").read_text())}
-    rec = dag.traced_problems(PROC / "bank")
+    P = construct.signature(PROC)
+    rec = dag.traced_problems(PROC / "bank", P)
     missing = sorted(sampled - set(rec["items"]))
     if missing:
         sys.exit(f"in-scope problems with no stored worked solution: {missing}")
-    P = construct.signature(PROC)
     aof = construct.atom_of(json.loads((PROC / "split.json").read_text()))
     out = {}
-    for i, fam, a, inv, read, kind in dag.uses(rec["items"], aof, set(P.BASE)):
+    for i, fam, a, inv, read, kind in dag.uses(rec["items"], aof, construct.left_out(P)):
         if i in sampled:
             out.setdefault(a, []).append((i, fam, inv, read, kind == "decision"))
     return out

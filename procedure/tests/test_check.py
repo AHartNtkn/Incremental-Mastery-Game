@@ -124,6 +124,47 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(free=" "))
         self.assertFails("§7.12 item 3")
 
+    # ---- what a skill is (P, how skills are found)
+    def shape(self, problems, one_problem=None):
+        import types
+        c = Checker(self.tmp / "s")
+        c.problems = problems
+        P = types.SimpleNamespace(BASE={"b"}, ONE_PROBLEM=one_problem or {})
+        c.skill_shape(P)
+        return c.errors
+
+    def test_story_given(self):
+        q = {"traces": [{"steps": [{"id": "s1", "rule": "u", "inputs": ["given:n"], "result": 2}]}]}
+        e = self.shape({"p": {**q, "givens": {"n": 3, "story": "Ann has three apples"}},
+                        "q": {**q, "givens": {"n": 4}}})
+        self.assertTrue(any(x.startswith("Story: 1 collected problems") for x in e), e)
+
+    def test_sentence_input(self):
+        q = lambda n: {"givens": {"n": n}, "traces": [{"steps": [{"id": "s1", "rule": "u", "inputs": ["given:n"], "result": 2}]}]}
+        e = self.shape({"p": q("three apples in a bag"), "q": q(4)})
+        self.assertTrue(any(x.startswith("Pieces: skill u") for x in e), e)
+
+    def test_choice_split_from_its_step(self):
+        steps = [{"id": "s1", "rule": "d", "kind": "decision", "inputs": ["given:n"], "result": "yes"},
+                 {"id": "s2", "rule": "u", "inputs": ["given:n"], "result": 1, "after": ["step:s1"]}]
+        e = self.shape({"p": {"givens": {"n": 1}, "traces": [{"steps": steps}]},
+                        "q": {"givens": {"n": 2}, "traces": [{"steps": steps}]}})
+        self.assertTrue(any("One step: the choice d=yes and the step u" in x for x in e), e)
+        # u done once without the choice: a learner can do one without the other, so two steps
+        alone = [{"id": "s1", "rule": "u", "inputs": ["given:n"], "result": 1}]
+        e = self.shape({"p": {"givens": {"n": 1}, "traces": [{"steps": steps}]},
+                        "q": {"givens": {"n": 2}, "traces": [{"steps": steps}]},
+                        "r": {"givens": {"n": 3}, "traces": [{"steps": alone}]}})
+        self.assertFalse(any("One step" in x for x in e), e)
+
+    def test_one_problem_quirk(self):
+        q = lambda r: {"givens": {"n": 1}, "traces": [{"steps": [{"id": "s1", "rule": r, "inputs": ["given:n"], "result": 1}]}]}
+        probs = {"p": q("u"), "q": q("u"), "r": q("odd")}
+        self.assertTrue(any(x.startswith("Quirk: skill odd") for x in self.shape(probs)))
+        self.assertEqual(self.shape(probs, {"odd": {"quirk": "only r's figure needs it"}}), [])
+        self.assertTrue(any("2 collected problems use" in x for x in self.shape(probs, {"u": {"taught": "x"}})))
+        self.assertTrue(any("must be" in x for x in self.shape(probs, {"odd": {"maybe": "x"}})))
+
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
         src = f.read_text()

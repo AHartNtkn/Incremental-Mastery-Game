@@ -25,6 +25,12 @@ procedure P run on stored, step-checked worked solutions:
               a bank problem whose atom set is that atom plus earlier ones.
   Base       B is exactly the productions that carry a `base` reason (P
               "Where the graph starts"; §7.15 item 6; construct.base_of).
+  Shape      what a skill is (P, how skills are found), on the collected problems' solutions: no given
+              holds a sentence (Story); no skill takes in or produces one (Pieces); no choice is
+              written apart from the step it decides where no solution shows them apart (One step);
+              a skill only one collected problem uses is declared in ONE_PROBLEM as taught in its own
+              right or left out as that problem's quirk (Quirk). A choice is named by the option it
+              picks, and a line that picks a rival result and uses it is one step (construct.line_units).
   Units       every unit a published dag.json names is an atom of split.json
               (at --stage translate only: the units stage and guard.py run before dag.json is rebuilt).
   5. Translate (only with --stage translate; note 15 §7.18, from the
@@ -679,6 +685,104 @@ class Checker:
         if sup.get("status") == "certified" and not sup.get("instances"):
             self.fail(f"Translate: family {fid} has an empty pool (§7.18 rule 12)")
 
+    # ---- what a skill is (P, how skills are found: "A source's story is presentation", "Every skill can be done
+    # with pieces", "One step, however it is written", "A skill isn't one problem's quirk")
+    def skill_shape(self, P):
+        """Findings on the collected problems' solutions, each counted once per skill or problem:
+          Story    a collected problem whose givens hold a sentence (step 1 stores the things themselves);
+          Pieces   a skill a line takes in or produces a sentence with (no skill takes in a sentence, and a
+                   sentence is no piece);
+          One step a choice and the line it decides (`after` names the choice) that no collected solution shows
+                   apart, in either direction: one step written on two lines;
+          Quirk    a skill only one collected problem uses, with no ONE_PROBLEM declaration (taught in its own
+                   right, or left out as that problem's quirk), and declarations that do not fit the bank.
+
+        Why this check exists ("Adding a step to the work", CLAUDE.md):
+          1. Failure: grade 4's graph came out with skills that read story sentences, choices written apart
+             from the step they decide, and steps only one unusual problem needed (note 164 §3), so its whole
+             skill side has to be redone.
+          2. Why it isn't prevented instead: where a tool made the split (a pick and its step), line_units now
+             makes one step. The rest is how solutions are written; no tool can decide which strings are a
+             story, rewrite a solution, or know whether the material teaches a step in its own right.
+          3. Cost: one pass over the bank, seconds, against redoing a subject's skill side.
+          4. Removal test: removed if its first 20 findings after grade 4's redo include no real fault."""
+        gone = construct.left_out(P)
+        story, pieces, problems_of, problems_all = set(), {}, {}, {}
+        choice_n, decided, rule_n = {}, {}, {}
+
+        def value(ref, givens, res):
+            base_, _, comp = str(ref).partition("#")
+            kind, _, name = base_.partition(":")
+            v = givens.get(name) if kind == "given" else res.get(name) if kind == "step" else None
+            for c in comp.split("#") if comp else []:
+                v = v[int(c)] if c.isdigit() and isinstance(v, list) and int(c) < len(v) else None
+            return v
+
+        def walk(qid, steps, givens, res):
+            ids = {}
+            for st in steps:
+                if st.get("kind") == "suppose":
+                    walk(qid, st.get("expansion") or [], givens, res)
+                    continue
+                for u in construct.line_units(st, P):
+                    problems_all.setdefault(u, set()).add(qid)
+                us = [u for u in construct.line_units(st, P) if u not in gone]
+                for u in us:
+                    problems_of.setdefault(u, set()).add(qid)
+                # a choice's result is the option it picks, which names it (naming rule 3), not a piece
+                vals = [value(i, givens, res) for i in st.get("inputs") or []] + \
+                    ([] if st.get("kind") == "decision" else [st.get("result")])
+                if us and any(construct.holds_sentence(v) for v in vals):
+                    for u in us[:1]:
+                        pieces.setdefault(u, set()).add(qid)
+                own = us[0] if us and not us[0].startswith("aux:") else None
+                if own is not None:
+                    rule_n[own] = rule_n.get(own, 0) + 1
+                if st.get("kind") == "decision" and own is not None:
+                    choice_n[own] = choice_n.get(own, 0) + 1
+                    ids[st.get("id")] = own
+                for a in st.get("after") or []:
+                    c = ids.get(str(a).replace("step:", ""))
+                    if c is not None and own is not None:
+                        decided.setdefault(c, {}).setdefault(own, 0)
+                        decided[c][own] += 1
+                if "id" in st:
+                    res[st["id"]] = st.get("result")
+
+        for qid, q in sorted(self.problems.items()):
+            if q.get("written_anchor"):
+                continue
+            if construct.holds_sentence(q.get("givens") or {}):
+                story.add(qid)
+            for t in q.get("traces") or []:
+                walk(qid, t.get("steps") or [], q.get("givens") or {}, {})
+        if story:
+            self.fail(f"Story: {len(story)} collected problems store a sentence among their givens; a source's story is "
+                      f"presentation, and step 1 stores the things it describes (P \"A source's story is presentation\"): "
+                      f"{', '.join(sorted(story)[:5])}{' ...' if len(story) > 5 else ''}")
+        for u in sorted(pieces):
+            self.fail(f"Pieces: skill {u} takes in or produces a sentence in {len(pieces[u])} collected problems; no skill "
+                      f"takes in a sentence, and the fix is in the solutions (P \"Every skill can be done with pieces\")")
+        for c in sorted(decided):
+            for r, n in sorted(decided[c].items()):
+                # every time c is chosen, r is done after it, and r is never done but after c: one step
+                if n == choice_n[c] and n == rule_n.get(r, 0):
+                    self.fail(f"One step: the choice {c} and the step {r} it decides are never apart in any collected "
+                              f"solution ({n} times together); a learner cannot do one without the other, so they are one "
+                              f"step written on two lines (P \"One step, however it is written\")")
+        decl = getattr(P, "ONE_PROBLEM", {}) or {}
+        for u, qs in sorted(problems_of.items()):
+            if len(qs) == 1 and u not in decl:
+                self.fail(f"Quirk: skill {u} is used by one collected problem only; declare in ONE_PROBLEM whether the "
+                          f"material teaches it in its own right (taught) or it is that problem's quirk (quirk) "
+                          f"(P \"A skill isn't one problem's quirk\")")
+        for u, d in sorted(decl.items()):
+            ok = isinstance(d, dict) and len(d) == 1 and next(iter(d)) in ("taught", "quirk") and str(next(iter(d.values()))).strip()
+            if not ok:
+                self.fail(f"Quirk: ONE_PROBLEM[{u!r}] must be {{'taught': where}} or {{'quirk': why}}, with its reason")
+            elif len(problems_all.get(u, ())) != 1:
+                self.fail(f"Quirk: ONE_PROBLEM declares {u}, which {len(problems_all.get(u, ()))} collected problems use, not one")
+
     def dag_units(self, atom_of):
         atoms = set(atom_of.values())
         for dag in sorted(self.root.glob("**/dag.json")):
@@ -720,6 +824,7 @@ class Checker:
         rows = self.bank(self.with_anchor_families(fams), P)
         atom_of = self.split(rows, P)
         self.anchors(rows, atom_of)
+        self.skill_shape(P)
         if self.published:
             self.dag_units(atom_of)
         return self.errors
