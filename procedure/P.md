@@ -12,6 +12,10 @@
 
 **Every skill can be done with pieces.** What a skill takes in and what it produces can each be shown as pieces on the screen, and doing the skill is a move on them that the interfaces' rules allow. The skill graph isn't finished while any skill fails this. When one does, a solution copied the source's presentation, and the fix is in the solutions, not in a special component.
 
+**One step, however it is written.** A solution may write one step on several lines, such as deciding to do something and then doing it. Those lines are one step. Lines are separate steps only where a learner could do one without the other.
+
+**A skill isn't one problem's quirk.** A step that only one collected problem needs, because of something unusual about that problem, is not a skill of the subject unless the subject's material teaches it in its own right. Steps like that are left out, and the problem's other steps still count for the skills they use.
+
 **Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
 
 **Reproducible.** Given the same problems and solutions, anyone following the procedure gets the same skills and the same graph.

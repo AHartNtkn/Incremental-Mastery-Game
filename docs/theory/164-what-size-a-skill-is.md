@@ -1,6 +1,6 @@
 # 164. What size a skill is
 
-**Status:** answered (Claude, 2026-12-08); §4's two paragraphs for P await the project lead's approval.
+**Status:** applied (Claude, 2026-12-08): §4's two paragraphs are in P, approved by the project lead.
 Governs: how a skill graph is made and judged (P), and so grade 4's redo.
 
 **The question.** The project lead names Math Academy's public course lists as the target for what a skill
@@ -62,16 +62,16 @@ target has no such unit; the accepted text keeps it.
 
 > **A skill isn't one problem's quirk.** A step that only one collected problem needs, because of something
 > unusual about that problem, is not a skill of the subject unless the subject's material teaches it in its
-> own right. That problem is then left out as outside the subject.
+> own right. Steps like that are left out, and the problem's other steps still count for the skills they use.
 
 Checked against P: the first agrees with S1 (it decides what counts as one step before S1 is applied)
 and with naming rule 3 (a choice is still a step, named by the option picked, and includes doing what it
-picks). The second sharpens "Which skills are included" for a step only one problem needs, and agrees with
-"What a DAG covers", which leaves out what isn't relevant to the subject.
+picks). The second sharpens "Which skills are included" for a step only one problem needs; the problem's
+other steps still count, so no skill is lost with it.
 
 ## 5. What the redo does
 
 1. Strip each collected problem's story (P, step 1).
 2. Write each solution so that each step is one thing the learner does with the pieces, a choice together
    with what it chooses to do.
-3. Apply S1 to those steps; drop steps that only one unusual problem needs.
+3. Apply S1 to those steps; leave out steps that only one unusual problem needs.
