@@ -1358,3 +1358,61 @@ CHECKERS.update({
 
 def PLACE_IX(name):
     return ["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands"].index(name)
+
+
+def _cards_ok(g, r):
+    if not isinstance(r, int) or r <= 0:
+        return False
+    s = [int(c) for c in str(r)]
+    n = g.get("places") or len(g["cards"])
+    if len(s) != n or any(s.count(d) > g["cards"].count(d) for d in s):
+        return False
+    if (r + g["unit"] // 2) // g["unit"] * g["unit"] != g["target"]:
+        return False
+    if g["want"] == "any":
+        return True
+    import itertools
+    alln = [int("".join(map(str, q))) for q in itertools.permutations(g["cards"], n) if q[0]]
+    ok = [x for x in alln if (x + g["unit"] // 2) // g["unit"] * g["unit"] == g["target"]]
+    return r == (max(ok) if g["want"] == "greatest" else min(ok))
+
+
+CHECKERS["digits_number_rounding"] = lambda g, p, r: _cards_ok(g, r)
+
+
+def _puzzle_ok(g, r):
+    import sys
+    sys.path.insert(0, __import__("pathlib").Path(__file__).parent.joinpath("tools").as_posix())
+    from collected_tail3 import _propagate
+    from fractions import Fraction
+    if not isinstance(r, list) or len(r) != len(g["names"]) or not all(isinstance(x, int) for x in r):
+        return False
+    vals = dict(zip(g["names"], map(Fraction, r)))
+    kv = {k: _qv(v) / _SIZE[g["unit"]] for k, v in g["among"].items()}
+    place = []
+    for k, v in kv.items():
+        hits = [n for n in g["names"] if vals[n] == v]
+        if not hits:
+            return False
+        place.append((hits[0], k))
+    if any("max" in rr for rr in g["relations"]):
+        place.append((max(vals, key=vals.get), "max"))
+    if any("min" in rr for rr in g["relations"]):
+        place.append((min(vals, key=vals.get), "min"))
+    v = _propagate(g, place, kv)
+    return v is not None and all(v[n] == vals[n] for n in g["names"])
+
+
+def _between_ok(g, r):
+    if not isinstance(r, list) and isinstance(r, int):
+        r = [r]
+    places = len(str(g["lo"]))
+    ok = lambda n: isinstance(n, int) and len(str(n)) == places and g["lo"] < n < g["hi"] and all(str(n).count(c) <= [str(d) for d in g["digits"]].count(c) for c in str(n))
+    import itertools
+    allv = sorted({int("".join(map(str, q))) for q in itertools.permutations(g["digits"], places) if q[0] and g["lo"] < int("".join(map(str, q))) < g["hi"]})
+    if g["k"] is None:
+        return r == allv
+    return len(r) == g["k"] and len(set(r)) == len(r) and all(ok(n) for n in r)
+
+
+CHECKERS.update({"clue_puzzle": lambda g, p, r: _puzzle_ok(g, r), "make_numbers_between": lambda g, p, r: _between_ok(g, r)})

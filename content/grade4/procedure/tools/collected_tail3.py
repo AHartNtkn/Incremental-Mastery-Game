@@ -419,3 +419,236 @@ def _repeat_pattern_meet(t):
         a, b = item_at(t, t.g("a"), n), item_at(t, t.g("b"), n)
         if t.step("test.same", [a, b], f"place {n.value}: {a.value} and {b.value}").value:
             return ans(t, [n], "the next place where both have the same item")
+
+
+# ---------------------------------------------------------------- digit cards
+def _cards_prep(g):
+    out = {"cards": g["digits"], "target": g["t"], "unit": g["u"], "want": g["which"]}
+    if g.get("choose"):
+        out["places"] = g["choose"]
+    return out
+
+
+def choose_cards(t):
+    """Some of the cards make a number in the range: from the highest place, a card between the least and the greatest
+    number's digits there frees both bounds; a card equal to one keeps that bound for the next place."""
+    from teacher import column_sub
+    from catalog import compose
+    half = t.step("pv.half_unit", [t.g("unit")], f"half of {t.givens['unit']:,} is {t.givens['unit'] // 2:,}")
+    lo = column_sub(t, t.g("target"), half, "the target", "half the unit", read="the least number that rounds to the target")
+    up = add_any(t, t.g("target"), half, "the target", "half the unit")
+    hi = t.step("cnt.prev", [up], f"{up.value:,} already rounds up")
+    L, H = chart(t, lo, "the least number in the range"), chart(t, hi, "the greatest number in the range")
+    cards, used, picked = t.givens["cards"], [], []
+    tight_lo = tight_hi = True
+    for k in reversed(range(t.givens["places"])):
+        a = L[k].value if tight_lo else -1
+        b = H[k].value if tight_hi else 10
+        free = [c for c in cards if c not in used and a < c < b and (picked or c)]
+        c = free[0] if free else next(c for c in (a, b) if c in cards and c not in used and 0 <= c <= 9)
+        pool = [t.g("cards")[i] for i, x in enumerate(cards) if x not in used]
+        cref = t.step("sel.choose", pool, f"try the {c} in the {PLACE[k]}", result=[c])[0]
+        if tight_lo:
+            r = t.step("cmp.digits", [cref, L[k]], f"{c} against {L[k].value}, the {PLACE[k]} of {lo.value:,}")
+            tight_lo = r.value == "="
+        if tight_hi:
+            r = t.step("cmp.digits", [cref, H[k]], f"{c} against {H[k].value}, the {PLACE[k]} of {hi.value:,}")
+            tight_hi = r.value == "="
+        used.append(c)
+        picked.append(cref)
+    return compose(t, picked, "the number")
+
+
+def _register_cards():
+    import catalog
+    from collected import FORMS, Form
+
+    class CardsForm(Form):
+        def solve_all(self, g):
+            if g.get("places"):
+                return catalog._admitted(lambda gg: catalog._run_all(lambda t: ans(t, [choose_cards(t)]), gg))(g)
+            return catalog._admitted(catalog.RoundCards.solve_all)(g)
+    FORMS["digits_number_rounding"] = CardsForm("digits_number_rounding", "digits_number_rounding", None, _cards_prep)
+
+
+_register_cards()
+
+
+# ---------------------------------------------------------------- a puzzle of named amounts
+def _puzzle_prep(g):
+    unit = g["unit"] if isinstance(g["unit"], str) else g["unit"][-1]
+    among = {k: parse_q(v) if isinstance(v, str) else parse_q(v) for k, v in g["among"].items()}
+    rels = [re.findall(r"[A-Z]\b|k\d+|max|min|\d+|[=><×]", r) for r in g["relations"]]
+    rels = [[int(x) if x.isdigit() else x for x in r] for r in rels]
+    return {"names": g["names"], "unit": unit, "among": among, "relations": rels}
+
+
+def _puzzle_search(g, vals_of):
+    """The first placing of the known amounts (and of the greatest and least) on the names under which every
+    relation holds: a learner's trial, found here so the trace records the placing that works."""
+    import itertools
+    from fractions import Fraction
+    names, ks = g["names"], list(g["among"])
+    forced = {r[0]: r[2] for r in g["relations"] if len(r) == 3 and r[1] == "=" and r[0] in names and isinstance(r[2], str) and r[2].startswith("k")}
+    forced.update({r[2]: r[0] for r in g["relations"] if len(r) == 3 and r[1] == "=" and r[2] in names and isinstance(r[0], str) and r[0].startswith("k")})
+    free_ks = [k for k in ks if k not in forced.values()]
+    ext = [s for s in ("max", "min") if any(s in r for r in g["relations"])]
+    for perm in itertools.permutations([n for n in names if n not in forced], len(free_ks)):
+        for ex in itertools.product(names, repeat=len(ext)):
+            place = list(forced.items()) + list(zip(perm, free_ks)) + list(zip(ex, ext))
+            v = _propagate(g, place, vals_of)
+            if v is not None:
+                return place
+    raise ValueError("no placing")
+
+
+def _propagate(g, place, vals_of):
+    from fractions import Fraction
+    val = {k: Fraction(vals_of[k]) for k in g["among"]}
+    for n, s in place:
+        if s in val:
+            val[n] = val[s]
+    for _ in range(10):
+        for r in g["relations"]:
+            if len(r) == 5 and r[1] == "=" and r[3] == "×":
+                x, k, y = r[0], r[2], r[4]
+                x, y = _sym(x, place), _sym(y, place)
+                if y in val and x not in val:
+                    val[x] = k * val[y]
+                elif x in val and y not in val:
+                    val[y] = val[x] / k
+            elif len(r) == 3 and r[1] == "=":
+                a, b = _sym(r[0], place), _sym(r[2], place)
+                if a in val and b not in val:
+                    val[b] = val[a]
+                elif b in val and a not in val:
+                    val[a] = val[b]
+        for n, s in place:
+            if s in val and n not in val:
+                val[n] = val[s]
+            if n in val and s not in val:
+                val[s] = val[n]
+    names = g["names"]
+    if any(n not in val or val[n] <= 0 or val[n].denominator != 1 for n in names):
+        return None
+    if any(s not in val or val[n] != val[s] for n, s in place):
+        return None
+    vs = [val[n] for n in names]
+    if len(set(vs)) != len(vs):
+        return None
+    if "max" in val and val["max"] != max(vs) or "min" in val and val["min"] != min(vs):
+        return None
+    for k in g["among"]:
+        if val[k] not in vs:
+            return None
+    for r in g["relations"]:
+        sides = [val[_sym(x, place)] if isinstance(x, str) and x not in "=><×" else x for x in r]
+        if "×" in r:
+            if sides[0] != sides[2] * sides[4]:
+                return None
+        elif ">" in r:
+            if not all(sides[i] > sides[i + 2] for i in range(0, len(r) - 2, 2)):
+                return None
+        elif sides[0] != sides[2]:
+            return None
+    return val
+
+
+def _sym(x, place):
+    if x in ("max", "min"):
+        return x
+    return x
+
+
+@form("clue_puzzle", "clue_puzzle", _puzzle_prep)
+def _clue_puzzle(t):
+    g = t.givens
+    known = {k: value_in(t, t.g("among")[k], g["unit"]) for k in g["among"]}
+    place = _puzzle_search(g, {k: r.value for k, r in known.items()})
+    val, why = dict(known), []
+    names_ref = [Ref(f"place:{n}", n) for n in g["names"]]
+    for n, s in place:
+        forced = any(len(r) == 3 and r[1] == "=" and {r[0], r[2]} == {n, s} for r in g["relations"])
+        if not forced:
+            t.step("sel.choose", names_ref, f"try {s} as {n}", result=[n])
+    for n, s in place:
+        if s in val:
+            val[n] = val[s]
+    rels = t.g("relations")
+    changed = True
+    while changed:
+        changed = False
+        for i, r in enumerate(g["relations"]):
+            if len(r) == 5 and r[1] == "=" and r[3] == "×":
+                x, y, k = r[0], r[4], rels[i][2]
+                if y in val and x not in val:
+                    val[x] = multiply(t, k, val[y], "how many times", f"{y}")
+                    changed = True
+                elif x in val and y not in val:
+                    val[y] = quotient(t, val[x], k, f"{x}")
+                    changed = True
+            elif len(r) == 3 and r[1] == "=":
+                a, b = r[0], r[2]
+                if a in val and b not in val:
+                    val[b], changed = val[a], True
+                elif b in val and a not in val:
+                    val[a], changed = val[b], True
+            for n, s in place:
+                if s in val and n not in val:
+                    val[n], changed = val[s], True
+                if n in val and s not in val:
+                    val[s], changed = val[n], True
+    # every relation checked with the amounts found
+    checks = []
+    for i, r in enumerate(g["relations"]):
+        if ">" in r:
+            for j in range(0, len(r) - 2, 2):
+                checks.append(compare(t, val[r[j]], val[r[j + 2]], f"{r[j]} against {r[j + 2]}").ref)
+    out = ans(t, [val[n] for n in g["names"]], "every amount, " + ", ".join(g["names"]) + f", in {g['unit']}")
+    t.steps[-1]["after"] = checks
+    return out
+
+
+# ---------------------------------------------------------------- numbers from cards between bounds
+def least_from(cards, lo, places):
+    """The least number of `places` digits from the cards (each once) that is at least lo, or None."""
+    import itertools
+    best = None
+    for q in itertools.permutations(cards, places):
+        if q[0] == 0:
+            continue
+        n = int("".join(map(str, q)))
+        if n >= lo and (best is None or n < best):
+            best = n
+    return best
+
+
+@form("make_numbers_between", "make_numbers_between")
+def _make_numbers_between(t):
+    from catalog import compose
+    g = t.givens
+    places = len(str(g["lo"]))
+    out = []
+    lo = t.step("cnt.next", [t.g("lo")], f"the least number above {g['lo']:,}")
+    while g["k"] is None or len(out) < g["k"]:
+        n = least_from(g["cards"] if "cards" in g else g["digits"], lo.value, places)
+        if n is None:
+            break
+        L = chart(t, lo, f"{lo.value:,}")
+        digits = [int(c) for c in str(n)]
+        refs = []
+        tight = True
+        for i, c in enumerate(digits):
+            k = places - 1 - i
+            pool = [t.g("digits")[j] for j, x in enumerate(g["digits"]) if x not in digits[:i]]
+            cref = pool[0] if len(pool) == 1 else t.step("sel.choose", pool, f"the least card that keeps the number at least {lo.value:,}: {c} in the {PLACE[k]}", result=[c])[0]
+            if tight:
+                r = t.step("cmp.digits", [cref, L[k]], f"{c} against {L[k].value}")
+                tight = r.value == "="
+            refs.append(cref)
+        num = compose(t, refs, "the number")
+        if compare(t, num, t.g("hi"), f"{n:,} against {g['hi']:,}").value != "<":
+            break
+        out.append(num)
+        lo = t.step("cnt.next", [num], f"the next number to beat: {n + 1:,}")
+    return ans(t, out, "the numbers between the bounds")
