@@ -592,6 +592,11 @@ def _dec_digits(s):
     f = f + "0" * (2 - len(f))
     return [int(w or 0), int(f[0]), int(f[1])]
 
+def _dec_pad(s, k):
+    w, _, f = str(s).partition(".")
+    return w + ("." + f.ljust(k, "0") if k else "")
+
+
 def _dec_w(n, d):
     if d == 10:
         return f"{n // 10}.{n % 10}"
@@ -1285,6 +1290,14 @@ PRODUCTIONS = {
     "name.write": dict(role="execute", arity=1, run=lambda v: _words999(v[0]).split(), in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 999),
     "name.join": dict(role="execute", arity=2, run=lambda v: list(v[0]) + ["thousand"] + list(v[1]),
                       in_bounds=lambda v: isinstance(v[0], list) and isinstance(v[1], list) and v[0]),
+    # a count's name followed by the size of its parts: "seventy-nine" and 100 is seventy-nine hundredths (inputs: the count's name, 10 or 100)
+    "name.parts": dict(role="execute", arity=2, run=lambda v: list(v[0]) + [("tenth" if v[1] == 10 else "hundredth") + ("" if v[0] == ["one"] else "s")],
+                       in_bounds=lambda v: isinstance(v[0], list) and v[0] and v[1] in (10, 100)),
+    # a decimal written with k places, zeros added at its end (inputs: the decimal, k)
+    "dec.pad": dict(role="execute", arity=2, run=lambda v: _dec_pad(v[0], v[1]),
+                    in_bounds=lambda v: isinstance(v[0], str) and _re_ports.fullmatch(r"\d+(\.\d*)?", v[0]) is not None and _int(v[1]) and len(v[0].partition(".")[2]) <= v[1] <= 3),
+    # whether one fraction of two wholes is the same amount (inputs: the fraction, the two wholes' sizes): only if the wholes are the same size
+    "frac.same_amount_of": dict(role="infer", arity=3, run=lambda v: v[1] == v[2], in_bounds=lambda v: isinstance(v[0], list) and all(isinstance(x, str) for x in v[1:])),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)

@@ -613,7 +613,8 @@ def _lst(r):
 
 
 def _kept(r, xs):
-    return _lst(r) == (xs or ["none"])
+    """The things kept from a list: one kept thing is answered as itself, none as "none"."""
+    return r == xs[0] if len(xs) == 1 else _lst(r) == (xs or ["none"])
 
 
 def _sym_same(r, f):
@@ -789,4 +790,102 @@ CHECKERS.update({
     "symmetric_outline_enough": lambda g, p, r: r == (_qv(g["have"]) / _SIZE[g["have"][2]] >= 2 * sum(_amt(x) for x in g["half"]["side_labels"] if x is not None)),
     "perimeter_expr_match": lambda g, p, r: r == [x for e in g["exprs"] for x in next(([e, k] for k, f in g["shapes"]
         if None not in _side_lengths(f) and _lengths_match(_side_lengths(f), e)), [])],
+})
+
+
+# ---------------------------------------------------------------- fractions and decimals, further forms
+def _fracs(r):
+    """An answer that is a list of fractions [n, d] (or one fraction): the list, or None for another shape."""
+    if isinstance(r, list) and len(r) == 2 and all(isinstance(x, int) for x in r):
+        return [r]
+    if isinstance(r, list) and all(isinstance(x, list) and len(x) == 2 and all(isinstance(y, int) for y in x) for x in r):
+        return r
+    return None
+
+
+def _frac_as_sum(g, r):
+    fs = _fracs(r)
+    n, d = g["x"]
+    return fs is not None and len(fs) >= 2 and (g["k"] is None or len(fs) == g["k"]) and all(f[1] == d and f[0] >= 1 for f in fs) \
+        and sum(f[0] for f in fs) == n
+
+
+def _dec_str(r):
+    import re as _r
+    return isinstance(r, str) and _r.fullmatch(r"\d+\.\d+", r) is not None
+
+
+def _whole_times(g, r):
+    from fractions import Fraction
+    if not isinstance(r, list) or len(r) % 2 or not r:
+        return False
+    ways = [(r[i], r[i + 1]) for i in range(0, len(r), 2)]
+    ok = all(isinstance(w, int) and w >= 1 and _fracs(f) and f[0] >= 2 and w * Fraction(f[0], f[1]) == _amt(g["x"]) for w, f in ways)
+    return ok and len({(w, tuple(f)) for w, f in ways}) == len(ways) == (g["ways"] or 1)
+
+
+def _between(lo, hi, r):
+    fs = _fracs(r)
+    if fs is None or len(fs) != 1:
+        return False
+    v = _amt(fs[0])
+    return min(lo, hi) < v < max(lo, hi)
+
+
+def _equiv_pairs(g, r):
+    fs = _fracs(r)
+    if fs is None or len(fs) != 2 * g["k"]:
+        return False
+    pairs = [(tuple(fs[i]), tuple(fs[i + 1])) for i in range(0, len(fs), 2)]
+    return len(set(pairs)) == g["k"] and all(a[1] == g["d1"] and b[1] == g["d2"] and _amt(list(a)) == _amt(list(b)) for a, b in pairs)
+
+
+def _meets(g, r):
+    fs = _fracs(r)
+    if fs is None or len(fs) != 1:
+        return False
+    n, d = fs[0]
+    a, b = g["numerator_pair"]
+    return _amt([n, d]) == _amt(g["equal_to"]) and n > g["numerator_above"] and n % g["numerator_factor"] == 0 and n == a * b
+
+
+def _dec_eq(a, b):
+    return _dv(a) == _dv(b)
+
+
+def _num_val(v):
+    return _dv(v) if isinstance(v, list) or "/" in str(v) or "." in str(v) else _amt(v)
+
+
+CHECKERS.update({
+    "frac_as_sum": lambda g, p, r: _frac_as_sum(g, r),
+    "to_decimal": lambda g, p, r: _dec_str(r) and _dv(r) == _amt(g["x"]),
+    "decimal_to_fraction": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and r[1] in (10, 100) and _amt(r) == _dv(g["x"]),
+    "to_mixed": lambda g, p, r: isinstance(r, list) and len(r) == 2 and isinstance(r[0], int) and _fracs(r[1]) and 0 < r[1][0] < r[1][1] and _amt(r) == _amt(g["x"]),
+    "dec_words": lambda g, p, r: isinstance(r, list) and " ".join(r) == (lambda n, d: _words999(n) + " " + ("tenth" if d == 10 else "hundredth") + ("" if n == 1 else "s"))(*_dec_read(g["x"])),
+    "frac_as_whole_times": lambda g, p, r: _whole_times(g, r),
+    "times_missing_frac": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and g["k"] * _amt(r) == _amt(g["p"]),
+    "times_missing_whole": lambda g, p, r: isinstance(r, int) and r * _amt(g["x"]) == _val(g["p"]),
+    "whole_whole_frac": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and _amt(r) == g["a"] * g["b"] * _amt(g["x"]),
+    "common_denominator_pair": lambda g, p, r: (lambda fs: fs is not None and len(fs) == 2 and fs[0][1] == fs[1][1] and _amt(fs[0]) == _amt(g["x"]) and _amt(fs[1]) == _amt(g["y"]))(_fracs(r)),
+    "equiv_pairs": lambda g, p, r: _equiv_pairs(g, r),
+    "frac_meeting_conditions": lambda g, p, r: _meets(g, r),
+    "frac_between": lambda g, p, r: _between(_amt(g["x"]), _amt(g["y"]), r),
+    "frac_less_than": lambda g, p, r: _fracs(r) is not None and len(_fracs(r)) == 1 and 0 <= _amt(r) < _amt(g["b"]),
+    "model_decimal_less": lambda g, p, r: _dec_str(r) and 0 <= _dv(r) < _amt([g["model"]["shaded"], g["model"]["parts"]]),
+    "comparison_missing_numerator": lambda g, p, r: _lst(r) == [n for n in range(0, 10 * g["d"] + 1) if _rel(_amt(g["x"]), _amt([n, g["d"]])) == g["sign"]],
+    "equiv_among": lambda g, p, r: _kept(r, [y for y in g["ys"] if _amt(y) == _amt(g["x"])]),
+    "equiv_pair_among": lambda g, p, r: isinstance(r, list) and len(r) == 2 and all(x in g["xs"] for x in r) and r[0] != r[1] and _amt(r[0]) == _amt(r[1]),
+    "dec_equal_among": lambda g, p, r: _kept(r, [y for y in g["xs"] if _num_val(y) == _num_val(g["x"])]),
+    "model_decimal_among": lambda g, p, r: _kept(r, [y for y in g["xs"] if _dv(y) == _amt([g["model"]["shaded"], g["model"]["parts"]])]),
+    "expr_among_equal": lambda g, p, r: _kept(r, [e for e in g["exprs"] if _val(e) == _val(g["x"])]),
+    "expr_among_unequal": lambda g, p, r: _kept(r, [e for e in g["exprs"] if _val(e) != _val(g["x"])]),
+    "same_fraction_different_wholes": lambda g, p, r: r == (g["wholes"][0] == g["wholes"][1]),
+    "sum_vs": lambda g, p, r: r == _rel(sum(_val(x) for x in g["xs"]), _num_val(g["limit"])),
+    "mixed_order": lambda g, p, r: isinstance(r, list) and sorted(map(str, r)) == sorted(map(str, g["xs"])) and [_num_val(x) for x in r] == sorted((_num_val(x) for x in g["xs"]), reverse=g["order"] == "descending"),
+    "models_as_hundredths_sum": lambda g, p, r: r == [g["tenths"] * 10 + g["hundredths"], 100],
+    "missing_tenths_numerator": lambda g, p, r: isinstance(r, int) and g["a"] + 10 * r == g["s"],
+    "frac_sum_model": lambda g, p, r: isinstance(r, dict) and r.get("wholes", 1) == 1 and _amt([r["shaded"], r["parts"]]) == sum(_amt(x) for x in g["xs"]),
+    "make_with_units": lambda g, p, r: isinstance(r, list) and len(r) == len(g["units"]) and all(isinstance(c, int) and c >= (1 if g["all_used"] else 0) for c in r)
+                                       and sum(c * _amt(u) for c, u in zip(r, g["units"])) == _amt(g["x"]),
 })

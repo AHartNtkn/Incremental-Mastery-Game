@@ -760,3 +760,4 @@ import collected_whole  # noqa: E402,F401
 import collected_angles  # noqa: E402,F401
 import collected_shapes  # noqa: E402,F401
 import collected_area  # noqa: E402,F401
+import collected_fracs  # noqa: E402,F401
