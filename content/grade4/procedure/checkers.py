@@ -433,3 +433,127 @@ CHECKERS.update({
     "groups_model_of": lambda g, p, r: r == ({"groups": g["k"], "each": g["x"]} if "k" in g else {"groups": g["expr"][1], "each": g["expr"][2]}),
     "groups_model_value": lambda g, p, r: _dv(r) == g["model"][0]["groups"] * _amt(g["model"][1]),
 })
+
+
+# ---------------------------------------------------------------- whole numbers
+def _g_amt(g, key, unit=None):
+    v = g[key]
+    if isinstance(v, list) and v and v[0] in ("qty", "+", "−", "×", "÷"):
+        return _qv(v) / _SIZE[unit or v[2]]
+    return _dv(v)
+
+
+def _units(*vs):
+    out = []
+    for v in vs:
+        if isinstance(v, list) and v[:1] == ["qty"]:
+            out.append(v[2])
+        elif isinstance(v, list) and v and v[0] in ("+", "−", "×", "÷"):
+            out += _units(v[1], v[2])
+    return out
+
+
+def _digit_val(n, g):
+    s = str(n)
+    assert s.count(str(g)) == 1
+    return g * 10 ** (len(s) - 1 - s.index(str(g)))
+
+
+def _pairs(n):
+    return [[a, n // a] for a in range(1, n + 1) if n % a == 0 and a <= n // a]
+
+
+def _terms(g):
+    out, x, i = [], g["start"], 1
+    while len(out) < g["k"]:
+        if i > (g.get("after") or 0):
+            out.append(x)
+        x += g["step"]
+        i += 1
+    return out
+
+
+def _positions(g):
+    u, out = g["unit"], []
+    i = 1
+    while True:
+        if u[(i - 1) % len(u)] == g["item"]:
+            if g.get("limit") and i > g["limit"]:
+                return out
+            out.append(i)
+            if g.get("k") and len(out) == g["k"]:
+                return out
+            if g.get("next") and len([x for x in out if x > g["after"]]) == g["next"]:
+                return [x for x in out if x > g["after"]]
+        i += 1
+
+
+def _upto(g):
+    if g.get("k") is None:
+        out = []
+        for k in g["ks"]:
+            x = k
+            out.append(x)
+            while x % g["until_multiple_of"]:
+                x += k
+                out.append(x)
+        return out
+    return list(range(g["k"], g["n"] + 1, g["k"]))
+
+
+def _blocks_for(g):
+    m = g["n"] // g["cube"]
+    return [m // 1000, m // 100 % 10, m // 10 % 10, m % 10]
+
+
+def _contains(g):
+    d = g["v"] - g["start"]
+    if d < 0:
+        return False
+    return [True, d // g["step"] + 1] if d % g["step"] == 0 else False
+
+
+def _norm_words(r):
+    return " ".join(r) if isinstance(r, list) else str(r)
+
+
+CHECKERS.update({
+    "times_larger": lambda g, p, r: _dv(r) == _dv(g["k"]) * _g_amt(g, "a", g.get("unit")),
+    "times_smaller": lambda g, p, r: _dv(r) * g["k"] == _g_amt(g, "b", g.get("unit") or (min(_units(g["b"]), key=_SIZE.get) if _units(g["b"]) else None)),
+    "times_smaller_array": lambda g, p, r: r * g["k"] == g["rows"] * g["columns"],
+    "times_k": lambda g, p, r: (r == round(_qv(g["b"]) / _qv(g["a"])) if g.get("about") else _dv(r) == _qv(g["b"]) / _qv(g["a"])),
+    "times_k_ab": lambda g, p, r: r * g["b"] == g["a"],
+    "units_in": lambda g, p, r: r == (g["n"] // g["u"] if g["n"] % g["u"] == 0 else [g["n"] // g["u"], g["n"] % g["u"]]),
+    "units_value": lambda g, p, r: r == g["k"] * g["u"],
+    "multiples_around": lambda g, p, r: r == [g["n"] // g["u"] * g["u"], (g["n"] // g["u"] + 1) * g["u"]],
+    "digit_value": lambda g, p, r: r == _digit_val(g["n"], g["g"]),
+    "digit_ratio_g": lambda g, p, r: r == _digit_val(g["b"], g["g"]) // _digit_val(g["a"], g["g"]),
+    "relation_ab": lambda g, p, r: r == _rel(g["a"], g["b"]),
+    "closer_to": lambda g, p, r: r == (g["a"] if g["n"] - g["a"] < g["b"] - g["n"] else g["b"]),
+    "blocks_value": lambda g, p, r: r == g["cube"] * sum(c * 10 ** (len(g["blocks"]) - 1 - i) for i, c in enumerate(g["blocks"])),
+    "blocks_for": lambda g, p, r: r == _blocks_for(g),
+    "number_words": lambda g, p, r: _norm_words(r) == " ".join(_words(g["n"])),
+    "from_words_g": lambda g, p, r: r == _from_words(g["words"]),
+    "divides_test": lambda g, p, r: r == (g["n"] % g["k"] == 0),
+    "multiple_of": lambda g, p, r: _int(r) and r % g["k"] == 0 and r > g["above"],
+    "factor_pairs_n": lambda g, p, r: [r[i:i + 2] for i in range(0, len(r), 2)] == _pairs(g["n"]),
+    "factor_pair_count": lambda g, p, r: r == len(_pairs(g["n"])),
+    "factor_of": lambda g, p, r: (r == "none" or r is True) if len(_factors(g["n"])) == 2 else (_int(r) and 1 < r < g["n"] and g["n"] % r == 0),
+    "which_divide": lambda g, p, r: (r if isinstance(r, list) else [r]) == ([x for s in g["sizes"] if g["n"] % s == 0 for x in (s, g["n"] // s)] or ["none"]),
+    "multiples_upto": lambda g, p, r: r == _upto(g),
+    "packages_needed": lambda g, p, r: r == -(-int(_val(g["n"])) // g["k"]),
+    "packages_spare": lambda g, p, r: r == -(-g["n"] // g["k"]) * g["k"] - g["n"],
+    "sum_xs": lambda g, p, r: r == sum(g["xs"]),
+    "amount_left": lambda g, p, r: _amt(r) == _amt(g["x"]) - _amt(g["y"]),
+    "amount_left_many": lambda g, p, r: _dv(r) * (_SIZE[g.get("unit") or (min(_units(g["x"], *g["ys"]), key=_SIZE.get) if _units(g["x"], *g["ys"]) else "c")] if _units(g["x"], *g["ys"]) else 1)
+        == _qv(g["x"]) - sum(_qv(y) for y in g["ys"]),
+    "count_by": lambda g, p, r: r == [g["start"] + g["step"] * i for i in range(1, g["k"] + 1)],
+    "pattern_terms": lambda g, p, r: r == _terms(g),
+    "pattern_term": lambda g, p, r: r == g["start"] + (g["n"] - 1) * g["step"],
+    "pattern_contains": lambda g, p, r: r == _contains(g),
+    "repeat_nth": lambda g, p, r: r == g["unit"][(g["n"] - 1) % len(g["unit"])],
+    "repeat_positions": lambda g, p, r: r == _positions(g),
+    "repeat_extend": lambda g, p, r: r == [g["unit"][i % len(g["unit"])] for i in range(g["count"])],
+    "repeat_count": lambda g, p, r: r == g["k"] * g["repeats"] + g["extra"],
+    "round_among": lambda g, p, r: (r if isinstance(r, list) else [r]) == [x for x in g.get("xs", g.get("ns")) if _round(x, g["u"]) == g["t"]],
+})

@@ -773,6 +773,28 @@ PRODUCTIONS = {
     # ---- pictures: counting and reading
     "cnt.parts": dict(role="execute", arity=1, run=lambda v: v[0]["parts"], in_bounds=lambda v: _shape(v[0]) and 1 <= v[0]["parts"] <= 12),
     "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0]["shaded"], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] <= 12 and 0 <= v[0]["shaded"] <= v[0]["parts"] * v[0].get("wholes", 1)),
+    # a multiplicative comparison read as the operation that finds its unknown (inputs: its two known amounts):
+    # k times as many as a is found by multiplying; the smaller amount, or how many times, by dividing
+    "mcmp.find_larger": dict(role="recognize", arity=2, run=lambda v: "×", in_bounds=lambda v: True),
+    "mcmp.find_smaller": dict(role="recognize", arity=2, run=lambda v: "÷", in_bounds=lambda v: True),
+    "mcmp.find_times": dict(role="recognize", arity=2, run=lambda v: "÷", in_bounds=lambda v: True),
+    # the nearest whole number to a quotient: one more when what is left is at least half the divisor
+    # (inputs: the quotient, what is left, the divisor)
+    "rnd.nearest_quotient": dict(role="infer", arity=3, run=lambda v: v[0] + (2 * v[1] >= v[2]), in_bounds=lambda v: _int(*v) and 0 <= v[1] < v[2]),
+    # the least number of groups of a size holding a count: one more than the full groups when some are left
+    # (inputs: the full groups, what is left)
+    "rem.groups_to_hold": dict(role="infer", arity=2, run=lambda v: v[0] + (v[1] > 0), in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 0),
+    # a number from 1 to 999 in words (input: the number); the words before "thousand" and after it joined
+    "name.write": dict(role="execute", arity=1, run=lambda v: _words999(v[0]).split(), in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 999),
+    "name.join": dict(role="execute", arity=2, run=lambda v: list(v[0]) + ["thousand"] + list(v[1]),
+                      in_bounds=lambda v: isinstance(v[0], list) and isinstance(v[1], list) and v[0]),
+    # how many things are listed on the page (inputs: the things)
+    "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
+    # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
+    "seq.item_at": dict(role="execute", arity=2, run=lambda v: v[0][v[1] - 1], in_bounds=lambda v: isinstance(v[0], list) and _int(v[1]) and 1 <= v[1] <= len(v[0])),
+    # the places an item holds in a repeating unit, counted from 1 (inputs: the unit, the item)
+    "seq.places_of": dict(role="execute", arity=2, run=lambda v: [i + 1 for i, x in enumerate(v[0]) if x == v[1]],
+                          in_bounds=lambda v: isinstance(v[0], list) and v[1] in v[0]),
     # the gaps between two marks of a number line, counted (inputs: the two marks, counted from the line's left end)
     "line.gaps": dict(role="execute", arity=2, run=lambda v: v[1] - v[0], in_bounds=lambda v: _int(*v) and 0 <= v[0] < v[1] <= 40),
     # a model of n/d drawn: wholes cut into d equal parts, n of them shaded, as many wholes as the parts fill

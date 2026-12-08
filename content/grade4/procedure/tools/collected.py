@@ -756,3 +756,4 @@ def _dec_order(t):
 # the forms of each topic, registered into FORMS
 import collected_measure  # noqa: E402,F401
 import collected_lines  # noqa: E402,F401
+import collected_whole  # noqa: E402,F401
