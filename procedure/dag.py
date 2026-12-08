@@ -274,7 +274,23 @@ def build(fams, items, P, subject="?"):
 
     def method(k):
         return sorted(lab[k].items(), key=lambda x: (-x[1], x[0] != "first", x[0]))[0][0] if lab[k] else "first"
-    merge = {k: (k[0], method(k)) for k in reg}
+    # a case is a skill of its own only where the sources teach its extra step separately and set exercises just
+    # for it: the material's verdict per case, declared in productions.py (CASES), from a reader of the sources who
+    # reports only verdicts. Every other case stays inside its skill.
+    ffam = collections.defaultdict(list)
+    for fid, f in sorted(fams.items()):
+        ffam[form_of(f)].append(fid)
+
+    def fname(F):
+        return ffam[F][0] if ffam.get(F) else str(F[0])
+
+    def uforms(k):
+        return {u[1] if u[0] == "choose" else u[0] for u in k[1]}
+    cases_decl = getattr(P, "CASES", {}) or {}
+    merge = {}
+    for k in reg:
+        sep = sorted(fname(X) for X in uforms(k) if cases_decl.get(f"{fname(k[0])} | {fname(X)}") == "separate")
+        merge[k] = (k[0], method(k)) + ((tuple(sep),) if sep else ())
     sreg = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
     members = collections.defaultdict(list)
     for k, r in reg.items():
@@ -283,6 +299,22 @@ def build(fams, items, P, subject="?"):
         sreg[M]["own"] += r["own"]
         sreg[M]["rules"] |= r["rules"]
         sreg[M]["where"] |= r["where"]
+    # the cases awaiting the material's verdict: within one skill, a form some cases' solutions use and others' don't
+    candidates = []
+    for M, ks in sorted(members.items(), key=lambda x: str(x[0])):
+        if len(ks) < 2:
+            continue
+        allf = set().union(*[uforms(k) for k in ks])
+        always = set.intersection(*[uforms(k) for k in ks])
+        for X in sorted(allf - always, key=fname):
+            key = f"{fname(M[0])} | {fname(X)}"
+            if key in cases_decl:
+                continue
+            inc = sorted(set().union(*[reg[k]["where"] for k in ks if X in uforms(k)]))
+            exc = sorted(set().union(*[reg[k]["where"] for k in ks if X not in uforms(k)]) - set(inc))
+            candidates.append({"case": key, "skill_families": ffam.get(M[0], []), "extra_step_families": ffam.get(X, []),
+                               "problems_with_the_step": inc, "problems_without_it": exc})
+    build.candidates = candidates
     # choosing between methods (P "The graph"): a problem solved by more than one method, and another problem of
     # the same form solved by just one of them
     choice2 = {}
@@ -404,6 +436,8 @@ def run(subject):
     # which collected families and problems each skill was found from: the skill side's own record, never
     # read by the making side (procedure/tasks.md)
     (proc / "skill_forms.json").write_text(json.dumps(forms, indent=1, ensure_ascii=False) + "\n")
+    # the cases awaiting the material's verdict (productions.py CASES): read by the reader of the sources
+    (proc / "cases.json").write_text(json.dumps(getattr(build, "candidates", []), indent=1, ensure_ascii=False) + "\n")
     return dag
 
 

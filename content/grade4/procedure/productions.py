@@ -2325,6 +2325,14 @@ for _k, _sigs in PORTS.items():
 SAME_TASK = {}
 
 
+# ---- cases the sources teach separately (P "Find skills by solving problems": "A case is a skill of its own only
+# when the sources teach its extra step separately and set exercises just for it"). Keyed as procedure/cases.json
+# names each case ("<skill's family> | <extra step's family>"), each "separate" or "inside": the verdicts of a
+# reader of the sources who reports only verdicts, so the skill side never sees the sources (CLAUDE.md "Keep out
+# of view"). A case with no verdict stays inside its skill and is listed in cases.json.
+CASES = {}
+
+
 # ---- steps only one collected problem uses (P "A skill isn't one problem's quirk"; procedure/check.py, Quirk). Each is
 # declared taught (where the material teaches it in its own right) or one problem's quirk (what is unusual about the
 # problem; such a step is no skill and its lines count for nothing). The verdicts were made by a reader of the material
