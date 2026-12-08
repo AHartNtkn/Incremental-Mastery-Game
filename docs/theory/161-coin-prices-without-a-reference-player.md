@@ -181,7 +181,35 @@ make w_t larger and raise every s_p; until a fraction for such waits is found, 0
 
 ## 7. Prices: open
 
-On §5's income, with F_max and β_p from §6 and Π k_ℓ = F_max (A8), what remains is the ladder b(ℓ), g, the gates
-and the monument prices, for the expected player at the median pace, with the last monument shortly after
-mastery and the wall of §6 for every puzzle. Asks 126 and 165 were answered on income paid per lesson, which
-accepted text rules out; of them only ask 126's counter (every purchase in J, now in A8) carries over.
+**Income in lesson time.** With φ = n/d the typical player's coins between its n-th and (n+1)-th lesson are its
+coins a day, φ·c·F·Σ_i A_i·m_i, times its days per lesson, which on average is d/n. So in expectation a lesson
+interval brings c·F·Σ_{i≤n} A_i·m̄_i(n), m̄_i the expected amplifier of skill i at that point: the same at every
+pace up to how m̄ depends on pace (§5: within 1.5% from 15 to 60 minutes a day). Nothing is paid at a lesson; the
+lesson count is only the clock on which the typical player's expected coins are the same at every pace. Prices
+can therefore be calculated in lesson time, for the expected player, with no pace as an input.
+
+**What the prices must do**, for that player:
+- **Lands together** ("Everything pays, and it all lands together"; §6): the last purchase falls one day of
+  income after the last puzzle's decent score, so everything costs, in total, what the full player has earned
+  by then.
+- **Spending keeps pace with income** (11-26 21:42, "always some incentive to build up"; 11-27 00:20, "you
+  generally cannot purchase everything before"): the typical player buys something on most returns, and its
+  wallet stays small against what it spends.
+- **New buildings start cheap** (11-26 22:20): when a building is built, several of its first upgrades are
+  affordable at once, the price penalty falling more on buildings already upgraded.
+- **Learning bounds the upgrades** (11-26 19:00, "Two currencies"): gates on skills learned stop every
+  building's ladder short of its top until enough is learned.
+- **Monuments** (A9; 11-27 01:09; note 148 §5): each costs more than any upgrade open when it opens and no more
+  than about one day of income then; the last is bought shortly after mastery, with roughly even waits.
+- **Growth stays sane** for courses of thousands of buildings (12-02 00:49): g is fixed by how much income grows
+  over the course, spread over every purchase, so g → 1 as the course grows.
+- **Weights**: Π_ℓ k_ℓ = F_max (A8), F_max and β_p from §6.
+
+Ask 165's answer solved this problem on income paid per lesson with exact rules at every step; its form, a
+uniform g, an irregular ladder b(ℓ), early gates and monuments priced by the wallet plus one interval's income
+at opening, is the one these conditions take for the expected player, and its method is the starting point. Its
+numbers are not used: they assumed five puzzles and the noticeability F_max that §6 replaces. Of ask 126 only
+the counter of every purchase (now in A8) carries over.
+
+What remains is to calculate g, b(ℓ), the gates, k_ℓ and the monument prices from the course and its puzzles on
+this model. Grade 4 has no playable puzzles yet, so nothing is calculated for it.
