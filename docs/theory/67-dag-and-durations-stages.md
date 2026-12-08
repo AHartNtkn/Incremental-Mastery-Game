@@ -222,11 +222,14 @@ refuses.
 when one of its gate items lacks a certified route set. Otherwise it is
 `certified`. An edge is provisional when either end is.
 
-**C10. Minutes.** Each node's lesson and review pools are its gate items
-(game README choice 9, until lesson items are selected separately).
-τ, H and L come from `durations.node_minutes` on the per-item table (§4). A
-generated gate has no compiled item, so it has no minutes, and the game
-falls back to its stopgap.
+**C10. Minutes.** Each node's lesson and review pools are its gate items:
+its listed gate items, or else the one item compiled under its own id, as
+the game serves them (`game/src/content/schema.ts`). τ, H and L come from
+`durations.node_minutes` on the per-item table (§4). The durations stage
+writes τ of the lesson and of the review into the node's `minutes` in
+`dag.json`, which skill prices are computed from (`game/src/core/economy.ts`).
+A node with no compiled item has no minutes, and a course with such a node
+is priced by the floor rule (theory/160 §4).
 
 **C11. Guard.** `dag.py` calls `guard.require_procedure_p` first.
 
@@ -342,7 +345,8 @@ The stage writes `procedure/durations.out.json`: per item, the unscaled
 minimum at a- and maximum at a+ for `walk`, `lesson` and `test`, and
 `test_any`, the shortest submission of a scored item.
 
-**Per node**, in `durations.node_minutes`, called by `dag.py`:
+**Per node**, in `durations.node_minutes`, called by the durations stage
+after it writes the table (C10):
 
 - **Lesson** (note 42 Q2: a worked-example walk, one practice item, two
   scored items, a third on disagreement; on a miss, "Show me how"):
@@ -362,10 +366,11 @@ to the practice item's maximum.
 
 ## 5. Order of stages and what each reads
 
-`interfaces` (T1) → `gates` (T2) → `durations` (T4) → `dag` (T3). The gate
-checks that need the DAG move after `dag` and reproduce it. The compiler
-takes no node (items are keyed by problem), so nothing upstream reads the
-DAG.
+`dag` (T3) → problems → `interfaces` (T1) → `durations` (T4), as each
+subject's `pipeline.json` runs them. Items are keyed by skill, so the
+problem side reads the DAG. `dag` writes `dag.json` without minutes, and
+`durations` then adds them (C10), so `durations` is rerun after every `dag`
+run.
 
 ## 6. Residual (W9)
 

@@ -22,7 +22,13 @@ This file has two parts, one per rule:
    (procedure/durations.json), counts note 44's features on what each item
    displays and accepts, and writes procedure/durations.out.json: per item,
    unscaled minutes of its shortest and typical runs in each mode the game
-   runs it in. An item's par is `item_par` (below).
+   runs it in. An item's par is `item_par` (below). It then writes each node
+   of the subject's dag.json its `minutes`, {lesson, review}: τ of each, from
+   `node_minutes` over the node's pool (its listed gate items, or else the
+   item compiled under its own id, as game/src/content/schema.ts serves it).
+   A node with no item gets none, and the game prices a course that has such
+   a node by its floor rule (game/src/core/economy.ts). Run it again after
+   the dag stage, which writes dag.json without minutes.
 2. `node_minutes(pool, table)`: the lesson and review protocols of note 42
    composed over a node's item pool.
 
@@ -180,6 +186,28 @@ def node_minutes(pool, tab):
     return {"lesson": {"L": L, "tau": U, "H": H}, "review": {"L": rL, "tau": rU, "H": rU}}
 
 
+def pool_of(node, items):
+    """The items a node's lessons and reviews pose (note 67 C10), as the game serves them
+    (game/src/content/schema.ts normalize): its listed gate items, or else the item under its own id."""
+    if isinstance(node.get("gate"), list) and node["gate"]:
+        return node["gate"]
+    return [node["id"]] if node["id"] in items else []
+
+
+def write_minutes(dag, tab):
+    """Set each node's `minutes` to τ of its lesson and its review (node_minutes); drop it from a node whose
+    pool has no priced item. Returns the ids of the nodes left without minutes."""
+    missing = []
+    for n in dag["nodes"]:
+        m = node_minutes(pool_of(n, tab["items"]), tab)
+        if m is None:
+            n.pop("minutes", None)
+            missing.append(n["id"])
+        else:
+            n["minutes"] = {"lesson": m["lesson"]["tau"], "review": m["review"]["tau"]}
+    return missing
+
+
 def run(subject, items_path=None):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
@@ -195,6 +223,12 @@ def run(subject, items_path=None):
                              "Declare only box and speed.")
     out = table(rec, decl)
     (proc / "durations.out.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    dag_path = subject / "dag.json"
+    dag = json.loads(dag_path.read_text())
+    missing = write_minutes(dag, out)
+    dag_path.write_text(json.dumps(dag, indent=1) + "\n")
+    print(f"durations: {len(out['items'])} items priced; minutes on {len(dag['nodes']) - len(missing)} of "
+          f"{len(dag['nodes'])} skills" + (f"; none for {', '.join(missing)} (no item)" if missing else ""))
     return out
 
 

@@ -5,7 +5,7 @@ import pathlib, sys, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from durations import DurationsError, item_row, node_minutes, table  # noqa: E402
+from durations import DurationsError, item_row, node_minutes, table, write_minutes  # noqa: E402
 
 BOX = {"commit:drag": [0.2, 0.4], "commit:drag:number-field": [0.1, 0.5], "extra_options": [0.02, 0.1],
        "sentences": [0.05, 0.2], "done": [0.0, 0.0]}
@@ -63,6 +63,16 @@ class Durations(unittest.TestCase):
         self.assertAlmostEqual(m["review"]["L"], 0.05)
         self.assertAlmostEqual(m["review"]["tau"], 2 * (t["test"] + t["walk"]))
         self.assertIsNone(node_minutes(["p", "missing"], tab))
+
+    def test_minutes_into_the_dag(self):
+        # each node's pool is its listed gate items, or else the item under its own id; τ of lesson and review
+        tab = table({"items": {"p": it(S), "g": it(S, [step("c")])}, "components": COMPONENTS}, {"box": BOX, "speed": [1, 2]})
+        dag = {"nodes": [{"id": "p"}, {"id": "x", "gate": ["g"]}, {"id": "none", "minutes": {"lesson": 1, "review": 1}}]}
+        self.assertEqual(write_minutes(dag, tab), ["none"])
+        m = node_minutes(["p"], tab)
+        self.assertEqual(dag["nodes"][0]["minutes"], {"lesson": m["lesson"]["tau"], "review": m["review"]["tau"]})
+        self.assertEqual(dag["nodes"][1]["minutes"]["lesson"], node_minutes(["g"], tab)["lesson"]["tau"])
+        self.assertNotIn("minutes", dag["nodes"][2])      # no item: stale minutes are dropped
 
     def test_zero_time_rejected(self):
         tab = table({"items": {"p": it([step("n")], prompt="")}, "components": COMPONENTS},

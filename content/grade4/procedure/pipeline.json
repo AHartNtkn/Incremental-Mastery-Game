@@ -128,7 +128,7 @@
   },
   {
    "id": "durations",
-   "governs": "note 44; note 42 Q2-Q3; note 67 §4",
+   "governs": "note 44; note 42 Q2-Q3; note 67 §4 and C10 (each node's lesson and review minutes written into dag.json; rerun after the dag stage)",
    "run": [
     [
      "python3",
@@ -138,7 +138,8 @@
    ],
    "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input the grade 4 thread declares from a source; until it exists this stage refuses.",
    "outputs": [
-    "durations.out.json"
+    "durations.out.json",
+    "/content/grade4/dag.json"
    ]
   },
   {
