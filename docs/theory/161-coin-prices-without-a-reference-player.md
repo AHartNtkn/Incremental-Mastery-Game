@@ -1,6 +1,6 @@
 # 161. Coin prices without a reference player
 
-**Status:** open (Claude, 2026-12-07); §4 shows Q had no solution under the paragraphs as they stood; the rate now follows learning pace, and finding that rate is ask 126. Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
+**Status:** open (Claude, 2026-12-07); §4 shows Q had no solution under the paragraphs as they stood; the rate now follows learning pace, ask 126's answer gives that rate (§6). Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
 `coins.ts`). Until it is settled no course has coin prices and the game offers only free workshop openings.
 
 **Why it is open.** The coin numbers were computed by notes 85, 88 and 90 on a reference player: the fastest
@@ -125,3 +125,34 @@ The game's code holds two coin values that nothing derives yet (`game/constants.
   "some coin upgrades can't be bought until the player has learned or reviewed more" constraint (§1, Income);
   once that is settled the integral is either computed exactly or its cell count follows from a stated error
   bound.
+
+## 6. Ask 126's answer, checked against design.md
+
+The answer ([archive](archive/126-coin-prices-resolution.md), its check script runs clean) has three parts.
+
+**Income (its §2): sound, and usable.** Each lesson starts a payment of fixed total q = K/N, paid as a rate
+over less than a day, sped up (not enlarged) by upgrades, puzzles and a memory factor m ∈ [μ, 1]; a small
+integrable background keeps income positive. Since a lesson precedes mastery by at least a day, every
+player has earned between K and (1 + η)K at its mastery, for every history: the least ε is 0, with no
+forecast. The idea that settles §4–§5 is that income tied to *lessons* rather than to days is pace-free.
+
+**The price counter (its §3): a real conflict in design.md.** A8 "What coins buy" counts upgrades bought;
+"Waiting is never the best strategy" says every purchase raises every later price by the same factor.
+A monument is a purchase that leaves U unchanged, so the two cannot both hold once an upgrade follows a
+monument; and ordering every upgrade before every monument makes the last puzzle unable to delay
+completion. The fix is to count every purchase, monuments included (J).
+
+**Prices (its §4–§5): meet the ask but not design.md.** Every price exceeds everything earned before
+mastery, so nothing is bought during learning; after mastery a scripted income pays exactly the next price.
+This contradicts "Two currencies, two jobs" (coins are "things to do between study sessions", and upgrades
+gated on learning presuppose buying during it) and makes upgrades' and puzzles' effect on income nil
+during the course. The ask did not state that purchases happen during learning; that was its omission.
+The answer's §7.4 shows that with purchases spread through learning, guarantees on *every* history are
+impossible (an unlucky run of failed reviews delays mastery without bound), so such guarantees have to
+hold for a player who keeps up its reviews, or in expectation.
+
+**What follows.** Keep the lesson-tied income; count every purchase in the price exponent; and price
+purchases during learning on it. With income per lesson, a player who keeps up earns the same coins after
+its n-th lesson at every pace, purchases included, since what it can buy depends only on coins: so the
+whole purchase sequence, as a function of lessons learned, is pace-free, and prices can be calculated
+on that sequence with no reference player and no simulation of days.

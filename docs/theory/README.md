@@ -59,7 +59,7 @@ Next free number: **165**.
 | [163](163-tests-a-component-is-judged-by.md) | Claude's research | Answered | the general tests any component is judged by under the interfaces rules: an action on pieces, the player's part is the learner's part, wrong actions show their own result, one drag one step, same everywhere, least guessable; no handed-over answers; prescribes no presentation |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |
 | [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
-| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: ask 126 | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, coins offer only free openings |
+| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: pricing on ask 126's income (§6) | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, coins offer only free openings |
 
 ## Interfaces
 
@@ -212,5 +212,5 @@ Next free number: **165**.
 | [12](archive/12-economy-pacing-answer.md) | Answer | Applied | Decisions on income and completion. |
 | [13](archive/13-performance-currencies-harvest-answer.md) | Answer | Applied | Study-funded capped harvest. |
 | [49 resolution](archive/49-planner-certificates-and-quitting-answer.md) | Answer | Applied | High-budget planner continuation (`game/src/core/prefix.ts`), low-budget maintenance rule, quitting result; decision 2026-11-26 "Problem 49 answered". |
-| [126](archive/126-coin-prices-from-the-course-ask.md) | Question | Answered by 126 resolution | A real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day; prices, gates and monuments on it (notes 161, 148). |
-| [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Not yet read into note 161 | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |
+| [126](archive/126-coin-prices-from-the-course-ask.md) | Question | Answered (126 resolution) | A real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day; prices, gates and monuments on it (notes 161, 148). |
+| [126 resolution](archive/126-coin-prices-resolution.md) | Answer | Checked in note 161 §6: its lesson-tied income (ε = 0) is used; its prices, all after mastery, contradict design.md and are not | Checker: [`126-coin-prices-check.py`](archive/126-coin-prices-check.py). |
