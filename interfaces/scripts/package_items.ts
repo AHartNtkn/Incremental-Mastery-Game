@@ -176,6 +176,21 @@ for (const f of solved) {
   const palette = [...new Set(problems.flatMap((q) => q.steps.map((s) => s.rule)).filter((r) => components[r]))].sort();
   items[f.node] = { node: f.node, prompt, problems, palette, draw };
   report[f.node] = { problems: problems.length, guess, met };
+  // Problems against the interfaces rules (interfaces/README.md: "There's no text box", "No textbook questions",
+  // "Hands, not reading"). Why this check exists, by CLAUDE.md "Adding a step to the work":
+  //   1. The failure: the 16 pilot problems of rel.times_as_many were stories to read, answered on a keypad
+  //      with Enter, and passed every other check; 202 of 280 skills' problems answer through such a field.
+  //   2. The cause is in the types stage (tools/translate.py offers field templates) and in skill definitions
+  //      that take sentences (productions.py); both are to be fixed, and until they are, nothing else stops a
+  //      maker or a reviewer from taking a field or a story as allowed.
+  //   3. It reads only what the packager already holds, and it names every such skill on every run.
+  //   4. Removed once translate.py can no longer offer a field and no step type takes a clause, since it
+  //      can then never fire.
+  const typed = palette.filter((r) => components[r].template in types.conventions.field_templates);
+  if (typed.length) findings.push(`${f.node}: answered by writing into a field, not by moving pieces (${typed.join(", ")}; interfaces/README.md, "No textbook questions")`);
+  const sentences = problems.some((q) => Object.values(q.givens).flatMap((v) => (Array.isArray(v) ? v : [v]))
+    .some((v) => !!v && typeof v === "object" && typeof (v as { text?: unknown }).text === "string"));
+  if (sentences) findings.push(`${f.node}: its problems are sentences to read (interfaces/README.md, "Hands, not reading")`);
   if (!met) {
     const over = g.flatMap((x, k) => (x > MAX_GUESS ? [k] : []));
     findings.push(`${f.node}: a player without the skill passes a posing ${guess.toPrecision(3)} of the time, above ${MAX_GUESS}` +
