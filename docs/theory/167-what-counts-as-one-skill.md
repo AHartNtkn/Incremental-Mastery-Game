@@ -1,6 +1,6 @@
 # 167. What counts as one skill
 
-**Status:** Claude's research (2026-12-08); answered, paragraphs proposed to the project lead, none accepted yet.
+**Status:** applied to P (Claude, 2026-12-08): the nine paragraphs of §5 accepted by the project lead (17:30 UTC); tools and rebuilds follow.
 Governs: what P counts as one skill, which steps of a solution are skills of their own, what the base is,
 where edges come from, and what step 1 must collect; so grade 4's and Book I's rebuilds.
 
