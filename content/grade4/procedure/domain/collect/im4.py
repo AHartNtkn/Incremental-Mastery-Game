@@ -8,6 +8,10 @@ What the source poses with no answer that can be checked (notice and wonder, whi
 asked as too low/about right/too high, open drawings, discussions) is listed in COVERAGE with that reason, so that
 every activity of every lesson is accounted for.
 """
+import math
+
+from figures import drawing, poly
+
 PROBLEMS, COVERAGE = [], {}
 
 
@@ -637,10 +641,10 @@ P("U4 L3 A2 d", "nl_between_marks", line=NL(11, {0: "0", 1: "0.1"}), between=[5,
 for i, (x, y) in enumerate([("0.51", "0.09"), ("0.19", "0.91"), ("0.45", "0.54"), ("0.62", "0.26"), ("1.02", "0.95"), ("0.3", "0.30"), ("4.01", "4.10")]):
     P(f"U4 L3 A2 e{i+1}", "dec_compare", x=x, y=y)
 C("U4 L4 WU", "estimate asked as too low / about right / too high")
-P("U4 L4 A1 a", "dec_order", xs=["1.08", "0.08", "0.80", "0.9", "0.45", "0.54"], order="least first")
-P("U4 L4 A1 b", "dec_order", xs=["1.25", "0.95", "0.4", "0.09", "12.05", "0.25"], order="greatest first")
+P("U4 L4 A1 a", "dec_order", xs=["1.08", "0.08", "0.80", "0.9", "0.45", "0.54"], order="ascending")
+P("U4 L4 A1 b", "dec_order", xs=["1.25", "0.95", "0.4", "0.09", "12.05", "0.25"], order="descending")
 TIMES = ["48.37", "49.3", "48.7", "49.26", "49.07", "49.28", "48.83", "49.05"]
-P("U4 L4 A2 a", "dec_order", xs=TIMES, order="least first")
+P("U4 L4 A2 a", "dec_order", xs=TIMES, order="ascending")
 P("U4 L4 A2 b", "nth_in_order", xs=TIMES, k=2)
 P("U4 L4 A2 c", "nth_in_order", xs=TIMES, k=6)
 for i, (x, y) in enumerate([("5/10", "50/100"), ("5/10", "55/100"), ("6/10", "50/100"), ("6/10", "65/100")]):
@@ -649,7 +653,7 @@ C("U4 L5 A1", "cards not in the source; statements of the learner's own")
 JUMPS = ["8.13", "8.35", "8.7", "8.79", "8.24", "8.6", "8.87"]
 P("U4 L5 A2 a least", "greatest_least", xs=JUMPS, which="least")
 P("U4 L5 A2 a greatest", "greatest_least", xs=JUMPS, which="greatest")
-P("U4 L5 A2 b", "mixed_order", xs=["8.87", "8 9/10", "8 58/100", "8 95/100"], order="greatest first")
+P("U4 L5 A2 b", "mixed_order", xs=["8.87", "8 9/10", "8 58/100", "8 95/100"], order="descending")
 for x in ["4/100", "23/100", "5/10", "50/100", "17/10", "170/100"]:
     P(f"U4 L5 SS {x}", "to_decimal", "worked", x=x)
 P("U4 L5 SS 0.5=0.50", "dec_equal_test", "worked", x="0.5", y="0.50")
@@ -736,9 +740,9 @@ for i, (l, r) in enumerate([("1,923", "1 + 90 + 200 + 3,000"), ("1,923", "1,000 
 for i, (a, b) in enumerate([(985248, 320097), (72050, 64830), (320097, 58978), (54000, 587000), (58978, 547612), (146001, 1483)]):
     P(f"U4 L13 A1 a{i+1}", "whole_compare", a=a, b=b)
 C("U4 L13 A1 b", "whether a rule always works, and the learner's own strategy: explanations")
-P("U4 L13 A1 c", "whole_order", ns=[87696, 847040, 84381, 63591, 630951, 63951, 631051], order="least first")
+P("U4 L13 A1 c", "whole_order", ns=[87696, 847040, 84381, 63591, 630951, 63951, 631051], order="ascending")
 SCORES = [93005, 101012, 90298, 90056, 98032, 89100]
-P("U4 L13 A2 a", "whole_order", ns=SCORES, order="greatest first")
+P("U4 L13 A2 a", "whole_order", ns=SCORES, order="descending")
 P("U4 L13 A2 b", "whole_between", a=98032, b=101012)
 LINES = {"A": [140261, 100025, 486840, 676850], "B": [450099, 414500, 128201, 379900], "C": [158002, 42326, 99982, 428950], "D": [194030, 658340, 541700, 621035], "E": [215300, 499600, 608720, 644700]}
 for s, ns in LINES.items():
@@ -864,9 +868,9 @@ for y in ["0.5", "0.2", "20/100", "25/100", "0.20"]:
 for x in ["0.6", "0.35"]:
     P(f"U4 PR A7 {x}", "nl_locate", x=x, line=NL(10, {0: "0", 1: "0.1"}))
 P("U4 PR A7 b", "dec_compare", x="0.6", y="0.35")
-P("U4 PR A8", "dec_order", xs=["5.90", "9.05", "5.95", "0.59", "5.59"], order="least first")
-P("U4 PR A9", "mixed_order", xs=["13/10", "1.25", "1.46", "7/5", "155/100"], order="least first")
-P("U4 PR A10", "mixed_order", xs=["5 3/4", "5 7/8", "5.95", "5 8/10", "5.79"], order="least first")
+P("U4 PR A8", "dec_order", xs=["5.90", "9.05", "5.95", "0.59", "5.59"], order="ascending")
+P("U4 PR A9", "mixed_order", xs=["13/10", "1.25", "1.46", "7/5", "155/100"], order="ascending")
+P("U4 PR A10", "mixed_order", xs=["5 3/4", "5 7/8", "5.95", "5 8/10", "5.79"], order="ascending")
 P("U4 PR A11", "line_plot_make", data=["8.13", "8.35", "8.7", "8.79", "8.24", "8.6", "8.87", "8 9/10", "8 58/100", "8 95/100"])
 P("U4 PR B1 a", "number_words", n=8500)
 P("U4 PR B1 b", "units_in", n=8500, u=100)
@@ -886,7 +890,7 @@ P("U4 PR B7 b", "make_numbers_between", digits=[1, 0, 5, 9, 3], lo=9000, hi=1000
 P("U4 PR B7 c", "make_numbers_between", digits=[1, 0, 5, 9, 3], lo=39500, hi=40000, k=None)
 C("U4 PR B8", "estimate of an unmarked point")
 P("U4 PR C1", "missing_digit_compare", a="6_,432", b="65,_98")
-P("U4 PR C2", "whole_order", ns=[98107, 102356, 752031, 88207, 99653], order="least first")
+P("U4 PR C2", "whole_order", ns=[98107, 102356, 752031, 88207, 99653], order="ascending")
 P("U4 PR C3 a", "round", n=132256, u=10000)
 P("U4 PR C3 b", "round", n=132256, u=100000)
 P("U4 PR C3 c", "nl_between_marks", line=NL(6, {0: "0", 5: "500000"}), between=[3, 4], nearer=3)
@@ -985,18 +989,18 @@ for q in [500, 20000]:
     P(f"U5 L9 A2 mL {q}", "convert_up", q=q, unit="mL", to="L")
 C("U5 L10 WU", "notice and wonder")
 ANIMALS = ["30 m", "2,500 cm", "40 km", "500 m"]
-P("U5 L10 A1 a", "measure_order", xs=ANIMALS, order="least first")
+P("U5 L10 A1 a", "measure_order", xs=ANIMALS, order="ascending")
 P("U5 L10 A1 b", "measure_times", a="500 m", b="2,500 cm")
 P("U5 L10 A1 c", "measure_times", a="40 km", b="500 m")
-P("U5 L10 A2", "clue_puzzle", names=["A", "B", "C", "D", "E", "F"], order="A largest to F smallest", unit="mL",
-  clues=["one holds 350 mL", "B = 5 × (the one holding 1 L)", "A = 20 × F", "one holds 1,500 mL = 3 × E"])
+P("U5 L10 A2", "clue_puzzle", names=["A", "B", "C", "D", "E", "F"], unit="mL", among={"k0": "350 mL", "k1": "1 L", "k2": "1,500 mL"},
+  relations=["A > B > C > D > E > F", "B = 5 × k1", "A = 20 × F", "k2 = 3 × E"])
 C("U5 L11 WU", "notice and wonder")
 C("U5 L11 A1 a", "pictures shown by the teacher")
 for q in [1, 2, 3, 4, 5, 8, 10]:
     P(f"U5 L11 A1 b {q}", "convert", q=q, unit="lb", to="oz")
 P("U5 L11 A2 a1", "convert", q=5, unit="lb", to="oz")
 P("U5 L11 A2 a2", "convert", q="1/2", unit="lb", to="oz")
-P("U5 L11 A2 a3", "convert_compound", q="2 lb 8 oz", to="oz")
+P("U5 L11 A2 a3", "convert_compound", q=["2 lb", "8 oz"], to="oz")
 P("U5 L11 A2 b", "measure_difference", a="6 lb", b="40 oz")
 C("U5 L12 WU", "open: what the learner knows about an hour")
 for q in ["1", "1/2", "8", "3/4", "1 1/2", "2", "1/4"]:
@@ -1008,8 +1012,8 @@ P("U5 L12 A2 c", "take_away_many", x="10 min", ys=["4 min", "100 s"], unit="s")
 for i, (l, r) in enumerate([("16 × 1/4", "4"), ("8 × 3/4", "12"), ("32 × 2/8", "8"), ("60 × 1/12", "10")]):
     P(f"U5 L13 WU {i+1}", "expr_compare", left=l, right=r)
 C("U5 L13 A1-A2", "info gap: the data cards are not in the source")
-P("U5 L13 A3", "clue_puzzle", names=["A", "B", "C", "D", "E", "F"], order="least to greatest weight", unit="lb and oz",
-  clues=["heaviest = 4 × D", "one weighs 1/2 lb", "the one weighing 10 lb = 10 × B", "E = 3 × B", "E = 2 × C", "F = 20 × A"])
+P("U5 L13 A3", "clue_puzzle", names=["A", "B", "C", "D", "E", "F"], unit=["lb", "oz"], among={"k0": "1/2 lb", "k1": "10 lb"},
+  relations=["max = 4 × D", "k1 = 10 × B", "E = 3 × B", "E = 2 × C", "F = 20 × A"], order="ascending")
 P("U5 L13 SS a", "convert", "worked", q=5, unit="kg", to="g")
 P("U5 L13 SS b", "convert", "worked", q=4, unit="lb", to="oz")
 for i, (a, b) in enumerate([(1200, 900), (12500, 9000), (13000, 9900), (130000, 99000)]):
@@ -1022,13 +1026,13 @@ P("U5 L14 A1 c", "measure_sum", xs=LASSI, unit="c")
 P("U5 L14 A1 d", "measure_times", a="2 gal", b="8 c")
 C("U5 L14 A2 a", "the table's text does not show which packs each combination holds")
 P("U5 L14 A2 b1", "measure_times", a="3 lb", b="24 oz")
-P("U5 L14 A2 b2", "measure_times", a="1 lb + 3 lb + 5 lb", b="24 oz")
+P("U5 L14 A2 b2", "measure_times", a=["+", "1 lb", "3 lb", "5 lb"], b="24 oz")
 C("U5 L15 WU", "which one doesn't belong")
 P("U5 L15 A1 a Elena", "times_as_many", a="21 1/3 ft", k=3)
-P("U5 L15 A1 a Tyler", "times_as_many_find_small", b="22 yd 2 ft", k=4)
-P("U5 L15 A1 b", "measure_order", xs=["17 yd", "51 1/2 ft", "21 1/3 ft", "22 yd 2 ft", "64 ft", "17 ft"], order="greatest first", unit="ft")
-P("U5 L15 A2 a", "clue_puzzle", names=["A", "B", "C", "D"], unit="in",
-  clues=["A = 3 × D", "D is not the shortest", "the tallest is 4 ft 2 in, B", "one is 39 in", "B = 5 × the shortest"])
+P("U5 L15 A1 a Tyler", "times_as_many_find_small", b=["22 yd", "2 ft"], k=4)
+P("U5 L15 A1 b", "measure_order", xs=["17 yd", "51 1/2 ft", "21 1/3 ft", ["22 yd", "2 ft"], "64 ft", "17 ft"], order="descending", unit="ft")
+P("U5 L15 A2 a", "clue_puzzle", names=["A", "B", "C", "D"], unit="in", among={"k0": "39 in", "k1": ["4 ft", "2 in"]},
+  relations=["A = 3 × D", "D > min", "B = max", "B = k1", "B = 5 × min"])
 P("U5 L15 A2 b", "measure_compare", a="5 × 13 in", b="6 ft")
 for i, e in enumerate(["2 × 3/2", "4 × 3/4", "4 × 9/4", "(2 × 3/4) + (2 × 9/4)"]):
     P(f"U5 L16 WU {i+1}", "expr_value", expr=e)
@@ -1081,13 +1085,13 @@ P("U5 PR B3 c", "convert", q="3.5", unit="kg", to="g")
 P("U5 PR B4 a", "times_as_many_find_k", a="40 km", b="200 km")
 P("U5 PR B4 b", "convert_up", q=500, unit="m", to="km")
 P("U5 PR B4 c", "measure_times", a="200 km", b="500 m")
-P("U5 PR B5", "convert_compound", q="7 lb 8 oz", to="oz")
+P("U5 PR B5", "convert_compound", q=["7 lb", "8 oz"], to="oz")
 P("U5 PR B6 a", "convert", q="1/2", unit="h", to="min")
 P("U5 PR B6 b", "convert", q="1/2", unit="h", to="s")
 P("U5 PR B6 c", "measure_compare", a="1,800 s", b="1/2 h")
 P("U5 PR B7 a", "measure_sum", xs=["1.5 L", "500 mL"], unit="mL")
 P("U5 PR B7 b", "measure_times", a="1.5 L", b="500 mL")
-P("U5 PR B8", "measure_compare", a="30 min + 1 1/2 h + 45 min + 1 1/4 h", b="3 3/4 h + 1/2 h")
+P("U5 PR B8", "measure_compare", a=["+", "30 min", "1 1/2 h", "45 min", "1 1/4 h"], b=["+", "3 3/4 h", "1/2 h"])
 P("U5 PR B9 a", "subset_sum_between", xs=["800 m", "2.5 km", "1,300 m", "3 km"], lo="3 km", hi="4 km")
 P("U5 PR B9 b", "subset_sum_between", xs=["800 m", "2.5 km", "1,300 m", "3 km"], lo="2 km", hi="3 km")
 P("U5 PR C1 a", "convert", q=2, unit="gal", to="c")
@@ -1260,18 +1264,18 @@ P("U6 L21 A2 a", "groups_count", t=3132, x=9)
 P("U6 L21 A2 b", "expr_value", expr="2 × (3,132 ÷ 9)")
 P("U6 L21 A2 c", "expr_value", expr="(2 × (3,132 ÷ 9)) × (7 + 5)")
 C("U6 L22 WU", "how many do you see and how: open")
-P("U6 L22 A1 a", "measure_compare", a="36 in × 24 in", b="8 in × 8 ft")
+P("U6 L22 A1 a", "measure_compare", a=["×", "36 in", "24 in"], b=["×", "8 in", "8 ft"])
 P("U6 L22 A1 b", "rect_area_lw", l="36 in", w="24 in")
 ROOM = ["204 in", "4 yd", "3 yd", "3 ft", "8 ft", "180 in"]
 P("U6 L22 A2 a", "polygon_perimeter", sides=ROOM, unit="ft")
-P("U6 L22 A2 a2", "convert", q="the perimeter in feet", unit="ft", to="in")
-P("U6 L22 A2 b", "measure_compare", a="1,200 in", b="the perimeter")
-P("U6 L22 A2 c", "rectilinear_area", sides=ROOM, unit="sq ft")
+P("U6 L22 A2 a2", "convert", q=64, unit="ft", to="in", note="64 ft is the perimeter found in part a")
+P("U6 L22 A2 b", "measure_compare", a="1,200 in", b="768 in", note="768 in is the perimeter found in part a")
+P("U6 L22 A2 c", "rectilinear_area", sides=ROOM, unit="ft²")
 for i, (l, r) in enumerate([("50,000 − 999", "49,001"), ("4,799", "5,000 − 311"), ("3,005", "4,000 − 1,995"), ("2,000 − 1,234", "1,876")]):
     P(f"U6 L23 WU {i+1}", "expr_compare", left=l, right=r)
 P("U6 L23 A1 a", "expr_value", expr="2 × (157 + 134 + 162 + 275)")
 P("U6 L23 A1 b", "expr_value", expr="2,364 ÷ (3 × 2)")
-P("U6 L23 A1 c", "measure_compare", a="5 × 1,456 ft + 2,364 ft", b="2 mi")
+P("U6 L23 A1 c", "measure_compare", a=["+", ["×", 5, "1,456 ft"], "2,364 ft"], b="2 mi")
 P("U6 L23 A2 a", "share_equally", t=32550, k=7)
 P("U6 L23 A2 b", "compare_difference", a=32550, b=28098)
 P("U6 L23 A2 c", "take_away_many", x=120000, ys=[32550, 28098, 36249])
@@ -1307,13 +1311,13 @@ for n in [5, 10, 20]:
     P(f"U6 PR A7 a {n}", "repeat_nth", unit=ASDF, n=n)
 P("U6 PR A7 b", "repeat_positions", unit=ASDF, item="f", k=6)
 P("U6 PR A8 a", "pattern_terms", start=3, step=2, k=4, after=1)
-P("U6 PR A8 b", "pattern_contains", start=8, step=4, v="an even number")
-P("U6 PR A8 c", "pattern_contains", start=3, step=2, v="an even number")
+P("U6 PR A8 b", "pattern_has_parity", start=8, step=4, parity="even")
+P("U6 PR A8 c", "pattern_has_parity", start=3, step=2, parity="even")
 P("U6 PR A9", "multiples_upto", k=8, n=80)
-P("U6 PR A10", "multiples_upto", k=None, ks=[2, 3, 4, 5, 6, 7, 8, 9, 10], until="a multiple of 10")
+P("U6 PR A10", "multiples_upto", k=None, ks=[2, 3, 4, 5, 6, 7, 8, 9, 10], until_multiple_of=10)
 P("U6 PR A11", "pattern_terms", start=7, step=2, k=2, after=1, note="new circles to grow a 3-by-3 square to 4-by-4 and 5-by-5")
-P("U6 PR A12 a", "pattern_terms", start=6, step=4, k=3, what="perimeter of 1 by (n+1) rectangles")
-P("U6 PR A12 b", "pattern_terms", start=2, step=1, k=5, what="area of 1 by (n+1) rectangles")
+P("U6 PR A12 a", "pattern_terms", start=6, step=4, k=3)
+P("U6 PR A12 b", "pattern_terms", start=2, step=1, k=5)
 P("U6 PR A13 a", "repeat_extend", unit=["~", "@"], count=6)
 P("U6 PR A13 b", "repeat_pattern_meet", a=["@", "#", "$"], b=["~", "@"], after=6)
 P("U6 PR B1 a", "estimate_product_vs", a=23, b=8, m=100)
@@ -1369,14 +1373,18 @@ C("U7 L2 A2 letters", "letters and numbers of the learner's own choosing")
 C("U7 L3 WU", "how many segments one sees: no single answer")
 C("U7 L3 A1", "explanations of whether a drawing can be done")
 C("U7 L3 A2 lines", "lines of the learner's own choosing")
-P("U7 L3 A2 trapezoid top-bottom", "sides_parallel", sides=4, right_angles=["top-left", "bottom-left"], top_longer=True, pair=["top", "bottom"])
-P("U7 L3 A2 trapezoid left-right", "sides_parallel", sides=4, right_angles=["top-left", "bottom-left"], top_longer=True, pair=["left", "right"])
+TRAP = poly([(63.5, 134.8), (171.5, 134.8), (144.3, 62.5), (63.5, 62.5)], right=[0, 3])
+P("U7 L3 A2 trapezoid top-bottom", "sides_parallel", shape=TRAP, pair=[0, 2])
+P("U7 L3 A2 trapezoid left-right", "sides_parallel", shape=TRAP, pair=[1, 3])
 C("U7 L4 WU", "which one doesn't belong: no single answer")
 C("U7 L4 A1", "a map and letters the source shows only as undescribed pictures")
 C("U7 L4 A2", "sketches and logos of the learner's own")
 C("U7 L5 WU", "notice and wonder")
 C("U7 L5 A1", "describing and drawing cards that are not in the source")
-for k, fig in [("A", "two intersecting lines"), ("B", "a parallelogram"), ("C", "a segment joined at one endpoint to a curve"), ("D", "two parallel rays")]:
+for k, fig in [("A", drawing(lines=[[(49.7, 169.6), (132.5, 116.6)], [(151.4, 159.2), (35.5, 133.1)]])),
+               ("B", poly([(196.0, 180.7), (266.8, 166.6), (266.8, 124.2), (196.0, 138.3)])),
+               ("C", drawing(segments=[[(56.0, 92.3), (82.2, 12.3)]], curves=[[(56.0, 92.3), (75.6, 92.3), (85.6, 77.0), (95.6, 61.7), (105.6, 46.3), (115.6, 31.0), (135.6, 31.0)]])),
+               ("D", drawing(rays=[[(281.6, 61.0), (198.1, 20.7)], [(298.6, 88.2), (212.5, 47.3)]]))]:
     P(f"U7 L5 A2 {k}", "is_angle", figure=fig)
 C("U7 L5 A2 Clare Kiran", "a diagram the source does not describe")
 C("U7 L5 A3", "angles the learner picks out in undescribed pictures and their own classroom")
@@ -1409,10 +1417,13 @@ for i, (a, b) in enumerate([(180, 2), (180, 4), (360, 8), (360, 16)]):
     P(f"U7 L10 WU {i+1}", "quotient", a=a, b=b)
 C("U7 L10 A1", "angles the source shows only as undescribed pictures")
 C("U7 L10 A2 folding", "folding paper")
-for k, shape in [("A", "a pentagon with equal sides and equal angles"), ("B", "a rectangle"), ("C", "a right triangle"), ("D", "a parallelogram that is not a rectangle")]:
+for k, shape in [("A", poly([(53.3, 149.6), (97.3, 181.5), (141.3, 149.6), (124.5, 98.0), (70.1, 98.0)])),
+                 ("B", poly([(189.7, 181.5), (277.6, 181.5), (277.6, 133.8), (189.7, 133.8)])),
+                 ("C", poly([(53.3, 18.5), (141.3, 66.2), (141.3, 18.5)])),
+                 ("D", poly([(193.9, 18.5), (225.9, 92.5), (273.4, 92.5), (241.4, 18.5)]))]:
     P(f"U7 L10 A2 {k}", "has_perpendicular", shape=shape)
 C("U7 L11 WU", "estimates too low, about right and too high: no single answer")
-P("U7 L11 A1 a", "draw_perpendicular", line="neither vertical nor horizontal")
+P("U7 L11 A1 a", "draw_perpendicular", line={"oblique": True})
 for d in [40, 20, 95]:
     P(f"U7 L11 A1 {d}", "draw_angle", d=d)
 P("U7 L11 A1 reflex", "angle_missing_part", whole=360, known=[95], n=1)
@@ -1423,18 +1434,24 @@ C("U7 L11 SS", "summary, no problem")
 for i, (k, x) in enumerate([(12, "1/12"), (120, "1/12"), (360, "1/12"), (360, "3/12")]):
     P(f"U7 L12 WU {i+1}", "whole_times_frac", k=k, x=x)
 C("U7 L12 A1", "sorting the learner's own cards")
-P("U7 L12 A2 a", "is_angle", figure="two rays from one endpoint forming a straight line")
+P("U7 L12 A2 a", "is_angle", figure=drawing(rays=[[(135.2, 34.6), (210.9, 34.6)], [(135.2, 34.6), (23.1, 34.6)]]))
 C("U7 L12 A2 b", "an explanation")
-C("U7 L12 A3 a-c", "drawn angles whose measures the source does not give")
+for k, rays in [("a", [[(72.7, 20.0), (130.4, 20.1)], [(72.7, 20.0), (31.4, 58.7)]]),
+                ("b", [[(135.1, 28.1), (35.5, 28.0)], [(135.1, 28.1), (33.7, 70.2)]]),
+                ("c", [[(48.6, 29.3), (116.6, 11.1)], [(48.6, 29.3), (95.4, 76.7)]])]:
+    P(f"U7 L12 A3 {k}", "angle_classify_drawn", angle=drawing(rays=rays))
 P("U7 L12 A3 D", "angle_classify_parts", parts=[45, 45])
 P("U7 L12 A3 E", "angle_classify", d=91)
 P("U7 L12 A3 F", "shape_angle_classify", shape="rectangle")
-P("U7 L12 A3 G", "shape_angle_classify", shape="hexagon with equal sides and equal angles")
-C("U7 L12 A3 H", "a triangle the source does not describe")
+P("U7 L12 A3 G", "polygon_angle_classify", shape=poly([(38.6, 44.2), (56.3, 76.3), (94.9, 76.3), (112.6, 44.2), (94.9, 12.2), (56.3, 12.2)], marked=2))
+P("U7 L12 A3 H", "polygon_angle_classify", shape=poly([(22.6, 28.8), (46.8, 62.7), (130.2, 28.8)], marked=2))
 P("U7 L12 A3 I", "angle_classify_parts", parts=[90, 90])
 P("U7 L12 A3 J", "angle_classify_parts", parts=[12] * 5)
 C("U7 L12 A3 roof", "a drawing the source does not describe")
-BLOCKS = ["triangle with equal sides", "trapezoid with angles 60°, 60°, 120°, 120°", "rhombus with angles 60°, 120°, 60°, 120°", "hexagon with equal sides and equal angles", "square"]
+BLOCKS = [poly([(12.9, 24.1), (31.4, 56.1), (49.9, 24.1)]), poly([(70.5, 24.1), (88.8, 56.1), (124.4, 56.1), (142.8, 24.1)]),
+          poly([(153.5, 56.2), (172.0, 88.4), (190.5, 56.2), (172.0, 24.1)]),
+          poly([(213.3, 56.2), (231.0, 88.3), (269.6, 88.3), (287.3, 56.2), (269.6, 24.2), (231.0, 24.2)]),
+          poly([(310.1, 61.2), (347.1, 61.2), (347.1, 24.2), (310.1, 24.2)])]
 P("U7 L12 A3 blocks a", "shape_meeting_angle_counts", shapes=BLOCKS, acute=2, obtuse=2)
 P("U7 L12 A3 blocks b", "shape_meeting_angle_counts", shapes=BLOCKS, obtuse=0)
 C("U7 L13 WU", "notice and wonder")
@@ -1465,14 +1482,16 @@ C("U7 L16", "notice and wonder, and figures of the learner's own")
 for k in ["rectangle", "triangle", "hexagon"]:
     P(f"U7 PR A1 {k}", "draw_shape", "review", shape=k)
 for k in ["rhombus", "rectangle", "square"]:
-    P(f"U7 PR A2 {k}", "shape_is", "review", sides="all equal", angles="not right angles", of=k)
+    P(f"U7 PR A2 {k}", "shape_is", "review", shape=poly([(0, 2), (4, 4), (8, 2), (4, 0)]), of=k)
 C("U7 PR A3-A9", "lines of the learner's own, undescribed pictures, explanations and explorations without a single answer")
 C("U7 PR B1-B2", "angles and clocks the source shows only as undescribed pictures")
 P("U7 PR B3 a", "angles_fill_turn", d=10)
 C("U7 PR B3 b", "an explanation")
 for i, (r1, r2) in enumerate([((0, 180), (27, 153)), ((45, 135), (180, 0)), ((60, 120), (140, 40))]):
     P(f"U7 PR B4 {i+1}", "protractor_read", rays=[r1, r2])
-for k, shape in [("A", "four equal sides, two acute and two obtuse angles"), ("B", "six sides, one right angle formed by the top and left sides"), ("C", "four sides, one right angle formed by the top and right sides")]:
+for k, shape in [("A", poly([(22.8, 61.1), (48.7, 106.1), (74.6, 61.1), (48.7, 16.1)])),
+                 ("B", poly([(198.8, 33.9), (176.8, 52.2), (181.5, 92.3), (141.0, 92.3), (141.0, 52.1), (110.0, 34.2)])),
+                 ("C", poly([(234.2, 117.2), (306.2, 88.3), (274.3, 9.0), (273.5, 67.9)]))]:
     P(f"U7 PR B5 {k}", "has_perpendicular", shape=shape)
 P("U7 PR B6", "angles_on_ray", d=35)
 C("U7 PR B7-B9", "explorations, a pentagon to measure and an undescribed picture")
@@ -1486,7 +1505,7 @@ P("U7 PR C4 b", "angles_fill_turn", d=25)
 for t in ["3:00", "5:00", "6:00"]:
     P(f"U7 PR C5 {t}", "clock_angle", t=t)
 P("U7 PR C5 b", "hour_turn", start="3:00", end="7:00")
-P("U7 PR C6", "minutes_for_turn", start="12 on the clock", d=210)
+P("U7 PR C6", "minutes_for_minute_turn", d=210)
 C("U7 PR C7", "a figure whose labels the source does not describe consistently")
 P("U7 PR C8 x", "angle_missing_part", whole=180, known=[60, 90], n=1)
 P("U7 PR C8 y", "angle_missing_part", whole=180, known=[98], n=1)
@@ -1494,8 +1513,9 @@ P("U7 PR C8 z", "angle_missing_part", whole=360, known=[56, 222], n=2)
 C("U7 PR C9-C10", "explorations without a single answer")
 for amt, unit in [(30, "seconds"), (10, "seconds"), (80, "minutes"), ("2.5", "hours")]:
     P(f"U7 PR C11 {amt} {unit}", "minute_turn", amount=amt, unit=unit)
-for s, shape in [("triangle", "triangle with equal sides"), ("trapezoid", "trapezoid with angles 60°, 60°, 120°, 120°"),
-                 ("rhombus", "rhombus with angles 60°, 120°, 60°, 120°"), ("hexagon", "hexagon with equal sides and equal angles")]:
+for s, shape in [("triangle", poly([(20.3, 24.1), (38.8, 56.1), (57.3, 24.1)])), ("trapezoid", poly([(77.9, 24.1), (96.2, 56.1), (131.8, 56.1), (150.2, 24.1)])),
+                 ("rhombus", poly([(160.9, 56.2), (179.4, 88.4), (197.9, 56.2), (179.4, 24.1)])),
+                 ("hexagon", poly([(220.6, 56.2), (238.4, 88.3), (277.0, 88.3), (294.7, 56.2), (277.0, 24.2), (238.4, 24.2)]))]:
     P(f"U7 PR C12 a {s}", "count_angles", shape=shape)
 for k, n in zip("abcdef", [3, 6, 6, 3, 6, 3]):
     P(f"U7 PR C12 b {k}", "angle_missing_part", whole=360, known=[], n=n)
@@ -1505,40 +1525,49 @@ C("U8 L1", "which one doesn't belong, card sorts and categories of the learner's
 for i, e in enumerate(["12 + 12 + 75", "12 1/2 + 12 1/2 + 75", "(2 × 12 1/2) + (4 × 12 1/2)", "7 × 12 1/2"]):
     P(f"U8 L2 WU {i+1}", "expr_value", expr=e)
 C("U8 L2 A1", "triangle cards that are not in the source")
-for k, s in [("A", "3 sides, two equal, 3 acute angles"), ("B", "4 sides, 1 pair of parallel sides, 2 right angles"),
-             ("C", "3 sides, 1 right angle, 2 acute angles"), ("D", "3 sides, 2 equal, 1 right angle"),
-             ("E", "3 equal sides, 3 acute angles"), ("F", "4 sides, 1 pair of parallel sides, 2 acute and 2 obtuse angles"),
-             ("G", "3 sides, 1 right angle, 2 acute angles"), ("H", "3 sides, 3 acute angles")]:
-    P(f"U8 L2 A2 {k}", "shape_is", shape=s, of="right triangle")
+for k, pts in [("A", [(61.4, 184.9), (41.2, 111.4), (21.0, 184.9)]), ("B", [(179.1, 152.0), (120.7, 143.7), (120.7, 184.8), (179.1, 184.8)]),
+               ("C", [(254.7, 193.1), (233.2, 131.2), (301.7, 176.8)]), ("D", [(51.7, 47.6), (88.3, 11.0), (15.1, 11.0)]),
+               ("E", [(96.2, 45.0), (84.2, 110.3), (146.8, 88.2)]), ("F", [(155.7, 47.0), (176.1, 67.4), (214.1, 67.4), (155.7, 8.9)]),
+               ("G", [(302.5, 79.3), (308.9, 112.9), (164.3, 105.1)]), ("H", [(291.5, 10.2), (233.6, 20.3), (297.0, 59.6)])]:
+    P(f"U8 L2 A2 {k}", "shape_is", shape=poly(pts), of="right_triangle")
 C("U8 L3 WU", "an undescribed photo")
 C("U8 L3 A1 hunt", "quadrilateral cards that are not in the source")
-for k, cond in [("a", "more than 2 acute angles"), ("b", "more than 2 obtuse angles"), ("c", "exactly 3 right angles")]:
+for k, cond in [("a", {"acute_angles": [">", 2]}), ("b", {"obtuse_angles": [">", 2]}), ("c", {"right_angles": 3})]:
     P(f"U8 L3 A1 extra {k}", "shape_possible", shape="quadrilateral", condition=cond)
 C("U8 L3 A2-A3", "statements and attributes of the learner's own")
 C("U8 L4 WU", "notice and wonder")
 C("U8 L4 A1 a", "a definition in the learner's words")
-for k, s in [("A", "triangle with 2 equal sides"), ("B", "heart"), ("C", "right triangle with 2 equal sides"),
-             ("D", "double-headed arrow"), ("E", "6-sided shape like a capital L"), ("F", "rectangle")]:
-    P(f"U8 L4 A1 {k}", "symmetry_lines", figure=s)
+for k, fig in [("A", poly([(18.2, 165.7), (111.0, 195.3), (37.3, 130.3)])),
+               ("B", drawing(curves=[[(191.5, 172.5), (202.2, 202.1), (243.8, 172.5), (191.5, 134.5), (139.2, 172.5), (180.9, 202.1), (191.5, 172.5)]])),
+               ("C", poly([(287.3, 134.4), (287.3, 193.1), (343.0, 134.4)])),
+               ("D", poly([(14.6, 52.4), (44.0, 81.7), (44.0, 67.0), (87.5, 67.0), (87.5, 81.7), (116.9, 52.4), (87.5, 23.0), (87.5, 37.7), (44.0, 37.7), (44.0, 23.0)])),
+               ("E", poly([(164.6, 78.5), (189.7, 78.5), (189.7, 52.6), (233.5, 52.6), (233.5, 28.2), (164.6, 28.2)])),
+               ("F", poly([(303.2, 90.0), (363.9, 53.8), (341.9, 14.5), (281.2, 50.7)]))]:
+    P(f"U8 L4 A1 {k}", "symmetry_lines", figure=fig)
 C("U8 L4 A2", "cards that are not in the source")
 C("U8 L4 A3", "folding paper as far as it will go")
 for i, xs in enumerate([[43, 57, 50, 7, 3, 40], [243, 57, 43, 257], [1043, 257, 57, 200, 43, 1000], [1943, 257, 1, 257, 1000, 943]]):
     P(f"U8 L5 WU {i+1}", "sum_many", xs=xs)
 C("U8 L5 A1", "drawings on a grid the source does not give")
-for k, (half, line) in enumerate([("triangle", "along its horizontal side"), ("trapezoid", "along its horizontal side"), ("rhombus", "along one side, which is slanted"),
-                                  ("triangle on a grid", "along its vertical side"), ("trapezoid on a grid", "along its horizontal side"), ("half a star on a grid", "along its vertical side"),
-                                  ("7-sided figure", "along its vertical left side")]):
-    P(f"U8 L5 A2 {k+1}", "complete_symmetric", half=half, line=line)
+for k, half in enumerate([drawing(polygon=[(22.1, 50.3), (47.0, 93.6), (71.9, 50.3)], line=[(3.5, 50.2), (96.3, 50.2)]),
+                          drawing(polygon=[(114.3, 50.3), (139.1, 93.6), (186.6, 93.6), (211.4, 50.3)], line=[(106.2, 93.8), (219.9, 93.8)]),
+                          drawing(polygon=[(243.9, 93.8), (268.9, 137.4), (293.8, 93.8), (268.9, 50.3)], line=[(309.6, 121.5), (252.9, 23.3)]),
+                          drawing(polygon=[(1, 2), (4, 9), (4, 5)], line=[(4, 0), (4, 11)]),
+                          drawing(polygon=[(1, 2), (1, 4), (3, 6), (5, 6)], line=[(0, 6), (6, 6)]),
+                          drawing(polygon=[(5, 10), (4, 7), (1, 7), (3, 5), (2, 2), (5, 4)], line=[(5, 0), (5, 11)]),
+                          drawing(polygon=[(75.6, 69.0), (115.8, 110.0), (115.8, 68.5), (93.6, 45.8), (129.5, 45.8), (129.5, 17.3), (75.6, 17.3)], line=[(75.6, 1.2), (75.6, 121.6)])]):
+    P(f"U8 L5 A2 {k+1}", "complete_symmetric", half=half)
 C("U8 L5 A3", "figures of the learner's own")
 P("U8 L6 WU", "sum_many", xs=[1, 2, 4, 6, 4, 2, 1])
-P("U8 L6 A1 a", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=1)
-P("U8 L6 A1 b", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=2)
-P("U8 L6 A1 c", "complete_to_symmetry", segments="two vertical segments, each 4 units, level", k=0)
-P("U8 L6 A1 d", "complete_to_symmetry", segments="two vertical segments, 2 units and 4 units", k=1)
-P("U8 L6 A1 e", "complete_to_symmetry", segments="two vertical segments, each 4 units, one 2 units higher", k=1)
-for i, s in enumerate(["triangle with only one line of symmetry", "quadrilateral with only one line of symmetry", "quadrilateral with two pairs of parallel sides",
-                       "quadrilateral with one pair of perpendicular sides", "rectangle", "six-sided shape with only one line of symmetry"]):
-    P(f"U8 L6 A2 {i+1}", "draw_shape", shape=s)
+LEVEL = drawing(segments=[[(3, 2), (3, 6)], [(9, 2), (9, 6)]])
+P("U8 L6 A1 a", "complete_to_symmetry", segments=LEVEL, k=1)
+P("U8 L6 A1 b", "complete_to_symmetry", segments=LEVEL, k=2)
+P("U8 L6 A1 c", "complete_to_symmetry", segments=LEVEL, k=0)
+P("U8 L6 A1 d", "complete_to_symmetry", segments=drawing(segments=[[(3, 2), (3, 4)], [(9, 2), (9, 6)]]), k=1)
+P("U8 L6 A1 e", "complete_to_symmetry", segments=drawing(segments=[[(3, 1), (3, 5)], [(5, 3), (5, 7)]]), k=1)
+for i, s in enumerate([{"sides": 3, "symmetry_lines": 1}, {"sides": 4, "symmetry_lines": 1}, {"sides": 4, "parallel_pairs": 2},
+                       {"sides": 4, "perpendicular_pairs": 1}, "rectangle", {"sides": 6, "symmetry_lines": 1}]):
+    P(f"U8 L6 A2 {i+1}", "draw_shape" if isinstance(s, str) else "draw_shape_with_attributes", shape=s)
 C("U8 L6 SS", "definitions, no problem")
 for i, (k, x) in enumerate([(6, "1/3"), (30, "1/3"), (60, "2/3"), (90, "2/3")]):
     P(f"U8 L7 WU {i+1}", "whole_times_frac", k=k, x=x)
@@ -1547,46 +1576,73 @@ P("U8 L7 A1 B", "polygon_perimeter_sides", sides=["1/5", "4/5", "1/5", "4/5"], u
 P("U8 L7 A1 C", "polygon_perimeter_sides", sides=[798] * 3, unit="inches")
 P("U8 L7 A1 D", "polygon_perimeter_sides", sides=["6 1/3"] * 4, unit="centimeters")
 C("U8 L7 A1 compare", "comparing expressions with a partner")
-P("U8 L7 A2 A", "perimeter_from_attributes", shape="quadrilateral, no parallel sides, no line of symmetry", known=[4, "7 1/2"])
-P("U8 L7 A2 B", "perimeter_from_attributes", shape="quadrilateral, 1 pair of parallel sides, 2 right angles, no line of symmetry", known=[4, "5 3/4", 7])
-P("U8 L7 A2 C", "perimeter_from_attributes", shape="quadrilateral, 2 pairs of parallel sides, no line of symmetry", known=[4, "7 1/2"])
-P("U8 L7 A2 D", "perimeter_from_attributes", shape="quadrilateral, 1 pair of parallel sides, 1 line of symmetry, the other two sides equal", known=[4, "5 3/4", "7 1/2"])
-C("U8 L7 A3", "shapes whose unlabeled sides the source shows only in pictures")
+P("U8 L7 A2 A", "perimeter_from_attributes", shape=poly([(23.6, 288.4), (51.0, 306.0), (96.4, 292.7), (96.1, 198.5)], labels={1: 4, 2: "7 1/2"}, unit="cm", parallel_pairs=0, symmetry_lines=0))
+P("U8 L7 A2 B", "perimeter_from_attributes", shape=poly([(220.3, 218.5), (244.3, 306.0), (289.7, 292.7), (289.0, 198.1)], labels={0: 7, 1: 4, 3: "5 3/4"}, unit="cm", parallel_pairs=1, symmetry_lines=0))
+P("U8 L7 A2 C", "perimeter_from_attributes", shape=poly([(51.0, 40.1), (51.0, 135.1), (96.4, 121.8), (96.4, 26.6)], labels={1: 4, 2: "7 1/2"}, unit="cm", parallel_pairs=2, symmetry_lines=0))
+P("U8 L7 A2 D", "perimeter_from_attributes", shape=poly([(213.5, 49.4), (249.1, 134.1), (294.4, 120.7), (280.7, 29.4)], labels={1: 4, 2: "7 1/2", 3: "5 3/4"}, unit="cm", parallel_pairs=1, symmetry_lines=1))
+L7A3 = {"V": poly([(61.2, 168.2), (116.7, 145.8), (147.1, 167.2), (71.8, 198.3)], labels={0: "6 1/2", 1: "3 1/4"}, parallel_pairs=1),
+        "W": poly([(204.7, 154.1), (215.5, 188.1), (281.9, 188.1), (271.2, 154.1)], labels={1: "6 1/2", 2: "3 1/4"}, parallel_pairs=2),
+        "X": drawing(polygon=[(26.2, 86.5), (45.4, 17.4), (64.7, 86.5)], lines=[[(45.3, 6.0), (45.3, 99.3)]], labels={2: "3 1/4", 0: "6 1/2"}, parallel_pairs=0),
+        "Y": drawing(polygon=[(163.8, 40.0), (106.6, 68.9), (170.9, 69.6), (228.1, 40.7)], lines=[[(96.7, 71.0), (241.3, 37.2)], [(159.8, 22.6), (174.9, 85.5)]], labels={3: "6 1/2"}),
+        "Z": drawing(polygon=[(301.8, 17.3), (272.6, 31.9), (272.6, 93.4), (301.8, 108.0), (330.9, 93.4), (330.9, 31.9)],
+                     lines=[[(301.8, 6.0), (301.8, 118.5)], [(337.7, 64.0), (262.7, 64.0)]], labels={2: "3 1/4"}, half_labels={1: "6 1/2"})}
+for k, shape in L7A3.items():
+    P(f"U8 L7 A3 {k}", "perimeter_from_attributes", shape=shape)
+P("U8 L7 A3 expressions", "perimeter_expr_match", shapes=L7A3,
+  exprs=["(2 × 6 1/2) + 3 1/4", "4 × 6 1/2", "(2 × 6 1/2) + (4 × 3 1/4)", "(2 × 6 1/2) + (2 × 3 1/4)"])
 for i, (l, r) in enumerate([("1 1/5 + 2 2/5 + 3 3/5 + 4 4/5", "12"), ("10 − 1/2 − 2/2 − 3/2 − 4/2", "5"),
                             ("1 1/6 + 2 2/6 + 3 3/6 + 4 4/6 + 5 5/6", "15 3/6"), ("1/3 + 2/3 + 3/3", "3 × 2/3")]):
     P(f"U8 L8 WU {i+1}", "expr_compare", left=l, right=r)
-P("U8 L8 A1 P", "side_from_perimeter_attributes", P=64, shape="triangle, 1 line of symmetry, the two sides it meets equal", known=[26])
-P("U8 L8 A1 Q", "side_from_perimeter_attributes", P=64, shape="quadrilateral with 4 lines of symmetry", known=[])
-P("U8 L8 A1 R", "side_from_perimeter_attributes", P=64, shape="pentagon, 1 vertical line of symmetry, bottom side across it", known={"bottom": 13, "bottom left": "9 1/2"})
-C("U8 L8 A1 S", "a 6-sided shape whose line of symmetry and sides the source does not describe consistently")
-C("U8 L8 A2", "which sides of the half design lie on the line the source does not say")
-P("U8 L8 SS A", "side_from_perimeter_attributes", "worked", P=48, shape="pentagon, 1 vertical line of symmetry through the top side", known={"top": 8, "left": 14})
-P("U8 L8 SS B", "side_from_perimeter_attributes", "worked", P=48, shape="quadrilateral, opposite sides parallel and equal", known={"bottom": 15})
+P("U8 L8 A1 P", "side_from_perimeter_attributes", P=64, shape=poly([(40.0, 206.1), (157.4, 183.4), (40.0, 160.7)], labels={0: 26, 2: "?"}, symmetry_lines=1))
+P("U8 L8 A1 Q", "side_from_perimeter_attributes", P=64, shape=poly([(223.9, 182.9), (265.2, 224.1), (306.6, 182.9), (265.2, 141.7)], labels={0: "?"}, symmetry_lines=4))
+P("U8 L8 A1 R", "side_from_perimeter_attributes", P=64, shape=poly([(40.1, 65.1), (96.0, 87.2), (152.0, 65.1), (130.7, 29.3), (61.4, 29.3)], labels={1: "?", 3: 13, 4: "9 1/2"}, symmetry_lines=1))
+P("U8 L8 A1 S", "side_from_perimeter_attributes", P=64, shape=poly([(228.6, 92.9), (268.4, 92.9), (268.4, 63.3), (301.9, 63.3), (301.9, 23.7), (228.6, 23.7)], labels={2: "7 1/2", 3: "10 1/2", 4: "?"}, symmetry_lines=1))
+P("U8 L8 A2", "symmetric_outline_enough", half=drawing(path=[(134.8, 103.9), (96.2, 65.4), (43.5, 118.1), (23.6, 98.2), (95.4, 26.3), (134.4, 65.4)], line=[(134.5, 28.2), (134.5, 122.3)],
+  labels={0: "12 3/4", 1: 19, 2: 6, 3: 25, 4: "12 3/4"}), unit="in", have="145 in")
+C("U8 L8 A2 paper", "an optional part that supposes the design's angles are right angles, which the drawing's are not")
+P("U8 L8 SS A", "side_from_perimeter_attributes", "worked", P=48, shape=drawing(polygon=[(39.2, 96.3), (80.7, 96.3), (80.7, 30.1), (60.0, 13.5), (39.2, 30.1)], line=[(59.8, 6.0), (59.8, 98.8)],
+  labels={0: 8, 1: "?", 2: "?", 3: "?", 4: 14}))
+P("U8 L8 SS B", "side_from_perimeter_attributes", "worked", P=48, shape=poly([(206.8, 21.3), (144.8, 53.7), (144.8, 96.3), (206.8, 63.8)], labels={0: 15, 1: "?", 2: "?", 3: "?"},
+  parallel=[[0, 2], [1, 3]], equal=[[0, 2], [1, 3]]))
 C("U8 L9-L10", "folded shapes the source shows only as pictures without descriptions")
-SHAPES_A1 = {"A": "3 equal sides and angles", "B": "3 sides of different lengths, one right angle", "C": "4 sides, opposite sides parallel and equal, 4 right angles",
-             "D": "4 equal sides, opposite sides parallel, opposite angles equal", "E": "4 equal sides, all right angles",
-             "F": "4 sides, opposite sides parallel and equal, 2 acute and 2 obtuse angles"}
+SHAPES_A1 = {"A": poly([(-9.5, 7.6), (-37.2, 55.5), (-64.8, 7.6)]), "B": poly([(82.6, 7.6), (82.6, 44.5), (27.3, 44.5)]),
+             "C": poly([(137.9, 7.6), (137.9, 44.5), (211.6, 44.5), (211.6, 7.6)]), "D": poly([(-64.8, -66.1), (-18.7, -84.5), (27.3, -66.1), (-18.7, -47.6)]),
+             "E": poly([(45.8, -84.5), (45.8, -29.2), (101.0, -29.2), (101.0, -84.5)]), "F": poly([(128.7, -84.5), (202.4, -84.5), (220.8, -47.6), (147.1, -47.6)])}
 for k in ["quadrilateral", "rhombus", "rectangle"]:
     P(f"U8 PR A1 {k}", "shapes_of_kind", "review", shapes=SHAPES_A1, of=k)
 P("U8 PR A2 perimeter", "rect_perimeter", "review", l=13, w=6)
 P("U8 PR A2 area", "rect_area_lw", "review", l=13, w=6)
 C("U8 PR A3", "pictures the source does not describe")
 C("U8 PR A4", "attributes of the learner's choosing: many answers")
-TRI = {"A": "3 different sides, 1 obtuse and 2 acute angles", "B": "3 different sides, 3 acute angles",
-       "C": "3 different sides, 1 right and 2 acute angles", "D": "3 different sides, 1 right and 2 acute angles"}
-for k in ["right triangle", "has an obtuse angle", "has 3 acute angles"]:
-    P(f"U8 PR A5 {k}", "shapes_of_kind", shapes=TRI, of=k)
+TRI = {"A": poly([(-62.9, 26.6), (-17.6, -18.7), (39.1, -18.7)]), "B": poly([(50.5, 55.0), (95.8, -18.7), (118.5, 55.0)]),
+       "C": poly([(169.5, -18.7), (237.5, 38.0), (169.5, 38.0)]), "D": poly([(322.6, -18.7), (367.9, 26.6), (277.2, 26.6)])}
+for k in ["right_triangle", {"obtuse_angles": [">=", 1]}, {"acute_angles": 3}]:
+    P(f"U8 PR A5 {k}", "shapes_of_kind" if isinstance(k, str) else "shapes_with_attributes", shapes=TRI, of=k)
 C("U8 PR A6", "attributes of the learner's choosing: many answers")
-for L in "ACGNOZ":
-    P(f"U8 PR A7 {L}", "symmetry_lines", figure=f"capital letter {L}")
-P("U8 PR A8 a", "complete_symmetric", half="triangle on a grid", line="along its horizontal side")
-P("U8 PR A8 b", "complete_symmetric", half="parallelogram", line="along its right side")
-P("U8 PR A9", "symmetry_lines", figure="snowflake with 6 equal parts")
+LETTERS = {"A": [[(-70.5, 9.83), (-49.25, 66.52), (-27.98, 9.83)], [(-59.88, 38.18), (-38.62, 38.18)]],
+           "C": [[(71.23, 59.44), (31.14, 59.44), (31.14, 19.35), (71.23, 19.35)]],
+           "G": [[(170.44, 59.44), (130.35, 59.44), (130.35, 19.35), (170.44, 19.35), (178.75, 39.39)], [(149.18, 38.18), (177.53, 38.18)]],
+           "N": [[(-70.5, -103.56), (-70.5, -46.86), (-27.98, -103.56), (-27.98, -46.86)]],
+           "O": [[(78.32, -75.21), (49.97, -46.86), (21.62, -75.21), (49.97, -103.56), (78.32, -75.21)]],
+           "Z": [[(127.92, -46.86), (170.44, -46.86), (127.92, -103.56), (170.44, -103.56)]]}
+for L, paths in LETTERS.items():
+    P(f"U8 PR A7 {L}", "symmetry_lines", figure=drawing(paths=paths))
+P("U8 PR A8 a", "complete_symmetric", half=drawing(polygon=[(2, 5), (8, 5), (7, 8)], line=[(0, 5), (10, 5)]))
+P("U8 PR A8 b", "complete_symmetric", half=drawing(polygon=[(-3, -1), (1, -4), (1, -1), (-3, 2)], line=[(1, -6), (1, 4)]))
+SNOW = []
+for k in range(6):
+    t = k * 60
+    for a, r in [(-30, 0.5), (-22, 1.0), (0, 1.15), (22, 1.0)]:
+        SNOW.append((round(100 * r * math.cos(math.radians(t + a)), 1), round(100 * r * math.sin(math.radians(t + a)), 1)))
+P("U8 PR A9", "symmetry_lines", figure=poly(SNOW))
 for s in ["rectangle", "rhombus", "square"]:
-    P(f"U8 PR A10 {s}", "symmetry_lines", figure=s)
-P("U8 PR B1 a", "perimeter_from_attributes", shape="rhombus", known=[13])
-P("U8 PR B1 b", "area_from_attributes", shape="rectangle", known={"top": 19, "bottom": 19})
-P("U8 PR B2", "perimeter_from_attributes", shape="5 rectangular blades around a pentagon, each blade covering one side of the pentagon with its short side", known={"blade length": 5, "blade width": "1 1/2"})
+    P(f"U8 PR A10 {s}", "symmetry_lines_of_kind", shape=s)
+P("U8 PR B1 a", "perimeter_of_kind", shape="rhombus", side=13)
+P("U8 PR B1 b", "area_from_attributes", shape="rectangle", figure=poly([(-69.2, 12.5), (-69.2, 57.8), (44.2, 57.8), (44.2, 12.5)], labels={1: 19, 3: 19}), unit="ft")
+P("U8 PR B2", "perimeter_from_attributes", shape=drawing(polygons=[[(141.5, 105.7), (117.0, 87.9), (92.5, 105.7), (101.8, 134.5), (132.2, 134.5)],
+  [(132.1, 221.9), (101.9, 221.9), (101.9, 134.5), (132.1, 134.5)], [(224.5, 132.9), (215.2, 161.7), (132.1, 134.7), (141.4, 106.0)],
+  [(9.5, 132.9), (18.8, 161.7), (101.9, 134.7), (92.6, 106.0)], [(168.3, 17.5), (192.7, 35.3), (141.4, 106.0), (116.9, 88.2)],
+  [(65.6, 17.5), (41.1, 35.3), (92.5, 106.0), (116.9, 88.2)]], labels={1: {0: "1 1/2", 1: 5}}, congruent=[1, 2, 3, 4, 5]), unit="ft")
 C("U8 PR B2 lines", "an undescribed picture")
 C("U8 PR B3-B5", "pictures the source does not show in words, and designs of the learner's own")
 
@@ -1599,8 +1655,8 @@ P("U9 L1 A1 c", "frac_expr_greater", a="5 × 2/6", b="3 × 2/3")
 P("U9 L1 A2", "subset_sum", sizes=["2/6", "2/6", "2/6", "11/10", "1 2/5", "9/10", "2/6", "6/12", "3/6", "2/6", "2/6", "12/12", "2/6", "3/5", "2/6"], k=None, t="2")
 FR = ["15/12", "7/12", "21/12", "18/12"]
 P("U9 L1 A3 a", "frac_sum", xs=FR)
-P("U9 L1 A3 b", "pair_meeting", xs=FR, condition="difference less than 1/3")
-P("U9 L1 A3 c", "pair_meeting", xs=FR, condition="sum greater than 3")
+P("U9 L1 A3 b", "pair_meeting", xs=FR, condition={"difference": ["<", "1/3"]})
+P("U9 L1 A3 c", "pair_meeting", xs=FR, condition={"sum": [">", 3]})
 P("U9 L1 A3 d", "signs_to_make", xs=["5/12", "8/12", "3/12", "2/12"], target="1")
 P("U9 L1 A3 e", "signs_to_make", xs=["15/10", "13/100", "53/100", "9/10"], target="1")
 P("U9 L2 WU 1", "sum", a=38, b=62)
