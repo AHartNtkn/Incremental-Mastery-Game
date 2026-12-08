@@ -252,7 +252,7 @@ whose total A8 ties to F_max. So "Everything pays" is served best by the floor i
   **F_max = (1 + w) / (1 + w − w·P).**
 
 **w.** Approximate number acuity in adults: earlier estimates for young adults "cluster below 0.2", a
-sample mean of 0.33 (SD 0.15) falling to about 0.20 with practice (Lindskog et al. 2012, PMC3329901), and
+sample mean of 0.33 (SD 0.15) falling to about 0.20 with practice (DeWind & Brannon 2012, Front. Hum. Neurosci., PMC3329901), and
 precision peaking only around age 30 in a sample of over 10,000 (Halberda et al. 2012, PMC3396479). The
 rule has to hold for most players, so w = 0.2, the value practised adults reach and below which only the
 sharper half falls, is the least that applies; a larger w only tightens what follows.
