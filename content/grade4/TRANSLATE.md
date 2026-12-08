@@ -1,5 +1,10 @@
 # Grade 4: translation into hands-on items (P step 4)
 
+**Withdrawn (2026-12-08).** This file's choice of templates (fields, number boards, chart cells, chips) prescribes how
+grade 4's numbers and choices are presented, and no rule may prescribe how any subject matter is presented. Fields and
+lists of results also fail the interfaces rules (note 163). It describes what `tools/translate.py` builds today, which
+stands until each skill's component is remade by its maker and judged by note 163's tests.
+
 2026-11-26. How the grade-4 families become hands-on items. The governing
 text is note 15 §7.18 and the
 [resolution of problem 38](../../docs/theory/archive/38-hands-on-task-answer.md).

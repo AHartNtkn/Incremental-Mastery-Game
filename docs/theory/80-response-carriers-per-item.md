@@ -1,6 +1,6 @@
 # 80. How many response carriers an item shows: one tray or a board per type
 
-**Status:** adopted rule (decision 2026-11-26 "A chart cell's tray offers its digits, and a faster drag of equal evidence dominates"), after review 1 (GG1–GG4) and review 2 (HH1–HH4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1) and review 3 (pass; II1–II2 applied). Adopted: the tray's 0–9 language (§3) and rule 6 (§3.1). The carry case is worked in note 81.
+**Status:** withdrawn (2026-12-08). Its rules prescribe how numbers are presented (boards, chart cells, digit trays), and no rule may prescribe how any subject matter is presented (the project lead, 2026-12-08); a component is designed by its maker and judged by the general tests of note 163. The grade 4 code built from it (`content/grade4/procedure/tools/translate.py`) stands until each component is remade. Its earlier status: adopted rule (decision 2026-11-26 "A chart cell's tray offers its digits, and a faster drag of equal evidence dominates"), after review 1 (GG1–GG4) and review 2 (HH1–HH4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1) and review 3 (pass; II1–II2 applied). Adopted: the tray's 0–9 language (§3) and rule 6 (§3.1). The carry case is worked in note 81.
 
 2026-11-26. Claude's research. Procedure only. Opened from note 79 §6
 (review 10 FF2).
