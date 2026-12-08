@@ -248,3 +248,49 @@ U(S, 2024, {1: "decimal equal to a hundredths fraction", 2: "equation for a comp
             30: "factors of a number", 31: "true comparison of unlike fractions", 32: "multi-step multiply and divide", 33: "five-digit plus six-digit",
             34: "add and subtract mixed numbers", 35: "feature of a shape pattern", 36: "four-digit divided by one-digit", 37: "convert larger to smaller unit; add and multiply",
             38: "relationships between digit values", 39: "expression equal to a whole number times a fraction", 40: "multi-step addition and estimation"})
+
+# ============================================================= MCAS 2025
+P(S, "2025 1", "frac_among_range", xs=["4/2", "10/4", "3/5", "21/6"], above="5/2")
+P(S, "2025 2", "primes_among", xs=[4, 7, 18, 25, 43])
+P(S, "2025 3a", "frac_sum", xs=["5/8", "1/8"])
+P(S, "2025 3b", "take_away_many", x="1", ys=["5/8", "1/8"])
+P(S, "2025 3c", "expr_compare", left="3/4 + 1/6", right="4/10")
+P(S, "2025 3d", "frac_difference", x="6 1/8", y="2 3/8")
+P(S, "2025 4", "rect_perimeter", l=15, w=12)
+P(S, "2025 5", "shapes_of_kind", shapes={"A": "quadrilateral with two vertical sides", "B": "quadrilateral, no parallel sides", "C": "quadrilateral, no parallel sides",
+                                          "D": "quadrilateral with two vertical sides", "E": "trapezoid"}, of="at least one pair of parallel sides")
+P(S, "2025 6", "round", n=231198, u=1000)
+P(S, "2025 7a", "forms_match_among", pairs=[("(6 × 10,000) + (3 × 100) + (8 × 10) + (1 × 1)", "sixty thousand, three hundred eighty-one"),
+                                            ("(6 × 10,000) + (3 × 100) + (8 × 10) + (1 × 1)", "sixty-three thousand, eight hundred one"),
+                                            ("60,000 + 3,000 + 800 + 1", "six thousand, three hundred eighty-one"),
+                                            ("60,000 + 3,000 + 800 + 1", "sixty-three thousand, eight hundred one"),
+                                            ("(6 × 1,000) + (3 × 100) + (8 × 10) + (1 × 1)", "six thousand, three hundred eighty-one"),
+                                            ("(6 × 1,000) + (3 × 100) + (8 × 10) + (1 × 1)", "sixty thousand, three hundred eighty-one")])
+for i, w in enumerate(["thirteen thousand, eight hundred thirty-one", "thirteen thousand, seven", "thirteen thousand, one hundred six"]):
+    P(S, f"2025 7b {i+1}", "words_compare", words=w, n=13084)
+P(S, "2025 8", "equations_for_relation_among", relation="36 is 4 times as many as y", eqs=["36 ÷ 4 = y", "4 × y = 36", "y ÷ 4 = 36", "36 × y = 4", "36 ÷ y = 4"])
+P(S, "2025 9", "turn_fraction_angle", f="1/4")
+P(S, "2025 10", "symmetry_lines_among", figures={"A": "pentagon, vertical line through its point", "B": "right triangle, horizontal line", "C": "trapezoid, horizontal line through the middle",
+                                                  "D": "kite pointing sideways, vertical line through its short diagonal", "E": "hexagon, horizontal line through two vertices"})
+P(S, "2025 11", "groups_total", k=5, x="3/4")
+P(S, "2025 12", "difference", a=70368, b=2419)
+P(S, "2025 13", "model_decimal_less", model={"grid": 100, "shaded": 9})
+P(S, "2025 14a", "scale_read", labels={5: 5, 10: 10, 15: 15, 20: 20}, marks_every=1, unit="L", level=13)
+P(S, "2025 14b", "convert", q=2, unit="L", to="mL")
+P(S, "2025 14c", "convert_compound", q="3 h 45 min", to="min")
+P(S, "2025 14d", "measure_between", a="8 kg", b="7,900 g", unit="g")
+P(S, "2025 15 PLM", "protractor_read", rays=[(180, 0), (110, 70)])
+P(S, "2025 15 KLP", "protractor_read", rays=[(180, 0), (35, 145)])
+P(S, "2025 16", "common_factor_among", ns=[64], candidates=[6, 8, 16, 24, 64, 128])
+P(S, "2025 17", "dec_equal_among", x="0.49", xs=["49/1", "4/9", "49/10", "49/100"])
+P(S, "2025 18", "quotient", a=4527, b=3)
+P(S, "2025 19", "pattern_next_from_terms", terms=[234, 225, 216, 207])
+for i, (a, b, c) in enumerate([(257, 5, 1235), (384, 9, 3456), (601, 7, 4207)]):
+    P(S, f"2025 20 {i+1}", "expr_compare", left=f"{a} × {b}", right=str(c))
+U(S, 2025, {21: "fractions with denominators 10 and 100", 22: "missing addend: three-digit addend, four-digit sum", 23: "equation for an unknown angle",
+            24: "next shape in a pattern", 25: "two-digit by two-digit product", 26: "compare tenths and hundredths decimals",
+            27: "division equations by place value", 28: "expression equal to a sum of tenths and hundredths", 29: "multi-step: add, multiply, divide; write an equation",
+            30: "model of a whole number times a unit fraction", 31: "add fractions from a dot plot", 32: "statements for a multiplication equation",
+            33: "classify figures by sides and angles; justify a name", 34: "equation for a comparison word problem", 35: "six-digit numbers rounding to a hundred thousand",
+            36: "mixed numbers between two mixed numbers", 37: "weight word problem", 38: "model of an equal fraction; equal fractions greater than 1",
+            39: "equation for adding like fractions past one", 40: "part of a circle an angle turns through"})
