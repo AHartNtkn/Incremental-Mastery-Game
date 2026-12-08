@@ -1018,3 +1018,109 @@ def _as_product_ck(s):
     m = _r.fullmatch(r"\s*([\d,]+)\s*([×÷])\s*([\d,]+)\s*=\s*([\d,]+)\s*", s)
     a, op, b, c = int(m[1].replace(",", "")), m[2], int(m[3].replace(",", "")), int(m[4].replace(",", ""))
     return (c, a, b) if op == "×" else (a, b, c)
+
+
+# ---------------------------------------------------------------- the long tail
+def _gval(n, g):
+    s = str(n)[::-1]
+    return g * 10 ** s.index(str(g))
+
+
+def _eq_true(e, name, v):
+    def ev(x):
+        if x == name:
+            return v
+        if isinstance(x, list) and x and x[0] in ("+", "−", "×", "÷"):
+            a, b = ev(x[1]), ev(x[2])
+            return {"+": a + b, "−": a - b, "×": a * b, "÷": a / b if b else None}[x[0]]
+        return _amt(x)
+    return ev(e[0]) == ev(e[1])
+
+
+def _subset_ok(g, r):
+    from collections import Counter
+    got = r if isinstance(r, list) and r and isinstance(r[0], list) else [r]
+    try:
+        if Counter(map(str, got)) - Counter(map(str, g["sizes"])):
+            return False
+        return (g["k"] is None or len(got) == g["k"]) and sum(_amt(x) for x in got) == _amt(g["t"])
+    except (TypeError, ValueError):
+        return False
+
+
+def _pairs_ok(g, r):
+    from collections import Counter
+    ns = g["ns"]
+    want = Counter(tuple(sorted((ns[i], ns[j]))) for i in range(len(ns)) for j in range(i + 1, len(ns)) if abs(ns[i] - ns[j]) < g["d"])
+    if r == "none":
+        return not want
+    if not isinstance(r, list) or len(r) % 2:
+        return False
+    return Counter(tuple(sorted((r[i], r[i + 1]))) for i in range(0, len(r), 2)) == want
+
+
+def _combos(g):
+    x = _amt(g["x"])
+    us = [_amt(u) for u in g["units"]]
+
+    def ways(rest, k):
+        if k == len(us) - 1:
+            return 1 if (rest / us[k]).denominator == 1 else 0
+        return sum(ways(rest - c * us[k], k + 1) for c in range(int(rest / us[k]) + 1))
+    return ways(x, 0)
+
+
+def _nfac(n):
+    return sum(1 for k in range(1, n + 1) if n % k == 0)
+
+
+def _model_ok(g, m, f):
+    return [m["shaded"], m["parts"]] == list(f)
+
+
+def _same_size(a, b):
+    return a["shape"] == b["shape"] and len(a["size"]) == len(b["size"]) and all(abs(x - y) <= 0.03 * max(x, y) for x, y in zip(a["size"], b["size"]))
+
+
+def _rrp(g, r):
+    a_hi, b_lo = g["a"] + g["u"] // 2 - 1, g["b"] - g["u"] // 2
+    if b_lo - a_hi > g["d"]:
+        return r == "none"
+    return isinstance(r, list) and len(r) == 2 and (r[0] + g["u"] // 2) // g["u"] * g["u"] == g["a"] and (r[1] + g["u"] // 2) // g["u"] * g["u"] == g["b"] and abs(r[1] - r[0]) <= g["d"]
+
+
+CHECKERS.update({
+    "missing_subtrahend": lambda g, p, r: g["a"] - r == g["d"],
+    "pattern_has_parity": lambda g, p, r: r == any((g["start"] + i * g["step"]) % 2 == (0 if g["parity"] == "even" else 1) for i in range(4)),
+    "digit_ratio_pair": lambda g, p, r: isinstance(r, list) and len(r) == 2 and all(x in g["ns"] for x in r) and
+                                        (_gval(r[0], g["g"]) == g["r"] * _gval(r[1], g["g"]) or _gval(r[1], g["g"]) == g["r"] * _gval(r[0], g["g"])),
+    "digit_ratio_among": lambda g, p, r: _kept(r, [x for x in g["xs"] if _gval(x, g["g"]) == g["r"] * _gval(g["m"], g["g"])]),
+    "estimate_product_vs": lambda g, p, r: r == _rel(g["a"] * g["b"], g["m"]),
+    "subset_sum": lambda g, p, r: _subset_ok(g, r),
+    "equations_for_relation_among": lambda g, p, r: _kept(r, [e for e in g["eqs"] if _eq_true(e, g["relation"]["b"], _amt(g["relation"]["a"]) / g["relation"]["k"])]),
+    "per_each_total": lambda g, p, r: _num_val(r) == g["n"] * sum(_amt(x) for x in g["each"]),
+    "digit_sum_multiple_of_9": lambda g, p, r: r == (g["n"] % 9 == 0),
+    "compare_with_conversion": lambda g, p, r: r == _rel(g["b_per_a"] * _amt(g["x"]), _amt(g["y"])),
+    "pairs_within": lambda g, p, r: _pairs_ok(g, r),
+    "round_to_both": lambda g, p, r: isinstance(r, int) and all((r + u // 2) // u * u == v for v, u in g["targets"]),
+    "forms_match_among": lambda g, p, r: _kept(r, [pr for pr in g["pairs"] if _val(pr[0]) == _from_words(pr[1])]),
+    "collections_total": lambda g, p, r: _num_val(r) == sum(c * _amt(s) for c, s in g["xs"]),
+    "count_combinations": lambda g, p, r: r == _combos(g),
+    "equation_to_comparison": lambda g, p, r: (lambda c, a, b: r in ([c, a, b], [c, b, a]))(*_from_eq_ck(g["eq"])),
+    "factor_count": lambda g, p, r: r == _nfac(g["n"]),
+    "model_comparisons_correct": lambda g, p, r: _kept(r, [pr for pr in g["pairs"] if _model_ok(g, pr["left"], g["x"]) and _model_ok(g, pr["right"], g["y"])
+                                                           and _same_size(pr["left"], pr["right"]) and pr["sign"] == _rel(_amt(g["x"]), _amt(g["y"]))]),
+    "estimate_quotient": lambda g, p, r: isinstance(r, int) and abs(r - g["a"] / g["b"]) < 1,
+    "patterns_same_rule_among": lambda g, p, r: _kept(r, [q for q in g["patterns"] if all(q[i] % q[i + 1] == 0 and q[i] // q[i + 1] == g["terms"][0] // g["terms"][1] for i in range(2))]),
+    "numbers_with_factor_count": lambda g, p, r: _lst(r) == [n for n in range(1, g["n"] + 1) if _nfac(n) == g["c"]],
+    "pattern_term_parity": lambda g, p, r: r == ((g["terms"][0] + (g["n"] - 1) * (g["terms"][1] - g["terms"][0])) % 2 == 0),
+    "place_value_ratio": lambda g, p, r: r == 10 ** abs(["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands"].index(g["places"][0])
+                                                         - ["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands"].index(g["places"][1])),
+    "round_range_preimage": lambda g, p, r: _rrp(g, r),
+})
+
+
+def _from_eq_ck(s):
+    import re as _r
+    m = _r.fullmatch(r"\s*([\d,]+)\s*=\s*([\d,]+)\s*×\s*([\d,]+)\s*", s)
+    return [int(x.replace(",", "")) for x in m.groups()]

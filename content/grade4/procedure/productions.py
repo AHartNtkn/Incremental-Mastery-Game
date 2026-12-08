@@ -651,6 +651,21 @@ def _as_product(s):
     return [c, a, b] if op == "×" else [a, b, c]
 
 
+def _put_value(tree, name, value):
+    if tree == name:
+        return value
+    if isinstance(tree, list) and tree and tree[0] in ("+", "−", "×", "÷"):
+        return [tree[0], _put_value(tree[1], name, value), _put_value(tree[2], name, value)]
+    if isinstance(tree, list) and len(tree) == 2 and not (isinstance(tree[0], int) and isinstance(tree[1], int)):
+        return [_put_value(tree[0], name, value), _put_value(tree[1], name, value)]
+    return tree
+
+
+def _from_eq(s):
+    m = _re_ports.fullmatch(r"\s*([\d,]+)\s*=\s*([\d,]+)\s*×\s*([\d,]+)\s*", str(s))
+    return [int(x.replace(",", "")) for x in m.groups()] if m else None
+
+
 def _dec_pad(s, k):
     w, _, f = str(s).partition(".")
     return w + ("." + f.ljust(k, "0") if k else "")
@@ -1392,6 +1407,22 @@ PRODUCTIONS = {
     "data.unit": dict(role="recognize", arity=1, run=lambda v: _finest(v[0]), in_bounds=lambda v: isinstance(v[0], list) and v[0]),
     # an equation's product and its two factors (input: a multiplication or division equation): [product, factor, factor]
     "eq.as_product": dict(role="recognize", arity=1, run=lambda v: _as_product(v[0]), in_bounds=lambda v: isinstance(v[0], str) and _as_product(v[0]) is not None),
+    # whether two drawn wholes are the same size: the same shape, and sizes that look equal (inputs: the two models)
+    "geo.same_whole": dict(role="recognize", arity=2, run=lambda v: v[0].get("shape") == v[1].get("shape") and len(v[0]["size"]) == len(v[1]["size"])
+                           and all(abs(a - b) <= 0.03 * max(a, b) for a, b in zip(v[0]["size"], v[1]["size"])),
+                           in_bounds=lambda v: all(isinstance(x, dict) and "size" in x for x in v)),
+    # whether some term of a pattern made by adding the same amount each time has a parity (inputs: whether the first
+    # term is even, whether the amount added is even, "even" or "odd"): an odd amount makes the terms take turns
+    "pat.has_parity": dict(role="infer", arity=3, run=lambda v: (not v[1]) or (v[0] == (v[2] == "even")),
+                           in_bounds=lambda v: isinstance(v[0], bool) and isinstance(v[1], bool) and v[2] in ("even", "odd")),
+    # a letter in an equation replaced by its value (inputs: the equation as [left, right] trees, the letter, the value)
+    "eq.put_value": dict(role="execute", arity=3, run=lambda v: _put_value(v[0], v[1], v[2]),
+                         in_bounds=lambda v: isinstance(v[0], list) and isinstance(v[1], str) and _int(v[2])),
+    # a multiplication equation c = k × b read as a comparison: c is k times as many as b (input: the equation): [c, k, b]
+    "mcmp.from_equation": dict(role="recognize", arity=1, run=lambda v: _from_eq(v[0]), in_bounds=lambda v: isinstance(v[0], str) and _from_eq(v[0]) is not None),
+    # some of the things listed, chosen to try (inputs: the things): any of them may be chosen; a check that follows keeps them or not
+    "sel.choose": dict(role="recognize", arity=None, check=lambda v, r: isinstance(r, list) and len(r) >= 1 and all(r.count(x) <= v.count(x) for x in r),
+                       in_bounds=lambda v: len(v) >= 2),
     # how many things are listed on the page (inputs: the things)
     "cnt.listed": dict(role="execute", arity=None, run=lambda v: len(v), in_bounds=lambda v: 1 <= len(v) <= 30),
     # the item at a place in a repeating unit (inputs: the unit, the place counted from 1)
