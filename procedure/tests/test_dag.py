@@ -94,12 +94,25 @@ class Uses(unittest.TestCase):
         self.assertEqual(n["total(a, b, c)"]["own_rules"], ["z"])
         self.assertEqual(n["twice(a)"]["own_rules"], ["x", "y"])
 
-    def test_different_sets_of_skills_make_different_skills(self):
+    def test_what_a_problem_gives_makes_cases_not_skills(self):
+        # P "Find skills by solving problems": problems that differ only in what they give and are solved by the same
+        # method are one skill, even where what they give calls for a step other problems don't need
         n = nodes([SUM, TWICE, TOTAL],
                   item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
                   item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
                   item("q", "total", trace(("add", []), ("z", []))), item("q2", "total", trace(("add", []), ("z", []))),
-                  item("r", "total", trace(("dbl", []), ("z", []))), item("r2", "total", trace(("dbl", []), ("z", []))))
+                  item("r", "total", trace(("add", []), ("dbl", []), ("z", []))), item("r2", "total", trace(("add", []), ("dbl", []), ("z", []))))
+        self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)"])
+        self.assertEqual(n["total(a, b, c)"]["problems"], 4)
+        # an edge only where doing the skill always involves the other: every case adds, only some double
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["sum(a, b)"])
+
+    def test_two_methods_of_one_problem_are_two_skills(self):
+        n = nodes([SUM, TWICE, TOTAL],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
+                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
+                  item("q2", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))))
         self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)#1", "total(a, b, c)#2"])
         self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)#1", "total(a, b, c)#2")), [("sum(a, b)",), ("twice(a)",)])
 

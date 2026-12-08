@@ -21,14 +21,19 @@ What P says, and how this file applies it:
   solution written beneath the step, P step 2), or one step of one rule. Every other step belongs to the skill
   whose solution directly contains it: a choice (no later step works on its result) and a step whose result no
   outside problem asks for alike. A base rule is no skill.
-- When problems share one skill. A skill is a form together with the set of skills its solution's steps use;
-  problems of one form solved with different sets of skills are different skills. A form whose solution has no
-  step of its own (every step uses another skill or is base) needs nothing beyond those skills, so it is
-  practice of them, not a skill (P "When a combination is its own skill").
-- Choosing between ways (P "The graph"). Where one problem's solutions use different sets of skills, choosing
+- When problems share one skill. A skill is a form together with a method. A problem's first solution is the
+  first method; each other solution of it is another method, unless it differs from the first only inside a
+  step that uses another skill (then it is that skill's other method). Problems of one form solved by the same
+  method are one skill, whatever steps what they give calls for: those are cases of the skill. A form and
+  method whose solutions have no step of their own (every step uses another skill or is base) need nothing
+  beyond those skills, so they are practice of them, not a skill (P "When a combination is its own skill").
+  Not yet applied: a case the sources teach separately, with exercises just for it, is a skill of its own;
+  that needs the material's verdict on each case, which the skill side cannot see.
+- Choosing between methods (P "The graph"). Where one problem is solved by more than one method, choosing
   between them is a skill of its own only where another problem of the same form is solved with just one.
-- Edges (step 4). A comes before B when the solutions of B's problems use A, starting from what they give;
-  what made B's inputs inside a larger problem doesn't count. Edges implied by others are not drawn.
+- Edges (step 4). A comes before B when doing B always involves doing A: every case's solutions use A,
+  starting from what they give; what made B's inputs inside a larger problem doesn't count. Edges implied by
+  others are not drawn.
 
 Every refusal is collected and reported together; nothing is written on a refusal.
 """
@@ -155,6 +160,9 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
     reg[k]["own"] += len(own)
     reg[k]["rules"].update(s["rule"] for s in own)
     reg[k]["where"].add(where)
+    if c is None:
+        # what a solution does at its own level: its own steps' rules and the forms its other steps use as a whole
+        skill_of.last_own = (frozenset(s["rule"] for s in own), frozenset(u[1] if u[0] == "choose" else u[0] for u in used))
     return k
 
 
@@ -240,13 +248,74 @@ def build(fams, items, P, subject="?"):
     else:
         raise DagError(["the ways of solving some forms do not settle: a call's skill depends on its caller's"])
 
-    # a form whose solution has no step of its own is practice of the skills it uses
-    practice = {k for k, r in reg.items() if r["own"] == 0}
-    _resolve = resolver(practice)
+    # methods (P "Find skills by solving problems"): problems that differ only in what they give and are solved by
+    # the same method are one skill, whatever steps what they give calls for. A problem's solutions are the first
+    # method and one for each other method its choices allow. Another solution of the same problem that has the
+    # same own steps and uses the same forms as a whole, differing only inside a step that uses another skill, is
+    # that skill's other method, not this one's.
+    lab = collections.defaultdict(collections.Counter)
+    for i, q in sorted(items.items()):
+        if not outside(q):
+            continue
+        form = form_of(fams[q["family"]])
+        scratch = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
+        first = None
+        for n, tr in enumerate(q["traces"]):
+            k = skill_of(form, tr["steps"], Tree(tr), None, by_call, by_rule, base, scratch, i, size, quirk, canon)
+            own = skill_of.last_own
+            if first is None:
+                first, m = (k, own), "first"
+            elif k == first[0] or own == first[1]:
+                m = "first"
+            else:
+                m = tr.get("method", f"way {n + 1}")
+                m = m.split(" by ", 1)[1] if " by " in m else m
+            lab[k][m] += 1
 
-    def resolve(k, seen=()):
-        return {k} if k[0] == "choose" else _resolve(k, seen)
-    skills = sorted((k for k in reg if k not in practice), key=lambda k: (k[0], sorted(map(str, k[1]))))
+    def method(k):
+        return sorted(lab[k].items(), key=lambda x: (-x[1], x[0] != "first", x[0]))[0][0] if lab[k] else "first"
+    merge = {k: (k[0], method(k)) for k in reg}
+    sreg = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
+    members = collections.defaultdict(list)
+    for k, r in reg.items():
+        M = merge[k]
+        members[M].append(k)
+        sreg[M]["own"] += r["own"]
+        sreg[M]["rules"] |= r["rules"]
+        sreg[M]["where"] |= r["where"]
+    # choosing between methods (P "The graph"): a problem solved by more than one method, and another problem of
+    # the same form solved by just one of them
+    choice2 = {}
+    for form, per in ways.items():
+        sets = [{merge[k] for k in ks} for ks in per.values()]
+        multi = [x for x in sets if len(x) > 1]
+        if multi:
+            opts = set().union(*multi)
+            if any(len(x) == 1 and x <= opts for x in sets):
+                choice2[form] = opts
+    most = {}
+    for M in sorted(sreg, key=lambda M: (-len(sreg[M]["where"]), M[1] != "first", M[1])):
+        most.setdefault(M[0], M)
+
+    def mapu(u):
+        F = u[1] if u[0] == "choose" else u[0]
+        if F in choice2:
+            return ("choose", F)
+        return most[F] if u[0] == "choose" else merge[u]
+    # an edge only where doing the skill always involves the other (P "Edges come from the same solutions"): what
+    # every case's solutions use
+    used = {M: set.intersection(*[{mapu(u) for u in k[1]} for k in ks]) - {M} for M, ks in members.items()}
+    # a form whose solution has no step of its own is practice of the skills it uses
+    practice = {M for M, r in sreg.items() if r["own"] == 0}
+
+    def resolve(M, seen=()):
+        if M[0] == "choose" or M not in practice:
+            return {M}
+        if M in seen:
+            return set()
+        return set().union(*[resolve(u, seen + (M,)) for u in used[M]]) if used[M] else set()
+    reg = sreg
+    skills = sorted((M for M in sreg if M not in practice), key=lambda M: (M[0], M[1] != "first", M[1]))
 
     # names: what a skill takes in and produces (P "The graph"), never a family's id or wording, which describe
     # collected problems and stay on the skill side (procedure/tasks.md, "What crosses between them")
@@ -270,14 +339,14 @@ def build(fams, items, P, subject="?"):
 
     # choosing between ways
     choices = {}
-    for form, options in choice_forms(ways, resolve).items():
+    for form, options in choice2.items():
         cid = f"choose:{stem(form)}"
         ids[("choose", form)] = cid
-        choices[cid] = {ids[o] for opt in options for o in opt if o in ids}
+        choices[cid] = {ids[x] for o in options for x in resolve(o) if x in ids}
     pred = {cid: set(v) for cid, v in choices.items()}
     for k in skills:
         p = set()
-        for u in k[1]:
+        for u in used[k]:
             p |= resolve(u)
         p.discard(k)
         pred[ids[k]] = {ids[u] for u in p}
@@ -298,10 +367,7 @@ def build(fams, items, P, subject="?"):
         sibs = by_form[k[0]]
         if len(sibs) == 1:
             return ids[k]
-        mine = {ids[u] for x in k[1] for u in resolve(x)}
-        common = set.intersection(*[{ids[u] for x in s[1] for u in resolve(x)} for s in sibs])
-        extra = sorted(mine - common)
-        return f"{ids[k]}: " + (f"using {', '.join(extra)}" if extra else "with no further skill")
+        return f"{ids[k]}: " + ("the first method" if k[1] == "first" else f"by {k[1]}")
     key_of = {v: k for k, v in ids.items()}
     nodes, forms_out = [], {}
     for v in topo:
@@ -318,7 +384,7 @@ def build(fams, items, P, subject="?"):
     notes = [f"{len(nodes)} skills from {n_out} collected problems of {len({form_of(fams[q['family']]) for q in items.values() if outside(q)})} forms; "
              f"{sum(len(pred[v]) for v in topo)} edges where a skill's solutions use another, "
              f"{sum(len(r) for r in reduced.values())} after transitive reduction (P steps 3-4)",
-             f"{len(practice)} form-and-skills combinations are practice of the skills they use, not skills",
+             f"{len(practice)} form-and-method pairs are practice of the skills they use, not skills",
              f"steps left out as one problem's quirk: {sorted(quirk)}",
              f"calls that are a form's whole solution: {sorted(by_call)}",
              f"rules that are a form's whole solution: {sorted(by_rule)}"]
