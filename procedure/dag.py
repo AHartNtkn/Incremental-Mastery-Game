@@ -108,7 +108,8 @@ def mapping(fams, items, P):
                 continue
             tops = {(s.get("in") or [None])[0] for s in own}
             if len(tops) == 1 and None not in tops and len(own) > 1:
-                c = next(c for c in tr.get("calls") or [] if c["id"] == tops.pop())
+                top = tops.pop()
+                c = next(c for c in tr.get("calls") or [] if c["id"] == top)
                 by_call[c["name"]].add(form)
             if len(own) == 1:
                 by_rule[own[0]["rule"]].add(form)
