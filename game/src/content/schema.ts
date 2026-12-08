@@ -9,7 +9,6 @@ import { least, opening } from "../../../interfaces/src/engine/skillfree";
 import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
 import type { CoinSchedule } from "../core/coin-schedule";
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
-import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
 
 export type UnitDecl = { title: string; role?: string };
 
@@ -129,9 +128,6 @@ export type Node = {
    *  every problem serves some other step, design.md A5): the sets of skills one of which must also be learned
    *  before the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
   opens?: string[][];
-  /** Standard minutes: τ = U from procedure/durations.py (theory/44); the simulator's formula only when the DAG gives none. */
-  lessonMin: number;
-  reviewMin: number;
 };
 
 export function normalize(pkg: ContentPackage): Node[] {
@@ -148,7 +144,6 @@ export function normalize(pkg: ContentPackage): Node[] {
     const lesson = n.lesson ?? itemsOf(n.id, "lesson");
     const review = n.review ?? itemsOf(n.id, "review");
     const comps = n.components?.length ? n.components : [unit];
-    const m = n.minutes ?? n.est_minutes ?? {};
     // the lesson poses its lesson item and its scored item, so it opens once a problem of each is posable
     const lessonItems = lesson.length ? lesson : gate;
     const ways = [...new Set([lessonItems[0], gate[0]].filter(Boolean))].map((id) => opening(pkg.items[id]?.draw)).filter((x): x is string[][] => !!x);
@@ -156,9 +151,6 @@ export function normalize(pkg: ContentPackage): Node[] {
     return {
       id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
       lessonItems, gateItems: gate, reviewItems: review.length ? review : gate, ...(opens ? { opens } : {}),
-      // Defaults are the simulator's standard durations (archive/sim/mastery_sim.py).
-      lessonMin: m.lesson ?? STUB_LESSON_MIN + STUB_MIN_PER_UNIT * comps.length,
-      reviewMin: m.review ?? STUB_REVIEW_MIN + STUB_MIN_PER_UNIT * comps.length,
     };
   });
   const ids = new Set(nodes.map((n) => n.id));

@@ -62,15 +62,15 @@ class Refusals(unittest.TestCase):
         with self.assertRaises(C.Refuse):
             self.load({"sourced": [{"name": "X", "value": 1, "source": "no/such/file", "why": "w"}]})
 
-    def test_provisional_needs_a_readme_choice(self):
+    def test_provisional_needs_an_open_note(self):
         with self.assertRaises(C.Refuse):
             self.load({"provisional": [{"name": "X", "value": 1, "source": "game/README.md", "why": "w"}]})
         with self.assertRaises(C.Refuse):
-            self.load({"provisional": [{"name": "X", "value": 1, "readme_choice": 999, "source": "game/README.md", "why": "w"}]})
+            self.load({"provisional": [{"name": "X", "value": 1, "open": "docs/theory/999-none.md", "source": "game/README.md", "why": "w"}]})
 
-    def test_sourced_cannot_claim_a_readme_choice(self):
+    def test_sourced_names_no_open_note(self):
         with self.assertRaises(C.Refuse):
-            self.load({"sourced": [{"name": "X", "value": 1, "readme_choice": 5, "source": "game/README.md", "why": "w"}]})
+            self.load({"sourced": [{"name": "X", "value": 1, "open": "docs/theory/161-coin-prices-without-a-reference-player.md", "source": "game/README.md", "why": "w"}]})
 
     def test_duplicate(self):
         e = {"name": "X", "value": 1, "source": "game/README.md", "why": "w"}

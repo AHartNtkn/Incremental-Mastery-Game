@@ -113,3 +113,15 @@ forecast of the mastery day weekly, at the minutes a day observed so far, does w
 built only from recall relative to 0.9 widens the gap again (ε ≈ 1.4), because the memory-state factor had
 been offsetting the burst. An oracle rate K/T_B is exact. Since leave-one-out needs roughly ε < 1/P, no
 estimator here is good enough, and the question of the least ε, with the prices on top of it, is ask 126.
+
+## 6. Stopgap values this note settles
+
+The game's code holds two coin values that nothing derives yet (`game/constants.inputs.json`, provisional):
+
+- `COIN_BASE_PRODUCTION` = 240, the coin unit u in x_i = u·k^(ℓ_i − 1)·m_i. Every price scales with it, so it
+  sets only the display scale; the schedule this note derives fixes it with the prices.
+- `CELLS` = 24, the midpoint-rule cells of a built skill's daily node recall (`value.ts` `nodeDayFlat`), which
+  is the knowledge that gates upgrades (note 76 §3). Whether knowledge is measured this way is part of the
+  "some coin upgrades can't be bought until the player has learned or reviewed more" constraint (§1, Income);
+  once that is settled the integral is either computed exactly or its cell count follows from a stated error
+  bound.

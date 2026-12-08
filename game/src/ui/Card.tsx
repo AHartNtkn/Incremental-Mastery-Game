@@ -15,7 +15,7 @@
 // Guide pacing: the guide's direction shows at once (delay 0), both in the
 // walkthrough and in "Show me how". Note 25 C6b sets the delay by the
 // information the commit-before-reveal race buys, less the waiting it costs;
-// nothing in the game reads guide timing yet (game/README.md choice 11), so
+// nothing in the game reads guide timing yet, so
 // the race buys nothing and the delay is zero. Any later positive delay shows
 // its countdown (ItemRunner).
 

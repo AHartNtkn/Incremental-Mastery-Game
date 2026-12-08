@@ -1,4 +1,4 @@
-// What coins buy, on the screen (note 85; game/README.md choice 14). Each building has its own
+// What coins buy, on the screen (note 85; open in docs/theory/161). Each building has its own
 // line of levels: every level is the building's next flourish and multiplies what it produces.
 // A level's button shows its price, what it adds to production an hour, and, if it can't be
 // bought yet, when it can: the coins it waits for at today's income, or the knowledge it still

@@ -1,4 +1,4 @@
-// Coins (note 85; README choice 14). Each test is an independent oracle, not a copy of coins.ts:
+// Coins (note 85; open in docs/theory/161). Each test is an independent oracle, not a copy of coins.ts:
 // fine numerical integration of the model's recall for the closed-form production and for
 // collected node-days, and Rule S's and the line's closed forms.
 import { beforeAll, describe, expect, it } from "vitest";

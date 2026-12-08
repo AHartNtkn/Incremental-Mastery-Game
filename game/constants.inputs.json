@@ -1,9 +1,31 @@
 {
- "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation, listed with the game/README.md 'Choices made here' item it comes from; the generated file marks it, and everything computed from it, provisional. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.centerDays') is a field of an exported object.",
+ "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation yet, naming ('open') the open research note whose question settles it; the generated file marks it, and everything computed from it, provisional. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.centerDays') is a field of an exported object.",
  "sourced": [
   {
    "name": "W",
-   "value": [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542],
+   "value": [
+    0.212,
+    1.2931,
+    2.3065,
+    8.2956,
+    6.4133,
+    0.8334,
+    3.0194,
+    0.001,
+    1.8722,
+    0.1666,
+    0.796,
+    1.4835,
+    0.0614,
+    0.2629,
+    1.6483,
+    0.6014,
+    1.8729,
+    0.5425,
+    0.0912,
+    0.0658,
+    0.1542
+   ],
    "source": "2026-12-06: The memory model is FSRS-6",
    "why": "FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay."
   },
@@ -90,44 +112,16 @@
   {
    "name": "CELLS",
    "value": 24,
-   "readme_choice": 5,
-   "source": "game/README.md",
-   "why": "Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5)."
-  },
-  {
-   "name": "TUNING.standardDayMin",
-   "value": 15,
-   "readme_choice": 5,
-   "source": "docs/design.md",
-   "why": "The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes)."
-  },
-  {
-   "name": "STUB_LESSON_MIN",
-   "value": 8,
-   "readme_choice": 10,
-   "source": "game/README.md",
-   "why": "Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's)."
-  },
-  {
-   "name": "STUB_REVIEW_MIN",
-   "value": "3/2",
-   "readme_choice": 10,
-   "source": "game/README.md",
-   "why": "Stopgap review minutes when the DAG gives none: 1.5 + 0.5|K|."
-  },
-  {
-   "name": "STUB_MIN_PER_UNIT",
-   "value": "1/2",
-   "readme_choice": 10,
-   "source": "game/README.md",
-   "why": "Stopgap minutes per unit of K in both durations."
+   "source": "game/src/core/value.ts",
+   "why": "Midpoint-rule cells for a built skill's daily node recall, the knowledge that gates coin upgrades (value.ts nodeDayFlat; note 76 §3). How knowledge is measured is open with the coin schedule.",
+   "open": "docs/theory/161-coin-prices-without-a-reference-player.md"
   },
   {
    "name": "COIN_BASE_PRODUCTION",
    "value": 240,
-   "readme_choice": 14,
    "source": "docs/theory/85-coin-parameters-from-the-balance-objective.md",
-   "why": "u in note 85's x_i = u k^(l_i - 1) m_i, the coin unit: every Rule S price scales with it, so it sets only the display scale."
+   "why": "u in x_i = u k^(l_i - 1) m_i, the coin unit: every price scales with it, so it sets only the display scale. Open with the coin schedule.",
+   "open": "docs/theory/161-coin-prices-without-a-reference-player.md"
   }
  ]
 }

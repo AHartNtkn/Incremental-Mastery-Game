@@ -24,13 +24,6 @@ export class Model {
   /** The own units of every skill below each node (its prerequisites, transitively): all must be mastered
    *  before its lesson is offered (design.md "Philosophy: mastery learning", the frontier). */
   readonly BELOW: number[][];
-  readonly lessonMin: number[];
-  readonly reviewMin: number[];
-  /** The model at standard minutes, where this one prices a day's scored groups (game.ts withGroups). */
-  standard?: Model;
-  /** The model on the day containing t: each task's minutes with the scored groups its problems' recall
-   *  then needs (note 129 §3); absent when every task takes its standard minutes. */
-  dayModel?: (t: number) => Model;
   constructor(readonly nodes: Node[]) {
     this.N = nodes.length;
     const units: string[] = [];
@@ -53,8 +46,6 @@ export class Model {
     const below: (Set<number> | undefined)[] = [];
     const visit = (i: number): Set<number> => below[i] ??= new Set(this.PRE[i].flatMap((p) => [this.own[p], ...visit(p)]));
     this.BELOW = nodes.map((_, i) => [...visit(i)]);
-    this.lessonMin = nodes.map((n) => n.lessonMin);
-    this.reviewMin = nodes.map((n) => n.reviewMin);
   }
 }
 
@@ -162,29 +153,11 @@ export function dueUnits(st: SimState): Set<number> {
   return due;
 }
 
-/** The day's reviews: learned nodes that retrieve every due unit. A review of a node retrieves all its units, so
- *  nodes whose units are all due are taken first, the most due units per minute first (one review exercising
- *  several due skills, none early); each due unit left is retrieved by its own skill's review, which retrieves
- *  that skill's components with it. */
+/** The day's reviews: every learned skill whose own unit FSRS-6 has due (design.md "When reviews come up": every
+ *  review that's due is offered, with no scheduling rules of our own). */
 export function dueReviews(m: Model, st: SimState): Action[] {
-  const due = dueUnits(st), left = new Set(due);
-  const acts: Action[] = [];
-  const whole = [...Array(m.N).keys()].filter((i) => nodeLearned(m, st, i) && m.K[i].every((u) => due.has(u)));
-  for (;;) {
-    let best = -1, bv = 0;
-    for (const i of whole) {
-      const cov = m.K[i].filter((u) => left.has(u)).length / m.reviewMin[i];
-      if (cov > bv) { best = i; bv = cov; }
-    }
-    if (best < 0) break;
-    acts.push({ kind: "review", node: best });
-    for (const u of m.K[best]) left.delete(u);
-  }
-  for (let i = 0; i < m.N; i++) if (left.has(m.own[i]) && nodeLearned(m, st, i)) {
-    acts.push({ kind: "review", node: i });
-    for (const u of m.K[i]) left.delete(u);
-  }
-  return acts;
+  const due = dueUnits(st);
+  return [...Array(m.N).keys()].filter((i) => nodeLearned(m, st, i) && due.has(m.own[i])).map((node): Action => ({ kind: "review", node }));
 }
 
 /** The day's plan: every due review, and every lesson available (the frontier). */

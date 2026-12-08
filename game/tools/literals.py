@@ -73,7 +73,7 @@ def problems(seen, allow):
             cap = sum(e["count"] for e in ok)
             if n > cap:
                 out.append(f"{f}: literal {lit} occurs {n} time(s), {cap} allowed. Put the value in "
-                           f"game/constants.inputs.json (sourced, or provisional with its README choice) or "
+                           f"game/constants.inputs.json (sourced, or provisional with its open note) or "
                            f"derive it in game/tools/constants.py, and import it from constants.generated.ts")
     for e in allow:
         if e["file"] != "*" and seen.get(e["file"], {}).get(e["literal"], 0) < e["count"]:

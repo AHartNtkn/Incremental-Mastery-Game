@@ -23,7 +23,7 @@ export type DayPlan = {
   lessons: string[];
 };
 
-export type Event = { t: number; kind: "lesson" | "review" | "day"; node?: string; ok?: boolean; minutes?: number;
+export type Event = { t: number; kind: "lesson" | "review" | "day"; node?: string; ok?: boolean;
   /** How much the town's inspiration per day changed. */
   perDay?: number; note?: string;
   /** A failed lesson's call-tree evidence: the earlier units it observed failing. */
@@ -39,10 +39,8 @@ export type GameState = {
   day?: DayPlan;
   doneReviews: string[];
   lessonsDone: number;
-  /** Standard minutes studied per day key. */
-  minutes: Record<string, number>;
   events: Event[];
-  /** The second currency and the knowledge that gates it (coins.ts, README choice 14). */
+  /** The second currency and the knowledge that gates it (coins.ts; open in docs/theory/161). */
   coins: Coins;
   /** The lattice day the town was founded. The planner's rollout seed counts days from it, not calendar days,
    *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
@@ -96,7 +94,7 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, center: 0 }, tick: 0,
-    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0, problems: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), founded: 0, problems: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
@@ -105,8 +103,6 @@ export function newGame(content: string, nodes: Node[]): GameState {
   g.purse.store = economy().fund;
   return g;
 }
-
-export const meanLessonMin = (nodes: Node[]) => nodes.reduce((a, n) => a + n.lessonMin, 0) / Math.max(nodes.length, 1);
 
 /** Record that the problem `seed` of `item` was met, and how, at game time t in days (GameState.problems). */
 export const recordProblem = (g: GameState, item: string, seed: number, how: Exposure, t: number): GameState =>
@@ -132,9 +128,6 @@ export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   if (g.day?.key !== key) g = startDay(g, nodes, model, key);
   return g;
 }
-
-/** A review's standard duration: one scored item (a review is one FSRS rating). */
-export const reviewMinutes = (_g: GameState, n: Node) => n.reviewMin;
 
 /** The planner's state at lattice day t, in the town's own days: time counts from the day the town was
  *  founded, and each unit's last practice is shifted with it. Memory depends only on t − last, so this is the
@@ -194,12 +187,6 @@ export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || 
 /** A practice's result. A lesson adds the grade of each passing scored item, in order, and whether the skill
  *  was taught before them (the worked example walked or practice posed): note 146. */
 export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces; items?: Grade[]; taught?: boolean };
-
-/** Count `minutes` of study toward today. */
-function studied(g: GameState, minutes: number): GameState {
-  const key = dayKey(nowMs(g));
-  return { ...g, minutes: { ...g.minutes, [key]: (g.minutes[key] ?? 0) + minutes } };
-}
 
 /** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its first lesson
  *  (the project lead, 2026-12-02 02:42), so a player holds at most one: no other skill is bought until it is taken. */
@@ -278,10 +265,10 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
   if (out.pass) mem[n.unit] = { s: lessonStability(out), last: day.stamp, mastered: lessonMasters(out) };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   // A passed lesson builds the building, which adds to the town's income from now on; a failed one builds nothing.
-  const next: GameState = studied({ ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 }, n.lessonMin);
+  const next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
   const perDay = perDayOf(next, nodes) - perDayOf(g, nodes);
   const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
-  next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, minutes: n.lessonMin, perDay, ...(failedUnits.length ? { failed: failedUnits } : {}) }];
+  next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, perDay, ...(failedUnits.length ? { failed: failedUnits } : {}) }];
   return { g: next, perDay };
 }
 
@@ -293,12 +280,11 @@ export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[], n
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   const cp = coinPractice(g, nodes, day);
-  practise(mem, items, n.reviewMin / 1440, day, undefined, cp.before);
-  const minutes = reviewMinutes(g, n);
+  practise(mem, items, 0, day, undefined, cp.before);
   const pass = items.every((o) => o.pass);
-  const next = studied({ ...g, mem, coins: cp.coins, doneReviews: [...g.doneReviews, n.id] }, minutes);
+  const next = { ...g, mem, coins: cp.coins, doneReviews: [...g.doneReviews, n.id] };
   const perDay = perDayOf(next, nodes) - perDayOf(g, nodes);
-  next.events = [...next.events, { t, kind: "review", node: n.id, ok: pass, minutes, perDay, note: `${items.length} item(s)` }];
+  next.events = [...next.events, { t, kind: "review", node: n.id, ok: pass, perDay, note: `${items.length} item(s)` }];
   return { g: next, perDay };
 }
 

@@ -25,7 +25,7 @@ export type PlotView = {
   barLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
-  /** Its coin levels' flourishes, in order (note 85; README choice 14). */
+  /** Its coin levels' flourishes, in order (note 85; open in docs/theory/161). */
   flourishes?: Flourish[];
   /** Its next coin level is open and affordable now (principle 13: a returning player sees what coins buy). */
   buyable?: boolean;

@@ -1,5 +1,5 @@
 // Coins: the second currency (notes 76 and 85; decision 2026-11-26 "Coin levels per building,
-// priced on the reference path, and puzzle bonuses summed"; game/README.md choice 14).
+// priced on the reference path, and puzzle bonuses summed"; open in docs/theory/161).
 //
 // - Real time: coins come in continuously from production, with no collection step.
 // - Each building has its own line of levels ℓ = 1..ℓ_max. Level 1 opens its workshop; every level
