@@ -156,3 +156,31 @@ purchases during learning on it. With income per lesson, a player who keeps up e
 its n-th lesson at every pace, purchases included, since what it can buy depends only on coins: so the
 whole purchase sequence, as a function of lessons learned, is pace-free, and prices can be calculated
 on that sequence with no reference player and no simulation of days.
+
+## 7. Prices on lesson-tied income
+
+**Income in lesson time.** Take ask 126's payments with the town's production as each payment's size: the
+n-th lesson starts a payment of m·F·Σ_{i≤n} A_i·c coins (c a coin unit, A_i building i's upgrade factor, F
+the puzzle factor), paid evenly over the skill's first interval, one day (FSRS-6: S₀ is due the next day).
+For a player who keeps up its reviews m = 1, so its coins after its n-th lesson, and with "buy when
+affordable" its whole purchase sequence, are functions of n alone: the same at every pace. Time inside the
+course is lessons, so prices are calculated on a deterministic sequence of N ticks, with no simulated player.
+
+**After mastery.** The ticks go on at the player's own average rate N/T, observed at its mastery. A player
+missing one puzzle is then short a fixed number of ticks whatever its pace, so its wait is a fixed fraction
+of its own course length: the relative wall of note 148 §2, which "Play time doesn't matter" requires.
+
+**What the tick model fixes.** Given F_max, the bonuses B̄_p, the wall fraction ω and the price shape b(ℓ):
+- g from the course: the last price over the first is the income's growth over the N ticks, about
+  N·F_max² (buildings times upgrades times puzzles), spread over 12N + P purchases.
+- The total of all prices equals the full player's coins at tick N (A8, A9 "lands together").
+- The post-mastery deficit of a player missing puzzle p, in ticks, is at least ω·N (leave one out).
+- Monuments fall at evenly spaced ticks, the last at N. In real time this is even for a player whose
+  lessons are even; a fast player's early burst bunches its early monuments (ask 126 §7.4: no rule gives
+  every history even waits).
+
+**What is not yet fixed.**
+- F_max: no accepted text gives it, and with no puzzles (grade 4 has none posed now) "Upgrades weigh as much
+  as puzzles" makes F_max = 1, so upgrades would add nothing. Coins stay off until a course has puzzles.
+- ω, the wall: note 148, open.
+- b(ℓ): A8 says a building's 11th upgrade can cost more than a new building's first; how much more is free.
