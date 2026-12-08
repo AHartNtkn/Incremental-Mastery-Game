@@ -25,7 +25,7 @@ export const SCENERY = ["ground", "foundation", "site", "site-laid", "hall", "mo
 export type Town = {
   hall: Point;
   plots: Record<string, Building>;
-  /** ℓ_max: the number of upgrades every building has (note 88 §4b). */
+  /** The number of upgrades every building has (design.md A8). */
   levels: number;
   scenery: Partial<Record<(typeof SCENERY)[number], Sprite>>;
   /** Each monument's own art (monuments/<id>.png), or the scenery's monument. */
@@ -46,9 +46,9 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const missing = nodes.filter((n) => !authored[n.id]).map((n) => n.id);
   if (missing.length) throw new Error(`town layout.json has no plot for ${missing.length} skill(s): ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ", ..." : ""}; run python3 game/tools/place_plots.py <subject>`);
   const upgradesOf = (id: string) => own[id]?.upgrades ?? defaults.building.upgrades ?? [];
-  // Every building has the same number of levels: the coin schedule prices ℓ_max levels per building (note 88 §4b).
+  // Every building has the same number of upgrades (design.md A8 "Twelve upgrades per building").
   const counts = new Set(nodes.map((n) => upgradesOf(n.id).length));
-  if (counts.size > 1) throw new Error(`town buildings have different numbers of upgrades (${[...counts].join(", ")}); every building has ℓ_max (note 88 §4b)`);
+  if (counts.size > 1) throw new Error(`town buildings have different numbers of upgrades (${[...counts].join(", ")}); every building has the same number (design.md A8)`);
   const monuments = files.monuments ?? [];
   const seen = new Set<string>();
   for (const m of monuments) {

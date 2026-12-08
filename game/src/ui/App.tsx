@@ -5,14 +5,14 @@ import { normalize, resolveItem } from "../content/schema";
 import { Model } from "../core/planner";
 import { capOf, collect, daysUntil, daysUntilFull, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, nowDays, perDayOf, settle, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, learnedCount, nowDays, perDayOf, settle, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades, workshop } from "./CoinShop";
+import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades } from "./CoinShop";
 import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type CoinItem } from "../core/coins";
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
@@ -136,7 +136,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(GROWTH_MAX, Math.log2(1 + m.s / 4)) : 0,
       flourishes: flourishesOf(g.coins, n.id),
-      buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
+      buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id, learnedCount(g)),
     }];
   });
 
@@ -172,7 +172,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: (item.look === undefined ? workshop(item.node) : lookOf(item.node, item.look)).icon, k: Date.now() });
+    setGain({ text: lookOf(item.node, item.look ?? 0).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {
@@ -233,7 +233,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
           {g.sites[peek.id] === "built" && coinsShown() && (
-            <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} researchAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
+            <BuildingCoins g={g} n={byId.get(peek.id)!} onBuy={buyCoin} />
           )}
         </div>
       )}

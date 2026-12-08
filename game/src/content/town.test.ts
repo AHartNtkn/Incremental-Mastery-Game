@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { assemble } from "./package";
 import { STUB_MODULE } from "./stub";
 import { STUB } from "./stub-package";
+import { noSchedule } from "../core/coin-schedule";
 
 const nodes = normalize(STUB);
 const png = (name: string, width = 40, height = 32) => ({ src: `${name}.png`, width, height });
@@ -82,7 +83,7 @@ describe("the town is read from the town file (design.md, the player's screen: t
 
 describe("a subject's package is assembled from data alone", () => {
   it("takes a schedule only when it is this subject's", () => {
-    const other = { levels: [{ price: 0, gate: 0 }], bonuses: {}, monuments: {}, notes: [], missing: [], subject: "elsewhere" };
+    const other = { ...noSchedule(), subject: "elsewhere" };
     const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, file(), other);
     expect(pkg.schedule).toBeUndefined();
     expect(notes.join(" ")).toMatch(/No coin prices/);

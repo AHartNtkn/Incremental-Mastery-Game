@@ -39,7 +39,7 @@ export const LESSON_AGREEING_SCORED = 2;
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). Midpoint-rule cells for a built skill's daily node recall, the knowledge that gates coin upgrades (value.ts nodeDayFlat; note 76 §3). How knowledge is measured is open with the coin schedule. Source: game/src/core/value.ts. */
 export const CELLS = 24;
 
-/** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). u in x_i = u k^(l_i - 1) m_i, the coin unit: every price scales with it, so it sets only the display scale. Open with the coin schedule. Source: docs/theory/85-coin-parameters-from-the-balance-objective.md. */
+/** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). c, the coin unit: one building's share of a lesson's payment before upgrades and puzzles (161 section 7). Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule. Source: docs/theory/161-coin-prices-without-a-reference-player.md. */
 export const COIN_BASE_PRODUCTION = 240;
 
 /** derived: FSRS-6: 0.9^(1/DECAY) - 1, so R(S, S) = 0.9. From DECAY. */

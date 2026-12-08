@@ -9,12 +9,11 @@ import type { ContentPackage } from "../content/schema";
 import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
 import { puzzleItem, scoresOf } from "../../../interfaces/src/engine/puzzle";
 import { puzzleUnits } from "../content/monuments";
-import { DAY_MS, nowLattice, type GameState } from "../core/game";
-import { canBuyMonument, income, monumentPrice, puzzleGain, currentSchedule } from "../core/coins";
+import type { GameState } from "../core/game";
+import { canBuyMonument, monumentPrice, puzzleGain, currentSchedule } from "../core/coins";
 import type { Node } from "../content/schema";
 import { ItemRunner } from "./ItemRunner";
 import { coins } from "./CoinShop";
-import { countdown } from "./clock";
 import { scaled } from "../core/puzzles";
 
 /** The radial chart of a puzzle's scores (decision 2026-12-01 "Puzzle score shown as a radial chart"): one axis per
@@ -59,8 +58,7 @@ export function MonumentPanel(props: {
 }) {
   const { g, id, puzzle } = props;
   const bought = g.coins.monuments.includes(id);
-  const price = monumentPrice(id);
-  const y = income(g.coins, g.mem, props.nodes, nowLattice(g));
+  const price = monumentPrice(g.coins, id);
   const step = currentSchedule().bonuses[puzzle.id];
   const best = g.coins.fronts[puzzle.id] ?? [];
   let text: string;
@@ -74,7 +72,7 @@ export function MonumentPanel(props: {
     text = `Its puzzle is ready, but no price is computed for it yet${why ? `: ${why}` : "."}`;
   } else {
     const short = price - g.coins.m;
-    text = `${coins(price)} opens its puzzle${step !== undefined ? `, which can raise coin income by ${percent(step)} and more` : ""}.${short > 0 ? ` Enough coins in ${y > 0 ? countdown((short / y) * DAY_MS) : "–"}.` : ""}`;
+    text = `${coins(price)} opens its puzzle${step !== undefined ? `, which can raise coin income by ${percent(step)} and more` : ""}.${short > 0 ? ` ${coins(short)} to go.` : ""}`;
   }
   return (
     <div className="peek" role="status">
@@ -129,6 +127,6 @@ export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; de
 /** The bubble over a monument: its price until bought, then what its puzzle adds now. */
 export function monumentLabel(g: GameState, id: string, puzzle: string): string | undefined {
   if (g.coins.monuments.includes(id)) return `🧩 +${percent(puzzleGain(g.coins, puzzle))}`;
-  const p = monumentPrice(id);
+  const p = monumentPrice(g.coins, id);
   return p === undefined ? undefined : coins(p);
 }

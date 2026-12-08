@@ -69,9 +69,9 @@ export type Sprite = { src: string; width: number; height: number };
  *  building grows with its research (drawn at scale base + step × growth). */
 export type Layout = { hall?: Point; plots?: Record<string, Point>; growth?: { base: number; step: number } };
 
-/** buildings/<node>/building.json: the building's own upgrades, in level order (note 88 §4b: level 1 opens the
- *  workshop, the first entry, and every later level is one upgrade the player picks in any order; every building
- *  has the same number, ℓ_max), and where an upgrade with no image shows its icon, in the order bought. */
+/** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
+ *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the
+ *  order bought. */
 export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
@@ -92,9 +92,8 @@ export type ContentPackage = {
   dag: DagFile;
   catalog: Catalog<any>;
   items: Record<string, Item<any>>;
-  /** The coin schedule computed for this content at build time (the game pipeline's coin-schedule stage,
-   *  coinSchedule on the reference path and ℓ_max = flourishes.length). Absent until it is built; then only
-   *  workshop openings are offered. */
+  /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161 §7). Absent until
+   *  it is; then no coin side is shown. */
   schedule?: CoinSchedule;
   /** The subject's town (game/content/<subject>/town/), if any of it is authored. */
   town?: TownFiles;
