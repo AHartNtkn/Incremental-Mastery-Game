@@ -24,13 +24,13 @@ export function assemble(subject: string, dag: DagFile, mod: ItemModule, town?: 
     label: label ?? `${dag.subject ?? subject}, build ${String(dag.built ?? dag.build ?? "?").slice(0, 10)}`,
   };
   const notes: string[] = [];
-  if (!pkg.town) notes.push(`No town is authored for ${subject} (game/content/${subject}/town/): every building is on the stopgap spiral.`);
-  else {
-    const nodes = normalize(pkg), t = townOf(nodes, pkg.town), off = t.unplaced.length;
-    // A monument whose puzzle is missing, or whose moves name no unit of this subject, refuses here, before the town is drawn.
-    for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, pkg.catalog, nodes, dag.local);
-    if (off) notes.push(`${off} of ${nodes.length} buildings have no place in game/content/${subject}/town/layout.json yet and stand on the stopgap spiral.`);
-  }
+  // Every skill has a plot, or the town refuses (src/content/town.ts); a monument whose puzzle is missing, or whose
+  // moves name no unit of this subject, refuses here too, before the town is drawn.
+  const nodes = normalize(pkg), t = townOf(nodes, pkg.town ?? {});
+  for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, pkg.catalog, nodes, dag.local);
+  // The game reports how many buildings are still placeholders (game/TOWN.md "Placeholders").
+  const placeholders = nodes.filter((n) => !pkg.town?.art?.[`buildings/${n.id}/building`]).length;
+  if (placeholders) notes.push(`${placeholders} of ${nodes.length} buildings are still placeholders.`);
   if (!pkg.schedule) notes.push(`No coin prices are derived for ${subject} yet (docs/theory/161): coins are not offered.`);
   return { pkg, notes };
 }

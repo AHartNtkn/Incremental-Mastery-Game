@@ -4,11 +4,11 @@
 // where anything stands or how it looks is decided in the drawing code: game/src/ui/Town.tsx draws exactly the
 // sprites and places townOf returns.
 //
-// What the files do not author is placed by the stopgap of game/README.md choice 1, and only that: a node with
-// no plot goes on a spiral outside every authored plot (earlier skills nearer the centre); a node with no
-// building.svg gets one of the defaults' stopgap houses and a --hue paint, both by a hash of its id; an
-// upgrade with no art file shows its icon at the next spot; the hall stands at the origin. A subject whose town is not authored yet still plays, and the loader says how many
-// buildings are on the stopgap.
+// Every skill must have a plot in layout.json (game/tools/place_plots.py places new ones); a skill without one
+// stops the game from loading. Art the folder doesn't have is a placeholder: a node with no building.svg gets
+// one of the defaults' stopgap houses and a --hue paint, both by a hash of its id; an upgrade with no art file
+// shows its icon at the next spot; the hall stands at the origin. Files for anything the town doesn't draw
+// are ignored.
 
 import type { Flourish, Monument, Node, Point, Sprite, TownFiles } from "./schema";
 import { TOWN_DEFAULTS, type TownDefaults } from "./art";
@@ -32,36 +32,18 @@ export type Town = {
   growth: { base: number; step: number };
   /** The monuments monuments.json places (their puzzles' openings are derived in src/content/monuments.ts). */
   monuments: Monument[];
-  /** Node ids layout.json does not place (on the stopgap spiral). */
-  unplaced: string[];
 };
 
-// Stopgap layout (game/README.md choice 1): numbers of the placeholder art, not of the game's rules.
-const SPACING = 74;
-const spiral = (i: number): Point => {
-  const r = SPACING * Math.sqrt(i + 3.2), a = i * 2.39996;
-  return { x: r * Math.cos(a), y: r * Math.sin(a) * 0.72 };
-};
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
 
-/** Nodes by depth in the DAG (longest prerequisite chain), then in file order. */
-function byDepth(nodes: Node[]): Node[] {
-  const byId = new Map(nodes.map((n) => [n.id, n]));
-  const depth = new Map<string, number>();
-  const d = (id: string): number => {
-    if (!depth.has(id)) depth.set(id, byId.get(id)!.prereqs.length ? 1 + Math.max(...byId.get(id)!.prereqs.map(d)) : 0);
-    return depth.get(id)!;
-  };
-  return nodes.map((n, i) => ({ n, i })).sort((a, b) => d(a.n.id) - d(b.n.id) || a.i - b.i).map(({ n }) => n);
-}
-
-/** The town for these nodes: the subject's town folder, the defaults, and the stopgap for what they leave out. */
+/** The town for these nodes: the subject's town folder, and the defaults' placeholder art for what it hasn't drawn. */
 export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefaults = TOWN_DEFAULTS): Town {
   const layout = { ...defaults.layout, ...files.layout };
   const art = files.art ?? {};
   const own = files.buildings ?? {};
   const authored = layout.plots ?? {};
-  const ids = new Set(nodes.map((n) => n.id));
+  const missing = nodes.filter((n) => !authored[n.id]).map((n) => n.id);
+  if (missing.length) throw new Error(`town layout.json has no plot for ${missing.length} skill(s): ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ", ..." : ""}; run python3 game/tools/place_plots.py <subject>`);
   const upgradesOf = (id: string) => own[id]?.upgrades ?? defaults.building.upgrades ?? [];
   // Every building has the same number of levels: the coin schedule prices ℓ_max levels per building (note 88 §4b).
   const counts = new Set(nodes.map((n) => upgradesOf(n.id).length));
@@ -83,18 +65,7 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
   // Files for skills that aren't in the graph are ignored: only what the town draws is read (game/TOWN.md).
-  for (const n of nodes) if (authored[n.id]) plots[n.id] = dress(n, authored[n.id]);
-  // The stopgap spiral starts outside every authored place (plots and monuments), so it never lands
-  // on one (game review 21 F1).
-  const authoredPlaces = [...Object.values(plots), ...monuments];
-  const reach = Math.max(0, ...authoredPlaces.map((p) => Math.hypot(p.x - hall.x, (p.y - hall.y) / 0.72)));
-  let k = 1;
-  while (reach > 0 && SPACING * Math.sqrt(k + 3.2) < reach + SPACING) k++;
-  const unplaced = byDepth(nodes).filter((n) => !plots[n.id]);
-  for (const n of unplaced) {
-    const s = spiral(k++);
-    plots[n.id] = dress(n, { x: hall.x + s.x, y: hall.y + s.y });
-  }
+  for (const n of nodes) plots[n.id] = dress(n, authored[n.id]);
   const scenery = Object.fromEntries(SCENERY.map((p) => [p, art[`scenery/${p}`] ?? defaults.art[`scenery/${p}`]]));
   return {
     hall,
@@ -104,6 +75,5 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ?? scenery.monument])),
     growth: layout.growth ?? { base: 1, step: 0 },
     monuments,
-    unplaced: unplaced.map((n) => n.id),
   };
 }

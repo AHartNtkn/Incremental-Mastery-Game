@@ -5,7 +5,7 @@ longer has (game/content/<subject>/town/layout.json).
 
 The layout is a chosen input (design.md, the player's screen: the layout is ours), seeded once by
 seed_layout.py; this tool keeps it whole when the DAG grows or is recut, without moving any plot that
-stands. The game refuses a plot for a node the DAG lacks (game/TOWN.md), so those go. A new node takes
+stands. Plots for nodes the DAG lacks go; the game refuses a node with no plot. A new node takes
 the free cell of seed_layout's grid nearest the middle of the plots of its components (the skills its
 work calls, dag.json `components`), so a composite skill stands among the buildings of the skills it
 puts together, as seed_layout groups a district; a node none of whose components stands yet takes the

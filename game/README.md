@@ -123,12 +123,11 @@ These fill gaps no decision covers yet. None is settled design.
    `puzzles` stage, `content/grade4/procedure/tools/puzzles.py`, note 116); and `buildings/<node>/` holds each building's
    own upgrades (`building.json`, the same number for every building), its
    SVG and one SVG per upgrade. It is the authored layout of decision
-   2026-11-23; the stub's is seeded from the stopgap below, placeholder
-   art. The stopgap, for whatever the folder leaves out: a fixed spiral
-   around the town hall ordered by depth, outside every authored plot,
-   and a placeholder house from `game/content/town-defaults/stopgap/`
-   tinted by a hash of the skill id (`src/content/town.ts`); the game says
-   how many buildings stand on it. Only buildings and plots with work on
+   2026-11-23. Every skill has a plot (`game/tools/place_plots.py`
+   places new ones; the game refuses a skill without one), and a building
+   with no art yet is a placeholder house from
+   `game/content/town-defaults/stopgap/` tinted by a hash of the skill id
+   (`src/content/town.ts`). Only buildings and plots with work on
    them are drawn.
 2. **Rate** (no longer a choice: theory note 160): a building makes
    s·q^b·ln(1 + I) a day, b the buildings built and I its skill's FSRS-6

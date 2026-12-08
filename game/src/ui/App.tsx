@@ -42,7 +42,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   // The coin schedule comes with the package when one is derived (docs/theory/161), before anything reads a
   // price. Without one, only the openings are offered and the coin side stays hidden.
   const nodes = useMemo(() => normalize(pkg), [pkg]);
-  // The town is the subject's town file, with the stopgap for what it leaves out (src/content/town.ts).
+  // The town is the subject's town folder, with placeholder art for what it hasn't drawn (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
   // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
   const puzzles = pkg.puzzles ?? {};

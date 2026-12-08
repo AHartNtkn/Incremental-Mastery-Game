@@ -77,8 +77,8 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
  *  from game/content/<subject>/town/, each optional, and its SVG files by path under town/ without ".svg"
- *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). What it leaves out comes from game/content/town-defaults/,
- *  and a plot from the stopgap of game/README.md choice 1. Chosen inputs, the town's art (decision 2026-11-23
+ *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
+ *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (decision 2026-11-23
  *  design.md "Philosophy: the player's screen"), never derived from learner data. */
 export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 

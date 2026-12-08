@@ -7,15 +7,16 @@ import { STUB_MODULE } from "./stub";
 import { STUB } from "./stub-package";
 
 const nodes = normalize(STUB);
-const file = (plots: Layout["plots"], extra: TownFiles & { hall?: Layout["hall"] } = {}): TownFiles => {
+const every = STUB.town!.layout!.plots!;
+/** A town file placing every node where the stub does, with these plots and files over it. */
+const file = (plots: Layout["plots"] = {}, extra: TownFiles & { hall?: Layout["hall"] } = {}): TownFiles => {
   const { hall, ...rest } = extra;
-  return { layout: { plots, hall }, ...rest };
+  return { layout: { plots: { ...every, ...plots }, hall }, ...rest };
 };
 
 describe("the town is read from the town file (design.md, the player's screen: the layout is ours)", () => {
-  it("draws the stub from its authored town file: every node placed there, none on the stopgap", () => {
+  it("draws the stub from its authored town file: every node placed there", () => {
     const t = townOf(nodes, STUB.town);
-    expect(t.unplaced).toEqual([]);
     for (const n of nodes) {
       expect(t.plots[n.id]).toMatchObject(STUB.town!.layout!.plots![n.id]);
       expect(t.plots[n.id].building).toBe(STUB.town!.art![`buildings/${n.id}/building`]);
@@ -29,30 +30,15 @@ describe("the town is read from the town file (design.md, the player's screen: t
     expect(t.plots[nodes[0].id]).toMatchObject({ x: 500, y: -40 });
     expect(t.hall).toEqual({ x: 10, y: 20 });
   });
-  it("places what the file leaves out on the stopgap spiral, outside every authored plot", () => {
-    const placed = { [nodes[0].id]: { x: 200, y: 0 }, [nodes[1].id]: { x: -150, y: 90 } };
-    const t = townOf(nodes, file(placed));
-    expect(t.unplaced.sort()).toEqual(nodes.slice(2).map((n) => n.id).sort());
-    const reach = Math.max(...Object.values(placed).map((p) => Math.hypot(p.x, p.y / 0.72)));
-    for (const id of t.unplaced) expect(Math.hypot(t.plots[id].x, t.plots[id].y / 0.72)).toBeGreaterThan(reach);
-  });
-  it("keeps the stopgap spiral off authored monuments (game review 21 F1)", () => {
-    for (const k of [1, 2, 3, 4]) {
-      const plots = Object.fromEntries(nodes.slice(0, k).map((n, i) => [n.id, { x: 40 * i, y: 30 }]));
-      const monument = { id: "m", x: -150, y: -260, puzzle: "p" };
-      const t = townOf(nodes, file(plots, { monuments: [monument] }));
-      for (const id of t.unplaced) for (const p of [monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
-    }
-  });
-  it("with no town files, places every node on the stopgap with the default building's upgrades", () => {
-    const t = townOf(nodes, {});
-    expect(t.unplaced.length).toBe(nodes.length);
-    for (const n of nodes) expect(t.plots[n.id].levels.length).toBe(t.levels);
+  it("refuses a town that leaves a skill without a plot, naming the skill", () => {
+    const { [nodes[1].id]: _, ...rest } = every;
+    expect(() => townOf(nodes, { layout: { plots: rest } })).toThrow(new RegExp(`no plot for 1 skill.*${nodes[1].id}`));
+    expect(() => townOf(nodes, {})).toThrow(/no plot/);
   });
   it("draws each building and each of its upgrades from that building's own folder, the rest from the defaults", () => {
     const id = nodes[0].id, own = { svg: "<g class='mine'/>" }, flowers = { svg: "<g class='flowers'/>" };
     const buildings = Object.fromEntries(nodes.map((n, i) => [n.id, { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }, i ? { id: "tree", icon: "🌳", name: "A tree" } : { id: "flowers", icon: "🌷", name: "Flowers" }] }]));
-    const t = townOf(nodes, { buildings,
+    const t = townOf(nodes, { ...file(), buildings,
       art: { [`buildings/${id}/building`]: own, [`buildings/${id}/flowers`]: flowers, "scenery/hall": own } });
     expect(t.plots[id].building).toBe(own);
     expect(t.plots[id].upgrades).toEqual({ flowers });
@@ -67,28 +53,30 @@ describe("the town is read from the town file (design.md, the player's screen: t
     expect(spriteOf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" width="64" height="32">\n <rect/>\n</svg>\n')).toEqual({ svg: "<rect/>", width: 64, height: 32 });
   });
   it("refuses buildings with different numbers of upgrades (every building has ℓ_max, note 88 §4b)", () => {
-    expect(() => townOf(nodes, { buildings: { [nodes[0].id]: { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }] } } })).toThrow(/different numbers/);
+    expect(() => townOf(nodes, { ...file(), buildings: { [nodes[0].id]: { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }] } } })).toThrow(/different numbers/);
   });
   it("ignores files for what the town does not draw: an unknown node, upgrade, scenery part or plot", () => {
     const art = (key: string) => ({ art: { [key]: { svg: "" } } });
-    const plain = townOf(nodes);
-    for (const extra of [art("buildings/nowhere/building"), art(`buildings/${nodes[0].id}/nope`), art("scenery/castle"), file({ nowhere: { x: 0, y: 0 } })])
-      expect(Object.keys(townOf(nodes, extra).plots)).toEqual(Object.keys(plain.plots));
+    const plain = townOf(nodes, file());
+    for (const extra of [art("buildings/nowhere/building"), art(`buildings/${nodes[0].id}/nope`), art("scenery/castle")])
+      expect(townOf(nodes, { ...file(), ...extra })).toEqual(plain);
+    expect(townOf(nodes, file({ nowhere: { x: 0, y: 0 } })).plots).toEqual(plain.plots);
   });
 });
 
 describe("a subject's package is assembled from data alone", () => {
-  it("takes a schedule only when it is this subject's, and says when no town is authored", () => {
+  it("takes a schedule only when it is this subject's", () => {
     const other = { levels: [{ price: 0, gate: 0 }], bonuses: {}, monuments: {}, notes: [], missing: [], subject: "elsewhere" };
-    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, undefined, other);
-    expect(pkg.town).toBeUndefined();
+    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, file(), other);
     expect(pkg.schedule).toBeUndefined();
-    expect(notes.join(" ")).toMatch(/No town is authored/);
     expect(notes.join(" ")).toMatch(/No coin prices/);
   });
-  it("says how many buildings the town file does not place yet", () => {
-    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, file({ [nodes[0].id]: { x: 0, y: 300 } }));
-    expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings`);
+  it("says how many buildings are still placeholders", () => {
+    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, { ...file(), art: { [`buildings/${nodes[0].id}/building`]: { svg: "" } } });
+    expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings are still placeholders`);
+  });
+  it("refuses a subject whose town places no skill", () => {
+    expect(() => assemble("stub", STUB.dag, STUB_MODULE, undefined)).toThrow(/no plot/);
   });
 });
 
