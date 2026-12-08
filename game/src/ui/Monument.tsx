@@ -17,9 +17,9 @@ import { coins } from "./CoinShop";
 import { scaled } from "../core/puzzles";
 
 /** The radial chart of a puzzle's scores (design.md A9 "How a puzzle is scored"): one axis per
- *  metric, the ideal at the rim and the worst counted at the centre, each kept solution a polygon. With only two
- *  metrics the axes are bars. The bonus is computed from the region the solutions reach together (core/puzzles.ts),
- *  not from the drawn area. */
+ *  metric, the ideal at the rim and the worst counted at the centre, each kept solution a polygon. With fewer than
+ *  three metrics the axes are bars. The bonus is computed from the dominated region (core/puzzles.ts), not from
+ *  the drawn area. */
 export function ScoreChart({ puzzle, front }: { puzzle: Puzzle<any>; front: number[][] }) {
   const n = puzzle.metrics.length, R = 46;
   const at = (i: number, r: number) => {
