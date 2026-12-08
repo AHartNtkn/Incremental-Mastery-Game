@@ -196,7 +196,7 @@ These fill gaps no decision covers yet. None is settled design.
     the model's day lattice: it is placed at the day's end, judged by the
     recall at the next day start and stamped there, so practice on
     consecutive days is a day apart, and a unit already practised today
-    is not updated again (planner.ts applyDay, sim/mastery_sim.py
+    is not updated again (planner.ts applyDay, archive/sim/mastery_sim.py
     apply_day). The plan is then a function of the state and the day, and
     the memory does not depend on the hour the player works, which the
     research countdown replays (choice 6). Day numbers are whole: day d is

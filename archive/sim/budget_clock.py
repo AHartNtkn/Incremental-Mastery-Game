@@ -1,7 +1,7 @@
 """Does the clock the economy runs on decide whether daily time budgets matter?
 
 Companion to a brainstorm note (removed 2026-12-07; see git history)
-Runs the 'ma' scheduler of sim/mastery_sim.py at several daily budgets on the
+Runs the 'ma' scheduler of archive/sim/mastery_sim.py at several daily budgets on the
 same synthetic graph and learner, and for each topic count n reports:
 
   days    calendar days to learn n topics           (idle income runs on this)
@@ -14,7 +14,7 @@ is what a knowledge-indexed economy would pay on each clock.
 
 Ratios between budgets show which clock makes money per topic independent of
 how long a player plays each day.
-Run: python3 sim/budget_clock.py
+Run: python3 archive/sim/budget_clock.py
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))

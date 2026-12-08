@@ -1,6 +1,6 @@
 """Interval-indexed earnings on the mastery simulator. Run with NumPy and SciPy.
 
-Usage: python3 sim/interval_harvest.py > sim/results/interval_harvest.txt
+Usage: python3 archive/sim/interval_harvest.py > archive/sim/results/interval_harvest.txt
 """
 from collections import defaultdict
 from fractions import Fraction

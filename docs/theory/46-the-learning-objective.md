@@ -22,7 +22,7 @@ on that objective:
 | [01 §2.5](01-formulation.md#25-objective-value-choice-literature-standard-form) | E ∫ e^(−δt) Σ v_T P_T(t) dt, "or use long-run average reward instead"; δ and v are called "the only places a human judgement enters" |
 | 02, 04, 16, 17, 41 | Discounted (β or δ free, or "either is acceptable if the answer says which") |
 | [06 §1 R3](archive/06-realistic-laws-ask.md), 08 | Long-run average, called "the natural objective" for long-term learning, without an argument |
-| `sim/mastery_sim.py`, note 10 | The undiscounted mean of daily scores over 180 days |
+| `archive/sim/mastery_sim.py`, note 10 | The undiscounted mean of daily scores over 180 days |
 | `game/src/core/value.ts` | Discounted, δ = 1/180 per day, labelled a provisional convention |
 
 Unit values are not in question here: 41 uses v = 1 per node (the

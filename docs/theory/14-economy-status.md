@@ -45,9 +45,9 @@ results are the obstructions and the specific constructions below.
   19/15 = 0.95/0.75; 525/421 = (1 + .25 + .25²)/(1 + .05 + .05²).
 - The researchers caught an error of ours: our toy's "idle share 0.61"
   mixed price units. Recomputed in a common currency it is 0.0696, exactly
-  their figure. `sim/economy_pacing.py` is fixed and the table in 11 is
+  their figure. `archive/sim/economy_pacing.py` is fixed and the table in 11 is
   corrected.
-- `sim/interval_harvest.py` reruns to the published output (8 lines differ
+- `archive/sim/interval_harvest.py` reruns to the published output (8 lines differ
   in the last digit).
 - We did **not** check the long proofs (Theorem 3's converse, the drift
   mistake-count table, the currency-count formula, the 25/31 lower bound)

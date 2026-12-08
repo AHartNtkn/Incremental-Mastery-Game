@@ -1,8 +1,8 @@
 # Simulation: comparing schedulers on capped component-FSRS
 
 First empirical comparison, 2026-11-24, following the recommendation in
-[`09`](09-status-after-three-rounds.md). Code: [`sim/mastery_sim.py`](../../sim/mastery_sim.py).
-Raw output: [`sim/results/`](../../sim/results/).
+[`09`](09-status-after-three-rounds.md). Code: [`archive/sim/mastery_sim.py`](../../archive/sim/mastery_sim.py).
+Raw output: [`archive/sim/results/`](../../archive/sim/results/).
 
 ## Model
 
@@ -113,7 +113,7 @@ plans with the default model updated from observed outcomes:
 **rollout_lp** is the planner with the LP policy (rates fixed at the root) as
 its look-ahead continuation instead of the MA rules. 15 min/day, 180 days,
 12 learners, three graphs (toy, and two different 200-topic synthetic
-graphs). Raw output: `sim/results/round2/`.
+graphs). Raw output: `archive/sim/results/round2/`.
 
 Average daily score (± s.e.); final retention in brackets:
 
@@ -167,7 +167,7 @@ never adapts its model to the learner), and real data.
 maximum likelihood over a small grid (stability gain = initial-stability
 multiplier ∈ {0.5, 0.7, 1, 1.4}; lesson ceiling ∈ {0.75, 0.9, 0.95}),
 replaying all observed answers, and rebuild the belief state. 200-topic graph
-#0, 15 min/day, 180 days, 12 learners. Raw: `sim/results/round3/`.
+#0, 15 min/day, 180 days, 12 learners. Raw: `archive/sim/results/round3/`.
 
 | Learner | lp | lp+adapt | rollout | rollout+adapt | rollout H=20 | H=20 +adapt |
 |---|---|---|---|---|---|---|

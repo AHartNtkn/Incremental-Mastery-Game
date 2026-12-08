@@ -27,7 +27,7 @@ Measured, worst case over environments:
             next-topic price at the time it was paid, which mixes units and
             overstated the idle share of steep designs; see
             docs/theory/12, "Reading the numerical illustration".)
-Run: python3 sim/economy_pacing.py
+Run: python3 archive/sim/economy_pacing.py
 """
 import itertools, math
 

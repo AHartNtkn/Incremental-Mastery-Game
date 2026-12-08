@@ -3,19 +3,19 @@
 // sourced: fixed by a governing document. derived: computed by the rule named. PROVISIONAL: a stopgap
 // (game/README.md 'Choices made here'), or computed from one.
 
-/** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: sim/mastery_sim.py. */
+/** sourced: FSRS-6 published default weights w0..w20 (fsrs 6.3.4 DEFAULT_PARAMETERS; decision 2026-12-06 'The memory model is FSRS-6'). w15 and w16 are the Hard and Easy factors, w17..w19 the same-day update, w20 the curve's decay. Source: 2026-12-06: The memory model is FSRS-6. */
 export const W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
 
-/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: sim/mastery_sim.py. */
+/** sourced: FSRS-6's floor on stability: every update is clamped to at least 0.001 days (fsrs 6.3.4 STABILITY_MIN). Part of the published model the project lead accepted (12-06 23:47); the planner's certificates need it (note 150's answer: without a floor no finite certificate exists). Source: 2026-12-06: The memory model is FSRS-6. */
 export const STABILITY_MIN = 0.001;
 
-/** sourced: FSRS-6 forgetting curve exponent, -w20. Source: sim/mastery_sim.py. */
+/** sourced: FSRS-6 forgetting curve exponent, -w20. Source: 2026-12-06: The memory model is FSRS-6. */
 export const DECAY = -0.1542;
 
-/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: sim/mastery_sim.py. */
+/** sourced: The game's fixed FSRS difficulty (notes 41-49 fix it; FSRS-6's per-skill difficulty is open, design.md Part B memory-model numbers). Source: 2026-12-06: The memory model is FSRS-6. */
 export const DIFF = 5;
 
-/** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: sim/mastery_sim.py. */
+/** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: 2026-12-06: The memory model is FSRS-6. */
 export const RHO = 0.9;
 
 /** sourced: fsrs 6.3.4 Scheduler default desired_retention: a review comes due when recall would fall to 0.9. Agreed with FSRS's defaults (the project lead 12-06 23:28), confirmed 12-07 02:30 and 02:32. Source: 2026-12-07: Scheduling is FSRS-6's own, with nothing of ours over it. */

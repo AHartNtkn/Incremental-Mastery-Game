@@ -156,7 +156,7 @@ export function normalize(pkg: ContentPackage): Node[] {
     return {
       id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
       lessonItems, gateItems: gate, reviewItems: review.length ? review : gate, ...(opens ? { opens } : {}),
-      // Defaults are the simulator's standard durations (sim/mastery_sim.py).
+      // Defaults are the simulator's standard durations (archive/sim/mastery_sim.py).
       lessonMin: m.lesson ?? STUB_LESSON_MIN + STUB_MIN_PER_UNIT * comps.length,
       reviewMin: m.review ?? STUB_REVIEW_MIN + STUB_MIN_PER_UNIT * comps.length,
     };

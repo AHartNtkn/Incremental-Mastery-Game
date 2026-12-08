@@ -2,8 +2,8 @@
 
 Counts, per topic, explicit tasks on that topic (lesson attempts and reviews)
 within 7, 30, 90 and 365 days of its first successful lesson, under a given
-scheduler. Usage: python3 sim/practice_counts.py POLICY GRAPH BUDGET DAYS SEEDS
-Results: sim/results/practice_counts.txt
+scheduler. Usage: python3 archive/sim/practice_counts.py POLICY GRAPH BUDGET DAYS SEEDS
+Results: archive/sim/results/practice_counts.txt
 """
 import sys, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))

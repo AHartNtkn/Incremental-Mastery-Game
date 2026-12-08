@@ -3,8 +3,8 @@
 Replaces the shared lesson rule's choice (most-ready frontier topic) with a
 player's choice among the topics the rule rates ready (readiness >= 0.45):
 'planner' = original rule, 'random' = uniform pick, 'worst' = least-ready pick.
-Usage: python3 sim/frontier_choice.py MODE POLICY GRAPH BUDGET [LEARNER]
-Results: sim/results/frontier_choice.txt
+Usage: python3 archive/sim/frontier_choice.py MODE POLICY GRAPH BUDGET [LEARNER]
+Results: archive/sim/results/frontier_choice.txt
 """
 import sys, math, random, numpy as np
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))

@@ -20,7 +20,7 @@ It refuses, writing nothing, when an input's source does not resolve to a file o
 heading, when a provisional value names no README choice that exists, when a bound a derivation
 uses does not hold, or when the research script a value depends on has no transcript. A refusal is fixed in the inputs or the research, never by editing the output.
 """
-import ast, json, math, pathlib, re, sys
+import json, math, pathlib, re, sys
 from decimal import Decimal, getcontext
 from fractions import Fraction
 
@@ -44,41 +44,6 @@ def number(v):
     if isinstance(v, bool) or not isinstance(v, (int, float, str)):
         raise Refuse(f"{v!r}: a value is a number, an exact rational string or a list of numbers")
     return Fraction(str(v))
-
-
-def exact(node):
-    """An exact rational (or list) from a literal arithmetic expression: numbers, + - * / **, unary minus.
-    Anything else is refused, so reading a source never runs its code."""
-    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
-        return Fraction(str(node.value))
-    if isinstance(node, ast.List):
-        return [exact(e) for e in node.elts]
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
-        v = exact(node.operand)
-        return -v if isinstance(node.op, ast.USub) else v
-    if isinstance(node, ast.BinOp):
-        a, b = exact(node.left), exact(node.right)
-        ops = {ast.Add: lambda: a + b, ast.Sub: lambda: a - b, ast.Mult: lambda: a * b, ast.Div: lambda: a / b,
-               ast.Pow: lambda: a ** b}
-        if type(node.op) in ops:
-            return ops[type(node.op)]()
-    raise Refuse(f"not a literal arithmetic expression: {ast.unparse(node)}")
-
-
-def read_module_value(path, name):
-    """The value bound to `name` at module level in a Python source (plain or tuple assignment)."""
-    tree = ast.parse((ROOT / path).read_text())
-    for node in tree.body:
-        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
-            continue
-        t, v = node.targets[0], node.value
-        if isinstance(t, ast.Name) and t.id == name:
-            return exact(v)
-        if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple):
-            for ti, vi in zip(t.elts, v.elts):
-                if isinstance(ti, ast.Name) and ti.id == name:
-                    return exact(vi)
-    raise Refuse(f"{path} binds no module-level {name}")
 
 
 def source_resolves(source):
@@ -119,14 +84,7 @@ def load_inputs():
                                  f"comes from; {e.get('readme_choice')!r} is not one of {sorted(choices)}")
             elif "readme_choice" in e:
                 raise Refuse(f"{name}: a sourced value is not a README choice; move it to 'provisional'")
-            if "read" in e:
-                if "value" in e:
-                    raise Refuse(f"{name}: a value read from its source is not also copied here")
-                if not e["source"].endswith(".py"):
-                    raise Refuse(f"{name}: 'read' takes a Python source file, not {e['source']}")
-                value = read_module_value(e["source"], e["read"])
-            else:
-                value = number(e["value"])
+            value = number(e["value"])
             vals[name], kind[name], meta[name] = value, k, e
     return vals, kind, meta
 

@@ -67,7 +67,7 @@ export function nextDayStartMs(ms: number): number {
 }
 
 /**
- * The memory model's day lattice (planner.ts SimState, sim/mastery_sim.py): the
+ * The memory model's day lattice (planner.ts SimState, archive/sim/mastery_sim.py): the
  * local calendar date of `ms` as a whole day number, so ages between practice
  * days are whole numbers of days, daylight-saving changes included (note 49's
  * prefix continuation needs integer ages).
@@ -217,7 +217,7 @@ export function buy(g: GameState, n: Node): GameState {
 }
 
 /**
- * The memory model's day lattice (planner.ts applyDay, sim/mastery_sim.py apply_day):
+ * The memory model's day lattice (planner.ts applyDay, archive/sim/mastery_sim.py apply_day):
  * practice on a day is placed at the day's end: it is judged by the recall at the
  * next day start and stamped there, so practice on consecutive days is one day
  * apart, and a unit already practised today is not updated again (decision

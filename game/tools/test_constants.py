@@ -32,11 +32,6 @@ class Derivations(unittest.TestCase):
     def test_note_42(self):
         self.assertEqual(C.max_scored(2), 3)
 
-    def test_sourced_values_are_read_not_copied(self):
-        self.assertEqual(C.read_module_value("sim/mastery_sim.py", "W")[2], F("2.3065"))
-        with self.assertRaises(C.Refuse):
-            C.read_module_value("sim/mastery_sim.py", "NO_SUCH_NAME")
-
     def test_upper_bounds_round_up(self):
         for x in [F(1, 3), F("0.0000668358674414824224825"), F("4359.86260572050134195933"), F(5, 2)]:
             self.assertGreaterEqual(F(float(C.ts_upper(x))), x)

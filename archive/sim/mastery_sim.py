@@ -13,7 +13,7 @@ Model (docs/theory/01, 04, 06, 09):
 - Daily time budget B (minutes). Rewards: each day, sum over learned topics of
   P_T = prod_{u in K(T)} R_u (probability the learner can do topic T today).
 
-Run: python3 sim/mastery_sim.py  (see --help)
+Run: python3 archive/sim/mastery_sim.py  (see --help)
 """
 import argparse, math, time
 import numpy as np
