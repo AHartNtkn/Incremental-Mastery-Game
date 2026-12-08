@@ -10,6 +10,8 @@
 
 **Decoration.** A component can be decorated or stylized for a problem, for example drawn as eggs to count or as a fence along a field, as long as it still acts the same and is recognizable as the same component. Interpreting sentences is never the skill being tested, since that would test English comprehension, not the subject.
 
+**Spare and abstract.** A problem uses only the words that are needed, and it stays fully understandable with all its decoration removed. Decoration never carries anything the player needs. This isn't required for mastery learning; it's an aesthetic principle the game holds to.
+
 **One shared library.** The interfaces are one library of reusable declarative-dragging components, and every lesson, practice problem, test, worked example and puzzle is put together from it. Nothing gets an interface of its own outside the library. A component may be styled differently from problem to problem, but it always acts the same and is always recognizable as the same component, so what a player learns about it in one skill carries over to every other.
 
 **A skill's component goes wherever the skill goes.** Each skill has its component in the library, and what that component is follows from the skill's own definition. When one skill's work calls another, the called skill's component sits inside the calling skill's interface, and the player does that step with it there just as in its own lessons. One framework makes components fit inside each other, so a new skill's interface is assembled from components that already exist instead of being designed anew each time. A skill's problems don't all have to use the same interface. They generally use the skill's component, but how they use it can vary.
