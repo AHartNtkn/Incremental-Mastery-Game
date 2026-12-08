@@ -109,6 +109,8 @@ class Checker:
     # ---- step 1: the domain (note 39 S4)
     def domain(self):
         d = self.proc / "domain"
+        if (d / "collect" / "solve_these.json").exists():
+            return self.collected(d / "collect" / "solve_these.json")
         if (d / "statements.json").exists():
             return self.statements(d)
         missing = False
@@ -136,6 +138,23 @@ class Checker:
             if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
                 if r.get("family", "") and r.get("family", "") not in fams:
                     self.fail(f"Sample: in-scope item {r.get('source')}/{r.get('item')} names no family in families.json")
+        return fams
+
+    def collected(self, path):
+        """The collected problems as the skill side reads them (P step 1; procedure/tasks.md jobs 1-2): each a
+        blind id, its form and its givens. Every one must be in the bank, solved, under a family of families.json."""
+        fp = self.proc / "families.json"
+        fams = {f["id"]: f for f in json.loads(fp.read_text())} if fp.exists() else {}
+        for fid, f in fams.items():
+            for k in ("givens", "requested", "checker"):
+                if k not in f:
+                    self.fail(f"Sample: family {fid} has no '{k}'")
+        rows = json.loads(path.read_text())
+        bank = {p.stem for p in (self.proc / "bank").glob("*.json")}
+        missing = [r["id"] for r in rows if r["id"] not in bank]
+        if missing:
+            self.fail(f"Sample: {len(missing)} of {len(rows)} collected problems have no worked solution in the bank (P step 2)")
+        self.support = set(fams)
         return fams
 
     def statements(self, d):

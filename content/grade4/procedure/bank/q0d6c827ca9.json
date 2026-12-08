@@ -1,0 +1,177 @@
+{
+ "id": "q0d6c827ca9",
+ "family": "product(a,b)",
+ "givens": {
+  "a": 5,
+  "b": 404
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      4,
+      0,
+      4
+     ],
+     "reason": "write the second factor, 404, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:a"
+     ],
+     "result": 20,
+     "reason": "the hundreds digit of the second factor times the ones digit of the first factor: 4 × 5 = 20",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "given:a"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:2"
+     ],
+     "result": 2000,
+     "reason": "4 hundreds × 5 = 20 hundreds, which is 2,000",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:a"
+     ],
+     "result": 20,
+     "reason": "the ones digit of the second factor times the ones digit of the first factor: 4 × 5 = 20",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:a"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 2020,
+     "reason": "add the first of the partial products and the second of the partial products: 2000 + 20",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:b",
+      "given:a"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "given:a"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:a"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

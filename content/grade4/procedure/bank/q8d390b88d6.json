@@ -1,0 +1,410 @@
+{
+ "id": "q8d390b88d6",
+ "family": "round(n,u)",
+ "givens": {
+  "n": 3816,
+  "u": 10000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      6,
+      1,
+      8,
+      3
+     ],
+     "reason": "write the number, 3,816, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "round down",
+     "reason": "the digit after the ten-thousands is 3, less than 5: round down",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "3,816 rounds down to 0",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "pv.zero_out"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 3,816 by find the halfway number",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      6,
+      1,
+      8,
+      3
+     ],
+     "reason": "write the number, 3,816, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 4,
+     "reason": "rounding to the nearest 10,000: the ten-thousands place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.below_unit",
+     "inputs": [
+      "given:n",
+      "given:u"
+     ],
+     "result": 0,
+     "reason": "3,816 is less than 10,000: the multiple below is 0",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 5000,
+     "reason": "halfway from 0 to 10,000 is 5,000",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "count the places of the number: 4",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "round_half:mid,n",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s4"
+        ],
+        "out": "step:s10",
+        "span": 7
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      5
+     ],
+     "reason": "write the halfway number, 5,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "count the places of the halfway number: 4",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s6#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 3 and 5",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "round down",
+     "reason": "3,816 is below the halfway number 5,000: round down to 0",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "round_half:rel",
+       "op": "rnd.decide_down_half"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 0,
+     "reason": "write the answer",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_half",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s5"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare_big",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s5"
+     ]
+    }
+   ]
+  }
+ ]
+}

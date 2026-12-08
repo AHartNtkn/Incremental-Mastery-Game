@@ -1,0 +1,457 @@
+{
+ "id": "q359a9d6c37",
+ "family": "factors(n)",
+ "givens": {
+  "n": 15
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      15
+     ],
+     "reason": "1 is a factor of every number: 1 × 15 = 15",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 15 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "is 15 in the 2s facts?",
+     "after": [
+      "step:s3"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s6",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 15 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "is 15 in the 3s facts?",
+     "after": [
+      "step:s7"
+     ],
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s6"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:n",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "3 × what is 15? 5",
+     "after": [
+      "step:s9"
+     ],
+     "in": [
+      0,
+      3
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s6"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 5 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "is 15 in the 4s facts?",
+     "after": [
+      "step:s12"
+     ],
+     "in": [
+      0,
+      4
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s11"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s15",
+      "step:s10"
+     ],
+     "result": "stop",
+     "reason": "5 has reached the partner 5: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s6",
+      "step:s10",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      3,
+      5,
+      15
+     ],
+     "reason": "the factors, smallest to largest",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s11"
+     ]
+    }
+   ]
+  }
+ ]
+}

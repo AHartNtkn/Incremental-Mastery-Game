@@ -1,0 +1,790 @@
+{
+ "id": "q1bb3b1655c",
+ "family": "prime_test(n)",
+ "givens": {
+  "n": 60
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      60
+     ],
+     "reason": "1 is a factor of every number: 1 × 60 = 60",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 60 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the number, 60, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s5",
+        "span": 2
+       }
+      },
+      {
+       "key": "by_ones_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.even",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 0: a number is a multiple of 2 when its ones digit is even",
+     "aux": [
+      {
+       "key": "by_ones_digit:ones",
+       "op": "test.even"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s13",
+        "span": 7
+       }
+      },
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 6 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used",
+     "in": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "step:s2"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s9"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "in": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s9"
+        ],
+        "out": "step:s10",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s11",
+      "step:s2"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s12"
+     ],
+     "result": 30,
+     "reason": "read the quotient: the groups from each place off the chart: 30",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "fac.is_prime",
+     "inputs": [
+      "step:s1#0",
+      "step:s2",
+      "step:s13",
+      "step:s1#1"
+     ],
+     "result": false,
+     "reason": "60 has a factor other than 1 and itself (2), so it is composite",
+     "aux": [
+      {
+       "op": "fac.is_prime"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "by_ones_digit",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "_partner",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "divide",
+     "parent": 3,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s8",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "sub_any",
+     "parent": 4,
+     "params": [
+      "step:s4#1",
+      "step:s9"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: whether 2 divides 60 by divide",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      60
+     ],
+     "reason": "1 is a factor of every number: 1 × 60 = 60",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 60 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the number, 60, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "factor_pairs:K,n",
+       "op": "test.divides",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s2"
+        ],
+        "out": "step:s11",
+        "span": 8
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 6 tens? 3, so 3 in the tens of the quotient",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 tens used",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s2"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s7"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.zero",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "0 left over: nothing left, so it divides",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s10"
+     ],
+     "result": 30,
+     "reason": "read the quotient: the partner off the chart: 30",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "fac.is_prime",
+     "inputs": [
+      "step:s1#0",
+      "step:s2",
+      "step:s13",
+      "step:s1#1"
+     ],
+     "result": false,
+     "reason": "60 has a factor other than 1 and itself (2), so it is composite",
+     "aux": [
+      {
+       "op": "fac.is_prime"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divides",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "divide",
+     "parent": 1,
+     "params": [
+      "given:n",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
+     "params": [
+      "step:s6",
+      "step:s2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 2,
+     "params": [
+      "step:s4#1",
+      "step:s7"
+     ]
+    }
+   ]
+  }
+ ]
+}

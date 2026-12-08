@@ -1,0 +1,233 @@
+{
+ "id": "q78f7858746",
+ "family": "sum(a,b)",
+ "givens": {
+  "a": 204500,
+  "b": 695
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      0,
+      5,
+      4,
+      0,
+      2
+     ],
+     "reason": "write the first number, 204,500, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      5,
+      9,
+      6
+     ],
+     "reason": "write the second number, 695, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 9,
+     "reason": "9 and a 0 in the tens: bring the 9 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 11,
+     "reason": "add the hundreds digits: 5 + 6",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "11 is 10 or more: keep the 1 in the hundreds and carry 1 to the thousands",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#3",
+      "step:s6#1"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the thousands: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 0,
+     "reason": "nothing else in the ten-thousands: bring the 0 down",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 2,
+     "reason": "nothing else in the hundred-thousands: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s9",
+      "step:s7",
+      "step:s6#0",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 205195,
+     "reason": "read the sum off the chart: 205195",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_add_many",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

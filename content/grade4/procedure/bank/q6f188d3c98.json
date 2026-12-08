@@ -1,0 +1,469 @@
+{
+ "id": "q6f188d3c98",
+ "family": "quotient(a,b)",
+ "givens": {
+  "a": 3681,
+  "b": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s16",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      1,
+      8,
+      6,
+      3
+     ],
+     "reason": "write the number being divided, 3,681, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "3 thousands is less than 9: no group of 9 thousands",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#3",
+      "step:s1#2"
+     ],
+     "result": 36,
+     "reason": "3 thousands left and 6 hundreds make 36 hundreds",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "36 hundreds is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 36 hundreds? 4, so 4 in the hundreds of the quotient",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 hundreds used",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "given:b"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "take the hundreds used from the hundreds there are: 36 − 36: nothing is left",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the tens are just the 8 tens",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "8 tens is less than 9: no group of 9 tens",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "so 0 in the tens of the quotient",
+     "after": [
+      "step:s9"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s1#0"
+     ],
+     "result": 81,
+     "reason": "8 tens left and 1 one make 81 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "81 ones is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "how many 9s fit in 81 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 81,
+     "reason": "9 × 9 = 81 ones used",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s13",
+         "given:b"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 81 − 81: nothing is left",
+     "in": [
+      0,
+      1,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s11",
+         "step:s14"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s13"
+     ],
+     "result": 409,
+     "reason": "read the quotient: the groups from each place off the chart: 409",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s5",
+      "given:b"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s6"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s13",
+      "given:b"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s11",
+      "step:s14"
+     ]
+    }
+   ]
+  }
+ ]
+}

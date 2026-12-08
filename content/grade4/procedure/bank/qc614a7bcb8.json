@@ -1,0 +1,40 @@
+{
+ "id": "qc614a7bcb8",
+ "family": "product(a,b)",
+ "givens": {
+  "a": 40,
+  "b": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 4000,
+     "reason": "40 × 100: each digit moves 2 places up",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

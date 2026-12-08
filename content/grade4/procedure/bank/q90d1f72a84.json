@@ -1,0 +1,996 @@
+{
+ "id": "q90d1f72a84",
+ "family": "frac_compare(x,y)",
+ "givens": {
+  "x": [
+   70,
+   100
+  ],
+  "y": [
+   70,
+   20
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 20: rewrite the fraction in twentieths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale the second",
+     "reason": "the second fraction is in twentieths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit_2",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": 5,
+     "reason": "how many 20s fit in 100? 5",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#1"
+        ],
+        "out": "step:s3",
+        "span": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the divisor, 20, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:y#1"
+        ],
+        "out": "step:s6",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "the tens digit of the divisor times the ones digit of the groups: 2 × 5 = 10",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s3"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5",
+      "place:1"
+     ],
+     "result": 100,
+     "reason": "2 tens × 5 = 10 tens, which is 100",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "given:x#1",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "take what is used from what there is: 100 − 100: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:a,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s6"
+        ],
+        "out": "step:s7",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write the numerator, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      8,
+      9
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "step:s3"
+        ],
+        "out": "step:s10",
+        "span": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s3"
+     ],
+     "result": 35,
+     "reason": "the tens digit of the numerator times the ones digit of the scale: 7 × 5 = 35",
+     "in": [
+      0,
+      1,
+      8,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8#1",
+         "step:s3"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s9",
+      "place:1"
+     ],
+     "result": 350,
+     "reason": "7 tens × 5 = 35 tens, which is 350",
+     "in": [
+      0,
+      1,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one number, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      11,
+      12
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s10"
+        ],
+        "out": "step:s15",
+        "span": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      5,
+      3
+     ],
+     "reason": "write the other number, 350, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      11,
+      12
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s15",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 70 < 350, so the fractions compare the same way",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": 2,
+     "params": [
+      "given:x#1",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 3,
+     "params": [
+      "step:s4",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "given:y#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s5#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "given:x#1",
+      "step:s7"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:y#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "partial_products",
+     "parent": 8,
+     "params": [
+      "given:y#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "fact_or_one",
+     "parent": 9,
+     "params": [
+      "step:s9#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare_big",
+     "parent": 11,
+     "params": [
+      "given:x#0",
+      "step:s11"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "already the same",
+     "reason": "both have 70 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: hundredths are smaller than twentieths, so 70/100 is less than 70/20",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#0"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one number, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write the other number, 100, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "2 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "more places wins",
+     "reason": "the number with more places is the larger",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write one number, 70, in the place-value chart, one digit per place",
+     "after": [
+      "step:s6"
+     ],
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the other number, 20, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s7#1",
+      "step:s9#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 7 and 2",
+     "after": [
+      "step:s12"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s13"
+     ],
+     "result": "<",
+     "reason": "where each falls against one whole settles it",
+     "after": [
+      "step:s14"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "compare",
+     "parent": 4,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "compare_big",
+     "parent": 5,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

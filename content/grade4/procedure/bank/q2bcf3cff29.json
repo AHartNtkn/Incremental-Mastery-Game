@@ -1,0 +1,237 @@
+{
+ "id": "q2bcf3cff29",
+ "family": "frac_compare(x,y)",
+ "givens": {
+  "x": [
+   3,
+   4
+  ],
+  "y": [
+   5,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in fourths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "<",
+     "reason": "both in fourths: compare how many, 3 and 5",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#0"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s2",
+      "given:x#1",
+      "given:x#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts: 3 < 5, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:x#0",
+      "given:x#1"
+     ],
+     "result": "<",
+     "reason": "the first fraction against one whole: 3 parts against the 4 parts of the whole, so it is less than 1",
+     "in": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": ">",
+     "reason": "the second fraction against one whole: 5 parts against the 4 parts of the whole, so it is more than 1",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "<",
+     "reason": "where each falls against one whole settles it",
+     "aux": [
+      {
+       "key": "frac_compare:r1,r2",
+       "op": "frac.via_benchmark"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "against_one",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "given:y#0",
+      "given:y#1"
+     ]
+    }
+   ]
+  }
+ ]
+}

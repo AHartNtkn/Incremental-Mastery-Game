@@ -416,7 +416,7 @@ def canonical(rule, v):
         rule = "add.digit_on"
     if rule == "add.digit_on" and _int(*v) and _disjoint(v):
         return "pv.combine"
-    if rule == "div.qdigit" and _int(*v) and v[1] >= 1 and v[0] % v[1] == 0:
+    if rule == "div.qdigit" and _int(*v) and 1 <= v[1] <= 9 and v[0] % v[1] == 0:
         rule = "div.fact"
     if rule == "pv.div10" and len(v) == 1:
         rule = "pv.tens_count"  # with no 10 shown, a number ÷ 10 is how many tens it has (thirteenth review)
@@ -482,6 +482,12 @@ PRODUCTIONS = {
     "pv.decide_term": _decision(lambda v: "write a term" if v[0] else "no term", "write a term", 1, lambda v: _digit(v[0])),
     "pv.decide_no_term": _decision(lambda v: "write a term" if v[0] else "no term", "no term", 1, lambda v: _digit(v[0])),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
+    # the multiple of a unit just below a number smaller than the unit (inputs: the number, the unit): 0
+    "rnd.below_unit": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and 0 <= v[0] < v[1]),
+    # the digit of a number in the place just below a rounding place (inputs: the number, the place); a place above
+    # the number's first digit holds 0
+    "pv.next_digit": dict(role="recognize", arity=2, run=lambda v: v[0] // 10 ** (v[1] - 1) % 10,
+                          in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 1),
     # the place a unit names, counted from the ones (1,000 names the thousands, place 3): where rounding to that
     # unit applies, which places become 0 and which stay (P §7.15 item 6: choosing where to apply is a step)
     "pv.place_of_unit": dict(role="recognize", arity=1, run=lambda v: _zeros(v[0]), in_bounds=lambda v: _pow10(v[0]) and v[0] >= 10),
@@ -597,6 +603,9 @@ PRODUCTIONS = {
                      in_bounds=lambda v: _int(*v) and 2 <= v[1] <= 9 and 1 <= v[0] <= 9 * v[1] and v[0] % v[1] == 0 and v[0] != v[1]),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1] and v[0] % v[1] != 0),
+    # the digit of a quotient by a two-digit divisor: the most groups of it that fit, found by its multiples
+    "div.qdigit_2": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
+                         in_bounds=lambda v: _int(*v) and 10 <= v[1] <= 99 and 0 <= v[0] < 10 * v[1]),
     # divisibility by the ones digit: input the ones digit
     "test.even": dict(role="infer", arity=1, run=lambda v: v[0] % 2 == 0, in_bounds=lambda v: _digit(v[0])),
     "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
@@ -618,7 +627,7 @@ PRODUCTIONS = {
     "sub.decide_no_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "no regroup", 2, lambda v: _digit(*v)),
     "sub.decide_look_further": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "look further left", 1, lambda v: _digit(v[0])),
     "sub.decide_lend_here": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "take one here", 1, lambda v: _digit(v[0])),
-    "div.decide_divide": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "divide", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
+    "div.decide_divide": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "divide", 2, lambda v: _int(*v) and 1 <= v[1] <= 99),
     "div.decide_zero": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "zero in this place", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
 
     # ---- rounding

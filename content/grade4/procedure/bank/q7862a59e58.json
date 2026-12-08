@@ -1,0 +1,508 @@
+{
+ "id": "q7862a59e58",
+ "family": "product(a,b)",
+ "givens": {
+  "a": 4,
+  "b": 5342
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      4,
+      3,
+      5
+     ],
+     "reason": "write the second factor, 5,342, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:a"
+     ],
+     "result": 20,
+     "reason": "the thousands digit of the second factor times the ones digit of the first factor: 5 × 4 = 20",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#3",
+         "given:a"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s2",
+      "place:3"
+     ],
+     "result": 20000,
+     "reason": "5 thousands × 4 = 20 thousands, which is 20,000",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:a"
+     ],
+     "result": 12,
+     "reason": "the hundreds digit of the second factor times the ones digit of the first factor: 3 × 4 = 12",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "given:a"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4",
+      "place:2"
+     ],
+     "result": 1200,
+     "reason": "3 hundreds × 4 = 12 hundreds, which is 1,200",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:a"
+     ],
+     "result": 16,
+     "reason": "the tens digit of the second factor times the ones digit of the first factor: 4 × 4 = 16",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "given:a"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6",
+      "place:1"
+     ],
+     "result": 160,
+     "reason": "4 tens × 4 = 16 tens, which is 160",
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:a"
+     ],
+     "result": 8,
+     "reason": "the ones digit of the second factor times the ones digit of the first factor: 2 × 4 = 8",
+     "in": [
+      0,
+      1,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "given:a"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "reason": "write one of the partial products, 20,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write one of the partial products, 160, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write one of the partial products, 8, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s12#0",
+      "step:s9#0",
+      "step:s10#0",
+      "step:s11#0"
+     ],
+     "result": 8,
+     "reason": "8 and only 0s in the ones: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s11#1",
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": 6,
+     "reason": "6 and only 0s in the tens: bring the 6 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#2",
+      "step:s11#2"
+     ],
+     "result": 3,
+     "reason": "add the hundreds digits: 2 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#3",
+      "step:s9#3"
+     ],
+     "result": 1,
+     "reason": "1 and a 0 in the thousands: bring the 1 down",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#4"
+     ],
+     "result": 2,
+     "reason": "nothing else in the ten-thousands: bring the 2 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17",
+      "step:s15",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 21368,
+     "reason": "read the sum off the chart: 21368",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      6,
+      7
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "partial_products",
+     "parent": 0,
+     "params": [
+      "given:b",
+      "given:a"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#3",
+      "given:a"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "given:a"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#1",
+      "given:a"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s1#0",
+      "given:a"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "add_many",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "step:s5",
+      "step:s7",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "column_add_many",
+     "parent": 6,
+     "params": [
+      "step:s3",
+      "step:s5",
+      "step:s7",
+      "step:s8"
+     ]
+    }
+   ]
+  }
+ ]
+}

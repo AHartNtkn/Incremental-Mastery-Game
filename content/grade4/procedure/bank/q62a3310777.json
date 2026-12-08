@@ -1,0 +1,649 @@
+{
+ "id": "q62a3310777",
+ "family": "quotient(a,b)",
+ "givens": {
+  "a": 528,
+  "b": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      8,
+      2,
+      5
+     ],
+     "reason": "write the number being divided, 528, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "5 hundreds is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 5 hundreds? 1, so 1 in the hundreds of the quotient",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b",
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 hundreds used",
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "given:b"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "take the hundreds used from the hundreds there are: 5 − 3",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#2",
+         "step:s4"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": 22,
+     "reason": "2 hundreds left and 2 tens make 22 tens",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "22 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": 7,
+     "reason": "how many 3s fit in 22 tens? 7, so 7 in the tens of the quotient",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "7 × 3 = 21 tens used",
+     "in": [
+      0,
+      1,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s8",
+         "given:b"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "write the tens used, 21, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s6",
+         "step:s9"
+        ],
+        "out": "step:s12",
+        "span": 5
+       }
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#1",
+      "step:s10#0"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s10#0"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 2 − 1",
+     "after": [
+      "step:s11"
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6,
+      7
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s1#1",
+         "step:s10#0"
+        ],
+        "out": "step:s12",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5",
+      "step:s10#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away",
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.decide_no_regroup"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s5",
+      "step:s10#1"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s13"
+     ],
+     "in": [
+      0,
+      1,
+      5,
+      6,
+      8
+     ],
+     "aux": [
+      {
+       "key": "columns:db,top[k]",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s10#1"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": 18,
+     "reason": "1 ten left and 8 ones make 18 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "18 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "how many 3s fit in 18 ones? 6, so 6 in the ones of the quotient",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:b"
+     ],
+     "result": 18,
+     "reason": "6 × 3 = 18 ones used",
+     "in": [
+      0,
+      1,
+      9
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s17",
+         "given:b"
+        ],
+        "out": "step:s18",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s15",
+      "step:s18"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 18 − 18: nothing is left",
+     "in": [
+      0,
+      1,
+      10
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s15",
+         "step:s18"
+        ],
+        "out": "step:s19",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s8",
+      "step:s17"
+     ],
+     "result": 176,
+     "reason": "read the quotient: the groups from each place off the chart: 176",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "divide",
+     "parent": 0,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s3",
+      "given:b"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s1#2",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s8",
+      "given:b"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s6",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "column_sub",
+     "parent": 5,
+     "params": [
+      "step:s6",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_digits",
+     "parent": 6,
+     "params": [
+      "step:s1#1",
+      "step:s10#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "sub_digits",
+     "parent": 6,
+     "params": [
+      "step:s5",
+      "step:s10#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 1,
+     "params": [
+      "step:s17",
+      "given:b"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "sub_any",
+     "parent": 1,
+     "params": [
+      "step:s15",
+      "step:s18"
+     ]
+    }
+   ]
+  }
+ ]
+}

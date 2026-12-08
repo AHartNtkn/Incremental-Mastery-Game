@@ -814,8 +814,9 @@ def divide(t, a, b, what="the number being divided", need_q=True):
         q = t.step("pv.tens_count", [a], f"{a.value:,} has {a.value // 10:,} tens: {a.value // 10:,} groups of ten, and the ones digit, {D[0].value}, is left")
         return q, D[0]
     if a.value < 10 * b.value:
-        q = t.step("div.qdigit", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
-        used = fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used")
+        q = t.step("div.qdigit" if b.value <= 9 else "div.qdigit_2", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
+        used = (fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used") if b.value <= 9
+                else multiply(t, q, b, "the groups", "the divisor"))
         return q, sub_any(t, a, used, "what there is", "what is used")
     D = chart(t, a, what)
     qdigits, left = [], None
@@ -839,9 +840,10 @@ def divide(t, a, b, what="the number being divided", need_q=True):
             left = part
             continue
         t.step("div.decide_divide", [part, b], f"{part.value} {PLACE[k]} is at least {b.value}: make groups of {b.value}", opts)
-        q = t.step("div.qdigit", [part, b], f"how many {b.value}s fit in {part.value} {PLACE[k]}? {part.value // b.value}, so {part.value // b.value} in the {PLACE[k]} of the quotient")
+        q = t.step("div.qdigit" if b.value <= 9 else "div.qdigit_2", [part, b], f"how many {b.value}s fit in {part.value} {PLACE[k]}? {part.value // b.value}, so {part.value // b.value} in the {PLACE[k]} of the quotient")
         qdigits.append(q)
-        used = fact_or_one(t, q, b, f"{q.value} × {b.value} = {q.value * b.value} {PLACE[k]} used", f" {PLACE[k]} used")
+        used = (fact_or_one(t, q, b, f"{q.value} × {b.value} = {q.value * b.value} {PLACE[k]} used", f" {PLACE[k]} used") if b.value <= 9
+                else multiply(t, q, b, "the groups", "the divisor"))
         left = sub_any(t, part, used, f"the {PLACE[k]} there are", f"the {PLACE[k]} used", off=k)
     if not need_q:
         return qdigits, left
@@ -1022,6 +1024,17 @@ def round_half(t, n, unit, what):
     N = chart(t, n, what)
     place = t.step("pv.place_of_unit", [unit], f"rounding to the nearest {unit.value:,}: the {PLACE[len(str(unit.value)) - 1]} place")
     k = place.value
+    if k >= len(N):
+        # the number is below one unit: the multiples around it are 0 and the unit, and halfway is half the unit
+        low = t.step("rnd.below_unit", [n, unit], f"{n.value:,} is less than {unit.value:,}: the multiple below is 0")
+        mid = t.step("pv.half_unit", [unit], f"halfway from 0 to {unit.value:,} is {unit.value // 2:,}")
+        rel = compare(t, n, mid, f"{n.value} against the halfway number {mid.value}", what, "the halfway number")
+        opts = (["round up", "round down"], "the number is at or past the halfway number")
+        if rel.value == "<":
+            t.step("rnd.decide_down_half", [rel], f"{n.value:,} is below the halfway number {mid.value:,}: round down to 0", opts)
+            return low
+        t.step("rnd.decide_down_half", [rel], f"{n.value:,} is {'at' if rel.value == '=' else 'past'} the halfway number {mid.value:,}: round up", opts)
+        return t.step("copy", [unit], f"{n.value:,} rounds up to {unit.value:,}")
     digits = list(N)
     for i in range(k):
         digits[i] = t.step("pv.zero_out", [N[i]], f"the multiple below: 0 in the {PLACE[i]}")
@@ -1048,9 +1061,17 @@ def round_digit(t, n, unit, what="the number"):
     N = chart(t, n, what)
     place = t.step("pv.place_of_unit", [unit], f"rounding to the nearest {unit.value:,}: the {PLACE[len(str(unit.value)) - 1]} place")
     k = place.value
+    opts = (["round up", "round down"], "the digit to the right of the rounding place is 5 or more")
+    if k >= len(N):
+        # the number is below one unit: the multiples around it are 0 and the unit itself
+        d = N[k - 1] if k - 1 < len(N) else t.step("pv.next_digit", [n, place], f"{n.value:,} has no {PLACE[k - 1]} digit: it is 0")
+        if d.value >= 5:
+            t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
+            return t.step("copy", [unit], f"{n.value:,} rounds up to one {unit.value:,}")
+        t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, less than 5: round down", opts)
+        return t.step("pv.zero_out", [d], f"{n.value:,} rounds down to 0")
     d = N[k - 1]
     digits = list(N)
-    opts = (["round up", "round down"], "the digit to the right of the rounding place is 5 or more")
     if d.value >= 5:
         t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
         j = k
@@ -1168,8 +1189,6 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                 # creating common numerators: scale the fraction with the smaller numerator (review 11 S-2)
                 t.step("frac.decide_num_same", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
                 big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
-                which = (["scale the first", "scale the second"], "the first fraction has fewer parts")
-                t.step("frac.decide_num_scale_first", [a_n, c_n], f"the {'first' if small is a_n else 'second'} fraction has fewer parts: scale it", which)
                 k = quotient(t, big, small, "the larger numerator")
                 if small is a_n:
                     a_n, a_d = multiply(t, a_n, k, "the numerator", "the scale"), multiply(t, a_d, k, "the denominator", "the scale")

@@ -1,0 +1,255 @@
+{
+ "id": "q5f0e6bbf52",
+ "family": "sum(a,b)",
+ "givens": {
+  "a": 9312,
+  "b": 9587
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      1,
+      3,
+      9
+     ],
+     "reason": "write the first number, 9,312, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      7,
+      8,
+      5,
+      9
+     ],
+     "reason": "write the second number, 9,587, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 9,
+     "reason": "add the ones digits: 2 + 7",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "add the tens digits: 1 + 8",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 8,
+     "reason": "add the hundreds digits: 3 + 5",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 18,
+     "reason": "add the thousands digits: 9 + 9",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "18 is 10 or more: keep the 8 in the thousands and carry 1 to the ten-thousands",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s10#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the ten-thousands",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s10#0",
+      "step:s7",
+      "step:s5",
+      "step:s3"
+     ],
+     "result": 18899,
+     "reason": "read the sum off the chart: 18899",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "column_add_many",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "id": "qd02bc0bd20",
+ "family": "expanded(n)",
+ "givens": {
+  "n": 803099
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      9,
+      0,
+      3,
+      0,
+      8
+     ],
+     "reason": "write the number, 803,099, in the place-value chart, one digit per place",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": "write a term",
+     "reason": "8 in the hundred-thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#5",
+      "place:5"
+     ],
+     "result": 800000,
+     "reason": "8 hundred-thousands is 800,000",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "no term",
+     "reason": "0 ten-thousands: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "write a term",
+     "reason": "3 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#3",
+      "place:3"
+     ],
+     "result": 3000,
+     "reason": "3 thousands is 3,000",
+     "after": [
+      "step:s5"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "no term",
+     "reason": "0 hundreds: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "9 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "after": [
+      "step:s7"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s1#1",
+      "place:1"
+     ],
+     "result": 90,
+     "reason": "9 tens is 90",
+     "after": [
+      "step:s8"
+     ],
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "write a term",
+     "reason": "9 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "aux": [
+      {
+       "key": "expanded:N[k]",
+       "op": "pv.decide_no_term"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s6",
+      "step:s9",
+      "step:s1#0"
+     ],
+     "result": [
+      800000,
+      3000,
+      90,
+      9
+     ],
+     "reason": "the expanded form: the sum of these values",
+     "after": [
+      "step:s10"
+     ],
+     "aux": [
+      {
+       "op": "ans.state"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "expanded",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    }
+   ]
+  }
+ ]
+}

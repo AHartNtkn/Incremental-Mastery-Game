@@ -1,0 +1,40 @@
+{
+ "id": "q494c84131c",
+ "family": "product(a,b)",
+ "givens": {
+  "a": 5,
+  "b": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 30,
+     "reason": "multiply the first factor by the second factor: 5 × 6",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

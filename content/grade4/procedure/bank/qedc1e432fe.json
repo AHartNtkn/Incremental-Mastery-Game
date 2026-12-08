@@ -1,0 +1,101 @@
+{
+ "id": "qedc1e432fe",
+ "family": "prime_test(n)",
+ "givens": {
+  "n": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      2
+     ],
+     "reason": "1 is a factor of every number: 1 × 2 = 2",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2",
+     "aux": [
+      {
+       "key": "factor_pairs:K",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "stop",
+     "reason": "2 has reached the partner 2: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9",
+     "aux": [
+      {
+       "key": "factor_pairs:K,mate",
+       "op": "fac.decide_stop"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "fac.is_prime",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": true,
+     "reason": "the only factors are 1 and 2, so 2 is prime",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "op": "fac.is_prime"
+      }
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "factor_pairs",
+     "parent": null,
+     "params": [
+      "given:n"
+     ]
+    }
+   ]
+  }
+ ]
+}

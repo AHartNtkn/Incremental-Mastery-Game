@@ -1,0 +1,784 @@
+{
+ "id": "qb106db9789",
+ "family": "frac_compare(x,y)",
+ "givens": {
+  "x": [
+   1,
+   4
+  ],
+  "y": [
+   25,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 4: rewrite the fraction in fourths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_scale_first",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction is in fourths, the larger parts: rewrite it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction is in the larger parts",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_scale_first"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#1"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write the number being divided, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s2"
+     ],
+     "aux": [
+      {
+       "key": "common_scale:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:y#1",
+         "given:x#1"
+        ],
+        "out": "step:s15",
+        "span": 13
+       }
+      },
+      {
+       "key": "divide:a",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3#2",
+      "given:x#1"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 4: no group of 4 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3#2",
+      "step:s3#1"
+     ],
+     "result": 10,
+     "reason": "1 hundred left and 0 tens make 10 tens",
+     "after": [
+      "step:s4"
+     ],
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s5",
+      "given:x#1"
+     ],
+     "result": "divide",
+     "reason": "10 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s5",
+      "given:x#1"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 10 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s6"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7",
+      "given:x#1"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8 tens used",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s7",
+         "given:x#1"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "take the tens used from the tens there are: 10 − 8",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      5
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s5",
+         "step:s8"
+        ],
+        "out": "step:s9",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s3#0"
+     ],
+     "result": 20,
+     "reason": "2 tens left and 0 ones make 20 ones",
+     "aux": [
+      {
+       "key": "divide:D[k],left",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s10",
+      "given:x#1"
+     ],
+     "result": "divide",
+     "reason": "20 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.decide_divide"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s10",
+      "given:x#1"
+     ],
+     "result": 5,
+     "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s11"
+     ],
+     "aux": [
+      {
+       "key": "divide:b,part",
+       "op": "div.qdigit"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12",
+      "given:x#1"
+     ],
+     "result": 20,
+     "reason": "5 × 4 = 20 ones used",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ],
+     "aux": [
+      {
+       "key": "divide:b,q",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s12",
+         "given:x#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s10",
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
+     "in": [
+      0,
+      1,
+      2,
+      3,
+      7
+     ],
+     "aux": [
+      {
+       "key": "divide:part,used",
+       "op": "sub.fact",
+       "call": {
+        "inputs": [
+         "step:s10",
+         "step:s13"
+        ],
+        "out": "step:s14",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s12"
+     ],
+     "result": 25,
+     "reason": "read the quotient: the groups from each place off the chart: 25",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s15",
+      "given:x#0"
+     ],
+     "result": 25,
+     "reason": "1 × 25 is 25",
+     "in": [
+      0,
+      1,
+      8
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s15"
+        ],
+        "out": "step:s16",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write one number, 25, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      9,
+      10
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s16",
+         "given:y#0"
+        ],
+        "out": "step:s25",
+        "span": 9
+       }
+      }
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 2,
+     "reason": "count the places of one number: 2",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the other number, 25, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "count the places of the other number: 2",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s18",
+      "step:s20"
+     ],
+     "result": "=",
+     "reason": "2 places and 2 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#1",
+      "step:s19#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 2 and 2",
+     "after": [
+      "step:s22"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s17#0",
+      "step:s19#0"
+     ],
+     "result": "=",
+     "reason": "compare the ones: 5 and 5",
+     "after": [
+      "step:s24"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      9,
+      10
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s25",
+      "given:y#1",
+      "given:y#1"
+     ],
+     "result": "=",
+     "reason": "same-size parts: 25 = 25, so the fractions compare the same way",
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "quotient",
+     "parent": 1,
+     "params": [
+      "given:y#1",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "divide",
+     "parent": 2,
+     "params": [
+      "given:y#1",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s7",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s5",
+      "step:s8"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 3,
+     "params": [
+      "step:s12",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "sub_any",
+     "parent": 3,
+     "params": [
+      "step:s10",
+      "step:s13"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "step:s15"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s16",
+      "given:y#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "compare_big",
+     "parent": 9,
+     "params": [
+      "step:s16",
+      "given:y#0"
+     ]
+    }
+   ]
+  }
+ ]
+}

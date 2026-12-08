@@ -1,0 +1,945 @@
+{
+ "id": "q83fe9bd56c",
+ "family": "round(n,u)",
+ "givens": {
+  "n": 985411,
+  "u": 100000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      1,
+      4,
+      5,
+      8,
+      9
+     ],
+     "reason": "write the number, 985,411, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_digit:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 5,
+     "reason": "rounding to the nearest 100,000: the hundred-thousands place",
+     "aux": [
+      {
+       "key": "round_digit:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundred-thousands is 8, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more",
+     "aux": [
+      {
+       "key": "round_digit:d",
+       "op": "rnd.decide_down"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 10,
+     "reason": "one more in the hundred-thousands: 9 becomes 10",
+     "after": [
+      "step:s3"
+     ],
+     "aux": [
+      {
+       "key": "round_digit:digits[j]",
+       "op": "cnt.next"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "10 hundred-thousands: write 0 in the hundred-thousands, the ten goes on to the millions",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "the ten becomes 1 in the new millions place",
+     "aux": [
+      {
+       "key": "round_digit:up",
+       "op": "pv.tens_count"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 0,
+     "reason": "0 in the ten-thousands",
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s11",
+      "step:s10",
+      "step:s9",
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 1000000,
+     "reason": "read the rounded number off the chart: 1000000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_digit",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 985,411 by find the halfway number",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      1,
+      4,
+      5,
+      8,
+      9
+     ],
+     "reason": "write the number, 985,411, in the place-value chart, one digit per place",
+     "aux": [
+      {
+       "key": "round_half:n",
+       "op": "pv.split"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 5,
+     "reason": "rounding to the nearest 100,000: the hundred-thousands place",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.place_of_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the hundreds",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the thousands",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ten-thousands",
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 9,
+     "reason": "the multiple below: the hundred-thousands stay 9",
+     "aux": [
+      {
+       "key": "round_half:digits[i]",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0
+     ],
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 900000,
+     "reason": "read the multiple below off the chart: 900000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:u"
+     ],
+     "result": 50000,
+     "reason": "half of 100,000 is 50,000",
+     "aux": [
+      {
+       "key": "round_half:unit",
+       "op": "pv.half_unit"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 950000,
+     "reason": "add the multiple below and half the unit: 900000 + 50000",
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "round_half:half,low",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "step:s10"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "count the places of the number: 6",
+     "in": [
+      0,
+      2,
+      3
+     ],
+     "aux": [
+      {
+       "key": "round_half:mid,n",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "given:n",
+         "step:s11"
+        ],
+        "out": "step:s19",
+        "span": 9
+       }
+      }
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      5,
+      9
+     ],
+     "reason": "write the halfway number, 950,000, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 6,
+     "reason": "count the places of the halfway number: 6",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#5",
+      "step:s13#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 9 and 9",
+     "after": [
+      "step:s16"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#4",
+      "step:s13#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 8 and 5",
+     "after": [
+      "step:s18"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "round up",
+     "reason": "985,411 is past the halfway number 950,000: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "after": [
+      "step:s20"
+     ],
+     "aux": [
+      {
+       "key": "round_half:rel",
+       "op": "rnd.decide_down_half"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "given:u"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100,000, in the place-value chart, one digit per place",
+     "after": [
+      "step:s21"
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "round_half:low,unit",
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s9",
+         "given:u"
+        ],
+        "out": "step:s31",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s3",
+      "step:s22#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4",
+      "step:s22#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s5",
+      "step:s22#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s6",
+      "step:s22#3"
+     ],
+     "result": 0,
+     "reason": "every digit in the thousands is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s7",
+      "step:s22#4"
+     ],
+     "result": 0,
+     "reason": "every digit in the ten-thousands is 0: write 0",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.all_zero"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8",
+      "step:s22#5"
+     ],
+     "result": 10,
+     "reason": "add the hundred-thousands digits: 9 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "10 is 10 or more: keep the 0 in the hundred-thousands and carry 1 to the millions",
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "step:s29#1"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the millions",
+     "aux": [
+      {
+       "key": "columns:carry",
+       "op": "copy"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s30",
+      "step:s29#0",
+      "step:s27",
+      "step:s26",
+      "step:s25",
+      "step:s24",
+      "step:s23"
+     ],
+     "result": 1000000,
+     "reason": "read the sum off the chart: 1000000",
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      4,
+      5
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "round_half",
+     "parent": null,
+     "params": [
+      "given:n",
+      "given:u"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s10",
+      "step:s11"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "given:n",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "compare_big",
+     "parent": 2,
+     "params": [
+      "given:n",
+      "step:s12"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_any",
+     "parent": 0,
+     "params": [
+      "step:s10",
+      "given:u"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "step:s10",
+      "given:u"
+     ]
+    }
+   ]
+  }
+ ]
+}

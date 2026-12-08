@@ -1,0 +1,40 @@
+{
+ "id": "qc97cb9bc30",
+ "family": "quotient(a,b)",
+ "givens": {
+  "a": 40,
+  "b": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 5,
+     "reason": "40 ÷ 8: 8 × 5 = 40",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "quotient",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

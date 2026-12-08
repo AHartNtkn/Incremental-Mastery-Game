@@ -3,16 +3,18 @@
  "about": "Stages run in order by `python3 procedure/pipeline.py run <name> <stage>|all`. 'outputs' documents what a stage writes; rerun a stage when what it reads changed (git shows that).",
  "stages": [
   {
-   "id": "sample",
-   "governs": "note 39 S1-S5; content/grade4/procedure/domain/README.md; content/grade4/DOMAIN.md; procedure/tasks.md row 1",
-   "note": "Chosen inputs, written from sources: domain/sources.csv, domain/items.csv, domain/mapping.py (each in-scope item's family and released numbers) and domain/transcribed.json (items whose release does not show their numbers, transcribed by hand). domain/statements.py writes domain/statements.json, each sampled problem's id, family, givens and weight and nothing else: the skill side reads that file, never the item table's standards, tags or answer formats (procedure/tasks.md).",
+   "id": "collect",
+   "governs": "procedure/P.md \"Step 1: collect problems\", \"Where the graph starts\", \"Sources are evidence, nothing more\", \"A source's story is presentation\"; procedure/tasks.md job 1",
+   "note": "Collected by the collecting thread from the sources (domain/collect/). domain/collect/collect.py writes solve_these.json, each collected problem's blind id, form and givens and nothing else, and base.json; the solving and sorting jobs read only those two files (procedure/tasks.md jobs 2 and 3).",
    "outputs": [
-    "domain/statements.json"
+    "domain/collect/problems.json",
+    "domain/collect/solve_these.json",
+    "domain/collect/base.json"
    ],
    "run": [
     [
      "python3",
-     "domain/statements.py"
+     "domain/collect/collect.py"
     ]
    ]
   },
@@ -30,7 +32,7 @@
     "families.md",
     "bank/*.json"
    ],
-   "note": "Reads domain/statements.json and extend.json (problems written by hand to extend the bank: a step type no sampled problem shows, a gate realization; note 39 S6, P §7.3 step 3). Never reads the sample stage's sources (procedure/tasks.md row 2)."
+   "note": "Reads domain/collect/solve_these.json only (procedure/tasks.md job 2). tools/collected.py holds each form's worked solution."
   },
   {
    "id": "check",

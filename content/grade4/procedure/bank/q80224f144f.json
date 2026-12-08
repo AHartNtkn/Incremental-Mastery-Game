@@ -1,0 +1,40 @@
+{
+ "id": "q80224f144f",
+ "family": "product(a,b)",
+ "givens": {
+  "a": 2,
+  "b": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 14,
+     "reason": "multiply the first factor by the second factor: 2 × 7",
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "multiply",
+     "parent": null,
+     "params": [
+      "given:a",
+      "given:b"
+     ]
+    }
+   ]
+  }
+ ]
+}

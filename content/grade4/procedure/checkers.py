@@ -195,3 +195,16 @@ SAME_TASK = {
     "mul_tens_by_ones": ("mul_1digit", "a multiple of ten times a digit is a number times a digit, done by the "
                                        "same partial products: each executes the other's whole contract"),
 }
+
+
+# ---- the collected forms (tools/collected.py): each judges the answer from the givens alone
+def _fr(v):
+    return _F(v[0], v[1])
+
+
+CHECKERS.update({
+    "quotient_ab": lambda g, p, r: r == ([g["a"] // g["b"], g["a"] % g["b"]] if g["a"] % g["b"] else g["a"] // g["b"]),
+    "rounded_u": lambda g, p, r: r == _round(g["n"], g["u"]),
+    "prime_or_composite": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
+    "frac_xy_relation": lambda g, p, r: r == _rel(_fr(g["x"]), _fr(g["y"])),
+})

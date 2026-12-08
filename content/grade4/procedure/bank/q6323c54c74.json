@@ -1,0 +1,1454 @@
+{
+ "id": "q6323c54c74",
+ "family": "frac_compare(x,y)",
+ "givens": {
+  "x": [
+   7,
+   12
+  ],
+  "y": [
+   49,
+   100
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s35",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 12 nor 100 is a multiple of the other: use 12 × 100",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "frac.decide_same"
+      }
+     ],
+     "in": [
+      0,
+      1
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:x#1",
+      "given:y#1"
+     ],
+     "result": 1200,
+     "reason": "12 × 100: each digit moves 2 places up",
+     "after": [
+      "step:s1"
+     ],
+     "in": [
+      0,
+      1,
+      2
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_d",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "given:y#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:x#0",
+      "given:y#1"
+     ],
+     "result": 700,
+     "reason": "7 × 100: each digit moves 2 places up",
+     "in": [
+      0,
+      1,
+      3
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "given:y#1"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:y#0"
+     ],
+     "result": [
+      9,
+      4
+     ],
+     "reason": "write the second numerator, 49, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "common_scale:a_d,c_n",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "given:x#1"
+        ],
+        "out": "step:s26",
+        "span": 23
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the first denominator, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 4,
+     "reason": "4 × 1 is 4",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s5#1"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s4#1",
+      "place:1"
+     ],
+     "result": 40,
+     "reason": "4 tens is 40",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s5#1",
+      "place:1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10",
+     "aux": [
+      {
+       "key": "partial_products:da",
+       "op": "pv.term"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds",
+     "aux": [
+      {
+       "key": "partial_products:va,vb",
+       "op": "pv.unit_product"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 400,
+     "reason": "4 hundreds: 40 × 10 = 400",
+     "aux": [
+      {
+       "key": "partial_products:p,u",
+       "op": "pv.times_pow10"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#0"
+     ],
+     "result": 8,
+     "reason": "the tens digit of the second numerator times the ones digit of the first denominator: 4 × 2 = 8",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      7
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#1",
+         "step:s5#0"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s11",
+      "place:1"
+     ],
+     "result": 80,
+     "reason": "4 tens × 2 = 8 tens, which is 80",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#1"
+     ],
+     "result": 9,
+     "reason": "9 × 1 is 9",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      8
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s5#1"
+        ],
+        "out": "step:s13",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s13",
+      "place:1"
+     ],
+     "result": 90,
+     "reason": "9 × 1 ten = 9 tens, which is 90",
+     "in": [
+      0,
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 18,
+     "reason": "the ones digit of the second numerator times the ones digit of the first denominator: 9 × 2 = 18",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      9
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s4#0",
+         "step:s5#0"
+        ],
+        "out": "step:s15",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the partial products, 400, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write one of the partial products, 80, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write one of the partial products, 90, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one of the partial products, 18, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s19#0",
+      "step:s16#0",
+      "step:s17#0",
+      "step:s18#0"
+     ],
+     "result": 8,
+     "reason": "8 and only 0s in the ones: bring the 8 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s18#1"
+     ],
+     "result": 17,
+     "reason": "add the tens digits: 8 + 9",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s21",
+      "step:s19#1"
+     ],
+     "result": 18,
+     "reason": "and the next tens digit: 17 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "add.carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "18 is 10 or more: keep the 8 in the tens and carry 1 to the hundreds",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#2",
+      "step:s23#1"
+     ],
+     "result": 5,
+     "reason": "and the 1 carried into the hundreds: 4 + 1",
+     "aux": [
+      {
+       "key": "columns:carry,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s23#0",
+      "step:s20"
+     ],
+     "result": 588,
+     "reason": "read the sum off the chart: 588",
+     "after": [
+      "step:s25"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      1,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one number, 700, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      12,
+      13
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "cmp.digits",
+       "call": {
+        "inputs": [
+         "step:s3",
+         "step:s26"
+        ],
+        "out": "step:s33",
+        "span": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": 3,
+     "reason": "count the places of one number: 3",
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": [
+      8,
+      8,
+      5
+     ],
+     "reason": "write the other number, 588, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 3,
+     "reason": "count the places of the other number: 3",
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s28",
+      "step:s30"
+     ],
+     "result": "=",
+     "reason": "3 places and 3 places",
+     "aux": [
+      {
+       "key": "compare_big:na,nb",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places",
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s27#2",
+      "step:s29#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 7 and 5",
+     "after": [
+      "step:s32"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      12,
+      13
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s33",
+      "step:s2",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "same-size parts: 700 > 588, so the fractions compare the same way",
+     "after": [
+      "step:s34"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:D,n1,n2",
+       "op": "frac.cmp_like"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "common_scale",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:x#1",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:x#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "multiply",
+     "parent": 1,
+     "params": [
+      "given:y#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "partial_products",
+     "parent": 4,
+     "params": [
+      "given:y#0",
+      "given:x#1"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s5#1",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s5#1",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s5#0",
+      "step:s6#1"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "fact_or_one",
+     "parent": 5,
+     "params": [
+      "step:s5#0",
+      "step:s6#0"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "add_many",
+     "parent": 5,
+     "params": [
+      "step:s11",
+      "step:s13",
+      "step:s15",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 11,
+     "name": "column_add_many",
+     "parent": 10,
+     "params": [
+      "step:s11",
+      "step:s13",
+      "step:s15",
+      "step:s16"
+     ]
+    },
+    {
+     "id": 12,
+     "name": "compare",
+     "parent": 0,
+     "params": [
+      "step:s4",
+      "step:s27"
+     ]
+    },
+    {
+     "id": 13,
+     "name": "compare_big",
+     "parent": 12,
+     "params": [
+      "step:s4",
+      "step:s27"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "scale one fraction",
+     "reason": "49 is a multiple of 7: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "whether the numerators are equal, one is a multiple of the other, or neither",
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_same"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_scale_first",
+     "inputs": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "result": "scale the first",
+     "reason": "the first fraction has fewer parts: scale it",
+     "kind": "decision",
+     "options": [
+      "scale the first",
+      "scale the second"
+     ],
+     "feature": "the first fraction has fewer parts",
+     "after": [
+      "step:s1"
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,c_n",
+       "op": "frac.decide_num_scale_first"
+      }
+     ],
+     "in": [
+      0
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "given:y#0",
+      "given:x#0"
+     ],
+     "result": 7,
+     "reason": "49 ÷ 7: 7 × 7 = 49",
+     "after": [
+      "step:s2"
+     ],
+     "in": [
+      0,
+      1
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:big,small",
+       "op": "div.fact",
+       "call": {
+        "inputs": [
+         "given:y#0",
+         "given:x#0"
+        ],
+        "out": "step:s3",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:x#0",
+      "step:s3"
+     ],
+     "result": 49,
+     "reason": "multiply the numerator by the scale: 7 × 7",
+     "in": [
+      0,
+      2
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_n,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#0",
+         "step:s3"
+        ],
+        "out": "step:s4",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4
+     ],
+     "aux": [
+      {
+       "key": "frac_compare:a_d,k",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "given:x#1",
+         "step:s3"
+        ],
+        "out": "step:s14",
+        "span": 10
+       }
+      }
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "step:s5#1"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7",
+     "in": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#1",
+         "step:s3"
+        ],
+        "out": "step:s6",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term",
+     "inputs": [
+      "step:s6",
+      "place:1"
+     ],
+     "result": 70,
+     "reason": "1 ten × 7 = 7 tens, which is 70",
+     "in": [
+      0,
+      3,
+      4
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s3"
+     ],
+     "result": 14,
+     "reason": "the ones digit of the denominator times the ones digit of the scale: 2 × 7 = 14",
+     "in": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "aux": [
+      {
+       "key": "partial_products:da,db",
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s5#0",
+         "step:s3"
+        ],
+        "out": "step:s8",
+        "span": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write the first of the partial products, 70, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write the second of the partial products, 14, in the place-value chart, one digit per place",
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#0",
+      "step:s9#0"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the ones: bring the 4 down",
+     "aux": [
+      {
+       "key": "columns:cell,others",
+       "op": "pv.bring_down"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": 8,
+     "reason": "add the tens digits: 7 + 1",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more",
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 84,
+     "reason": "read the sum off the chart: 84",
+     "after": [
+      "step:s13"
+     ],
+     "aux": [
+      {
+       "key": "any:row",
+       "op": "pv.compose"
+      }
+     ],
+     "in": [
+      0,
+      3,
+      4,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s4",
+      "step:s14",
+      "given:y#0",
+      "given:y#1"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: eighty-fourths are larger than hundredths, so 49/84 is greater than 49/100",
+     "aux": [
+      {
+       "key": "frac_compare:a_d,a_n,c_d,c_n",
+       "op": "frac.via_numerators"
+      }
+     ],
+     "in": [
+      0
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "id": 0,
+     "name": "frac_compare",
+     "parent": null,
+     "params": [
+      "given:x#0",
+      "given:x#1",
+      "given:y#0",
+      "given:y#1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
+     "params": [
+      "given:y#0",
+      "given:x#0"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 0,
+     "params": [
+      "given:x#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "partial_products",
+     "parent": 3,
+     "params": [
+      "given:x#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s6#1",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 4,
+     "params": [
+      "step:s6#0",
+      "step:s4"
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 4,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 7,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ]
+    },
+    {
+     "id": 9,
+     "name": "column_add_many",
+     "parent": 8,
+     "params": [
+      "step:s8",
+      "step:s9"
+     ]
+    }
+   ]
+  }
+ ]
+}
