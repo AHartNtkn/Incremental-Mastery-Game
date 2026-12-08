@@ -56,7 +56,7 @@ Next free number: **162**.
 | [158](158-route-search-over-the-step-library.md) | Claude's research | Rule (P §7.15 item 12) | procedure/routes.py; node status in procedure/dag.py (P §7.15 items 7, 10, 12; §7.16 rule 11) |
 | [159](159-recall-of-a-solved-problem.md) | Claude's research | Open | POOL_PROBLEMS (note 129 §3) under A5's 1-in-10 bound |
 | [160](160-daily-harvests-and-skill-prices.md) | Claude's research | Applied | `game/src/core/economy.ts`: the town's income at the town center, its one-day cap, skill prices and the start under design.md A3, A4 and the economy philosophy |
-| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, coins offer only free openings |
+| [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: ask 126 | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, coins offer only free openings |
 
 ## Interfaces
 
@@ -126,7 +126,7 @@ Next free number: **162**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [126](126-coin-prices-from-the-course-ask.md) | Open ask | On hold | design Part D item 3: a real-time coin income whose earnings by the last lesson do not depend on playtime or how often the player returns (the least fall of a kept skill's income, for each P); mid-course prices and monument prices (rewritten 12-07 from note 138) |
+| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Ready to send (rewritten 12-08) | a real-time coin rate, computed from the player's observed history and growing with learning pace, whose total by mastery is the same at 15 to 180 minutes a day (least ε); prices, gates and monuments on it (notes 161, 148) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
 | [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the project lead's choice (note 138 §5); replaces note 95 P2 |
 | [148](148-unreasonable-wait.md) | Claude's research | In progress | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |

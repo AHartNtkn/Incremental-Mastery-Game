@@ -1,6 +1,6 @@
 # 161. Coin prices without a reference player
 
-**Status:** open (Claude, 2026-12-07); §4 shows Q has no solution under the accepted paragraphs as they stand. Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
+**Status:** open (Claude, 2026-12-07); §4 shows Q had no solution under the paragraphs as they stood; the rate now follows learning pace, and finding that rate is ask 126. Governs: the coin schedule (`game/src/core/coin-schedule.ts`,
 `coins.ts`). Until it is settled no course has coin prices and the game offers only free workshop openings.
 
 **Why it is open.** The coin numbers were computed by notes 85, 88 and 90 on a reference player: the fastest
@@ -108,6 +108,8 @@ The project lead chose the first way out of §4 (2026-12-07): coin income stays 
 how fast the player is learning. A first candidate scales X by φ(t) = n(t)/t, the skills learned per day
 played so far. On §4's set-up, Σ X·φ to the mastery day is 2.32·10⁵, 2.29·10⁵, 2.32·10⁵, 2.88·10⁵ and
 3.15·10⁵ coin-days at 15, 30, 60, 120 and 180 minutes a day: a 1.4-fold spread in place of 10.3-fold. The
-remaining spread comes from fast players' early days, when n/t is high. Next: derive the φ that makes the
-total exactly independent of pace from the course's own quantities, then price (U, ℓ), the gates and the
-monuments on that income.
+remaining spread comes from fast players' early days, when n/t is high. Re-running the planner's own
+forecast of the mastery day weekly, at the minutes a day observed so far, does worse (ε ≈ 0.65), and a rate
+built only from recall relative to 0.9 widens the gap again (ε ≈ 1.4), because the memory-state factor had
+been offsetting the burst. An oracle rate K/T_B is exact. Since leave-one-out needs roughly ε < 1/P, no
+estimator here is good enough, and the question of the least ε, with the prices on top of it, is ask 126.
