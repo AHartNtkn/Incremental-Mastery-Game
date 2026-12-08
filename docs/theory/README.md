@@ -133,8 +133,6 @@ Next free number: **162**.
 
 ## Coordinating the work
 
-The research program on how content work is coordinated across Claude threads (note 92) and the asks it sends.
-
 | Note | Kind | Status | Governs / carried into |
 |---|---|---|---|
 | [92](92-coordination-research-program.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
@@ -142,10 +140,7 @@ The research program on how content work is coordinated across Claude threads (n
 
 ## Numbers not in this folder
 
-Every number below the next free one is either a note above, an ask or answer in
-[`archive/`](archive/), or one of these, deleted when its question was
-withdrawn or its content superseded (git keeps the text: `git show
-<commit>^:<path>`). None holds an answer still in force.
+**Missing numbers.** Some numbers below the next free one have no note. Each of those notes was deleted when its question was withdrawn or answered elsewhere, and the table says which. None of them holds an answer still in force.
 
 | Numbers | What they were | Deleted in | Why |
 |---|---|---|---|
@@ -168,8 +163,7 @@ withdrawn or its content superseded (git keeps the text: `git show
 
 ## Archive: asks sent to outside researchers, and their responses
 
-References only. The rules taken from them live in procedure P, `docs/decisions.md`
-and the notes above, which cite them; the status column says where.
+**The archive.** Every question sent to the outside researchers is kept with its answer, exactly as it arrived. The table says what each answer settled and where that was used.
 
 | Note | Kind | Status | Governs / carried into |
 |---|---|---|---|
