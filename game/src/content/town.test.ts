@@ -69,14 +69,11 @@ describe("the town is read from the town file (design.md, the player's screen: t
   it("refuses buildings with different numbers of upgrades (every building has ℓ_max, note 88 §4b)", () => {
     expect(() => townOf(nodes, { buildings: { [nodes[0].id]: { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }] } } })).toThrow(/different numbers/);
   });
-  it("refuses an art file the town does not draw: an unknown node, upgrade or scenery part", () => {
+  it("ignores files for what the town does not draw: an unknown node, upgrade, scenery part or plot", () => {
     const art = (key: string) => ({ art: { [key]: { svg: "" } } });
-    expect(() => townOf(nodes, art("buildings/nowhere/building"))).toThrow(/not a part/);
-    expect(() => townOf(nodes, art(`buildings/${nodes[0].id}/nope`))).toThrow(/not a part/);
-    expect(() => townOf(nodes, art("scenery/castle"))).toThrow(/not a part/);
-  });
-  it("refuses a plot for a node the DAG does not have", () => {
-    expect(() => townOf(nodes, file({ nowhere: { x: 0, y: 0 } }))).toThrow(/not a node/);
+    const plain = townOf(nodes);
+    for (const extra of [art("buildings/nowhere/building"), art(`buildings/${nodes[0].id}/nope`), art("scenery/castle"), file({ nowhere: { x: 0, y: 0 } })])
+      expect(Object.keys(townOf(nodes, extra).plots)).toEqual(Object.keys(plain.plots));
   });
 });
 

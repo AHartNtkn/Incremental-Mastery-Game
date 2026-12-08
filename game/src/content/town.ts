@@ -62,26 +62,15 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const own = files.buildings ?? {};
   const authored = layout.plots ?? {};
   const ids = new Set(nodes.map((n) => n.id));
-  for (const id of Object.keys(own)) if (!ids.has(id)) throw new Error(`town buildings/${id}/ is not a node of the DAG`);
   const upgradesOf = (id: string) => own[id]?.upgrades ?? defaults.building.upgrades ?? [];
   // Every building has the same number of levels: the coin schedule prices ℓ_max levels per building (note 88 §4b).
   const counts = new Set(nodes.map((n) => upgradesOf(n.id).length));
   if (counts.size > 1) throw new Error(`town buildings have different numbers of upgrades (${[...counts].join(", ")}); every building has ℓ_max (note 88 §4b)`);
-  for (const id of Object.keys(authored)) if (!ids.has(id)) throw new Error(`town layout.json: plot ${id} is not a node of the DAG`);
   const monuments = files.monuments ?? [];
   const seen = new Set<string>();
   for (const m of monuments) {
     if (seen.has(m.id)) throw new Error(`town monuments.json: monument ${m.id} is declared twice`);
     seen.add(m.id);
-  }
-  // Every art file must be one the town draws, so a misnamed file is refused rather than silently unused.
-  for (const key of Object.keys(art)) {
-    const [dir, a, b] = key.split("/");
-    const ok = dir === "scenery" ? b === undefined && (SCENERY as readonly string[]).includes(a)
-      : dir === "monuments" ? b === undefined && seen.has(a)
-      : dir === "buildings" ? ids.has(a) && (b === "building" || upgradesOf(a).some((f) => f.id === b))
-      : false;
-    if (!ok) throw new Error(`town art ${key}.svg is not a part the town draws (game/TOWN.md)`);
   }
   const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/")).sort();
   const dress = (n: Node, at: Point): Building => {
@@ -93,6 +82,7 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   };
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
+  // Files for skills that aren't in the graph are ignored: only what the town draws is read (game/TOWN.md).
   for (const n of nodes) if (authored[n.id]) plots[n.id] = dress(n, authored[n.id]);
   // The stopgap spiral starts outside every authored place (plots and monuments), so it never lands
   // on one (game review 21 F1).
