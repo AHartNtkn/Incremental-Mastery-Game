@@ -3,19 +3,15 @@
 // its URL and its size in pixels.
 //
 // How an image sits in the town: its centre is at its anchor (the plot, the hall, the monument), and it spans
-// PX_PER_UNIT pixels per unit of the town's coordinates. Every image in one building's folder has the same size,
+// PX_PER_UNIT pixels per unit of the town's coordinates (src/content/canvas.ts). Every image in one building's folder has the same size,
 // so the building's image and each upgrade's image are layers of one canvas and line up by construction.
 
 import type { BuildingFile, Layout, Sprite } from "./schema";
+import { PX_PER_UNIT } from "./canvas";
 import DEFAULT_LAYOUT from "../../content/town-defaults/layout.json";
 import DEFAULT_BUILDING from "../../content/town-defaults/building.json";
 
-/** Pixels of art per unit of town coordinates. The town is framed at least 640 × 440 units on a landscape
- *  screen and 340 × 540 on a portrait one (src/ui/Town.tsx), so its closest framing shows about 1.3 CSS pixels
- *  per unit on a 430-pixel-wide phone (3 device pixels each: 3.8) and about 2 on a 1440 × 900 laptop (2 device
- *  pixels each: 4.1). At 4 pixels per unit the art meets the screen near one to one at the closest framing on
- *  the common screens, so it is neither blurred nor larger than it needs to be. */
-export const PX_PER_UNIT = 4;
+export { PX_PER_UNIT };
 
 /** A PNG as imported with "?sprite": its URL and its size in pixels. */
 export type PngFile = { src: string; width: number; height: number };

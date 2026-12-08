@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- The shared drawing library for town art (game/tools/art/art.ts inlines it into every drawing). Its palette is
+     a set of classes, so every piece is painted from the same colours; its symbols are parts any piece may <use>.
+     A maker adds a symbol here when its piece needs one; the orchestrator keeps the whole in order. Each symbol
+     is drawn in town units around its own origin, and says in a comment what it is and where its origin sits. -->
+<defs>
+<style>
+  .outline { stroke: #4a3b30; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+  .shadow { fill: rgba(40, 50, 20, 0.16); }
+  .wall { fill: #efe2c8; } .wall-dark { fill: #d8c6a4; }
+  .timber { fill: #8e5a3c; } .timber-dark { fill: #6b412a; }
+  .roof-red { fill: #b5553c; } .roof-red-dark { fill: #8f3f2b; }
+  .roof-slate { fill: #5f6b7a; } .roof-slate-dark { fill: #48525e; }
+  .roof-thatch { fill: #d9b25e; } .roof-thatch-dark { fill: #b38e3f; }
+  .stone { fill: #b9b3a6; } .stone-dark { fill: #948d80; }
+  .glass { fill: #bfe0ea; } .glass-dark { fill: #8fbfcd; }
+  .leaf { fill: #6fa55a; } .leaf-dark { fill: #4f8442; }
+  .gold { fill: #c8901f; } .cloth-blue { fill: #4f7cb8; } .cloth-red { fill: #c94f4f; } .cloth-green { fill: #5a9a6a; }
+  .ink { fill: #4a3b30; } .paper { fill: #fbf6ea; }
+</style>
+<!-- A window 8 wide and 10 tall, its origin at its centre. -->
+<symbol id="window" overflow="visible"><rect class="glass outline" x="-4" y="-5" width="8" height="10" rx="1"/><path class="outline" fill="none" d="M0 -5 V5 M-4 0 H4"/></symbol>
+<!-- A door 10 wide and 15 tall, its origin at the middle of its threshold. -->
+<symbol id="door" overflow="visible"><path class="timber outline" d="M-5 0 V-11 a5 5 0 0 1 10 0 V0 Z"/><circle class="gold" cx="2.6" cy="-6" r="0.9"/></symbol>
+</defs>
+</svg>
