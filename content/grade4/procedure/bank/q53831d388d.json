@@ -41,7 +41,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": "s2",
@@ -70,7 +71,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": "s3",
@@ -102,7 +104,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": "s4",
@@ -131,7 +134,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": "s5",
@@ -159,7 +163,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": "s6",
@@ -179,7 +184,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "simple_equivalent_fractions"
     }
    ],
    "calls": [
@@ -192,7 +198,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      8
+     ],
+     "out": [
+      "="
+     ],
+     "base": "simple_equivalent_fractions"
     },
     {
      "id": 1,
@@ -203,6 +219,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      1,
+      4,
+      2,
+      8
+     ],
+     "out": [
+      2,
+      2,
+      8
      ]
     },
     {
@@ -212,7 +239,15 @@
      "params": [
       "given:y#1",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      8,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": 3,
@@ -221,7 +256,15 @@
      "params": [
       "given:x#0",
       "step:s3"
-     ]
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -230,6 +273,13 @@
      "params": [
       "step:s4",
       "given:y#0"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
      ]
     }
    ]

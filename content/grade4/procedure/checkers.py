@@ -324,3 +324,112 @@ CHECKERS.update({
     "prime_or_composite": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
     "frac_xy_relation": lambda g, p, r: r == _rel(_fr(g["x"]), _fr(g["y"])),
 })
+
+
+# ---------------------------------------------------------------- amounts in units
+# each unit's size in the smallest unit of its kind, for judging answers in units
+_SIZE = {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000, "in": 1, "ft": 12, "yd": 36, "mi": 63_360, "g": 1, "kg": 1000,
+         "oz": 1, "lb": 16, "mL": 1, "L": 1000, "c": 1, "pt": 2, "qt": 4, "gal": 16, "s": 1, "min": 60, "h": 3600,
+         "day": 86_400, "week": 604_800, "penny": 1, "nickel": 5}
+
+
+def _qv(v):
+    """The value of an amount with a unit, or of an expression of them, in the smallest unit of its kind."""
+    if isinstance(v, list) and v[:1] == ["qty"]:
+        return _dv(v[1]) * _SIZE[v[2]]
+    if isinstance(v, list) and v and v[0] in ("+", "−", "×", "÷"):
+        a, b = _qv(v[1]), _qv(v[2])
+        return {"+": a + b, "−": a - b, "×": a * b, "÷": a / b}[v[0]]
+    return _dv(v)
+
+
+def _q_given(g):
+    q = g["q"]
+    return q if isinstance(q, list) and q and isinstance(q[0], str) else ["qty", q, g["unit"]]
+
+
+def _fit(g):
+    a, s = _qv(g["A"]), _qv(g["s"])
+    q, r = divmod(a, s)
+    return int(q) if not r else [int(q), int(r)]
+
+
+CHECKERS.update({
+    "in_unit": lambda g, p, r: _dv(r) * _SIZE[g["to"]] == _qv(_q_given(g)),
+    "measure_relation": lambda g, p, r: r == _rel(_qv(g["a"]), _qv(g["b"])),
+    "measure_ratio": lambda g, p, r: _dv(r) == _qv(g["a"]) / _qv(g["b"]),
+    "unit_ratio": lambda g, p, r: r == _SIZE[g["a"]] // _SIZE[g["b"]],
+    "measure_total": lambda g, p, r: _dv(r) * _SIZE[g["unit"]] == sum(_qv(x) for x in g["xs"]),
+    "measure_ordered": lambda g, p, r: sorted(r, key=str) == sorted(g["xs"], key=str) and [_qv(x) for x in r] == sorted(
+        (_qv(x) for x in g["xs"]), reverse=g["order"] == "descending"),
+    "measure_greatest": lambda g, p, r: r in g["xs"] and _qv(r) == max(_qv(x) for x in g["xs"]),
+    "fit_count": lambda g, p, r: r == _fit(g),
+})
+
+
+# ---------------------------------------------------------------- number lines and models
+def _line_val(L, k):
+    (i, a), (j, b) = L[1][0], L[1][1]
+    a, b = _dv(a), _dv(b)
+    return a + (k - i) * (b - a) / (j - i)
+
+
+def _line_gap(L):
+    (i, a), (j, b) = L[1][0], L[1][1]
+    return (_dv(b) - _dv(a)) / (j - i)
+
+
+def _line_mark(g):
+    L = g["line"]
+    (i, a) = L[1][0]
+    pos = i + (_dv(g["x"]) - _dv(a)) / _line_gap(L)
+    return int(pos) if pos.denominator == 1 else [int(pos), int(pos) + 1]
+
+
+def _names(r, v):
+    return isinstance(r, list) and len(r) >= 2 and all(isinstance(x, list) and _dv(x) == v for x in r) \
+        and len({tuple(x) for x in r}) == len(r)
+
+
+def _between_ok(g, r):
+    L = g["line"]
+    lo, hi = (_line_val(L, k) for k in g["between"])
+    near, far = (lo, hi) if g["nearer"] == g["between"][0] else (hi, lo)
+    x = _dv(r)
+    return lo < x < hi and abs(x - near) < abs(x - far)
+
+
+def _vs_b(g, r):
+    L = g["line"]
+    if "between" in g:
+        lo, hi = (_line_val(L, k) for k in g["between"])
+        b = _dv(g["b"])
+        return r == (">" if b <= lo else "<" if b >= hi else None)
+    return r == _rel(_line_val(L, L[2]), _dv(g["b"]))
+
+
+def _mv(m):
+    return _F(m["shaded"], m["parts"])
+
+
+CHECKERS.update({
+    "line_value": lambda g, p, r: _dv(r) == _line_val(g["line"], g["line"][2]),
+    "line_mark": lambda g, p, r: r == _line_mark(g),
+    "line_vs_b": lambda g, p, r: _vs_b(g, r),
+    "line_names": lambda g, p, r: _names(r, _line_val(g["line"], g["line"][2])),
+    "line_distance": lambda g, p, r: _dv(r) == abs(_line_val(g["line"], g["line"][2]) - _dv(g["b"])),
+    "line_jump": lambda g, p, r: _dv(r[0]) == abs(g["jump"][1] - g["jump"][0]) * _line_gap(g["line"])
+        and r[1] == (">" if g["jump"][1] > g["jump"][0] else "<"),
+    "line_labels": lambda g, p, r: [_dv(x) for x in r] == [_line_val(g["line"], k) for k in range(g["line"][0])],
+    "line_between": lambda g, p, r: _between_ok(g, r),
+    "line_for_unit": lambda g, p, r: r in g["lines"] and g["x"][1] % r == 0,
+    "model_value": lambda g, p, r: _dv(r) == _mv(g["model"]),
+    "model_names": lambda g, p, r: _names(r, _mv(g["model"])),
+    "model_of": lambda g, p, r: r["parts"] == g["d"] and r["shaded"] == g["n"] and r["wholes"] * g["d"] >= g["n"] > (r["wholes"] - 1) * g["d"] - (1 if r["wholes"] == 1 else 0),
+    "model_of_dec": lambda g, p, r: r["parts"] in (10, 100) and _mv(r) == _dv(g["x"]) and r["wholes"] * r["parts"] >= r["shaded"],
+    "models_total": lambda g, p, r: _dv(r) == sum(_mv(m) for m in g["models"]),
+    "models_equal_to": lambda g, p, r: (r if isinstance(r, list) else [r]) == [i for i, m in enumerate(g["models"]) if _mv(m) == _amt(g["x"])],
+    "fracs_equal_to_model": lambda g, p, r: (r if isinstance(r, list) and r and isinstance(r[0], list) else [r]) == [x for x in g["xs"] if _amt(x) == _mv(g["model"])],
+    "groups_model_of": lambda g, p, r: r == ({"groups": g["k"], "each": g["x"]} if "k" in g else {"groups": g["expr"][1], "each": g["expr"][2]}),
+    "groups_model_value": lambda g, p, r: _dv(r) == g["model"][0]["groups"] * _amt(g["model"][1]),
+})

@@ -41,7 +41,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s2",
@@ -72,7 +73,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s3",
@@ -92,7 +94,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -105,7 +108,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      5,
+      8,
+      7,
+      8
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 1,
@@ -116,6 +129,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      5,
+      8,
+      7,
+      8
+     ],
+     "out": [
+      5,
+      7,
+      8
      ]
     },
     {
@@ -125,6 +149,13 @@
      "params": [
       "given:x#0",
       "given:y#0"
+     ],
+     "values": [
+      5,
+      7
+     ],
+     "out": [
+      "<"
      ]
     }
    ]

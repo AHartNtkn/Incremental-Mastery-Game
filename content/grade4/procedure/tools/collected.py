@@ -751,3 +751,8 @@ def _dec_order(t):
     if "greatest first" in word or word.startswith("greatest"):
         out = out[::-1]
     return ans(t, out, word)
+
+
+# the forms of each topic, registered into FORMS
+import collected_measure  # noqa: E402,F401
+import collected_lines  # noqa: E402,F401

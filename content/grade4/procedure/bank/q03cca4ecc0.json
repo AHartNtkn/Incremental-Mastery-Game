@@ -24,7 +24,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s2",
@@ -53,7 +54,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s3",
@@ -67,7 +69,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s4",
@@ -96,7 +99,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s5",
@@ -112,7 +116,8 @@
       1,
       4,
       5
-     ]
+     ],
+     "base": "properties_within_100"
     }
    ],
    "calls": [
@@ -123,7 +128,15 @@
      "params": [
       "given:a",
       "given:b"
-     ]
+     ],
+     "values": [
+      2,
+      12
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 1,
@@ -132,7 +145,15 @@
      "params": [
       "given:b",
       "given:a"
-     ]
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 2,
@@ -141,7 +162,15 @@
      "params": [
       "step:s1#1",
       "given:a"
-     ]
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 3,
@@ -150,7 +179,15 @@
      "params": [
       "step:s1#0",
       "given:a"
-     ]
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -159,7 +196,15 @@
      "params": [
       "step:s3",
       "step:s4"
-     ]
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 5,
@@ -168,7 +213,15 @@
      "params": [
       "step:s3",
       "step:s4"
-     ]
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   }

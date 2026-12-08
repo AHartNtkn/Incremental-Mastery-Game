@@ -66,7 +66,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s3",
@@ -92,7 +93,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s4",
@@ -110,7 +112,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s5",
@@ -140,7 +143,15 @@
      "params": [
       "given:x#1",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      3,
+      1
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 1,
@@ -149,7 +160,15 @@
      "params": [
       "given:x#0",
       "given:y#0"
-     ]
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   },
@@ -176,7 +195,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s2",
@@ -204,7 +224,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s3",
@@ -232,7 +253,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s4",
@@ -260,7 +282,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s5",
@@ -286,7 +309,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s6",
@@ -351,7 +375,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s9",
@@ -380,7 +405,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s10",
@@ -398,7 +424,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s11",
@@ -429,7 +456,16 @@
       "given:x#0",
       "given:x#1",
       "given:x#2"
-     ]
+     ],
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "out": [
+      11
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": 1,
@@ -438,7 +474,15 @@
      "params": [
       "given:x#0",
       "step:s2#0"
-     ]
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -447,7 +491,15 @@
      "params": [
       "step:s3",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      11
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 3,
@@ -457,7 +509,16 @@
       "given:y#0",
       "given:y#1",
       "given:x#2"
-     ]
+     ],
+     "values": [
+      1,
+      1,
+      4
+     ],
+     "out": [
+      5
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": 4,
@@ -466,7 +527,15 @@
      "params": [
       "step:s2#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      4,
+      1
+     ],
+     "out": [
+      5
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 5,
@@ -475,7 +544,15 @@
      "params": [
       "step:s4",
       "step:s5"
-     ]
+     ],
+     "values": [
+      11,
+      5
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 6,
@@ -484,6 +561,14 @@
      "params": [
       "step:s6",
       "given:x#2"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      1,
+      2
      ]
     },
     {
@@ -493,6 +578,14 @@
      "params": [
       "step:s6",
       "given:x#2"
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      1,
+      2
      ]
     },
     {
@@ -502,7 +595,15 @@
      "params": [
       "step:s8",
       "given:x#2"
-     ]
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 9,
@@ -511,7 +612,15 @@
      "params": [
       "step:s6",
       "step:s9"
-     ]
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      2
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   }

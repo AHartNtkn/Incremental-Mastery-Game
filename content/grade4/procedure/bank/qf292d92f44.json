@@ -41,7 +41,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s2",
@@ -163,7 +164,8 @@
         "span": 6
        }
       }
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s7",
@@ -177,7 +179,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s8",
@@ -195,7 +198,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s9",
@@ -209,7 +213,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s10",
@@ -230,7 +235,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s11",
@@ -293,7 +299,15 @@
      "params": [
       "given:left#1",
       "given:left#2#0"
-     ]
+     ],
+     "values": [
+      60,
+      1
+     ],
+     "out": [
+      60
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 1,
@@ -302,6 +316,13 @@
      "params": [
       "given:right",
       "step:s3#0"
+     ],
+     "values": [
+      10,
+      12
+     ],
+     "out": [
+      120
      ]
     },
     {
@@ -313,6 +334,15 @@
       "step:s2#1",
       "step:s4",
       "step:s2#1"
+     ],
+     "values": [
+      60,
+      12,
+      120,
+      12
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -324,6 +354,17 @@
       "step:s2#1",
       "step:s4",
       "step:s2#1"
+     ],
+     "values": [
+      60,
+      12,
+      120,
+      12
+     ],
+     "out": [
+      60,
+      120,
+      12
      ]
     },
     {
@@ -333,6 +374,13 @@
      "params": [
       "step:s2#0",
       "step:s4"
+     ],
+     "values": [
+      60,
+      120
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -342,6 +390,13 @@
      "params": [
       "step:s2#0",
       "step:s4"
+     ],
+     "values": [
+      60,
+      120
+     ],
+     "out": [
+      "<"
      ]
     }
    ]

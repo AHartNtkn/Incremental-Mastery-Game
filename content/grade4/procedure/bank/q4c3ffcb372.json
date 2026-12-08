@@ -59,7 +59,8 @@
         "span": 5
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s2",
@@ -88,7 +89,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s3",
@@ -102,7 +104,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s4",
@@ -131,7 +134,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s5",
@@ -147,7 +151,8 @@
       1,
       4,
       5
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s6",
@@ -173,7 +178,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s7",
@@ -191,7 +197,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s8",
@@ -217,7 +224,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s9",
@@ -243,7 +251,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s10",
@@ -261,7 +270,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s11",
@@ -288,7 +298,8 @@
      "in": [
       9,
       10
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s12",
@@ -322,7 +333,8 @@
         "span": 9
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s13",
@@ -336,7 +348,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s14",
@@ -353,7 +366,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s15",
@@ -367,7 +381,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s16",
@@ -388,7 +403,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s17",
@@ -408,7 +424,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s18",
@@ -432,7 +449,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s19",
@@ -452,7 +470,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s20",
@@ -476,7 +495,8 @@
       9,
       11,
       12
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s21",
@@ -496,7 +516,8 @@
      ],
      "in": [
       9
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s22",
@@ -516,7 +537,15 @@
      "params": [
       "given:left#1#1",
       "given:left#1#2"
-     ]
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 1,
@@ -525,7 +554,15 @@
      "params": [
       "given:left#1#1",
       "given:left#1#2"
-     ]
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 2,
@@ -534,7 +571,15 @@
      "params": [
       "step:s1#1",
       "given:left#1#2"
-     ]
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 3,
@@ -543,7 +588,15 @@
      "params": [
       "step:s1#0",
       "given:left#1#2"
-     ]
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -552,7 +605,15 @@
      "params": [
       "step:s3",
       "step:s4"
-     ]
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 5,
@@ -561,7 +622,15 @@
      "params": [
       "step:s3",
       "step:s4"
-     ]
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 6,
@@ -570,7 +639,15 @@
      "params": [
       "step:s5",
       "given:left#2#0"
-     ]
+     ],
+     "values": [
+      24,
+      1
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 7,
@@ -579,7 +656,15 @@
      "params": [
       "given:right#1#1",
       "given:right#1#2"
-     ]
+     ],
+     "values": [
+      8,
+      3
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 8,
@@ -588,7 +673,15 @@
      "params": [
       "step:s8",
       "given:right#2#0"
-     ]
+     ],
+     "values": [
+      24,
+      1
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 9,
@@ -599,7 +692,17 @@
       "step:s7#1",
       "step:s10#0",
       "step:s10#1"
-     ]
+     ],
+     "values": [
+      24,
+      4,
+      24,
+      4
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 10,
@@ -610,6 +713,17 @@
       "step:s7#1",
       "step:s10#0",
       "step:s10#1"
+     ],
+     "values": [
+      24,
+      4,
+      24,
+      4
+     ],
+     "out": [
+      24,
+      24,
+      4
      ]
     },
     {
@@ -619,6 +733,13 @@
      "params": [
       "step:s7#0",
       "step:s10#0"
+     ],
+     "values": [
+      24,
+      24
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -628,6 +749,13 @@
      "params": [
       "step:s7#0",
       "step:s10#0"
+     ],
+     "values": [
+      24,
+      24
+     ],
+     "out": [
+      "="
      ]
     }
    ]

@@ -102,7 +102,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": "s4",
@@ -131,7 +132,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s5",
@@ -159,7 +161,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s6",
@@ -192,6 +195,15 @@
       "given:x#1",
       "given:b#0",
       "given:b#1"
+     ],
+     "values": [
+      4,
+      10,
+      1,
+      2
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -203,6 +215,17 @@
       "given:x#1",
       "given:b#0",
       "given:b#1"
+     ],
+     "values": [
+      4,
+      10,
+      1,
+      2
+     ],
+     "out": [
+      4,
+      5,
+      10
      ]
     },
     {
@@ -212,7 +235,15 @@
      "params": [
       "given:x#1",
       "given:b#1"
-     ]
+     ],
+     "values": [
+      10,
+      2
+     ],
+     "out": [
+      5
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": 3,
@@ -221,7 +252,15 @@
      "params": [
       "given:b#0",
       "step:s4"
-     ]
+     ],
+     "values": [
+      1,
+      5
+     ],
+     "out": [
+      5
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -230,6 +269,13 @@
      "params": [
       "given:x#0",
       "step:s5"
+     ],
+     "values": [
+      4,
+      5
+     ],
+     "out": [
+      "<"
      ]
     }
    ]
@@ -286,7 +332,8 @@
         "span": 6
        }
       }
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s3",
@@ -301,7 +348,8 @@
       1,
       2,
       3
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s4",
@@ -319,7 +367,8 @@
       1,
       2,
       3
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s5",
@@ -334,7 +383,8 @@
       1,
       2,
       3
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s6",
@@ -356,7 +406,8 @@
       1,
       2,
       3
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s7",
@@ -428,7 +479,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s10",
@@ -460,6 +512,15 @@
       "given:x#1",
       "given:b#0",
       "given:b#1"
+     ],
+     "values": [
+      4,
+      10,
+      1,
+      2
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -469,6 +530,13 @@
      "params": [
       "given:x#0",
       "given:x#1"
+     ],
+     "values": [
+      4,
+      10
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -478,6 +546,13 @@
      "params": [
       "step:s2",
       "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -487,6 +562,13 @@
      "params": [
       "step:s2",
       "given:x#1"
+     ],
+     "values": [
+      8,
+      10
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -496,6 +578,13 @@
      "params": [
       "given:b#0",
       "given:b#1"
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -505,6 +594,13 @@
      "params": [
       "step:s9",
       "given:b#1"
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      "="
      ]
     }
    ]

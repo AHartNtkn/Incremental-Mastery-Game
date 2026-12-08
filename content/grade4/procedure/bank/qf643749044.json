@@ -24,7 +24,8 @@
      "reason": "8 ÷ 2: 2 × 4 = 8",
      "in": [
       0
-     ]
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": "s2",
@@ -37,7 +38,8 @@
      "reason": "12 ÷ 2: 2 × 6 = 12",
      "in": [
       1
-     ]
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": "s3",
@@ -55,7 +57,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     }
    ],
    "calls": [
@@ -66,7 +69,15 @@
      "params": [
       "given:x#0",
       "given:k"
-     ]
+     ],
+     "values": [
+      8,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": 1,
@@ -75,7 +86,15 @@
      "params": [
       "given:x#1",
       "given:k"
-     ]
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "fact_quotient"
     }
    ]
   }

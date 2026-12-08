@@ -71,7 +71,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s3",
@@ -89,7 +90,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s4",
@@ -128,7 +130,8 @@
      "in": [
       2,
       3
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s6",
@@ -146,7 +149,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s7",
@@ -172,7 +176,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s8",
@@ -190,7 +195,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s9",
@@ -217,7 +223,8 @@
      "in": [
       5,
       6
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s10",
@@ -248,7 +255,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s11",
@@ -268,7 +276,8 @@
      ],
      "in": [
       5
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s12",
@@ -288,7 +297,15 @@
      "params": [
       "given:left#1#1#0",
       "given:left#1#2#0"
-     ]
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 1,
@@ -297,7 +314,15 @@
      "params": [
       "given:left#1#1#0",
       "given:left#1#2#0"
-     ]
+     ],
+     "values": [
+      1,
+      2
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 2,
@@ -306,7 +331,15 @@
      "params": [
       "step:s3#0",
       "given:left#2#0"
-     ]
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 3,
@@ -315,7 +348,15 @@
      "params": [
       "step:s3#0",
       "given:left#2#0"
-     ]
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 4,
@@ -324,7 +365,15 @@
      "params": [
       "given:right#1",
       "given:right#2#0"
-     ]
+     ],
+     "values": [
+      3,
+      2
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 5,
@@ -335,7 +384,17 @@
       "step:s6#1",
       "step:s8#0",
       "step:s8#1"
-     ]
+     ],
+     "values": [
+      6,
+      3,
+      6,
+      3
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 6,
@@ -346,6 +405,17 @@
       "step:s6#1",
       "step:s8#0",
       "step:s8#1"
+     ],
+     "values": [
+      6,
+      3,
+      6,
+      3
+     ],
+     "out": [
+      6,
+      6,
+      3
      ]
     },
     {
@@ -355,6 +425,13 @@
      "params": [
       "step:s6#0",
       "step:s8#0"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
      ]
     }
    ]

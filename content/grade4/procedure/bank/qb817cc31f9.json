@@ -25,7 +25,8 @@
       {
        "op": "cnt.prev"
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s2",
@@ -68,7 +69,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s4",
@@ -97,7 +99,15 @@
      "params": [
       "step:s3#0",
       "given:a#0"
-     ]
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   },
@@ -146,7 +156,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s3",
@@ -197,7 +208,15 @@
      "params": [
       "step:s2#0",
       "given:a#0"
-     ]
+     ],
+     "values": [
+      12,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 1,
@@ -206,6 +225,13 @@
      "params": [
       "step:s3",
       "given:a#1"
+     ],
+     "values": [
+      8,
+      12
+     ],
+     "out": [
+      8
      ]
     }
    ]

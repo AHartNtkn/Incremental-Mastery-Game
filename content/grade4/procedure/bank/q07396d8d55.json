@@ -48,7 +48,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": "s2",
@@ -92,7 +93,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s4",
@@ -171,7 +173,8 @@
         "span": 9
        }
       }
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s7",
@@ -185,7 +188,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s8",
@@ -202,7 +206,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s9",
@@ -216,7 +221,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s10",
@@ -237,7 +243,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s11",
@@ -281,7 +288,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s13",
@@ -325,7 +333,8 @@
       2,
       4,
       5
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s15",
@@ -365,7 +374,15 @@
      "params": [
       "given:left#1",
       "given:left#2#0"
-     ]
+     ],
+     "values": [
+      1,
+      10
+     ],
+     "out": [
+      10
+     ],
+     "base": "properties_within_100"
     },
     {
      "id": 1,
@@ -374,7 +391,15 @@
      "params": [
       "given:right#1",
       "given:right#2#0"
-     ]
+     ],
+     "values": [
+      5,
+      2
+     ],
+     "out": [
+      10
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -385,6 +410,15 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      10,
+      12,
+      10,
+      12
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -396,6 +430,17 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      10,
+      12,
+      10,
+      12
+     ],
+     "out": [
+      10,
+      10,
+      12
      ]
     },
     {
@@ -405,6 +450,13 @@
      "params": [
       "step:s2#0",
       "step:s4#0"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -414,6 +466,13 @@
      "params": [
       "step:s2#0",
       "step:s4#0"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      "="
      ]
     }
    ]

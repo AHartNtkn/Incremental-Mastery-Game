@@ -44,7 +44,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s2",
@@ -62,7 +63,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s3",
@@ -89,7 +91,8 @@
      "in": [
       1,
       2
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s4",
@@ -123,7 +126,8 @@
         "span": 9
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s5",
@@ -137,7 +141,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s6",
@@ -154,7 +159,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s7",
@@ -168,7 +174,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s8",
@@ -189,7 +196,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s9",
@@ -209,7 +217,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s10",
@@ -233,7 +242,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s11",
@@ -253,7 +263,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s12",
@@ -277,7 +288,8 @@
       1,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s13",
@@ -297,7 +309,8 @@
      ],
      "in": [
       1
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -308,7 +321,15 @@
      "params": [
       "given:a#1",
       "given:a#2#0"
-     ]
+     ],
+     "values": [
+      3,
+      5
+     ],
+     "out": [
+      15
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 1,
@@ -319,7 +340,17 @@
       "step:s2#1",
       "given:b#0",
       "given:b#1"
-     ]
+     ],
+     "values": [
+      15,
+      6,
+      15,
+      6
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 2,
@@ -330,6 +361,17 @@
       "step:s2#1",
       "given:b#0",
       "given:b#1"
+     ],
+     "values": [
+      15,
+      6,
+      15,
+      6
+     ],
+     "out": [
+      15,
+      15,
+      6
      ]
     },
     {
@@ -339,6 +381,13 @@
      "params": [
       "step:s2#0",
       "given:b#0"
+     ],
+     "values": [
+      15,
+      15
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -348,6 +397,13 @@
      "params": [
       "step:s2#0",
       "given:b#0"
+     ],
+     "values": [
+      15,
+      15
+     ],
+     "out": [
+      "="
      ]
     }
    ]

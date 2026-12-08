@@ -102,7 +102,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": "s4",
@@ -131,7 +132,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s5",
@@ -159,7 +161,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s6",
@@ -201,6 +204,15 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      2,
+      6,
+      4,
+      12
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -212,6 +224,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      2,
+      6,
+      4,
+      12
+     ],
+     "out": [
+      4,
+      4,
+      12
      ]
     },
     {
@@ -221,7 +244,15 @@
      "params": [
       "given:y#1",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      12,
+      6
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": 3,
@@ -230,7 +261,15 @@
      "params": [
       "given:x#0",
       "step:s4"
-     ]
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -239,6 +278,13 @@
      "params": [
       "step:s5",
       "given:y#0"
+     ],
+     "values": [
+      4,
+      4
+     ],
+     "out": [
+      "="
      ]
     }
    ]
@@ -302,7 +348,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": "s3",
@@ -330,7 +377,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s4",
@@ -358,7 +406,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s5",
@@ -401,6 +450,15 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      2,
+      6,
+      4,
+      12
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -410,7 +468,15 @@
      "params": [
       "given:y#0",
       "given:x#0"
-     ]
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      2
+     ],
+     "base": "fact_quotient"
     },
     {
      "id": 2,
@@ -419,7 +485,15 @@
      "params": [
       "given:x#0",
       "step:s3"
-     ]
+     ],
+     "values": [
+      2,
+      2
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 3,
@@ -428,7 +502,15 @@
      "params": [
       "given:x#1",
       "step:s3"
-     ]
+     ],
+     "values": [
+      6,
+      2
+     ],
+     "out": [
+      12
+     ],
+     "base": "one_digit_product"
     }
    ]
   }

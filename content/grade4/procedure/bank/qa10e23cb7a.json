@@ -41,7 +41,8 @@
      "in": [
       0,
       1
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s2",
@@ -73,7 +74,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s3",
@@ -102,7 +104,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s4",
@@ -131,7 +134,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s5",
@@ -159,7 +163,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s6",
@@ -179,7 +184,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -192,7 +198,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      1,
+      6,
+      1,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 1,
@@ -203,6 +219,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
+     ],
+     "values": [
+      1,
+      6,
+      1,
+      4
+     ],
+     "out": [
+      4,
+      6,
+      24
      ]
     },
     {
@@ -212,7 +239,15 @@
      "params": [
       "given:x#1",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      6,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 3,
@@ -221,7 +256,15 @@
      "params": [
       "given:x#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      1,
+      4
+     ],
+     "out": [
+      4
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 4,
@@ -230,7 +273,15 @@
      "params": [
       "given:y#0",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      1,
+      6
+     ],
+     "out": [
+      6
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 5,
@@ -239,6 +290,13 @@
      "params": [
       "step:s4",
       "step:s5"
+     ],
+     "values": [
+      4,
+      6
+     ],
+     "out": [
+      "<"
      ]
     }
    ]
@@ -271,7 +329,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s2",
@@ -289,7 +348,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -302,7 +362,17 @@
       "given:x#1",
       "given:y#0",
       "given:y#1"
-     ]
+     ],
+     "values": [
+      1,
+      6,
+      1,
+      4
+     ],
+     "out": [
+      "<"
+     ],
+     "base": "compare_same_part"
     }
    ]
   }

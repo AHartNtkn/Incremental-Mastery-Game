@@ -39,7 +39,8 @@
         "span": 3
        }
       }
-     ]
+     ],
+     "base": "place_value_within_1000"
     },
     {
      "id": "s2",
@@ -68,7 +69,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s3",
@@ -93,6 +95,13 @@
      "params": [
       "given:a",
       "given:b"
+     ],
+     "values": [
+      4,
+      700
+     ],
+     "out": [
+      2800
      ]
     },
     {
@@ -102,6 +111,13 @@
      "params": [
       "given:b",
       "given:a"
+     ],
+     "values": [
+      700,
+      4
+     ],
+     "out": [
+      2800
      ]
     },
     {
@@ -111,7 +127,15 @@
      "params": [
       "step:s1#2",
       "given:a"
-     ]
+     ],
+     "values": [
+      7,
+      4
+     ],
+     "out": [
+      28
+     ],
+     "base": "one_digit_product"
     }
    ]
   }

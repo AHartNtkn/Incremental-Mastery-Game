@@ -29,7 +29,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s2",
@@ -47,7 +48,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s3",
@@ -71,7 +73,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s4",
@@ -86,7 +89,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s5",
@@ -104,7 +108,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s6",
@@ -123,7 +128,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     }
    ],
    "calls": [
@@ -134,7 +140,15 @@
      "params": [
       "given:n",
       "given:u"
-     ]
+     ],
+     "values": [
+      63,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "round_within_1000"
     }
    ]
   },
@@ -161,7 +175,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s2",
@@ -179,7 +194,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s3",
@@ -194,7 +210,8 @@
      ],
      "after": [
       "step:s2"
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s4",
@@ -215,7 +232,8 @@
      ],
      "after": [
       "step:s2"
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s5",
@@ -234,7 +252,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s6",
@@ -252,7 +271,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s7",
@@ -280,7 +300,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s8",
@@ -308,7 +329,8 @@
         "span": 8
        }
       }
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s9",
@@ -325,7 +347,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s10",
@@ -339,7 +362,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s11",
@@ -360,7 +384,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s12",
@@ -380,7 +405,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s13",
@@ -404,7 +430,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s14",
@@ -424,7 +451,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s15",
@@ -448,7 +476,8 @@
       0,
       2,
       3
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s16",
@@ -466,7 +495,8 @@
      "feature": "the number is at or past the halfway number",
      "in": [
       0
-     ]
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": "s17",
@@ -494,7 +524,15 @@
      "params": [
       "given:n",
       "given:u"
-     ]
+     ],
+     "values": [
+      63,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "round_within_1000"
     },
     {
      "id": 1,
@@ -503,7 +541,15 @@
      "params": [
       "step:s6",
       "step:s7"
-     ]
+     ],
+     "values": [
+      60,
+      5
+     ],
+     "out": [
+      65
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 2,
@@ -512,6 +558,13 @@
      "params": [
       "given:n",
       "step:s8"
+     ],
+     "values": [
+      63,
+      65
+     ],
+     "out": [
+      "<"
      ]
     },
     {
@@ -521,6 +574,13 @@
      "params": [
       "given:n",
       "step:s8"
+     ],
+     "values": [
+      63,
+      65
+     ],
+     "out": [
+      "<"
      ]
     }
    ]

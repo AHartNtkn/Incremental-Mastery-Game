@@ -48,7 +48,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s2",
@@ -66,7 +67,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s3",
@@ -92,7 +94,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s4",
@@ -110,7 +113,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s5",
@@ -137,7 +141,8 @@
      "in": [
       2,
       3
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s6",
@@ -168,7 +173,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s7",
@@ -188,7 +194,8 @@
      ],
      "in": [
       2
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -199,7 +206,15 @@
      "params": [
       "given:a#1",
       "given:a#2#0"
-     ]
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 1,
@@ -208,7 +223,15 @@
      "params": [
       "given:b#1",
       "given:b#2#0"
-     ]
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -219,7 +242,17 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
-     ]
+     ],
+     "values": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 3,
@@ -230,6 +263,17 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "out": [
+      8,
+      8,
+      8
      ]
     },
     {
@@ -239,6 +283,13 @@
      "params": [
       "step:s2#0",
       "step:s4#0"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     }
    ]
@@ -271,7 +322,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s2",
@@ -289,7 +341,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s3",
@@ -315,7 +368,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s4",
@@ -333,7 +387,8 @@
       {
        "op": "frac.of_parts"
       }
-     ]
+     ],
+     "base": "fraction_from_parts"
     },
     {
      "id": "s5",
@@ -348,7 +403,8 @@
       2,
       3,
       4
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s6",
@@ -363,7 +419,8 @@
       2,
       5,
       6
-     ]
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": "s7",
@@ -382,7 +439,8 @@
      ],
      "in": [
       2
-     ]
+     ],
+     "base": "compare_same_part"
     }
    ],
    "calls": [
@@ -393,7 +451,15 @@
      "params": [
       "given:a#1",
       "given:a#2#0"
-     ]
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 1,
@@ -402,7 +468,15 @@
      "params": [
       "given:b#1",
       "given:b#2#0"
-     ]
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -413,7 +487,17 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
-     ]
+     ],
+     "values": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "out": [
+      "="
+     ],
+     "base": "compare_same_part"
     },
     {
      "id": 3,
@@ -422,6 +506,13 @@
      "params": [
       "step:s2#0",
       "step:s2#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -431,6 +522,13 @@
      "params": [
       "step:s2#0",
       "step:s2#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -440,6 +538,13 @@
      "params": [
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -449,6 +554,13 @@
      "params": [
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     }
    ]

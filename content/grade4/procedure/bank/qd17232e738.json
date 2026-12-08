@@ -36,7 +36,8 @@
      ],
      "in": [
       0
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s2",
@@ -64,7 +65,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": "s3",
@@ -92,7 +94,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "whole_numbers_as_fractions"
     }
    ],
    "calls": [
@@ -104,7 +107,16 @@
       "given:x#0",
       "given:x#1",
       "given:u#1"
-     ]
+     ],
+     "values": [
+      2,
+      1,
+      4
+     ],
+     "out": [
+      9
+     ],
+     "base": "whole_numbers_as_fractions"
     },
     {
      "id": 1,
@@ -113,7 +125,15 @@
      "params": [
       "given:x#0",
       "step:s1#0"
-     ]
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -122,7 +142,15 @@
      "params": [
       "step:s2",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   }

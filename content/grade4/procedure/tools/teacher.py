@@ -824,6 +824,10 @@ def divide(t, a, b, what="the number being divided", need_q=True):
         D = chart(t, a, what)
         q = t.step("pv.tens_count", [a], f"{a.value:,} has {a.value // 10:,} tens: {a.value // 10:,} groups of ten, and the ones digit, {D[0].value}, is left")
         return q, D[0]
+    if b.value >= 100 and P._pow10(b.value):
+        # by a power of ten: the digits from its place up are the groups, the rest is left (place value)
+        r = t.step("pv.wholes_and_rest", [a, b], f"{a.value:,} is {a.value // b.value:,} groups of {b.value:,} and {a.value % b.value:,} more")
+        return r[0], r[1]
     if a.value < 10 * b.value:
         q = t.step("div.qdigit" if b.value <= 9 else "div.qdigit_2", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
         used = (fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used") if b.value <= 9
@@ -847,7 +851,7 @@ def divide(t, a, b, what="the number being divided", need_q=True):
             if part.value:     # 0 units: no group is possible, nothing to decide (§7.15 item 13)
                 t.step("div.decide_divide", [part, b], f"{part.value} {PLACE[k]} is less than {b.value}: no group of {b.value} {PLACE[k]}", opts)
             if qdigits:
-                qdigits.append(t.step("div.qdigit", [part, b], f"so 0 in the {PLACE[k]} of the quotient"))
+                qdigits.append(t.step("div.qdigit" if b.value <= 9 else "div.qdigit_2", [part, b], f"so 0 in the {PLACE[k]} of the quotient"))
             left = part
             continue
         t.step("div.decide_divide", [part, b], f"{part.value} {PLACE[k]} is at least {b.value}: make groups of {b.value}", opts)
@@ -880,6 +884,15 @@ def quotient(t, a, b, what="the number being divided"):
         return t.step("pv.place_ratio", [a, b], f"{a.value:,} is {b.value:,} with its digits moved {len(str(a.value)) - len(str(b.value))} place{'s' if len(str(a.value)) - len(str(b.value)) > 1 else ''} left: {a.value // b.value:,} times")
     if ok("div.fact", [a.value, b.value]):
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
+    k = min(len(str(a.value)) - len(str(a.value).rstrip("0")), len(str(b.value)) - len(str(b.value).rstrip("0")))
+    if k and b.value >= 10:
+        # both end in zeros: count both in the unit of the place their zeros share, then divide those counts
+        u = place(k)
+        a2 = t.step("pv.count_units", [a, u], f"{a.value:,} is {a.value // 10 ** k:,} {PLACE[k]}")
+        if b.value == 10 ** k:
+            return a2
+        b2 = t.step("pv.count_units", [b, u], f"{b.value:,} is {b.value // 10 ** k:,} {PLACE[k]}")
+        return quotient(t, a2, b2, what)
     q, r = divide(t, a, b, what)
     if r.value:
         raise ValueError(f"{a.value} ÷ {b.value} is not exact")

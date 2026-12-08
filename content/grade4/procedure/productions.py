@@ -47,6 +47,14 @@ def _figure_name(f):
     return None
 
 
+# how many of the smaller unit make one of the larger, for each pair a grade 4 learner is told outright; any other
+# pair of units of one kind is reached through these, one pair at a time
+_UNIT_FACTOR = {("km", "m"): 1000, ("m", "cm"): 100, ("cm", "mm"): 10, ("kg", "g"): 1000, ("L", "mL"): 1000,
+                ("mi", "ft"): 5280, ("yd", "ft"): 3, ("ft", "in"): 12, ("lb", "oz"): 16,
+                ("gal", "qt"): 4, ("qt", "pt"): 2, ("pt", "c"): 2,
+                ("week", "day"): 7, ("day", "h"): 24, ("h", "min"): 60, ("min", "s"): 60, ("nickel", "penny"): 5}
+
+
 def _int(*xs):
     return all(isinstance(x, int) and not isinstance(x, bool) for x in xs)
 
@@ -475,7 +483,7 @@ PRODUCTIONS = {
     # digits written side by side, the highest place first, read as one number (a count of the lowest place's
     # unit: 3 hundreds left and 6 tens are 36 tens); a 0 in front reads as nothing
     "pv.compose": dict(role="execute", arity=None, run=lambda v: int("".join(str(d) for d in v)),
-                       in_bounds=lambda v: 1 <= len(v) <= 7 and _digit(*v)),
+                       in_bounds=lambda v: 1 <= len(v) <= 7 and _int(v[0]) and 0 <= v[0] <= 9_999 and _digit(*v[1:])),
     # a digit, or a count of one place's units, written as a number from its place (inputs: the count and the
     # place, counted from the ones, read off the chart's column or found by a step): one schema whatever the
     # place (P §7.3; LOG item 70). 36 tens is 360.
@@ -489,7 +497,7 @@ PRODUCTIONS = {
     # a count of tenths or hundredths as wholes and what is left (inputs: the count, 10 or 100): the digits above the
     # tens (or hundreds) place are the wholes
     "pv.wholes_and_rest": dict(role="execute", arity=2, run=lambda v: [v[0] // v[1], v[0] % v[1]],
-                               in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and v[0] >= v[1]),
+                               in_bounds=lambda v: _int(*v) and _pow10(v[1]) and 0 <= v[0] <= 9_999_999),
     # wholes and a fraction written as one mixed number (inputs: the wholes, the fraction)
     "mix.write": dict(role="execute", arity=2, run=lambda v: [v[0], v[1][0], v[1][1]],
                       in_bounds=lambda v: _int(v[0]) and v[0] >= 1 and isinstance(v[1], list) and len(v[1]) == 2 and 0 < v[1][0] < v[1][1]),
@@ -548,6 +556,10 @@ PRODUCTIONS = {
     "pv.half_unit": dict(role="execute", arity=1, run=lambda v: v[0] // 2, in_bounds=lambda v: _pow10(v[0])),
     "pv.units_in": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                         in_bounds=lambda v: _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]),
+    # a number ending in zeros counted in the unit of a place: 6,000 is 6 thousands, 2,500 is 25 hundreds
+    # (inputs: the number and the place, counted from the ones)
+    "pv.count_units": dict(role="execute", arity=2, run=lambda v: v[0] // 10 ** v[1],
+                           in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 6 and 0 < v[0] <= 9_999_999 and v[0] % 10 ** v[1] == 0),
     "pv.place_ratio": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                            in_bounds=lambda v: _int(*v) and v[1] > 0 and v[0] % v[1] == 0 and _pow10(v[0] // v[1])
                            and str(v[0]).rstrip("0") == str(v[1]).rstrip("0")),
@@ -634,7 +646,7 @@ PRODUCTIONS = {
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1] and v[0] % v[1] != 0),
     # the digit of a quotient by a two-digit divisor: the most groups of it that fit, found by its multiples
     "div.qdigit_2": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
-                         in_bounds=lambda v: _int(*v) and 10 <= v[1] <= 99 and 0 <= v[0] < 10 * v[1]),
+                         in_bounds=lambda v: _int(*v) and 10 <= v[1] <= 9_999 and 0 <= v[0] < 10 * v[1]),
     # divisibility by the ones digit: input the ones digit
     "test.even": dict(role="infer", arity=1, run=lambda v: v[0] % 2 == 0, in_bounds=lambda v: _digit(v[0])),
     "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
@@ -656,7 +668,7 @@ PRODUCTIONS = {
     "sub.decide_no_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "no regroup", 2, lambda v: _digit(*v)),
     "sub.decide_look_further": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "look further left", 1, lambda v: _digit(v[0])),
     "sub.decide_lend_here": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "take one here", 1, lambda v: _digit(v[0])),
-    "div.decide_divide": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "divide", 2, lambda v: _int(*v) and 1 <= v[1] <= 99),
+    "div.decide_divide": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "divide", 2, lambda v: _int(*v) and 1 <= v[1] <= 9_999),
     "div.decide_zero": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "zero in this place", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
 
     # ---- rounding
@@ -760,15 +772,24 @@ PRODUCTIONS = {
 
     # ---- pictures: counting and reading
     "cnt.parts": dict(role="execute", arity=1, run=lambda v: v[0]["parts"], in_bounds=lambda v: _shape(v[0]) and 1 <= v[0]["parts"] <= 12),
-    "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0]["shaded"], in_bounds=lambda v: _shape(v[0]) and 0 <= v[0]["shaded"] <= v[0]["parts"] <= 12),
+    "cnt.shaded": dict(role="execute", arity=1, run=lambda v: v[0]["shaded"], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] <= 12 and 0 <= v[0]["shaded"] <= v[0]["parts"] * v[0].get("wholes", 1)),
+    # the gaps between two marks of a number line, counted (inputs: the two marks, counted from the line's left end)
+    "line.gaps": dict(role="execute", arity=2, run=lambda v: v[1] - v[0], in_bounds=lambda v: _int(*v) and 0 <= v[0] < v[1] <= 40),
+    # a model of n/d drawn: wholes cut into d equal parts, n of them shaded, as many wholes as the parts fill
+    # (inputs: n and d, and the number of wholes where it is more than one)
+    "draw.frac_model": dict(role="execute", arity=None, run=lambda v: {"wholes": v[2] if len(v) == 3 else 1, "parts": v[1], "shaded": v[0]},
+                            in_bounds=lambda v: len(v) in (2, 3) and _int(*v) and v[1] >= 1 and 0 <= v[0] <= v[1] * (v[2] if len(v) == 3 else 1)),
+    # k equal groups of an amount, drawn (inputs: k and the amount in each)
+    "draw.groups": dict(role="execute", arity=2, run=lambda v: {"groups": v[0], "each": v[1]}, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 20),
+    # the groups of a drawing of equal groups, counted
+    "cnt.groups": dict(role="execute", arity=1, run=lambda v: v[0]["groups"], in_bounds=lambda v: isinstance(v[0], dict) and _int(v[0].get("groups"))),
     "cnt.items": dict(role="execute", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 12),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
     "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
 
     # ---- measurement and geometry
-    "unit.factor": dict(role="execute", arity=2, run=lambda v: {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100,
-                                                               ("cm", "mm"): 10, ("h", "min"): 60, ("min", "s"): 60, ("yd", "ft"): 3, ("ft", "in"): 12}.get((v[0], v[1])),
-                        in_bounds=lambda v: (v[0], v[1]) in {("L", "mL"), ("kg", "g"), ("km", "m"), ("m", "cm"), ("cm", "mm"), ("h", "min"), ("min", "s"), ("yd", "ft"), ("ft", "in")}),
+    "unit.factor": dict(role="execute", arity=2, run=lambda v: _UNIT_FACTOR.get((v[0], v[1])),
+                        in_bounds=lambda v: (v[0], v[1]) in _UNIT_FACTOR),
     "unit.compare": dict(role="infer", arity=2, run=lambda v: _rel(*[{"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}[u] for u in v]),
                          in_bounds=lambda v: all(u in ("mm", "cm", "m", "km") for u in v)),
     "ang.full_turn": dict(role="recognize", arity=1, run=lambda v: 360, in_bounds=lambda v: v[0] == "circle"),
@@ -867,7 +888,7 @@ PRODUCTIONS = {
     # a straight angle measures 180° (input: the clause that names it)
     "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
-    "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0]["shaded"], v[0]["parts"]], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] in (10, 100) and 0 <= v[0]["shaded"] <= v[0]["parts"]),
+    "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0]["shaded"], v[0]["parts"]], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] in (10, 100) and 0 <= v[0]["shaded"] <= v[0]["parts"] * v[0].get("wholes", 1)),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
     # inputs: the card and the cards not yet placed (it among them); the checks or decisions that let it go here
     # are steps it waits on (`after`), not inputs; the result is the card and its place, counted from the ones (cards fill the places from the
@@ -1142,8 +1163,7 @@ PRODUCTIONS["mul.square_fact"]["domain"] = [[n * n] for n in range(1, 11)]
 PRODUCTIONS["frac.via_benchmark"]["domain"] = [[a, b] for a in "<=>" for b in "<=>" if PRODUCTIONS["frac.via_benchmark"]["in_bounds"]([a, b])]
 #   two metric length units; one unit's factor to the next smaller
 PRODUCTIONS["unit.compare"]["domain"] = [[a, b] for a in ("mm", "cm", "m", "km") for b in ("mm", "cm", "m", "km")]
-PRODUCTIONS["unit.factor"]["domain"] = [list(t) for t in (("L", "mL"), ("kg", "g"), ("km", "m"), ("m", "cm"), ("cm", "mm"),
-                                                          ("h", "min"), ("min", "s"), ("yd", "ft"), ("ft", "in"))]
+PRODUCTIONS["unit.factor"]["domain"] = [list(k) for k in _UNIT_FACTOR]
 #   a shape named by its sides
 PRODUCTIONS["geo.side_count"]["domain"] = [["triangle"], ["square"], ["rectangle"]]
 #   the unit of a place (10 to 1,000,000), halved to find the halfway mark

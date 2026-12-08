@@ -53,7 +53,8 @@
       {
        "op": "cnt.prev"
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s3",
@@ -96,7 +97,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s5",
@@ -122,7 +124,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s6",
@@ -151,7 +154,15 @@
      "params": [
       "given:x#1",
       "step:s4#0"
-     ]
+     ],
+     "values": [
+      4,
+      10
+     ],
+     "out": [
+      14
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 1,
@@ -160,7 +171,15 @@
      "params": [
       "step:s5",
       "given:y#0"
-     ]
+     ],
+     "values": [
+      14,
+      8
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
     }
    ]
   },
@@ -215,7 +234,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s3",
@@ -241,7 +261,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": "s4",
@@ -293,6 +314,14 @@
       "given:x#0",
       "given:x#1",
       "given:x#2"
+     ],
+     "values": [
+      1,
+      4,
+      10
+     ],
+     "out": [
+      14
      ]
     },
     {
@@ -302,7 +331,15 @@
      "params": [
       "step:s2#0",
       "given:x#1"
-     ]
+     ],
+     "values": [
+      10,
+      4
+     ],
+     "out": [
+      14
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 2,
@@ -311,7 +348,15 @@
      "params": [
       "step:s3",
       "given:y#0"
-     ]
+     ],
+     "values": [
+      14,
+      8
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 3,
@@ -320,6 +365,13 @@
      "params": [
       "step:s4",
       "given:x#2"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      6
      ]
     }
    ]

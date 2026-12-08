@@ -48,7 +48,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s2",
@@ -92,7 +93,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": "s4",
@@ -168,7 +170,8 @@
         "span": 1
        }
       }
-     ]
+     ],
+     "base": "compare_within_1000"
     },
     {
      "id": "s7",
@@ -199,7 +202,15 @@
      "params": [
       "given:a#1",
       "given:a#2#0"
-     ]
+     ],
+     "values": [
+      4,
+      2
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 1,
@@ -208,7 +219,15 @@
      "params": [
       "given:b#1",
       "given:b#2#0"
-     ]
+     ],
+     "values": [
+      8,
+      1
+     ],
+     "out": [
+      8
+     ],
+     "base": "one_digit_product"
     },
     {
      "id": 2,
@@ -219,6 +238,15 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      8,
+      5,
+      8,
+      5
+     ],
+     "out": [
+      "="
      ]
     },
     {
@@ -230,6 +258,17 @@
       "step:s2#1",
       "step:s4#0",
       "step:s4#1"
+     ],
+     "values": [
+      8,
+      5,
+      8,
+      5
+     ],
+     "out": [
+      8,
+      8,
+      5
      ]
     },
     {
@@ -239,6 +278,13 @@
      "params": [
       "step:s2#0",
       "step:s4#0"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
      ]
     }
    ]
