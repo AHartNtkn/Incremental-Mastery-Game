@@ -280,9 +280,18 @@ const draggable: Draggable<ProductState> = ({ state: s, d, draggedId }) => {
   return <g>{els}</g>;
 };
 
+/** Every drop of a piece, a chart digit or a handle. */
+function moves(s: ProductState): ProductState[] {
+  const ids = [...tiles(s).map((t) => t.id), ...allChips(s).map((c) => c.id)];
+  const out = ids.flatMap((id) => bodyDrops(s, id));
+  for (const c of allChips(s)) if (c.kind === "factor" ? canShift(s, c.id) : canPlace(s, c.id)) out.push(...pullDrops(s, c.id));
+  return out;
+}
+
 export const productAB1: ComponentDef<ProductState> = {
   skill: "product(a, b)#1",
   start,
   draggable,
+  moves,
   result: (s) => s.answer,
 };

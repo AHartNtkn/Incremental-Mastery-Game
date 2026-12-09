@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **170**.
+Next free number: **171**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -58,6 +58,7 @@ Next free number: **170**.
 | [167](167-what-counts-as-one-skill.md) | Claude's research | In P (accepted 12-08); builder rebuild in progress | what counts as one skill: problems of one form whose solutions use the same skills; which steps are skills of their own, cases, choices, edges from methods, the base, and collecting that covers the material (P; grade 4 and Book I rebuilds) |
 | [168](168-how-established-systems-find-skills.md) | Literature review | Reference | how KLI, cognitive task analysis, Q-matrices and LFA, knowledge space theory and ALEKS, Math Academy, Khan Academy, and Bloom and Keller find skills, their prerequisites, base and grain; each of P's rules set against that precedent (input to P's redraft); corrects note 15 §7.1's reading of Math Academy's grain |
 | [169](169-how-components-fit-inside-each-other.md) | Claude's research | Applied | how components fit inside each other: a component starts from the givens alone, every drop is an own-step or call record, a contained skill's component is held and drawn inside its caller (dragology `embed`), the result piece is judged by the skill's checker; `interfaces/src/library/framework.ts`, `procedure/component_brief.py` (tasks.md job 4) |
+| [170](170-posing-problems-on-a-component.md) | Claude's research | Applied | how a skill's problems are posed on its component: the worked solution replayed one drop per step is the worked example's script; random play's rate is the product over own steps of one over the step's options; answer classes are the own steps' results; a run's drags are its script's drops (`interfaces/scripts/package_library.ts`, `procedure/durations.py`) |
 | [164](164-what-size-a-skill-is.md) | Claude's research | Applied (in P) | what size a skill is: a skill posed as its smallest whole task; a decision and its action are one step; finding-the-pieces steps stay; larger sizes only with a new case (P steps 2-4 in the redo) |
 | [163](163-tests-a-component-is-judged-by.md) | Claude's research | Answered | the general tests any component is judged by under the interfaces rules: an action on pieces, the player's part is the learner's part, wrong actions show their own result, one drag one step, same everywhere, least guessable; no handed-over answers; prescribes no presentation |
 | [162](162-per-skill-difficulty.md) | Claude's research | Applied | each skill's own FSRS-6 difficulty (`memory.ts`, `D_LESSON`) |

@@ -89,22 +89,8 @@
    ]
   },
   {
-   "id": "types",
-   "governs": "P §7.18 rules 6-9 (conventions, candidates, evidence), over every skill's problems",
-   "run": [
-    [
-     "python3",
-     "tools/translate.py"
-    ]
-   ],
-   "outputs": [
-    "translation_types.json"
-   ],
-   "note": "For each step type, the templates that could pose it and each one's guessing rate; the component is the eligible template (its law picks the step's inputs from the page) with the least rate (translation_types.json)."
-  },
-  {
    "id": "interfaces",
-   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5",
+   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5; docs/theory/169 (how components fit inside each other); docs/theory/170 (how a skill's problems are posed on its component)",
    "run": [
     [
      "npm",
@@ -112,15 +98,14 @@
      "../../../interfaces",
      "run",
      "-s",
-     "package",
+     "package-library",
      "--",
      "grade4"
     ]
    ],
-   "note": "One item per skill (scripts/package_items.ts, engine/skill.ts): the skill's problems (solved/) posed on its page, the first the worked example; every move is the component of its step type, judged by the subject's rule on the values it was given. A skill passes when each asked step is made right from that problem's own values. The members posed together are as many as keep a skill-free strategy's pass at or below MAX_GUESS (engine/skillfree.ts); a skill that cannot is listed in items.json findings, as is a problem whose asked step has no component. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
+   "note": "One item per skill (scripts/package_library.ts): the skill's problems (solved/) posed on its component in the library (interfaces/src/library/grade4/, made one per skill by procedure/tasks.md job 4). Each problem's first worked solution is replayed on the component, one drop per step, and the replay is the worked example's script. A problem the component can't replay, an own step the component works out itself (note 163 test 2), and a skill whose posing a player without it passes more than MAX_GUESS of the time (engine/skillfree.ts) are listed in items.json findings.",
    "outputs": [
-    "/interfaces/src/grade4/items.json",
-    "/interfaces/src/grade4/index.ts"
+    "/interfaces/src/grade4/items.json"
    ]
   },
   {
@@ -133,7 +118,7 @@
      "../../grade4"
     ]
    ],
-   "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input the grade 4 thread declares from a source; until it exists this stage refuses.",
+   "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input declared from its sources. Each item's runs are counted in drops of its problems' replays (note 170).",
    "outputs": [
     "durations.out.json",
     "/content/grade4/dag.json"

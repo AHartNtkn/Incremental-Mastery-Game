@@ -40,6 +40,10 @@ export interface ComponentDef<S extends ComponentState = ComponentState> {
   /** The piece that is the answer, once one has been made (interfaces/README.md: "the end state they reach
    *  is their answer"). */
   result(state: S): Value | undefined;
+  /** Every state one drop of the component's own pieces can lead to from `state`, right or wrong: the union of
+   *  the target states of all its drag specs there. Drops inside a contained component are that component's
+   *  (`allMoves` adds them). The build replays worked solutions and measures guessing on these (note 170). */
+  moves(state: S): S[];
   /** The canvas it is drawn on in its own interface, in pixels (900 by 600 if not given). A caller places and
    *  scales a contained component itself, with a `<g transform>` around `drawCall`. */
   size?: { w: number; h: number };
@@ -95,6 +99,18 @@ export function records(state: ComponentState, chain: string[] = []): Placed[] {
   for (const r of state.steps) {
     out.push({ chain: here, record: r });
     if (r.kind === "call" && state.calls[r.at]) out.push(...records(state.calls[r.at], here));
+  }
+  return out;
+}
+
+/** Every state one drop can lead to: the component's own moves, and each held call's moves lifted into the
+ *  caller's state. `lib` finds a contained component by its skill id. */
+export function allMoves(def: AnyDef, state: ComponentState, lib: (skill: string) => AnyDef | undefined): ComponentState[] {
+  const out: ComponentState[] = [...def.moves(state)];
+  for (const [at, child] of Object.entries(state.calls)) {
+    const cdef = lib(child.skill);
+    if (!cdef) continue;
+    for (const c of allMoves(cdef, child, lib)) out.push({ ...state, calls: { ...state.calls, [at]: c } });
   }
   return out;
 }

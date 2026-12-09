@@ -298,9 +298,21 @@ const draggable: Draggable<EstimateState> = (props) => {
   return <g>{els}</g>;
 };
 
+/** Every drop of a given, a number's chip, a count, a chart digit or a sign. */
+function moves(s: EstimateState): EstimateState[] {
+  const out: EstimateState[] = GIVENS.flatMap((k) => callDrops(s, k));
+  for (const r of ["p", "m"] as const) {
+    out.push(...chipDrops(s, r), ...countDrops(s, r));
+    if (s.split[r]) digitsOf(numOf(s, r) ?? 0).forEach((_, k) => out.push(...digitDrops(s, r, k)));
+  }
+  for (const x of s.signs) out.push(...signDrops(s, x.id));
+  return out;
+}
+
 export const estimateProductVs: ComponentDef<EstimateState> = {
   skill: "estimate_product_vs(a, b, m)",
   start,
   draggable,
+  moves,
   result: (s) => s.answer,
 };

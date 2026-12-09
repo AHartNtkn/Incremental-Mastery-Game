@@ -17,8 +17,9 @@ This file has two parts, one per rule:
 1. The `durations` stage (run from content/<subject>/procedure):
        python3 ../../../procedure/durations.py ../../<subject>
    reads the compiled items (interfaces/src/<subject>/items.json, schema
-   skill-items/1, written by the interfaces stage: one item per skill, its
-   problems and their worked solutions) and the declared box
+   skill-items/2, written by the interfaces stage: one item per skill, its
+   problems, their worked solutions, and each worked solution's replay on the
+   skill's component, one drop per entry; note 170) and the declared box
    (procedure/durations.json), counts note 44's features on what each item
    displays and accepts, and writes procedure/durations.out.json: per item,
    unscaled minutes of its shortest and typical runs in each mode the game
@@ -33,10 +34,8 @@ This file has two parts, one per rule:
    composed over a node's item pool.
 
 Features (note 44 item 2; note 67 §4), all counted, none declared:
-  commit:drag        one per commit of a worked step that has a component
-                     (every component is dragged; a box key
-                     commit:drag:<template> takes precedence for that template)
-  extra_options      at a choice, its number of options minus one
+  commit:drag        one per drop of a problem's replay on its component
+                     (every step is one drag; note 169)
   sentences          lines displayed: the item's prompt, and each worked
                      step's reason, shown as the guided walk's goal and
                      direction lines
@@ -74,51 +73,34 @@ def _lines(text):
     return sum(1 for ln in str(text or "").splitlines() if ln.strip())
 
 
-def _commit_key(template, box):
-    t = f"commit:drag:{template}"
-    if t in box:
-        return t
-    if "commit:drag" not in box:
-        raise DurationsError("durations.json: the box declares no cost range for 'commit:drag' (note 44 item 3)")
-    return "commit:drag"
+def _drops(iid, script):
+    """A problem's replay on its component (one entry per worked step, each the drops it takes: a call's,
+    then the step's, none for a base step the component carries out without one; and a last entry for the
+    drop that states the answer, where no step does) as its number of drops."""
+    n = sum(len(entry) for entry in script)
+    if not n:
+        raise DurationsError(f"{iid}: a problem whose worked solution takes no drop")
+    return n
 
 
-def _step_cost(comp, box, end):
-    """One commit of a component: every component is dragged (theory/110); a choice adds its other options."""
-    c = box[_commit_key(comp["template"], box)][end]
-    opts = len(comp.get("options") or [])
-    if opts > 1:
-        if "extra_options" not in box:
-            raise DurationsError("durations.json: the box declares no cost range for 'extra_options'")
-        c += box["extra_options"][end] * (opts - 1)
-    return c
-
-
-def _acts(iid, problem, components):
-    """A problem's worked solution as the commits it takes: its steps that have a component (a step with
-    none, a value taken as it is, is no commit)."""
-    acts = [st for st in problem["steps"] if st["rule"] in components]
-    if not acts:
-        raise DurationsError(f"{iid}: a problem whose worked solution takes no commit")
-    return acts
-
-
-def item_row(iid, it, box, components):
+def item_row(iid, it, box):
     """Unscaled minutes for one skill's item: its `shortest` run in each mode the game runs it in (walk,
     lesson, test, test_any), and its `typical` run in each."""
-    for f in ("sentences", "done"):
+    for f in ("commit:drag", "sentences", "done"):
         if f not in box:
             raise DurationsError(f"durations.json: the box declares no cost range for {f!r}")
     sl, sh = box["sentences"]
     dl, dh = box["done"]
     prompt = _lines(it.get("prompt"))
-    cost = lambda acts, end: sum(_step_cost(components[st["rule"]], box, end) for st in acts)
-    runs = [_acts(iid, p, components) for p in it["problems"]]
+    cost = lambda drops, end: drops * box["commit:drag"][end]
+    if len(it["scripts"]) != len(it["problems"]):
+        raise DurationsError(f"{iid}: {len(it['problems'])} problems but {len(it['scripts'])} replays")
+    runs = [_drops(iid, sc) for sc in it["scripts"]]
     # a scored problem is any of the skill's problems: priced at its cheapest correct run
     fast, slow = min(cost(a, 0) for a in runs), min(cost(a, 1) for a in runs)
-    # the guided walk of the worked example: its commits, each with its goal and direction line
+    # the guided walk of the worked example: its drops, and each step's goal and direction line
     walk = runs[0]
-    lines = prompt + 2 * sum(_lines(st.get("reason")) for st in walk)
+    lines = prompt + 2 * sum(_lines(st.get("reason")) for st in it["problems"][0]["steps"])
     shortest = {"walk": cost(walk, 0) + dl + sl * lines, "lesson": fast + dl + sl * prompt, "test": fast + dl + sl * prompt,
                 "test_any": dl + sl * prompt}
     typical = {"walk": cost(walk, 1) + dh + sh * lines, "lesson": slow + dh + sh * prompt, "test": slow + dh + sh * prompt}
@@ -135,7 +117,7 @@ def table(items_record, decl):
     rows, errs = {}, []
     for iid, it in sorted(items_record["items"].items()):
         try:
-            rows[iid] = item_row(iid, it, box, items_record["components"])
+            rows[iid] = item_row(iid, it, box)
         except DurationsError as e:
             errs.append(str(e) if str(e).startswith(iid + ":") else f"{iid}: {e}")
     if errs:
@@ -143,20 +125,17 @@ def table(items_record, decl):
     return {"schema": "item-minutes/1", "box": box, "speed": speed, "items": rows}
 
 
-def item_par(it, klm, components):
+def item_par(it, klm):
     """A scored item's par in minutes (note 155 §2; game/src/core/pace.ts): the Keystroke-Level Model's own
     prediction, one standard time per feature (`klm`, the subject's durations.json, minutes), never a range.
-    `commit`: one commit of each unit's step, by its template and options; `read`: the prompt's sentences,
+    `commit`: one drop of each unit's step (every step is one drag; note 169); `read`: the prompt's sentences,
     which the game adds to the first commit's unit."""
-    if "sentences" not in klm:
-        raise DurationsError("durations.json: klm declares no standard time for 'sentences'")
-    std = {f: [v, v] for f, v in klm.items()}
-    commit = {}
-    for p in it["problems"]:
-        for st in p["steps"]:
-            if st["rule"] in components:
-                commit[st["rule"]] = max(commit.get(st["rule"], 0.0), _step_cost(components[st["rule"]], std, 0))
-    return {"read": klm["sentences"] * _lines(it.get("prompt")), "commit": dict(sorted(commit.items()))}
+    for f in ("commit:drag", "sentences"):
+        if f not in klm:
+            raise DurationsError(f"durations.json: klm declares no standard time for {f!r}")
+    # a step's entry in its problem's replay is the drops it takes; a step with none is no commit
+    rules = sorted({st["rule"] for p, sc in zip(it["problems"], it["scripts"]) for st, e in zip(p["steps"], sc) if e})
+    return {"read": klm["sentences"] * _lines(it.get("prompt")), "commit": {r: klm["commit:drag"] for r in rules}}
 
 
 def node_minutes(pool, tab):
@@ -215,8 +194,8 @@ def run(subject, items_path=None):
     if not items_path.exists():
         raise DurationsError(f"{items_path} does not exist: run the interfaces stage first (note 67 §5)")
     rec = json.loads(items_path.read_text())
-    if rec.get("schema") != "skill-items/1":
-        raise DurationsError(f"{items_path}: schema {rec.get('schema')!r}, expected 'skill-items/1'")
+    if rec.get("schema") != "skill-items/2":
+        raise DurationsError(f"{items_path}: schema {rec.get('schema')!r}, expected 'skill-items/2'")
     decl = json.loads((proc / "durations.json").read_text())
     if "tasks" in decl:
         raise DurationsError("durations.json lists tasks by hand; the pools are the DAG's gates (note 67 §1 item 2). "

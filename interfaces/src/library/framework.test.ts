@@ -9,6 +9,7 @@ const inner: ComponentDef<Inner> = {
   skill: "inner",
   start: (g) => begin("inner", { heaps: [g.a as number, g.b as number] }),
   draggable: () => null as never,
+  moves: () => [],
   result: (s) => s.joined,
 };
 type Outer = ComponentState & { heaps: number[]; total?: number };
@@ -16,6 +17,7 @@ const outer: ComponentDef<Outer> = {
   skill: "outer",
   start: (g) => begin("outer", { heaps: g.xs as number[] }),
   draggable: () => null as never,
+  moves: () => [],
   result: (s) => s.total,
 };
 
