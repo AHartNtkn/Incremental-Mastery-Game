@@ -17,7 +17,9 @@ fall on WT produced, OTF would be less than a right angle (I.13), and the same f
 def s5_tangent_right(t, k, O, P, T, U, W, touch, reason, radius=None):
     o, p, tt, u, w = (x.value["pt"] for x in (O, P, T, U, W))
     with t.use("lem:tangent_at_right_angles_to_radius", reason):
-        t.step("g.join", [O, T], f"join {o}{tt}")
+        if not t.drawn(o, tt):
+            # the radius to the contact may be drawn already where the lemma is used
+            t.step("g.join", [O, T], f"join {o}{tt}")
         if tt != p and radius is None:
             radius = t.step("def.circle", [k, O, P, T], f"{tt} is on the circle with centre {o} through {p}, so {o}{tt} equals {o}{p}")
         (f,) = trace_fresh(t, 1, avoid=(o, p, tt, u, w), prefer="F")

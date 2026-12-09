@@ -73,6 +73,67 @@
   ]
  },
  {
+  "id": "f0adb5564fc",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AB"
+    },
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "BD"
+    }
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:BC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BC"
+     ]
+    ],
+    [
+     "line",
+     "BCD"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "S:AD"
+    ],
+    [
+     "S:BC",
+     "S:CD",
+     "r:BCCD"
+    ]
+   ]
+  ]
+ },
+ {
   "id": "f0c34fb642e",
   "checker": "construction",
   "givens": [
@@ -1304,6 +1365,67 @@
   ]
  },
  {
+  "id": "f38185c3126",
+  "checker": "construction",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "seg": "DE"
+    }
+   ],
+   "facts": [
+    [
+     "in",
+     "A",
+     "BC"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "S:DE"
+    ],
+    [
+     "r:AFFG"
+    ]
+   ],
+   [
+    ">",
+    [
+     "S:DE"
+    ],
+    [
+     "r:AHHI"
+    ]
+   ],
+   [
+    ">",
+    [
+     "r:AIHI"
+    ],
+    [
+     "S:DE"
+    ]
+   ]
+  ]
+ },
+ {
   "id": "f39a2e3d577",
   "checker": "relation",
   "givens": [
@@ -1603,6 +1725,63 @@
     ],
     [
      "t:EFI"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "f4abfea9bef",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "D",
+      "E"
+     ]
+    },
+    {
+     "seg": "BC"
+    }
+   ],
+   "facts": [
+    [
+     ">",
+     [
+      "s:DE",
+      "s:DE"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:HI"
     ]
    ]
   ]
@@ -4885,6 +5064,63 @@
   ]
  },
  {
+  "id": "fc6f522a11f",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "E",
+      "D"
+     ]
+    },
+    {
+     "seg": "AB"
+    },
+    {
+     "seg": "DF"
+    }
+   ],
+   "facts": [
+    [
+     "line",
+     "DEF"
+    ],
+    [
+     "line",
+     "ECF"
+    ],
+    [
+     "par",
+     "AB",
+     "DF"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "S:AC",
+     "S:BC"
+    ],
+    [
+     "S:CD",
+     "S:CF"
+    ]
+   ]
+  ]
+ },
+ {
   "id": "fc7d11cd4ec",
   "checker": "relation",
   "givens": [
@@ -5902,6 +6138,57 @@
     "par",
     "EJ",
     "GH"
+   ]
+  ]
+ },
+ {
+  "id": "fe18b2acd6d",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "F",
+      "B"
+     ]
+    },
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "BD"
+    }
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BD"
+     ]
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "touch",
+    "FG",
+    "GB"
+   ],
+   [
+    "touch",
+    "FG",
+    "EA"
    ]
   ]
  },

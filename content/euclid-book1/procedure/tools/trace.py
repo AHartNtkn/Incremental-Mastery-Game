@@ -237,18 +237,25 @@ class Trace:
         return self._record(rule, inputs, vals, result, reason, decision, free)
 
     @contextlib.contextmanager
-    def use(self, name, reason):
+    def use(self, name, reason, inputs=None, keeps=()):
         """A step that uses another skill as a whole, written by the solution: the steps written inside the
         `with` are that skill's solution on these inputs, beneath the one step (P step 2). `name` names the
         skill the same way wherever it is used (a lemma's name in tools/lemmas/), so the steps of every use
-        are one skill's solutions."""
+        are one skill's solutions. Given its `inputs`, the solution is written on the lemma's own figure, as a
+        cited proposition's proof is (`_cite`): what it constructs ends with it, except the points named in
+        `keeps`, which the lemma constructs for the solution that uses it."""
         cid = len(self.calls)
         self.calls.append({"id": cid, "name": name, "parent": self.open[-1] if self.open else None, "reason": reason})
         self.open.append(cid)
+        saved = self._enter_figure(list(inputs), None, keeps) if inputs is not None else None
+        ok = False
         try:
             yield cid
+            ok = True
         finally:
             self.open.pop()
+            if saved is not None:
+                self._leave_figure(saved, None, ok)
 
     def _cite(self, rule, inputs, result, reason):
         """The proposition `rule` used as a whole: a call whose steps are its proof on these inputs. What the
@@ -317,18 +324,20 @@ class Trace:
     # leaves no F and G in the rider that cites it; only a construction's result is kept. The steps stay where
     # they are, beneath the citing step, each call's points named within its own figure.
 
-    def _enter_figure(self, inputs, result):
+    def _enter_figure(self, inputs, result, keeps=()):
         saved = (dict(self.coords), dict(self.points), dict(self.segs), list(self.objs),
                  [set(L) for L in self.lines], list(self.pars))
         names = set()
 
-        # the points the inputs name: a point input by its name only (where it was marked and what its
-        # construction states belong to the figure it was made in, not to this proposition's), a fact or an
-        # object by the letters of its terms; a fact's kind ("par", "line", "=") names no point
+        # the points the inputs name: a point input by its name and the facts its construction states (not the
+        # lines it was marked on, which belong to the figure it was made in), a fact or an object by the letters
+        # of its terms; a fact's kind ("par", "line", "=") names no point
         def walk(v):
             if isinstance(v, dict):
                 if "pt" in v:
+                    # a point taken as the fact its construction states: the points that fact speaks of
                     names.add(v["pt"])
+                    walk(v.get("facts", []))
                     return
                 for x in v.values():
                     walk(x)
@@ -351,7 +360,8 @@ class Trace:
         _replace(self.lines, [set(L) & keep for L in self.lines if len(set(L) & keep) >= 2])
         _replace(self.pars, [x for x in self.pars if all(c in keep for c in "".join(x[1:]))])
         # the construction's own result names are kept for it: no point of the proof takes them
-        mine = [p["pt"] for p in P.result_points(result)] + ([result["pt"]] if P.is_point(result) else [])
+        mine = ([p["pt"] for p in P.result_points(result)] + ([result["pt"]] if P.is_point(result) else [])
+                if result is not None else []) + list(keeps)
         self.__dict__.setdefault("reserved", []).extend(mine)
         return saved + (mine,)
 
@@ -364,10 +374,16 @@ class Trace:
             self.reserved.remove(n)
         if not ok:
             return
+        # each constructed point comes back as the construction states it (its facts in the terms of the citing
+        # figure), not as the proof marked it, whose record names the proof's own points
+        stated = {p["pt"]: p for p in P.result_points(result)} if result is not None else {}
+        if P.is_point(result):
+            stated[result["pt"]] = result
         for n in mine:
             assert n in inner_points, f"the proof does not mark the point {n} it constructs"
             self.coords[n] = inner_coords[n]
-            self.points[n] = inner_points[n]
+            v = dict(stated.get(n, inner_points[n].value), at=list(inner_coords[n]))
+            self.points[n] = Ref(inner_points[n].ref, v, parts=inner_points[n].parts)
 
     def _run(self, rule, prod, vals, result, out, side):
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:

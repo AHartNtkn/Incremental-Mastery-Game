@@ -23,7 +23,8 @@ def s4_ii3(t, A, B, C, reason, away=None):
         E, F = t.points[e_], t.points[f_]
         R = {a: A, b: B, c: C, e_: E, f_: F}
         for x, y in ((c, e_), (e_, f_), (f_, b)):
-            t.step("g.join", [R[x], R[y]], f"join {x}{y}")
+            if not t.drawn(x, y):   # a side may lie along a line drawn already
+                t.step("g.join", [R[x], R[y]], f"join {x}{y}")
         sqf = pick(sq, P.facts_of(sq.value)[0])
         nm = sqf.value[1]
         pgS, right, (q1, q2) = square_is_pg(t, sqf, nm, R, pars=True)
