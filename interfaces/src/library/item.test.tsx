@@ -19,7 +19,7 @@ let rules: Rules;
 beforeAll(async () => {
   rules = await pythonRules({
     construct: read(join(ROOT, "procedure/construct.py")),
-    subject: Object.fromEntries(["productions.py", "checkers.py", "tools/base_map.py", "domain/collect/base.json"].map((f) => [f, read(join(PROC, f))])),
+    subject: Object.fromEntries(["productions.py", "checkers.py", "domain/collect/base.json"].map((f) => [f, read(join(PROC, f))])),
   });
 }, 60_000);
 
