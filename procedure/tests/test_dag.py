@@ -109,7 +109,7 @@ class Cases(unittest.TestCase):
         n = self.s.nodes()
         self.assertEqual(n["add"]["problems"], 2)
         self.assertEqual(n["add"]["case_uses"], ["carry"])
-        self.assertEqual(n["add"]["prereqs"], [])
+        self.assertEqual(n["add"]["prereqs"], ["carry"])  # its problems must include the carrying case
 
     def test_a_case_taught_separately_is_its_own_skill(self):
         self.s.answer("case", "add", "carry", yes=True)
@@ -201,7 +201,7 @@ class Quirks(unittest.TestCase):
 
 
 class Edges(unittest.TestCase):
-    def test_an_edge_needs_every_solution_and_implied_edges_are_not_drawn(self):
+    def test_a_use_some_cases_need_is_an_edge_and_implied_edges_are_not_drawn(self):
         s = Subject()
         add_problem(s, "p1"); add_problem(s, "p2")
         for p in ("m1", "m2"):
@@ -211,6 +211,16 @@ class Edges(unittest.TestCase):
         n = s.nodes()
         self.assertEqual(n["twice"]["prereqs"], ["mul"])
         self.assertEqual(n["twice"]["case_uses"], ["add"])
+
+    def test_a_problem_needs_only_what_every_one_of_its_solutions_uses(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("mul", ["given:x", "given:y"])])
+        s.problem("t1", "twice", [("add", ["given:x", "given:x"]), ("twice", ["s0"])], sol="a")
+        s.problem("t1", "twice", [("mul", ["given:x"]), ("twice", ["s0"])], sol="b")
+        s.problem("t2", "twice", [("twice", ["given:x"])])
+        self.assertEqual(s.nodes()["twice"]["prereqs"], [])
 
 
 class Format(unittest.TestCase):

@@ -31,9 +31,12 @@ Job 3 labels each solution with the skill its method is, and each step with the 
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
   material teaches it in its own right (lookup "own_right"). Otherwise it is no skill, and its steps are left out.
 
-and then step 4: skill A comes before skill B when every solution of B's problems uses A, starting from what
-they give (a step that answers another problem is one use of that problem's skill, never what made B's inputs
-in a larger problem). Edges implied by others are not drawn.
+and then step 4: skill A comes before skill B when some problem of B needs A: every one of that problem's
+solutions of B's method uses A, starting from what it gives (a step that answers another problem is one use of
+that problem's skill, never what made B's inputs in a larger problem). One problem is enough, because a skill's
+problems must include every case. A use only some of B's problems need is also listed as a case use. Edges
+implied by others are not drawn, and skills that come before each other are refused with the problems behind
+each edge.
 """
 import graphlib
 import json
@@ -66,6 +69,35 @@ def own_steps(d, labels, key, asked):
         else:
             uses.append(lab)
     return own, uses
+
+
+def cycles(prereqs):
+    """The sets of skills that come before each other: the graph's strongly connected components of two or more."""
+    index, low, stack, on, out = {}, {}, [], set(), []
+
+    def visit(v):
+        index[v] = low[v] = len(index)
+        stack.append(v); on.add(v)
+        for w in prereqs.get(v, ()):
+            if w not in index:
+                visit(w)
+                low[v] = min(low[v], low[w])
+            elif w in on:
+                low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            comp = set()
+            while True:
+                w = stack.pop(); on.discard(w); comp.add(w)
+                if w == v:
+                    break
+            if len(comp) > 1:
+                out.append(comp)
+
+    sys.setrecursionlimit(max(10000, sys.getrecursionlimit()))
+    for v in sorted(prereqs):
+        if v not in index:
+            visit(v)
+    return sorted(out, key=lambda c: sorted(c))
 
 
 def build(collected, divided, labels, answers, base):
@@ -150,13 +182,18 @@ def build(collected, divided, labels, answers, base):
 
     prereqs, case_uses, own_rules = {}, {}, {}
     for g, ks in nodes.items():
-        per = [uses_of(k) - {g} for k in own_sols[g]]
-        common = set.intersection(*per) if per else set()
+        # a problem needs what every one of its solutions uses, since any of them will do; the skill needs what
+        # any of its problems needs, since its problems must include every case (P, "A skill's problems")
+        by_problem = {}
+        for k in own_sols[g]:
+            by_problem.setdefault(k.split(".")[0], []).append(uses_of(k) - {g})
+        per = [set.intersection(*v) for v in by_problem.values()]
+        common = set().union(*per)
+        case_uses[g] = sorted(common - set.intersection(*per)) if per else []  # needed by only some cases
         if g in case_skills and case_skills[g][0] in nodes:
             # a case's solutions are its skill's method with the extra step: doing the case always involves it
             common = (common | {case_skills[g][0]}) - {g}
         prereqs[g] = common
-        case_uses[g] = sorted(set().union(*per, *[uses_of(k) - {g} for k in ks]) - common)
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
 
     # choosing between methods
@@ -186,8 +223,15 @@ def build(collected, divided, labels, answers, base):
         raise DagError("\n".join(sorted(set(refusals))))
     try:
         order = list(graphlib.TopologicalSorter({g: prereqs[g] for g in nodes}).static_order())
-    except graphlib.CycleError as e:
-        raise DagError(f"the skills come before each other in a cycle: {e.args[1]}")
+    except graphlib.CycleError:
+        def why(a, b):  # the problems of b whose every solution uses a
+            return sorted({k.split(".")[0] for k in own_sols.get(b, []) if a in uses_of(k)})
+        lines = []
+        for comp in cycles(prereqs):
+            edges = [f"{a} before {b} (problems {', '.join(why(a, b)[:6])})"
+                     for b in sorted(comp) for a in sorted(prereqs[b] & comp)]
+            lines.append(f"skills that come before each other: {', '.join(sorted(comp))}; " + "; ".join(edges))
+        raise DagError("\n".join(lines))
     reach = {}
     for g in order:
         reach[g] = set(prereqs[g]).union(*[reach[a] for a in prereqs[g]]) if prereqs[g] else set()

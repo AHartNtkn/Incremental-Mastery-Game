@@ -87,8 +87,8 @@ and land nowhere. So the caller fixes where and how large the contained componen
 shows the call's result as a piece of its own.
 
 **A skill only some cases use is called in those cases.** A skill's cases may use a skill that its other
-cases don't (`case_uses` in skills.json). That skill isn't a prerequisite, because not every case uses it.
-Where a case does, its step is that skill's own step, so R1 of note 163 applies: the caller calls its
+cases don't (`case_uses` in skills.json). That skill is still a prerequisite, because the skill's problems
+must include every case (P step 4 and "A skill's problems"). Where a case does, its step is that skill's own step, so R1 of note 163 applies: the caller calls its
 component there, and never does the step itself.
 
 **A choice between methods is a component like any other.** A `choose:` skill contains the skills of the
