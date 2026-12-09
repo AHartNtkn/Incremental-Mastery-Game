@@ -1,9 +1,5 @@
 # Each skill's problems
 
-One file per DAG node, `<node id>.json`, written for that skill (P, "A skill's problems"):
-
-    {"node": "<node id>", "problems": [{"givens": {...}, "why": "..."}, ...]}
-
-The file's format, how a writer solves one problem before keeping it
-(`python3 tools/problems.py solve <node> '<givens>'`) and what the `problems` stage checks are in the
-docstring of `tools/problems.py`.
+One file per skill, `<skill id>.json`, `{"node": "<skill id>", "problems": [{"givens": {...}, "why": "..."}, ...]}`,
+written one problem at a time with `procedure/problem_brief.py` (procedure/tasks.md job 5). The format and the
+problems stage that turns each set into `solved/<skill id>.json` are in the docstring of `tools/problems.py`.
