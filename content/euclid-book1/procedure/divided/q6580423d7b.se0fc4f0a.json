@@ -1,0 +1,17 @@
+{
+  "problem": "q6580423d7b",
+  "solution": "se0fc4f0a",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "triangles ABC and DBC on opposite sides of the base BC; BP drawn through B parallel to CD, on the same side of BC as A", "answers": "qb54cd93a38"},
+    {"id": "s2", "works_on": ["s1"], "produces": "CP drawn through C parallel to BD, meeting BP at P; BPCD a parallelogram", "answers": "qb54cd93a38"},
+    {"id": "s3", "works_on": ["s2"], "produces": "triangle BPC equal to triangle DBC, the diagonal BC bisecting the parallelogram BPCD", "answers": "q0b302a528b"},
+    {"id": "s4", "works_on": ["s3", "given:g1"], "produces": "triangle BPC equal to triangle ABC, each being equal to triangle DBC"},
+    {"id": "s5", "works_on": ["s4"], "produces": "AP joined; AP parallel to BC, the equal triangles ABC and PBC being on the same base BC and the same side of it", "answers": "q4b2497d82f"},
+    {"id": "s6", "works_on": ["s2"], "produces": "Y the intersection of the diagonals BC and PD of the parallelogram BPCD: DY equal to YP", "answers": "q03702d0ef3"},
+    {"id": "s7", "works_on": ["s5", "s6"], "produces": "X the point where AD meets BC; in triangle DAP, XY passes through the middle point Y of DP parallel to AP, so X is the middle point of AD: AD bisected by the base", "answers": "qab2ce0ef97"},
+    {"id": "s8", "works_on": ["s6", "given:g1"], "produces": "conversely, X the middle point of AD, where the base BC meets it; in triangle DAP, X and Y the middle points of DA and DP: XY, that is BC, parallel to AP", "answers": "q2f9b20692b"},
+    {"id": "s9", "works_on": ["s8", "s2"], "produces": "triangle ABC equal to triangle PBC, on the same base BC between the same parallels BC and AP", "answers": "qf75018d619"},
+    {"id": "s10", "works_on": ["s9", "s3"], "produces": "triangle ABC equal to triangle DBC, each being equal to triangle PBC: the triangles are of equal area"}
+  ],
+  "answer": ["s7", "s10"]
+}

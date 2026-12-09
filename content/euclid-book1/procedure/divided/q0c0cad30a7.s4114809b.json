@@ -1,0 +1,66 @@
+{
+  "problem": "q0c0cad30a7",
+  "solution": "s4114809b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the right angle named FAB, AB any length on one arm; the equilateral triangle ABC on AB, C within the angle FAB",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of triangle ABC equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of triangle ABC together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle CAB one third of two right angles, that is two thirds of a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle FAC, the rest of the right angle FAB, one third of a right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AH bisecting angle CAB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angles CAH and HAB each one third of a right angle: FAC, CAH, HAB trisect the right angle"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

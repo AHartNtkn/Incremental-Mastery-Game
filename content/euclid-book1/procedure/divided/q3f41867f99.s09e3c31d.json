@@ -1,0 +1,98 @@
+{
+  "problem": "q3f41867f99",
+  "solution": "s09e3c31d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC right-angled at A, BDEC the square on BC, DB produced to K: angle DBC a right angle, so angle KBC a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle FBA, an angle of the square on BA, and angle KBC, both right angles: equal",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle FBK equal to angle ABC, the angle ABK being common"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle BFK, an angle of the square on BA, and angle BAC, both right angles: equal",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "triangles BFK and BAC: FB equal to BA, the angles at B and at F equal to those at B and A: FK equal to AC, BK equal to BC, the triangles equal and equiangular",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EC produced to L: angle ECB a right angle, so angle LCB a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "angle ICA, an angle of the square on CA, and angle LCB, both right angles: equal",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle ICL equal to angle ACB, the angle ACL being common"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle CIL, an angle of the square on CA, and angle CAB, both right angles: equal",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9",
+        "given:g1"
+      ],
+      "produces": "triangles CIL and CAB: IC equal to CA, the angles at C and at I equal to those at C and A: IL equal to AB, CL equal to CB, the triangles equal and equiangular",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}

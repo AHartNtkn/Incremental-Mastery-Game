@@ -1,0 +1,168 @@
+{
+  "problem": "qc74c90b36e",
+  "solution": "s91409503",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "a straight line AB, taken at will"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C in AB with the rectangle AB, BC equal to the square on AC",
+      "answers": "q558b68bef1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle BDE with centre A and radius AB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BD placed in the circle BDE equal to AC, AC being less than AB and so not greater than the diameter",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DA joined: triangle ABD, with AD = AB, radii of the circle BDE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "DC joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the circle ACD described about triangle ACD",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the rectangle AB, BC equals the square on BD, since AC = BD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "BD touches the circle ACD: from B without it, BCA cuts it, BD meets it, and the rectangle AB, BC equals the square on BD",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "angle BDC = angle DAC, in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angle BDA equals angles CDA and DAC together, angle CDA added to both"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the exterior angle BCD of triangle ACD equals angles CDA and DAC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angle BDA = angle BCD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle BDA = angle DBA, since AD = AB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "angle DBC = angle BCD, each equal to angle BDA"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "DB = DC, sides opposite equal angles in triangle DBC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s4",
+        "s16"
+      ],
+      "produces": "CA = CD, since DB was made equal to CA"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "angle CAD = angle CDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s12",
+        "s18"
+      ],
+      "produces": "angle BCD is double angle CAD"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s13",
+        "s14",
+        "s19"
+      ],
+      "produces": "each of angles BDA, DBA is double angle BAD"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s20"
+  ]
+}

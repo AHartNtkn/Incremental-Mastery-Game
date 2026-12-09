@@ -1,0 +1,64 @@
+{
+  "problem": "q05345a00e8",
+  "solution": "s78b346d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when AB is equal to BC: the square on the line made of AB and BC is four times the square on AB, that is four times the rectangle AB, BC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when AB and BC are unequal, AB the greater: BD cut off from BA equal to BC, so AB is divided at D into AD and DB, DB equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "four times the rectangle AB, BD with the square on AD equal to the square on the line made of AB and BD: the square on the line made of AB and BC equals four times the rectangle AB, BC together with the square on AD",
+      "answers": "q3095972ec7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "when AB and BC are unequal, the square on the line made of AB and BC is greater than four times the rectangle AB, BC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "the rectangle AB, BC being given, four times it is the same for every pair of lines containing it; so the square on their sum is least, equal to four times the given rectangle, when the lines are equal"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the sum of the two lines is least when they are equal (of two straight lines the one on which the square is greater is the greater)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the perimeter of a rectangle is twice the sum of two adjacent sides; so of all rectangles of the same area the square has the least perimeter"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s1c48b37a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABFG the square on AB, on the side remote from C",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BCED the square on BC, on the side remote from A",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ACKH the square on AC, on the side remote from B",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "LED the triangle on DE, on the side remote from BC, with LE equal to AB and LD equal to AC",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles LDE and ACB: LE equal to AB, LD equal to AC, DE equal to BC (sides of the square BCED): angle DLE equal to angle CAB, angle LED equal to angle ABC, angle LDE equal to angle ACB, triangle LDE equal to triangle ACB",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AL joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angles BAC and CAH each right: BA and AH in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angles BAC and BAG each right: CA and AG in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "FA joined; triangles GAF and BAF: GA equal to BA, AF common, GF equal to BF: angle GAF equal to angle BAF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "GAB a right angle, so GAF and BAF each half a right angle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AK joined; triangles HAK and CAK: HA equal to CA, AK common, HK equal to CK: angle HAK equal to angle CAK",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s11"
+      ],
+      "produces": "HAC a right angle, so HAK and CAK each half a right angle"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s10",
+        "s12"
+      ],
+      "produces": "angles FAB, BAC, CAK together half a right angle, a right angle and half a right angle, so two right angles: FA and AK in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "BAH and CAG straight lines cutting at A: angle GAH equal to angle BAC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s3",
+        "s14"
+      ],
+      "produces": "GH joined; triangles GAH and BAC: GA equal to BA, AH equal to AC, angle GAH equal to angle BAC: triangle GAH equal to triangle BAC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "triangles FBA and FGA: BA equal to GA, AF common, angle BAF equal to angle GAF: triangle FBA equal to triangle FGA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s3",
+        "s11"
+      ],
+      "produces": "triangles CAK and HAK: CA equal to HA, AK common, angle CAK equal to angle HAK: triangle CAK equal to triangle HAK",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s13",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "FBCK, made of FBA, BAC, CAK, equal to FGHK, made of FGA, GAH, HAK"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "angle CBF, the angle ABC with the right angle ABF, equal to angle CEL, the right angle CED with the angle DEL, which equals ABC"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s2",
+        "s3",
+        "s6",
+        "s13",
+        "s19"
+      ],
+      "produces": "FBCK turned round C through a right angle: CK on CA and K on A (CK equal to CA), CB on CE and B on E (CB equal to CE), BF on EL (angle CBF equal to angle CEL) and F on L (BF and EL each equal to AB), FK on LA: FBCK coincides with LECA and equals it"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "angle BCK, the angle ACB with the right angle ACK, equal to angle BDL, the right angle BDE with the angle EDL, which equals ACB"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6",
+        "s13",
+        "s21"
+      ],
+      "produces": "FBCK turned round B through a right angle: BF on BA and F on A (BF equal to BA), BC on BD and C on D (BC equal to BD), CK on DL (angle BCK equal to angle BDL) and K on L (CK and DL each equal to AC), KF on LA: FBCK coincides with ABDL and equals it"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s18",
+        "s20",
+        "s22"
+      ],
+      "produces": "the figure ABDLEC, made of ABDL and LECA, and the figure FBCKHG, made of FBCK and FGHK, each double of FBCK: equal"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s5",
+        "s15",
+        "s23"
+      ],
+      "produces": "from ABDLEC take BAC and ELD, leaving the square BCED; from FBCKHG take BAC and GAH, equal to them, leaving the squares ABFG and ACKH: the square on BC equal to the squares on BA and AC"
+    }
+  ],
+  "answer": [
+    "s24"
+  ]
+}

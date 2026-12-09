@@ -1,0 +1,82 @@
+{
+  "problem": "qf6f6b90241",
+  "solution": "s3a396126",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "OX bisecting angle AOB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "CX at right angles to OA at C, meeting OX at X",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "XY perpendicular to OB, Y on OB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle OYX equal to angle OCX, both right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "XY equal to XC (triangles OYX, OCX: angle OYX = angle OCX, angle YOX = angle COX, OX common)",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the circle with centre X and radius XC, passing through Y"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "OA touches the circle at C",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "OB touches the circle at Y",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7",
+    "s8"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "problem": "q4e07ba40f6",
+  "solution": "s1a3c5ad2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "on the base XY a segment of a circle containing an angle equal to the vertical angle; the required vertex lies on its arc",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the middle point of XY",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "M the straight line whose square is the given sum, bisected: half of M",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "s3"
+      ],
+      "produces": "K a straight line whose square equals the rectangle contained by M and half of M, that is half the square on M",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "a straight line, called PQ, whose square equals the square on K less the square on XP, so that 2(XP squared + PQ squared) equals M squared",
+      "answers": "q0376b71686"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "circle with centre P and radius PQ, cutting the arc XQY at Q (and R)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "in triangle XYQ, PQ drawn from the vertex to the middle of the base: XQ squared + YQ squared equals 2(XP squared + PQ squared)",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle XYQ (or XYR) on the base XY, with angle XQY equal to the vertical angle, Q being on the arc, and XQ squared + YQ squared equal to M squared: the triangle required"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "problem": "qe1d9187530",
+  "solution": "sb2cac672",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABC turned over, A kept in place, AB laid along AC: AC falls along AB, since angle BAC is the same angle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AB equal to AC: C falls on B and B on C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle ACB falls on angle ABC: angle ABC equal to angle ACB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "AE falls along AD with BC on CB: angle BCE falls on angle CBD, so angle DBC equal to angle ECB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

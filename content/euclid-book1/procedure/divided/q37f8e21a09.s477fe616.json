@@ -1,0 +1,88 @@
+{
+  "problem": "q37f8e21a09",
+  "solution": "s477fe616",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle described about triangle BAC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "suppose the circle does not pass through D: it cuts BD, or BD produced, at another point E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "EC joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle BAC = angle BEC, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle BEC = angle BDC, since angle BAC = angle BDC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E lies between B and D, or D lies between B and E",
+      "decides": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "E between B and D: angle BEC, exterior to triangle ECD, would equal the interior opposite angle EDC, which cannot be",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "D between B and E: angle BDC, exterior to triangle DEC, would equal the interior opposite angle DEC, which cannot be",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle through B, A, C passes through D: A and D lie on an arc of a circle with chord BC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "problem": "qaeb03f0b24",
+  "solution": "s733f07ed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CP, CQ, CO joined; CP equal to CQ, radii"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "OP equal to OQ",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles COP and COQ: CO common, OP equal to OQ, PC equal to QC; so angle POC equal to angle QOC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles OCP and OCQ: CO common, CP equal to CQ, PO equal to QO; so angle PCO equal to angle QCO",
+      "answers": "q1b02661305"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

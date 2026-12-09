@@ -1,0 +1,58 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "s457df66e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OA and OC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AOC at the centre and angle ADC at the circumference on the same arc ABC: angle AOC double of angle ADC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle ABC at the circumference on the arc ADC, greater than a semicircle: the re-entrant angle AOC at the centre double of angle ABC",
+      "answers": "q514ccee39a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OA and OC meeting at O: angle AOC and the re-entrant angle AOC together equal to four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "twice angle ADC with twice angle ABC equal to four right angles: angles ABC and ADC together equal to two right angles"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

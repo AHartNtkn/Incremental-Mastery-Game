@@ -1,0 +1,69 @@
+{
+  "problem": "q76a2e38b63",
+  "solution": "sd69c8ebd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AF drawn from A making angle BAF equal to the given angle C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "F on AF (produced as needed) with AF equal to DE, the given sum of the sides",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BF joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "BG drawn from B making angle FBG equal to angle GFB, meeting AF at G; triangle ABG",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle GBF, angle GBF equal to angle GFB, so GB equal to GF",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "AG, GB together equal to AG, GF together, which is AF, equal to DE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangle ABG on the base AB with angle GAB equal to C and sides AG, GB together equal to DE: the triangle required"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

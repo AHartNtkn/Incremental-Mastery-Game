@@ -1,0 +1,265 @@
+{
+  "problem": "qe380bf94be",
+  "solution": "s27dedc0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ, RS the parallels, XY the third line meeting them at X and Y: angles PXY and RYX together two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XA bisecting angle PXY",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "YA bisecting angle RYX",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angles AXY and AYX together a right angle, less than two right angles: XA and YA meet, at A",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AB perpendicular from A to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AC perpendicular from A to RS",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AD perpendicular from A to XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "produces": "triangles BXA and DXA: angle BXA equal to DXA, angles XBA and XDA right, AX common: AB equal to AD",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles CYA and DYA: angle CYA equal to DYA, angles YCA and YDA right, AY common: AC equal to AD",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "the circle with centre A and radius AB passes through B, C, D; PQ, at right angles to the radius AB at B, touches it at B",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "RS, at right angles to the radius AC at C, touches the circle at C",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s10"
+      ],
+      "produces": "XY, at right angles to the radius AD at D, touches the circle at D: the circle with centre A touches all three",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angles QXY and SYX together two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "XZ bisecting angle QXY",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "YZ bisecting angle SYX",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "angles ZXY and ZYX together a right angle, less than two right angles: XZ and YZ meet, at Z",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "ZO perpendicular from Z to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "ZE perpendicular from Z to RS",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "ZF perpendicular from Z to XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s14",
+        "s17",
+        "s19"
+      ],
+      "produces": "triangles OXZ and FXZ: angle OXZ equal to FXZ, angles XOZ and XFZ right, XZ common: ZO equal to ZF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s15",
+        "s18",
+        "s19"
+      ],
+      "produces": "triangles EYZ and FYZ: angle EYZ equal to FYZ, angles YEZ and YFZ right, YZ common: ZE equal to ZF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "produces": "the circle with centre Z and radius ZO passes through O, E, F; PQ, at right angles to the radius ZO at O, touches it at O",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s18",
+        "s22"
+      ],
+      "produces": "RS, at right angles to the radius ZE at E, touches the circle at E",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s22"
+      ],
+      "produces": "XY, at right angles to the radius ZF at F, touches the circle at F: a second circle, with centre Z, touches all three",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s5",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "AB and AC, perpendiculars from A to the parallels PQ and RS, in one straight line: BC a diameter of the circle with centre A"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s17",
+        "s18",
+        "given:g1"
+      ],
+      "produces": "ZO and ZE, perpendiculars from Z to the parallels PQ and RS, in one straight line: OE a diameter of the circle with centre Z"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s25",
+        "s26"
+      ],
+      "produces": "BC and OE, both perpendicular to PQ, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s27",
+        "given:g1"
+      ],
+      "produces": "BCEO a parallelogram (BO on PQ parallel to CE on RS): BC equal to OE; the two circles have equal diameters, so are equal",
+      "answers": "q0b302a528b"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s11",
+    "s12",
+    "s22",
+    "s23",
+    "s24",
+    "s28"
+  ]
+}

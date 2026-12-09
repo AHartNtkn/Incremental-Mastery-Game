@@ -1,0 +1,184 @@
+{
+  "problem": "qafe22c3eeb",
+  "solution": "s1133bdfa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP drawn from A perpendicular to XY, P on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BQ drawn from B perpendicular to XY, Q on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "MN drawn from M perpendicular to XY, N on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "MK drawn from M perpendicular to BQ, produced if necessary, K on it",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "AH drawn from A perpendicular to BQ, produced if necessary, H on it",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "MK and AH both perpendicular to BQ: MK parallel to AH",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "in triangle ABH, MK through the middle point M of AB parallel to AH: K the middle point of BH",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "MN and KQ (in BQ) both perpendicular to XY: MN parallel to KQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "MK and NQ (in XY) both perpendicular to BQ: MK parallel to NQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "MKQN a parallelogram: MN equal to KQ",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AP and HQ (in BQ) both perpendicular to XY: AP parallel to HQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AH and PQ (in XY) both perpendicular to BQ: AH parallel to PQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "AHQP a parallelogram: HQ equal to AP",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XY either does not cut AB (A and B on the same side of XY, H on QB) or cuts it (A and B on opposite sides, H on BQ produced beyond Q)",
+      "decides": [
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ]
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s8"
+      ],
+      "produces": "XY not cutting AB: KQ equal to KH with HQ, KH half of BH, BH equal to BQ less HQ: KQ equal to half the sum of BQ and HQ"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s11",
+        "s14"
+      ],
+      "produces": "MN equal to KQ, HQ equal to AP: MN equal to half the sum of BQ and AP"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s15",
+        "s8"
+      ],
+      "produces": "XY cutting AB: BH equal to BQ with HQ, K its middle point: KQ equal to half the difference of BQ and HQ"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s11",
+        "s14"
+      ],
+      "produces": "MN equal to KQ, HQ equal to AP: MN equal to half the difference of BQ and AP"
+    }
+  ],
+  "answer": [
+    "s17",
+    "s19"
+  ]
+}

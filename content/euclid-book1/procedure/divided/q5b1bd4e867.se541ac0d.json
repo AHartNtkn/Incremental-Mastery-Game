@@ -1,0 +1,51 @@
+{
+  "problem": "q5b1bd4e867",
+  "solution": "se541ac0d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line from a point E cutting AB at G, CD at H, and the third line PN at P"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle EGB equal to angle EPN (AB parallel to PN)",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle EHD equal to angle EPN (CD parallel to PN)",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle EGB equal to angle EHD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "AB parallel to CD",
+      "answers": "qafae95e0b1"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

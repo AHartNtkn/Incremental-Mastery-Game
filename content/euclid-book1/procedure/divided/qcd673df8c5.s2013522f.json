@@ -1,0 +1,87 @@
+{
+  "problem": "qcd673df8c5",
+  "solution": "s2013522f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the circle; AB any straight line in it, A and B on the circumference"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB bisected at D",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DC at right angles to AB from D, produced both ways to meet the circumference at C and E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "CE bisected at F",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "suppose some point G other than F the centre: G either not in CE, or in CE",
+      "decides": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "produces": "G not in CE: GA, GD, GB joined; triangles ADG and BDG: AD equal to DB, DG common, GA equal to GB (radii): angle ADG equal to angle BDG",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "the adjacent angles ADG, BDG equal: BDG a right angle; BDF also right: BDG equal to BDF, the less to the greater: impossible"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "G in CE but not F: G divides CE into unequal parts, so GC and GE, radii if G were the centre, are unequal: impossible"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s4"
+      ],
+      "produces": "no point but F is the centre: F the centre of the circle ABC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

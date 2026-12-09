@@ -1,0 +1,64 @@
+{
+  "problem": "q54ce728910",
+  "solution": "s1b6b73e5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XQ, PQ and QY joined; angle XQY made up of angles PQY and PQX"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle PQX equal to angle PAX, in the same segment of the circle through X, A, P, Q",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "in triangle AOB: the exterior angle PBY equal to the angles PAX and AOB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQYB a quadrilateral in the circle through P, Q, Y, B: angles PQY and PBY together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles XQY and XOY together equal to angles PQY, PAX and AOB together, that is PQY and PBY: two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the quadrilateral XQYO with two opposite angles together equal to two right angles: X, Q, Y, O on one circle",
+      "answers": "q11bbb6d263"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

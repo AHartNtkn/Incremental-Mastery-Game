@@ -1,0 +1,78 @@
+{
+  "problem": "qab29da0347",
+  "solution": "s6168f9c5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "EA and EB joined, A and B the ends of the second line AB, which the first line CD meets at F; E lies on CD, so EF is part of CD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EA equal to EB, both drawn from the centre to the circumference"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "where CD bisects AB: in triangles AFE and BFE, AF equal to FB, FE common, EA equal to EB, so angle AFE equal to angle BFE",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angles AFE and BFE, adjacent and equal, are each a right angle: CD cuts AB at right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle EAB with EA equal to EB, angle EAF equal to angle EBF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "where CD cuts AB at right angles: angle AFE equal to angle BFE, both right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "s2"
+      ],
+      "produces": "in triangles EAF and EBF, angle EAF equal to angle EBF, angle AFE equal to angle BFE, EF common and opposite equal angles: AF equal to FB, so CD bisects AB",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "problem": "qf6912b40fd",
+  "solution": "s04cba5bf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the parallels through the points of division of the first side cut the parallelogram into as many parallelograms (strips) as that side has parts, n; for each pair of strips: parallelograms on equal bases (equal parts of the first side) between the same parallels (that side and the side opposite), so equal; the n strips are all equal",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "within each strip, the parallels through the points of division of the second side cut off sides opposite to the equal parts of the second side, and so equal to them, applied to each such piece",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "within each strip, the pieces on those equal bases between the same parallels (the two parallels bounding the strip) are equal: each strip is cut into as many equal parallelograms as the second side has parts, m, applied to each strip",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the pieces of different strips are equal parts, by the same number m, of equal strips, so all the parallelograms are equal to one another"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "the whole is divided into n strips of m pieces each: n times m equal parallelograms, the product of the numbers of parts"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

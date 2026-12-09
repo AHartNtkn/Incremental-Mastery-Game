@@ -1,0 +1,239 @@
+{
+  "problem": "qa84e146db8",
+  "solution": "se5213738",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "whether the line through A falls outside the parallelogram ABCD or cuts a side of it",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "case the line MAN falls outside: CE, BN, DM the given perpendiculars on MN; RCS drawn through C parallel to MN, meeting NB produced at S and MD produced at R",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "angle BSC a right angle, BN being at right angles to MN and RS parallel to MN; so angle AMD equal to angle BSC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "SR produced meeting AD produced at Q; angle MAD equal to the alternate angle AQC, MN and QS parallel",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "angle AQC equal to angle BCS, AQ and BC parallel and QS cutting them; so angle MAD equal to angle BCS",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD equal to BC, opposite sides of the parallelogram",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles ADM and BSC equal in all respects: BS equal to MD",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "DM together with BN equal to BN together with BS, that is to NS"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "NS parallel to EC, both at right angles to MN",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s2"
+      ],
+      "produces": "NSCE a parallelogram (SC parallel to NE): NS equal to CE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "DM together with BN equal to CE: the perpendicular from C equals the sum of the other two"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "case the line AE cuts CD: CE, BH, DL the given perpendiculars on AE from C, B, D; a straight line through C parallel to AE, meeting DL produced at G, BH at K and AB at M",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "given:g3"
+      ],
+      "produces": "angle DGC a right angle, DL being at right angles to AE and CG parallel to AE; so angle AHB equal to angle DGC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "given:g1"
+      ],
+      "produces": "angle DCG equal to the alternate angle CMB, DC and AB parallel",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s12"
+      ],
+      "produces": "angle CMB equal to angle BAH, CM and AE parallel and AB cutting them; so angle DCG equal to angle BAH",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to DC, opposite sides of the parallelogram",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s15",
+        "s16"
+      ],
+      "produces": "triangles ABH and DCG equal in all respects: BH equal to DG",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s12",
+        "given:g3"
+      ],
+      "produces": "HK parallel to LG, both at right angles to AE",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s12"
+      ],
+      "produces": "HKGL a parallelogram (KG parallel to HL): HK equal to LG",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s19"
+      ],
+      "produces": "the remainders BK and DL equal: BH less HK equal to DG less LG"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s12",
+        "given:g3"
+      ],
+      "produces": "HK parallel to EC, both at right angles to AE",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21",
+        "s12"
+      ],
+      "produces": "HKCE a parallelogram (KC parallel to HE): HK equal to CE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s20",
+        "s22"
+      ],
+      "produces": "BH less DL equal to BH less BK, that is HK, equal to CE: the perpendicular from C equals the difference of the other two"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s23"
+  ]
+}

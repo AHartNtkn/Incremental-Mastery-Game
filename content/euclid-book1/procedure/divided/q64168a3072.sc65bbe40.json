@@ -1,0 +1,51 @@
+{
+  "problem": "q64168a3072",
+  "solution": "sc65bbe40",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X the point where the circles touch; Y the centre of the outer circle, a point of the inner; XPQ any chord of the outer from X, cutting the inner at P; PY and XY joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the circles touching internally at X: the straight line joining their centres passes through X, so the centre of the inner circle is in XY",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "X and Y both on the inner circle and its centre in XY: XY a diameter of the inner circle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle XPY in the semicircle on XY: a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "YP from the centre Y of the outer circle at right angles to its chord XQ: XQ bisected at P",
+      "answers": "qab29da0347"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "q8345810593",
+  "solution": "s37fb2062",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, BC the side, lettered so that CA is not less than BA: AD perpendicular from A to BC, or BC produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD produced through D to E with DE equal to DC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ABC with AD perpendicular to BC: difference of squares on CA and BA equal to difference of squares on CD and BD",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "difference of squares on CD and BD equal to the rectangle contained by CD and BD together and the excess of CD over BD",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D falls within BC, or on BC produced beyond B",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "D within BC: CD and BD together equal BC; the excess of CD over BD is DE less DB, which is BE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "D on BC produced: CD and BD together equal BD and DE, which is BE; the excess of CD over BD is BC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "in each case the rectangle BC, BE equals the difference of the squares on CA and BA: BC produced through B to E, BE the produced part"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

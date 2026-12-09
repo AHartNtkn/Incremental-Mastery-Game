@@ -1,0 +1,82 @@
+{
+  "problem": "qa0b8599598",
+  "solution": "s2d05b122",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "DF, produced if necessary, meeting EG at K"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DE not greater than DF, and DF equal to DG: DE either equal to DG or less than DG",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "DE equal to DG: in triangle DEG, angle DGE equal to angle DEG",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "DE less than DG: in triangle DEG, angle DGE less than angle DEG",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle DEK, the exterior angle DKG greater than the interior opposite angle DEK",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle DGK (that is DGE) not greater than angle DEK (that is DEG), which is less than angle DKG: angle DKG greater than angle DGK"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in triangle DKG, angle DKG greater than angle DGK: DG greater than DK",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DF equal to DG, greater than DK: F beyond K on DK produced, on the side of EG remote from D"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

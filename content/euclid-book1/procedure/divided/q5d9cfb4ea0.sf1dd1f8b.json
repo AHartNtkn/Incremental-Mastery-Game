@@ -1,0 +1,13 @@
+{
+  "problem": "q5d9cfb4ea0",
+  "solution": "sf1dd1f8b",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the quadrilateral ABCD divided by AC into triangles ABC and ACD"},
+    {"id": "s2", "works_on": ["s1"], "produces": "the three angles of triangle ABC together equal to two right angles", "answers": "qeee1e1bdd8"},
+    {"id": "s3", "works_on": ["s1"], "produces": "the three angles of triangle ACD together equal to two right angles", "answers": "qeee1e1bdd8"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the six angles of triangles ABC and ACD together equal to four right angles"},
+    {"id": "s5", "works_on": ["s1"], "produces": "the six angles of the two triangles together equal to the interior angles of ABCD (AC dividing the angles at A and C)"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "the interior angles of ABCD together equal to four right angles"}
+  ],
+  "answer": ["s6"]
+}

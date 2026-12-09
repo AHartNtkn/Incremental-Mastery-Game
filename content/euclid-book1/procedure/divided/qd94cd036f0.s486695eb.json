@@ -1,0 +1,86 @@
+{
+  "problem": "qd94cd036f0",
+  "solution": "s486695eb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "G the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "H the middle point of BD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "E, where AD and BC meet, joined to G and H: triangle EGH"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "F, where AB and CD meet, joined to G and H: triangle FGH"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle EGH equal to a fourth of the quadrilateral ABCD",
+      "answers": "qb0f06718c3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle FGH equal to a fourth of the quadrilateral ABCD",
+      "answers": "qb0f06718c3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles EGH and FGH equal"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "EGH and FGH equal triangles on the base GH on opposite sides of it, so GH, produced, bisects EF",
+      "answers": "q5ec1684141"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "the middle points G, H of AC, BD and the middle point of EF lie on one straight line"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "problem": "qd6e33c16f7",
+  "solution": "se7d0c6d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "circles X1, X2, Y: the radical axes of X1, Y and X2, Y meet at a point P on the radical axis of X1, X2, which is the common radical axis L of the system",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "for each pair of consecutive circles Xn, Xn+1 of the system with Y: the radical axes of Xn, Y and Xn+1, Y meet on the radical axis of Xn, Xn+1, which by hypothesis is L",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the radical axis of X2, Y meets L at one point only, P, so the radical axis of X3, Y passes through P; in turn each radical axis of Xn, Y meets L at P: all the radical axes of the pairs X1, Y; X2, Y; X3, Y; ... pass through P"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

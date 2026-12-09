@@ -1,0 +1,73 @@
+{
+  "problem": "qe13817d28a",
+  "solution": "s8ed710f7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle with the right angle at A; AD the perpendicular on BC, dividing it at D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC divided at D: the square on BC equal to the squares on BD, DC with twice the rectangle BD, DC",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BAC right-angled at A: the square on BC equal to the squares on BA, AC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ADB right-angled at D: the square on BA equal to the squares on AD, DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ADC right-angled at D: the square on AC equal to the squares on AD, DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the square on BC equal to the squares on BD, DC and twice the square on AD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "the squares on BD, DC with twice the square on AD equal to the squares on BD, DC with twice the rectangle BD, DC; taking away the squares on BD, DC: twice the square on AD equal to twice the rectangle BD, DC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the square on AD equal to the rectangle BD, DC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

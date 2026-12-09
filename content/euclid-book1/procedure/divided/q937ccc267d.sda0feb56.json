@@ -1,0 +1,61 @@
+{
+  "problem": "q937ccc267d",
+  "solution": "sda0feb56",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC applied to triangle DEF with A on D and AB along DE: B on E, since AB equals DE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "AB on DE: AC falls along DF, since angle BAC equals angle EDF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "C on F, since AC equals DF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "B on E and C on F: BC coincides with EF, else two straight lines would enclose a space; so BC equal to EF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "the whole triangle ABC coincides with triangle DEF, so is equal to it"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC coincides with angle DEF and angle ACB with angle DFE, so each equals the other"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

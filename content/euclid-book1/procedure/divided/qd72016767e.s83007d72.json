@@ -1,0 +1,85 @@
+{
+  "problem": "qd72016767e",
+  "solution": "s83007d72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AX produced to K, XK made equal to AX",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "KC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle BXA equal to angle CXK, vertical angles at X",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles BXA and CXK: BX equal to XC, XA equal to XK, angle BXA equal to angle CXK; so BA equal to CK and angle BAX equal to angle CKX",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "CK greater than AC, since CK is equal to BA, which is greater than AC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in triangle ACK, angle CAK greater than angle CKA",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angle CAX greater than angle BAX"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle CAX more than half of angle BAC, angle BAX less than half"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s8"
+      ],
+      "produces": "angle BAX less than angle BAP, half of angle BAC: AX lies within the angle BAP, between the bisector AP and the longer side AB"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

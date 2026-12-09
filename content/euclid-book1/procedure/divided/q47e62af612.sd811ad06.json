@@ -1,0 +1,51 @@
+{
+  "problem": "q47e62af612",
+  "solution": "sd811ad06",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD and CD joined: triangle DBC on the base BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the straight line through D parallel to BF",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles DBC and DEF on the equal bases BC and EF and between the parallels BF and the line through D: triangle DBC equal to triangle DEF",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "triangle ABC equal to triangle DEF, so triangle ABC equal to triangle DBC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "equal triangles ABC and DBC on the same base BC and on the same side of it: AD parallel to BC, that is to BF",
+      "answers": "q4b2497d82f"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

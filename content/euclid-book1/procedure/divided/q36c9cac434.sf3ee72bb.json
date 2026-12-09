@@ -1,0 +1,91 @@
+{
+  "problem": "q36c9cac434",
+  "solution": "sf3ee72bb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EM drawn from E perpendicular to AB, M on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "ME produced to meet CD at N: AB parallel to CD, MN falling on them, angle ENC equal to the alternate angle EMB, a right angle; ME equal to EN, E equally distant from the parallels",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AB parallel to CD, LR falling on them: angle MLE equal to the alternate angle ERN",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "LR and MN cutting at E: angle LEM equal to the vertical angle REN",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles LME and RNE: angle MLE equal to angle ERN, angle LEM equal to angle REN, ME equal to EN: LM equal to RN",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AB parallel to CD, PQ falling on them: angle MPE equal to the alternate angle EQN",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "PQ and MN cutting at E: angle PEM equal to the vertical angle QEN",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles PME and QNE: angle MPE equal to angle EQN, angle PEM equal to angle QEN, ME equal to EN: PM equal to QN",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "LM with MP equal to RN with NQ: LP equal to QR"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "problem": "q5ca914a995",
+  "solution": "sdda6a661",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the parallelogram; its diagonals AC and BD joined, cutting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "O the middle point of AC and of BD",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABD with AO drawn to the middle point O of BD: the squares on AB and AD equal twice the square on DO with twice the square on AO",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD equal to AB and CB equal to AD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the squares on the four sides equal four times the square on AO with four times the square on DO"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AO half of AC: the square on AC four times the square on AO",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DO half of BD: the square on BD four times the square on DO",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the squares on the four sides equal the squares on the diagonals AC and BD"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

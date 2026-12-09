@@ -1,0 +1,192 @@
+{
+  "problem": "qd8b86f6df7",
+  "solution": "seef2a134",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD drawn from A perpendicular to BC, D on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced beyond C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "E on BC produced with CE equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "AE joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "DF bisecting the right angle ADE, meeting AE at F: angle ADF equal to angle FDE",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the straight line through F parallel to BC, meeting AC at G, AD at H and AB at I",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "GL drawn from G perpendicular to BC, L on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "IM drawn from I perpendicular to BC, M on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "HF parallel to DE, DF cutting them: angle HFD equal to the alternate angle FDE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "angle HDF (that is ADF) equal to angle FDE, equal to angle HFD: angle HDF equal to angle HFD"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "in triangle HDF, angles HDF and HFD equal: HF equal to HD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles ABD and ACE on equal bases BD and CE in one straight line with the common vertex A, cut by IF parallel to the bases: the intercept IH equal to the intercept GF",
+      "answers": "q1b4c5a643f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s6"
+      ],
+      "produces": "HG added to IH and to GF: IG equal to HF"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "IM and HD both perpendicular to BC: IM parallel to HD",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s6",
+        "s14"
+      ],
+      "produces": "IMDH a parallelogram (IH parallel to MD, IM parallel to HD): IM equal to HD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s11",
+        "s15"
+      ],
+      "produces": "IG equal to HF, equal to HD, equal to IM: IG equal to IM"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "IM and GL both perpendicular to BC: IM parallel to GL",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s6",
+        "s17",
+        "s8"
+      ],
+      "produces": "IMLG a parallelogram (IG parallel to ML, IM parallel to GL) with a right angle at M: all its angles right angles",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s6",
+        "s17"
+      ],
+      "produces": "in parallelogram IMLG, IG equal to ML and IM equal to GL",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s16",
+        "s19"
+      ],
+      "produces": "IG, GL, LM, MI all equal"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s18",
+        "s20"
+      ],
+      "produces": "IMLG equilateral and right-angled, so a square, with I on AB, G on AC and M, L on BC: a square inscribed in triangle ABC"
+    }
+  ],
+  "answer": [
+    "s21"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "problem": "qa354be00f5",
+  "solution": "s13702b29",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "CT at right angles to the chord of contact PQ: angle PNT right"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle described on PT as diameter passes through N, angle PNT being right"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CP joined: angle CPT right, PT touching the circle at P",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "CP, at right angles to the diameter PT of circle PNT at its end P, touches circle PNT at P",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s2",
+        "s4"
+      ],
+      "produces": "from C outside circle PNT, CNT cutting it and CP touching it: rectangle CT, CN equal to the square on CP",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s5"
+      ],
+      "produces": "CP equal to CA, radii, so rectangle CN, CT equal to the square on CA"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

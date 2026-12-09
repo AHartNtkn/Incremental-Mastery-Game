@@ -1,0 +1,70 @@
+{
+  "problem": "q5223db9b0d",
+  "solution": "s05cb9aff",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle; AO produced to B: AB the diameter through A",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "E the point, EA and EC the tangents touching at A and C; EC produced meets AB produced at D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OA joined to the point of contact A: angle EAD right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OC joined to the point of contact C (on the diameter COF): angle OCD right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles EAD and OCD: angles EAD and OCD right, angle at D common: angle COD equal to angle AED",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC joined: angle COB (that is COD) at the centre double angle CAB at the circumference, on the same arc CB",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle AEC (that is AED) twice angle CAB, the angle between the chord of contact AC and the diameter AB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "problem": "q8d88f9e28f",
+  "solution": "sb65c9826",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XM, XN, XP, XQ joined: triangles XMN and XPQ"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle XMN (XMY) equal to angle XPQ (XPY), in the same segment of the circle through M and P",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle XNM (XNY) equal to angle XQP (XQY), in the same segment of the circle through N and Q",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle XMN: angles XMN, XNM, MXN together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle XPQ: angles XPQ, XQP, PXQ together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the remaining angle MXN equal to the remaining angle PXQ: triangles XMN and XPQ equiangular"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s6"
+  ]
+}

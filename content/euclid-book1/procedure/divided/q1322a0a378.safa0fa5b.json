@@ -1,0 +1,43 @@
+{
+  "problem": "q1322a0a378",
+  "solution": "safa0fa5b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB and CD the parallels; E any point of AB; EG perpendicular from E to CD, G on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F any other point of AB; FH perpendicular from F to CD, H on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EG parallel to FH, both perpendicular to CD",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "EFHG a parallelogram (EF parallel to GH, EG parallel to FH): EG equal to FH",
+      "answers": "q0b302a528b"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

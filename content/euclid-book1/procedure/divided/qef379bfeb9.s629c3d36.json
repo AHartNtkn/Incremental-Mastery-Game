@@ -1,0 +1,52 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "s629c3d36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the circle about the quadrilateral ABCF",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DF and DB joined: angle FCB at the circumference half of angle FDB at the centre, standing on the arc FAB",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle FAB at the circumference half of the reflex angle FDB at the centre, on the arc FCB",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle FDB and the reflex angle FDB, the angles round D, together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles FAB and FCB together equal half the angles round D, that is two right angles"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

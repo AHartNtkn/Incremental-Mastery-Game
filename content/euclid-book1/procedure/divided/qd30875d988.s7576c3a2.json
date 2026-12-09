@@ -1,0 +1,173 @@
+{
+  "problem": "qd30875d988",
+  "solution": "s7576c3a2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the given circle whose radius is less than that of either of the others",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B the centre of the second given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the third given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a part cut off from the radius of circle B equal to the radius of circle A: the remainder the excess of B's radius over A's",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the circle with centre B and radius the excess of B's radius over A's"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "a part cut off from the radius of circle C equal to the radius of circle A: the remainder the excess of C's radius over A's",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the circle with centre C and radius the excess of C's radius over A's"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "a circle through A touching the two circles just described at M and N",
+      "answers": "q8dee61f561"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "produces": "the circle AMN touching the circle about B at M: its centre lies in BM",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle AMN touching the circle about C at N: its centre lies in CN",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "O, the meeting of BM and CN, the centre of the circle AMN; OA joined"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s1",
+        "s2",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "P where OA cuts circle A, Q where OB cuts circle B, R where OC cuts circle C"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12",
+        "s4",
+        "s5"
+      ],
+      "produces": "OM equal to OA, and MQ equal to PA, each being the radius of circle A: OQ equal to OP"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s6",
+        "s7"
+      ],
+      "produces": "ON equal to OA, and NR equal to PA: OR equal to OP"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "the circle with centre O and radius OP passes through Q and R"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s12"
+      ],
+      "produces": "the circle about O and circle A meet at P on their line of centres OA: they touch at P",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s12"
+      ],
+      "produces": "the circle about O and circle B meet at Q on their line of centres OB: they touch at Q",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s15",
+        "s12"
+      ],
+      "produces": "the circle about O and circle C meet at R on their line of centres OC: they touch at R",
+      "answers": "q731ac8770c"
+    }
+  ],
+  "answer": [
+    "s16",
+    "s17",
+    "s18"
+  ]
+}

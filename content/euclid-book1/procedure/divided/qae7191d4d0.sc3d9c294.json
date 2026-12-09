@@ -1,0 +1,114 @@
+{
+  "problem": "qae7191d4d0",
+  "solution": "sc3d9c294",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XYZ the triangle with XY equal to XZ, O the point in the base YZ; ON perpendicular from O to XZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OV perpendicular from O to XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "YM perpendicular from Y to XZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "YK through Y parallel to XZ, meeting NO produced at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "YM and KN both perpendicular to XZ: YM parallel to KN",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "YKNM a parallelogram: YM equal to KN",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "YK parallel to XZ, NK cutting them: angle YKO equal to the right angle at N, so right",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "YK parallel to XZ, YZ cutting them: angle KYO equal to the alternate angle XZY",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XY equal to XZ: angle XYZ equal to angle XZY",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles YVO, YKO: right angles at V and K, angles VYO and KYO equal, YO common: OV equal to OK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "YM equal to KN, that is KO with ON, that is VO with ON"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s3"
+      ],
+      "produces": "VO with ON equals YM, the perpendicular from Y to XZ, which does not depend on O: the sum is the same wherever O is taken"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

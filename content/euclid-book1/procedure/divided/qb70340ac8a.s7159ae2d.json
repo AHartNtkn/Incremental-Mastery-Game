@@ -1,0 +1,44 @@
+{
+  "problem": "qb70340ac8a",
+  "solution": "s7159ae2d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle AEB touches the given circle at E and meets it at no other point; the given circle lies outside it, so every other point P of the given circle is outside the segment AEB",
+      "answers": "q8597bdf9c4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE, BE joined: for each such P, angle APB less than angle AEB; so angle AEB the greatest angle AB subtends at a point of the given circle",
+      "answers": "q555691ce86"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle AFB touches the given circle at F and meets it at no other point; the given circle lies within it, so every other point P of the given circle is within the segment AFB",
+      "answers": "q8597bdf9c4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AF, BF joined: for each such P, angle APB greater than angle AFB; so angle AFB the least angle AB subtends at a point of the given circle",
+      "answers": "q555691ce86"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

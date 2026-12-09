@@ -1,0 +1,79 @@
+{
+  "problem": "qedb6b71d3f",
+  "solution": "sc8a30c0d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C and O the centres of the equal circles, arcs PAQ and XBY in them; the equal angles are either at the centres, PCQ and XOY, or at the circumferences",
+      "decides": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle PCQ at the centre double the angle at the circumference on the arc PAQ",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle XOY at the centre double the angle at the circumference on the arc XBY",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "PCQ and XOY, doubles of equal angles, equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the circle centre C placed on the circle centre O, C on O and CP along OX: CP and OX are equal radii of equal circles, so P falls on X and the circumferences coincide, arc PA along arc XB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "CQ falls along OY, since angle PCQ equals angle XOY"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "Q falls on Y, since CQ and OY are equal radii"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "arcs PAQ and XBY coincide: arc PAQ equal to arc XBY"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

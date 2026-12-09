@@ -1,0 +1,77 @@
+{
+  "problem": "q5cb8ccb6ab",
+  "solution": "sa5dcb841",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square ABCD on AB and square EFGH on EF, AB equal to EF; ABCD applied to EFGH with A on E and AB along EF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "B falls on F, since AB equals EF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angles ABC and EFG, right angles, equal: BC falls along FG"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC equal to AB, AB to EF and EF to FG, so BC equal to FG: C falls on G"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "angles BCD and FGH, right angles, equal: CD falls along GH"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD equal to GH (each equal to the equal sides AB, EF): D falls on H"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "A on E and D on H, so AD coincides with EH"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "square ABCD coincides with square EFGH and is equal to it"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

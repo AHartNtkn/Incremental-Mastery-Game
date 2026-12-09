@@ -1,0 +1,55 @@
+{
+  "problem": "q1ca9225b2d",
+  "solution": "sd7aa5bdc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "L, M the feet of the perpendiculars from P on BC, CA: angles PLC and PMC right angles on the base PC, so P, M, L, C lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle AYP equal to angle ACP, in the same segment of the circle about ABC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle MCP equal to angle MLP, in the same segment of the circle PMLC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AYP equal to angle MLP (angle ACP is angle MCP, M being on CA)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "YLP a straight line cutting AY and LM, exterior angle MLP equal to interior opposite angle AYP: AY parallel to LM, the straight line through the feet",
+      "answers": "qafae95e0b1"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

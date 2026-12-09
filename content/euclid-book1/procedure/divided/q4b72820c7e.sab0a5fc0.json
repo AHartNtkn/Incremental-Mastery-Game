@@ -1,0 +1,70 @@
+{
+  "problem": "q4b72820c7e",
+  "solution": "sab0a5fc0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB equal to BC and AF equal to BD: the remainder FB equal to the remainder DC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to AC: angle FBD (angle ABC) equal to angle DCE (angle ACB)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "triangles FBD, DCE: FB equal to DC, BD equal to CE, angle FBD equal to angle DCE: FD equal to DE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CA equal to AB and CE equal to AF: the remainder EA equal to the remainder FB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BA equal to BC: angle EAF (angle BAC) equal to angle BCA, so to angle FBD",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "triangles EAF, FBD: EA equal to FB, AF equal to BD, angle EAF equal to angle FBD: FE equal to FD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "FD, DE, EF equal: DEF is equilateral"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

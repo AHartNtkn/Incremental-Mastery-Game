@@ -1,0 +1,52 @@
+{
+  "problem": "q9dec0e503e",
+  "solution": "s621ed9fe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the common centre of the circles PQN and RTS",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "OV perpendicular to MN, V on MN",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "MN, the chord of the outer circle, bisected at V: MV equal to VN",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "RS, the chord of the inner circle, bisected at V: RV equal to VS",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "MR (MV less RV) equal to NS (VN less VS)"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

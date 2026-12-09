@@ -1,0 +1,50 @@
+{
+  "problem": "qc27c1bfa2c",
+  "solution": "seb3b9a24",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "figure PQRS... with the bisectors of its angles meeting at O: OA, OB, OC, ... drawn from O perpendicular to PQ, QR, RS, ..., applied to each side",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "at each corner, e.g. Q: triangles AOQ and BOQ have angle AQO = angle BQO, angle QAO = angle QBO (right), QO common, so OA = OB; applied at each corner",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OA = OB = OC = ...: the perpendiculars from O to all the sides equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle with centre O and radius OA, passing through A, B, C, ..."
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "each side at right angles to a radius at its end falls outside the circle except there, so touches it: the circle is inscribed in the figure; applied to each side",
+      "answers": "q5404072663"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

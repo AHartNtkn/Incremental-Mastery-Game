@@ -1,0 +1,121 @@
+{
+  "problem": "qcd4b3e7bad",
+  "solution": "se0b13013",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC not less than AB: in triangle ABC, whether AC equals AB or is greater",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC equal to AB: angle ACB equal to angle ABC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC greater than AB: angle ABC greater than angle ACB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ACB not greater than angle ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABC: angles ABC and ACB together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ACB acute"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DF not less than DE: in triangle DEF, whether DF equals DE or is greater",
+      "decides": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DF equal to DE: angle DFE equal to angle DEF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DF greater than DE: angle DEF greater than angle DFE",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "angle DFE not greater than angle DEF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle DEF: angles DEF and DFE together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "angle DFE acute"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s6",
+        "s12"
+      ],
+      "produces": "AB equal to DE, AC equal to DF, angle ABC equal to angle DEF, angles ACB and DFE both acute: triangles ABC and DEF equal in all respects",
+      "answers": "q70957cc76d"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

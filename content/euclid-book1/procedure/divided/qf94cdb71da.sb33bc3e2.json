@@ -1,0 +1,40 @@
+{
+  "problem": "qf94cdb71da",
+  "solution": "sb33bc3e2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "M where AB and CD bisect each other; whether P is in CD or in AB",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "P in CD: PA, PB joined; triangles AMP, BMP with AM equal to BM, MP common and the angles at M right: PA equal to PB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "P in AB: PC, PD joined; triangles CMP, DMP with CM equal to DM, MP common and the angles at M right: PC equal to PD",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

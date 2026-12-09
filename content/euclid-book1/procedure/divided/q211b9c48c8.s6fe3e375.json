@@ -1,0 +1,55 @@
+{
+  "problem": "q211b9c48c8",
+  "solution": "s6fe3e375",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OA, OB, OC the fixed lines, L, M, N the fixed points: P, the fixed point through which the third side passes of every triangle with its vertices on OA, OB, OC and its other two sides through L and M",
+      "answers": "q59539c6bef"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PN joined and produced, meeting OA at A and OB at B"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AL joined, meeting OC at C; CM joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the triangle with vertices A, C and the meeting of CM with OB has its sides through L and M, so its third side passes through P: CM meets OB at B, on AP",
+      "answers": "q59539c6bef"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle ABC with A, B, C on OA, OB, OC, CA through L, CB through M and AB through N"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

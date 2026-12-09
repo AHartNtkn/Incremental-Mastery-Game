@@ -1,0 +1,12 @@
+{
+  "problem": "qd2ddb239e0",
+  "solution": "s20ffc3ed",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g4"], "produces": "triangle ABC placed on triangle DEF with B on E and BC along EF, A on the same side as D; C falls on F since BC equals EF"},
+    {"id": "s2", "works_on": ["s1", "given:g2"], "produces": "BA lies along ED, since angle ABC equals angle DEF"},
+    {"id": "s3", "works_on": ["s1", "given:g3"], "produces": "CA lies along FD, since angle BCA equals angle EFD"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "A falls on D: the meeting point of BA and CA coincides with the meeting point of ED and FD"},
+    {"id": "s5", "works_on": ["s1", "s4"], "produces": "triangle ABC coincides with triangle DEF: AB equal to DE, AC equal to DF, angle BAC equal to angle EDF"}
+  ],
+  "answer": ["s5"]
+}

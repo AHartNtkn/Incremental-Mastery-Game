@@ -1,0 +1,42 @@
+{
+  "problem": "qebce66f8e0",
+  "solution": "se18610ed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the circle found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a diameter of the circle drawn through D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "supposing D is not the centre: D is a point in the diameter other than the centre, so only two equal straight lines can be drawn from D to the circumference",
+      "answers": "qc532075118"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "more than two equal straight lines fall from D to the circumference, contradicting s3, so D is the centre"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

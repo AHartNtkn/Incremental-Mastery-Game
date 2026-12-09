@@ -1,0 +1,86 @@
+{
+  "problem": "q4a7c721442",
+  "solution": "s438b8ed2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced beyond B; BH cut off from it equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BH produced beyond H; HE cut off from it equal to AB; so BE, made of BH and HE, is twice AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced beyond A; AK cut off from it equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "AK produced beyond K; KD cut off from it equal to AB; so AD, made of AK and KD, is twice AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the circle with centre A and radius AD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s5"
+      ],
+      "produces": "the circle with centre B and radius BE, cutting the first circle at G"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "GA and GB joined: AG equal to AD and BG equal to BE, radii of the two circles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s7"
+      ],
+      "produces": "AG and BG each equal to twice AB: ABG the isosceles triangle on AB with each side double the base"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in an isosceles triangle on the base, the two equal sides together are greater than the base: each equal side must be greater than half the base",
+      "answers": "qdeec22d2cc"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "problem": "q283056a554",
+  "solution": "s816e43ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; X, Y, Z the feet of the perpendiculars from A, B, C; O the point where AX, BY, CZ meet",
+      "answers": "q1e5d3a1da1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles OZB and OXB right, together two right angles: a circle passes through B, X, O, Z",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles OXC and OYC right, together two right angles: a circle passes through C, X, O, Y",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles OYA and OZA right, together two right angles: a circle passes through A, Y, O, Z",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the circle BXOZ, angles OXZ and OBZ on OZ in the same segment: angle OXZ equal to angle OBZ",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in the circle CXOY, angles OXY and OCY on OY in the same segment: angle OXY equal to angle OCY",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABY with the right angle at Y: angle ABY, which is OBZ, together with angle BAC makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ACZ with the right angle at Z: angle ACZ, which is OCY, together with angle BAC makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g3",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle OBZ equal to angle OCY, so angle OXZ equal to angle OXY: AX bisects the angle ZXY of the triangle XYZ"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in the circle CXOY, angles OYX and OCX on OX in the same segment: angle OYX equal to angle OCX",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the circle AYOZ, angles OYZ and OAZ on OZ in the same segment: angle OYZ equal to angle OAZ",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BCZ with the right angle at Z: angle BCZ, which is OCX, together with angle ABC makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BAX with the right angle at X: angle BAX, which is OAZ, together with angle ABC makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g3",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "angle OCX equal to angle OAZ, so angle OYX equal to angle OYZ: BY bisects the angle XYZ of the triangle XYZ"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the circle AYOZ, angles OZY and OAY on OY in the same segment: angle OZY equal to angle OAY",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the circle BXOZ, angles OZX and OBX on OX in the same segment: angle OZX equal to angle OBX",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CAX with the right angle at X: angle CAX, which is OAY, together with angle ACB makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CBY with the right angle at Y: angle CBY, which is OBX, together with angle ACB makes a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g3",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle OAY equal to angle OBX, so angle OZY equal to angle OZX: CZ bisects the angle XZY of the triangle XYZ"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s14",
+    "s19"
+  ]
+}

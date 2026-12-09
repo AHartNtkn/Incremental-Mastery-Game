@@ -1,0 +1,13 @@
+{
+  "problem": "qf4f13f71f0",
+  "solution": "s42c84c3a",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "supposition: straight lines ABC and ABD with the segment AB common to both"},
+    {"id": "s2", "works_on": ["s1"], "produces": "BE drawn from B at right angles to AB", "answers": "qf1d9fb3b5f"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "angle CBE equal to angle EBA (ABC a straight line, BE at right angles to it)"},
+    {"id": "s4", "works_on": ["s1", "s2"], "produces": "angle DBE equal to angle EBA (ABD a straight line, BE at right angles to it)"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "angle DBE equal to angle CBE"},
+    {"id": "s6", "works_on": ["s5", "s1"], "produces": "angle DBE, a part of angle CBE, equal to it, which is impossible; so the two straight lines have no common segment"}
+  ],
+  "answer": ["s6"]
+}

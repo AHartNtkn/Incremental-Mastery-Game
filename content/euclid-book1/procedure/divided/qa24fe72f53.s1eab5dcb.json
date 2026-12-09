@@ -1,0 +1,98 @@
+{
+  "problem": "qa24fe72f53",
+  "solution": "s1eab5dcb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE and CF, medians of triangle ABC (E, F the middle points of CA, AB), meeting at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "through B a straight line parallel to CF",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AG joined and produced, meeting BC at D and the parallel through B at H"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "CH joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle ABH, FG through F, the middle point of AB, parallel to BH: G the middle point of AH",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangle AHC, G and E the middle points of AH and AC: GE, that is BG, parallel to HC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "BH parallel to GC and BG parallel to HC: BHCG a parallelogram"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "its diagonals BC and HG bisect each other at D",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8",
+        "given:g2"
+      ],
+      "produces": "D the middle point of BC: AD the third median passes through G, so the three medians are concurrent at G"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "GA equal to GH, which is twice GD: AG two thirds of AD"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "problem": "q88c0394b38",
+  "solution": "sc05b3b06",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle DEB = angle DBE, since DE = DB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle DCB, exterior to triangle BCE, equals angles CEB and CBE together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle DCB equals angles DBE and CBE together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle DCB equals angle DBC and twice angle CBE, angle DBE being angles DBC and CBE together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ACB = angle ABC, since AB = AC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ABC equals angle DBC and twice angle CBE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle ABD = twice angle CBE, angle DBC taken from both"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

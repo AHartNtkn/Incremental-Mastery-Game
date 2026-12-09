@@ -1,0 +1,147 @@
+{
+  "problem": "q767ac62f91",
+  "solution": "sf61f9716",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle GBC, GD drawn to the middle point of BC: BG squared + CG squared equals 2 GD squared + 2 BD squared",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AG twice GD",
+      "answers": "q92b3512ec0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AG squared equals four times GD squared",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC squared equals four times BD squared, D being the middle point of BC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "doubling: 2 BG squared + 2 CG squared equals AG squared + BC squared"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle GCA, GE drawn to the middle point of CA: CG squared + AG squared equals 2 GE squared + 2 CE squared",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BG twice GE",
+      "answers": "q92b3512ec0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "BG squared equals four times GE squared",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CA squared equals four times CE squared, E being the middle point of CA",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "doubling: 2 CG squared + 2 AG squared equals BG squared + CA squared"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle GAB, GF drawn to the middle point of AB: AG squared + BG squared equals 2 GF squared + 2 AF squared",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CG twice GF",
+      "answers": "q92b3512ec0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "CG squared equals four times GF squared",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB squared equals four times AF squared, F being the middle point of AB",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s13",
+        "s14"
+      ],
+      "produces": "doubling: 2 AG squared + 2 BG squared equals CG squared + AB squared"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s5",
+        "s10",
+        "s15"
+      ],
+      "produces": "adding the three: 4(AG squared + BG squared + CG squared) equals (AG squared + BG squared + CG squared) + AB squared + BC squared + CA squared; taking away AG squared + BG squared + CG squared from each side: 3(AG squared + BG squared + CG squared) equals AB squared + BC squared + CA squared"
+    }
+  ],
+  "answer": [
+    "s16"
+  ]
+}

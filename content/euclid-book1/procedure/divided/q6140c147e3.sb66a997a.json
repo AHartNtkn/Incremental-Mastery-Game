@@ -1,0 +1,94 @@
+{
+  "problem": "q6140c147e3",
+  "solution": "sb66a997a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ABDC on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EB joined; AC produced through C to F' with EF' equal to EB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square AF'G'H on AF', on the side of AC away from B, so that H is in BA produced",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "L' where DC produced meets G'H produced: the rectangle CF'G'L' and the rectangle ACL'H completed"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "CA bisected at E and produced to F': the rectangle CF', F'A together with the square on EA equals the square on EF'",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle EAB right-angled at A: the square on EB equals the squares on EA and AB, so the square on EB less the square on EA equals the square on AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "EF' equal to EB, so the rectangle CF', F'A equals the square on AB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "produces": "F'A equal to F'G', so the rectangle CF'G'L' equals the square ABDC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "adding the rectangle ACL'H to each: the square AF'G'H equals the rectangle HBDL'; that is, the square on AH equals the rectangle DB, BH, and DB equals AB, so the rectangle AB, BH equals the square on AH"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "problem": "q0f763f295b",
+  "solution": "sd45fc918",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "S the centre of the circle touching at B",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "R the centre of the circle touching at C",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "SR joined passes through X",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "XY drawn at X at right angles to SR, meeting BC at Y",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "XY at right angles to the radius SX at its end X: XY touches circle S at X",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "XY at right angles to the radius RX at its end X: XY touches circle R at X",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "YB and YX the two touching lines from Y to circle S: YB equal to YX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "YC and YX the two touching lines from Y to circle R: YC equal to YX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "YB equal to YC, so Y is the middle point of BC and the circle on BC as diameter has centre Y and radius YB; YX equal to YB, so it passes through X"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s4",
+        "s3"
+      ],
+      "produces": "SR at right angles to the radius YX at its end X: SR touches the circle on BC at X",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

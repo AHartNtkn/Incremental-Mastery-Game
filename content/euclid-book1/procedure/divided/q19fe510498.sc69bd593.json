@@ -1,0 +1,84 @@
+{
+  "problem": "q19fe510498",
+  "solution": "sc69bd593",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD drawn from A at right angles to AC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD made equal to BA; DC joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DA equal to BA: the square on DA equal to the square on BA",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square on AC added to each: the squares on DA, AC equal the squares on BA, AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle DAC right-angled at A: the square on DC equals the squares on DA, AC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "the square on DC equals the square on BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "DC equal to BC",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles DAC and BAC: DA equal to BA, AC common, DC equal to BC; so angle DAC equal to angle BAC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "angle BAC a right angle"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

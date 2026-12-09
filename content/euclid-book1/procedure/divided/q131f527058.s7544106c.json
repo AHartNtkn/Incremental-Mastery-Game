@@ -1,0 +1,137 @@
+{
+  "problem": "q131f527058",
+  "solution": "s7544106c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square ABCD with E, F, G, H in AB, BC, CD, DA, AE = BF = CG = DH: the remainders EB = FC = GD = HA"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles AEH and BFE: AH = BE, AE = BF, right angles at A and B, so HE = EF and angle AEH = angle BFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles BFE and CGF: BE = CF, BF = CG, right angles at B and C, so EF = FG and angle BFE = angle CGF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles CGF and DHG: CF = DG, CG = DH, right angles at C and D, so FG = GH and angle CGF = angle DHG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "HE = EF = FG = GH: EFGH equilateral"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle EBF, the exterior angle AEF = angles EBF and EFB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "AEF = AEH + HEF and AEH = EFB, so HEF = EBF, a right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle FCG, the exterior angle BFG = angles FCG and FGC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "BFG = BFE + EFG and BFE = FGC, so EFG = FCG, a right angle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle GDH, the exterior angle CGH = angles GDH and GHD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "CGH = CGF + FGH and CGF = GHD, so FGH = GDH, a right angle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle HAE, the exterior angle DHE = angles HAE and HEA together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s12"
+      ],
+      "produces": "DHG = CGF = BFE = AEH, and DHE = DHG + GHE, so GHE = HAE, a right angle"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s7",
+        "s9",
+        "s11",
+        "s13"
+      ],
+      "produces": "EFGH equilateral and all its angles right: EFGH a square"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

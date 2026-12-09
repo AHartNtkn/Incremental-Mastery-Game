@@ -1,0 +1,89 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "s7078183c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "triangles PDB and PFB on the base PB with right angles at D and F: P, D, B, F lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "FD joined, and PB: angle PDF equals angle PBF, angles in the same segment of that circle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "BACP a quadrilateral inscribed in the circle about ABC with AB produced to F: the exterior angle PBF equals the interior opposite angle ACP",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle PDF equals angle ACP, which is angle ECP (E on CA)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DE joined; angle PDE added to each: angles PDF, PDE together equal angles ECP, PDE together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "triangles PDC and PEC on the base PC with right angles at D and E: P, D, E, C lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in the quadrilateral inscribed in that circle the opposite angles ECP and PDE together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angles PDF, PDE together equal two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "FD and DE, on opposite sides of PD, make angles PDF and PDE together equal two right angles: FD and DE in one straight line; D, E, F collinear",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

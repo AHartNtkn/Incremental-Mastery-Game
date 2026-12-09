@@ -1,0 +1,139 @@
+{
+  "problem": "qf995e6b819",
+  "solution": "sdebb505c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "which of AB and CD, cutting at E, pass through O: both, one (CD), or neither",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "both through O: E is O, AE, EB, CE, ED all radii, so rectangle AE, EB = square on the radius = rectangle CE, ED"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CD through O, AB not: OA and OB joined, triangle OAB with OA = OB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "rectangle AE, EB = square on OA less square on OE",
+      "answers": "q04cb86e5e5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DC bisected at O and divided unequally at E: rectangle DE, EC together with square on OE = square on OC",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "OA = OC, so rectangle AE, EB = rectangle DE, EC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "neither through O: the diameter FG through E"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OD and OC joined, triangle ODC with OD = OC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "rectangle DE, EC = square on OD less square on OE",
+      "answers": "q04cb86e5e5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OA and OB joined, triangle OAB with OA = OB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "rectangle AE, EB = square on OA less square on OE",
+      "answers": "q04cb86e5e5"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "FG bisected at O and divided unequally at E: rectangle FE, EG together with square on OE = square on OF",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s12",
+        "s13"
+      ],
+      "produces": "OD = OA = OF, so rectangle DE, EC = rectangle FE, EG = rectangle AE, EB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s7",
+    "s14"
+  ]
+}

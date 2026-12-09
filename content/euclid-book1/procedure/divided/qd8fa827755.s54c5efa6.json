@@ -1,0 +1,88 @@
+{
+  "problem": "qd8fa827755",
+  "solution": "s54c5efa6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a circle ABDC through the given points A, B and a point C of the given circle CDF, cutting the given circle again at D",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the straight line CD, and P the point where CD and AB produced meet"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "PE drawn from P touching the given circle CDF at E",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in circle ABDC, from P outside it: rectangle AP, PB equal to rectangle CP, PD",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "in circle CDF, from P outside it: rectangle CP, PD equal to the square on PE",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "rectangle AP, PB equal to the square on PE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the circle ABE through A, B and E",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "PE touches circle ABE at E, since PA cuts it at A and B and rectangle AP, PB equals the square on PE",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "circles ABE and CDF touch each other at E, both being touched at E by the straight line PE"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "q76a2e38b63",
+  "solution": "sec2b1783",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC the given base; at B, with BC, angle CBD equal to the given angle",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "BD cut off equal to the given sum of the sides",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CD joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "at C, with CD, angle DCA equal to angle BDC; CA meeting BD at A: triangle ABC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle ACD, angle ACD equal to angle ADC: AC equal to AD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "BA and AC together equal to BA and AD together, that is BD, the given sum"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "problem": "qc055a02038",
+  "solution": "s61f86566",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "AE joined; AE equal to AD, both radii of the circle with centre A through B, D and E"},
+    {"id": "s2", "works_on": ["s1"], "produces": "angle ADE equal to angle AED, in triangle ADE with AD equal to AE", "answers": "qe1d9187530"},
+    {"id": "s3", "works_on": ["given:g1", "s1"], "produces": "angle ADB, between the touching line BD and the chord DA of the circle through A, C, D, E, equal to angle AED in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s4", "works_on": ["given:g1", "s2", "s3"], "produces": "angle ABD equal to angle ADB (AB equal to AD in the given figure) equal to angle AED equal to angle ADE: in triangles ABD and AED, angle ABD equal to angle AED and angle ADB equal to angle ADE"},
+    {"id": "s5", "works_on": ["s4", "given:g1"], "produces": "BD equal to DE: triangles ABD and AED have two angles equal each to each and AD common, opposite the equal angles ABD and AED", "answers": "qf10449320c"}
+  ],
+  "answer": ["s5"]
+}

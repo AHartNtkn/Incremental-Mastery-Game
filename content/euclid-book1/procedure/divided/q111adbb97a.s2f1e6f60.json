@@ -1,0 +1,55 @@
+{
+  "problem": "q111adbb97a",
+  "solution": "s2f1e6f60",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BC joined; E the point where AD meets BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle ABC with AB equal to AC: angle ABC equal to angle ACB, that is angle ABE equal to angle ACE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABE, ACE with angle BAE equal to angle CAE, angle ABE equal to angle ACE and AB equal to AC: BE equal to EC; angle AEB equal to angle AEC",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the equal adjacent angles AEB, AEC are right angles: AD bisects the chord BC at right angles at E"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the centre of the circle is in AD: AD passes through the centre",
+      "answers": "qf424e73960"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

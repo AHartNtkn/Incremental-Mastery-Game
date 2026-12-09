@@ -1,0 +1,92 @@
+{
+  "problem": "q94e0599ae3",
+  "solution": "s898d8c84",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether angle CBA equals angle ABD",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles CBA and ABD equal and adjacent: each a right angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "BE drawn from B at right angles to CD: angles CBE and EBD two right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle CBE equal to angles CBA and ABE together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "EBD added to each: angles CBE, EBD together equal to angles CBA, ABE, EBD together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle DBA equal to angles DBE and EBA together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "ABC added to each: angles DBA, ABC together equal to angles DBE, EBA, ABC together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angles CBE, EBD together equal to angles DBA, ABC together, both being equal to the same three angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s3"
+      ],
+      "produces": "angles CBA and ABD together equal to two right angles"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s9"
+  ]
+}

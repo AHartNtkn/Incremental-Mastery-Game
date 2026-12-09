@@ -1,0 +1,86 @@
+{
+  "problem": "q062003e897",
+  "solution": "s9990a17d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "parallelograms ABCD and EFGH with angle DAB equal to angle HEF: in ABCD, angle BCD equal to angle DAB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in EFGH, angle FGH equal to angle HEF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle BCD equal to angle FGH"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD parallel to BC, AB cutting them: angles DAB and ABC together equal to two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EH parallel to FG, EF cutting them: angles HEF and EFG together equal to two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g1"
+      ],
+      "produces": "angle ABC equal to angle EFG"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB parallel to DC, AD cutting them: angles DAB and ADC together equal to two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EF parallel to HG, EH cutting them: angles HEF and EHG together equal to two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "given:g1"
+      ],
+      "produces": "angle ADC equal to angle EHG"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6",
+    "s9"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "problem": "q36033315fb",
+  "solution": "se91961ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the quadrilateral; O the point, within or without it; OA, OB, OC, OD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle OAB: OA and OB together greater than AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle OBC: OB and OC together greater than BC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle OCD: OC and OD together greater than CD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ODA: OD and OA together greater than DA",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "adding the four: twice OA, OB, OC, OD together greater than AB, BC, CD, DA together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "OA, OB, OC, OD together greater than half the perimeter AB, BC, CD, DA"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

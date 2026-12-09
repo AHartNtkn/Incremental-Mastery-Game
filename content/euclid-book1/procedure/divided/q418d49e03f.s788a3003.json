@@ -1,0 +1,130 @@
+{
+  "problem": "q418d49e03f",
+  "solution": "s788a3003",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "C the centre of the given circle PQA",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "PQ joined; CM perpendicular from C to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the circle with centre C and radius CM: PQ, at right angles to the radius CM at M, touches it",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle YBZ through Y and Z touching the given circle at B",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s4"
+      ],
+      "produces": "XB the tangent to the given circle at B, meeting ZY produced at X",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the circles PQA and YBZ touching at B: XB touches the circle YBZ at B as well"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "XO the tangent from X to the circle with centre C and radius CM, meeting the given circle at O and A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "circle YBZ, XYZ cutting it and XB touching it from X: the rectangle XY, XZ equals the square on XB",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s5",
+        "s7"
+      ],
+      "produces": "the given circle, XOA cutting it and XB touching it from X: the rectangle XO, XA equals the square on XB",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "XYZ and XOA meeting at X with the rectangle XY, XZ equal to the rectangle XO, XA: Y, Z, O, A lie on a circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s7",
+        "s10"
+      ],
+      "produces": "the circle through Y, Z, O, passing also through A",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "OA and PQ, chords of the given circle touching the concentric circle with radius CM: OA equal to PQ",
+      "answers": "q559def8c9e"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "equal chords OA and PQ of the given circle cut off equal arcs: arc OA equal to arc PQ",
+      "answers": "q18e1ad4e2a"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s13"
+  ]
+}

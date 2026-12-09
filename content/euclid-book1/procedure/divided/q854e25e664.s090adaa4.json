@@ -1,0 +1,175 @@
+{
+  "problem": "q854e25e664",
+  "solution": "s090adaa4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the trapezium with AD, BC parallel; AE drawn from A perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DF drawn from D perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BG drawn from B perpendicular to AD produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CH drawn from C perpendicular to AD produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AE at right angles to AD also, AD being parallel to BC",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "DF at right angles to AD also, AD being parallel to BC",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "AE parallel to BG, both at right angles to AD: AEBG a parallelogram",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s4"
+      ],
+      "produces": "DF parallel to CH, both at right angles to AD: DFCH a parallelogram",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "AE parallel to DF, both at right angles to AD: AEFD a parallelogram",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "AEBG a rectangle, a parallelogram with a right angle at E",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s2"
+      ],
+      "produces": "DFCH a rectangle, a parallelogram with a right angle at F",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s1"
+      ],
+      "produces": "AEFD a rectangle, a parallelogram with a right angle at E",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "triangle ABE half the rectangle EG, the diagonal AB bisecting AEBG",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangle DFC half the rectangle FH, the diagonal DC bisecting DFCH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "EF equal to AD and DF equal to AE, opposite sides of the rectangle AEFD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s12"
+      ],
+      "produces": "the trapezium ABCD made of triangles ABE, DFC and the rectangle AF: twice ABCD equal to twice ABE, twice DFC and twice the rectangle AF, that is to the rectangles EG, FH and twice the rectangle AF"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s10",
+        "s11",
+        "s15"
+      ],
+      "produces": "the rectangles EG, AF, FH, contained by AE and BE, AE and EF, AE and FC, together equal to the rectangle AE, BC",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17",
+        "s15"
+      ],
+      "produces": "the rectangle AF equal to the rectangle AE, AD, EF being equal to AD; so twice ABCD equal to the rectangle AE, BC together with the rectangle AE, AD"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17",
+        "s18"
+      ],
+      "produces": "the rectangles AE, BC and AE, AD together equal to the rectangle contained by AE and the sum of BC and AD: the area ABCD half the rectangle under the sum of the parallel sides and their distance AE",
+      "answers": "qe810ceb805"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

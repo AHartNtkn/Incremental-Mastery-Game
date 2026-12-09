@@ -1,0 +1,88 @@
+{
+  "problem": "qc0b620a8f7",
+  "solution": "scf023850",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE drawn from B perpendicular to CD, E on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE produced beyond E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "F on BE produced with EF equal to BE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AF joined, meeting CD at P"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "BP joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "EP standing on the straight line BF makes angles BEP and PEF together equal to two right angles; angle BEP right, so angle FEP right, equal to angle BEP",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles BEP and FEP: BE equal to FE, EP common, angle BEP equal to angle FEP: angle BPE equal to angle FPE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AF and CD cutting at P: angle APC equal to the vertical angle FPD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BPD (that is BPE) equal to angle FPD (that is FPE), equal to angle APC: P on CD with angle APC equal to angle BPD"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

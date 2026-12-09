@@ -1,0 +1,48 @@
+{
+  "problem": "qfcd43aa2a5",
+  "solution": "seee520a3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "which is given of CF, the straight line from the centre C meeting the chord AB at F: that it bisects AB, or that it is perpendicular to AB",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CF through the centre bisecting the chord AB: CF perpendicular to AB, angle AFC a right angle",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "CF meeting the chord DE parallel to AB at G: angle CGD = angle AFC, a right angle, so CG perpendicular to DE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "CG through the centre perpendicular to the chord DE: CG bisects DE",
+      "answers": "qab29da0347"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

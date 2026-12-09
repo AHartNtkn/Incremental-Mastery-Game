@@ -1,0 +1,117 @@
+{
+  "problem": "qb5af404127",
+  "solution": "s80998b50",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the given circle; E its centre",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC a diameter, drawn through E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BD drawn through E at right angles to AC and produced both ways to the circumference: a second diameter",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AB, BC, CD, DA joined: the quadrilateral ABCD in the circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles BEA, DEA with BE equal to DE (radii), EA common and the right angles BEA, DEA equal: BA equal to DA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AEB, CEB with AE equal to CE (radii), EB common and the right angles AEB, CEB equal: BA equal to BC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AED, CED with AE equal to CE (radii), ED common and the right angles AED, CED equal: DA equal to DC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "BD a diameter, BAD a semicircle: angle BAD a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AC a diameter, ABC a semicircle: angle ABC a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "BD a diameter, BCD a semicircle: angle BCD a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AC a diameter, CDA a semicircle: angle CDA a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "ABCD equilateral and rectangular: a square inscribed in the circle"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

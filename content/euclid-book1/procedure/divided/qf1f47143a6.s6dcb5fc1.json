@@ -1,0 +1,96 @@
+{
+  "problem": "qf1f47143a6",
+  "solution": "s6dcb5fc1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC and DEF named with AB equal to DE, AC equal to DF and angle ABC equal to angle DEF: angle BAC equal to angle EDF, or not, and then one of them, named EDF, the greater",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle BAC equal to angle EDF: with AB equal to DE and AC equal to DF the triangles are equal in all respects, and angle ACB equals angle DFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle EDF greater than angle BAC: angle EDF' made at D with DE equal to angle BAC, F' on EF",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "triangles BAC and EDF', with angle ABC equal to angle DEF', angle BAC equal to angle EDF' and AB equal to DE: AC equal to DF' and angle ACB equal to angle DF'E",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "DF equal to DF', each being equal to AC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle DFF': angle DFF' equal to angle DF'F",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles DF'F and DF'E at F' on EF together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "angles DFF' and DF'E supplementary, that is angles DFE and ACB supplementary"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "where angles ACB and DFE are equal, the third angles BAC and EDF are equal, so the triangles are equal in all respects as in s2",
+      "answers": "q5520a52b9f"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s8",
+    "s9"
+  ]
+}

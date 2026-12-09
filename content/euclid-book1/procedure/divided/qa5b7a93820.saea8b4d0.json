@@ -1,0 +1,62 @@
+{
+  "problem": "qa5b7a93820",
+  "solution": "saea8b4d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "a straight line ON from O equal to M, the given perpendicular",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre O and radius ON, equal to M"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "QY from Q touching the circle at Y, produced to meet OX at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "OY perpendicular to QR",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "OY a radius of the circle, so OY equal to M"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle OQR, with vertical angle QOR the given angle, side OQ the given side and perpendicular OY from O on the base QR equal to M: the triangle required"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

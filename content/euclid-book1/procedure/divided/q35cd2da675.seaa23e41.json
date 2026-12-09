@@ -1,0 +1,17 @@
+{
+  "problem": "q35cd2da675",
+  "solution": "seaa23e41",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "BC the given base, X the given angle; BAC any triangle on BC with angle A equal to X; BE drawn from B perpendicular to AC", "answers": "qac5d1a7d69"},
+    {"id": "s2", "works_on": ["s1"], "produces": "CF drawn from C perpendicular to AB, meeting BE at the orthocentre O", "answers": "qac5d1a7d69"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "O, F, A, E concyclic, angles OFA and OEA being right angles", "answers": "q11bbb6d263"},
+    {"id": "s4", "works_on": ["s3"], "produces": "angle FOE the supplement of angle A, opposite angles of the quadrilateral AFOE in a circle", "answers": "qef379bfeb9"},
+    {"id": "s5", "works_on": ["s4", "s2"], "produces": "angle BOC, vertically opposite angle FOE, the supplement of angle A, that is of X: constant", "answers": "q6f8c3b3ad0"},
+    {"id": "s6", "works_on": ["s5", "given:g1"], "produces": "triangle BOC has the fixed base BC and the constant vertical angle, the supplement of X: the locus of O is the arc of the segment on the chord BC containing that angle", "answers": "q98b4904663"},
+    {"id": "s7", "works_on": ["s6"], "produces": "conversely, O any point of that arc, so angle BOC the supplement of X; a straight line drawn from B perpendicular to CO, meeting CO produced at F", "answers": "qac5d1a7d69"},
+    {"id": "s8", "works_on": ["s7"], "produces": "a straight line drawn from C perpendicular to BO, meeting BO produced at E and the line BF at A: O the meeting point of the perpendiculars BE and CF of triangle ABC, its orthocentre", "answers": "qac5d1a7d69"},
+    {"id": "s9", "works_on": ["s8"], "produces": "angle FOE equal to the vertically opposite angle BOC, the supplement of X", "answers": "q6f8c3b3ad0"},
+    {"id": "s10", "works_on": ["s8", "s9"], "produces": "the four angles of quadrilateral AFOE together four right angles, those at F and E right: angle BAC the supplement of angle FOE, equal to X; so every point of the arc is the orthocentre of a triangle on BC with vertical angle X", "answers": "qc5c213df08"}
+  ],
+  "answer": ["s6", "s10"]
+}

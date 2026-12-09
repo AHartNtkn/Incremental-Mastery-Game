@@ -1,0 +1,11 @@
+{
+  "problem": "q21b06583d6",
+  "solution": "s3477a433",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "AB the diameter, AF, FE, ... the given sides; each side, as a chord of the circle on AB, cuts off an arc fixed by its length, whatever its place", "answers": "q18e1ad4e2a"},
+    {"id": "s2", "works_on": ["s1", "given:g1"], "produces": "the sides taken in any other order cut off the same arcs, which together still make up the semicircle on AB: the polygon in the new order is inscribed in the same semicircle, with the same diameter AB"},
+    {"id": "s3", "works_on": ["s1"], "produces": "the segment cut off by each side the same in any order: segments on equal chords standing on equal arcs, so similar segments on equal straight lines, are equal", "answers": "q17c32d0d7a"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the area of the polygon, equal to the semicircle on AB less the segments cut off by the sides, the same in any order"}
+  ],
+  "answer": ["s2", "s4"]
+}

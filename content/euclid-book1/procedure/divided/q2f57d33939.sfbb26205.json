@@ -1,0 +1,83 @@
+{
+  "problem": "q2f57d33939",
+  "solution": "sfbb26205",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the isosceles triangle on the base AC with the given area, AB equal to BC; ADC any other triangle of that area on AC, on the same side"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD joined and produced through B to E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ED parallel to AC, triangles ABC and ADC being equal and on the same base AC on the same side",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAC equal to angle BCA, AB being equal to BC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle EBA equal to the alternate angle BAC, AB cutting the parallels ED and AC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle DBC equal to the alternate angle BCA, BC cutting the parallels ED and AC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle EBA equal to angle DBC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "AB and BC make equal angles with ED, A and C on the same side of it: AB and BC together less than AD and DC together",
+      "answers": "q6e7fe4e746"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "adding the common base AC: the perimeter of ABC less than the perimeter of ADC, so the perimeter is least when the triangle is isosceles"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

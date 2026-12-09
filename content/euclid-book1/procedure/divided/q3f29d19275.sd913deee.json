@@ -1,0 +1,48 @@
+{
+  "problem": "q3f29d19275",
+  "solution": "sd913deee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O the middle point of EF",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the whole figure turned about O so that EF falls on itself; OE = OF, so E falls on F and F on E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "angle AEF = angle EFD, so EA falls along FD and FD along EA: AB and CD interchange places, the figure symmetric about O"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "if AB and CD met at a point on one side of O, they would also meet at the corresponding point on the other side"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AB and CD meeting at two points would enclose a space, which two straight lines cannot (axiom); so they meet on neither side: AB parallel to CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "problem": "qd4a57e175e",
+  "solution": "s35cbb31d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D in AC with AD = AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE bisecting angle BAC, meeting BC at E",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ED joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles BAE, DAE: AB = AD, AE common, angle BAE = angle DAE, so angle ABE = angle ADE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle ADE, exterior to triangle DEC, greater than the interior opposite angle DCE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ABC greater than angle ACB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

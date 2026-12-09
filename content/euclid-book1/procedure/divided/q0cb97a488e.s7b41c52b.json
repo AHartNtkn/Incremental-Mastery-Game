@@ -1,0 +1,88 @@
+{
+  "problem": "q0cb97a488e",
+  "solution": "s7b41c52b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE equal to X cut off from AB, or from AB produced",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF equal to X cut off from BA, or from BA produced",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre A and radius AE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the circle with centre B and radius BF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "G where the two circles meet; AG and BG joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3",
+        "s1"
+      ],
+      "produces": "AG equal to AE, radii of one circle, so AG equal to X"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s4",
+        "s2"
+      ],
+      "produces": "BG equal to BF, radii of one circle, so BG equal to X"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "given:g1"
+      ],
+      "produces": "triangle AGB on the base AB with AG and BG each equal to X: the isosceles triangle required"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "unless X is greater than half AB the two circles do not cut each other, and the triangle cannot be made"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

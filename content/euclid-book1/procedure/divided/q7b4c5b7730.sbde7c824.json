@@ -1,0 +1,148 @@
+{
+  "problem": "q7b4c5b7730",
+  "solution": "sbde7c824",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BO and CO, the bisectors of angles ABC and ACB, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OA joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "ON drawn from O perpendicular to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OL drawn from O perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OM drawn from O perpendicular to CA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles OBN and OBL: angle OBN equal to angle OBL, right angles ONB and OLB equal, OB common, so ON equal to OL",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles OCM and OCL: angle OCM equal to angle OCL, right angles OMC and OLC equal, OC common, so OM equal to OL",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "ON equal to OM"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ONA right, so the square on OA equals the squares on ON and NA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle OMA right, so the square on OA equals the squares on OM and MA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "the squares on ON and NA together equal to the squares on OM and MA together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the square on ON equal to the square on OM",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "the square on NA equal to the square on MA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "NA equal to MA",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s8",
+        "s2"
+      ],
+      "produces": "triangles NAO and MAO: NA equal to MA, AO common, ON equal to OM, so angle NAO equal to angle MAO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "given:g2"
+      ],
+      "produces": "AO bisects angle BAC, so the bisector of angle A passes through O, where the other two meet: the three bisectors meet in one point"
+    }
+  ],
+  "answer": [
+    "s16"
+  ]
+}

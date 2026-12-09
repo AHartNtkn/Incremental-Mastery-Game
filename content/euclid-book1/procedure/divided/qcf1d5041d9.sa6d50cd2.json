@@ -1,0 +1,51 @@
+{
+  "problem": "qcf1d5041d9",
+  "solution": "sa6d50cd2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADB right-angled at D: the square on BA equals the squares on BD, DA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "BD divided at C: the square on BD equals the squares on BC, CD together with twice the rectangle BC, CD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the square on BA equals the squares on BC, CD, DA together with twice the rectangle BC, CD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADC right-angled at D: the square on CA equals the squares on CD, DA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on BA equals the squares on BC, CA together with twice the rectangle BC, CD: greater than the squares on BC, CA by twice the rectangle BC, CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

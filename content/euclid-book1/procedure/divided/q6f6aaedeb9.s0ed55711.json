@@ -1,0 +1,51 @@
+{
+  "problem": "q6f6aaedeb9",
+  "solution": "s0ed55711",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given side; BA produced to E so that the rectangle BE, EA equals the square on AB",
+      "answers": "q6b46f04a02"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre B and radius BE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF fitted in that circle equal to AB",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "BE divided at A with the rectangle BE, EA equal to the square on AB, and EF equal to AB in the circle with centre B and radius BE: EF is the side of a regular decagon inscribed in that circle",
+      "answers": "q6264ea278a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the given regular decagon has its side AB equal to EF, so it equals that inscribed decagon and the circle described about it has radius BE"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

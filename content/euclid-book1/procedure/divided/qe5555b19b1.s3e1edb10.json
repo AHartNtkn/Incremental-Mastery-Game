@@ -1,0 +1,51 @@
+{
+  "problem": "qe5555b19b1",
+  "solution": "s3e1edb10",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD a parallelogram with diameter AC: triangle ABC = triangle ADC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AEKH a parallelogram with diameter AK: triangle AEK = triangle AHK",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "KGCF a parallelogram with diameter KC: triangle KGC = triangle KFC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AEK and KGC together = triangles AHK and KFC together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "taking these from the equal triangles ABC and ADC: complement BK = complement KD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

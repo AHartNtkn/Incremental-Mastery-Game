@@ -1,0 +1,40 @@
+{
+  "problem": "q2077d69be2",
+  "solution": "s02197226",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of BC; AD joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BAD turned over onto triangle CAD with BD along CD: B on C and D on D, since BD equals CD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "BA falls along CA, since angle ABC equals angle ACB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the end A of BA falls on the end A of CA, DA being common to both: AB coincides with AC, so AB equal to AC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

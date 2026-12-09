@@ -1,0 +1,101 @@
+{
+  "problem": "qedb6b71d3f",
+  "solution": "s24d9ab81",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in circle ABC, angle BGC at the centre G is double angle BAC at the circumference, both on the arc BKC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in circle DEF, angle EHF at the centre H is double angle EDF at the circumference, both on the arc ELF",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "angle BGC = angle EHF and angle BAC = angle EDF, whichever pair is given equal, the other pair being their doubles or halves"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EF joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "GB = GC = HE = HF, radii of equal circles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles BGC, EHF: two sides and the included angle equal, so BC = EF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "segment BAC similar to segment EDF, containing equal angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "segment BAC = segment EDF, similar segments on equal straight lines BC, EF",
+      "answers": "q17c32d0d7a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s9"
+      ],
+      "produces": "the remaining segment BKC = the remaining segment ELF, taken from equal whole circles"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "arc BKC = arc ELF"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

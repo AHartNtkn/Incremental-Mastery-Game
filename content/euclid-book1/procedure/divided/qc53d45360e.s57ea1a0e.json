@@ -1,0 +1,90 @@
+{
+  "problem": "qc53d45360e",
+  "solution": "s57ea1a0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle on base AB, CD the perpendicular from C to AB: through C, EF parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "through A, AE parallel to CD, meeting EF at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "through B, BF parallel to CD, meeting EF at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "AE parallel to CD, which is perpendicular to AB: angle EAB a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "ABFE a parallelogram with a right angle at A: all its angles right, so AF is the rectangle contained by AB and BF",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in parallelogram CDBF: BF equal to CD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the rectangle AF equal to the rectangle AB, CD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "triangle ABC and parallelogram AF on the same base AB between the parallels AB and EF: AF double of triangle ABC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "triangle ABC equal to half the rectangle AB, CD"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

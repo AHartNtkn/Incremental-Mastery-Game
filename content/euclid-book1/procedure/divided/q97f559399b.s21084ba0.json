@@ -1,0 +1,89 @@
+{
+  "problem": "q97f559399b",
+  "solution": "s21084ba0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "O1 the centre of the circle TR touches at R",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "O1R joined: the radius O1R at right angles to the tangent TR",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the circle with centre T and radius TR, through R"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "at R, the radius TR of the new circle at right angles to the radius O1R: the two circles cut at right angles at R"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of each other circle of the system",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s5"
+      ],
+      "produces": "TS the tangent from T to each other circle of the system, touching it at S",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s3",
+        "s6"
+      ],
+      "produces": "T on the common radical axis: each TS equal to TR, so each S on the circle with centre T"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "OS joined: each radius OS at right angles to its tangent TS",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "at each S, the radius TS of the new circle at right angles to the radius OS: the new circle cuts every circle of the system at right angles"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s9"
+  ]
+}

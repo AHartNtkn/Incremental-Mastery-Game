@@ -1,0 +1,130 @@
+{
+  "problem": "qff6c1b8fb2",
+  "solution": "s075568d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P, Q, R the three points; QT the tangent from Q to the given circle",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a square on QT",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a rectangle on PQ equal to that square, its other side laid off from Q along PQ as QG: the rectangle PQ, QG equal to the square on QT",
+      "answers": "q45266554d3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle BCH inscribed in the circle with BC passing through R, HC through G, and BH parallel to PQ",
+      "answers": "q5b7723fb2a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "QC joined and produced to meet the circumference again at A; AB joined: ABC inscribed in the circle, AC passing through Q and BC through R"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "suppose AB produced does not pass through P but meets PG at P'"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "BH parallel to PQ, HG falling on them: angle BHC equal to angle CGQ",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5"
+      ],
+      "produces": "angles BHC and BAC in the same segment on BC: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angles CGQ and CGP' together two right angles, and P'AC (BAC) equal to CGQ: P'AC and P'GC together two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "quadrilateral AP'GC with two opposite angles together two right angles: a circle can be described about it",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "circle AP'GC, AC and P'G meeting at Q: the rectangle AQ, QC equals the rectangle P'Q, QG",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s5"
+      ],
+      "produces": "given circle, QCA cutting it and QT touching it from Q: the rectangle AQ, QC equals the square on QT, which equals the rectangle PQ, QG",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s6",
+        "s11",
+        "s12"
+      ],
+      "produces": "the rectangle P'Q, QG equals the rectangle PQ, QG, so P'Q equals PQ, which is impossible: AB produced passes through P, and ABC is inscribed with its sides through P, Q, R"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

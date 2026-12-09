@@ -1,0 +1,35 @@
+{
+  "problem": "qa078872ede",
+  "solution": "se2fe7451",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD joined; triangle AED with DE produced to C: the exterior angle AEC equals the angles ADE and DAE together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ADE (ADC) at the circumference stands on the arc AC and angle DAE (DAB) on the arc BD: together they equal the angle at the circumference standing on the arcs AC and BD together"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the angle at the centre on the arcs AC and BD together is double the angle at the circumference on them, so the angle at the circumference on them equals the angle at the centre on half their sum: angle AEC equals that angle",
+      "answers": "q76098dfd25"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

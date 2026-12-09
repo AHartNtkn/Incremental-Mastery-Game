@@ -1,0 +1,46 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s54e3edc6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A one corner of the figure joined by straight lines to every corner except its two neighbours: the figure divided into triangles whose angles all lie at the figure's corners, each side except the two at A in a triangle of its own, so the triangles are two fewer than the sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of each of the triangles together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of all the triangles together make up the interior angles of the figure"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the interior angles of the figure equal twice as many right angles as there are triangles, that is twice as many right angles as the figure has sides, less four right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the interior angles of the figure with four right angles equal twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

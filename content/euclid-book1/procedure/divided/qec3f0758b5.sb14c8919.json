@@ -1,0 +1,66 @@
+{
+  "problem": "qec3f0758b5",
+  "solution": "sb14c8919",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangles ABC and ADE placed with their equal vertical angles coinciding at A: B and D on one arm, C and E on the other"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE and DC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangle ABE, common to ABC and ADE, taken from the equal triangles: triangles BDE and BCE equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles BDE and BCE equal, on the same base BE and on the same side of it: DC parallel to BE",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AD meeting the parallels BE and DC: angle ABE equal to angle ADC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AC meeting the parallels BE and DC: angle AEB equal to angle ACD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s1"
+      ],
+      "produces": "triangles ABE and ADC equiangular, the angle at A common: the rectangle AB, AC equal to the rectangle AD, AE",
+      "answers": "q0945afda66"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

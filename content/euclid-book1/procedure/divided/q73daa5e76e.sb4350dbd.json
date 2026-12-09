@@ -1,0 +1,74 @@
+{
+  "problem": "q73daa5e76e",
+  "solution": "sb4350dbd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC greater than AB, D the middle point of BC: angle DAB greater than angle DAC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AE bisecting angle BAC: angle BAE half of angle BAC, which is less than angle DAB, so AE lies within angle DAB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC greater than AB: angle ABC greater than angle ACB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "in triangle AXB, right-angled at X: angles XAB and ABX together equal to a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "in triangle AXC, right-angled at X: angles XAC and ACX together equal to a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle XAC greater than angle XAB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "angle CAE half of angle BAC, which is less than angle XAC, so AE lies within angle XAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "AE lies within both angle DAB and angle XAC, that is between AD and AX"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

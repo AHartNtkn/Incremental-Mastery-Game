@@ -1,0 +1,88 @@
+{
+  "problem": "qa61d269edd",
+  "solution": "sc4277706",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "a rectangle on AP equal to the given rectangle",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AP produced beyond P to Q with PQ equal to the other side of that rectangle: the rectangle AP, PQ equal to the given rectangle",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "a segment of a circle on PQ containing an angle equal to angle PAB, meeting AC at N",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "NP produced meeting AB at M: the straight line MPN"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle MNQ (= PNQ) equal to angle MAQ (= PAB), on the same side of MQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "A, M, Q, N on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5",
+        "s3"
+      ],
+      "produces": "the rectangle MP, PN equal to the rectangle AP, PQ (MN and AQ cutting at P within the circle)",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s3"
+      ],
+      "produces": "the rectangle MP, PN equal to the given rectangle"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s9"
+  ]
+}

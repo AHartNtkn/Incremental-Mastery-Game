@@ -1,0 +1,122 @@
+{
+  "problem": "qe8cf0eef32",
+  "solution": "saacb1c6e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle: BD bisecting angle ABC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD bisecting angle ACB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles DBC and DCB, halves of two angles of the triangle, together less than two right angles, so BD and CD meet, at D",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DE from D perpendicular to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DF from D perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DG from D perpendicular to CA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles EBD, FBD: angle EBD equal to angle FBD, the right angles BED and BFD equal, BD common and opposite equal angles; so DE equal to DF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles FCD, GCD: angle FCD equal to angle GCD, the right angles CFD and CGD equal, CD common and opposite equal angles; so DG equal to DF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "DE, DF, DG equal to one another"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the circle with centre D and radius DE, passing through E, F and G"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "AB at right angles to the radius DE at its end E: AB touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "BC at right angles to the radius DF at its end F: BC touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "CA at right angles to the radius DG at its end G: CA touches the circle; so the circle is inscribed in the triangle ABC",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s12",
+    "s13"
+  ]
+}

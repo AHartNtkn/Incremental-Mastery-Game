@@ -1,0 +1,16 @@
+{
+  "problem": "q0b5f9bc2f0",
+  "solution": "s259ad00b",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2"], "produces": "E, any point of the straight line AB between A and B"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "D, the centre of the circle", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "DA, DE and DB joined"},
+    {"id": "s4", "works_on": ["s3"], "produces": "angle DAB equal to angle DBA, since DA equals DB (radii)", "answers": "qe1d9187530"},
+    {"id": "s5", "works_on": ["s3"], "produces": "in triangle DAE with AE produced to B, the exterior angle DEB greater than the interior opposite angle DAB", "answers": "qd018251ef7"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "angle DEB greater than angle DBE"},
+    {"id": "s7", "works_on": ["s6"], "produces": "in triangle DEB, DB greater than DE", "answers": "qcfda1274fa"},
+    {"id": "s8", "works_on": ["s7"], "produces": "E within the circle, its distance DE from the centre being less than the radius"},
+    {"id": "s9", "works_on": ["s8", "s1"], "produces": "every point of AB other than A and B within the circle, as E is: the straight line AB falls within the circle"}
+  ],
+  "answer": ["s9"]
+}

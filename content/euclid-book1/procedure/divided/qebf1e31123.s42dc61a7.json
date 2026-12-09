@@ -1,0 +1,58 @@
+{
+  "problem": "qebf1e31123",
+  "solution": "s42dc61a7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a straight line AF from A equal to X",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle CFM with centre A and radius AF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a straight line BE from B equal to Y",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circle CEM with centre B and radius BE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the circles meeting at C and M; triangle ABC (or ABM) on AB with AC equal to X and BC equal to Y, radii of the two circles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "where one of AB, X, Y is greater than the other two together, the circles do not meet, since any two sides of the triangle ABC would be greater than the third",
+      "answers": "qdeec22d2cc"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

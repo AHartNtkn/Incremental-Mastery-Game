@@ -1,0 +1,92 @@
+{
+  "problem": "q7eef71dc17",
+  "solution": "sf75d1785",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PX, PY, QX, QY, PQ joined; triangles XPQ, YPQ with PX equal to PY, QX equal to QY, PQ common: angle XPQ equal to angle YPQ, so angle XPQ half of angle XPY",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles XQP, YQP with QX equal to QY, PX equal to PY, PQ common: angle XQP equal to angle YQP, so angle XQP half of angle XQY",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles PXQ, PYQ with XP equal to YP, XQ equal to YQ, PQ common: angle PXQ equal to angle PYQ",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the circle with centre P, through A: angle XPY at the centre double of angle XAY at the circumference on the arc XY",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the circle with centre Q, through B: angle XQY at the centre double of angle XBY at the circumference on the arc XY",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle XPQ equal to angle XAY, that is angle YAB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle XQP equal to angle XBY, that is angle YBA"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles PXQ, AYB with two angles of the one equal to two angles of the other: angle PXQ equal to angle AYB",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "angle PYQ equal to angle AYB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "taking angle AYQ from each: angle AYP equal to angle QYB"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s10"
+  ]
+}

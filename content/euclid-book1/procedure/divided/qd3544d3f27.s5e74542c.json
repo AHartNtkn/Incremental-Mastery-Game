@@ -1,0 +1,388 @@
+{
+  "problem": "qd3544d3f27",
+  "solution": "s5e74542c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Y, the middle point of CA",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Z, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD drawn perpendicular to BC, D its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE drawn perpendicular to CA, E its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CF drawn perpendicular to AB, F its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "AD, BE, CF meet in one point O, the orthocentre",
+      "answers": "q1e5d3a1da1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "a, the middle point of OA",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "b, the middle point of OB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "c, the middle point of OC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "ZX joined, parallel to AC (triangle ABC)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XY joined, parallel to AB (triangle ABC)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "YZ joined, parallel to BC (triangle ABC)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "Za joined, parallel to BO (triangle ABO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "Ya joined, parallel to CO (triangle ACO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "Xb joined, parallel to CO (triangle BCO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "Zb joined, parallel to AO (triangle ABO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "Xc joined, parallel to BO (triangle BCO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "Yc joined, parallel to AO (triangle ACO)",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s14",
+        "s5"
+      ],
+      "produces": "Za perpendicular to CA, being parallel to BO, which is perpendicular to CA",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s20",
+        "s11"
+      ],
+      "produces": "Za perpendicular to ZX, which is parallel to CA: angle XZa a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s15",
+        "s6"
+      ],
+      "produces": "Ya perpendicular to AB, being parallel to CO, which is perpendicular to AB",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22",
+        "s12"
+      ],
+      "produces": "Ya perpendicular to XY, which is parallel to AB: angle XYa a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "circle on Xa as diameter passes through Z",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24",
+        "s23"
+      ],
+      "produces": "circle on Xa as diameter passes through Y: it is the circle through X, Y, Z, and a lies on it",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s16",
+        "s6"
+      ],
+      "produces": "Xb perpendicular to AB, being parallel to CO, which is perpendicular to AB",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s26",
+        "s12"
+      ],
+      "produces": "Xb perpendicular to XY, which is parallel to AB: angle YXb a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s17",
+        "s4"
+      ],
+      "produces": "Zb perpendicular to BC, being parallel to AO, which is perpendicular to BC",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s28",
+        "s13"
+      ],
+      "produces": "Zb perpendicular to YZ, which is parallel to BC: angle YZb a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s27"
+      ],
+      "produces": "circle on Yb as diameter passes through X",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s30",
+        "s29"
+      ],
+      "produces": "circle on Yb as diameter passes through Z",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s25",
+        "s31"
+      ],
+      "produces": "the circle on Yb as diameter is the circle through X, Y, Z: b lies on it",
+      "answers": "q905a8a30b3"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s18",
+        "s5"
+      ],
+      "produces": "Xc perpendicular to CA, being parallel to BO, which is perpendicular to CA",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s33",
+        "s11"
+      ],
+      "produces": "Xc perpendicular to ZX, which is parallel to CA: angle ZXc a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s35",
+      "works_on": [
+        "s19",
+        "s4"
+      ],
+      "produces": "Yc perpendicular to BC, being parallel to AO, which is perpendicular to BC",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s36",
+      "works_on": [
+        "s35",
+        "s13"
+      ],
+      "produces": "Yc perpendicular to YZ, which is parallel to BC: angle ZYc a right angle",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s37",
+      "works_on": [
+        "s34"
+      ],
+      "produces": "circle on Zc as diameter passes through X",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s38",
+      "works_on": [
+        "s37",
+        "s36"
+      ],
+      "produces": "circle on Zc as diameter passes through Y",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s39",
+      "works_on": [
+        "s25",
+        "s38"
+      ],
+      "produces": "the circle on Zc as diameter is the circle through X, Y, Z: c lies on it",
+      "answers": "q905a8a30b3"
+    },
+    {
+      "id": "s40",
+      "works_on": [
+        "s4",
+        "s25"
+      ],
+      "produces": "angle aDX a right angle: the circle on Xa as diameter passes through D",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s41",
+      "works_on": [
+        "s5",
+        "s32"
+      ],
+      "produces": "angle bEY a right angle: the circle on Yb as diameter passes through E",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s42",
+      "works_on": [
+        "s6",
+        "s39"
+      ],
+      "produces": "angle cFZ a right angle: the circle on Zc as diameter passes through F",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s43",
+      "works_on": [
+        "s25",
+        "s32",
+        "s39",
+        "s40",
+        "s41",
+        "s42"
+      ],
+      "produces": "X, Y, Z, D, E, F, a, b, c all lie on the circle through X, Y, Z"
+    }
+  ],
+  "answer": [
+    "s43"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "problem": "q74d3a040e9",
+  "solution": "s206f7ce8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BP produced beyond P to F: the exterior angle APF at P"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the straight line from P bisecting angle APF",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the straight line through A at right angles to PA, meeting the bisector at D: angle APD equal to angle DPF",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "DE drawn from D perpendicular to BP produced, E on PF",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles PAD and PED: angle DPA equal to angle DPE, angles PAD and PED right, PD common: PA equal to PE and DA equal to DE",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "BE equal to BP with PE, that is BP with PA: BE equal to the given sum, a given length"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangle BED, right-angled at E: the square on BD equal to the squares on BE and ED",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the square on BD less the square on DA (equal to DE) equal to the square on BE: the difference of the squares on BD and DA given"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s5",
+        "given:g1"
+      ],
+      "produces": "triangle DAB on the given base AB with the difference of the squares on its sides DB, DA given: the locus of D a straight line perpendicular to AB",
+      "answers": "q677bd1be34"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "conversely, a point of that line, the difference of the squares on whose distances from B and A is the square on the given sum, is the meeting point D for a triangle PAB on base AB with PA, PB together equal to the given sum"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s11"
+  ]
+}

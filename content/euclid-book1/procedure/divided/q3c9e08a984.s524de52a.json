@@ -1,0 +1,325 @@
+{
+  "problem": "q3c9e08a984",
+  "solution": "s524de52a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the two circles, with centres A and B, are equal",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AB joined; AC drawn from A at right angles to AB, meeting circle A at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "BD drawn from B at right angles to AB, on the same side as C, meeting circle B at D",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles CAB and DBA together two right angles: AC parallel to BD",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AC equal to BD, radii of equal circles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "CD joined: CD equal and parallel to AB, CABD a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "CABD a parallelogram with the right angle at A: its angles at C and D right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "CD at right angles to the radius AC at its end C: CD touches circle A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s3"
+      ],
+      "produces": "CD at right angles to the radius BD at its end D: CD touches circle B",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "circle B the greater: from a radius BG of circle B, GF cut off equal to the radius of circle A, leaving BF equal to the difference of the radii",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "the circle with centre B and radius BF"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "given:g1"
+      ],
+      "produces": "AE drawn from A touching the circle BF at E",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "given:g1"
+      ],
+      "produces": "BE joined and produced to meet circle B at D"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s10"
+      ],
+      "produces": "ED, the excess of the radius BD over BE, equal to the radius of circle A"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "given:g1"
+      ],
+      "produces": "AC drawn through A parallel to BD, on the same side of AE as D, meeting circle A at C",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "AC equal to ED, both equal to the radius of circle A, and parallel to it: CD joined, CD equal and parallel to AE, ACDE a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12",
+        "s11"
+      ],
+      "produces": "AE touching the circle BF at E: angle AEB a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s13"
+      ],
+      "produces": "AEB and AED the angles AE makes with BD: AED a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "s18"
+      ],
+      "produces": "ACDE a parallelogram with the right angle at E: its angles at C and D right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s19",
+        "s15"
+      ],
+      "produces": "CD at right angles to the radius AC at its end C: CD touches circle A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s13"
+      ],
+      "produces": "CD at right angles to the radius BD at its end D: CD touches circle B, the circles on the same side of it",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "a radius BG of circle B produced to F with GF equal to the radius of circle A: BF equal to the sum of the radii",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22"
+      ],
+      "produces": "the circle with centre B and radius BF"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s23",
+        "given:g1"
+      ],
+      "produces": "AE drawn from A touching the circle BF at E",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24",
+        "given:g1"
+      ],
+      "produces": "BE joined, cutting circle B at D"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s25",
+        "s22"
+      ],
+      "produces": "ED, the excess of BE over the radius BD, equal to the radius of circle A"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s25",
+        "given:g1"
+      ],
+      "produces": "AC drawn through A parallel to BE, on the side of AE away from B, meeting circle A at C",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s26",
+        "s27"
+      ],
+      "produces": "AC equal and parallel to ED: CD joined, CD equal and parallel to AE, ACDE a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s24",
+        "s23"
+      ],
+      "produces": "AE touching the circle BF at E: angle AED a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s28",
+        "s29"
+      ],
+      "produces": "ACDE a parallelogram with the right angle at E: its angles at C and D right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s30",
+        "s27"
+      ],
+      "produces": "CD at right angles to the radius AC at its end C: CD touches circle A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s30",
+        "s25"
+      ],
+      "produces": "CD at right angles to the radius BD at its end D: CD touches circle B, the circles on opposite sides of it",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9",
+    "s20",
+    "s21",
+    "s31",
+    "s32"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "problem": "qc8a653709a",
+  "solution": "s466337e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DL perpendicular from D to the base AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DE perpendicular from D to AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DF perpendicular from D to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "GK perpendicular from G to the base AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "GM perpendicular from G to CA produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "GN perpendicular from G to CB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ADE, ADL: angles DAE, DAL equal (AD bisects angle A), right angles at E and L, AD common: DE equal to DL",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles BDL, BDF: angles DBL, DBF equal, right angles at L and F, BD common: DF equal to DL",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles AGM, AGK: angles GAM, GAK equal (AG bisects the exterior angle at A), right angles at M and K, AG common: GM equal to GK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles BGN, BGK: angles GBN, GBK equal, right angles at N and K, BG common: GN equal to GK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "DE equal to DF, each being equal to DL"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "GM equal to GN, each being equal to GK"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s3",
+        "s11"
+      ],
+      "produces": "right-angled triangles CED, CFD with CD common and DE equal to DF: equal in every respect, so angle ECD equal to angle FCD; CD bisects angle ACB",
+      "answers": "q9b5c254425"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s6",
+        "s12"
+      ],
+      "produces": "right-angled triangles CMG, CNG with CG common and GM equal to GN: equal in every respect, so angle MCG equal to angle NCG; CG bisects angle MCN, which is angle ACB",
+      "answers": "q9b5c254425"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "CD and CG both bisect angle ACB, so they coincide: C, D and G in one straight line, which bisects the vertical angle"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

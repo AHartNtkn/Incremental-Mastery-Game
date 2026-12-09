@@ -1,0 +1,16 @@
+{
+  "problem": "q15348e8870",
+  "solution": "s0b7b6783",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "DE drawn from D touching the circle ABC at E", "answers": "q36dd9e88a9"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "F the centre of the circle ABC", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "FB, FD, FE joined; angle FED a right angle, FE drawn from the centre to the point of contact", "answers": "q61de11c396"},
+    {"id": "s4", "works_on": ["s1", "given:g3"], "produces": "the rectangle AD, DC equal to the square on DE, DE touching and DCA cutting the circle", "answers": "qdc490f5a51"},
+    {"id": "s5", "works_on": ["s4", "given:g3"], "produces": "the square on DE equal to the square on DB, each equal to the rectangle AD, DC"},
+    {"id": "s6", "works_on": ["s5"], "produces": "DE equal to DB", "answers": "q19cb1e0a87"},
+    {"id": "s7", "works_on": ["s6", "s3"], "produces": "angle DEF equal to angle DBF: triangles DEF and DBF have DE equal to DB, EF equal to BF (radii) and DF common", "answers": "q1b02661305"},
+    {"id": "s8", "works_on": ["s7", "s3"], "produces": "angle DBF a right angle, equal to the right angle DEF"},
+    {"id": "s9", "works_on": ["s8", "s3"], "produces": "DB at right angles to the diameter through B at its end B: DB touches the circle ABC", "answers": "qb44959bf86"}
+  ],
+  "answer": ["s9"]
+}

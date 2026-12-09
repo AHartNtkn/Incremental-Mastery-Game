@@ -1,0 +1,172 @@
+{
+  "problem": "qcfda1274fa",
+  "solution": "se10491c2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AX joined and produced to Y with XY = AX",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BY joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle BXY = angle CXA, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles BXY, CXA: BX = CX, XY = XA, included angles equal, so BY = AC and angle XBY = angle XCA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "angle ABX greater than angle YBX, since angle ABC > angle ACB = angle YBX"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "BM bisecting angle ABY, meeting AY at M",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BM falls between BA and BC: angle ABM, half of angle ABY, exceeds angle YBX, so M lies between A and X"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "YM greater than AM, since AM is less than AX = XY, which is less than YM"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "BM produced to N with MN = BM",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "G on MY with MG = AM",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s10",
+        "s11"
+      ],
+      "produces": "NG joined and produced to meet BY at S"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "angle AMB = angle GMN, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s11",
+        "s13"
+      ],
+      "produces": "triangles AMB, GMN: AM = GM, BM = NM, included angles equal, so AB = NG and angle ABM = angle GNM",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s7",
+        "s12",
+        "s14"
+      ],
+      "produces": "in triangle SBN, angle SNB = angle SBN, both equal to angle ABM"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "SN = SB, the sides opposite the equal angles",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12",
+        "s16"
+      ],
+      "produces": "YB greater than SB, its part, so YB greater than SN"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s12",
+        "s17"
+      ],
+      "produces": "SN greater than GN, its part, so YB greater than GN"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s14",
+        "s18"
+      ],
+      "produces": "AC greater than AB, since YB = AC and GN = AB"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "problem": "q7fdd74a132",
+  "solution": "s2ba4d8be",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "EB joined: angle AEB, in the semicircle on AB, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AEB right-angled at E: the square on AB equals the squares on AE, EB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "triangle ACE right-angled at C: the square on AE equals the squares on AC, CE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BCE right-angled at C: the square on EB equals the squares on BC, CE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on AB equals the squares on AC, CB together with twice the square on CE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AB divided at C: the square on AB equals the squares on AC, CB together with twice the rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "twice the square on CE equals twice the rectangle AC, CB; so the square on CE equals the rectangle AC, CB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s3"
+      ],
+      "produces": "the square on AC added to each: the square on AE equals the square on AC with the rectangle AC, CB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AB divided at C: the rectangle BA, AC equals the rectangle AC, CB together with the square on AC",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9",
+        "given:g1"
+      ],
+      "produces": "the square on AE equals the rectangle AB, AC, which is twice the rectangle AO, AC, since AB is double of AO"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "DO joined: angle ADO, in the semicircle on AO, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangle ADO right-angled at D: the square on AO equals the squares on AD, DO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangle ACD right-angled at C: the square on AD equals the squares on AC, CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangle OCD right-angled at C: the square on DO equals the squares on OC, CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the square on AO equals the squares on AC, CO together with twice the square on CD"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AO divided at C: the square on AO equals the squares on AC, CO together with twice the rectangle AC, CO",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "the square on CD equals the rectangle AC, CO"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s13"
+      ],
+      "produces": "the square on AC added to each: the square on AD equals the square on AC with the rectangle AC, CO"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AO divided at C: the rectangle OA, AC equals the rectangle AC, CO together with the square on AC",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "s19"
+      ],
+      "produces": "the square on AD equals the rectangle AO, AC"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s10",
+        "s20"
+      ],
+      "produces": "the square on AE is twice the square on AD"
+    }
+  ],
+  "answer": [
+    "s21"
+  ]
+}

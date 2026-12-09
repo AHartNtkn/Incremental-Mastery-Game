@@ -1,0 +1,68 @@
+{
+  "problem": "qccbc7b648f",
+  "solution": "s0bd2d391",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC the given base, A the given angle; at B with BC the angle CBE equal to A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "F in BE with BF equal to the given difference D",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "FC joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "at C with CF the angle FCG equal to angle CFE, CG meeting BE at G",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle GFC with angle GFC equal to angle GCF: GF equal to GC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "GB exceeds GC by BF, that is by D"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "triangle GBC stands on the given base BC, has the angle GBC equal to A at the base and the difference of its sides equal to D: the triangle required"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

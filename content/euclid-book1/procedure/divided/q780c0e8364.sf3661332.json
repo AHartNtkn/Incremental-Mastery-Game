@@ -1,0 +1,80 @@
+{
+  "problem": "q780c0e8364",
+  "solution": "sf3661332",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AO produced through O to Y with OY equal to BQ",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CO produced through O to X with OX equal to QD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AY and CX cutting at O: angle XOY equal to angle AOC, so equal to angle BQD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles XOY, DQB: OX equal to QD, OY equal to QB, angle XOY equal to angle DQB; so angle XYO equal to angle QBD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "angle QBD equal to angle ACO, so angle XYO equal to angle ACO: AX subtends equal angles at Y and at C, on the same side of it"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles AYX and ACX on the same base AX, on the same side, with equal vertical angles: Y lies on the circle described about triangle ACX",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "chords AY and CX of that circle cutting at O: the rectangle AO, OY equals the rectangle CO, OX",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "OY equal to QB and OX equal to QD: the rectangle AO, QB equals the rectangle CO, QD"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

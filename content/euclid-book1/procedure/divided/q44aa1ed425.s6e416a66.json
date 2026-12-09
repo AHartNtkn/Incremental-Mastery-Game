@@ -1,0 +1,162 @@
+{
+  "problem": "q44aa1ed425",
+  "solution": "s6e416a66",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "A the centre of the circle GKL",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "B the centre of the circle HNM, the one with the greater radius",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "from a radius of HNM a part cut off equal to GA, the radius of GKL: the remainder the difference of the radii; the circle PSX described with centre B and that difference as radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD the given line; at a point U of CD a straight line at right angles to CD",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "UV cut off on it equal to GA, on the side of CD away from the circles",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "EF through V parallel to CD: at the distance GA from it",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6",
+        "s3"
+      ],
+      "produces": "a circle with centre O through A, touching EF at E and the circle PSX at R",
+      "answers": "q1cec0ace68"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "OE joined: perpendicular to EF",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s6"
+      ],
+      "produces": "OE, perpendicular to EF, perpendicular also to its parallel CD, meeting CD at C between O and E",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s4"
+      ],
+      "produces": "EC and UV, both perpendicular to CD, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s5",
+        "s6"
+      ],
+      "produces": "ECUV a parallelogram: EC equal to UV, that is to GA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s3"
+      ],
+      "produces": "OB joined passes through R, the point where the circle O touches PSX",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s3",
+        "s2"
+      ],
+      "produces": "OB meets HNM at H between O and R: BH the radius of HNM, BR the difference of the radii, so RH equal to GA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s7",
+        "s9",
+        "s11",
+        "s13"
+      ],
+      "produces": "OA meets GKL at G, AG equal to GA; OA, OE, OR radii of the circle O: OG, OC, OH each OA less GA, all equal; the circle with centre O and radius OH passes through C, G, H"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s9"
+      ],
+      "produces": "CD, at right angles to the radius OC at C, touches the circle CGH at C",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "the circles CGH and GKL meet at G on their line of centres OA: they touch at G",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s12"
+      ],
+      "produces": "the circles CGH and HNM meet at H on their line of centres OB: they touch at H",
+      "answers": "q731ac8770c"
+    }
+  ],
+  "answer": [
+    "s15",
+    "s16",
+    "s17"
+  ]
+}

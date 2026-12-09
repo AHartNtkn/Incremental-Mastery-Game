@@ -1,0 +1,318 @@
+{
+  "problem": "qa08dad28ea",
+  "solution": "s991a5918",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQRST an equilateral and equiangular pentagon inscribed in the circle",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the tangent at P",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the tangent at Q, meeting the tangent at P at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "the tangent at R, meeting the tangent at Q at B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "the tangent at S, meeting the tangent at R at C",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "produces": "the tangent at T, meeting the tangent at S at D and the tangent at P at E: ABCDE the pentagon about the circle",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle APQ, between the tangent at P and the chord PQ, equal to the angle in the segment on PQ remote from A",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle AQP, between the tangent at Q and the chord QP, equal to the angle in the segment on PQ remote from A",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BQR, between the tangent at Q and the chord QR, equal to the angle in the segment on QR remote from B",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle BRQ, between the tangent at R and the chord RQ, equal to the angle in the segment on QR remote from B",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle CRS, between the tangent at R and the chord RS, equal to the angle in the segment on RS remote from C",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "angle CSR, between the tangent at S and the chord SR, equal to the angle in the segment on RS remote from C",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle DST, between the tangent at S and the chord ST, equal to the angle in the segment on ST remote from D",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "angle DTS, between the tangent at T and the chord TS, equal to the angle in the segment on ST remote from D",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "angle ETP, between the tangent at T and the chord TP, equal to the angle in the segment on TP remote from E",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s2",
+        "s3",
+        "s7"
+      ],
+      "produces": "angle EPT, between the tangent at P and the chord PT, equal to the angle in the segment on TP remote from E",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PQ equal to QR, sides of the pentagon: the arcs PQ and QR cut off by them are equal",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "the angles in the segments on PQ and on QR, standing on the equal arcs PQ and QR, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s19"
+      ],
+      "produces": "triangles APQ and BQR: PQ equal to QR, and the four base angles APQ, AQP and those of BQR at Q and R all equal to the equal angles in the segments on PQ and QR; so AP equal to BQ, AQ equal to BR, angle PAQ equal to angle QBR",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PQ equal to RS, sides of the pentagon: the arcs PQ and RS cut off by them are equal",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "the angles in the segments on PQ and on RS, standing on the equal arcs PQ and RS, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9",
+        "s12",
+        "s13",
+        "s22"
+      ],
+      "produces": "triangles APQ and CRS: PQ equal to RS, and the four base angles APQ, AQP and those of CRS at R and S all equal to the equal angles in the segments on PQ and RS; so AP equal to CR, AQ equal to CS, angle PAQ equal to angle RCS",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PQ equal to ST, sides of the pentagon: the arcs PQ and ST cut off by them are equal",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24"
+      ],
+      "produces": "the angles in the segments on PQ and on ST, standing on the equal arcs PQ and ST, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9",
+        "s14",
+        "s15",
+        "s25"
+      ],
+      "produces": "triangles APQ and DST: PQ equal to ST, and the four base angles APQ, AQP and those of DST at S and T all equal to the equal angles in the segments on PQ and ST; so AP equal to DS, AQ equal to DT, angle PAQ equal to angle SDT",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PQ equal to TP, sides of the pentagon: the arcs PQ and TP cut off by them are equal",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s27"
+      ],
+      "produces": "the angles in the segments on PQ and on TP, standing on the equal arcs PQ and TP, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9",
+        "s16",
+        "s17",
+        "s28"
+      ],
+      "produces": "triangles APQ and ETP: PQ equal to TP, and the four base angles APQ, AQP and those of ETP at T and P all equal to the equal angles in the segments on PQ and TP; so AP equal to ET, AQ equal to EP, angle PAQ equal to angle TEP",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s20",
+        "s23",
+        "s26",
+        "s29"
+      ],
+      "produces": "the angles at A, B, C, D, E all equal: ABCDE equiangular"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "angles APQ and AQP equal: AP equal to AQ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s7",
+        "s20",
+        "s23",
+        "s26",
+        "s29",
+        "s31"
+      ],
+      "produces": "AP, AQ, QB, BR, RC, CS, SD, DT, TE, EP all equal; so AB (AQ with QB), BC, CD, DE, EA, each the sum of two of them, all equal: ABCDE equilateral"
+    }
+  ],
+  "answer": [
+    "s30",
+    "s32"
+  ]
+}

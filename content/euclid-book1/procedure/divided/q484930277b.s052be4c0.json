@@ -1,0 +1,18 @@
+{
+  "problem": "q484930277b",
+  "solution": "s052be4c0",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the diameter AOC of circle ABC"},
+    {"id": "s2", "works_on": ["s1", "given:g2", "given:g3"], "produces": "BE, BC and BD joined"},
+    {"id": "s3", "works_on": ["given:g2", "s2"], "produces": "angle AOB equal to angle AEB, in the same segment of circle AOB", "answers": "q111a76fea5"},
+    {"id": "s4", "works_on": ["s1", "s2"], "produces": "angles AOB and COB together equal to two right angles (BO standing on the straight line AOC)", "answers": "q94e0599ae3"},
+    {"id": "s5", "works_on": ["given:g3", "s2"], "produces": "angles AEB and DEB together equal to two right angles (BE standing on the straight line AED)", "answers": "q94e0599ae3"},
+    {"id": "s6", "works_on": ["s3", "s4", "s5"], "produces": "angle COB equal to angle DEB"},
+    {"id": "s7", "works_on": ["s1", "s2"], "produces": "angle OCB (that is ACB) equal to angle EDB (that is ADB), in the same segment of circle ABC", "answers": "q111a76fea5"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "angle OBC equal to angle EBD, the third angles of triangles OCB and EDB", "answers": "q5520a52b9f"},
+    {"id": "s9", "works_on": ["given:g1", "s2"], "produces": "angle OCB equal to angle OBC, since OB equals OC (radii)", "answers": "qe1d9187530"},
+    {"id": "s10", "works_on": ["s7", "s8", "s9"], "produces": "angle EDB equal to angle EBD"},
+    {"id": "s11", "works_on": ["s10"], "produces": "ED equal to EB", "answers": "q2077d69be2"}
+  ],
+  "answer": ["s11"]
+}

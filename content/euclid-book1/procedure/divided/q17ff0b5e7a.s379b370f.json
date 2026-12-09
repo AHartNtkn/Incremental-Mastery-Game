@@ -1,0 +1,93 @@
+{
+  "problem": "q17ff0b5e7a",
+  "solution": "s379b370f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B, C three points on the arc of the segment; chords AB and AC drawn"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DF from D at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "EG from E at right angles to AC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "DF and EG produced to meet at O"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "DF bisects the chord AB at right angles: the centre of the circle is in DF",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "EG bisects the chord AC at right angles: the centre of the circle is in EG",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the centre is in both lines, so it is O, the one point where they meet"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s1"
+      ],
+      "produces": "the circle with centre O and radius OA: the circle of which the segment is a part"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

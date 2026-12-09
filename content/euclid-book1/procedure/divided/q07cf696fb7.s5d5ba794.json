@@ -1,0 +1,111 @@
+{
+  "problem": "q07cf696fb7",
+  "solution": "s5d5ba794",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "any straight line XY"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line from Y at right angles to XY",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the right angle at Y bisected by YZ: angle XYZ half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "circle XPQ with centre Y and radius YX, cutting YZ at P (the inner circle)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "the straight line touching circle XPQ at X, meeting YP produced at Z",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "circle RZS with centre Y and radius YZ (the outer circle), meeting the touching line again at R: RZ a chord of the outer circle touching the inner at X"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle YXZ a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "in triangle XYZ, angle XZY half a right angle, equal to angle XYZ",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "XZ equal to XY",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "YX, from the centre at right angles to the chord RZ, bisects it: RZ double of XZ",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s9",
+        "s10"
+      ],
+      "produces": "RZ double of XY, so equal to the diameter of the inner circle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s6",
+        "s11"
+      ],
+      "produces": "every chord of the outer circle touching the inner equal to RZ, so equal to the diameter of the inner circle",
+      "answers": "q715ce5d72f"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6",
+    "s12"
+  ]
+}

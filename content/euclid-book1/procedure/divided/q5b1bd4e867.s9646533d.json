@@ -1,0 +1,51 @@
+{
+  "problem": "q5b1bd4e867",
+  "solution": "s9646533d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line GHK cutting AB at G, EF at H and CD at K"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "GH cutting the parallels AB and EF: alternate angles AGH and GHF equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "GK cutting the parallels EF and CD: exterior angle GHF equal to the interior opposite angle GKD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AGK equal to angle GKD, both equal to GHF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "GK makes the alternate angles AGK and GKD equal: AB parallel to CD",
+      "answers": "q3f29d19275"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

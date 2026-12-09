@@ -1,0 +1,62 @@
+{
+  "problem": "qe150fe1bbb",
+  "solution": "sa60776c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF perpendicular to CD from B, F in CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BF produced beyond F to G with FG equal to FB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AG joined; A and G lie on opposite sides of CD, so AG cuts CD at a point E"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangles BEF and GEF: BF equal to GF, EF common, angles BFE and GFE right angles: angle BEF equal to angle GEF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AG and CD cutting at E: angle GED equal to angle AEC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BED equal to angle AEC: AE and EB equally inclined to CD"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

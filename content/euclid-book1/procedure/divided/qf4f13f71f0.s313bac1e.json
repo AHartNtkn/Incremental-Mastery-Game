@@ -1,0 +1,50 @@
+{
+  "problem": "qf4f13f71f0",
+  "solution": "s313bac1e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposition, to be refuted: the two straight lines ABC and ABD have the segment AB in common, BC and BD not coinciding"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE from B at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles CBE and EBA together equal to two right angles, ABC being a straight line; EBA being right, angle CBE equal to angle EBA",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles DBE and EBA together equal to two right angles, ABD being a straight line; EBA being right, angle DBE equal to angle EBA",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle DBE equal to angle CBE, one of them a part of the other, the less equal to the greater, which is impossible: two straight lines cannot have a common segment"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

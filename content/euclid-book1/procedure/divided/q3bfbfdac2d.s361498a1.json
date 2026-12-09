@@ -1,0 +1,77 @@
+{
+  "problem": "q3bfbfdac2d",
+  "solution": "s361498a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB joined and bisected at E",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EQ perpendicular from E to XY, meeting it at Q: Q the point sought",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "G any other point in XY; AQ, BQ, AG, BG, EG joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "EQ the perpendicular from E to XY: EG greater than EQ",
+      "answers": "q1099010d09"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "twice the square on AE with twice the square on EG greater than twice the square on AE with twice the square on EQ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle AGB with GE to the middle point of AB: the squares on AG, GB equal twice the square on AE with twice the square on EG",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle AQB with QE to the middle point of AB: the squares on AQ, QB equal twice the square on AE with twice the square on EQ",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the squares on AG, GB together greater than the squares on AQ, QB together, for every other point G: the squares on AQ, QB together are least"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

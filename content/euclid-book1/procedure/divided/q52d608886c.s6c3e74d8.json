@@ -1,0 +1,138 @@
+{
+  "problem": "q52d608886c",
+  "solution": "s6c3e74d8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "triangle SCD equal to triangle TCD: on the same base CD, S and T on the straight line OP parallel to CD",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ACD equal to triangle BCD: on the same base CD, between the parallels AB and CD",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "OS not equal to TP supposed: either OS greater than TP or TP greater than OS",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "OS greater than TP: triangle OCS greater than triangle PDT, on bases OS and TP in the straight line OP, vertices C and D on CD, between the parallels OP and CD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "OS greater than TP: triangle OSA greater than triangle BPT, on bases OS and TP in the straight line OP, vertices A and B on AB, between the parallels AB and OP"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle ASC (OSA with OCS) greater than triangle BTD (BPT with PDT)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "triangle ACD (ASC with SCD) greater than triangle BCD (BTD with TCD)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "triangle ACD both greater than and equal to triangle BCD: OS is not greater than TP"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "TP greater than OS: triangle PDT greater than triangle OCS, on bases TP and OS in the straight line OP, vertices D and C on CD, between the parallels OP and CD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "TP greater than OS: triangle BPT greater than triangle OSA, on bases TP and OS in the straight line OP, vertices B and A on AB, between the parallels AB and OP"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "triangle BTD (BPT with PDT) greater than triangle ASC (OSA with OCS)"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s1"
+      ],
+      "produces": "triangle BCD (BTD with TCD) greater than triangle ACD (ASC with SCD)"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s2"
+      ],
+      "produces": "triangle BCD both greater than and equal to triangle ACD: TP is not greater than OS"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8",
+        "s13"
+      ],
+      "produces": "OS equal to TP"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

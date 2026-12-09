@@ -1,0 +1,203 @@
+{
+  "problem": "qdeec22d2cc",
+  "solution": "s4297b765",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD bisecting angle ABC, meeting AC at D",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle ADB greater than angle DBC, exterior angle of triangle BDC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CDB greater than angle DBA, exterior angle of triangle BDA",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle ADB greater than angle DBA, angles DBA and DBC being equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle CDB greater than angle DBC, angles DBA and DBC being equal"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "BA greater than AD, opposite the greater angle in triangle BDA",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BC greater than CD, opposite the greater angle in triangle BDC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BA and BC together greater than AD and DC together, that is than AC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CE bisecting angle BCA, meeting BA at E",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle BEC greater than angle ECA, exterior angle of triangle CEA",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle AEC greater than angle ECB, exterior angle of triangle CEB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BEC greater than angle ECB, angles ECB and ECA being equal"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "angle AEC greater than angle ECA, angles ECB and ECA being equal"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "CB greater than BE, opposite the greater angle in triangle CEB",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "CA greater than AE, opposite the greater angle in triangle CEA",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "CB and CA together greater than BE and EA together, that is than BA"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AF bisecting angle CAB, meeting CB at F",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "angle CFA greater than angle FAB, exterior angle of triangle AFB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "angle BFA greater than angle FAC, exterior angle of triangle AFC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s18"
+      ],
+      "produces": "angle CFA greater than angle FAC, angles FAC and FAB being equal"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s17",
+        "s19"
+      ],
+      "produces": "angle BFA greater than angle FAB, angles FAC and FAB being equal"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s20"
+      ],
+      "produces": "AC greater than CF, opposite the greater angle in triangle AFC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "AB greater than BF, opposite the greater angle in triangle AFB",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s22",
+        "s23"
+      ],
+      "produces": "AC and AB together greater than CF and FB together, that is than CB"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s16",
+    "s24"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "problem": "q73048d268a",
+  "solution": "scf13bc2e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A and B the two points, AB joined; CD the given line: AB is either parallel to CD or, produced, meets it",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB parallel to CD: E the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "EF at right angles to AB from E, meeting CD at F",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle through A, B, F",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "EF bisects the chord AB at right angles: the centre of the circle ABF is in EF, so FE lies along a diameter through F",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "EF, at right angles to AB, is at right angles to CD, which is parallel to AB",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "CD, at right angles to the diameter through F at its end F, touches the circle ABF at F",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB produced meeting CD at G"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "a square equal to the rectangle GA, GB",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9",
+        "given:g1"
+      ],
+      "produces": "GF taken on CD equal to a side of that square: the square on GF equal to the rectangle GA, GB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "the circle through A, B, F",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s10",
+        "s11"
+      ],
+      "produces": "CD, meeting the circle ABF at F from G with the square on GF equal to the rectangle GA, GB, touches it at F",
+      "answers": "q15348e8870"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s12"
+  ]
+}

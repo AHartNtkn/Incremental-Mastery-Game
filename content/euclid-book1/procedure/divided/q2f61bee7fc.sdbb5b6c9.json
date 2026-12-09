@@ -1,0 +1,69 @@
+{
+  "problem": "q2f61bee7fc",
+  "solution": "sdbb5b6c9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the middle points of BC, CA, AB: FA equal to FB, and AE equal to BD, being halves of the equal sides CA and BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CA equal to CB: angle A (CAB) equal to angle B (CBA)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "triangles FAE, FBD: FA equal to FB, AE equal to BD, angle A equal to angle B: FE equal to FD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DB equal to DC, and BF equal to CE, being halves of the equal sides AB and AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to AC: angle B (ABC) equal to angle C (ACB)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "triangles FBD, ECD: BF equal to CE, BD equal to CD, angle B equal to angle C: FD equal to ED",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "FE, FD, DE equal: DEF is equilateral"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

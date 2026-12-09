@@ -1,0 +1,95 @@
+{
+  "problem": "q7414a20ec5",
+  "solution": "s57e2313d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "F the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "FE from F at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "whether AB is at right angles to the given line CD",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g2"
+      ],
+      "produces": "AB not at right angles to CD: FE meeting CD at E"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "AE and EB joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle AFE equal to angle BFE, both right angles",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AFE and BFE: AF equal to FB, FE common, the angles at F equal: AE equal to EB, so E is the point required",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g2"
+      ],
+      "produces": "AB at right angles to CD: FE and CD both at right angles to AB, the interior angles they make with it together equal to two right angles, so FE is parallel to CD and never meets it; the problem is impossible unless A and B are equidistant from CD, when FE is CD itself",
+      "answers": "q8cc74a4ff7"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

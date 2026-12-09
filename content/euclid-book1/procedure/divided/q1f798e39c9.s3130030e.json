@@ -1,0 +1,51 @@
+{
+  "problem": "q1f798e39c9",
+  "solution": "s3130030e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B any point of the line, A the given end; the equilateral triangle ACB on AB",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced beyond C and CD cut off from it equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "DA joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BC, CA, CD all equal: C the middle point of BD and CA equal to half BD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle DAB a right angle: DA perpendicular to the line at its end A",
+      "answers": "q32f15fcc43"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

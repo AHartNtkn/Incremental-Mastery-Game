@@ -1,0 +1,106 @@
+{
+  "problem": "q8dff4ad9dd",
+  "solution": "s9cebb9ec",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PR and QS joined, cutting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle PQR, an angle of the square, a right angle at the circumference: PR a diameter, its middle point the centre",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle QRS a right angle at the circumference: QS a diameter, its middle point the centre",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "O, the common point of PR and QS, is the centre: the middle point of PR and of QS"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "OX joined; OP, OQ, OX radii, all equal"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "in triangle XPR with XO to the middle point of PR: the squares on XP, XR together equal twice the square on PO with twice the square on OX",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "in triangle XQS with XO to the middle point of QS: the squares on XQ, XS together equal twice the square on OQ with twice the square on OX",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "s5"
+      ],
+      "produces": "OQ equal to PO, so the squares on XP, XQ, XR, XS together equal four times the square on PO with four times the square on OX"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "PO half the diameter PR: four times the square on PO equals the square on the diameter",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "OX half a diameter: four times the square on OX equals the square on the diameter",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the squares on XP, XQ, XR, XS together are twice the square on the diameter"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "problem": "qd30875d988",
+  "solution": "s0316a2f5",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "A, the centre of the circle not greater than either of the others", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "B, the centre of a second circle", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["given:g1"], "produces": "C, the centre of the third circle", "answers": "qcd673df8c5"},
+    {"id": "s4", "works_on": ["s1", "s2"], "produces": "the excess of the radius of circle B over the radius of circle A, and the circle with centre B and that radius", "answers": "q3bb437485e"},
+    {"id": "s5", "works_on": ["s1", "s3"], "produces": "the excess of the radius of circle C over the radius of circle A, and the circle with centre C and that radius", "answers": "q3bb437485e"},
+    {"id": "s6", "works_on": ["s1", "s4", "s5"], "produces": "a circle with centre O passing through A and touching the circles of s4 and s5 externally; its radius OA", "answers": "q8dee61f561"},
+    {"id": "s7", "works_on": ["s6", "s4"], "produces": "OB equal to OA together with the excess of the radius of B over that of A", "answers": "q328669f63a"},
+    {"id": "s8", "works_on": ["s6", "s5"], "produces": "OC equal to OA together with the excess of the radius of C over that of A", "answers": "q328669f63a"},
+    {"id": "s9", "works_on": ["s6", "s1"], "produces": "the circle with centre O and radius the excess of OA over the radius of circle A"},
+    {"id": "s10", "works_on": ["s9", "s1"], "produces": "OA equal to the radius of the circle of s9 together with the radius of circle A, so that circle touches circle A externally", "answers": "q4096c37af2"},
+    {"id": "s11", "works_on": ["s9", "s7"], "produces": "OB equal to the radius of the circle of s9 together with the radius of circle B, so that circle touches circle B externally", "answers": "q4096c37af2"},
+    {"id": "s12", "works_on": ["s9", "s8"], "produces": "OC equal to the radius of the circle of s9 together with the radius of circle C, so that circle touches circle C externally", "answers": "q4096c37af2"}
+  ],
+  "answer": ["s10", "s11", "s12"]
+}

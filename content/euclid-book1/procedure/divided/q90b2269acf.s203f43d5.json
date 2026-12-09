@@ -1,0 +1,77 @@
+{
+  "problem": "q90b2269acf",
+  "solution": "s203f43d5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "quadrilateral PXYR with the right angles PXY and YRP opposite: they make two right angles, so a circle passes through P, X, Y, R",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "QXP and QYR from Q cutting that circle: the rectangle QY, QR equals the rectangle QX, QP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "QR divided at Y: the rectangle QR, QY equals the rectangle QY, YR together with the square on QY",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QP divided at X: the rectangle QP, QX equals the rectangle QX, XP together with the square on QX",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle QY, YR with the square on QY equals the rectangle QX, XP with the square on QX"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the square on QY less the square on QX equals the rectangle QX, XP less the rectangle QY, YR"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "triangle QXY right-angled at X: the square on QY equals the squares on QX and XY",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the square on XY, the square on QY less the square on QX, equals the rectangle PX, XQ diminished by the rectangle RY, YQ"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

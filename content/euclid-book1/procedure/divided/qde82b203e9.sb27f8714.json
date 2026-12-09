@@ -1,0 +1,49 @@
+{
+  "problem": "qde82b203e9",
+  "solution": "sb27f8714",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "X, Y the points where the circles cut; MN the common tangent touching them at M and N; YX produced cutting MN at Z"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "from Z outside the first circle, ZXY cutting it and ZM touching it: the square on ZM equals the rectangle ZX, ZY",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "from Z outside the second circle, ZXY cutting it and ZN touching it: the square on ZN equals the rectangle ZX, ZY",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on ZM equals the square on ZN"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "equal squares: ZM equal to ZN, so the common chord produced bisects the common tangent",
+      "answers": "q19cb1e0a87"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

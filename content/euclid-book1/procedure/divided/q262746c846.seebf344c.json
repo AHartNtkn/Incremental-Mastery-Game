@@ -1,0 +1,113 @@
+{
+  "problem": "q262746c846",
+  "solution": "seebf344c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "any circle cutting the first given circle at E and F and the second at G and H"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EF and GH joined and produced, meeting at P"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the third circle, the rectangle PE, PF equal to the rectangle PG, PH",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "the rectangle PE, PF equal to the square on the tangent from P to the first circle",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "the rectangle PG, PH equal to the square on the tangent from P to the second circle",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the squares on the tangents from P to the two circles equal"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the tangents from P to the two circles equal: P on the radical axis",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the first circle found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the second circle found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the line of centres joining them"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "the radical axis is a straight line at right angles to the line of centres",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s10",
+        "s7",
+        "s11"
+      ],
+      "produces": "the perpendicular from P to the line of centres: the radical axis",
+      "answers": "qac5d1a7d69"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

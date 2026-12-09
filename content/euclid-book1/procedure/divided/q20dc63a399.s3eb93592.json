@@ -1,0 +1,12 @@
+{
+  "problem": "q20dc63a399",
+  "solution": "s3eb93592",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the pentagon ABCDE with its sides produced to meet in the five points: G where AB and DC meet beyond BC; F where CB and EA meet beyond AB; I where CD and AE meet beyond DE; K where BC and ED meet beyond CD; H where AB and DE meet beyond EA"},
+    {"id": "s2", "works_on": ["s1"], "produces": "angle BCG, the exterior angle at C of triangle FCI, equal to the angles at F and I together", "answers": "qeee1e1bdd8"},
+    {"id": "s3", "works_on": ["s1"], "produces": "angle CBG, the exterior angle at B of triangle KBH, equal to the angles at K and H together", "answers": "qeee1e1bdd8"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the angles at F, G, H, I, K together equal to the three angles BCG, CBG, BGC of triangle BCG"},
+    {"id": "s5", "works_on": ["s4"], "produces": "the angles at F, G, H, I, K together equal to two right angles, as the three angles of triangle BCG are", "answers": "qeee1e1bdd8"}
+  ],
+  "answer": ["s5"]
+}

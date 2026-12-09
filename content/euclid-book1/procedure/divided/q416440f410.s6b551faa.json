@@ -1,0 +1,58 @@
+{
+  "problem": "q416440f410",
+  "solution": "s6b551faa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the point of section, PQ and PR the diameters through P, the bisecting line meeting the circles again at A and B: AQ joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BR joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle PAQ, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle PBR, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles APQ and BPR: angle QPA = angle RPB, angle PAQ = angle PBR, so angle PQA = angle PRB",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the segments on PA and PB contain the equal angles PQA and PRB: they are similar segments"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

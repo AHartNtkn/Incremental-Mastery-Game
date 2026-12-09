@@ -1,0 +1,11 @@
+{
+  "problem": "qe3dba03865",
+  "solution": "s1fa7c2cc",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "in triangle ABE, with angle BEA a right angle, angle BAC equal to a right angle less angle ABE", "answers": "qd9571792ea"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "produces": "in triangle BEC, with angle BEC a right angle, angle BCA equal to a right angle less angle EBC", "answers": "qd9571792ea"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "the difference of angles BAC and BCA equal to the difference of angles EBC and ABE"},
+    {"id": "s4", "works_on": ["s3", "given:g2"], "produces": "angle EBC less angle ABE equal to twice angle EBD, angle ABD being equal to angle DBC: the difference of the base angles is double the angle EBD between the perpendicular and the bisector"}
+  ],
+  "answer": ["s4"]
+}

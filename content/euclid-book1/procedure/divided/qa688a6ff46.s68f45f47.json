@@ -1,0 +1,108 @@
+{
+  "problem": "qa688a6ff46",
+  "solution": "s68f45f47",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "diagonals AD and BE of the square ABDE on the hypotenuse AB, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OP drawn from O perpendicular to CA produced beyond A, meeting it at P",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OQ drawn from O perpendicular to CB, meeting it at Q",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EA standing on the straight line PC at A: angles EAP and EAC, that is EAP, EAB and BAC, together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABC, angles CAB, ABC and the right angle ACB together equal two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "angle EAB and angle ACB both right angles, so angles EAP and CAB together with a right angle equal angles CAB and ABC together with a right angle; taking away the common angles, angle EAP equals angle ABC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in the square, with AE equal to AB and DE equal to DB, diagonal AD bisects the right angle EAB: angle OAE is half a right angle",
+      "answers": "qac290bb763"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "with BA equal to BD and EA equal to ED, diagonal BE bisects the right angle ABD: angle OBA is half a right angle",
+      "answers": "qac290bb763"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle OAP, made of OAE and EAP, equals angle OBQ, made of OBA and ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "diagonals of the square equal and bisecting each other: OA equal to OB, each half a diagonal",
+      "answers": "q53ab8a7280"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s3",
+        "s9",
+        "s10"
+      ],
+      "produces": "triangles OAP and OBQ: angle OAP equal to angle OBQ, right angles OPA and OQB equal, side OA equal to side OB opposite the right angles: OP equal to OQ, O equidistant from CA and CB",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "problem": "qdc490f5a51",
+  "solution": "sc2b02f1f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "D the point, DCA the cutting line, DB the touching line; EB joined: angle EBD right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle EBD right-angled at B: square on ED equal to squares on EB and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "DCA passes through the centre E, or does not",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "through E: AC bisected at E (EA, EC radii) and produced to D: rectangle AD, DC with the square on EC equal to the square on ED",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "EC equal to EB (radii): rectangle AD, DC with the square on EB equal to the squares on EB and BD; the common square on EB taken away: rectangle AD, DC equal to the square on DB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "not through E: EF perpendicular from E to AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "EF, through the centre, cuts AC at right angles: it bisects it, AF equal to FC",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "AC bisected at F and produced to D: rectangle AD, DC with the square on FC equal to the square on FD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the square on FE added to both: rectangle AD, DC with the squares on CF, FE equal to the squares on DF, FE"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "EC joined, triangle CFE right-angled at F: squares on CF, FE equal to the square on CE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "ED joined, triangle DFE right-angled at F: squares on DF, FE equal to the square on DE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s3"
+      ],
+      "produces": "rectangle AD, DC with the square on CE equal to the square on DE; CE equal to BE (radii), and the square on DE equal to the squares on DB, BE: rectangle AD, DC with the square on BE equal to the squares on DB, BE; the common square on BE taken away: rectangle AD, DC equal to the square on DB"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s13"
+  ]
+}

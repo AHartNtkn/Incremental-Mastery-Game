@@ -1,0 +1,34 @@
+{
+  "problem": "q255849f7d2",
+  "solution": "s30fb2b41",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B, C, ... the points of contact of the sides of the polygon, the sides being the tangents at those points; L the given tangent and P its point of contact; for each point of contact, the perpendicular from it on L equals the perpendicular from P on the tangent at it (the side of the polygon), applied to each"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P, on the inscribed circle, lies within the polygon: the sum of the perpendiculars from P on the sides is n times the radius R",
+      "answers": "q29a5ba9fd0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the sum of the perpendiculars from A, B, C, ... on L equals n times R"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

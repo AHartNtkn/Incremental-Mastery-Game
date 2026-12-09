@@ -1,0 +1,75 @@
+{
+  "problem": "q0216deb730",
+  "solution": "s29a4291a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the centre of the circle ABCD",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AC and BD cutting at E: one of them passes through F, or neither does",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one, named AC, through F: the middle point of AC is F, and BD does not pass through F, so E is not the middle point of AC and BD does not bisect AC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "neither through F: supposed AE equal to EC and BE equal to ED; EF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "FE through the centre bisecting AC, which does not pass through the centre, cuts it at right angles: angle FEA right",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "FE through the centre bisecting BD, which does not pass through the centre, cuts it at right angles: angle FEB right",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle FEA equal to angle FEB, the less to the greater, which is impossible: AC and BD do not bisect each other",
+      "answers": "q312e95f766"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s7"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "problem": "q8bd51ec57c",
+  "solution": "s0e0dbbed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle BCD",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AE joined; AB and AN drawn from A touching the circle at B and N, one on each side of AE",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EB joined: angle ABE right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EN joined: angle ANE right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the squares on AB and BE together equal the square on AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the squares on AN and NE together equal the square on AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the squares on AB and BE together equal the squares on AN and NE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EB equal to EN, radii, so the square on EB equal to the square on EN",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the square on AB equal to the square on AN, equals taken from equals"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "AB equal to AN",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "supposed: a third straight line AX from A touching the circle at X, falling between AB and AE; EX joined"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "angle AXE right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s12"
+      ],
+      "produces": "angle AXE equal to angle ABE",
+      "answers": "q312e95f766"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "X within triangle ABE, so angle AXE greater than angle ABE",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "the supposition is impossible: from A only the two tangents AB and AN can be drawn"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "supposed: two straight lines touching the circle at the point in the circumference; the centre E joined to that point; each touching line makes a right angle with that radius",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "the two right angles equal, though one is part of the other, which is impossible: only one line touches the circle at the point in the circumference",
+      "answers": "q312e95f766"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s10",
+    "s15",
+    "s17"
+  ]
+}

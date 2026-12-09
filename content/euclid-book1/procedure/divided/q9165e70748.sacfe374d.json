@@ -1,0 +1,85 @@
+{
+  "problem": "q9165e70748",
+  "solution": "sacfe374d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CH produced meeting BF at L: CL at right angles to BF",
+      "answers": "q6b7dadec11"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle EFB equal to angle EBF, EF being equal to EB in the figure",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "in triangle FCL, right-angled at L: angles ECX (that is FCL) and EFB (that is CFL) together equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle EXC equal to angle LXB, vertical angles where BE and CL cut at X",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "in triangle XLB, right-angled at L: angles LXB and XBL (that is EBF) together equal to a right angle; so angles EXC and EBF together equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "angle ECX equal to angle EXC, each being what is left of a right angle when equal angles EFB and EBF are taken away"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "EX equal to EC, sides opposite the equal angles of triangle EXC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "EX equal to EA and to EC, E being the middle point of AC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "triangle AXC with the point E of AC equidistant from A, X and C: angle AXC a right angle, so AX is perpendicular to CH",
+      "answers": "qf4c3d45e93"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

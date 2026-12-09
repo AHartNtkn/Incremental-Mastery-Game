@@ -1,0 +1,99 @@
+{
+  "problem": "qb5a5f19550",
+  "solution": "sbe76d8f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "XY, XZ any pair of tangents from a point X, touching at Y and Z and containing the given angle; OZ, OX joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XO bisects angle YXZ, so angle OXZ is half the given angle",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle OZX right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in every such triangle OXZ the angles OXZ and OZX and the side OZ, the radius, are the same, so OX is the same: every point X of the locus lies on the circle with centre O and radius OX",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "any point X' of that circle; X'Y', X'Z' the tangents from it touching at Y' and Z'; OZ' joined",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle OZ'X' right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles OX'Z' and OXZ, with OX' equal to OX, OZ' equal to OZ, right angles at Z' and Z: angle OX'Z' equal to angle OXZ",
+      "answers": "q70957cc76d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s6",
+        "s8"
+      ],
+      "produces": "X'O bisects angle Y'X'Z', so angle Y'X'Z' equals angle YXZ, the given angle",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "the locus is the circle concentric with the given circle with radius OX"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

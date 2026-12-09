@@ -1,0 +1,554 @@
+{
+  "problem": "qbf7c878dab",
+  "solution": "s2f705088",
+  "steps": [
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "c1",
+        "given:g2"
+      ],
+      "produces": "AB perpendicular to QR, B on QR",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "c2",
+        "given:g1"
+      ],
+      "produces": "S, where AB produced meets the circumference on the arc QR away from P"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "c1",
+        "given:g2"
+      ],
+      "produces": "AD perpendicular to PQ, D on PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "c5",
+      "works_on": [
+        "c4",
+        "given:g1"
+      ],
+      "produces": "X, where AD produced meets the circumference on the arc PQ away from R"
+    },
+    {
+      "id": "c6",
+      "works_on": [
+        "c1",
+        "given:g2"
+      ],
+      "produces": "AE perpendicular to RP, E on RP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "c7",
+      "works_on": [
+        "c6",
+        "given:g1"
+      ],
+      "produces": "Y, where AE produced meets the circumference on the arc RP away from Q"
+    },
+    {
+      "id": "c8",
+      "works_on": [
+        "c3",
+        "c5",
+        "c7",
+        "given:g2"
+      ],
+      "produces": "QS, SR, RY, YP, PX, XQ joined: the hexagon PXQSRY inscribed in the circle"
+    },
+    {
+      "id": "c9",
+      "works_on": [
+        "c1",
+        "given:g2"
+      ],
+      "produces": "PA, QA, RA joined"
+    },
+    {
+      "id": "c10",
+      "works_on": [
+        "c1",
+        "c3",
+        "c5",
+        "c7",
+        "c9"
+      ],
+      "produces": "AP, AQ, AR, AS, AX, AY all equal, radii of the circle"
+    },
+    {
+      "id": "c11",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "each angle of the equilateral triangle PQR two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "b1",
+      "works_on": [
+        "c2",
+        "given:g1"
+      ],
+      "produces": "QB equal to BR",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "b2",
+      "works_on": [
+        "b1",
+        "c10",
+        "c2"
+      ],
+      "produces": "angle QAB equal to angle RAB (triangles QAB, RAB: AQ = AR, AB common, QB = BR)",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "b3",
+      "works_on": [
+        "c9",
+        "given:g2"
+      ],
+      "produces": "angle QAR double angle QPR",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "b4",
+      "works_on": [
+        "b2",
+        "b3",
+        "c11",
+        "c3"
+      ],
+      "produces": "angles QAS and SAR, each half of angle QAR, equal to angle QPR, two thirds of a right angle"
+    },
+    {
+      "id": "d1",
+      "works_on": [
+        "c4",
+        "given:g1"
+      ],
+      "produces": "PD equal to DQ",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "d2",
+      "works_on": [
+        "d1",
+        "c10",
+        "c4"
+      ],
+      "produces": "angle PAD equal to angle QAD (triangles PAD, QAD: AP = AQ, AD common, PD = DQ)",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "d3",
+      "works_on": [
+        "c9",
+        "given:g2"
+      ],
+      "produces": "angle PAQ double angle PRQ",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "d4",
+      "works_on": [
+        "d2",
+        "d3",
+        "c11",
+        "c5"
+      ],
+      "produces": "angles PAX and XAQ, each half of angle PAQ, equal to angle PRQ, two thirds of a right angle"
+    },
+    {
+      "id": "e1",
+      "works_on": [
+        "c6",
+        "given:g1"
+      ],
+      "produces": "RE equal to EP",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "e2",
+      "works_on": [
+        "e1",
+        "c10",
+        "c6"
+      ],
+      "produces": "angle RAE equal to angle PAE (triangles RAE, PAE: AR = AP, AE common, RE = EP)",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "e3",
+      "works_on": [
+        "c9",
+        "given:g2"
+      ],
+      "produces": "angle RAP double angle RQP",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "e4",
+      "works_on": [
+        "e2",
+        "e3",
+        "c11",
+        "c7"
+      ],
+      "produces": "angles RAY and YAP, each half of angle RAP, equal to angle RQP, two thirds of a right angle"
+    },
+    {
+      "id": "t1a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle AQS, AQ equal to AS, so angle AQS equal to angle ASQ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t1b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle AQS together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t1c",
+      "works_on": [
+        "b4",
+        "t1a",
+        "t1b"
+      ],
+      "produces": "angles AQS and ASQ each two thirds of a right angle, equal to angle QAS"
+    },
+    {
+      "id": "t1d",
+      "works_on": [
+        "t1c"
+      ],
+      "produces": "QS equal to AS, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "t2a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle ARS, AR equal to AS, so angle ARS equal to angle ASR",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t2b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle ARS together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t2c",
+      "works_on": [
+        "b4",
+        "t2a",
+        "t2b"
+      ],
+      "produces": "angles ARS and ASR each two thirds of a right angle, equal to angle RAS"
+    },
+    {
+      "id": "t2d",
+      "works_on": [
+        "t2c"
+      ],
+      "produces": "RS equal to AS, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "t3a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle APX, AP equal to AX, so angle APX equal to angle AXP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t3b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle APX together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t3c",
+      "works_on": [
+        "d4",
+        "t3a",
+        "t3b"
+      ],
+      "produces": "angles APX and AXP each two thirds of a right angle, equal to angle PAX"
+    },
+    {
+      "id": "t3d",
+      "works_on": [
+        "t3c"
+      ],
+      "produces": "PX equal to AX, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "t4a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle AQX, AQ equal to AX, so angle AQX equal to angle AXQ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t4b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle AQX together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t4c",
+      "works_on": [
+        "d4",
+        "t4a",
+        "t4b"
+      ],
+      "produces": "angles AQX and AXQ each two thirds of a right angle, equal to angle QAX"
+    },
+    {
+      "id": "t4d",
+      "works_on": [
+        "t4c"
+      ],
+      "produces": "QX equal to AX, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "t5a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle ARY, AR equal to AY, so angle ARY equal to angle AYR",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t5b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle ARY together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t5c",
+      "works_on": [
+        "e4",
+        "t5a",
+        "t5b"
+      ],
+      "produces": "angles ARY and AYR each two thirds of a right angle, equal to angle RAY"
+    },
+    {
+      "id": "t5d",
+      "works_on": [
+        "t5c"
+      ],
+      "produces": "RY equal to AY, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "t6a",
+      "works_on": [
+        "c10",
+        "c8"
+      ],
+      "produces": "in triangle APY, AP equal to AY, so angle APY equal to angle AYP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "t6b",
+      "works_on": [
+        "c8",
+        "c9"
+      ],
+      "produces": "angles of triangle APY together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "t6c",
+      "works_on": [
+        "e4",
+        "t6a",
+        "t6b"
+      ],
+      "produces": "angles APY and AYP each two thirds of a right angle, equal to angle PAY"
+    },
+    {
+      "id": "t6d",
+      "works_on": [
+        "t6c"
+      ],
+      "produces": "PY equal to AY, the radius",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "hS",
+      "works_on": [
+        "t1c",
+        "t2c"
+      ],
+      "produces": "angle QSR equal to angles QSA and ASR together, four thirds of a right angle"
+    },
+    {
+      "id": "hX",
+      "works_on": [
+        "t3c",
+        "t4c"
+      ],
+      "produces": "angle PXQ equal to angles PXA and AXQ together, four thirds of a right angle"
+    },
+    {
+      "id": "hY",
+      "works_on": [
+        "t5c",
+        "t6c"
+      ],
+      "produces": "angle RYP equal to angles RYA and AYP together, four thirds of a right angle"
+    },
+    {
+      "id": "hQ",
+      "works_on": [
+        "t4c",
+        "t1c"
+      ],
+      "produces": "angle XQS equal to angles XQA and AQS together, four thirds of a right angle"
+    },
+    {
+      "id": "hR",
+      "works_on": [
+        "t2c",
+        "t5c"
+      ],
+      "produces": "angle SRY equal to angles SRA and ARY together, four thirds of a right angle"
+    },
+    {
+      "id": "hP",
+      "works_on": [
+        "t6c",
+        "t3c"
+      ],
+      "produces": "angle YPX equal to angles YPA and APX together, four thirds of a right angle"
+    },
+    {
+      "id": "r1",
+      "works_on": [
+        "t1d",
+        "t2d",
+        "t3d",
+        "t4d",
+        "t5d",
+        "t6d",
+        "hS",
+        "hX",
+        "hY",
+        "hQ",
+        "hR",
+        "hP"
+      ],
+      "produces": "PXQSRY equilateral (each side equal to the radius) and equiangular (each angle four thirds of a right angle): a regular hexagon"
+    },
+    {
+      "id": "q1",
+      "works_on": [
+        "b4",
+        "hS",
+        "t1d",
+        "t2d"
+      ],
+      "produces": "triangle QAR equal to triangle QSR (QA = QS, AR = SR, angle QAR = angle QSR)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "q2",
+      "works_on": [
+        "d4",
+        "hX",
+        "t3d",
+        "t4d"
+      ],
+      "produces": "triangle PAQ equal to triangle PXQ (PA = PX, AQ = XQ, angle PAQ = angle PXQ)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "q3",
+      "works_on": [
+        "e4",
+        "hY",
+        "t5d",
+        "t6d"
+      ],
+      "produces": "triangle RAP equal to triangle RYP (RA = RY, AP = YP, angle RAP = angle RYP)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "q4",
+      "works_on": [
+        "c9",
+        "given:g2"
+      ],
+      "produces": "A within PQR: triangle PQR equal to triangles QAR, RAP, PAQ together"
+    },
+    {
+      "id": "q5",
+      "works_on": [
+        "c8",
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "produces": "hexagon PXQSRY (PQR with QSR, RYP, PXQ) equal to PQR with QAR, RAP, PAQ, that is double the triangle PQR"
+    }
+  ],
+  "answer": [
+    "r1",
+    "t1d",
+    "t2d",
+    "t3d",
+    "t4d",
+    "t5d",
+    "t6d",
+    "q5"
+  ]
+}

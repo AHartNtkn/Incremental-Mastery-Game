@@ -1,0 +1,682 @@
+{
+  "problem": "qa08dad28ea",
+  "solution": "s015ff294",
+  "steps": [
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "an equilateral and equiangular pentagon ABCDE inscribed in the circle: chords AB, BC, CD, DE, EA equal",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "tA",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "GH touching the circle at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "tB",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "HK touching the circle at B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "tC",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "KL touching the circle at C",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "tD",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "LM touching the circle at D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "tE",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "MG touching the circle at E",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "tA",
+        "tB",
+        "tC",
+        "tD",
+        "tE"
+      ],
+      "produces": "the five touching lines meeting at G, H, K, L, M: the pentagon GHKLM described about the circle"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "c2",
+        "c3"
+      ],
+      "produces": "FA, FB, FC, FD, FE and FG, FH, FK, FL, FM joined"
+    },
+    {
+      "id": "c5",
+      "works_on": [
+        "c4"
+      ],
+      "produces": "FA, FB, FC, FD, FE equal, radii"
+    },
+    {
+      "id": "rA",
+      "works_on": [
+        "tA",
+        "c4"
+      ],
+      "produces": "FA perpendicular to GH: the angles at A right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "rB",
+      "works_on": [
+        "tB",
+        "c4"
+      ],
+      "produces": "FB perpendicular to HK: the angles at B right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "rC",
+      "works_on": [
+        "tC",
+        "c4"
+      ],
+      "produces": "FC perpendicular to KL: the angles at C right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "rD",
+      "works_on": [
+        "tD",
+        "c4"
+      ],
+      "produces": "FD perpendicular to LM: the angles at D right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "rE",
+      "works_on": [
+        "tE",
+        "c4"
+      ],
+      "produces": "FE perpendicular to MG: the angles at E right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "Ga",
+      "works_on": [
+        "rE",
+        "rA",
+        "c5"
+      ],
+      "produces": "EG equal to AG (right-angled triangles FEG, FAG with FG common and FE = FA)",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "Gb",
+      "works_on": [
+        "Ga",
+        "c5",
+        "c4"
+      ],
+      "produces": "angle EFG equal to angle AFG",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "Gc",
+      "works_on": [
+        "Gb",
+        "c5"
+      ],
+      "produces": "angle EGF equal to angle AGF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "Gd",
+      "works_on": [
+        "Gb"
+      ],
+      "produces": "angle EFA double of angle EFG and of angle AFG"
+    },
+    {
+      "id": "Ge",
+      "works_on": [
+        "Gc"
+      ],
+      "produces": "angle EGA, the pentagon's angle at G, double of angle EGF and of angle AGF"
+    },
+    {
+      "id": "Ha",
+      "works_on": [
+        "rA",
+        "rB",
+        "c5"
+      ],
+      "produces": "AH equal to BH (right-angled triangles FAH, FBH with FH common and FA = FB)",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "Hb",
+      "works_on": [
+        "Ha",
+        "c5",
+        "c4"
+      ],
+      "produces": "angle AFH equal to angle BFH",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "Hc",
+      "works_on": [
+        "Hb",
+        "c5"
+      ],
+      "produces": "angle AHF equal to angle BHF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "Hd",
+      "works_on": [
+        "Hb"
+      ],
+      "produces": "angle AFB double of angle AFH and of angle BFH"
+    },
+    {
+      "id": "He",
+      "works_on": [
+        "Hc"
+      ],
+      "produces": "angle AHB, the pentagon's angle at H, double of angle AHF and of angle BHF"
+    },
+    {
+      "id": "Ka",
+      "works_on": [
+        "rB",
+        "rC",
+        "c5"
+      ],
+      "produces": "BK equal to CK (right-angled triangles FBK, FCK with FK common and FB = FC)",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "Kb",
+      "works_on": [
+        "Ka",
+        "c5",
+        "c4"
+      ],
+      "produces": "angle BFK equal to angle CFK",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "Kc",
+      "works_on": [
+        "Kb",
+        "c5"
+      ],
+      "produces": "angle BKF equal to angle CKF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "Kd",
+      "works_on": [
+        "Kb"
+      ],
+      "produces": "angle BFC double of angle BFK and of angle CFK"
+    },
+    {
+      "id": "Ke",
+      "works_on": [
+        "Kc"
+      ],
+      "produces": "angle BKC, the pentagon's angle at K, double of angle BKF and of angle CKF"
+    },
+    {
+      "id": "La",
+      "works_on": [
+        "rC",
+        "rD",
+        "c5"
+      ],
+      "produces": "CL equal to DL (right-angled triangles FCL, FDL with FL common and FC = FD)",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "Lb",
+      "works_on": [
+        "La",
+        "c5",
+        "c4"
+      ],
+      "produces": "angle CFL equal to angle DFL",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "Lc",
+      "works_on": [
+        "Lb",
+        "c5"
+      ],
+      "produces": "angle CLF equal to angle DLF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "Ld",
+      "works_on": [
+        "Lb"
+      ],
+      "produces": "angle CFD double of angle CFL and of angle DFL"
+    },
+    {
+      "id": "Le",
+      "works_on": [
+        "Lc"
+      ],
+      "produces": "angle CLD, the pentagon's angle at L, double of angle CLF and of angle DLF"
+    },
+    {
+      "id": "Ma",
+      "works_on": [
+        "rD",
+        "rE",
+        "c5"
+      ],
+      "produces": "DM equal to EM (right-angled triangles FDM, FEM with FM common and FD = FE)",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "Mb",
+      "works_on": [
+        "Ma",
+        "c5",
+        "c4"
+      ],
+      "produces": "angle DFM equal to angle EFM",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "Mc",
+      "works_on": [
+        "Mb",
+        "c5"
+      ],
+      "produces": "angle DMF equal to angle EMF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "Md",
+      "works_on": [
+        "Mb"
+      ],
+      "produces": "angle DFE double of angle DFM and of angle EFM"
+    },
+    {
+      "id": "Me",
+      "works_on": [
+        "Mc"
+      ],
+      "produces": "angle DME, the pentagon's angle at M, double of angle DMF and of angle EMF"
+    },
+    {
+      "id": "aA",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "arc EA equal to arc AB",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "gA",
+      "works_on": [
+        "aA",
+        "c2",
+        "c4"
+      ],
+      "produces": "angle EFA equal to angle AFB",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "hA",
+      "works_on": [
+        "gA",
+        "Gd",
+        "Hd"
+      ],
+      "produces": "angle AFG equal to angle AFH, their halves"
+    },
+    {
+      "id": "sA",
+      "works_on": [
+        "hA",
+        "rA"
+      ],
+      "produces": "AG equal to AH, and angle FGA equal to angle FHA (triangles FAG, FAH: two angles and the common side FA)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "dA",
+      "works_on": [
+        "sA",
+        "tA"
+      ],
+      "produces": "GH double of AH and of AG"
+    },
+    {
+      "id": "aB",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "arc AB equal to arc BC",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "gB",
+      "works_on": [
+        "aB",
+        "c2",
+        "c4"
+      ],
+      "produces": "angle AFB equal to angle BFC",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "hB",
+      "works_on": [
+        "gB",
+        "Hd",
+        "Kd"
+      ],
+      "produces": "angle BFH equal to angle BFK, their halves"
+    },
+    {
+      "id": "sB",
+      "works_on": [
+        "hB",
+        "rB"
+      ],
+      "produces": "BH equal to BK, and angle FHB equal to angle FKB (triangles FBH, FBK: two angles and the common side FB)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "dB",
+      "works_on": [
+        "sB",
+        "tB"
+      ],
+      "produces": "HK double of BK and of BH"
+    },
+    {
+      "id": "aC",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "arc BC equal to arc CD",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "gC",
+      "works_on": [
+        "aC",
+        "c2",
+        "c4"
+      ],
+      "produces": "angle BFC equal to angle CFD",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "hC",
+      "works_on": [
+        "gC",
+        "Kd",
+        "Ld"
+      ],
+      "produces": "angle CFK equal to angle CFL, their halves"
+    },
+    {
+      "id": "sC",
+      "works_on": [
+        "hC",
+        "rC"
+      ],
+      "produces": "CK equal to CL, and angle FKC equal to angle FLC (triangles FCK, FCL: two angles and the common side FC)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "dC",
+      "works_on": [
+        "sC",
+        "tC"
+      ],
+      "produces": "KL double of CL and of CK"
+    },
+    {
+      "id": "aD",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "arc CD equal to arc DE",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "gD",
+      "works_on": [
+        "aD",
+        "c2",
+        "c4"
+      ],
+      "produces": "angle CFD equal to angle DFE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "hD",
+      "works_on": [
+        "gD",
+        "Ld",
+        "Md"
+      ],
+      "produces": "angle DFL equal to angle DFM, their halves"
+    },
+    {
+      "id": "sD",
+      "works_on": [
+        "hD",
+        "rD"
+      ],
+      "produces": "DL equal to DM, and angle FLD equal to angle FMD (triangles FDL, FDM: two angles and the common side FD)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "dD",
+      "works_on": [
+        "sD",
+        "tD"
+      ],
+      "produces": "LM double of DM and of DL"
+    },
+    {
+      "id": "aE",
+      "works_on": [
+        "c1",
+        "given:g1"
+      ],
+      "produces": "arc DE equal to arc EA",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "gE",
+      "works_on": [
+        "aE",
+        "c2",
+        "c4"
+      ],
+      "produces": "angle DFE equal to angle EFA",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "hE",
+      "works_on": [
+        "gE",
+        "Md",
+        "Gd"
+      ],
+      "produces": "angle EFM equal to angle EFG, their halves"
+    },
+    {
+      "id": "sE",
+      "works_on": [
+        "hE",
+        "rE"
+      ],
+      "produces": "EM equal to EG, and angle FME equal to angle FGE (triangles FEM, FEG: two angles and the common side FE)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "dE",
+      "works_on": [
+        "sE",
+        "tE"
+      ],
+      "produces": "MG double of EG and of EM"
+    },
+    {
+      "id": "eK",
+      "works_on": [
+        "dB",
+        "dC",
+        "Ka"
+      ],
+      "produces": "HK equal to KL (each double of BK, CK, which are equal)"
+    },
+    {
+      "id": "eH",
+      "works_on": [
+        "dA",
+        "dB",
+        "Ha"
+      ],
+      "produces": "GH equal to HK (each double of AH, BH, which are equal)"
+    },
+    {
+      "id": "eG",
+      "works_on": [
+        "dE",
+        "dA",
+        "Ga"
+      ],
+      "produces": "MG equal to GH (each double of EG, AG, which are equal)"
+    },
+    {
+      "id": "eM",
+      "works_on": [
+        "dD",
+        "dE",
+        "Ma"
+      ],
+      "produces": "LM equal to MG (each double of DM, EM, which are equal)"
+    },
+    {
+      "id": "eq",
+      "works_on": [
+        "eK",
+        "eH",
+        "eG",
+        "eM"
+      ],
+      "produces": "GH, HK, KL, LM, MG all equal: GHKLM equilateral"
+    },
+    {
+      "id": "fC",
+      "works_on": [
+        "sC",
+        "Ke",
+        "Le"
+      ],
+      "produces": "the pentagon's angles at K and L equal (doubles of the equal angles FKC, FLC)"
+    },
+    {
+      "id": "fB",
+      "works_on": [
+        "sB",
+        "He",
+        "Ke"
+      ],
+      "produces": "the pentagon's angles at H and K equal (doubles of the equal angles FHB, FKB)"
+    },
+    {
+      "id": "fA",
+      "works_on": [
+        "sA",
+        "Ge",
+        "He"
+      ],
+      "produces": "the pentagon's angles at G and H equal (doubles of the equal angles FGA, FHA)"
+    },
+    {
+      "id": "fE",
+      "works_on": [
+        "sE",
+        "Me",
+        "Ge"
+      ],
+      "produces": "the pentagon's angles at M and G equal (doubles of the equal angles FME, FGE)"
+    },
+    {
+      "id": "eqa",
+      "works_on": [
+        "fC",
+        "fB",
+        "fA",
+        "fE"
+      ],
+      "produces": "the angles at G, H, K, L, M all equal: GHKLM equiangular"
+    },
+    {
+      "id": "fin",
+      "works_on": [
+        "c3",
+        "eq",
+        "eqa"
+      ],
+      "produces": "GHKLM, an equilateral and equiangular pentagon described about the circle"
+    }
+  ],
+  "answer": [
+    "fin"
+  ]
+}

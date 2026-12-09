@@ -1,0 +1,53 @@
+{
+  "problem": "qe351b24617",
+  "solution": "s2ede5466",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EA joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "a straight line from A at right angles to EA",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "that straight line produced both ways to meet the circle at D and B: the chord BD through A"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "EA, through the centre, cuts the chord BD, not through the centre, at right angles at A: BA equal to AD",
+      "answers": "qab29da0347"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

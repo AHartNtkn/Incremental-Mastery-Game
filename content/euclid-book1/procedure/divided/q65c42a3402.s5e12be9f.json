@@ -1,0 +1,48 @@
+{
+  "problem": "q65c42a3402",
+  "solution": "s5e12be9f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle described about the regular polygon of n corners; O its centre",
+      "answers": "q70c9bbb00b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "G the centre of mean position of the n corners: on any straight line the perpendiculars from the corners together equal n times the perpendicular from G",
+      "answers": "q2d70d83030"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "on any straight line the perpendiculars from the corners of the regular polygon together equal n times the perpendicular from O"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "on every straight line the perpendicular from O equals the perpendicular from G"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "O and G coincide: the centre of mean position of the corners is the centre of the circle about the polygon"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

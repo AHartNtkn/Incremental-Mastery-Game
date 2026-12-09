@@ -1,0 +1,74 @@
+{
+  "problem": "q0b5f9bc2f0",
+  "solution": "s93726ac0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "any point E in AB between A and B; DA, DE, DB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DA equal to DB, so in triangle DAB angle DAB equal to angle DBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle DAE, AE produced to B: the exterior angle DEB greater than angle DAE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle DEB greater than angle DBE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle DEB, DB greater than DE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "DE, from the centre, less than the radius DB: E within the circle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "E being any point of AB between A and B, AB falls within the circle"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

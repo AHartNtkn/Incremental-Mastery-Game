@@ -1,0 +1,19 @@
+{
+  "problem": "q6607dfd6b6",
+  "solution": "s84a25372",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "Y, the centre of the inner circle", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "Z, the centre of the outer circle", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["given:g1", "s1", "s2"], "produces": "X, the point of contact, Y and Z in one straight line", "answers": "qc9d877627a"},
+    {"id": "s4", "works_on": ["s3"], "produces": "P, where XY produced through Z cuts the inner circle again: XP a diameter of the inner circle with Z in it"},
+    {"id": "s5", "works_on": ["s4", "given:g2"], "produces": "AB, the chord of the outer circle touching the inner circle at P, perpendicular to XP, so ZP perpendicular to AB", "answers": "q61de11c396"},
+    {"id": "s6", "works_on": ["given:g2"], "produces": "DQ, any other chord of the outer circle, touching the inner circle at M"},
+    {"id": "s7", "works_on": ["s2", "s6"], "produces": "ZE drawn from Z perpendicular to DQ", "answers": "qac5d1a7d69"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "E outside the inner circle (on the touching line DQ, not at M); O, where ZE cuts the inner circle, lies between Z and E"},
+    {"id": "s9", "works_on": ["s1", "s4", "s8"], "produces": "ZO greater than ZP (ZP the least line from Z, a point in the diameter XP, to the inner circle)", "answers": "qc532075118"},
+    {"id": "s10", "works_on": ["s8"], "produces": "ZE greater than ZO (the whole greater than its part)"},
+    {"id": "s11", "works_on": ["s9", "s10"], "produces": "ZE greater than ZP"},
+    {"id": "s12", "works_on": ["s5", "s7", "s11"], "produces": "AB greater than DQ, since AB is nearer the centre Z: the greatest chord is AB, perpendicular to the line XYZ joining the centres", "answers": "qc92c6954c4"}
+  ],
+  "answer": ["s12"]
+}

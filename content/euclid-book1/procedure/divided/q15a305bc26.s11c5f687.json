@@ -1,0 +1,329 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s11c5f687",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BG drawn at B at right angles to BC, on the side of BC away from A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BG cut off equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AB produced beyond B, and GD drawn from G perpendicular to it, D its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CH drawn at C at right angles to CB, on the same side of BC as G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "CH cut off equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "AC produced beyond C, and HF drawn from H perpendicular to it, F its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "DG and FH produced meeting at E; GH joined; the figure ADEF made of triangles ABC, BDG, CFH, GEH and the figure BCHG"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "angles DBG, GBC, CBA at B on the straight line DA together equal two right angles, so with GBC right, angles DBG and ABC together equal one right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ABC, BCA, CAB together equal two right angles, so with BAC right, angles ABC and ACB together equal one right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "angle DBG equal to angle ACB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3",
+        "s10"
+      ],
+      "produces": "triangles GDB and BAC, with right angles at D and A, angle DBG equal to angle ACB and BG equal to CB: GD equal to AB, DB equal to AC, angle DGB equal to angle ABC, and the triangles equal",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s6"
+      ],
+      "produces": "angles FCH, HCB, BCA at C on the straight line AF together equal two right angles, so with HCB right, angles FCH and ACB together equal one right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s12"
+      ],
+      "produces": "angle FCH equal to angle ABC"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s6",
+        "s13"
+      ],
+      "produces": "triangles HFC and CAB, with right angles at F and A, angle FCH equal to angle ABC and CH equal to BC: HF equal to AC, FC equal to AB, angle FHC equal to angle ACB, and the triangles equal",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BG parallel to CH, both being at right angles to BC",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2",
+        "s5",
+        "s15"
+      ],
+      "produces": "GH equal and parallel to BC, joining the ends of the equal and parallel straight lines BG and CH",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s15",
+        "s16"
+      ],
+      "produces": "BCHG a parallelogram with the right angle GBC, so all its angles are right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2",
+        "s5",
+        "s16",
+        "s17"
+      ],
+      "produces": "BCHG is the square on BC: its sides BG, CH, GH all equal BC and its angles are right"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s3",
+        "s7",
+        "s17"
+      ],
+      "produces": "angles DGB, BGH, HGE at G on the straight line DE together equal two right angles, so with BGH right, angles HGE and DGB together equal one right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s9",
+        "s11",
+        "s19"
+      ],
+      "produces": "angle EGH equal to angle ACB, since angle DGB equals angle ABC"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s6",
+        "s7",
+        "s17"
+      ],
+      "produces": "angles FHC, CHG, GHE at H on the straight line FE together equal two right angles, so with CHG right, angles GHE and FHC together equal one right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s9",
+        "s14",
+        "s21"
+      ],
+      "produces": "angle GHE equal to angle ABC, since angle FHC equals angle ACB"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s16",
+        "s20",
+        "s22"
+      ],
+      "produces": "triangles GEH and CAB, with GH equal to CB, angle EGH equal to angle ACB and angle GHE equal to angle CBA: the triangles equal",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s7"
+      ],
+      "produces": "DE parallel to AF, both being at right angles to AD",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "given:g1",
+        "s6",
+        "s7"
+      ],
+      "produces": "FE parallel to AD, both being at right angles to AF",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s24",
+        "s25"
+      ],
+      "produces": "CK drawn through C parallel to AD, meeting DE at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "produces": "BL drawn through B parallel to AF, meeting EF at L and CK at I; ADEF divided into the parallelograms ABIC, BDKI, IKEL, CILF"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s27"
+      ],
+      "produces": "in the parallelogram ABIC: BI equal to AC and CI equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s3",
+        "s11",
+        "s27",
+        "s28"
+      ],
+      "produces": "BDKI is the square on AC: a parallelogram with a right angle at D and its sides BD and BI each equal to AC"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s6",
+        "s14",
+        "s27",
+        "s28"
+      ],
+      "produces": "CILF is the square on AB: a parallelogram with a right angle at F and its sides CF and CI each equal to AB"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s27",
+        "s28"
+      ],
+      "produces": "the parallelogram ABIC, on the base AB of triangle ABC and between the parallels AB and CI, double of triangle ABC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s27",
+        "s29",
+        "s30"
+      ],
+      "produces": "the parallelogram IKEL, with base IK equal to BD, that is AC, and altitude IL equal to CF, that is AB, the base and altitude of triangle ABC about its right angle, double of triangle ABC"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s11",
+        "s14",
+        "s23",
+        "s31",
+        "s32"
+      ],
+      "produces": "ABIC and IKEL together equal four times triangle ABC, that is the triangles ABC, CFH, HEG, GDB together"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s7",
+        "s18",
+        "s27",
+        "s29",
+        "s30",
+        "s33"
+      ],
+      "produces": "taking ABIC and IKEL from ADEF leaves the squares BDKI and CILF; taking the four triangles from it leaves the square BCHG; so the square BCHG on BC equals the squares BDKI and CILF on AC and AB"
+    }
+  ],
+  "answer": [
+    "s34"
+  ]
+}

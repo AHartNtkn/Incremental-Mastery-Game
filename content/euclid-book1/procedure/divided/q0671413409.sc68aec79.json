@@ -1,0 +1,155 @@
+{
+  "problem": "q0671413409",
+  "solution": "sc68aec79",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "KC produced through C to N; EN the perpendicular from E to KN, N its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ACN a right angle, angle ACK being right and KCN a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle ACN equal to angle BCE, both right; taking away the common angle BCN, angle ACB equal to angle ECN"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles ABC and NEC: angle BAC equal to angle ENC (both right), angle ACB equal to angle ECN, BC equal to CE; so EN equal to AB and CN equal to AC",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "triangle ENC equal to triangle ABC (EN equal to AB, NC equal to AC, the right angles ENC and BAC between them)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "CN equal to CK, each being equal to AC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "triangle ENC equal to triangle ECK, on equal bases NC and CK in the straight line KN with the common vertex E",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "triangle ECK equal to triangle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "FB produced through B to M; DM the perpendicular from D to FM, M its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s9"
+      ],
+      "produces": "angle ABM a right angle, angle ABF being right and FBM a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "angle ABM equal to angle CBD, both right; taking away the common angle CBM, angle ABC equal to angle DBM"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s9",
+        "s11"
+      ],
+      "produces": "triangles ABC and MDB: angle BAC equal to angle DMB (both right), angle ABC equal to angle DBM, BC equal to BD; so DM equal to AC and BM equal to AB",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s12"
+      ],
+      "produces": "triangle DMB equal to triangle ABC (DM equal to AC, MB equal to AB, the right angles DMB and CAB between them)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s12"
+      ],
+      "produces": "BM equal to BF, each being equal to AB"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s9",
+        "s14"
+      ],
+      "produces": "triangle DMB equal to triangle DBF, on equal bases MB and BF in the straight line FM with the common vertex D",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s15"
+      ],
+      "produces": "triangle DBF equal to triangle ABC"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s8",
+        "s16"
+      ],
+      "produces": "triangle KCE equal to triangle DBF"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

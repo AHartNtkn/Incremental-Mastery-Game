@@ -1,0 +1,154 @@
+{
+  "problem": "q6e680ca3f0",
+  "solution": "s8365d803",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC and DEF with AB equal to DE, AC equal to DF, angle B equal to angle E: angles C and F either equal or supplementary",
+      "answers": "q5a874db733"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of the given conditions holds: (a) C and F of the same species, (b) B and E right, (c) AC not less than AB",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "case (a): C and F both right, both acute or both obtuse; two such angles together equal two right angles only if both are right, so C and F are not unequal and supplementary: angle C equal to angle F"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "case (b): in triangle ABC angles B and C together less than two right angles; B right, so C acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "case (b): in triangle DEF angles E and F together less than two right angles; E right, so F acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "C and F both acute, so not supplementary: angle C equal to angle F"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "case (c): AC equal to AB, or AC greater than AB (and so DF equal to or greater than DE)",
+      "decides": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "AC equal to AB: angle B equal to angle C in triangle ABC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DF equal to DE: angle E equal to angle F in triangle DEF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "AC greater than AB: angle B greater than angle C in triangle ABC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DF greater than DE: angle E greater than angle F in triangle DEF",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "in triangle ABC angles B and C together less than two right angles and C not greater than B: C acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "in triangle DEF angles E and F together less than two right angles and F not greater than E: F acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s12",
+        "s13"
+      ],
+      "produces": "C and F both acute, so not supplementary: angle C equal to angle F"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s6",
+        "s14"
+      ],
+      "produces": "triangles ABC and DEF with angle B equal to angle E, angle C equal to angle F and AB equal to DE, the side opposite C and F: the triangles identically equal",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

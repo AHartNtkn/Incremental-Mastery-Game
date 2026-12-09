@@ -1,0 +1,35 @@
+{
+  "problem": "q7375f51204",
+  "solution": "sda804b8c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangles ABD, ACD: AB = AC, BD = CD, AD common, so angle BAD = angle CAD (AD bisects angle BAC)",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangles ABD, ACD: AB = AC, BD = CD, AD common, so angle ADB = angle ADC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles ADB, ADC are adjacent angles on BC and equal, so each is a right angle: AD perpendicular to BC"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

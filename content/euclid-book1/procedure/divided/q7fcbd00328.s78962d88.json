@@ -1,0 +1,59 @@
+{
+  "problem": "q7fcbd00328",
+  "solution": "s78962d88",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC the given line A, taken as the base"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "BD from B equal to the given line C",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the circle with centre B and radius BD, equal to the given line C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "CE from C equal to the given line B",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the circle with centre C and radius CE, equal to the given line B"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "V a point common to the two circles, VB and VC joined: VB equal to the given line C and VC equal to the given line B, radii of the two circles; BC equal to the given line A: VBC the triangle asked"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

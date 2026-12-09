@@ -1,0 +1,78 @@
+{
+  "problem": "q6c8eec08ab",
+  "solution": "s77996f28",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangles ABC and AED: AB equal to AE, AC equal to AD, angle BAC common, so BC equal to DE and angle ABC equal to angle AED",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BD equal to CE, the differences of AB and AD and of AE and AC, which are equal each to each"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "BC and DE cutting at F: angle DFB equal to angle CFE",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles BDF and ECF: angle DBF equal to angle CEF, angle DFB equal to angle CFE, BD equal to CE, so DF equal to CF and BF equal to EF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "since DF equals CF and BF equals EF, F bisects DE exactly when it bisects BC; so if either is bisected in F, DE and BC bisect each other in F"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "supposing DE and BC bisect each other in F: BE and CD joined, quadrilateral DBEC with diagonals DE and BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "DBEC a parallelogram, its diagonals bisecting each other",
+      "answers": "qcc320fcffe"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "DB parallel to CE; but DB lies in AB and CE in AC, which meet at A: absurd, so neither DE nor BC can be bisected in F"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "q3c11c95768",
+  "solution": "s7919f089",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ADEB described on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CF drawn through C parallel to AD or BE, meeting DE at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the square AE equal to the rectangles AF and CE together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AF is contained by DA, AC, and DA equals BA: AF is the rectangle BA, AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CE is contained by BE, BC, and BE equals AB: CE is the rectangle AB, BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the rectangle AB, AC together with the rectangle AB, BC equal to the square on AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

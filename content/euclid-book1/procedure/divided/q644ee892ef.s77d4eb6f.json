@@ -1,0 +1,103 @@
+{
+  "problem": "q644ee892ef",
+  "solution": "s77d4eb6f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABC: AB and AC together greater than BC; AB and BC together greater than AC; AC and BC together greater than AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of AC and BC is the less",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC less than BC: AC taken from each side of AB, AC greater than BC leaves AB greater than BC less AC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BC less than AC: BC taken from each side of AB, BC greater than AC leaves AB greater than AC less BC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of AB and AC is the less",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AB less than AC: AB taken from each side of AB, BC greater than AC leaves BC greater than AC less AB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AC less than AB: AC taken from each side of AC, BC greater than AB leaves BC greater than AB less AC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of AB and BC is the less",
+      "decides": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "AB less than BC: AB taken from each side of AB, AC greater than BC leaves AC greater than BC less AB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "BC less than AB: BC taken from each side of BC, AC greater than AB leaves AC greater than AB less BC"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "s9",
+    "s10"
+  ]
+}

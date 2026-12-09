@@ -1,0 +1,119 @@
+{
+  "problem": "q329663844d",
+  "solution": "sbf54b511",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on the base PQ a segment of a circle containing an angle equal to the given vertical angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the vertex of every triangle on PQ with the given vertical angle, on that side, lies on the arc of the segment",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "of triangles on the base PQ, the one with the greater altitude is the greater"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B the middle point of PQ",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "BA drawn from B at right angles to PQ, meeting the arc at A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "BA bisects the chord PQ at right angles, so the centre is in AB",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "X any other point on the arc; BX joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "XO drawn from X perpendicular to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "from B, a point in the diameter through A, AB, passing through the centre, greater than BX",
+      "answers": "qc532075118"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s7"
+      ],
+      "produces": "triangle XOB: angles XOB and XBO together less than two right angles, XOB right, so angle XBO less than angle XOB",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "BX, opposite the greater angle XOB, greater than XO",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "AB greater than XO"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s3",
+        "s5"
+      ],
+      "produces": "AB the greatest altitude: triangle APQ, with A joined to P and Q, is the triangle of greatest area"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

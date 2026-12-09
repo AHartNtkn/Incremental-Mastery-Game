@@ -1,0 +1,80 @@
+{
+  "problem": "q940088e223",
+  "solution": "sb4e007f4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given line, C the given angle: at A, with AB, angle BAD equal to angle C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE from A at right angles to AD",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BE from B at right angles to AB, meeting AE at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "F the middle point of AE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the circle with centre F and radius FA, described on AE as diameter"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle ABE right-angled at B: F, the middle point of its hypotenuse AE, is equally distant from A, B, E, so B is on the circle",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "AD at right angles to the diameter AE at its end A: AD touches the circle at A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "AB a chord from the point of contact of the touching line AD: angle BAD equals the angle in the segment on AB on the other side of AB from D, so that segment contains an angle equal to angle C",
+      "answers": "q60f58d30f9"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

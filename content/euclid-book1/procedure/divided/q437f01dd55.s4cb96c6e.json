@@ -1,0 +1,65 @@
+{
+  "problem": "q437f01dd55",
+  "solution": "s4cb96c6e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XYZP inscribed in the circle: angles X and Z together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XYZP a parallelogram: angle X = angle Z, opposite angles",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles X and Z each a right angle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles Y and P together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle Y = angle P, opposite angles",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angles Y and P each a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "all four angles of XYZP right angles: XYZP a rectangle"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

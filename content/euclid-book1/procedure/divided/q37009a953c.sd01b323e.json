@@ -1,0 +1,58 @@
+{
+  "problem": "q37009a953c",
+  "solution": "sd01b323e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle; its inscribed circle with centre O and radius r, the perpendiculars from O to BC, CA, AB each equal to r",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BOC with perpendicular r on BC: the rectangle BC, r equals twice the triangle BOC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle COA with perpendicular r on CA: the rectangle CA, r equals twice the triangle COA",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AOB with perpendicular r on AB: the rectangle AB, r equals twice the triangle AOB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s1"
+      ],
+      "produces": "adding, O being within ABC: the rectangle contained by BC, CA, AB together and r equals twice the triangle ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BC, CA, AB together being twice the semi-perimeter s: the rectangle s, r equals the triangle ABC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

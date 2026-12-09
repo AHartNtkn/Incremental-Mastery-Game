@@ -1,0 +1,89 @@
+{
+  "problem": "q788cf4b87d",
+  "solution": "s77d1e5cf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A a point in the circumference; GAH touching the circle at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "DEF the given triangle; at A with AH the angle HAC equal to angle DEF, AC meeting the circle again at C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "at A with AG the angle GAB equal to angle DFE, AB meeting the circle again at B",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BC joined: the triangle ABC inscribed in the circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "GAH touches the circle at A and AC cuts it: angle HAC equal to angle ABC in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "angle ABC equal to angle DEF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "GAH touches the circle at A and AB cuts it: angle GAB equal to angle ACB in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s3"
+      ],
+      "produces": "angle ACB equal to angle DFE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8",
+        "s4"
+      ],
+      "produces": "triangles ABC, DEF with two angles equal, each to each: angle BAC equal to angle EDF; ABC, inscribed in the circle, is equiangular to DEF",
+      "answers": "q5520a52b9f"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

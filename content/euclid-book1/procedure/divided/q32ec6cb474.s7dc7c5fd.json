@@ -1,0 +1,110 @@
+{
+  "problem": "q32ec6cb474",
+  "solution": "s7dc7c5fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the straight line EPF touching both circles at their point of contact P"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the tangents at A and B, meeting the tangent at P at E and F"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "EA equal to EP, the two tangents from E to the circle through A",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle EAP: angle EPA equal to angle EAP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FB equal to FP, the two tangents from F to the circle through B",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle FBP: angle FPB equal to angle FBP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circles touch externally (A and B on opposite sides of P) or internally (A and B on the same side of P)",
+      "decides": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "touching externally: angles APE and BPF are vertically opposite angles made by the straight lines AB and EF, so equal",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "produces": "touching externally: angle PAE equal to the alternate angle PBF, so AE parallel to BF",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "touching internally: A and B on the same side of P and E and F on the same side of P, so angles APE and BPF are one angle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s6",
+        "s10"
+      ],
+      "produces": "touching internally: angle PAE equal to the interior opposite angle PBF on the same side of AB, so AE parallel to BF",
+      "answers": "qafae95e0b1"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s11"
+  ]
+}

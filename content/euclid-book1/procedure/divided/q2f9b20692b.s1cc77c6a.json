@@ -1,0 +1,12 @@
+{
+  "problem": "q2f9b20692b",
+  "solution": "s1cc77c6a",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "triangle ABC with E, F the middle points of AB, AC and EF joining them; BF and CE joined"},
+    {"id": "s2", "works_on": ["s1"], "produces": "triangle FAE equal to triangle FEB (bases AE and EB equal, same vertex F)", "answers": "qc7052b119a"},
+    {"id": "s3", "works_on": ["s1"], "produces": "triangle FAE equal to triangle FEC (bases AF and FC equal, same vertex E)", "answers": "qc7052b119a"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "triangle FEB equal to triangle FEC"},
+    {"id": "s5", "works_on": ["s4", "s1"], "produces": "BC parallel to EF (equal triangles FEB and FEC on the same base EF, on the same side of it)", "answers": "q4b2497d82f"}
+  ],
+  "answer": ["s5"]
+}

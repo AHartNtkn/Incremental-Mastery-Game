@@ -1,0 +1,61 @@
+{
+  "problem": "q2164d25ce3",
+  "solution": "s11fc18d4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "PX joined, cutting the chord QR at O: angle XPN, between the radius and the tangent MPN at P, a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "MPN parallel to QR, PO falling on them: angle POR equal to the right angle at P, a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "XO, through the centre, cuts the chord QR at right angles at O: QO equal to OR",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "QP and RP joined; triangles QOP and ROP: QO equal to RO, OP common, angles QOP and ROP right: QP equal to RP",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "equal chords QP and RP in the circle cut off equal arcs: arc QP equal to arc RP, so P the middle point of the arc QPR",
+      "answers": "q18e1ad4e2a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

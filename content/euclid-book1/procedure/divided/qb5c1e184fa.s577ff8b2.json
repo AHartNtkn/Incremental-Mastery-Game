@@ -1,0 +1,121 @@
+{
+  "problem": "qb5c1e184fa",
+  "solution": "s577ff8b2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "F, the centre of the circle about the triangle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "which case holds: F within the triangle ABC, F in a side (say BC), or F outside, beyond the side nearest it (say BC)",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the segment on BC containing A contains F, so is greater than a semicircle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the segment on CA containing B contains F, so is greater than a semicircle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the segment on AB containing C contains F, so is greater than a semicircle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BAC, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle ABC, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle BCA, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "BC passes through F, so BC is a diameter and the segment on BC containing A is a semicircle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle BAC, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the segment on BC containing A does not contain F, so is less than a semicircle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "angle BAC, in a segment less than a semicircle, greater than a right angle",
+      "answers": "qd82f6e9d8a"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7",
+    "s8",
+    "s10",
+    "s12"
+  ]
+}

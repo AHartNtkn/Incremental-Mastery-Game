@@ -1,0 +1,95 @@
+{
+  "problem": "q6f63560314",
+  "solution": "s639f1da1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ZO perpendicular from Z to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QX and PY joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle PXQ in the semicircle right: angle ZXQ right",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "quadrilateral ZOQX with the opposite angles at O and X right, together two right angles: a circle passes through Z, O, Q, X",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "from P outside the circle ZOQX, PZX and POQ cutting it: the rectangle PZ, PX equals the rectangle PO, PQ",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle PYQ in the semicircle right: angle ZYP right",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "quadrilateral ZOPY with the opposite angles at O and Y right, together two right angles: a circle passes through Z, O, P, Y",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "from Q outside the circle ZOPY, QZY and QOP cutting it: the rectangle QZ, QY equals the rectangle QO, QP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "PQ divided at O: the rectangles PQ, PO and PQ, QO together equal the square on PQ",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "the rectangles PX, PZ and QY, QZ together equal the rectangles PO, PQ and QO, QP together, that is the square on PQ"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "problem": "q995f3dd6d7",
+  "solution": "s6e2535a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "in triangle DBX: angles DBX, BXD, XDB together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ECX: angles XEC, EXC, XCE together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle BXD equal to angle CXE, both being right angles",
+      "answers": "q572f9010ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle XDB equal to angle XEC, that is angle AED"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle XDB equal to angle ADE (BA and XE cutting at D)",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle AED equal to angle ADE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "AD equal to AE: triangle ADE isosceles",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

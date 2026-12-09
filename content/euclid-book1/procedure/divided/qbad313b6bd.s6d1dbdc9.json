@@ -1,0 +1,80 @@
+{
+  "problem": "qbad313b6bd",
+  "solution": "s6d1dbdc9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "straight line BC joining the two other points B and C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D the middle point of BC: BD equal to DC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "straight line AD through the first point A and D, produced as far as needed"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "BM perpendicular from B to AD, M on AD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "CN perpendicular from C to AD, N on AD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle BDM equal to angle CDN, vertical angles at D where BC and AD cut",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles BMD and CND: angle BMD equal to angle CND (both right), angle BDM equal to angle CDN, BD equal to DC; so BM equal to CN",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "B and C on opposite sides of AD, since AD cuts BC at D between B and C; so the perpendiculars BM and CN are on opposite sides of AD"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s7",
+    "s8"
+  ]
+}

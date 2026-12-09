@@ -1,0 +1,51 @@
+{
+  "problem": "q905a8a30b3",
+  "solution": "sa78e91d2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposed: the circumference ABC cuts the circumference DEF at more than two points, B, G and F"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "K the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "KB, KG, KF joined, all equal, being radii of the circle ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "from K, within the circle DEF, more than two equal straight lines KB, KG, KF fall on its circumference: K the centre of the circle DEF",
+      "answers": "qebce66f8e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "the circles ABC and DEF, which cut one another, would have the same centre K, which is impossible: the circumferences do not cut at more than two points",
+      "answers": "qdf19178af4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

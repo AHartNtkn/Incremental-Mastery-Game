@@ -1,0 +1,71 @@
+{
+  "problem": "qed56de9a8d",
+  "solution": "sf03edd12",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PC drawn from P perpendicular to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "triangle PDC: angles PCD and PDC together less than two right angles, PCD a right angle, so angle PDC less than angle PCD",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PD, opposite the greater angle PCD, greater than PC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "triangles PDC and PEC: angle CPD equal to angle CPE, angles PCD and PCE right and equal, PC common: PD equal to PE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "CD produced to F: angle PDF, exterior to triangle PDC, greater than the interior opposite right angle PCD, so PDF obtuse",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle PDF: angles PDF and PFD together less than two right angles, PDF obtuse, so angle PFD acute and less than angle PDF",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "PF, opposite the greater angle PDF, greater than PD",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4",
+    "s7"
+  ]
+}

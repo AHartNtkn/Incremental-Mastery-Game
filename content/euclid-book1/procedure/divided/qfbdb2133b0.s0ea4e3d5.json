@@ -1,0 +1,81 @@
+{
+  "problem": "qfbdb2133b0",
+  "solution": "s0ea4e3d5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BD produced to meet AC at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ABE: BA and AE together greater than BE",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "EC added to each: BA and AC together greater than BE and EC together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CED: CE and ED together greater than CD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DB added to each: CE and EB together greater than CD and DB together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "BA and AC together greater than BD and DC together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the exterior angle BDC of triangle CDE greater than the interior opposite angle CED",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the exterior angle CEB of triangle ABE greater than the interior opposite angle BAE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BDC greater than angle BAC"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s9"
+  ]
+}

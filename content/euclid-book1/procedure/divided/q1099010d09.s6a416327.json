@@ -1,0 +1,80 @@
+{
+  "problem": "q1099010d09",
+  "solution": "s6a416327",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "triangle PNQ, PN the perpendicular and PQ any oblique: angles PNQ and PQN together less than two right angles; PNQ right, so PQN acute, less than PNQ",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle PNQ, angle PNQ greater than angle PQN: PQ greater than PN; the perpendicular the shortest",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "PR another oblique on the same side, angle RPN greater than angle QPN, so R on NQ produced beyond Q: PQ standing on NR, angle PQN acute, so angle PQR obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle PQR, angles PQR and PRQ together less than two right angles; PQR obtuse, so PRQ acute, less than PQR",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle PQR, angle PQR greater than angle PRQ: PR greater than PQ",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "at P, with PN, on the side of PN remote from PQ, angle qPN equal to angle QPN; Pq meeting AB at q",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g3"
+      ],
+      "produces": "triangles PNq and PNQ: angles qPN and QPN equal, PN common, angles PNq and PNQ right and equal: Pq equal to PQ",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "any other line from P to AB makes with PN an angle other than QPN on its side, so as PR and PQ in s5 is unequal to PQ or to Pq: exactly two equal lines, PQ and Pq, one on each side of PN"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5",
+    "s8",
+    "s9"
+  ]
+}

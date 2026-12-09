@@ -1,0 +1,166 @@
+{
+  "problem": "q7e84bb8ab0",
+  "solution": "s8fe995ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "O the middle point of QB, the centre of the circle on QB; OS and BS joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle PAQ a right angle, in the semicircle on PQ",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angle BSQ a right angle, in the semicircle on QB",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AP parallel to BS, both at right angles to QA",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "RB joined; angle PRB a right angle, in the semicircle on PB",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "AS parallel to RB, both at right angles to PA: ARBS a parallelogram",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "RB equal to AS and AR equal to BS, opposite sides of the parallelogram ARBS",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "angle RBS equal to the alternate angle ASB, RB and AS being parallel",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "in triangles RBS and ASB, RB equal to AS, BS common, angle RBS equal to angle ASB: angle RSB equal to angle ABS",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle OSB equal to angle OBS, OS and OB being radii",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10",
+        "given:g3"
+      ],
+      "produces": "angle OSR, made of OSB and BSR, equal to angles OBS and ABS together, that is to angle ABQ, a right angle, AB being perpendicular to PQ"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "RS at right angles to the radius OS at its end S: RS touches the circle on QB at S",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g4",
+        "s5"
+      ],
+      "produces": "O' the middle point of PB, the centre of the circle on PB; O'R joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle RBS equal to the alternate angle BRA, BS and AR being parallel",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s7",
+        "s14"
+      ],
+      "produces": "in triangles BRS and RBA, BS equal to RA, BR common, angle RBS equal to angle BRA: angle BRS equal to angle RBA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angle O'RB equal to angle O'BR, O'R and O'B being radii",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16",
+        "given:g3"
+      ],
+      "produces": "angle O'RS, made of O'RB and BRS, equal to angles O'BR and RBA together, that is to angle PBA, a right angle"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "RS at right angles to the radius O'R at its end R: RS touches the circle on PB at R; so RS is a common tangent to the two circles",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s18"
+  ]
+}

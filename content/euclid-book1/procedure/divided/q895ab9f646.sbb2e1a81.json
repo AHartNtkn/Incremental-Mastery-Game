@@ -1,0 +1,109 @@
+{
+  "problem": "q895ab9f646",
+  "solution": "sbb2e1a81",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the greatest figure is the quadrilateral ABCD or a polygon AB...K of more sides",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "BD joined: ABCD made up of the triangles ABD and BCD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AC joined: ABCD made up of the triangles ABC and ACD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "with BCD kept fixed and AB turned about B, the sides AB, BD of ABD are fixed and ABD is greatest when angle ABD is right; ABCD being the greatest, angle ABD is right",
+      "answers": "q8a865369b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "with ABC kept fixed and DC turned about C, the sides AC, CD of ACD are fixed and ACD is greatest when angle ACD is right; ABCD being the greatest, angle ACD is right",
+      "answers": "q8a865369b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle ABD right-angled at B: the middle point of AD is equidistant from A, B and D, so B lies on the circle of which AD is the diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle ACD right-angled at C: the middle point of AD is equidistant from A, C and D, so C lies on the circle of which AD is the diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "A, B, C, D lie on the circle of which the last side AD is the diameter"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "for each corner P between A and K, AP and PK joined: the polygon made up of the part A...P, the part P...K and the triangle APK; with the two parts kept fixed, the sides AP, PK of APK are fixed and APK is greatest when angle APK is right; the polygon being the greatest, angle APK is right, for each such corner",
+      "answers": "q8a865369b2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "for each such corner P, triangle APK right-angled at P: the middle point of AK is equidistant from A, P and K, so P lies on the circle of which AK is the diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "A, B, C, ..., H, K lie on the circle of which the last side AK is the diameter"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s11"
+  ]
+}

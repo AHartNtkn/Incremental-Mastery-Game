@@ -1,0 +1,75 @@
+{
+  "problem": "qfed4fa0925",
+  "solution": "s7d4ec379",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OP perpendicular to AB, P on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OR perpendicular to BC, R on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OS perpendicular to CD, S on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OT perpendicular to DA, T on DA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "P, S, T in one straight line (O on the circle about the triangle QAD formed by AB, CD, DA)",
+      "answers": "q03ad07c894"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "P, R, S in one straight line (O on the circle about the triangle QBC formed by AB, BC, CD)",
+      "answers": "q03ad07c894"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the two lines both pass through P and S, so are one line: P, R, S, T in one straight line"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "problem": "q0e507dc5b5",
+  "solution": "scca33625",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "CL the perpendicular from C to EK, produced to meet AB at M"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AR drawn perpendicular to CM",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BN drawn perpendicular to CM",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles LCK and KCM together equal to two right angles, LM being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle ACK a right angle (angle of the square), so angles KCL and ACR together equal to one right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle ARC, angle ARC right, so angles CAR and ACR together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle KCL equal to angle CAR"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles ARC and CLK: angles at R and L right, angle CAR equal to angle KCL, AC equal to CK (sides of the square); so AR equal to CL and CR equal to LK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles LCE and ECM together equal to two right angles, LM being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle BCE a right angle (angle of the square), so angles ECL and BCN together equal to one right angle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle BNC, angle BNC right, so angles CBN and BCN together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "angle ECL equal to angle CBN"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s3",
+        "s12"
+      ],
+      "produces": "triangles BNC and CLE: angles at N and L right, angle CBN equal to angle ECL, BC equal to CE (sides of the square); so BN equal to CL and CN equal to LE",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8",
+        "s13"
+      ],
+      "produces": "AR equal to BN, each being equal to CL"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AMR equal to angle BMN, vertical angles at M",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2",
+        "s3",
+        "s14",
+        "s15"
+      ],
+      "produces": "triangles AMR and BMN: angles at R and N right, angles at M equal, AR equal to BN; so AM equal to BM and MR equal to MN",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "M the middle point of RN, so CM half the sum of CN and CR",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s8",
+        "s13"
+      ],
+      "produces": "CM half the sum of EL and LK, that is half of EK: EK double the straight line CM from C to the middle point of AB"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AL' the perpendicular from A to HG, produced to meet BC at M'"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "given:g1",
+        "s19"
+      ],
+      "produces": "CR' drawn perpendicular to AM'",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "given:g1",
+        "s19"
+      ],
+      "produces": "BN' drawn perpendicular to AM'",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19",
+        "given:g1"
+      ],
+      "produces": "angles L'AH and HAM' together equal to two right angles, L'M' being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22",
+        "given:g1",
+        "s20"
+      ],
+      "produces": "angle CAH a right angle (angle of the square), so angles HAL' and CAR' together equal to one right angle"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s20"
+      ],
+      "produces": "in triangle CR'A, angle CR'A right, so angles ACR' and CAR' together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s23",
+        "s24"
+      ],
+      "produces": "angle HAL' equal to angle ACR'"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s20",
+        "s25"
+      ],
+      "produces": "triangles CR'A and AL'H: angles at R' and L' right, angle ACR' equal to angle HAL', CA equal to AH (sides of the square); so CR' equal to AL' and AR' equal to L'H",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s19",
+        "given:g1"
+      ],
+      "produces": "angles L'AG and GAM' together equal to two right angles, L'M' being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s27",
+        "given:g1",
+        "s21"
+      ],
+      "produces": "angle BAG a right angle (angle of the square), so angles GAL' and BAN' together equal to one right angle"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "in triangle BN'A, angle BN'A right, so angles ABN' and BAN' together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s28",
+        "s29"
+      ],
+      "produces": "angle GAL' equal to angle ABN'"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s21",
+        "s30"
+      ],
+      "produces": "triangles BN'A and AL'G: angles at N' and L' right, angle ABN' equal to angle GAL', BA equal to AG (sides of the square); so BN' equal to AL' and AN' equal to L'G",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s26",
+        "s31"
+      ],
+      "produces": "CR' equal to BN', each being equal to AL'"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "produces": "angle CM'R' equal to angle BM'N', vertical angles at M'",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s20",
+        "s21",
+        "s32",
+        "s33"
+      ],
+      "produces": "triangles CM'R' and BM'N': angles at R' and N' right, angles at M' equal, CR' equal to BN'; so CM' equal to BM' and M'R' equal to M'N'",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s35",
+      "works_on": [
+        "s34"
+      ],
+      "produces": "M' the middle point of R'N', so AM' half the sum of AN' and AR'",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s36",
+      "works_on": [
+        "s35",
+        "s26",
+        "s31"
+      ],
+      "produces": "AM' half the sum of GL' and L'H, that is half of HG: HG double the straight line AM' from A to the middle point of BC"
+    },
+    {
+      "id": "s37",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BL'' the perpendicular from B to FD, produced to meet CA at M''"
+    },
+    {
+      "id": "s38",
+      "works_on": [
+        "given:g1",
+        "s37"
+      ],
+      "produces": "AR'' drawn perpendicular to BM''",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s39",
+      "works_on": [
+        "given:g1",
+        "s37"
+      ],
+      "produces": "CN'' drawn perpendicular to BM''",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s40",
+      "works_on": [
+        "s37",
+        "given:g1"
+      ],
+      "produces": "angles L''BF and FBM'' together equal to two right angles, L''M'' being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s41",
+      "works_on": [
+        "s40",
+        "given:g1",
+        "s38"
+      ],
+      "produces": "angle ABF a right angle (angle of the square), so angles FBL'' and ABR'' together equal to one right angle"
+    },
+    {
+      "id": "s42",
+      "works_on": [
+        "s38"
+      ],
+      "produces": "in triangle AR''B, angle AR''B right, so angles BAR'' and ABR'' together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s43",
+      "works_on": [
+        "s41",
+        "s42"
+      ],
+      "produces": "angle FBL'' equal to angle BAR''"
+    },
+    {
+      "id": "s44",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s38",
+        "s43"
+      ],
+      "produces": "triangles AR''B and BL''F: angles at R'' and L'' right, angle BAR'' equal to angle FBL'', AB equal to BF (sides of the square); so AR'' equal to BL'' and BR'' equal to L''F",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s45",
+      "works_on": [
+        "s37",
+        "given:g1"
+      ],
+      "produces": "angles L''BD and DBM'' together equal to two right angles, L''M'' being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s46",
+      "works_on": [
+        "s45",
+        "given:g1",
+        "s39"
+      ],
+      "produces": "angle CBD a right angle (angle of the square), so angles DBL'' and CBN'' together equal to one right angle"
+    },
+    {
+      "id": "s47",
+      "works_on": [
+        "s39"
+      ],
+      "produces": "in triangle CN''B, angle CN''B right, so angles BCN'' and CBN'' together equal to one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s48",
+      "works_on": [
+        "s46",
+        "s47"
+      ],
+      "produces": "angle DBL'' equal to angle BCN''"
+    },
+    {
+      "id": "s49",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s39",
+        "s48"
+      ],
+      "produces": "triangles CN''B and BL''D: angles at N'' and L'' right, angle BCN'' equal to angle DBL'', CB equal to BD (sides of the square); so CN'' equal to BL'' and BN'' equal to L''D",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s50",
+      "works_on": [
+        "s44",
+        "s49"
+      ],
+      "produces": "AR'' equal to CN'', each being equal to BL''"
+    },
+    {
+      "id": "s51",
+      "works_on": [
+        "s37",
+        "s38",
+        "s39"
+      ],
+      "produces": "angle AM''R'' equal to angle CM''N'', vertical angles at M''",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s52",
+      "works_on": [
+        "s38",
+        "s39",
+        "s50",
+        "s51"
+      ],
+      "produces": "triangles AM''R'' and CM''N'': angles at R'' and N'' right, angles at M'' equal, AR'' equal to CN''; so AM'' equal to CM'' and M''R'' equal to M''N''",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s53",
+      "works_on": [
+        "s52"
+      ],
+      "produces": "M'' the middle point of R''N'', so BM'' half the sum of BN'' and BR''",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s54",
+      "works_on": [
+        "s53",
+        "s44",
+        "s49"
+      ],
+      "produces": "BM'' half the sum of DL'' and L''F, that is half of FD: FD double the straight line BM'' from B to the middle point of CA"
+    },
+    {
+      "id": "s55",
+      "works_on": [
+        "s16",
+        "s34",
+        "s52"
+      ],
+      "produces": "CM, AM', BM'', the straight lines from the corners to the middle points of the opposite sides, meet in one point",
+      "answers": "qa0be985714"
+    }
+  ],
+  "answer": [
+    "s16",
+    "s18",
+    "s34",
+    "s36",
+    "s52",
+    "s54",
+    "s55"
+  ]
+}

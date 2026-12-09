@@ -1,0 +1,65 @@
+{
+  "problem": "q013ec13d5c",
+  "solution": "s4d3361be",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "quadrilateral ABCD with its diagonals AC and BD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ABC, AB and BC together greater than AC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ADC, AD and DC together greater than AC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BCD, BC and CD together greater than BD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BAD, AB and AD together greater than BD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the four added: twice AB, BC, CD, DA together greater than twice AC, BD together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "AB, BC, CD, DA together greater than AC and BD together"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

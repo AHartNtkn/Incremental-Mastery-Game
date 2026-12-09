@@ -1,0 +1,61 @@
+{
+  "problem": "q4b3ecc701f",
+  "solution": "s28e6b585",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle with angle ACB two-thirds of two right angles; AD perpendicular from A to BC produced through C, meeting it at D",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angles ACB and ACD together two right angles: ACD one-third of two right angles, that is two-thirds of a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ACD: angle ADC right and ACD two-thirds of a right angle, so CAD one-third of a right angle: ACD double CAD",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "right-angled triangle ACD with ACD double CAD: the hypotenuse AC double CD, the side opposite the least angle",
+      "answers": "qace4916d48"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "obtuse-angled triangle ABC with AD perpendicular to BC produced: the square on AB equals the squares on AC and CB with twice the rectangle BC, CD",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the rectangle BC, CD equals the rectangle BC, CA: the square on AB exceeds the squares on AC and CB by the rectangle AC, CB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

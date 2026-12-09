@@ -1,0 +1,42 @@
+{
+  "problem": "q437f01dd55",
+  "solution": "s5eb0f93b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD a parallelogram: its opposite angles at A and C equal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD inscribed in a circle: its opposite angles at A and C together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles at A and C equal and together equal to two right angles: each a right angle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "parallelogram ABCD with a right angle: all its angles right angles, a rectangle",
+      "answers": "q52e831fc0d"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

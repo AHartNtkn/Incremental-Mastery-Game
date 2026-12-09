@@ -1,0 +1,93 @@
+{
+  "problem": "q4c5bf38c8a",
+  "solution": "s292c1fd2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE the perpendicular from B on CA and CF the perpendicular from C on AB (produced where the triangle is obtuse-angled); O the point where BE and CF meet"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AO joined and produced to meet BC (or BC produced) at D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles AEO, AFO are right angles, together two right angles: a circle passes through A, E, O, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in the circle AEOF, angles FAO and FEO stand in the same segment on FO: angle FAO equal to angle FEO",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles BFC, BEC are right angles, so equal angles on the base BC on the same side of it: a circle passes through B, C, E, F",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in the circle BCEF, angles FEB and FCB stand in the same segment on FB: angle FEO (which is FEB) equal to angle FCB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "angle FAO equal to angle FCB, that is angle BAD equal to angle FCB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles BAD and BCF with angle B common and angle BAD equal to angle BCF: the third angles BDA and BFC are equal",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "angle BFC a right angle, so angle BDA a right angle: AD is perpendicular to BC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s9"
+      ],
+      "produces": "only one perpendicular can be drawn from A to BC, so the given perpendicular from A is AD, which passes through O: the three perpendiculars meet in O",
+      "answers": "q8ba15e2857"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

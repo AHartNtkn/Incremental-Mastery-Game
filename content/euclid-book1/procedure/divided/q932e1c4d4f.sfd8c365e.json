@@ -1,0 +1,50 @@
+{
+  "problem": "q932e1c4d4f",
+  "solution": "sfd8c365e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angles PCQ and XOY at the centres C and O on the equal arcs PQ and XY: angle PCQ equal to angle XOY",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "sector PCQ placed on sector XOY, C on O and CP along OX"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle PCQ equal to angle XOY: CQ along OY"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CP equal to OX and CQ equal to OY, radii of equal circles: P on X and Q on Y"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the circles having the same centre and equal radii, arc PQ on arc XY: sector PCQ coincides with sector XOY, identically equal"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

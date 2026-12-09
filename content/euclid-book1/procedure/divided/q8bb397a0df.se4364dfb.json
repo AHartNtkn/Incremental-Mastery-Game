@@ -1,0 +1,48 @@
+{
+  "problem": "q8bb397a0df",
+  "solution": "se4364dfb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ABC equal to the alternate angle BCD, BC meeting the parallels AB and CD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABC and DCB, AB equal to DC, BC common, angle ABC equal to angle BCD: AC equal to BD, and angle ACB equal to angle CBD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s3"
+      ],
+      "produces": "BC meeting AC and BD makes the alternate angles ACB and CBD equal: AC parallel to BD",
+      "answers": "q3f29d19275"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

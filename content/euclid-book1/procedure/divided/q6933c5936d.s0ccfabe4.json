@@ -1,0 +1,201 @@
+{
+  "problem": "q6933c5936d",
+  "solution": "s0ccfabe4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given base; from A a straight line equal to the given sum of the sides",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle GFH with centre A and that radius"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "BD perpendicular from B on the locus CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BD produced to E with DE equal to DB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "a circle through B and E touching the circle GFH internally at F",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g3"
+      ],
+      "produces": "AF joined, meeting CD at C"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "CB joined: triangle ACB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "given:g3"
+      ],
+      "produces": "CD bisects the chord BE of the circle BEF at right angles: the centre of BEF is in CD",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "the circles GFH and BEF touching internally at F, A the centre of GFH: the centre of BEF is in AF",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "C, the meeting of CD and AF, the centre of the circle BEF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7",
+        "s10"
+      ],
+      "produces": "CB equal to CF: AC and CB together equal to AF, the given sum"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "the circle with centre B and radius equal to AF, the given sum"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AD' perpendicular from A on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "AD' produced to E' with D'E' equal to D'A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "a circle through A and E' touching the circle about B internally at F'",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "given:g3"
+      ],
+      "produces": "BF' joined, meeting CD at C'"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "given:g1"
+      ],
+      "produces": "C'A joined: triangle BC'A"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15",
+        "given:g3"
+      ],
+      "produces": "CD bisects the chord AE' of the circle AE'F' at right angles: its centre is in CD",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s12",
+        "s15",
+        "s16"
+      ],
+      "produces": "the two circles touching internally at F', B the centre of the outer: the centre of AE'F' is in BF'",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s16",
+        "s18",
+        "s19"
+      ],
+      "produces": "C' the centre of the circle AE'F'"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s12",
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "produces": "C'A equal to C'F': BC' and C'A together equal to BF', the given sum"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s11",
+    "s17",
+    "s21"
+  ]
+}

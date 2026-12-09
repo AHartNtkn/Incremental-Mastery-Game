@@ -1,0 +1,70 @@
+{
+  "problem": "q1f4cc49acb",
+  "solution": "s60fead24",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O where the diagonals AC and BD of the parallelogram ABCD cut: O the middle point of AC and of BD",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OE the perpendicular from O to the straight line PQ, E on PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "AM, OE and CN parallel, all being at right angles to PQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AM and CN together equal to twice OE (parallels from A, C and the middle point O of AC to PQ, the line being without the figure)",
+      "answers": "q7fc622aae4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "BP, OE and DQ parallel, all being at right angles to PQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "BP and DQ together equal to twice OE (parallels from B, D and the middle point O of BD to PQ)",
+      "answers": "q7fc622aae4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AM and CN together equal to BP and DQ together"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

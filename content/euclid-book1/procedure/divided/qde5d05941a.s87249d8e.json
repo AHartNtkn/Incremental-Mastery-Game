@@ -1,0 +1,109 @@
+{
+  "problem": "qde5d05941a",
+  "solution": "s87249d8e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle; BO, CO bisecting angles ABC, ACB and meeting at O; OD, OE, OF perpendicular to BC, CA, AB: O the centre of the inscribed circle, touching BC, CA, AB at D, E, F",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO joined bisects angle BAC: the bisectors of the three internal angles meet at O, the centre of the inscribed circle",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "CO1 bisecting the external angle BCE1 (E1 on AC produced beyond C) meets AO produced at O1: BO1 bisects the external angle CBF1 (F1 on AB produced beyond B), and O1 is the centre of the circle escribed to BC, touching BC, AC produced and AB produced at D1, E1, F1",
+      "answers": "qa810dd1cd0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "O1C produced beyond C; at C, angle ACO2 (on the produced part) equal to the vertically opposite angle O1CE1",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "X a point of BC produced beyond C: angle XCO2 equal to the vertically opposite angle BCO1; as BCO1 equals O1CE1, CO2 bisects the external angle ACX",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "BO produced meets O1C produced at O2; O2 on the bisector of angle ABC and of the external angle ACX: AO2 bisects the external angle CAF2 (F2 on BA produced beyond A), and O2 is the centre of the circle escribed to CA, touching it at E2 and BC, BA produced at D2, F2",
+      "answers": "qa810dd1cd0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "O1B produced beyond B; at B, angle ABO3 (on the produced part) equal to the vertically opposite angle O1BF1",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "Y a point of CB produced beyond B: angle YBO3 equal to the vertically opposite angle CBO1; as CBO1 equals O1BF1, BO3 bisects the external angle ABY",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "CO produced meets O1B produced at O3; O3 on the bisector of angle ACB and of the external angle ABY: AO3 bisects the external angle BAE3 (E3 on CA produced beyond A), and O3 is the centre of the circle escribed to AB, touching it at F3 and CB, CA produced at D3, E3",
+      "answers": "qa810dd1cd0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "AO2 and AO3 bisect the vertically opposite angles CAF2 and BAE3: AO2 and AO3 in one straight line"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s3",
+        "s6",
+        "s9",
+        "s10"
+      ],
+      "produces": "the joins of the four centres each pass through a corner: OO1 through A (O1 on AO produced), OO2 through B (O2 on BO produced), OO3 through C (O3 on CO produced), O1O2 through C (O2 on O1C produced), O1O3 through B (O3 on O1B produced), O2O3 through A (s10)"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s6",
+    "s9",
+    "s11"
+  ]
+}

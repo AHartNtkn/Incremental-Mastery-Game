@@ -1,0 +1,67 @@
+{
+  "problem": "qcc320fcffe",
+  "solution": "s260de3ee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "quadrilateral ACDB with diagonals AD and CB cutting at E, AE = ED, CE = EB: angle AEC = angle DEB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles AEC and DEB: AE = DE, EC = EB, angle AEC = angle DEB, so angle ACE = angle DBE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CB meets AC and BD making the alternate angles ACE, DBE equal: AC parallel to BD",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle AEB = angle DEC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "triangles AEB and DEC: AE = DE, EB = EC, angle AEB = angle DEC, so angle ABE = angle DCE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "CB meets AB and CD making the alternate angles ABE, DCE equal: AB parallel to CD",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "both pairs of opposite sides of ACDB parallel: ACDB a parallelogram"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

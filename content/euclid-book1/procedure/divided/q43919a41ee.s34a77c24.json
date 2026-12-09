@@ -1,0 +1,265 @@
+{
+  "problem": "q43919a41ee",
+  "solution": "s34a77c24",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "G the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "A a point of the circumference; the radius GA joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "the chord AB from A equal to AG",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BG joined: GA equal to GB, being radii, and AB equal to AG: the triangle AGB equilateral"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "GA equal to GB: angle GAB equal to angle GBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AG equal to AB: angle AGB equal to angle ABG",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the three angles of AGB together two right angles and equal to one another: angle AGB one-third of two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "the angles about G together four right angles: angle AGB one-sixth of them",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "equal angles at the centre stand on equal arcs: the arc AB one-sixth of the circumference",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "the chord BC from B equal to AB, contiguous to it",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:g1"
+      ],
+      "produces": "the chord CD from C equal to AB",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "given:g1"
+      ],
+      "produces": "the chord DE from D equal to AB",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "given:g1"
+      ],
+      "produces": "the chord EF from E equal to AB",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s3"
+      ],
+      "produces": "BC equal to AB: the arc BC equal to the arc AB",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s3"
+      ],
+      "produces": "CD equal to AB: the arc CD equal to the arc AB",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s12",
+        "s3"
+      ],
+      "produces": "DE equal to AB: the arc DE equal to the arc AB",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s3"
+      ],
+      "produces": "EF equal to AB: the arc EF equal to the arc AB",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "the arcs AB, BC, CD, DE, EF five-sixths of the circumference: FA joined, the remaining arc FA one-sixth, equal to the arc AB"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "equal arcs: the chord FA equal to the chord AB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s3",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s19"
+      ],
+      "produces": "AB, BC, CD, DE, EF, FA all equal: the inscribed hexagon ABCDEF is equilateral"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle ABC stands on the arc CDEFA and angle FAB on the arc BCDEF, each four of the six equal arcs: angle ABC equal to angle FAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle BCD stands on the arc DEFAB, four of the six equal arcs: angle BCD equal to angle FAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle CDE stands on the arc EFABC: angle CDE equal to angle FAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle DEF stands on the arc FABCD: angle DEF equal to angle FAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s9",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle EFA stands on the arc ABCDE: angle EFA equal to angle FAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "produces": "all the angles of ABCDEF equal: the hexagon inscribed in the circle is equilateral and equiangular"
+    }
+  ],
+  "answer": [
+    "s26"
+  ]
+}

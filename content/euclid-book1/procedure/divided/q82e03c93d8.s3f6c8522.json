@@ -1,0 +1,16 @@
+{
+  "problem": "q82e03c93d8",
+  "solution": "s3f6c8522",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "triangle ABC right-angled at C; the hypotenuse AB trisected at D and E, in the order A, D, E, B with AD, DE, EB equal; CD and CE joined"},
+    {"id": "s2", "works_on": ["s1"], "produces": "in triangle CEA with D the middle point of AE, the squares on CA and CE together equal to twice the square on AD with twice the square on CD", "answers": "q1d1ffb77e9"},
+    {"id": "s3", "works_on": ["s1"], "produces": "in triangle CBD with E the middle point of DB, the squares on CD and CB together equal to twice the square on DE with twice the square on CE", "answers": "q1d1ffb77e9"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the squares on CA, CB, CD, CE together equal to twice the squares on AD and DE with twice the squares on CD and CE"},
+    {"id": "s5", "works_on": ["s1"], "produces": "the squares on CA and CB together equal to the square on AB", "answers": "q15a305bc26"},
+    {"id": "s6", "works_on": ["s1"], "produces": "twice the squares on AD and DE together equal to four times the square on DE, since AD equals DE"},
+    {"id": "s7", "works_on": ["s4", "s5", "s6"], "produces": "the square on AB equal to four times the square on DE with the squares on CD and CE (the squares on CD and CE taken once from both)"},
+    {"id": "s8", "works_on": ["s1"], "produces": "the square on AB equal to nine times the square on DE, AB being three times DE"},
+    {"id": "s9", "works_on": ["s7", "s8"], "produces": "the squares on CD and CE together equal to five times the square on DE"}
+  ],
+  "answer": ["s9"]
+}

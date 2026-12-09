@@ -1,0 +1,27 @@
+{
+  "problem": "q3ac80f6f5b",
+  "solution": "sdc10ddbd",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "square HNSG on HG, outside the rectangle AHGC", "answers": "q822986e9b0"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "produces": "square HMRA on HA, outside the rectangle AHGC", "answers": "q822986e9b0"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "the diagonals HS and HR joined"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "in triangle RAH, right-angled at A, the square on RH equal to the squares on RA and AH, that is twice the square on RA", "answers": "q15a305bc26"},
+    {"id": "s5", "works_on": ["s1", "s3", "given:g1"], "produces": "in triangle HGS, right-angled at G, the square on HS equal to twice the square on HG, that is twice the square on AC (HG equal to AC)", "answers": "q15a305bc26"},
+    {"id": "s6", "works_on": ["s2", "s3"], "produces": "angle ARH equal to angle AHR, since AR equals AH", "answers": "qe1d9187530"},
+    {"id": "s7", "works_on": ["s6", "s2"], "produces": "angles ARH and AHR each half a right angle, the angle RAH being right", "answers": "qeee1e1bdd8"},
+    {"id": "s8", "works_on": ["s1", "s3"], "produces": "angle GSH equal to angle GHS, since GS equals GH", "answers": "qe1d9187530"},
+    {"id": "s9", "works_on": ["s8", "s1"], "produces": "angles GSH and GHS each half a right angle, the angle HGS being right", "answers": "qeee1e1bdd8"},
+    {"id": "s10", "works_on": ["s7", "s9", "given:g1"], "produces": "RH and HS in one straight line: angles RHA and AHS (the right angle AHG with GHS) together two right angles", "answers": "qc24d8b26f6"},
+    {"id": "s11", "works_on": ["s2", "given:g1"], "produces": "R, A, C in one straight line: RA and AC both at right angles to AH at A", "answers": "qc24d8b26f6"},
+    {"id": "s12", "works_on": ["s1", "given:g1"], "produces": "S, G, C in one straight line: SG and GC both at right angles to HG at G", "answers": "qc24d8b26f6"},
+    {"id": "s13", "works_on": ["s7", "s9", "s10", "s11", "s12"], "produces": "in triangle RCS, angles CRS and CSR equal (each half a right angle), so CR equal to CS", "answers": "q2077d69be2"},
+    {"id": "s14", "works_on": ["s13", "s11", "s12", "given:g1"], "produces": "in triangle RCS, right-angled at C, the square on RS equal to twice the square on CR", "answers": "q15a305bc26"},
+    {"id": "s15", "works_on": ["s10"], "produces": "RS divided at H: the square on RS equal to the squares on RH and HS with twice the rectangle RH, HS", "answers": "qd12b91782c"},
+    {"id": "s16", "works_on": ["s11"], "produces": "RC divided at A: the square on RC equal to the squares on RA and AC with twice the rectangle RA, AC", "answers": "qd12b91782c"},
+    {"id": "s17", "works_on": ["s14", "s16"], "produces": "the square on RS equal to twice the square on RA, twice the square on AC and four times the rectangle RA, AC"},
+    {"id": "s18", "works_on": ["s4", "s5"], "produces": "the squares on RH and HS together equal to twice the square on RA with twice the square on AC"},
+    {"id": "s19", "works_on": ["s15", "s17", "s18"], "produces": "twice the rectangle RH, HS equal to four times the rectangle RA, AC (equals taken from s15 and s17)"},
+    {"id": "s20", "works_on": ["s19", "s2"], "produces": "the rectangle RH, HS equal to twice the rectangle HA, AC (RA equal to HA), that is twice the rectangle AHGC: the rectangle AHGC is half the rectangle contained by the diagonals RH and HS"}
+  ],
+  "answer": ["s20"]
+}

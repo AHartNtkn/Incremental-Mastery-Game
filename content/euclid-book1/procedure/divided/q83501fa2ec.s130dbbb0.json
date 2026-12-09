@@ -1,0 +1,78 @@
+{
+  "problem": "q83501fa2ec",
+  "solution": "s130dbbb0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "DE produced to F, EF made equal to DE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle AED equal to angle CEF, vertical angles at E",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AED and CEF: AE equal to CE, DE equal to FE, angle AED equal to angle CEF; so FC equal to AD and angle ADE equal to angle CFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "FC equal to BD, since AD is equal to BD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle ADF equal to the alternate angle CFD: FC parallel to AB, that is to BD",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "FC and BD equal and parallel, so DF and BC, joining their ends, equal and parallel",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "DE half of DF, so DE half of BC and parallel to BC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

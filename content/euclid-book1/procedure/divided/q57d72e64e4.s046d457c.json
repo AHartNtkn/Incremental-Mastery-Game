@@ -1,0 +1,81 @@
+{
+  "problem": "q57d72e64e4",
+  "solution": "s046d457c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE drawn from B perpendicular to CD, meeting it at E",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "P the point of CD with angle APC equal to angle BPD; BE and AP produced to meet at F"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AF and CD cutting at P: angle APC equal to the vertically opposite angle FPE",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle BPE, which is angle BPD, equal to angle APC, so equal to angle FPE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles BPE and FPE: angle BPE equal to angle FPE, right angles BEP and FEP equal, EP common, the side between them: PB equal to PF and BE equal to FE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s5"
+      ],
+      "produces": "Q any other point of CD, FQ joined; triangles BEQ and FEQ: BE equal to FE, EQ common, right angles BEQ and FEQ equal: QB equal to QF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "in triangle AQF, AQ and QF together greater than AF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "AF equal to AP + PF, PF equal to PB and QF equal to QB: AQ + QB greater than AP + PB, so the sum is least at P, where the lines make equal angles with CD"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

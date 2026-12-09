@@ -1,0 +1,51 @@
+{
+  "problem": "q181124ca1f",
+  "solution": "s07372938",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "CO joined; CE the perpendicular from C to AB, E falling on the side of O towards B",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AOC with the obtuse angle at O, CE perpendicular to AO produced: the square on AC equals the squares on AO, OC together with twice the rectangle AO, OE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BOC with the acute angle at O, CE perpendicular to OB: the square on BC equals the squares on BO, OC less twice the rectangle BO, OE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AO contains n of the parts and BO m of them, so m times AO equals n times BO, and m times twice the rectangle AO, OE equals n times twice the rectangle BO, OE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "m times the first equality added to n times the second, the rectangles cancelling: m times the square on AC with n times the square on BC equals m times the square on AO with n times the square on BO and m + n times the square on OC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "problem": "q93177d13d9",
+  "solution": "sc2e86a37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "any straight line FG"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angle GFH made at F equal to the given angle E",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "FH cut off equal to the given side AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "a straight line from H equal to the given side CD",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "circle with centre H and radius equal to CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the points P and Q where the circle meets FG, produced if need be; if it does not meet it there is no triangle; if CD is greater than AB, P lies in GF produced beyond F and only FHQ is a triangle with the given angle",
+      "decides": [
+        "s7"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "triangle FHP: FH equal to AB, HP equal to CD, angle HFP equal to E, opposite HP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "triangle FHQ: FH equal to AB, HQ equal to CD, angle HFQ equal to E, opposite HQ"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

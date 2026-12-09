@@ -1,0 +1,58 @@
+{
+  "problem": "q17565a74c1",
+  "solution": "safbb2fe3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B the given points; AB joined and bisected at C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD drawn from C at right angles to AB, unlimited",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "any point E in CD or CD produced, EA and EB joined: triangles ACE, BCE with AC equal to CB, CE common and the right angles ACE, BCE equal: AE equal to BE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circle with centre E and radius EA passes through B: every point of CD is the centre of a circle through A and B"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "any circle through A and B has AB for a chord, which CD bisects at right angles: its centre is in CD",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the locus of the centres of the circles through A and B is the unlimited straight line CD bisecting AB at right angles"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

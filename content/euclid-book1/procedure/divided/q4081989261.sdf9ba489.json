@@ -1,0 +1,142 @@
+{
+  "problem": "q4081989261",
+  "solution": "sdf9ba489",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD falls within the triangle (D on BC), or without it (D on BC produced beyond C), or AC is itself perpendicular to BC (D at C)",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "D within: CB divided at D, so the squares on CB, BD equal twice the rectangle CB, BD together with the square on CD",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on DA added to each: the squares on CB, BD, DA equal twice the rectangle CB, BD together with the squares on CD, DA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "D within: angle BDA right, so the square on BA equals the squares on BD, DA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "D within: angle CDA right, so the square on AC equals the squares on CD, DA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the squares on CB, BA equal the square on AC with twice the rectangle CB, BD: the square on AC less than the squares on CB, BA by twice the rectangle CB, BD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "D without: angle ACB, exterior to triangle ACD, greater than the right angle ADC, so obtuse",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s7"
+      ],
+      "produces": "in the triangle ABC obtuse-angled at C: the square on AB equal to the squares on AC, CB with twice the rectangle BC, CD",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the square on BC added to each: the squares on AB, BC equal the square on AC, twice the square on BC and twice the rectangle BC, CD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "BD divided at C: the rectangle DB, BC equal to the rectangle BC, CD with the square on BC",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "twice the rectangle DB, BC equal to twice the rectangle BC, CD with twice the square on BC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "the squares on AB, BC equal the square on AC with twice the rectangle DB, BC: the square on AC less than the squares on AB, BC by twice the rectangle DB, BC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC perpendicular to BC: BD is BC, and the square on AB equals the squares on AC, BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "the square on BC added to each: the squares on AB, BC equal the square on AC with twice the square on BC, that is twice the rectangle CB, BD"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s12",
+    "s14"
+  ]
+}

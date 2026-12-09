@@ -1,0 +1,124 @@
+{
+  "problem": "q5ec1684141",
+  "solution": "s8d3280fa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC and DBC the equal triangles on BC, AD meeting BC (or BC produced) at G: AE drawn from A perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DF drawn from D perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DF produced to D' with FD' = DF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DCF and D'CF: DF = D'F, CF common, angles DFC and D'FC right, so D'C = DC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DBF and D'BF: DF = D'F, BF common, angles DFB and D'FB right, so D'B = DB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles DBC and D'BC: DB = D'B, DC = D'C, BC common, so angle DBC = angle D'BC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles DBC and D'BC: DB = D'B, BC common, angle DBC = angle D'BC, so triangle D'BC = triangle DBC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "triangle D'BC = triangle DBC = triangle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "ABC and D'BC equal triangles on the same base BC on the same side of it: AD' parallel to BC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AE and FD' both perpendicular to BC: AE parallel to FD'",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10",
+        "s3"
+      ],
+      "produces": "AEFD' a parallelogram, so AE = D'F = FD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AGE = angle DGF, AD and BC cutting at G",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s2",
+        "s11",
+        "s12"
+      ],
+      "produces": "triangles AGE and DGF: angle AGE = angle DGF, right angle AEG = right angle DFG, AE = FD, so AG = GD",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

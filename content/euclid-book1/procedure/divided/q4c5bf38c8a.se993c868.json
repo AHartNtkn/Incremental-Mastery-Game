@@ -1,0 +1,154 @@
+{
+  "problem": "q4c5bf38c8a",
+  "solution": "se993c868",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through A a straight line parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through B a straight line parallel to CA",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through C a straight line parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the three lines meeting in P (those through B and C), Q (those through C and A) and R (those through A and B): ABPC, ABCQ and ARBC parallelograms"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ABPC: PC equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ABCQ: CQ equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "PC equal to CQ: C the middle point of PQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ABCQ: QA equal to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ARBC: AR equal to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "QA equal to AR: A the middle point of QR"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ARBC: RB equal to CA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram ABPC: BP equal to CA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "RB equal to BP: B the middle point of PR"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "AD perpendicular to BC, and QR parallel to BC: AD perpendicular to QR",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "BE perpendicular to CA, and PR parallel to CA: BE perpendicular to PR",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "CF perpendicular to AB, and PQ parallel to AB: CF perpendicular to PQ",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s7",
+        "s10",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "AD, BE, CF are the perpendiculars to the sides QR, RP, PQ of triangle PQR at their middle points, so they meet in one point",
+      "answers": "q4acb0372e5"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

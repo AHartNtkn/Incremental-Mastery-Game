@@ -1,0 +1,43 @@
+{
+  "problem": "qd4a57e175e",
+  "solution": "s65a854ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle with centre A and radius AB, the less side, cutting the base BC at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE joined, equal to AB as radii: angle AEB equal to angle ABE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle AEC with CE produced to B: the exterior angle AEB greater than the interior angle ACE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ABC (ABE), equal to AEB, greater than angle ACB (ACE)"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

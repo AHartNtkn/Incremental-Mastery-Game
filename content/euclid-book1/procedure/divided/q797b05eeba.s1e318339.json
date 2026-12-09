@@ -1,0 +1,86 @@
+{
+  "problem": "q797b05eeba",
+  "solution": "s1e318339",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D the middle point of BC, the side of triangle ABC in which P lies",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE through D parallel to AP, meeting AC at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "PE joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles DPE and DAE on the same base DE between the parallels DE, AP: triangle DPE = triangle DAE",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "adding triangle DCE to each: triangle PEC = triangle DAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles ABD and ADC on the equal bases BD, DC with the same vertex A: triangle ADC = triangle ABD, so triangle DAC is half triangle ABC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "triangle PEC is half triangle ABC: PE bisects triangle ABC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

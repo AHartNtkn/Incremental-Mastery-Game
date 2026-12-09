@@ -1,0 +1,174 @@
+{
+  "problem": "q675ee43892",
+  "solution": "s31cccd25",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "EH through E parallel to AB, meeting BC at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "FK through F parallel to AD, meeting DC at K and EH at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "AFGE a parallelogram with the right angle at A: a rectangle, its angles at E and F right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AE equal to FG and AF equal to EG, opposite sides of AFGE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AD equal to AB, AE half of AD and AF half of AB: AE equal to AF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "FG equal to GE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "FBHG a parallelogram with the right angle at B: a rectangle, its angle at H right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s1",
+        "s6"
+      ],
+      "produces": "GH equal to FB, opposite sides of FBHG; FB equal to AF and AF to EG: GH equal to GE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "EGKD a parallelogram with the right angle at D: a rectangle, its angle at K right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s2",
+        "s6"
+      ],
+      "produces": "GK equal to ED, opposite sides of EGKD; ED equal to AE and AE to FG: GK equal to FG",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s10",
+        "s12"
+      ],
+      "produces": "GE, GF, GH, GK all equal: the circle with centre G and radius GE passes through E, F, H, K"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s5"
+      ],
+      "produces": "AB at right angles to the radius GF at its end F: AB touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s9"
+      ],
+      "produces": "BC at right angles to the radius GH at its end H: BC touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s11"
+      ],
+      "produces": "CD at right angles to the radius GK at its end K: CD touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s5"
+      ],
+      "produces": "DA at right angles to the radius GE at its end E: DA touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "the circle with centre G touches AB, BC, CD, DA: a circle inscribed in the square ABCD"
+    }
+  ],
+  "answer": [
+    "s18"
+  ]
+}

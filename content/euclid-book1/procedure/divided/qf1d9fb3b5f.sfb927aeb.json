@@ -1,0 +1,48 @@
+{
+  "problem": "qf1d9fb3b5f",
+  "solution": "sfb927aeb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "any point E not in AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "circle with centre E and radius EC, meeting AB again at F"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FE joined and produced to meet the circle again at G: FG a diameter"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "straight line CG"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle FCG a right angle, being in the semicircle on FG: CG at right angles to AB",
+      "answers": "qd82f6e9d8a"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "problem": "qd8f1bc452d",
+  "solution": "s44be2129",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "each of the equal chords AB, CD, ... bisected, at E, F, ...",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OE, OF, ... joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "OE perpendicular to AB, OF perpendicular to CD, and so for each chord",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "OE, OF, ... all equal: equal chords equally distant from the centre",
+      "answers": "qe6fd96036a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "every middle point E, F, ... lies on the circle with centre O and radius OE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "any point G of that circle; HK through G at right angles to OG, meeting the given circle at H and K",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "HK bisected at G",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "HK, at distance OG = OE from the centre, equal to AB",
+      "answers": "qe6fd96036a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "the locus of the middle points is the circle with centre O and radius OE"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

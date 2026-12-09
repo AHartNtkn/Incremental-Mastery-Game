@@ -1,0 +1,103 @@
+{
+  "problem": "qa1cda06573",
+  "solution": "s0de74312",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; AF any straight line from A making an angle with AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "C any point of AF; CD, DE, EF, ... cut off along AF each equal to AC, until AF holds as many equal parts as the given number (cut off once for each part)",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BF joined, F the last point of division"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "through each point of division C, D, E, ... a straight line parallel to BF, meeting AB at G, H, I, ... (one for each point)",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle ADH: C the middle point of AD, CG parallel to DH: G the middle point of AH, AG equal to GH",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "for each point of division P with two more, Q and R, after it on AF (C with D, E; then D with E, F; and so on): through P a straight line parallel to AB, meeting the parallels to BF through Q and R (or BF itself, when R is F) at K and L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "in each triangle PRL: Q the middle point of PR (PQ equal to QR), QK parallel to RL: K the middle point of PL, PK equal to KL",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "in each, PK and the part of AB between the parallels through P and Q are opposite sides of a parallelogram: equal (CK equal to GH, and so on)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "in each, KL and the next part of AB are opposite sides of a parallelogram: equal (KL equal to HI, and so on)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "each part of AB equal to the next: GH equal to HI, HI equal to IB, and so on"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "AG, GH, HI, ..., IB all equal: AB divided into the given number of equal parts"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

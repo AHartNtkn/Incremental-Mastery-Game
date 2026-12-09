@@ -1,0 +1,41 @@
+{
+  "problem": "q8a865369b2",
+  "solution": "sbf9af82e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB, AC the two given sides of triangle ABC, the angle CAB any; CN perpendicular from C to AB, or AB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the rectangle AB, CN (on base AB, between AB and the parallel to it through C) double of triangle ABC: triangle ABC half the rectangle AB, CN",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CN less than CA, CN being the perpendicular from C to the line AB, unless N falls on A",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AB being fixed, the rectangle AB, CN, and so triangle ABC, is greatest when CN coincides with CA, that is when angle CAB is right"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

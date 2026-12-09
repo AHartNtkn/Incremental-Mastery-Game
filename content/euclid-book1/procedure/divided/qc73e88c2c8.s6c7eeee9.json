@@ -1,0 +1,34 @@
+{
+  "problem": "qc73e88c2c8",
+  "solution": "s6c7eeee9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "quadrilateral ABCD with AD and BC produced meeting at E, triangle ABE; its perimeter AB + BE + EA equals (AB + BC + DA) + (CE + ED), since BE = BC + CE and EA = ED + DA"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle CDE, CE + ED greater than DC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB + BE + EA greater than AB + BC + CD + DA: the perimeter of triangle ABE, the greater triangle, exceeds the perimeter of the quadrilateral"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

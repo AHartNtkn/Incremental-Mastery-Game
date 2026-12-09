@@ -1,0 +1,123 @@
+{
+  "problem": "qb0f38d9bf9",
+  "solution": "s4d5d7dc2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "FE joined, F and E the middle points of AB and AC, FX and EY the perpendiculars to AB at F and to AC at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angles EFX and FEY each less than a right angle, being parts of the right angles AFX and AEY, so together less than two right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "FX and EY, produced, meet at a point O",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "OA, OB, OC joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AOF and BOF: AF equal to BF, FO common, angles AFO and BFO right, so AO equal to BO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AOE and COE: AE equal to CE, EO common, angles AEO and CEO right, so AO equal to CO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "BO equal to CO, each being equal to AO"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "whether O lies on BC (the triangle lettered so that a right angle, if it has one, is at A) or not",
+      "decides": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s7",
+        "given:g2"
+      ],
+      "produces": "O on BC with BO equal to CO, so O is D, the middle point of BC, and the perpendicular to BC at D passes through O"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "OD joined, D the middle point of BC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s10"
+      ],
+      "produces": "triangles BDO and CDO: BD equal to DC, DO common, BO equal to CO, so angle BDO equal to angle CDO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "angles BDO and CDO adjacent and equal, so each a right angle; OD is the perpendicular to BC at D, so the three perpendiculars meet at O"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s9",
+    "s12"
+  ]
+}

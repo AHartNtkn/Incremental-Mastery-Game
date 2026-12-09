@@ -1,0 +1,62 @@
+{
+  "problem": "q0eb27ffc1b",
+  "solution": "s36d7f1bd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle with AC not less than AB; D the point of BC, AD joined; whether AC equals AB or is greater",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC equal to AB: angle ABD (ABC) equal to angle ACD (ACB)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC greater than AB: angle ABD (ABC) greater than angle ACD (ACB)",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABD with BD produced to C: the exterior angle ADC greater than the interior opposite angle ABD",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABD not less than angle ACD and angle ADC greater than angle ABD: angle ADC greater than angle ACD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle ADC with angle ADC greater than angle ACD: AC greater than AD; AD is less than the greater side, or than either if they are equal",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

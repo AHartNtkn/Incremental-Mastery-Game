@@ -1,0 +1,20 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "sc593e4f3",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2", "given:g3", "given:g4"], "produces": "the triangle lettered ABC with the point P on the arc AB cut off from C; D, E, F the feet of the perpendiculars from P on BC, CA, AB"},
+    {"id": "s2", "works_on": ["s1"], "produces": "angles PAC and PBC together equal to two right angles, opposite angles of the quadrilateral APBC in the circle", "answers": "qef379bfeb9"},
+    {"id": "s3", "works_on": ["s2"], "produces": "either angles PAC and PBC are both right, or one is obtuse; in that case A is lettered so that PAC is obtuse, and E falls on CA produced through A", "decides": ["s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13"]},
+    {"id": "s4", "works_on": ["s3", "s1"], "produces": "both right: E falls at A and D at B, so D, E, F all lie on AB"},
+    {"id": "s5", "works_on": ["s3", "s1"], "produces": "a circle goes round PEAF, its opposite angles PEA and PFA being right angles", "answers": "q11bbb6d263"},
+    {"id": "s6", "works_on": ["s5"], "produces": "angle PFE equal to angle PAE, in the same segment", "answers": "q111a76fea5"},
+    {"id": "s7", "works_on": ["s3"], "produces": "angles PAE and PAC together equal to two right angles (E on CA produced through A)", "answers": "q94e0599ae3"},
+    {"id": "s8", "works_on": ["s2", "s7"], "produces": "angle PAE equal to angle PBC"},
+    {"id": "s9", "works_on": ["s6", "s8"], "produces": "angle PFE equal to angle PBC"},
+    {"id": "s10", "works_on": ["s3", "s1"], "produces": "a circle goes round PFDB, the right angles PFB and PDB standing on PB on the same side of it", "answers": "q37f8e21a09"},
+    {"id": "s11", "works_on": ["s10"], "produces": "angles PFD and PBD together equal to two right angles, opposite angles of the quadrilateral PFDB in that circle", "answers": "qef379bfeb9"},
+    {"id": "s12", "works_on": ["s9", "s11"], "produces": "angles PFD and PFE together equal to two right angles (angle PBD is angle PBC)"},
+    {"id": "s13", "works_on": ["s12"], "produces": "EF and FD in one straight line: D, E, F lie in one straight line", "answers": "qc24d8b26f6"}
+  ],
+  "answer": ["s4", "s13"]
+}

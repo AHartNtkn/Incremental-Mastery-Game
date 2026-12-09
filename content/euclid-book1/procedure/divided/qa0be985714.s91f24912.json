@@ -1,0 +1,84 @@
+{
+  "problem": "qa0be985714",
+  "solution": "s91f24912",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle; BE, CD drawn to the middle points E, D of AC, AB, cutting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO joined and produced"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BG through B parallel to CD, meeting AO produced at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "CG joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle ABG: DO through the middle point D of AB parallel to BG: O the middle point of AG",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle AGC: OE joins the middle points of AG and AC: OE, that is OB, parallel to GC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "OBGC has OB parallel to GC and OC parallel to BG: a parallelogram"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "its diagonals OG and BC bisect each other: AO produced cuts BC at its middle point F",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "AF, the line from A to the middle point of BC, passes through O: the three lines meet in O"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

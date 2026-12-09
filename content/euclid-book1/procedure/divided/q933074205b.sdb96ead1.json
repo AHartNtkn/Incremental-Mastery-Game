@@ -1,0 +1,43 @@
+{
+  "problem": "q933074205b",
+  "solution": "sdb96ead1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQ, the straight line bisecting AB at right angles: the locus of the points equidistant from A and B",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "RS, the straight line bisecting BC at right angles: the locus of the points equidistant from B and C",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AB and BC not in one straight line, so PQ and RS, at right angles to them, are not parallel: they meet at a point O"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "O, on both loci, is equidistant from A and B and from B and C: equidistant from A, B and C"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

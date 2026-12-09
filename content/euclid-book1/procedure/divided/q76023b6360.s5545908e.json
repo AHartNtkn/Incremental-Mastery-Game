@@ -1,0 +1,150 @@
+{
+  "problem": "q76023b6360",
+  "solution": "s5545908e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ADEB on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diameter BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "through C, CF parallel to AD or BE, cutting BD at G and DE at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "through G, HK parallel to AB or DE, cutting AD at H and BE at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the complements AG and GE about the diameter BD equal",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3",
+        "s4"
+      ],
+      "produces": "CK added to each: the whole AK equal to the whole CE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "AK and CE together double of AK"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "CK, the parallelogram about the diameter BD, a square: BK equal to BC",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "AK and CE together are the gnomon AKF with the square CK"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "AK is the rectangle AB, BC, since BK is equal to BC: twice the rectangle AB, BC double of AK"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s9",
+        "s10"
+      ],
+      "produces": "the gnomon AKF with the square CK equal to twice the rectangle AB, BC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "HF, the parallelogram about the diameter BD, a square",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in the parallelogram AG, HG equal to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "HF equal to the square on AC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "HF added to each: the gnomon AKF with the squares CK and HF equal to twice the rectangle AB, BC with the square on AC"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s8",
+        "s15"
+      ],
+      "produces": "the gnomon AKF with HF makes up the square ADEB on AB, and CK is the square on BC: the squares on AB and BC equal to twice the rectangle AB, BC with the square on AC"
+    }
+  ],
+  "answer": [
+    "s16"
+  ]
+}

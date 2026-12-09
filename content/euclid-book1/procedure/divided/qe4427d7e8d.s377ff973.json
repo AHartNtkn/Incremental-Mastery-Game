@@ -1,0 +1,42 @@
+{
+  "problem": "qe4427d7e8d",
+  "solution": "s377ff973",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD from the angle A of the triangle ABC, D in BC, with triangle ABD equal to triangle ADC, each half of ABC",
+      "answers": "q9ca8181da7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line from an angle of triangle ABD bisecting it into two triangles, each half of ABD",
+      "answers": "q9ca8181da7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line from an angle of triangle ADC bisecting it into two triangles, each half of ADC",
+      "answers": "q9ca8181da7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the four triangles equal, each the half of one of two equal halves, so ABC divided into four equal parts"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

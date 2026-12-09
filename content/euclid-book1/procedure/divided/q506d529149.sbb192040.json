@@ -1,0 +1,13 @@
+{
+  "problem": "q506d529149",
+  "solution": "sbb192040",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "for each four consecutive corners, as A, B, C, D: AC and BD joined; the equal angles ABC and BCD stand on equal arcs, so the arcs ABC and BCD that remain are equal; and so at every corner round the polygon", "answers": "qedb6b71d3f"},
+    {"id": "s2", "works_on": ["s1"], "produces": "arc AB equal to arc CD, the common arc BC taken from the equal arcs ABC and BCD; and so for each side and the next alternate side round the polygon"},
+    {"id": "s3", "works_on": ["s2"], "produces": "AB equal to CD, chords of equal arcs; each side equal to the next alternate side round the polygon: the series of alternate sides beginning with AB are all equal, and so are those beginning with BC", "answers": "q387db23692"},
+    {"id": "s4", "works_on": ["s3", "given:g1"], "produces": "whether the polygon has an odd or an even number of sides", "decides": ["s5", "s6"]},
+    {"id": "s5", "works_on": ["s4", "s3"], "produces": "odd number of sides: the series of alternate sides beginning with AB and that beginning with BC have a side in common, so all the sides are equal"},
+    {"id": "s6", "works_on": ["s4", "s3"], "produces": "even number of sides: the two series of alternate sides have no side in common, so nothing makes one series equal to the other: the sides are not necessarily all equal"}
+  ],
+  "answer": ["s3", "s5", "s6"]
+}

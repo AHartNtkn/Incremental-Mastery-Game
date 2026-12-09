@@ -1,0 +1,68 @@
+{
+  "problem": "qa39e67a095",
+  "solution": "sa4518276",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "IK joined, I the meeting point of AB and CD, K the meeting point of EF and GH"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CD parallel to GH, IK cutting them: angle CIK equal to the alternate angle IKH",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AB parallel to EF, IK cutting them: angle AIK equal to the alternate angle IKF",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle CIK taken from angle AIK and angle IKH from angle IKF: angle AIC equal to angle HKF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CI standing on AB: angles AIC and CIB together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "FK standing on GH: angles HKF and FKG together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle AIC equal to angle HKF, so their supplements equal: angle CIB equal to angle GKF"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s7"
+  ]
+}

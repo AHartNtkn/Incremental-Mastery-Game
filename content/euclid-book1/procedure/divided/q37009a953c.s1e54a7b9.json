@@ -1,0 +1,120 @@
+{
+  "problem": "q37009a953c",
+  "solution": "s1e54a7b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle inscribed in triangle ABC; the perpendiculars from O to the three sides equal, each its radius",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OL drawn from O perpendicular to BC, L on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OM drawn from O perpendicular to AC, M on AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "ON drawn from O perpendicular to AB, N on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OA, OB, OC joined: triangles OBC, OAC, OAB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangle OBC equal to half the rectangle OL, BC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the rectangle OL, BC equal to twice the rectangle contained by OL and half BC: triangle OBC equal to the rectangle contained by OL and half BC",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangle OAC equal to half the rectangle OM, AC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "triangle OAC equal to the rectangle contained by OM and half AC, that is (OM equal to OL) by OL and half AC",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle OAB equal to half the rectangle ON, AB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s1"
+      ],
+      "produces": "triangle OAB equal to the rectangle contained by ON and half AB, that is (ON equal to OL) by OL and half AB",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s7",
+        "s9",
+        "s11"
+      ],
+      "produces": "triangle ABC, made of triangles OBC, OAC, OAB (O within it), equal to the sum of the rectangles contained by OL and half BC, OL and half AC, OL and half AB"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "that sum equal to the rectangle contained by OL and half the perimeter: the area of ABC equal to the rectangle contained by the semi-perimeter and the radius of the inscribed circle",
+      "answers": "qe810ceb805"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

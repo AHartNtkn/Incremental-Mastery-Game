@@ -1,0 +1,47 @@
+{
+  "problem": "q7f39af1bb4",
+  "solution": "sa4eb5fa0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CC' and BB' joined, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles BB'Z and CC'Y, X, Y, Z being the meeting points of BC and B'C', of CA and C'A', of AB and A'B': the straight lines BC, B'C', ZY joining their corresponding corners all pass through X, X being on BC and B'C' and on the straight line through Y and Z"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B'Z is the line A'B' and C'Y the line A'C', meeting at A'; ZB is the line AB and YC the line AC, meeting at A"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the meeting points of corresponding sides of triangles BB'Z and CC'Y, namely O of BB' and CC', the meeting point of B'Z and C'Y, and that of ZB and YC, are in one straight line",
+      "answers": "q3c20d85c04"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "O, A', A in one straight line: AA' passes through O, so AA', BB', CC' meet at the point O"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

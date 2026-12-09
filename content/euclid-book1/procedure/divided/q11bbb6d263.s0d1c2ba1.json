@@ -1,0 +1,51 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "s0d1c2ba1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle through three of the corners, A, B, F",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D any point of the arc FDB on the side of FB away from A; DF and DB drawn"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABDF a quadrilateral inscribed in the circle: angles FAB and FDB together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle FCB also makes two right angles with angle FAB, so angle FDB equals angle FCB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles FDB and FCB on the same base FB, on the same side, with equal vertical angles: C lies on the segment FDB of the circle, so the circle through A, B, F passes through C and is described about the quadrilateral",
+      "answers": "q37f8e21a09"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s5"
+  ]
+}

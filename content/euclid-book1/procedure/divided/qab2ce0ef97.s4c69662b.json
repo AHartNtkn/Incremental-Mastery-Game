@@ -1,0 +1,68 @@
+{
+  "problem": "qab2ce0ef97",
+  "solution": "s4c69662b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle; D the middle point of AB; DE parallel to BC, meeting AC at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF drawn through C parallel to AB, meeting DE produced at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BCFD a parallelogram (DF parallel to BC, CF parallel to BD): CF equal to BD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BD equal to AD: CF equal to AD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CF parallel to AB, cut by AC: angle FCE equal to the alternate angle DAE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CF parallel to AD, cut by DF: angle EFC equal to the alternate angle ADE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles ADE, CFE with angle DAE equal to angle FCE, angle ADE equal to angle CFE and AD equal to CF: AE equal to EC; DE bisects AC",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

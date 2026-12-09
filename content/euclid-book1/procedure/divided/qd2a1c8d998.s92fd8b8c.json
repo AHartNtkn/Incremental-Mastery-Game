@@ -1,0 +1,156 @@
+{
+  "problem": "qd2a1c8d998",
+  "solution": "s92fd8b8c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the hypotenuse AC trisected at D and E: AD, DE, EC equal",
+      "answers": "qc1bf516bfa"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "DF at right angles to AC at D, meeting AB at F",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "EG at right angles to AC at E, meeting BC at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "FG joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle BAC equal to angle BCA (BA equal to BC)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "angles BAC and BCA each half a right angle (with the right angle at B, the three angles together two right angles)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "angle DFA half a right angle, equal to angle DAF (triangle ADF right-angled at D)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DF equal to DA",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "angle EGC half a right angle, equal to angle ECG (triangle CEG right-angled at E)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "EG equal to EC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s8",
+        "s10"
+      ],
+      "produces": "FD, DE, EG all equal"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DF parallel to EG (the angles FDE and DEG together two right angles)",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12",
+        "s4"
+      ],
+      "produces": "FG parallel to DE: DFGE a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "FG equal to DE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "DFGE equilateral"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s2",
+        "s3"
+      ],
+      "produces": "the angles of DFGE at F and G equal to the opposite right angles at E and D: DFGE rectangular",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "DFGE a square inscribed in the triangle ABC"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

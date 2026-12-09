@@ -1,0 +1,14 @@
+{
+  "problem": "qab2ce0ef97",
+  "solution": "sdb4b897d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "triangle ABC, D the middle point of AB, DE the given line through D parallel to BC, meeting AC at E"},
+    {"id": "s2", "works_on": ["s1"], "produces": "CF drawn through C parallel to BA, meeting DE produced at F", "answers": "qb54cd93a38"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "BCFD a parallelogram (DF parallel to BC, CF parallel to BD); its opposite sides CF and BD equal", "answers": "q0b302a528b"},
+    {"id": "s4", "works_on": ["s3", "s1"], "produces": "CF equal to DA, both equal to BD"},
+    {"id": "s5", "works_on": ["s2", "s1"], "produces": "angle CFE equal to the alternate angle ADE, CF and BA parallel and DF cutting them", "answers": "q0f802d47b2"},
+    {"id": "s6", "works_on": ["s1", "s2"], "produces": "angle CEF equal to angle AED, AC and DF cutting at E", "answers": "q6f8c3b3ad0"},
+    {"id": "s7", "works_on": ["s4", "s5", "s6"], "produces": "triangles CEF and AED equal in all respects: AE equal to EC, so DE bisects AC", "answers": "qf10449320c"}
+  ],
+  "answer": ["s7"]
+}

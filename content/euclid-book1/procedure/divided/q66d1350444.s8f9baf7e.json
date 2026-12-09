@@ -1,0 +1,142 @@
+{
+  "problem": "q66d1350444",
+  "solution": "s8f9baf7e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P, the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a diameter SN of the given circle through P"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "M on SN with SM equal to the given line Y",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the circle with centre S and radius SM, cutting the given circle at R"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the chord SR of the given circle; SR = SM = Y, radii of one circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "PK, the perpendicular from P on SR",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "the circle with centre P and radius PK, which SR touches at K, SR being at right angles to the radius PK at its end",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s7"
+      ],
+      "produces": "from X, the straight line XZO touching the circle PK at L and cutting the given circle at Z and O",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "PL perpendicular to ZO, so ZO is at the distance PL = PK from P, the same as SR",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "ZO = SR, chords of the given circle equally distant from its centre",
+      "answers": "qe6fd96036a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "ZO = Y: the part of XZO intercepted by the circle equals the given line"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s4"
+      ],
+      "produces": "the circle about S meets the given circle, so the chord SR = Y exists, only if Y is not greater than the diameter SN",
+      "answers": "qc92c6954c4"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8",
+        "s12"
+      ],
+      "produces": "X without the given circle is without the circle PK (PK less than the radius), so XZO can always be drawn: when X is without, the limit is Y not greater than the diameter"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8"
+      ],
+      "produces": "X within the given circle: the touching line XZO can be drawn only if X is not within the circle PK, that is PX not less than PK"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "X within: PX not less than PK means SR is not nearer the centre than the chord through X at right angles to PX, so Y is not less than that chord, and not greater than the diameter",
+      "answers": "qc92c6954c4"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s13",
+    "s15"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "problem": "q2c4866cb44",
+  "solution": "s685b0885",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle described about the regular polygon PQRSXYZ...",
+      "answers": "q70c9bbb00b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the arcs QR, RS, SX, XY, YZ, ... cut off by the equal sides all equal (applied to each pair of sides)",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the angles QPR, RPS, SPX, XPY, YPZ, ... at the circumference, standing on the equal arcs, all equal (applied to each)",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "the n - 3 lines PR, PS, ... divide angle P into n - 2 angles, one on each side not adjacent to P, all equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "problem": "q905a8a30b3",
+  "solution": "sda785e01",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing A, B, C three points on both circumferences: OA = OB = OC, radii of the first circle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "O, from which three equal straight lines OA, OB, OC fall to the circumference of the second circle, is its centre",
+      "answers": "qebce66f8e0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the two circles would cut and have the same centre O, which cannot be: the circumferences have no three points in common, so cut at no more than two",
+      "answers": "qdf19178af4"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

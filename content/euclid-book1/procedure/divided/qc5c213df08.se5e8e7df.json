@@ -1,0 +1,39 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "se5e8e7df",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the figure of n sides divided into n - 2 triangles by diagonals drawn from one of its corners"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of each of the n - 2 triangles together equal to two right angles (applied to each triangle)",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the angles of the triangles together make up the interior angles of the figure, so these equal 2(n - 2) right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the interior angles together with four right angles equal to 2n right angles, twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

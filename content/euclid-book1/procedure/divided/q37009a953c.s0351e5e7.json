@@ -1,0 +1,82 @@
+{
+  "problem": "q37009a953c",
+  "solution": "s0351e5e7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle inscribed in triangle ABC, with centre D, touching BC, CA, AB at E, F, G",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE perpendicular to BC, DE a radius r of the inscribed circle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DF perpendicular to CA, DF = r",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DG perpendicular to AB, DG = r",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle BDC is half the rectangle under BC and r, the two being on BC between BC and the parallel to it through D",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle CDA is half the rectangle under CA and r",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle ADB is half the rectangle under AB and r",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle ABC, made of triangles BDC, CDA, ADB, is half the rectangles under r and BC, CA, AB together, that is half the rectangle under r and the perimeter",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "triangle ABC equals the rectangle under r and the semi-perimeter"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

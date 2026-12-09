@@ -1,0 +1,16 @@
+{
+  "problem": "qc1f944a1d8",
+  "solution": "s59a830e0",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "F, the centre of the circle ABC (the circles ABC and ADE touching externally at A)", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "G, the centre of the circle ADE", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "supposition: FG does not pass through A, cutting the circles at C and D in the order F, C, D, G; FA and AG joined"},
+    {"id": "s4", "works_on": ["s3"], "produces": "FA equal to FC, both radii of circle ABC"},
+    {"id": "s5", "works_on": ["s3"], "produces": "GA equal to GD, both radii of circle ADE"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "FA and AG together equal to FC and DG together"},
+    {"id": "s7", "works_on": ["s6", "s3"], "produces": "FG greater than FA and AG together (FG is FC, CD and DG together)"},
+    {"id": "s8", "works_on": ["s3"], "produces": "in triangle FAG, FA and AG together greater than FG", "answers": "qdeec22d2cc"},
+    {"id": "s9", "works_on": ["s7", "s8"], "produces": "contradiction: FG passes through the point of contact A"}
+  ],
+  "answer": ["s9"]
+}

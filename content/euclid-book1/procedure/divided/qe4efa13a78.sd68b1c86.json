@@ -1,0 +1,91 @@
+{
+  "problem": "qe4efa13a78",
+  "solution": "sd68b1c86",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BO and CO, bisecting the angles ABC and BCA, meeting at O",
+      "answers": "qa0b8e21d87"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OP perpendicular from O on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OQ perpendicular from O on CA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OR perpendicular from O on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "O on the bisector of angle ABC: OP equal to OR",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "O on the bisector of angle BCA: OP equal to OQ",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "OR equal to OQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OA joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "O equidistant from AB and AC: OA bisects the angle BAC, so the bisectors of the three angles meet at O"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

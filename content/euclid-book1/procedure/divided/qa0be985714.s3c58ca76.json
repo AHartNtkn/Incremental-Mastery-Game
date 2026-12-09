@@ -1,0 +1,23 @@
+{
+  "problem": "qa0be985714",
+  "solution": "s3c58ca76",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "triangle ABC with D, E, F the middle points of BC, CA, AB; G the point where BE and CF meet"},
+    {"id": "s2", "works_on": ["s1"], "produces": "straight lines AG and GD"},
+    {"id": "s3", "works_on": ["s1"], "produces": "triangle BEA equal to triangle BEC (bases EA and EC equal, in one straight line, same vertex B)", "answers": "qc7052b119a"},
+    {"id": "s4", "works_on": ["s1"], "produces": "triangle GEA equal to triangle GEC (bases EA and EC equal, same vertex G)", "answers": "qc7052b119a"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "triangle BGA equal to triangle BGC (taking s4's triangles from s3's)"},
+    {"id": "s6", "works_on": ["s1"], "produces": "triangle CFA equal to triangle CFB (bases FA and FB equal, same vertex C)", "answers": "qc7052b119a"},
+    {"id": "s7", "works_on": ["s1"], "produces": "triangle GFA equal to triangle GFB (bases FA and FB equal, same vertex G)", "answers": "qc7052b119a"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "triangle CGA equal to triangle BGC (taking s7's triangles from s6's)"},
+    {"id": "s9", "works_on": ["s5", "s8"], "produces": "triangle BGA equal to triangle CGA"},
+    {"id": "s10", "works_on": ["s1", "s2"], "produces": "triangle BGD equal to triangle CGD (bases BD and DC equal, same vertex G)", "answers": "qc7052b119a"},
+    {"id": "s11", "works_on": ["s9", "s10"], "produces": "triangles BGA and BGD together equal to triangles CGA and CGD together"},
+    {"id": "s12", "works_on": ["s11", "s2"], "produces": "triangles BGA and BGD together equal to half of triangle ABC (the four triangles make up ABC)"},
+    {"id": "s13", "works_on": ["s1"], "produces": "triangle ABD equal to triangle ADC (bases BD and DC equal, same vertex A)", "answers": "qc7052b119a"},
+    {"id": "s14", "works_on": ["s13"], "produces": "triangle ABD equal to half of triangle ABC"},
+    {"id": "s15", "works_on": ["s12", "s14"], "produces": "triangles BGA and BGD together equal to triangle ABD"},
+    {"id": "s16", "works_on": ["s15", "s2"], "produces": "G lies on AD (otherwise the whole would equal its part): AG and GD in one straight line, so AD, BE and CF meet in G"}
+  ],
+  "answer": ["s16"]
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "qa086e8f3bd",
+  "solution": "saa821aec",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a rectangle with sides a and b, and the square of the same perimeter: its side is half the sum of a and b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the rectangle a, b together with the square on half the difference of a and b equals the square on half their sum",
+      "answers": "qf9d1d4447c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the square exceeds the rectangle by the square on half the difference of its sides, which is nothing only when the sides are equal: of the rectangles of that perimeter the square has the greatest area"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

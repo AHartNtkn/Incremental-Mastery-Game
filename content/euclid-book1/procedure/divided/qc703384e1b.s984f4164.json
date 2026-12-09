@@ -1,0 +1,101 @@
+{
+  "problem": "qc703384e1b",
+  "solution": "s984f4164",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ABC, EF parallel to AB and equal to half of AB",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ABD, GH parallel to AB and equal to half of AB",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF parallel to GH, each being parallel to AB; and EF equal to GH",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EF and GH equal and parallel, so EG and FH, joining their ends, equal and parallel: EFHG a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "EG and FH, produced if need be, meeting AB at M and N: EFNM and GHNM parallelograms with MN in AB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the parallelogram EFNM, with its side EF joining the middle points of AC, BC and its opposite side in AB, equal to half of triangle ABC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the parallelogram GHNM, with its side GH joining the middle points of AD, BD and its opposite side in AB, equal to half of triangle ABD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the triangles ABC, ABD are on opposite sides of AB or on the same side",
+      "decides": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "opposite sides: EFHG made up of EFNM and GHNM, so equal to half the sum of triangles ABC and ABD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "same side: EFHG the difference of EFNM and GHNM, so equal to half the difference of triangles ABC and ABD"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s9",
+    "s10"
+  ]
+}

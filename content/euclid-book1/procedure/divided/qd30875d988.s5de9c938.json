@@ -1,0 +1,147 @@
+{
+  "problem": "qd30875d988",
+  "solution": "s5de9c938",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the given circle that is not greater than either of the others, found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B the centre of the second given circle, found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the third given circle, found",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "from a radius of circle B a part cut off equal to the radius of circle A: the remainder, the excess of the radius of B over that of A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the circle with centre B and radius that excess"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "from a radius of circle C a part cut off equal to the radius of circle A: the remainder, the excess of the radius of C over that of A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the circle with centre C and radius that excess"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "a circle through A touching the two described circles externally; O its centre",
+      "answers": "q8dee61f561"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s8"
+      ],
+      "produces": "from a radius of the circle O a part cut off equal to the radius of circle A: the remainder, the excess of its radius over that of A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the circle with centre O and radius that excess"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the circle O and the circle about B touching externally: OB equals the radius of circle O together with the excess of the radius of B over that of A",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle O and the circle about C touching externally: OC equals the radius of circle O together with the excess of the radius of C over that of A",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s8",
+        "s10"
+      ],
+      "produces": "OA, a radius of circle O, equals the radius of the circle last described together with the radius of circle A: these two circles touch externally",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s10",
+        "s11"
+      ],
+      "produces": "OB equals the radius of the circle last described together with the radius of circle B: these two circles touch externally",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s10",
+        "s12"
+      ],
+      "produces": "OC equals the radius of the circle last described together with the radius of circle C: these two circles touch externally",
+      "answers": "q4096c37af2"
+    }
+  ],
+  "answer": [
+    "s13",
+    "s14",
+    "s15"
+  ]
+}

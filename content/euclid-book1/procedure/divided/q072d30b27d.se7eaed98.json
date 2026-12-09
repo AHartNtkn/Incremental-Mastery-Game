@@ -1,0 +1,110 @@
+{
+  "problem": "q072d30b27d",
+  "solution": "se7eaed98",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; BD from B at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE from A at right angles to AB: angle EAB a right angle",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AF bisecting angle EAB: angle FAB half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AC bisecting angle FAB: angle BAC one-fourth of a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angles BAC and ABD together less than two right angles, so AC and BD meet, at C",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "CX from C meeting AB at X, with angle ACX equal to angle BAC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle XAC with angle XCA equal to angle XAC: XA equal to XC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "exterior angle BXC of triangle XAC equal to angles BAC and ACX together: half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "triangle BXC with a right angle at B and angle BXC half a right angle: angle BCX half a right angle, so angle BXC equal to angle BCX",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "triangle BXC with angle BXC equal to angle BCX: BX equal to BC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "right-angled triangle XBC: the square on XC equal to the squares on XB and BC, so double the square on XB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "the square on AX double the square on XB: AB divided at X as required"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

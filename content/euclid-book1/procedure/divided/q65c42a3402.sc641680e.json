@@ -1,0 +1,97 @@
+{
+  "problem": "q65c42a3402",
+  "solution": "sc641680e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle described about the polygon",
+      "answers": "q70c9bbb00b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the polygon has an even or an odd number of sides",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "even number of sides: each corner P has another corner Q at the other end of the diameter POQ, so the corners pair off as ends of diameters"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "for any straight line through O, with PM, QN the perpendiculars on it from each pair P, Q: triangles OPM, OQN with OP equal to OQ, the angles at O vertically opposite and the angles at M and N right, so PM equal to QN, on opposite sides of the line; for each pair",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the perpendiculars from the corners on any straight line through O, those on one side taken against those on the other, sum to zero"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the sum of the perpendiculars from the corners on a line is the number of corners times the perpendicular from their mean centre, so the mean centre lies on every straight line through O: the mean centre is O",
+      "answers": "q2d70d83030"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "odd number of sides: for each corner P, the other corners lie in pairs Q, R on opposite sides of the diameter PO, equally distant from it: QR cut at N by PO, bisected and at right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "for each corner P, the perpendiculars from the corners on PO, one side taken against the other, sum to zero (P's own is zero, QN and RN cancel)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the sum of the perpendiculars from the corners on PO is the number of corners times the perpendicular from their mean centre, so the mean centre lies on PO; for each corner P",
+      "answers": "q2d70d83030"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "the diameters through the corners meet only at O: the mean centre is O"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

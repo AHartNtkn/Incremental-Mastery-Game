@@ -1,0 +1,123 @@
+{
+  "problem": "q76f671d2ab",
+  "solution": "sbecacc0b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA and FE produced to meet at M"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "ML through M parallel to AH and BG",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "CD produced to meet ML at L"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "LH joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "MBCL is a parallelogram, ML parallel to BC and MB to LC, so ML = BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EH = FG, opposite sides of the parallelogram EFGH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s6"
+      ],
+      "produces": "ML = EH, since BC = FG = EH"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s7"
+      ],
+      "produces": "MEHL is a parallelogram, ML and EH being equal and parallel: ME, that is MF, is parallel to LH",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "LH and HG are in one straight line, both passing through H parallel to MF",
+      "answers": "qef2d0b2278"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "MFGL is a parallelogram, MF parallel to LG and ML to FG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "s5",
+        "s10"
+      ],
+      "produces": "parallelogram MFGL = parallelogram MBCL, on the same base ML between the parallels ML, BG",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s8"
+      ],
+      "produces": "parallelogram MEHL = parallelogram MADL, on the same base ML between the parallels ML, AH",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "ABCD = EFGH, the remainders when MADL is taken from MBCL and MEHL from MFGL"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

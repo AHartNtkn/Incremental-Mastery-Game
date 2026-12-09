@@ -1,0 +1,59 @@
+{
+  "problem": "q0376b71686",
+  "solution": "s01c337b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced beyond B and BD cut off from it equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the semicircle AEF with centre B and radius BA on the line AD produced"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE at right angles to AD at D, meeting the semicircle at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BE joined, equal to BA (radii)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on DE equal to the square on BE less the square on BD (triangle BDE right-angled at D)",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4",
+        "s1"
+      ],
+      "produces": "the square on DE equal to the square on AB less the square on BC: DE the straight line sought"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

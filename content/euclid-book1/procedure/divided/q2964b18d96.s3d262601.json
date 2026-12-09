@@ -1,0 +1,166 @@
+{
+  "problem": "q2964b18d96",
+  "solution": "s3d262601",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "O the centre of the inscribed circle, AO meeting it at G; OD, OE, DE, DG, EG joined; F the point where AO cuts DE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GK drawn from G perpendicular to AD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GH drawn from G perpendicular to AE",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD and AE the two touching lines from A: AD equal to AE",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "triangles ADO, AEO with AD equal to AE, OD equal to OE (radii) and AO common: angle DAO equal to angle EAO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "triangle ADE with AD equal to AE: angle ADE equal to angle AED",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles DAF, EAF with angle DAF equal to angle EAF, angle ADF equal to angle AEF and AD equal to AE: DF equal to FE; angle AFD equal to angle AFE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the equal adjacent angles AFD, AFE are right angles: AF, and so GF, at right angles to DE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles DFG, EFG with DF equal to EF, FG common and the right angles at F equal: DG equal to EG; angle GDF equal to angle GEF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "from the equal angles ADE, AED take the equal angles GDE, GED: the remaining angle ADG, that is KDG, equal to angle AEG, that is HEG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s3",
+        "s9",
+        "s10"
+      ],
+      "produces": "triangles KDG, HEG with the right angles at K and H, angle KDG equal to angle HEG and DG equal to EG opposite the right angles: GK equal to GH",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AE touching the circle at E and EG cutting it: angle AEG, that is HEG, equal to angle GDE in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s12"
+      ],
+      "produces": "angle HEG equal to angle GDE, which is GDF, equal to angle GEF: angle HEG equal to angle GEF"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s8",
+        "s13"
+      ],
+      "produces": "triangles GHE, GFE with the right angles at H and F, angle HEG equal to angle FEG and GE common opposite the right angles: GH equal to GF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s11",
+        "s14"
+      ],
+      "produces": "the circle with centre G and radius GK, GH or GF: AD at right angles to the radius GK at its end K touches it",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s3",
+        "s11",
+        "s14"
+      ],
+      "produces": "AE at right angles to the radius GH at its end H touches the circle with centre G",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s8",
+        "s11",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "DE at right angles to the radius GF at its end F touches the circle with centre G: the circle touches the three sides of ADE, so G is the centre of the circle inscribed in ADE",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "problem": "q907d1f785a",
+  "solution": "sc8a4dd42",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangle named ABC with base BC; D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AE the perpendicular from A, its foot E on BC (first figure) or on BC produced (second figure)",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "E on BC: BC divided internally at E, so DE is half the difference of BE and EC",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "E on BC produced: BC divided externally at E, so DE is half the sum of BE and EC",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the triangle ABE right-angled at E: the square on AB equal to the squares on BE and AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the triangle ACE right-angled at E: the square on AC equal to the squares on CE and AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the difference of the squares on AB and AC equal to the difference of the squares on BE and CE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the difference of the squares on BE and CE equal to the rectangle under the sum and the difference of BE and CE",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s8"
+      ],
+      "produces": "the sum and the difference of BE and CE are BC and twice DE (the sum BC and the difference twice DE when E is on BC; the sum twice DE and the difference BC when E is on BC produced), so the difference of the squares on BE and CE equals the rectangle under BC and twice DE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the rectangle under BC and twice DE equal to twice the rectangle under BC and DE",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s10"
+      ],
+      "produces": "the difference of the squares on AB and AC equal to twice the rectangle under BC and DE"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s11"
+  ]
+}

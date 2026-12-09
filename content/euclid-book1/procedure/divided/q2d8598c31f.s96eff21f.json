@@ -1,0 +1,71 @@
+{
+  "problem": "q2d8598c31f",
+  "solution": "s96eff21f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "CD joined, C and D the points of intersection; AB joined, cutting CD at E"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AC, AD, BC, BD joined: AC equal to AD and BC equal to BD, radii"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles CAB and DAB: CA equal to DA, CB equal to DB, AB common: angle CAB equal to angle DAB",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles CAE and DAE: CA equal to DA, AE common, angle CAE equal to angle DAE: CE equal to DE, so CD bisected at E, and angle CEA equal to angle DEA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "AE standing on CD: angles CEA and DEA together equal to two right angles, and equal: each a right angle",
+      "answers": "q94e0599ae3"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

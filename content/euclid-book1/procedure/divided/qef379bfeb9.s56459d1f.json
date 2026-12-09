@@ -1,0 +1,126 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "s56459d1f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral in the circle; AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CAB: angles CAB, ACB, ABC together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle CAB equal to angle CDB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle ACB equal to angle ADB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angles CAB and ACB together equal to the whole angle ADC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle ABC added to each: angles CAB, ACB, ABC together equal to angles ABC and ADC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "angles ABC and ADC together equal to two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle ABD: angles ABD, ADB, BAD together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle ABD equal to angle ACD, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle ADB equal to angle ACB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "angles ABD and ADB together equal to the whole angle BCD"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "angle BAD added to each: angles ABD, ADB, BAD together equal to angles BAD and BCD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s13"
+      ],
+      "produces": "angles BAD and BCD together equal to two right angles"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s14"
+  ]
+}

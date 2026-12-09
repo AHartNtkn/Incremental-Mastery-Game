@@ -1,0 +1,103 @@
+{
+  "problem": "q479981b4fc",
+  "solution": "s30638e77",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced to D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AY bisecting angle CAD: angle DAY equal to angle YAC, each half of angle CAD",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "AX and AY bisecting the adjacent angles BAC and CAD: angle XAY a right angle",
+      "answers": "qf97c6e2f10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "AY and CNP both perpendicular to AX: AY parallel to CP",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "AY parallel to PC, BD falling on them: angle APC equal to angle DAY",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AY parallel to PC, AC falling on them: angle YAC equal to the alternate angle ACP",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle APC equal to angle DAY, equal to angle YAC, equal to angle ACP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ABC, BA produced to D: the exterior angle CAD equal to angles ABC and ACB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle CAD double of angle DAY: angle APC, and angle ACP, each equal to half the sum of angles ABC and ACB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "in triangle PBC, BP produced through P to A: the exterior angle APC equal to angles PBC and PCB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle PCB equal to angle APC less angle PBC, that is half the sum of angles ABC and ACB less angle ABC: half the difference of angles ACB and ABC"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s11"
+  ]
+}

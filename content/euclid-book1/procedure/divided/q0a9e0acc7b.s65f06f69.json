@@ -1,0 +1,111 @@
+{
+  "problem": "q0a9e0acc7b",
+  "solution": "s65f06f69",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "on the side of C considered, a circle through A and B touching the given line at D",
+      "answers": "q73048d268a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "E any other point of the given line on the same side of C as D; EA and EB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "E outside the circle, the given line meeting it only at D: one at least of EB, EA cuts the circumference ADB again",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "where EB cuts the circumference: at F; AF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle AFB equal to angle ADB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle AFB, exterior to triangle AFE, greater than angle AEB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ADB greater than angle AEB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "where EA cuts the circumference: at F; BF joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "angle AFB equal to angle ADB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "angle AFB, exterior to triangle BFE, greater than angle AEB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle ADB greater than angle AEB"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s7",
+    "s11"
+  ]
+}

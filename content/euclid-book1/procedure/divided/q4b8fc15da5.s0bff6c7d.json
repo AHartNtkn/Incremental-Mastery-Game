@@ -1,0 +1,128 @@
+{
+  "problem": "q4b8fc15da5",
+  "solution": "s0bff6c7d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AX equal to AY, tangents from A",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "CX and CY joined, equal radii: A and C each equidistant from X and Y, so AC is the straight line bisecting XY at right angles; it passes through Z, the middle point of XY, and angle XZC is right",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle AXC, between the tangent AX and the radius CX, right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle XZC right-angled at Z: the middle point of XC equidistant from X, Z, C; the circle about XZC has XC for a diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AX at right angles to the diameter XC at its end X: AX touches the circle about XZC",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "circle XZC, the line AZC cutting it and AX touching it from A: the rectangle AZ, AC equals the square on AX",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "the given circle, APQ cutting it and AX touching it from A: the rectangle AP, AQ equals the square on AX",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "AZC and APQ meeting at A with the rectangle AZ, AC equal to the rectangle AP, AQ: P, Z, C, Q lie on a circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "CP, CQ joined; quadrilateral PZCQ in a circle with CZ produced to A: the exterior angle PZA equals the interior opposite angle CQP",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "CP equal to CQ, radii: angle CQP equal to angle CPQ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "in the circle PZCQ, angles CPQ and CZQ in the same segment on CQ: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "angle PZA equal to angle CZQ, and XZ at right angles to AC: angle PZX, the rest of the right angle AZX after PZA, equal to angle QZX, the rest of the right angle CZX after CZQ: XY bisects angle PZQ"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

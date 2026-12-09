@@ -1,0 +1,81 @@
+{
+  "problem": "q0b5f9bc2f0",
+  "solution": "s2b5c3627",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "DA and DB joined, equal radii: in triangle ADB, angle DBA equal to angle DAB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "E any point of the straight line AB between A and B; DE joined: in triangle DEB, the exterior angle DEA greater than the interior opposite angle DBE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle DEA greater than angle DAB: in triangle DAE, DA greater than DE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "suppose E not within the circle: it is either without the circle or on the circumference",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4",
+        "s1"
+      ],
+      "produces": "E without: DE meets the circumference at F; DF equal to DA, so greater than DE, a part greater than the whole: impossible"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s4",
+        "s1"
+      ],
+      "produces": "E on the circumference: DE equal to DA, a radius; but DA is greater than DE: impossible"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "every point of AB between A and B within the circle: the straight line AB falls within it"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

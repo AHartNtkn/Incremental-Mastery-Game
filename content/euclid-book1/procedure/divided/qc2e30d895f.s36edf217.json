@@ -1,0 +1,66 @@
+{
+  "problem": "qc2e30d895f",
+  "solution": "s36edf217",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rhombus ABCD with its diagonals AC and BD drawn, cutting at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC and BD cut at right angles at E: AE and CE perpendicular to BD",
+      "answers": "qa970ede353"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle ABD, with AE the perpendicular to its base BD, equal to half the rectangle BD, AE",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle BDC, with CE the perpendicular to its base BD, equal to half the rectangle BD, CE",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ABD and BDC together equal to half the rectangles BD, AE and BD, CE together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "the rectangles BD, AE and BD, CE together equal to the rectangle BD, AC, AC being divided at E",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s1"
+      ],
+      "produces": "the rhombus ABCD, made of triangles ABD and BDC, equal to half the rectangle BD, AC"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

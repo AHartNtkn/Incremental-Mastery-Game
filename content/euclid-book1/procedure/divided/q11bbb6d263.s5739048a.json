@@ -1,0 +1,71 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "s5739048a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral, angles ABC and ADC together two right angles; a circle described about triangle ABC, through A, B, C",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "suppose the circle does not pass through D: it meets AD again at E, either between A and D or on AD produced beyond D; EC joined",
+      "decides": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABCE inscribed in the circle: angles ABC and AEC together two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angles ABC, AEC together equal to angles ABC, ADC together; ABC taken from both: angle AEC equal to angle ADC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "E between A and D: in triangle ECD, the exterior angle AEC greater than the interior opposite angle EDC, that is ADC; but they are equal: impossible",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "E on AD produced beyond D: in triangle DCE, the exterior angle ADC greater than the interior opposite angle DEC, that is AEC; but they are equal: impossible",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the circle through A, B, C passes through D: a circle is described about ABCD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

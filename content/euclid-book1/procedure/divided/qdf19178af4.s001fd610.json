@@ -1,0 +1,59 @@
+{
+  "problem": "qdf19178af4",
+  "solution": "s001fd610",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposed, if possible: E the centre of both circles ABC and CDG, which cut at B and C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EC joined, C a point where the circles cut"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a straight line EFG from E meeting the circumference ABC at F and the circumference CDG at G, EF less than EG"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "EC equal to EF, radii of the circle ABC with centre E"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "EC equal to EG, radii of the circle CDG with centre E"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "EF equal to EG, the less to the greater, which is impossible: the circles have not the same centre"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

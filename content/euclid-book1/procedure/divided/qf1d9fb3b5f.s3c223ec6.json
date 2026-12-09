@@ -1,0 +1,63 @@
+{
+  "problem": "qf1d9fb3b5f",
+  "solution": "s3c223ec6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D any point in AC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "E in CB with CE equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the equilateral triangle DFE on DE",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "CF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles DCF, ECF: DC equal to EC, CF common, base DF equal to base EF: angle DCF equal to angle ECF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "CF standing on AB makes the adjacent angles DCF, ECF equal: each a right angle, so CF is at right angles to AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

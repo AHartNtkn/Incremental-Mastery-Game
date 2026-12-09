@@ -1,0 +1,47 @@
+{
+  "problem": "qf68fc983f7",
+  "solution": "s405404fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at each corner, e.g. B with AB produced to D: interior angle ABC and exterior angle CBD together equal two right angles; applied at each corner",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all the interior angles with all the exterior angles equal twice as many right angles as the figure has sides"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "all the interior angles with four right angles equal twice as many right angles as the figure has sides",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "all the interior angles with all the exterior angles equal all the interior angles with four right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "taking away the interior angles: all the exterior angles equal four right angles"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

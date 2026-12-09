@@ -1,0 +1,157 @@
+{
+  "problem": "q42329b830c",
+  "solution": "s70316d57",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "O joined to the centre and produced to meet the circle at A: OA a diameter"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "a rectangle on OA equal to the given square; its other side",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "B on OA, produced if need be, with OB equal to that side: the rectangle OA, OB equal to the given square, B a fixed point",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g3"
+      ],
+      "produces": "for any point P of the circle and its inverse Q on OP: the rectangle OP, OQ equal to the rectangle OA, OB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "straight lines PQ and AB meeting at O with the rectangle OP, OQ equal to the rectangle OA, OB: P, Q, B, A on one circle",
+      "answers": "qe42f83d51f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "quadrilateral APQB inscribed in that circle: angles ABQ and APQ together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle APO in a semicircle of the given circle: a right angle; so angle APQ, Q on OP, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle ABQ a right angle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "angle OBQ, which is angle ABQ itself (B beyond A) or its adjacent angle on OA (B between O and A), a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "the straight line through B at right angles to OA; Q on it for every P",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "any point Q of that line; OQ joined, meeting the circle again at P"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s12"
+      ],
+      "produces": "angle APO in a semicircle of the given circle: angle APQ a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angle OBQ right, and angle ABQ either that angle (B beyond A) or its adjacent angle on OA (B between O and A): angle ABQ a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "quadrilateral APQB with opposite angles at P and B together equal to two right angles: a circle passes through A, P, Q, B",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s12",
+        "s4"
+      ],
+      "produces": "O outside that circle, OPQ and OAB cutting it: the rectangle OP, OQ equal to the rectangle OA, OB",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s4"
+      ],
+      "produces": "the rectangle OP, OQ equal to the given square: Q the inverse of P"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s17"
+  ]
+}

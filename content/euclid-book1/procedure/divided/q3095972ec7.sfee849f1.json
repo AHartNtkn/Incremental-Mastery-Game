@@ -1,0 +1,382 @@
+{
+  "problem": "q3095972ec7",
+  "solution": "sfee849f1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced to D with BD equal to BC: AD is the line made of AB and BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square AEFD on AD, DF a side opposite AE",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "N in DF with DN equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "O in NF with NO equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "CH through C parallel to AE, meeting EF at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "BL through B parallel to AE, meeting EF at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "NKGM through N parallel to AD, meeting BL at K, CH at G and AE at M",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "ORPX through O parallel to AD, meeting BL at R, CH at P and AE at X",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "ABLE a parallelogram with the right angle at A: all its angles right, so angle ABL right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "ADOX a parallelogram with the right angle at A: all its angles right, so angles AXO and DOX right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "produces": "CDOP a parallelogram with the right angle at D: all its angles right, so angle CPO right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "ADNM a parallelogram: AM equal to DN, so to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s8",
+        "s3",
+        "s4"
+      ],
+      "produces": "MNOX a parallelogram: MX equal to NO, so to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "DF equal to AD, DN, NO each equal to CB and BD: taking these away, OF equal to AC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "XOFE a parallelogram: XE equal to OF, so to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s6",
+        "s7",
+        "s1",
+        "s3"
+      ],
+      "produces": "BDNK a parallelogram: BK equal to DN and KN equal to BD, each equal to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "CBKG a parallelogram: GK equal to CB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "ACGM a parallelogram: MG equal to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s7",
+        "s8",
+        "s13",
+        "s18"
+      ],
+      "produces": "MGPX a parallelogram: XP equal to MG, so to AC; GP equal to MX, so to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s17"
+      ],
+      "produces": "GKRP a parallelogram: PR equal to GK, so to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8",
+        "s16"
+      ],
+      "produces": "KNOR a parallelogram: RO equal to KN, so to BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s6",
+        "s8",
+        "s14"
+      ],
+      "produces": "ROFL a parallelogram: RL equal to OF, so to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s2",
+        "s5",
+        "s7",
+        "s12"
+      ],
+      "produces": "ACGM a parallelogram with the right angle at A: a rectangle, contained by AC and AM, that is by AC and BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s9",
+        "s5",
+        "s6",
+        "s7",
+        "s16"
+      ],
+      "produces": "CBKG a parallelogram with the right angle CBK (the angle ABL): a rectangle with CB equal to BK, so the square on BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7",
+        "s16",
+        "s3"
+      ],
+      "produces": "BDNK a parallelogram with the right angle at D: a rectangle with BD equal to DN, so the square on BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s10",
+        "s5",
+        "s7",
+        "s8",
+        "s19",
+        "s13"
+      ],
+      "produces": "MGPX a parallelogram with the right angle MXP (the angle AXO): a rectangle contained by XP and XM, that is by AC and BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s11",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s19",
+        "s20"
+      ],
+      "produces": "GKRP a parallelogram with the right angle GPR (the angle CPO): a rectangle with PR equal to PG, so the square on BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s10",
+        "s6",
+        "s7",
+        "s8",
+        "s21",
+        "s4"
+      ],
+      "produces": "KNOR a parallelogram with the right angle NOR (the angle DOX): a rectangle with NO equal to RO, so the square on BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s2",
+        "s5",
+        "s8",
+        "s15",
+        "s19"
+      ],
+      "produces": "XPHE a parallelogram with the right angle at E: a rectangle with XP equal to XE, each equal to AC, so XH is the square on AC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s9",
+        "s5",
+        "s6",
+        "s8",
+        "s20",
+        "s22"
+      ],
+      "produces": "PRLH a parallelogram with the right angle RLH (the angle BLE): a rectangle contained by PR and RL, that is by BC and AC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8",
+        "s21",
+        "s14"
+      ],
+      "produces": "ROFL a parallelogram with the right angle at F: a rectangle contained by RO and OF, that is by BC and AC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7",
+        "s16"
+      ],
+      "produces": "ABKM a parallelogram with the right angle at A: AK a rectangle contained by AB and BK, that is the rectangle AB, BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s32",
+        "s23",
+        "s24"
+      ],
+      "produces": "AK, the rectangle AB, BC, made up of ACGM and CBKG: one small rectangle and one small square"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s33",
+        "s23",
+        "s26",
+        "s30",
+        "s31",
+        "s24",
+        "s25",
+        "s27",
+        "s28"
+      ],
+      "produces": "the four small rectangles AG, MP, PL, RF each the rectangle AC, BC and the four small squares CK, BN, GR, KO each the square on BC: four times the rectangle AB, BC equal to the four small rectangles and the four small squares"
+    },
+    {
+      "id": "s35",
+      "works_on": [
+        "s34",
+        "s29",
+        "s2",
+        "s1"
+      ],
+      "produces": "four times the rectangle AB, BC together with the square on AC, XH, equal to the four small rectangles, the four small squares and XH, which make up the square AEFD on AD, the line made of AB and BC"
+    }
+  ],
+  "answer": [
+    "s35"
+  ]
+}

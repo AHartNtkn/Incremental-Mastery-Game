@@ -1,0 +1,116 @@
+{
+  "problem": "q4147cf143f",
+  "solution": "sc399e6d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the rhombus with the given diagonals AC and BD meeting at O: they bisect each other at right angles, so AO is half of AC and perpendicular to BD",
+      "answers": "qa970ede353"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABD, AO the perpendicular from A to its base BD: triangle ABD equal to half the rectangle BD, AO",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diagonal BD bisects the rhombus: the rhombus is twice triangle ABD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rhombus equal to the rectangle AO, BD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the other parallelogram, not a rhombus, with the same diagonals (lettered again ABCD, its diagonals meeting at O): its diagonals bisect each other, so AO is half of AC, the same AO as the rhombus's",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AP perpendicular from A to BD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle ABD equal to half the rectangle BD, AP",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BD bisects the parallelogram: it is twice triangle ABD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the parallelogram equal to the rectangle AP, BD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "were AO perpendicular to BD: in triangles AOB and AOD, BO equal to OD, AO common, the angles at O right, so AB equal to AD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s5"
+      ],
+      "produces": "then, opposite sides of the parallelogram being equal, all four sides equal and it would be a rhombus, which it is not: AO is not perpendicular to BD, so P is not O",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "AP the perpendicular from A to BD and AO another line from A to BD: AP less than AO",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s9",
+        "s12"
+      ],
+      "produces": "the rectangle AP, BD less than the rectangle AO, BD: the parallelogram less than the rhombus, so the rhombus is the greatest"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

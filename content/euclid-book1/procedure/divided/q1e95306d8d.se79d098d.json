@@ -1,0 +1,12 @@
+{
+  "problem": "q1e95306d8d",
+  "solution": "se79d098d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "whether the vertex F of the equilateral triangle DEF falls without the angle's vertex A (A outside the triangle DEF) or A falls within the triangle DEF", "decides": ["s2", "s3", "s4", "s5"]},
+    {"id": "s2", "works_on": ["s1", "given:g1"], "produces": "case A outside triangle DEF: AF joined; angle DAF equal to angle EAF, triangles DAF and EAF having AD equal to AE, DF equal to EF and AF common: AF bisects angle BAC", "answers": "q1b02661305"},
+    {"id": "s3", "works_on": ["s1", "given:g1"], "produces": "case A within triangle DEF: angle DFA equal to angle EFA, triangles DFA and EFA having AD equal to AE, DF equal to EF and FA common", "answers": "q1b02661305"},
+    {"id": "s4", "works_on": ["s3", "given:g1"], "produces": "FA produced meeting DE at G; in triangles DFG and EFG, DF equal to EF, FG common and angle DFG equal to angle EFG: DG equal to EG and angle DGA equal to angle EGA", "answers": "q937ccc267d"},
+    {"id": "s5", "works_on": ["s4"], "produces": "in triangles DGA and EGA, DG equal to EG, AG common and the angles at G equal: angle DAG equal to angle EAG, so AG bisects angle BAC", "answers": "q937ccc267d"}
+  ],
+  "answer": ["s2", "s5"]
+}

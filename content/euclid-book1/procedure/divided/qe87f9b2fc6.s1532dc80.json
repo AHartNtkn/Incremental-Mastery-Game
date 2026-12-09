@@ -1,0 +1,75 @@
+{
+  "problem": "qe87f9b2fc6",
+  "solution": "s1532dc80",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC an isosceles triangle with each of the angles at B and C double the angle at A",
+      "answers": "qc74c90b36e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD cut off from BA equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DC joined: triangle DBC with BD equal to BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BCD equal to angle BDC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAC one fifth of two right angles",
+      "answers": "qd535dcf2b6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle DBC, double of angle BAC, is two fifths of two right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "angles BCD and BDC together equal to three fifths of two right angles, the three angles of DBC being two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle BCD, and so angle BDC, each three tenths of two right angles, that is three quarters of angle DBC: DBC the isosceles triangle required"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

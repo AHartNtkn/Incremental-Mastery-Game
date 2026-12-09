@@ -1,0 +1,84 @@
+{
+  "problem": "qcb39f77841",
+  "solution": "sb8d396e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "an equilateral and equiangular pentagon inscribed in the circle with a vertex at A; AB and BC two of its sides, following on from A",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "an equilateral triangle inscribed in the circle with a vertex at A; AD one of its sides, on the same side of A as B",
+      "answers": "q789631e2ec"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the five equal sides of the pentagon cut off equal arcs, applied to each side: each arc one fifth of the circumference, so arc ABC is two fifths, six fifteenths, of the circumference",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the three equal sides of the triangle cut off equal arcs, applied to each side: arc AD is one third, five fifteenths, of the circumference",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "D lies on arc BC; DC joined; arc DC, the difference of arcs ABC and AD, is one fifteenth of the circumference"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "chords equal to DC placed in the circle one after another from C round the circle, each from the end of the last, applied to each: fifteen chords in all with DC",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the equal chords cut off equal arcs, applied to each: each arc one fifteenth of the circumference, so the fifteen chords close at D; an equilateral quindecagon inscribed in the circle",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "each angle of the quindecagon stands on an arc made of thirteen of the fifteen equal arcs: angles at the circumference on equal arcs are equal, applied to each angle; the quindecagon is equiangular",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the quindecagon inscribed in the circle is equilateral and equiangular"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

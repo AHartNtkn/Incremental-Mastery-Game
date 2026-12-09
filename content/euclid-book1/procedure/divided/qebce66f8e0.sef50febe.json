@@ -1,0 +1,42 @@
+{
+  "problem": "qebce66f8e0",
+  "solution": "sef50febe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of circle ABC, supposed other than D",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DE joined and produced both ways to meet the circumference at F and G: FG a diameter through D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "D a point in the diameter FG other than the centre: DG the greatest line from D, and of DB and DA the one nearer DG greater: DG greater than DB, DB greater than DA",
+      "answers": "qc532075118"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "DA and DB equal by what is given, and unequal by s3: impossible; so no point other than D is the centre: D the centre"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

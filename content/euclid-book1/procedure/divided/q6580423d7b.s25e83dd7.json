@@ -1,0 +1,86 @@
+{
+  "problem": "q6580423d7b",
+  "solution": "s25e83dd7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC and DBC on opposite sides of BC, AD cutting BC at X; BP drawn through B parallel to CD, on the same side of BC as A",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CP drawn through C parallel to BD, meeting BP at P; BPCD a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BC a diameter of the parallelogram BPCD: triangle PBC equal to triangle DBC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PD joined, cutting BC at Y: the diagonals bisect each other, so DY equals YP",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "triangle PBC equals triangle DBC, which equals triangle ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "equal triangles ABC and PBC on the same base BC and on the same side of it: AP parallel to BC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "triangle DAP: XY, through Y the middle point of DP, parallel to AP, bisects DA: X the middle point of AD, so AD is bisected by the base",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "conversely, X the middle point of AD: in triangle DAP, XY joins the middle points of DA and DP, so XY, that is BC, is parallel to AP",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s3"
+      ],
+      "produces": "triangles ABC and PBC on the same base BC between the same parallels BC and AP are equal; so triangle ABC equals triangle PBC, which equals triangle DBC",
+      "answers": "qf75018d619"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9"
+  ]
+}

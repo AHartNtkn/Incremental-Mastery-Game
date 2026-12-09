@@ -1,0 +1,104 @@
+{
+  "problem": "qaf0e7ff57a",
+  "solution": "s0e988efc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A' the foot of the perpendicular from O on the given line",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "A on OA' (produced if necessary) with the rectangle OA, OA' equal to the constant of inversion: A the inverse of A'",
+      "answers": "qdb275e2d83"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P' any other point of the line; P on OP' with the rectangle OP, OP' equal to the constant of inversion: P the inverse of P'",
+      "answers": "qdb275e2d83"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle OP, OP' equals the rectangle OA, OA': A, P, P', A' lie on a circle; AP joined",
+      "answers": "qe42f83d51f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "APP'A' a quadrilateral in a circle with P'P produced to O: the exterior angle OPA equals the interior opposite angle OA'P'",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle OA'P' is a right angle, so angle OPA is a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "P, at which OA subtends a right angle, lies on the circle on OA as diameter; that circle passes through O and its diameter OA is perpendicular to the given line",
+      "answers": "q98b4904663"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "R any point of the circle on OA other than O; OR produced meeting the given line at R'"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle ORA, in the semicircle, a right angle, so angle ARR' is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "in the quadrilateral ARR'A' the opposite angles at R and A' are right angles and together equal two right angles: A, R, R', A' lie on a circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s2"
+      ],
+      "produces": "from O outside that circle: the rectangle OR, OR' equals the rectangle OA, OA', the constant of inversion; so R is the inverse of R', a point of the line",
+      "answers": "q9c30ac0e4f"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s11"
+  ]
+}

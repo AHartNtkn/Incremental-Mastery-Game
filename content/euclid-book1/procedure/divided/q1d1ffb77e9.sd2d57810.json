@@ -1,0 +1,103 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "sd2d57810",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D the middle point of the base AB, CD the line: CE perpendicular from C to AB, E in AB or AB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E coincides with D, or not",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E at D, so angle ADC right: square on AC equal to squares on AD and DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle BDC right: square on BC equal to squares on BD and DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g2"
+      ],
+      "produces": "AD equal to DB: squares on AC and BC together equal twice the square on AD with twice the square on DC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E not at D: angles ADC and BDC together equal two right angles and neither is right, so one is obtuse and the other acute; lettered so that ADC is obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "in triangle ADC, obtuse at D, with CE perpendicular to AD produced: square on AC equal to squares on AD and DC with twice the rectangle AD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "in triangle BDC, acute at D, with CE perpendicular to DB or DB produced: square on BC with twice the rectangle BD, DE equal to squares on BD and DC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "added: squares on AC and BC with twice the rectangle BD, DE equal squares on AD and DB, twice the square on DC, and twice the rectangle AD, DE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g2"
+      ],
+      "produces": "AD equal to DB, so the rectangles AD, DE and BD, DE are equal and the squares on AD and DB are equal: squares on AC and BC together equal twice the square on AD with twice the square on DC"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}

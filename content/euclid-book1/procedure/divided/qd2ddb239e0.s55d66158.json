@@ -1,0 +1,12 @@
+{
+  "problem": "qd2ddb239e0",
+  "solution": "s55d66158",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g4"], "produces": "triangle DEF applied to triangle ABC with E on B and EF along BC, D on the same side as A; F falls on C since EF equals BC"},
+    {"id": "s2", "works_on": ["s1", "given:g2"], "produces": "ED falls along BA, since angle DEF equals angle ABC: D on BA or BA produced"},
+    {"id": "s3", "works_on": ["s1", "given:g3"], "produces": "FD falls along CA, since angle DFE equals angle ACB: D on CA or CA produced"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "D falls on A, the only point common to BA and CA"},
+    {"id": "s5", "works_on": ["s1", "s4"], "produces": "DE coincides with AB, DF with AC, angle EDF with angle BAC: AB equal to DE, AC equal to DF, angle BAC equal to angle EDF"}
+  ],
+  "answer": ["s5"]
+}

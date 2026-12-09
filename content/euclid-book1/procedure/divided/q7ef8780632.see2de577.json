@@ -1,0 +1,102 @@
+{
+  "problem": "q7ef8780632",
+  "solution": "see2de577",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD the perpendicular from the circumcentre C to the side βγ, D on βγ: CD the distance of C from βγ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "D the middle point of βγ, CD through the centre cutting the chord βγ at right angles",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "γC produced to meet the circle about the triangle again at B: γB a diameter, C its middle point; Bα and Bβ joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle γβB a right angle, being in the semicircle on γB",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle γβB, CD joins the middle points of γB and γβ: Bβ equal to twice CD",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "given:g3"
+      ],
+      "produces": "Bβ and αO both at right angles to βγ (αO on the perpendicular from α, O being the orthocentre): Bβ parallel to αO",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle γαB a right angle, being in the semicircle on γB",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g3"
+      ],
+      "produces": "Bα and βO both at right angles to αγ: Bα parallel to βO",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "BβOα a parallelogram, its opposite sides being parallel"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "αO equal to Bβ, opposite sides of the parallelogram",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "αO equal to twice CD: the distance of the circumcentre from βγ is half the distance of the orthocentre from the opposite corner α"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

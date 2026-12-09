@@ -1,0 +1,37 @@
+{
+  "problem": "q1874527f54",
+  "solution": "sd6f910b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangles DBA and ABC: angle BDA equal to angle BAC (both right), angle ABD equal to angle CBA (common); so angle DAB equal to angle ACB, and DBA is equiangular to ABC",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangles DAC and ABC: angle CDA equal to angle CAB (both right), angle DCA equal to angle BCA (common); so angle DAC equal to angle ABC, and DAC is equiangular to ABC",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DBA and DAC, each equiangular to ABC, are equiangular to one another"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s3"
+  ]
+}

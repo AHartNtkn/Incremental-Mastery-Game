@@ -1,0 +1,77 @@
+{
+  "problem": "q696f23aee7",
+  "solution": "s17f96d78",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC right-angled at A; D the middle point of the hypotenuse BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD produced to E with DE equal to AD; BE joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE and BC cutting at D: angle ADC equal to angle EDB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles ADC and EDB: AD equal to ED, DC equal to DB, angle ADC equal to angle EDB; so AC equal to BE and angle ACD equal to angle EBD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABC: its three angles together equal two right angles and BAC is right, so angles ACB, ABC together equal a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ABE, made of ABC and CBE (equal to ACB), is a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles BAC and ABE: BA common, AC equal to BE, the right angles BAC and ABE equal; so BC equal to AE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "AD, half of AE, equals half of BC, which is BD and CD: AD, BD, CD equal; D equidistant from the three corners"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

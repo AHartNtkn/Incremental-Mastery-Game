@@ -1,0 +1,59 @@
+{
+  "problem": "qd8f028bea2",
+  "solution": "s99a6b853",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB and BC the two lines: either AB equal to BC, or not (AB the greater)",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB equal to BC: the squares on AB and BC are each the rectangle AB, BC, so together equal twice the rectangle AB, BC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB greater than BC: BD cut off from AB equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AB divided at D: squares on AB and BD equal twice the rectangle AB, BD together with the square on AD",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "BD equal to BC: squares on AB and BC greater than twice the rectangle AB, BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5",
+        "given:g1"
+      ],
+      "produces": "the rectangle AB, BC being given, the sum of the squares on AB and BC equals twice it when AB equals BC and exceeds twice it otherwise: it is least when they are equal"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

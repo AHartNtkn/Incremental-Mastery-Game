@@ -1,0 +1,173 @@
+{
+  "problem": "q76023b6360",
+  "solution": "sdb5bf10e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABKD the square on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE cut off from AD equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "ED equal to AC, the remainders of the equal lines AD, AB after the equals AE, CB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CG drawn through C parallel to AD, meeting DK at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "EF drawn through E parallel to AB, meeting BK at F and CG at O",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "parallelogram ABFE, with the right angle DAB of the square, has all its angles right: a rectangle",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "parallelogram CBFO, with the right angle ABK of the square, has all its angles right: a rectangle",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "parallelogram EOGD, with the right angle ADK of the square, has all its angles right: a rectangle",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "parallelogram CBKG, with the right angle ABK of the square, has all its angles right: a rectangle",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "BF equal to AE, opposite sides of parallelogram ABFE; so BF equal to CB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "OF equal to CB and CO equal to BF, opposite sides of parallelogram CBFO",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s10",
+        "s11"
+      ],
+      "produces": "CBFO has all four sides equal and all its angles right: it is the square on CB"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "EO equal to AC, opposite sides of parallelogram ACOE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "OG equal to ED and DG equal to EO, opposite sides of parallelogram EOGD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s8",
+        "s13",
+        "s14"
+      ],
+      "produces": "EOGD has all four sides equal, each equal to AC, and all its angles right: it is the square on EO, that is on AC"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "rectangle ABFE is the rectangle AB, BF, that is the rectangle AB, BC, since BF equals CB"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "rectangle CBKG is the rectangle CB, BK, that is the rectangle AB, BC, since BK equals AB"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1",
+        "s12",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "the square ABKD together with the square CBFO make up the figures ABFE, CBKG and EOGD: the squares on AB, BC equal twice the rectangle AB, BC together with the square on AC"
+    }
+  ],
+  "answer": [
+    "s18"
+  ]
+}

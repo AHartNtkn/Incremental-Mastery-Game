@@ -1,0 +1,44 @@
+{
+  "problem": "qbf4963c353",
+  "solution": "s262dc5cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given sum; C its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "half the given difference",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CD cut off from CB equal to half the given difference; AD and DB the two straight lines",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AB bisected at C and divided at D: CD half the difference of AD and DB, so AD and DB differ by the given difference, and together make AB, the given sum",
+      "answers": "q88158e44bf"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

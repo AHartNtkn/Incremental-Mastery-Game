@@ -1,0 +1,168 @@
+{
+  "problem": "q351aa63a70",
+  "solution": "s2efd8a0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when the sides AB, BC, CD, DA of ABCD touch a circle at P, Q, R, S: AB, CD together equal AD, BC together",
+      "answers": "qa92464565b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when AB, CD together equal AD, BC together: AO bisecting angle DAB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BO bisecting angle CBA, meeting AO at O",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "OP drawn from O perpendicular to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "OQ drawn from O perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "OS drawn from O perpendicular to DA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles OAS and OAP, angle OAS equal to angle OAP, right angles OSA and OPA, OA common: OS equal to OP",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles OBQ and OBP, angle OBQ equal to angle OBP, right angles OQB and OPB, OB common: OQ equal to OP",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle with centre O and radius OP passes through P, Q and S"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "AB, at right angles to the radius OP at its end, touches the circle at P",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "BC, at right angles to the radius OQ at its end, touches the circle at Q",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "DA, at right angles to the radius OS at its end, touches the circle at S",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "supposed, if possible: the circle does not touch CD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s13"
+      ],
+      "produces": "CX drawn from C touching the circle, meeting AD, or AD produced, at X",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s14"
+      ],
+      "produces": "the sides AB, BC, CX, XA of ABCX all touch the circle: AB, CX together equal BC, AX together",
+      "answers": "qa92464565b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1",
+        "s15"
+      ],
+      "produces": "taking these equals from AB, CD together equal to AD, BC together: the difference of CD and CX equals the difference of AD and AX, that is DX"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "in triangle CDX the difference of CD and CX is less than DX",
+      "answers": "q644ee892ef"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17"
+      ],
+      "produces": "the supposition gives a contradiction: the circle touches CD, so all four sides of ABCD touch one circle"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s18"
+  ]
+}
