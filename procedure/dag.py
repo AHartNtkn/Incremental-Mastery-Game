@@ -363,11 +363,21 @@ def build(fams, items, P, subject="?"):
         return most[F] if u[0] == "choose" else merge[u]
     # an edge only where doing the skill always involves the other (P "Edges come from the same solutions"): what
     # every case's solutions use
-    used = {M: set.intersection(*[{mapu(u) for u in k[1]} for k in ks]) - {M} for M, ks in members.items()}
-    # what some of a skill's cases use and others don't: no edge, but those problems need it (the cases' steps)
-    used_any = {M: set.union(*[{mapu(u) for u in k[1]} for k in ks]) - {M} for M, ks in members.items()}
     # a form whose solution has no step of its own is practice of the skills it uses
     practice = {M for M, r in sreg.items() if r["own"] == 0}
+
+    def uses(u, seen=()):
+        """What one use of a form stands for: its skill, or where the form is practice, the skills that this use's
+        own solution used. Never what the practice form's other cases use: a practice form whose small cases are
+        base (adding partial products under a thousand) would otherwise lose, for every caller, the skill its
+        larger cases use (adding them above a thousand)."""
+        M = mapu(u)
+        if M[0] == "choose" or M not in practice or u[0] == "choose" or u in seen:
+            return {M}
+        return set().union(*[uses(w, seen + (u,)) for w in u[1]]) if u[1] else set()
+    used = {M: set.intersection(*[set().union(set(), *[uses(u) for u in k[1]]) for k in ks]) - {M} for M, ks in members.items()}
+    # what some of a skill's cases use and others don't: no edge, but those problems need it (the cases' steps)
+    used_any = {M: set().union(*[uses(u) for k in ks for u in k[1]]) - {M} for M, ks in members.items()}
 
     def resolve(M, seen=()):
         if M[0] == "choose" or M not in practice:
@@ -459,7 +469,9 @@ def build(fams, items, P, subject="?"):
             final.append(g)
             continue
         core = set.intersection(*[pred[v] for v in g])
-        apart = set()
+        # a member split from its form's other cases by the material's verdict ("separate") is a skill of its own,
+        # whatever the skills it uses look like once its extra step is resolved (the extra step's form can be practice)
+        apart = {v for v in g if len(sid[v]) > 2}
         for v in sorted(g):
             for X in sorted(pred[v] - core):
                 key = f"{fname_id(v)} | {fname_id(X)}"

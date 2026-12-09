@@ -180,6 +180,37 @@ class Uses(unittest.TestCase):
         self.assertNotIn("total(a, b, c)", n)
         self.assertEqual(n["big(a, b, c, d)"]["prereqs"], ["sum(a, b)"])
 
+    def test_a_practice_form_used_as_a_whole_stands_for_what_that_use_needed(self):
+        # total is practice: its small case is all base, its large case adds (sum's skill). Every problem of big
+        # adds a large total, so big comes after sum, though total's small case needs nothing
+        n = nodes([SUM, TOTAL, fam("big", "big", ["a", "b", "c", "d"])],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("q", "total", trace(("fact", ["c0"]), calls=[("c0", "tot", None)])),
+                  item("q2", "total", trace(("add", ["c0"]), calls=[("c0", "tot", None)])),
+                  item("r", "big", trace(("w", []), ("add", ["c0"]), calls=[("c0", "tot", None)])),
+                  item("r2", "big", trace(("w", []), ("add", ["c0"]), calls=[("c0", "tot", None)])))
+        self.assertNotIn("total(a, b, c)", n)
+        self.assertEqual(n["big(a, b, c, d)"]["prereqs"], ["sum(a, b)"])
+
+    def test_a_case_the_material_teaches_separately_stays_its_own_skill(self):
+        # prod's problems that total their parts are a case the material teaches separately (their total is all
+        # base here, so the case uses no skill to tell it apart); prod_known, the same question written differently,
+        # is solved like the other case, and joining it must not join the two cases
+        known = dict(fam("prod_known", "prod", ["a", "b"]), notation={"a": "words"})
+        P.CASES = {"prod | total": "separate"}
+        try:
+            n = nodes([SUM, TOTAL, fam("prod", "prod", ["a", "b"]), known],
+                      item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                      item("q", "total", trace(("fact", ["c0"]), calls=[("c0", "tot", None)])),
+                      item("q2", "total", trace(("add", ["c0"]), calls=[("c0", "tot", None)])),
+                      item("r", "prod", trace(("pt", []))), item("r2", "prod", trace(("pt", []))),
+                      item("s", "prod", trace(("pt", []), ("pz", []), ("fact", ["c0"]), calls=[("c0", "tot", None)])),
+                      item("s2", "prod", trace(("pt", []), ("pz", []), ("fact", ["c0"]), calls=[("c0", "tot", None)])),
+                      item("k", "prod_known", trace(("pt", []))), item("k2", "prod_known", trace(("pt", []))))
+        finally:
+            del P.CASES
+        self.assertEqual(sorted(v["problems"] for k, v in n.items() if k.startswith("prod(")), [2, 4])
+
     def test_one_problems_quirk_is_left_out(self):
         n = nodes([SUM, TOTAL], item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
                   item("q", "total", trace(("add", []), ("z", []), ("odd", []))),
