@@ -1,0 +1,61 @@
+{
+  "problem": "q9b5c254425",
+  "solution": "sfc84fd46",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC and DEF right-angled at B and E, AC equal to DF, AB equal to DE: ABC applied to DEF with A on D and AB along DE, C falling at C' on the side of DE remote from F; B falls on E since AB equals DE, so DEC' is ABC in its new place"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles DEF and DEC' both right angles, so FE and EC' in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "in triangle C'DF, DF equal to DC', so angle DFC' equal to angle DC'F",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DEF and DEC': angle DEF equal to angle DEC', angle DFE equal to angle DC'E, and DE, opposite those angles, common; so EF equal to EC' and angle EDF equal to angle EDC'",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DE common, EF equal to EC', and the right angles at E equal: triangle DEF equal in area to triangle DEC'",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles DEF and ABC equal in every respect: BC equal to EF, the angles equal each to each, and the areas equal"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

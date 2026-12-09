@@ -18,15 +18,24 @@
       "id": "s2",
       "works_on": [
         "s1",
+        "given:g2",
         "given:g3"
       ],
-      "produces": "O within the angle BAC: AO joined and produced to E, OE the side of the rectangle on AO equal to the given rectangle, so the rectangle AO, OE equals the given rectangle",
+      "produces": "O within the angle BAC: AO joined; a rectangle on AO equal to the given rectangle, its other side a straight line X",
       "answers": "q45266554d3"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "s2"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "AO produced beyond O to E with OE equal to X, so the rectangle AO, OE equals the given rectangle"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s2b"
       ],
       "produces": "on OE a segment of a circle containing an angle equal to the angle BAO, cutting AC at Q",
       "answers": "q940088e223"
@@ -40,10 +49,19 @@
       "produces": "QO joined and produced to meet AB at P"
     },
     {
-      "id": "s5",
+      "id": "s4b",
       "works_on": [
         "s3",
         "s4"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle PQE, in the segment on OE, equals the angle that segment contains, BAO"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s4b"
       ],
       "produces": "the angle PAE, that is BAO, equals the angle PQE: P, A, Q, E lie on one circle",
       "answers": "q37f8e21a09"
@@ -51,7 +69,7 @@
     {
       "id": "s6",
       "works_on": [
-        "s2",
+        "s2b",
         "s5"
       ],
       "produces": "AE and PQ cutting at O within that circle: the rectangle OP, OQ equals the rectangle AO, OE, that is the given rectangle; PQ the line asked",
@@ -61,15 +79,24 @@
       "id": "s7",
       "works_on": [
         "s1",
+        "given:g2",
         "given:g3"
       ],
-      "produces": "O outside the angle BAC: AO joined, E taken in AO with the rectangle AO, OE equal to the given rectangle",
+      "produces": "O outside the angle BAC: AO joined; a rectangle on AO equal to the given rectangle, its other side a straight line Y",
       "answers": "q45266554d3"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s7"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "E taken in OA with OE equal to Y, so the rectangle AO, OE equals the given rectangle"
     },
     {
       "id": "s8",
       "works_on": [
-        "s7"
+        "s7b"
       ],
       "produces": "on OE a segment of a circle containing an angle equal to the angle OAB, cutting AC at Q",
       "answers": "q940088e223"
@@ -83,10 +110,19 @@
       "produces": "QO joined, meeting AB at P"
     },
     {
-      "id": "s10",
+      "id": "s9b",
       "works_on": [
         "s8",
         "s9"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle EQP, in the segment on OE, equals the angle that segment contains, OAB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s9b"
       ],
       "produces": "the angle OAB equals the angle EQP: E, A, Q, P lie on one circle",
       "answers": "q37f8e21a09"
@@ -94,7 +130,7 @@
     {
       "id": "s11",
       "works_on": [
-        "s7",
+        "s7b",
         "s10"
       ],
       "produces": "OEA and OQP two straight lines from O cutting that circle: the rectangle OP, OQ equals the rectangle OA, OE, that is the given rectangle; OPQ the line asked",

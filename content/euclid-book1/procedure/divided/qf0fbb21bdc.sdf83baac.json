@@ -1,0 +1,225 @@
+{
+  "problem": "qf0fbb21bdc",
+  "solution": "sdf83baac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQRS the rectangle: its diagonals PR and QS equal",
+      "answers": "q8ec0bf05fd"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PR and QS bisect each other at O",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OP, OQ, OR, OS all equal (halves of equal diagonals)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circle with centre O and radius OP passes through P, Q, R, S: the circle about the rectangle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQ equal to SR and PS equal to QR",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a right-angled isosceles triangle PQX on PQ as hypotenuse, outside the rectangle: XP equal to XQ, angle PXQ right"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a right-angled isosceles triangle SZR on SR as hypotenuse, outside the rectangle: ZS equal to ZR, angle SZR right"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "Y the meeting point of XQ and ZR produced; A the meeting point of XP and ZS produced"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle XPQ equal to angle XQP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "angles XPQ and XQP together a right angle, so each half a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s8",
+        "s10"
+      ],
+      "produces": "angles XPQ, QPS, SPA together two right angles with QPS right, so angle APS half a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle ZSR equal to angle ZRS",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s12"
+      ],
+      "produces": "angles ZSR and ZRS each half a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s8",
+        "s13"
+      ],
+      "produces": "angles ZSR, RSP, PSA together two right angles with RSP right, so angle ASP half a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "angle PAS a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "PA equal to AS: PAS a right-angled isosceles triangle on PS",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g1",
+        "s8",
+        "s10"
+      ],
+      "produces": "angles XQP, PQR, RQY together two right angles with PQR right, so angle YQR half a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "given:g1",
+        "s8",
+        "s13"
+      ],
+      "produces": "angles ZRS, SRQ, QRY together two right angles with SRQ right, so angle YRQ half a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17",
+        "s18"
+      ],
+      "produces": "angle QYR a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s18"
+      ],
+      "produces": "QY equal to YR: QYR a right-angled isosceles triangle on QR",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s5",
+        "s10",
+        "s13"
+      ],
+      "produces": "triangles XPQ and ZSR equal in all respects (PQ equal to SR between equal angles): XP, XQ, ZS, ZR all equal",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s5",
+        "s11",
+        "s14",
+        "s17",
+        "s18"
+      ],
+      "produces": "triangles APS and YQR equal in all respects (PS equal to QR between equal angles): AP, AS, YQ, YR all equal",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s8",
+        "s16",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "produces": "XA, XY, ZY, ZA each the sum of one of the equal lines XP, XQ, ZR, ZS and one of the equal lines PA, QY, RY, SA: XYZA equilateral"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s6",
+        "s7",
+        "s15",
+        "s19",
+        "s23"
+      ],
+      "produces": "XYZA equilateral with right angles at X, Z, A, Y: a square, with P, Q, R, S on its sides, described about the rectangle"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s24"
+  ]
+}

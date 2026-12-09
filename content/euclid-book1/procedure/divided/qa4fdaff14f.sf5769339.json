@@ -19,11 +19,27 @@
       "answers": "qae21c05108"
     },
     {
+      "id": "s2b",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the square on CB equals the rectangle CB, BD, the rectangle CD, DB and the square on CD together"
+    },
+    {
       "id": "s3",
       "works_on": [
         "given:g1"
       ],
       "produces": "AC equal to CB, so the rectangle CB, BD equals the rectangle AC, DB"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s2b",
+        "s3"
+      ],
+      "produces": "the square on CB equals the rectangle AC, DB, the rectangle CD, DB and the square on CD together"
     },
     {
       "id": "s4",
@@ -36,12 +52,10 @@
     {
       "id": "s5",
       "works_on": [
-        "s1",
-        "s2",
-        "s3",
+        "s3b",
         "s4"
       ],
-      "produces": "the square on CB equals the rectangles AC, DB and CD, DB with the square on CD, that is the rectangle AD, DB together with the square on CD"
+      "produces": "the square on CB equals the rectangle AD, DB together with the square on CD"
     }
   ],
   "answer": [

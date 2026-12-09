@@ -7,12 +7,20 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "ABCD the quadrilateral; O the centre of the circle; AO and OC joined"
+      "produces": "ABCD the quadrilateral; O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO and OC joined"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s5"
       ],
       "produces": "angle ADC at the circumference is half angle AOC at the centre on the arc ABC",
       "answers": "q76098dfd25"
@@ -20,18 +28,27 @@
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s5"
       ],
-      "produces": "angle ABC at the circumference is half the conjugate angle AOC at the centre on the arc ADC",
-      "answers": "q76098dfd25"
+      "produces": "angle ABC at the circumference is half the reflex angle AOC at the centre on the arc ADC",
+      "answers": "q514ccee39a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the angle AOC and the reflex angle AOC, about the point O, together equal four right angles",
+      "answers": "q669d606287"
     },
     {
       "id": "s4",
       "works_on": [
         "s2",
-        "s3"
+        "s3",
+        "s6"
       ],
-      "produces": "angles ADC and ABC together are half the two conjugate angles at O, which make four right angles: they equal two right angles"
+      "produces": "angles ADC and ABC together are half the angle AOC and the reflex angle AOC: they equal two right angles"
     }
   ],
   "answer": [

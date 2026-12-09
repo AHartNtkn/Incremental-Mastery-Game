@@ -1,0 +1,129 @@
+{
+  "problem": "qd3b558b4b7",
+  "solution": "s0730fcde",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given line produced to C, BC the m-th part of AB (for m a fraction p/q, q of the p equal parts of AB), so AB is m times BC",
+      "answers": "qa1cda06573"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a semicircle on AC; BD at right angles to AC at B, meeting it at D",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O the middle point of CB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "OD joined; E in AB with OE equal to OD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "a semicircle on BC, centre O, cutting OD at F, so OF equal to OB; EF joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles DOB and EOF: DO equal to EO, OB equal to OF, angle DOE common; so EF equal to DB and angle OFE equal to angle OBD, a right angle",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "EF touches the circle on CB at F",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the rectangle AB, BC equal to the square on DB",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "the square on EF equal to the rectangle CE, EB",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "the rectangle AB, BC equal to the rectangle CE, EB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the rectangle AB, BC equal to the rectangles AE, BC and EB, BC together",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the rectangle CE, EB equal to the rectangle CB, BE together with the square on BE",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "taking away the rectangle CB, BE from both: the rectangle AE, CB equal to the square on BE"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s13"
+      ],
+      "produces": "AB being m times CB, the rectangle AB, AE is m times the rectangle AE, CB, so m times the square on BE: AB divided at E as required"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

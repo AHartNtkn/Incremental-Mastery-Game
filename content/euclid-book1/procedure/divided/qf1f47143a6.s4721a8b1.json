@@ -36,7 +36,13 @@
         "given:g1",
         "s3"
       ],
-      "produces": "BC falls along EF, angle ABC being equal to angle DEF; C falls at a point X of EF or EF produced, with DX = AC and angle DXE = angle ACB"
+      "produces": "BC falls along EF, angle ABC being equal to angle DEF; C falls at a point X of EF, between E and F, or of EF produced beyond F, with DX = AC and angle DXE = angle ACB",
+      "decides": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
     },
     {
       "id": "s5",
@@ -59,7 +65,7 @@
       "works_on": [
         "s4"
       ],
-      "produces": "angle DXF = two right angles less angle DXE = the supplement of angle ACB",
+      "produces": "where X is between E and F: angles DXF and DXE together equal two right angles, DX standing on EF at X",
       "answers": "q94e0599ae3"
     },
     {
@@ -68,11 +74,29 @@
         "s6",
         "s7"
       ],
-      "produces": "angle DFE (= angle DFX) = the supplement of angle ACB: angles ACB, DFE are supplementary"
+      "produces": "where X is between E and F: angle DFE, which is DFX, equals DXF, two right angles less DXE: angles ACB, DFE are supplementary"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "where X is on EF produced beyond F: angles DFX and DFE together equal two right angles, DF standing on EX at F",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s6",
+        "s9"
+      ],
+      "produces": "where X is on EF produced beyond F: angle DFX equals DXF, which is DXE, equal to ACB, so angle DFE is two right angles less ACB: angles ACB, DFE are supplementary"
     }
   ],
   "answer": [
     "s2",
-    "s8"
+    "s8",
+    "s10"
   ]
 }

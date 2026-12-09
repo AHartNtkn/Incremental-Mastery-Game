@@ -7,106 +7,83 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "the diameters AB and AC of the two circles through their point of contact A"
+      "produces": "the common tangent of the two circles at their point of contact A"
     },
     {
       "id": "s2",
       "works_on": [
+        "given:g1",
         "given:g2",
         "s1"
       ],
-      "produces": "D and E, where the line through A meets the circles again, and the joins DB and CE"
+      "produces": "D where the line through A meets the first circle again: the angles AD makes with the tangent equal the angles in the alternate segments of the first circle on AD",
+      "answers": "q60f58d30f9"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
-        "s2"
+        "given:g1",
+        "given:g2",
+        "s1"
       ],
-      "produces": "angles ADB and AEC are right angles, each in a semicircle",
-      "answers": "qd82f6e9d8a"
+      "produces": "E where the line through A meets the second circle again: the angles AE makes with the tangent equal the angles in the alternate segments of the second circle on AE",
+      "answers": "q60f58d30f9"
     },
     {
       "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "angle ADB = angle AEC"
-    },
-    {
-      "id": "s5",
       "works_on": [
         "given:g1"
       ],
       "produces": "whether the circles touch externally or internally",
       "decides": [
+        "s5",
         "s6",
-        "s10"
+        "s7",
+        "s8"
       ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "touching externally, D and E lie on opposite sides of A: the angles the line makes with the tangent on the two sides of A are vertically opposite, so equal",
+      "answers": "q6f8c3b3ad0"
     },
     {
       "id": "s6",
       "works_on": [
         "s1",
-        "s5"
+        "s2",
+        "s3",
+        "s4"
       ],
-      "produces": "B, A, C lie in one straight line, B and C on opposite sides of A",
-      "answers": "qc1f944a1d8"
+      "produces": "touching internally, D and E lie on the same side of A: the angles AD and AE make with the tangent are the same angles"
     },
     {
       "id": "s7",
       "works_on": [
         "s2",
-        "s6"
+        "s3",
+        "s5"
       ],
-      "produces": "angles DAB and EAC are vertically opposite, so equal"
+      "produces": "touching externally: the angles in corresponding segments of the two circles each equal one of two equal angles under the line and the common tangent, so are equal: the segments are similar"
     },
     {
       "id": "s8",
       "works_on": [
-        "s4",
-        "s7"
-      ],
-      "produces": "in triangles ADB and AEC the third angles are equal: angle DBA = angle ACE",
-      "answers": "q5520a52b9f"
-    },
-    {
-      "id": "s9",
-      "works_on": [
         "s2",
-        "s8"
+        "s3",
+        "s6"
       ],
-      "produces": "the segments DBA and ECA contain equal angles, so are similar: the line cuts off similar segments"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s1",
-        "s5"
-      ],
-      "produces": "B and C lie on one straight line through A on the same side of A, so angles DAB and EAC are one angle",
-      "answers": "qc9d877627a"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s4",
-        "s10"
-      ],
-      "produces": "in triangles ADB and AEC the third angles are equal: angle DBA = angle ACE",
-      "answers": "q5520a52b9f"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s2",
-        "s11"
-      ],
-      "produces": "the segments DBA and ECA contain equal angles, so are similar"
+      "produces": "touching internally: the angles in corresponding segments of the two circles each equal the same angle under the line and the common tangent, so are equal: the segments are similar"
     }
   ],
   "answer": [
-    "s9",
-    "s12"
+    "s7",
+    "s8"
   ]
 }

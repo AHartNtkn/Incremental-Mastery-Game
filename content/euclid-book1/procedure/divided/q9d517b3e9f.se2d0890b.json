@@ -1,0 +1,51 @@
+{
+  "problem": "q9d517b3e9f",
+  "solution": "se2d0890b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DB from the point of contact D cutting the circle: angle ADB equal to angle DCB in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "angle ADP, which is angle ADB with angle BDP, equal to angle PCD with angle PDC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "in triangle DPC with CP produced through P towards A: angle DPA equal to angles PCD and PDC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ADP equal to angle APD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle ADP: AP equal to AD",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

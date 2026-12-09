@@ -1,0 +1,94 @@
+{
+  "problem": "q111a76fea5",
+  "solution": "s55374134",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "decides": [
+        "s2",
+        "s5"
+      ],
+      "produces": "O the centre; CD the chord of the segment; A, B two points of its arc; whether O lies on the same side of DC as A and B (the segment greater than a semicircle) or on DC or beyond it (the segment not greater than a semicircle)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q76098dfd25",
+      "produces": "OC, OD, AC, AD joined: angle DAC is half angle DOC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q76098dfd25",
+      "produces": "OC, OD, BC, BD joined: angle DBC is half angle DOC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle DAC = angle DBC (O on the side of DC where A and B are)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB joined; Q the meeting point of DB and CA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "qeee1e1bdd8",
+      "produces": "in triangle ADQ: angle DAQ + angle ADQ = angle DQC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "qeee1e1bdd8",
+      "produces": "in triangle BCQ: angle QBC + angle BCQ = angle DQC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "A and B lie in the segment of DC that is not greater than a semicircle, so on the chord AB the points C and D lie in the segment greater than a semicircle, with the centre on their side of AB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "angle ADQ = angle BCQ (angle ADB = angle ACB), by the first case applied to the chord AB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7",
+        "s9"
+      ],
+      "produces": "angle DAQ = angle QBC, that is angle DAC = angle DBC (O on DC or on the side of DC away from A and B)"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s10"
+  ]
+}

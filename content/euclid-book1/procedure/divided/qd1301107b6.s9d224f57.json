@@ -24,86 +24,110 @@
       "works_on": [
         "s2"
       ],
-      "produces": "AC joined; a straight line at right angles to AC at C",
-      "answers": "q1f798e39c9"
+      "produces": "the straight line AC"
     },
     {
       "id": "s4",
       "works_on": [
-        "s3",
+        "s3"
+      ],
+      "produces": "a straight line at right angles to AC at C",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
         "given:g1"
       ],
       "produces": "CD on it equal to a side of the third square",
       "answers": "q3bb437485e"
     },
     {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "AD joined; a straight line at right angles to AD at D",
-      "answers": "q1f798e39c9"
-    },
-    {
       "id": "s6",
       "works_on": [
-        "s5",
-        "given:g1"
+        "s5"
       ],
-      "produces": "DE on it equal to a side of the fourth square; AE joined",
-      "answers": "q3bb437485e"
+      "produces": "the straight line AD"
     },
     {
       "id": "s7",
       "works_on": [
-        "s2"
+        "s6"
+      ],
+      "produces": "a straight line at right angles to AD at D",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "DE on it equal to a side of the fourth square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the straight line AE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3"
       ],
       "produces": "square on AC equal to squares on AB and BC (angle ABC right)",
       "answers": "q15a305bc26"
     },
     {
-      "id": "s8",
+      "id": "s11",
       "works_on": [
-        "s4"
+        "s5",
+        "s6"
       ],
       "produces": "square on AD equal to squares on AC and CD (angle ACD right)",
       "answers": "q15a305bc26"
     },
     {
-      "id": "s9",
+      "id": "s12",
       "works_on": [
-        "s6"
+        "s8",
+        "s9"
       ],
       "produces": "square on AE equal to squares on AD and DE (angle ADE right)",
       "answers": "q15a305bc26"
     },
     {
-      "id": "s10",
+      "id": "s13",
       "works_on": [
-        "s7",
-        "s8",
-        "s9"
+        "s10",
+        "s11",
+        "s12"
       ],
       "produces": "square on AE equal to squares on AB, BC, CD, DE"
     },
     {
-      "id": "s11",
+      "id": "s14",
       "works_on": [
-        "s10",
+        "s13",
         "given:g1"
       ],
-      "produces": "for any number of squares, the same two steps for each further square (a line at right angles to the last join at its end, equal to a side of the next square): the square on the last join equals the sum of all the squares"
+      "produces": "for any number of squares, the same steps for each further square (a line at right angles to the last join at its end, equal to a side of the next square, then the next join): the square on the last join equals the sum of all the squares"
     },
     {
-      "id": "s12",
+      "id": "s15",
       "works_on": [
-        "s11"
+        "s14"
       ],
       "produces": "the square described on the last join: a square equal to the sum of the given squares",
       "answers": "q822986e9b0"
     }
   ],
   "answer": [
-    "s12"
+    "s15"
   ]
 }

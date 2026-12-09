@@ -1,0 +1,62 @@
+{
+  "problem": "qc739500b88",
+  "solution": "sa2fd83c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, AD a median, G the centroid on it: AG twice GD",
+      "answers": "q86bea7712a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle PDA with G in DA, AG twice GD: the square on PA with twice the square on PD equals six times the square on GD with three times the square on PG",
+      "answers": "q1f4833e70c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "PD the median of triangle PBC: the squares on PB and PC equal twice the squares on PD and BD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "adding and taking twice the square on PD from each side: the squares on PA, PB, PC equal four times the square on GD, twice the square on GD, twice the square on BD and three times the square on PG"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "GD the median of triangle GBC: the squares on BG and CG equal twice the squares on GD and BD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "four times the square on GD is the square on AG: the squares on PA, PB, PC equal the squares on AG, BG, CG with three times the square on PG"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

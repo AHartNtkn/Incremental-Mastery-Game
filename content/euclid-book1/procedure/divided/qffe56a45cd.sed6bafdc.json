@@ -1,0 +1,60 @@
+{
+  "problem": "qffe56a45cd",
+  "solution": "sed6bafdc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P, Q the points where the circles cut; QP joined and produced beyond P; X any point in QP produced: the required point"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XY drawn from X touching the circle PQY",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XZ drawn from X touching the circle PQZ",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XQ cuts the circle PQY at P, Q and XY touches it: the square on XY equals the rectangle PX, XQ",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "XQ cuts the circle PQZ at P, Q and XZ touches it: the square on XZ equals the rectangle PX, XQ",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the squares on XZ and XY are equal, so XZ equals XY",
+      "answers": "q19cb1e0a87"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s6"
+  ]
+}

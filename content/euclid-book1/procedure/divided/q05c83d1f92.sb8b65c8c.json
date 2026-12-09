@@ -1,0 +1,40 @@
+{
+  "problem": "q05c83d1f92",
+  "solution": "sb8b65c8c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle, joined to every corner of the polygon: on each side of the polygon a triangle with its vertex at O and two radii for its other sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q8c18acafaa",
+      "produces": "these triangles have their three sides equal, each to each (two radii and an equal side of the polygon): they are equal, with their angles at the sides of the polygon equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "each of these triangles is isosceles: its two angles at the side of the polygon are equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "each angle of the polygon is made of two angles at the base of adjacent triangles, so it is double the one base angle they all share: all the angles of the polygon are equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

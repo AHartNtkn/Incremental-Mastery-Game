@@ -1,0 +1,60 @@
+{
+  "problem": "q97b2d19a20",
+  "solution": "scb9f73c6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two straight lines AC and CD laid in one straight line AD, CD cut off from AC produced",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "B the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB is half the sum of AC and CD, BC is half their difference",
+      "answers": "q63c86274c9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the squares on AC and CD together equal twice the square on AB together with twice the square on BC",
+      "answers": "qdd959f187d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the sum of the squares on the two lines AC, CD equals twice the square on half their sum (AB) together with twice the square on half their difference (BC)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AD taken as one line cut at C: the squares on its segments AC, CD together equal twice the square on half the line (AB) together with twice the square on the distance BC of the point of section C from the middle point B"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

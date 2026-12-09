@@ -11,19 +11,35 @@
       "answers": "qcd673df8c5"
     },
     {
-      "id": "s2",
+      "id": "s1b",
       "works_on": [
         "given:g2",
         "s1"
       ],
-      "produces": "OC joined; the straight line through C at right angles to OC, meeting the circle at A and B: the diameter AB",
+      "produces": "OC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1b"
+      ],
+      "produces": "the straight line through C at right angles to OC, meeting the circle at A and B: the diameter AB",
       "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "OA and OB joined"
     },
     {
       "id": "s3",
       "works_on": [
         "given:g2",
-        "s2"
+        "s2b"
       ],
       "produces": "the circle with centre O and radius OA"
     },
@@ -31,7 +47,8 @@
       "id": "s4",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s2b"
       ],
       "produces": "triangles ACO, BCO: AC equal to BC (radii), CO common, angles ACO and BCO right; so AO equal to BO",
       "answers": "q937ccc267d"

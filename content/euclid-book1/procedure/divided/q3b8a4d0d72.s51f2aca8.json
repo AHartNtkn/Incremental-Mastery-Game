@@ -7,7 +7,14 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "CD, DE two adjacent unequal sides of the polygon; CE joined; through D a straight line parallel to CE",
+      "produces": "CD, DE two adjacent unequal sides of the polygon; CE joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "through D a straight line parallel to CE",
       "answers": "qb54cd93a38"
     },
     {
@@ -22,27 +29,39 @@
       "id": "s3",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s7"
       ],
-      "produces": "from L a straight line at right angles to CE, meeting the parallel through D at K; triangle CKE isosceles, K other than D since CD, DE are unequal",
+      "produces": "from L a straight line at right angles to CE, meeting the parallel through D at K",
       "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "KC = KE: triangles CLK, ELK have CL = LE, LK common and the right angles at L equal",
+      "answers": "q937ccc267d"
     },
     {
       "id": "s4",
       "works_on": [
         "s1",
+        "s7",
         "s3"
       ],
-      "produces": "triangle CKE equals triangle CDE: same base CE, between the same parallels",
+      "produces": "triangle CKE equals triangle CDE: same base CE, between the same parallels CE and DK",
       "answers": "qf75018d619"
     },
     {
       "id": "s5",
       "works_on": [
         "s1",
-        "s3"
+        "s7",
+        "s8"
       ],
-      "produces": "CK, KE together less than CD, DE together: of the triangles on CE between the same parallels the isosceles one has the least sum of sides",
+      "produces": "CK, KE together less than CD, DE together: of the triangles on CE between the same parallels the isosceles one CKE has the least sum of sides, and CDE is not isosceles, CD, DE being unequal",
       "answers": "q7548948f62"
     },
     {

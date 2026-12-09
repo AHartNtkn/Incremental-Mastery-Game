@@ -1,0 +1,32 @@
+{
+  "problem": "q63c86274c9",
+  "solution": "sc41bde1c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to AD and DB together, and AC equal to CB, so AC (and CB) is half the sum of AD and DB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD, the greater part, exceeds AC by CD, and CB exceeds DB, the lesser part, by CD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "since AC equals CB, AD exceeds DB by twice CD, so CD is half the difference of AD and DB"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

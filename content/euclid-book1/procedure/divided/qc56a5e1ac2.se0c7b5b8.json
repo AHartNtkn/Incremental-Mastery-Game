@@ -3,42 +3,145 @@
   "solution": "se0c7b5b8",
   "steps": [
     {
-      "id": "s1",
+      "id": "pA",
       "works_on": [
         "given:g1",
         "given:g2",
         "given:g3"
       ],
-      "produces": "for each side A, B, C, D, E of the given polygon (its vertices the intersections (AB), (BC), (CD), (DE), (EA) of consecutive sides), its pole with respect to the given circle: the points A', B', C', D', E'",
+      "produces": "A', the pole of side A of the given polygon with respect to the given circle (the polygon's vertices being the intersections (AB), (BC), (CD), (DE), (EA) of consecutive sides)",
       "answers": "qb17adfca5d"
     },
     {
-      "id": "s2",
+      "id": "pB",
       "works_on": [
-        "s1"
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "B', the pole of side B of the given polygon with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "pC",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "C', the pole of side C of the given polygon with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "pD",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "D', the pole of side D of the given polygon with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "pE",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "E', the pole of side E of the given polygon with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "j",
+      "works_on": [
+        "pA",
+        "pB",
+        "pC",
+        "pD",
+        "pE"
       ],
       "produces": "the polygon A'B'C'D'E', formed by joining the poles A', B', C', D', E' in order"
     },
     {
-      "id": "s3",
+      "id": "qAB",
       "works_on": [
-        "s1",
-        "s2",
-        "given:g2"
+        "pA",
+        "pB",
+        "j",
+        "given:g2",
+        "given:g3"
       ],
-      "produces": "A'B' the join of the poles of the sides A and B, so the polar of their intersection, the vertex (AB); likewise B'C', C'D', D'E', E'A' the polars of the vertices (BC), (CD), (DE), (EA)",
+      "produces": "A'B' the join of the poles of sides A and B, so the polar of their intersection, the vertex (AB): (AB) is the pole of A'B'",
       "answers": "q7c13e5a4b6"
     },
     {
-      "id": "s4",
+      "id": "qBC",
       "works_on": [
-        "s1",
-        "s3"
+        "pB",
+        "pC",
+        "j",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "B'C' the join of the poles of sides B and C, so the polar of their intersection, the vertex (BC): (BC) is the pole of B'C'",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "qCD",
+      "works_on": [
+        "pC",
+        "pD",
+        "j",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "C'D' the join of the poles of sides C and D, so the polar of their intersection, the vertex (CD): (CD) is the pole of C'D'",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "qDE",
+      "works_on": [
+        "pD",
+        "pE",
+        "j",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "D'E' the join of the poles of sides D and E, so the polar of their intersection, the vertex (DE): (DE) is the pole of D'E'",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "qEA",
+      "works_on": [
+        "pE",
+        "pA",
+        "j",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "E'A' the join of the poles of sides E and A, so the polar of their intersection, the vertex (EA): (EA) is the pole of E'A'",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "f",
+      "works_on": [
+        "pA",
+        "pB",
+        "pC",
+        "pD",
+        "pE",
+        "j",
+        "qAB",
+        "qBC",
+        "qCD",
+        "qDE",
+        "qEA"
       ],
       "produces": "A'B'C'D'E' the polygon asked: its vertices A', B', C', D', E' are the poles of the sides A, B, C, D, E of the given polygon, and the vertices (AB), (BC), (CD), (DE), (EA) of the given polygon are the poles of its corresponding sides A'B', B'C', C'D', D'E', E'A'"
     }
   ],
   "answer": [
-    "s4"
+    "f"
   ]
 }

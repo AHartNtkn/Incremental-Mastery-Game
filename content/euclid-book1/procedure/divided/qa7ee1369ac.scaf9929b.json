@@ -1,0 +1,62 @@
+{
+  "problem": "qa7ee1369ac",
+  "solution": "scaf9929b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQR the triangle; the circles about the equilateral triangles on QR and RP, meeting again at A",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "each angle of an equilateral triangle a third of two right angles",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle PAR with the opposite angle of the equilateral triangle on RP makes two right angles: PAR two thirds of two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the same way angle QAR two thirds of two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the angles about A make four right angles: angle PAQ two thirds of two right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle PAQ with the opposite angle of the equilateral triangle on PQ makes two right angles: the circle about that triangle passes through A",
+      "answers": "q11bbb6d263"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

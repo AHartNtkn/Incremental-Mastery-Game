@@ -19,22 +19,31 @@
       "answers": "qe31ee85f79"
     },
     {
-      "id": "s3",
+      "id": "s3a",
       "works_on": [
         "given:g1",
-        "s1",
+        "s1"
+      ],
+      "produces": "straight lines through the points of division of AB parallel to BH",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s3a",
         "s2"
       ],
-      "produces": "straight lines through the points of division of AB parallel to BH: they divide AH into m + n equal parts and CG into n equal parts",
+      "produces": "the parallels through the points of division, which cut AB into equal parts, divide AH into m + n equal parts and CG into n equal parts",
       "answers": "q1a228335c0"
     },
     {
       "id": "s4",
       "works_on": [
+        "s3a",
         "s2",
         "s3"
       ],
-      "produces": "each part of CG equals each part of AH (opposite sides of the parallelograms the parallels make between AH and CG)",
+      "produces": "each part of CG equals a part of AH (opposite sides of the parallelograms the parallels make between AH and CG)",
       "answers": "q0b302a528b"
     },
     {
@@ -51,13 +60,23 @@
         "s1",
         "s2"
       ],
-      "produces": "HDFG and GFEB parallelograms: HD equal to GF and BE equal to GF",
+      "produces": "HDFG a parallelogram: HD equal to GF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "GFEB a parallelogram: BE equal to GF",
       "answers": "q0b302a528b"
     },
     {
       "id": "s7",
       "works_on": [
-        "s6"
+        "s6",
+        "s6b"
       ],
       "produces": "n times HD together with m times BE equals m + n times GF"
     },

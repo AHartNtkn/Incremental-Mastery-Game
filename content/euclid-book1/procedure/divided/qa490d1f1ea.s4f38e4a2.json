@@ -1,0 +1,41 @@
+{
+  "problem": "qa490d1f1ea",
+  "solution": "s4f38e4a2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCDE the given figure: AD joined, cutting it into the quadrilateral ABCD and the triangle ADE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a quadrilateral FGHK with FG equal to AB, GH to BC, HK to CD, KF to DA",
+      "answers": "q4c6edf8f16"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "on FK, on the other side of it from G and H, a triangle KLF with KL equal to DE and LF equal to EA",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "FGHKL a rectilineal figure with sides FG, GH, HK, KL, LF equal to AB, BC, CD, DE, EA"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

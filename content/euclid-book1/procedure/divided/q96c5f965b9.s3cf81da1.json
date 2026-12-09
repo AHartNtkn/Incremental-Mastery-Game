@@ -1,0 +1,75 @@
+{
+  "problem": "q96c5f965b9",
+  "solution": "s3cf81da1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; D, E, F the middle points of BC, CA, AB; EO, FO the lines at right angles to AC, AB through E, F"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EO and FO meet, at O",
+      "answers": "qc6026cae6b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OA, OB, OC, OD joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles OEA, OEC: AE equals EC, OE common, the right angles AEO, CEO equal; so OA equals OC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles OFA, OFB: AF equals FB, OF common, the right angles AFO, BFO equal; so OA equals OB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "OB equals OC (both equal OA)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "produces": "triangles OBD, OCD: BD equals CD, OD common, OB equals OC; so angle ODB equals angle ODC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the adjacent angles ODB, ODC are equal, so OD is at right angles to BC: the line at right angles to BC through D passes through O, and the three lines meet at O"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

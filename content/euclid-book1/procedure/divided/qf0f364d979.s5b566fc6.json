@@ -1,0 +1,49 @@
+{
+  "problem": "qf0f364d979",
+  "solution": "s5b566fc6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qc9d877627a",
+      "produces": "X, Z the centres of the outer and inner circles, Y the centre of a third circle touching the outer at S and the inner at O; P, Q, R the radii of the outer, third and inner circles: X, Y, S in one straight line (the third circle touching the outer internally)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qc1f944a1d8",
+      "produces": "Z, O, Y in one straight line (the third circle touching the inner externally)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XY = XS - YS = P - Q"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "YZ = YO + OZ = Q + R"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "XY + YZ = P + R, the same for every third circle"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

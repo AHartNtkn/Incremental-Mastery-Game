@@ -1,0 +1,42 @@
+{
+  "problem": "q6c46f8a153",
+  "solution": "sbbbc705e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, BD the perpendicular from B to the base AC: triangle BDC right-angled at D, so the square on BC equals the squares on BD and DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle BDA right-angled at D, so the square on AB equals the squares on AD and DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the squares on AB and BC together equal the squares on AB, BD, DC and also the squares on AD, DB, BC: so the squares on AB, BD, DC together equal the squares on AD, BD, BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "taking the square on BD from both: the squares on AB and CD together equal the squares on BC and AD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

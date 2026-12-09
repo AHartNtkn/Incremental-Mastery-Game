@@ -5,67 +5,168 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g1",
         "given:g2"
       ],
-      "produces": "A the centre of the larger circle, radius a; B the centre of the smaller, radius b; a straight line parallel to the given line at distance b from it, on the side remote from A"
+      "produces": "A the centre of the larger given circle, B of the smaller"
     },
     {
-      "id": "s2",
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a straight line at right angles to the given line from a point of it, on the side of it away from A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "on that perpendicular, from the given line, a part equal to the radius of the smaller circle",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "through the end of that part a straight line parallel to the given line: on the side of it away from A, at a distance from it equal to the radius of the smaller circle",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s9",
       "works_on": [
         "given:g2",
         "s1"
       ],
-      "produces": "a circle with centre A and radius a less b"
+      "produces": "from a radius of the larger circle a part equal to the radius of the smaller cut off: the remainder the difference of the radii",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "the circle with centre A and radius equal to the difference of the radii of the given circles"
     },
     {
       "id": "s3",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s8"
       ],
-      "produces": "a circle through B touching the circle of s2 externally and touching the parallel line; P its centre, R its radius",
+      "produces": "a circle through B touching the circle with centre A externally and touching the parallel line; P its centre",
       "answers": "q1cec0ace68"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "from a radius of the circle with centre P a part equal to the radius of the smaller given circle cut off: the remainder its excess over that radius",
+      "answers": "q3bb437485e"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1",
+        "s3",
+        "s10"
+      ],
+      "produces": "the circle with centre P and radius equal to the radius of the circle found less the radius of the smaller given circle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "PN, the radius to the point N where the circle found touches the parallel, perpendicular to the parallel",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s8",
+        "s11"
+      ],
+      "produces": "PN perpendicular to the given line also, meeting it at R between P and N",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s7",
+        "s8",
+        "s12"
+      ],
+      "produces": "RN, the part of PN between the parallels, equal to the perpendicular part of s7, so to the radius of the smaller circle",
+      "answers": "q9990895b3e"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s11",
+        "s13"
+      ],
+      "produces": "PR, PN less RN, equal to the radius of the circle with centre P of s4: R lies on that circle"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1",
+        "s12",
+        "s14"
+      ],
+      "produces": "the circle of s4 touches the given line at R, the line being at right angles to its radius PR at R",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2",
         "s3"
       ],
-      "produces": "the circle with centre P and radius R less b"
+      "produces": "PA equal to the radius of the circle found together with the difference of the radii of the given circles, the two touching externally",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s4",
+        "s16"
+      ],
+      "produces": "PA equal to the radius of the circle of s4 together with the radius of the larger given circle: the circle of s4 touches it externally",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "PB, the radius of the circle found, equal to the radius of the circle of s4 together with the radius of the smaller given circle: the circle of s4 touches it externally",
+      "answers": "q4096c37af2"
     },
     {
       "id": "s5",
       "works_on": [
-        "s1",
-        "s3",
-        "s4"
+        "s15",
+        "s17",
+        "s18"
       ],
-      "produces": "P is at distance R from the parallel, which lies b beyond the given line: P is at distance R less b from the given line, so the circle of s4 touches it"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4"
-      ],
-      "produces": "PB equals R, that is (R less b) together with b: the circle of s4 touches the smaller circle externally"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "PA equals R together with (a less b), that is (R less b) together with a: the circle of s4 touches the larger circle externally"
+      "produces": "the circle of s4 touches the given line and touches both given circles externally"
     }
   ],
   "answer": [
-    "s5",
-    "s6",
-    "s7"
+    "s5"
   ]
 }

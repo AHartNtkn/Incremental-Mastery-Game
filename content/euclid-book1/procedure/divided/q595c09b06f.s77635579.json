@@ -7,8 +7,8 @@
       "works_on": [
         "given:g1"
       ],
-      "answers": "q212b3bfc43",
-      "produces": "A, B the centres; the radical axis LO is a straight line at right angles to AB, meeting it at O"
+      "produces": "A, B the centres; the radical axis LO is a straight line at right angles to AB, meeting it at O",
+      "answers": "q212b3bfc43"
     },
     {
       "id": "s2",
@@ -16,16 +16,25 @@
         "given:g1",
         "given:g2"
       ],
-      "answers": "q36dd9e88a9",
-      "produces": "P the given point; PC, PD tangents from P to the circles with centres A, B, touching at C, D"
+      "produces": "P the given point; PC the tangent from P to the circle with centre A, touching it at C",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PD the tangent from P to the circle with centre B, touching it at D",
+      "answers": "q36dd9e88a9"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "answers": "q56f9d57619",
-      "produces": "M the middle point of AB"
+      "produces": "M the middle point of AB",
+      "answers": "q56f9d57619"
     },
     {
       "id": "s4",
@@ -33,17 +42,46 @@
         "s1",
         "given:g2"
       ],
-      "answers": "qac5d1a7d69",
-      "produces": "PN perpendicular to AB, N its foot"
+      "produces": "PN perpendicular to AB, N its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5a",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "PK perpendicular from P to LO, K its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "PN parallel to LO, both being at right angles to AB",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5c",
+      "works_on": [
+        "s1",
+        "s5a"
+      ],
+      "produces": "PK parallel to AB, both being at right angles to LO",
+      "answers": "qe31ee85f79"
     },
     {
       "id": "s5",
       "works_on": [
         "s4",
-        "s1"
+        "s5a",
+        "s5b",
+        "s5c"
       ],
-      "answers": "q0b302a528b",
-      "produces": "PN and LO both at right angles to AB, so parallel; with the perpendicular from P on LO they make a rectangle, and NO equals the perpendicular from P on LO"
+      "produces": "PNOK a parallelogram, so NO equals PK, the perpendicular from P on LO",
+      "answers": "q0b302a528b"
     },
     {
       "id": "s6",
@@ -51,40 +89,40 @@
         "s3",
         "s4"
       ],
-      "answers": "q9f524c3667",
-      "produces": "in triangle PAB: square on PA - square on PB = 2 rectangle AB, MN"
+      "produces": "in triangle PAB: the difference of the squares on PA and PB = 2 rectangle AB, MN, the square on PA being the greater when N is on B's side of M",
+      "answers": "q9f524c3667"
     },
     {
       "id": "s7",
       "works_on": [
         "s2"
       ],
-      "answers": "q61de11c396",
-      "produces": "angle PCA a right angle"
+      "produces": "angle PCA a right angle",
+      "answers": "q61de11c396"
     },
     {
       "id": "s8",
       "works_on": [
-        "s2"
+        "s2b"
       ],
-      "answers": "q61de11c396",
-      "produces": "angle PDB a right angle"
+      "produces": "angle PDB a right angle",
+      "answers": "q61de11c396"
     },
     {
       "id": "s9",
       "works_on": [
         "s7"
       ],
-      "answers": "q15a305bc26",
-      "produces": "square on PA = square on PC + square on AC"
+      "produces": "square on PA = square on PC + square on AC",
+      "answers": "q15a305bc26"
     },
     {
       "id": "s10",
       "works_on": [
         "s8"
       ],
-      "answers": "q15a305bc26",
-      "produces": "square on PB = square on PD + square on BD"
+      "produces": "square on PB = square on PD + square on BD",
+      "answers": "q15a305bc26"
     },
     {
       "id": "s11",
@@ -95,47 +133,148 @@
       "produces": "(square on PA - square on PB) - (square on PC - square on PD) = square on AC - square on BD, the difference of the squares on the radii"
     },
     {
+      "id": "s12a",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OX the tangent from O to the circle with centre A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s12b",
+      "works_on": [
+        "s12a"
+      ],
+      "produces": "AX perpendicular to OX",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12c",
+      "works_on": [
+        "s12b"
+      ],
+      "produces": "square on OX together with square on AX equal to square on AO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12d",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OY the tangent from O to the circle with centre B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s12e",
+      "works_on": [
+        "s12d"
+      ],
+      "produces": "BY perpendicular to OY",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12f",
+      "works_on": [
+        "s12e"
+      ],
+      "produces": "square on OY together with square on BY equal to square on OB",
+      "answers": "q15a305bc26"
+    },
+    {
       "id": "s12",
+      "works_on": [
+        "s1",
+        "s12c",
+        "s12f"
+      ],
+      "produces": "OX equal to OY, O being on the radical axis; AX equal to AC and BY to BD, radii: so square on AC - square on BD = square on AO - square on OB"
+    },
+    {
+      "id": "s13a",
       "works_on": [
         "s1"
       ],
-      "produces": "O on the radical axis, so the tangents from O are equal; each tangent's square is the square on O's distance from the centre less the square on the radius: square on AO - square on AC = square on OB - square on BD, so square on AC - square on BD = square on AO - square on OB"
+      "produces": "square on AO - square on OB equal to the rectangle under the sum and the difference of AO and OB",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s13b",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "MO half the difference of AO and OB, AB being bisected at M and divided at O",
+      "answers": "q63c86274c9"
     },
     {
       "id": "s13",
       "works_on": [
-        "s3",
-        "s1"
+        "s13a",
+        "s13b"
       ],
-      "produces": "O in the line AB with middle point M: square on AO - square on OB = 2 rectangle AB, MO"
+      "produces": "the sum of AO and OB being AB and their difference twice MO: square on AO - square on OB = 2 rectangle AB, MO"
+    },
+    {
+      "id": "s14d",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "where N falls: beyond O from M, between M and O, or on the other side of M from O",
+      "decides": [
+        "s14",
+        "s16",
+        "s17"
+      ]
     },
     {
       "id": "s14",
       "works_on": [
+        "s14d",
         "s6",
         "s11",
         "s12",
         "s13"
       ],
-      "produces": "square on PC - square on PD = 2 rectangle AB, MN - 2 rectangle AB, MO = 2 rectangle AB, NO"
+      "produces": "N beyond O from M: square on PC - square on PD = 2 rectangle AB, MN - 2 rectangle AB, MO = 2 rectangle AB, NO"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14d",
+        "s6",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "N between M and O: square on PD - square on PC = 2 rectangle AB, MO - 2 rectangle AB, MN = 2 rectangle AB, NO"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14d",
+        "s6",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "N on the other side of M from O, the square on PB now the greater: square on PD - square on PC = 2 rectangle AB, MN + 2 rectangle AB, MO = 2 rectangle AB, NO"
     },
     {
       "id": "s15",
       "works_on": [
         "s14",
+        "s16",
+        "s17",
         "s5"
       ],
-      "produces": "the difference of the squares on the tangents = twice the rectangle under AB and the perpendicular from P on the radical axis"
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "s15"
-      ],
-      "produces": "for P placed so that N falls on the other side of O or of M, the same steps with MN and MO added or subtracted accordingly give the same result: it holds for every position of P"
+      "produces": "in every position of P, the difference of the squares on the tangents = twice the rectangle under AB and NO, the perpendicular from P on the radical axis"
     }
   ],
   "answer": [
-    "s16"
+    "s15"
   ]
 }

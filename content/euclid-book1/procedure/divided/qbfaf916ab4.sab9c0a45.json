@@ -29,24 +29,47 @@
     {
       "id": "s4",
       "works_on": [
+        "given:g1",
         "s3"
       ],
-      "produces": "the perpendicular from M on AB bisects AB, so it passes through the centre O of the circle"
+      "produces": "M, equally distant from A and B, lies on the straight line bisecting AB at right angles",
+      "answers": "q1b4697f341"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "O, the centre of the circle, equally distant from A and B, lies on that line too: OM is the straight line bisecting AB at right angles",
+      "answers": "q1b4697f341"
     },
     {
       "id": "s5",
       "works_on": [
-        "s4"
+        "given:g1",
+        "s4b"
       ],
-      "produces": "the tangent at M, being at right angles to the radius OM, is parallel to AB"
+      "produces": "the straight line through M at right angles to the radius OM touches the circle at M only",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s4b",
+        "s5"
+      ],
+      "produces": "that touching line and AB, both at right angles to OM, are parallel",
+      "answers": "qe31ee85f79"
     },
     {
       "id": "s6",
       "works_on": [
         "s2",
-        "s5"
+        "s5",
+        "s5b"
       ],
-      "produces": "every other point P of the arc lies between that tangent and AB, so its perpendicular PN on AB is less than M's; PN is greatest, and so triangle APB is greatest, when P is M"
+      "produces": "every other point P of the arc lies between that touching line and AB, so its perpendicular PN on AB is less than M's; PN is greatest, and so triangle APB is greatest, when P is M"
     }
   ],
   "answer": [

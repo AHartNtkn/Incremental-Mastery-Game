@@ -3,10 +3,24 @@
   "solution": "sb04cdb65",
   "steps": [
     {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the angle at B is acute or obtuse",
+      "decides": [
+        "s1",
+        "s2",
+        "s4",
+        "s5"
+      ]
+    },
+    {
       "id": "s1",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s7"
       ],
       "produces": "the angle at B acute: twice the rectangle CB, BD equals the squares on CB, BA less the square on AC",
       "answers": "q4081989261"
@@ -15,7 +29,8 @@
       "id": "s2",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s7"
       ],
       "produces": "the angle at B acute: twice the rectangle AB, BE equals the squares on AB, BC less the square on AC",
       "answers": "q4081989261"
@@ -32,7 +47,8 @@
       "id": "s4",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s7"
       ],
       "produces": "the angle at B obtuse: twice the rectangle CB, BD equals the square on AC less the squares on CB, BA",
       "answers": "qcf1d5041d9"
@@ -41,7 +57,8 @@
       "id": "s5",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s7"
       ],
       "produces": "the angle at B obtuse: twice the rectangle AB, BE equals the square on AC less the squares on AB, BC",
       "answers": "qcf1d5041d9"

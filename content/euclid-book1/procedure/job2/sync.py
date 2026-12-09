@@ -40,22 +40,27 @@ for pid, p in old.items():
         merged[pid] = max(set(homes), key=homes.count)
 
 removed, moved = [], 0
+missing_path = here / "missing.json"
+missing = json.loads(missing_path.read_text()) if missing_path.exists() else {}
 for f in sorted((proc / "divided").glob("*.json")):
     d = json.loads(f.read_text())
     t = old_text(d["problem"], d["solution"])
     home = by_text.get(t)
-    for s in d["steps"]:
-        if "answers" in s:
-            s["answers"] = merged.get(s["answers"], s["answers"])
-    if t is None or home is None or any(s.get("answers") not in cur_ids for s in d["steps"] if "answers" in s):
+    if t is None or home is None:
         removed.append(f.stem)
         f.unlink()
         continue
     d["problem"], d["solution"] = home
+    for s in d["steps"]:
+        if "answers" in s:
+            s["answers"] = merged.get(s["answers"], s["answers"])
+            if s["answers"] not in cur_ids:
+                missing.setdefault(".".join(home), []).append(f"{s['id']}: rested on {s.pop('answers')}, dropped by job 1")
     f.unlink()
     (proc / "divided" / f"{home[0]}.{home[1]}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
     moved += 1
 
+missing_path.write_text(json.dumps(dict(sorted(missing.items())), indent=2, ensure_ascii=False) + "\n")
 nd_path = here / "not_divided.json"
 nd = json.loads(nd_path.read_text())
 kept = {}

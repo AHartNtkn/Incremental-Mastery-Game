@@ -25,7 +25,8 @@
         "s1",
         "s2"
       ],
-      "produces": "F on BC produced beyond C with EF equal to D (F lies beyond C, D being greater than EC)"
+      "produces": "BC produced beyond C; F on it with EF equal to D (F lies beyond C, D being greater than EC)",
+      "answers": "q3bb437485e"
     },
     {
       "id": "s4",
@@ -37,16 +38,61 @@
       "answers": "q49d9d2f47e"
     },
     {
+      "id": "s4b",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square on EF equals the square on D",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
       "id": "s5",
       "works_on": [
         "s2",
-        "s3",
-        "s4"
+        "s4",
+        "s4b"
       ],
       "produces": "rectangle BF, FC equals the square on A, the square on EC being taken from the equal squares on EF and D: F divides BC externally as required"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CB produced beyond B; G on it with EG equal to D",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "rectangle CG, GB together with the square on EB equals the square on EG, CB being bisected at E and produced to G",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the square on EG equals the square on D",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "produces": "rectangle CG, GB equals the square on A, the square on EB (equal to EC) being taken from the equal squares on EG and D: G, as far from E as F, also divides BC externally as required"
     }
   ],
   "answer": [
-    "s5"
+    "s5",
+    "s9"
   ]
 }

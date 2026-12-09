@@ -1,0 +1,67 @@
+{
+  "problem": "q2f9b20692b",
+  "solution": "s0c13cd94",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, Z and Y the middle points of AB and AC; ZY produced to V with YV equal to ZY",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CV joined; angle AYZ equal to the vertically opposite angle CYV",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangles AYZ, CYV: AZ equal to CV, angle ZAY equal to angle VCY",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "CV parallel to AZ",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "CV equal and parallel to BZ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "ZV equal and parallel to BC",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "ZY parallel to BC"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

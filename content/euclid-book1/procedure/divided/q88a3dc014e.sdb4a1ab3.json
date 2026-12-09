@@ -1,0 +1,109 @@
+{
+  "problem": "q88a3dc014e",
+  "solution": "sdb4a1ab3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle XYZ inscribed in QPR, centre A, touching QP, PR, RQ at X, Y, Z",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AX joined, at right angles to QP",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AY joined, at right angles to PR",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AX and PR, both at right angles to QP, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AY and QP, both at right angles to PR, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "PXAY a parallelogram (a square, AX being equal to AY): PX equal to AY, PY equal to AX",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diameter of the inscribed circle equals XA and AY together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle QPR right, its vertex on the circumscribed circle: QR a diameter of that circle",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the tangents from R: RZ equal to RY",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the tangents from Q: QZ equal to QX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the diameter of the circumscribed circle QR equals RZ and ZQ together, that is RY and QX together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s7",
+        "s11"
+      ],
+      "produces": "the two diameters together equal XA, AY, QX, RY together, that is PY, PX, QX, RY together: QP and PR together"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

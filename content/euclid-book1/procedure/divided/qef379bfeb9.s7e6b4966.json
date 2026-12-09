@@ -1,0 +1,96 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "s7e6b4966",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle about ABCD",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OA, OB, OC, OD joined, all equal: triangles AOB, BOC, COD, DOA isosceles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle OAB equal to angle OBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle OAD equal to angle ODA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle BAD equal to the sum of angles OBA and ODA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle OCB equal to angle OBC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle OCD equal to angle ODC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle BCD equal to the sum of angles OBC and ODC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "angles BAD and BCD together equal angles ABC and ADC together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the four angles of ABCD together equal four right angles",
+      "answers": "q94fb4c4924"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angles BAD and BCD together equal two right angles, and angles ABC and ADC together equal two right angles"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

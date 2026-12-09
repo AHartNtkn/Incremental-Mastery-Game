@@ -8,20 +8,20 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "ABC with perpendiculars AD on BC and BE on CA meeting at the orthocentre O; AD produced meets the circle at G; BG joined"
+      "produces": "BG joined, G the point where the perpendicular AD produced meets the circle about ABC"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:g2"
       ],
-      "produces": "the angles EOA and DOB are vertically opposite, so equal",
+      "produces": "AD and BE, the perpendiculars on BC and CA, cut at the orthocentre O: the angles EOA and DOB are vertically opposite, so equal",
       "answers": "q6f8c3b3ad0"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
+        "given:g2",
         "s2"
       ],
       "produces": "in the triangles OEA, ODB the right angles OEA, ODB are equal and EOA equals DOB, so the remaining angle EAO equals DBO",
@@ -30,9 +30,10 @@
     {
       "id": "s4",
       "works_on": [
+        "given:g2",
         "s1"
       ],
-      "produces": "the angles CAG and CBG in the same segment are equal",
+      "produces": "the angles CAG and CBG in the same segment of the circle about ABC are equal",
       "answers": "q111a76fea5"
     },
     {
@@ -41,11 +42,12 @@
         "s3",
         "s4"
       ],
-      "produces": "the angle DBO equals the angle DBG"
+      "produces": "angle DBO equals EAO, which is CAG, which equals CBG, which is DBG: angle DBO equals angle DBG"
     },
     {
       "id": "s6",
       "works_on": [
+        "given:g2",
         "s1",
         "s5"
       ],

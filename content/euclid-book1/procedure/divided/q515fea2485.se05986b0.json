@@ -7,19 +7,29 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "circles ABC and CDE touching internally at C; supposing F the centre of both: FC joined, and a straight line FEB drawn meeting the inner circumference at E and the outer at B"
+      "produces": "circles ABC and CDE touching internally at C; supposing F the centre of both: FC joined"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a straight line FEB drawn from F meeting the inner circumference at E and the outer at B"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1",
+        "s1b"
       ],
       "produces": "F the centre of ABC: FC = FB"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s1",
+        "s1b"
       ],
       "produces": "F the centre of CDE: FC = FE"
     },
@@ -35,7 +45,7 @@
       "id": "s5",
       "works_on": [
         "s4",
-        "s1"
+        "s1b"
       ],
       "produces": "FE, reaching only the inner circle, is less than FB: the less equal to the greater is impossible, so the circles have not the same centre"
     }

@@ -1,0 +1,42 @@
+{
+  "problem": "q6be7018730",
+  "solution": "s8326902f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC joined; the circle with centre A and radius AC cutting the given circle again at D, in the arc of the larger segment; AD, DB, BC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD equal to AC, radii of the circle with centre A"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "chords AC and AD equal in the given circle, so arc AC equal to arc AD",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angles DBA and CBA at the circumference stand on the equal arcs AD and AC, so are equal: AB bisects angle DBC, and D is the point required",
+      "answers": "q365a4640e4"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

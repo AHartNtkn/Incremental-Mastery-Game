@@ -1,0 +1,48 @@
+{
+  "problem": "q116f0cfbaf",
+  "solution": "seac96502",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC and DEF the equal triangles on bases AB and DE between the same parallels; supposing DE greater than AB, DG cut off from DE equal to AB, and GF joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ABC and DGF on the equal bases AB and DG between the same parallels: triangle DGF equal to triangle ABC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangle DEF equal to triangle DGF, a part of it, which is impossible: DE is not greater than AB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "likewise, with the triangles exchanged, AB is not greater than DE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AB equal to DE"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

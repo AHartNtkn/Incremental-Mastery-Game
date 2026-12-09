@@ -3,19 +3,35 @@
   "solution": "s7d861eb8",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1"
       ],
-      "produces": "a point D taken anywhere in AB; from AC, AE cut off equal to AD",
+      "produces": "a point D taken anywhere in AB"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "s0"
+      ],
+      "produces": "from AC, AE cut off equal to AD",
       "answers": "q3bb437485e"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "s0",
+        "s1"
+      ],
+      "produces": "DE joined"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1b"
       ],
-      "produces": "DE joined; on DE, on the side away from A, the equilateral triangle DEF",
+      "produces": "on DE, on the side away from A, the equilateral triangle DEF",
       "answers": "q05933ec3e6"
     },
     {

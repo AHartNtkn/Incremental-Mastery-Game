@@ -1,0 +1,72 @@
+{
+  "problem": "qf4c3d45e93",
+  "solution": "se386bf02",
+  "steps": [
+    {
+      "id": "d1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "ACB right-angled at C, O the middle point of the hypotenuse AB: ON drawn parallel to BC, meeting AC at N; CO joined"
+    },
+    {
+      "id": "d2",
+      "works_on": [
+        "d1"
+      ],
+      "answers": "qab2ce0ef97",
+      "produces": "ON through the middle point of AB parallel to BC: N is the middle point of AC"
+    },
+    {
+      "id": "d3",
+      "works_on": [
+        "d1"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "ON parallel to BC and angle C right: the angles at N are right angles"
+    },
+    {
+      "id": "d4",
+      "works_on": [
+        "d2",
+        "d3"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "triangles ONC, ONA: NC = NA, ON common, the angles at N equal: OC = OA, and OA = OB, so OC = OA = OB"
+    },
+    {
+      "id": "c1",
+      "works_on": [],
+      "answers": "qe1d9187530",
+      "produces": "conversely, a triangle ABC with a point O in AB such that OA = OB = OC: in isosceles triangle OAC, angle OAC = angle OCA"
+    },
+    {
+      "id": "c2",
+      "works_on": [],
+      "answers": "qe1d9187530",
+      "produces": "in isosceles triangle OBC, angle OBC = angle OCB"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "c1",
+        "c2"
+      ],
+      "produces": "angle ACB = angle OCA + angle OCB = angle CAB + angle CBA"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "c3"
+      ],
+      "answers": "q4b0302e833",
+      "produces": "one angle of the triangle equals the other two together: angle ACB is a right angle"
+    }
+  ],
+  "answer": [
+    "d4",
+    "c4"
+  ]
+}

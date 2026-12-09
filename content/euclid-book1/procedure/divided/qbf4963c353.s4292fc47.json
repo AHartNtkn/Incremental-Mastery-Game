@@ -1,0 +1,52 @@
+{
+  "problem": "qbf4963c353",
+  "solution": "s4292fc47",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to the given sum: C its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the given difference bisected: half the difference",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "D in CB with CD equal to half the difference",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AB divided unequally at D: CD half the difference of AD and DB",
+      "answers": "q0aa5d8205e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s1"
+      ],
+      "produces": "AD and DB together equal AB, the given sum, and their difference is twice CD, the given difference: AD and DB the required lines"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

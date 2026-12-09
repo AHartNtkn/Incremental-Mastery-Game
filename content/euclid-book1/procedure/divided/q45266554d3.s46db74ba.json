@@ -5,48 +5,23 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g2"
+        "given:g1"
       ],
-      "produces": "with A the given line and BCDEFG... the figure: BD, BE, BF, ... joined, dividing the figure into the triangles BCD, BDE, BEF, ..."
+      "produces": "a right angle, made by a straight line at right angles to the given line A at a point of it",
+      "answers": "qf1d9fb3b5f"
     },
     {
       "id": "s2",
       "works_on": [
         "given:g1",
+        "given:g2",
         "s1"
       ],
-      "produces": "a rectangle LP, with a side LM equal to A, equal to the triangle BCD",
-      "answers": "q9b7aadc5fe"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "a rectangle equal to the triangle BDE applied to the side of LP opposite LM, which is equal to A",
-      "answers": "q9b7aadc5fe"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "in turn, for each remaining triangle BEF, BFG, ..., a rectangle equal to it applied to the side, equal to A, of the rectangle last made, until the figure is used up",
-      "answers": "q9b7aadc5fe"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "the rectangles together are one rectangle with a side equal to A, their sides meeting at two right angles and so lying in straight lines, and it equals the triangles together, that is the figure"
+      "produces": "a parallelogram on A equal to the figure BCDEFG... with an angle equal to the right angle, so a rectangle: the triangles BCD, BDE, BEF, ... made by joining BD, BE, BF, ... applied in turn to A and the sides equal to it",
+      "answers": "q5f15af6609"
     }
   ],
   "answer": [
-    "s5"
+    "s2"
   ]
 }

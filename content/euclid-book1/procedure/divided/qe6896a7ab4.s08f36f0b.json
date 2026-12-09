@@ -31,16 +31,34 @@
       "works_on": [
         "s3"
       ],
-      "produces": "Q any point of that circle: the straight line through Q at right angles to AQ, meeting the circumference at D' and E'",
+      "produces": "Q any point of that circle: the straight line through Q at right angles to AQ, meeting the given circle at D' and E'",
       "answers": "qf1d9fb3b5f"
     },
     {
       "id": "s5",
       "works_on": [
-        "s2",
         "s4"
       ],
-      "produces": "AQ at right angles to D'E' bisects it at Q, and the square on QE' equals the square on AE' less the square on AQ, that is the square on PE: D'E' equals the given chord, a position of it with Q its middle point; the locus of P is the whole circle with centre A"
+      "produces": "AQ, through the centre and at right angles to D'E', bisects it at Q",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on QE' equals the square on AE' less the square on AQ",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5",
+        "s9"
+      ],
+      "produces": "AE' equal to AE and AQ equal to AP, so QE' equals PE and D'E' equals DE: D'E' is a position of the chord with Q its middle point; the locus of the middle point is the whole circle with centre A and radius AP"
     },
     {
       "id": "s6",
@@ -54,14 +72,52 @@
     {
       "id": "s7",
       "works_on": [
-        "s3",
         "s6"
       ],
-      "produces": "R any point of the circle with centre A and radius AB: a point P' of the circle with centre A and radius AP with the angle AP'R right, so that P'R equals PB; the chord through P' at right angles to AP' is a position of the chord with middle point P', and R its point at distance PB from P' on B's side: the locus of B is the whole circle with centre A"
+      "produces": "R any point of the circle with centre A and radius AB: on AR the triangle AP'R with AP' equal to AP and P'R equal to PB, its sides being those of the triangle APB, made so that R lies from P' on the side B lies from P",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the triangles AP'R and APB having their three sides equal, the angle AP'R equals the right angle APB: R lies on the straight line through P' at right angles to AP'",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s7",
+        "s11"
+      ],
+      "produces": "P' lies on the circle with centre A and radius AP: that straight line meets the given circle at D'' and E'', and AP', through the centre and at right angles to D''E'', bisects it at P'",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "the square on P'E'' equals the square on AE'' less the square on AP'",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s6",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "P'E'' equals PE, so D''E'' is a position of the chord with middle point P', and R is on it at distance PB from P' on B's side, PB being less than PE: R is a position of B; the locus of B is the whole circle with centre A and radius AB"
     }
   ],
   "answer": [
-    "s5",
-    "s7"
+    "s10",
+    "s14"
   ]
 }

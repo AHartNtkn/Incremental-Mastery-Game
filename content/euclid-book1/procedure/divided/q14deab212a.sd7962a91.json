@@ -1,0 +1,213 @@
+{
+  "problem": "q14deab212a",
+  "solution": "sd7962a91",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PA meeting CB at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle OAC, that is PAC, equal to angle PRC in the same segment: half the angle R of PQR",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle ACX, that is ACR, equal to angle APR in the same segment: half the angle P",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle XCO, that is RCB, equal to angle RQB in the same segment: half the angle Q",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles OAC and ACO together equal half the angles P, Q, R together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles P, Q, R together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angles OAC and ACO together equal one right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in triangle ACO, angle AOC a right angle: PA perpendicular to CB",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QB meeting AC at O'"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle O'BA, that is QBA, equal to angle QPA in the same segment: half the angle P of PQR",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle BAX, that is BAP, equal to angle BQP in the same segment: half the angle Q",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle XAO', that is PAC, equal to angle PRC in the same segment: half the angle R",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "angles O'BA and BAO' together equal half the angles Q, R, P together"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s6"
+      ],
+      "produces": "angles O'BA and BAO' together equal one right angle"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "in triangle BAO', angle BO'A a right angle: QB perpendicular to AC",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "RC meeting BA at O''"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle O''CB, that is RCB, equal to angle RQB in the same segment: half the angle Q of PQR",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle CBX, that is CBQ, equal to angle CRQ in the same segment: half the angle R",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle XBO'', that is QBA, equal to angle QPA in the same segment: half the angle P",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "produces": "angles O''CB and CBO'' together equal half the angles R, P, Q together"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s20",
+        "s6"
+      ],
+      "produces": "angles O''CB and CBO'' together equal one right angle"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "in triangle CBO'', angle CO''B a right angle: RC perpendicular to BA",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s8",
+        "s15",
+        "s22",
+        "given:g2"
+      ],
+      "produces": "PA, QB, RC, the perpendiculars from A, B, C on the opposite sides of ABC, meet at X: X the orthocentre of ABC"
+    }
+  ],
+  "answer": [
+    "s23"
+  ]
+}

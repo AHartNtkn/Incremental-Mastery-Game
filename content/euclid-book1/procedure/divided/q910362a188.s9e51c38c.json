@@ -1,0 +1,68 @@
+{
+  "problem": "q910362a188",
+  "solution": "s9e51c38c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the middle point of the arc CD of the circle about ACD: arc CP equal to arc DP; DP, CP, AP joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CAP equal to angle DAP, standing on the equal arcs CP and DP: AP bisects angle CAD (that is, angle BAD)",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AB equal to AD, so AP, meeting BD at R, bisects BD at right angles",
+      "answers": "q8073b8dd96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CAP equal to angle CDP, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "angle CDB equal to angle BAD, so angle CDP is half angle CDB: DP bisects angle BDC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "DB equal to DC, so DP, meeting BC at Q, bisects BC at right angles",
+      "answers": "q8073b8dd96"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "P, the meeting point of the straight lines bisecting BD and BC at right angles, is the centre of the circle about triangle DBC",
+      "answers": "qbeb466fa00"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

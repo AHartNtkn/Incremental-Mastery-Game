@@ -1,0 +1,42 @@
+{
+  "problem": "q4ffe09d7c9",
+  "solution": "s5085c2fa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the isosceles triangle, BE and CE bisecting the base angles and meeting at E, BC produced to D: the exterior angle ECD of triangle EBC equal to angles CBE and BEC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angle ACE equal to angle CBE (halves of equal angles)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle ECD equal to angles ACE and ACD together, so angle BEC equal to the exterior angle ACD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

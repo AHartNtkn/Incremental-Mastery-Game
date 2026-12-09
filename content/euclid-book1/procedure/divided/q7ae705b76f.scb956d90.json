@@ -11,16 +11,44 @@
       "produces": "O the centre of the inscribed circle and E its point of contact with BC, OE equal to r; O' the centre of the escribed circle touching BC and E' its point of contact with AC produced beyond C, O'E' equal to r'"
     },
     {
+      "id": "s1a",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OE, the radius to the point of contact with BC, at right angles to BC",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "O'E', the radius to the point of contact with AC produced, at right angles to CE'",
+      "answers": "q61de11c396"
+    },
+    {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "CO bisects angle ACB; CO' bisects angle BCE'"
+      "produces": "CO bisects angle ACB, CA and CB touching the inscribed circle",
+      "answers": "qaeb03f0b24"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CO' bisects angle BCE', CB and CE' touching the escribed circle",
+      "answers": "qaeb03f0b24"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s2",
+        "s2b"
       ],
       "produces": "CO at right angles to CO'",
       "answers": "qf97c6e2f10"
@@ -29,6 +57,7 @@
       "id": "s4",
       "works_on": [
         "s2",
+        "s2b",
         "s3"
       ],
       "produces": "angle ECO together with angle E'CO' equals a right angle"
@@ -36,15 +65,17 @@
     {
       "id": "s5",
       "works_on": [
-        "s1",
+        "s1a",
         "s4"
       ],
-      "produces": "angle ECO with angle COE is a right angle (OE at right angles to BC): angle E'CO' equals angle COE"
+      "produces": "in the triangle OEC, right-angled at E, angle ECO with angle COE is a right angle: so angle E'CO' equals angle COE",
+      "answers": "qd9571792ea"
     },
     {
       "id": "s6",
       "works_on": [
-        "s1",
+        "s1a",
+        "s1b",
         "s5"
       ],
       "produces": "triangles E'CO' and EOC equiangular: right angles at E' and E, and angle E'CO' equal to angle EOC",

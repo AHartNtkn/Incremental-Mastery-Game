@@ -3,18 +3,73 @@
   "solution": "s274dd6a6",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
-        "given:g1",
         "given:g2"
       ],
-      "produces": "O'C', O'D' parallel to OC, OD at a distance from them equal to the radius A'A of the given circle (centre A'), on the same side of OC, OD as A' or on the opposite side"
+      "produces": "A' the centre of the given circle; A'A a radius of it",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s1a",
+      "works_on": [
+        "given:g1",
+        "s0"
+      ],
+      "produces": "F a point of OC; FG at right angles to OC from F, on the same side of OC as A' or on the opposite side",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "s0",
+        "s1a"
+      ],
+      "produces": "FG' cut off from FG (produced if need be) equal to the radius A'A of the given circle, centre A'",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s1c",
+      "works_on": [
+        "given:g1",
+        "s1b"
+      ],
+      "produces": "O'C' through G' parallel to OC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s1d",
+      "works_on": [
+        "given:g1",
+        "s0"
+      ],
+      "produces": "H a point of OD; HK at right angles to OD from H, on the same side of OD as A' or on the opposite side",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s1e",
+      "works_on": [
+        "s0",
+        "s1d"
+      ],
+      "produces": "HK' cut off from HK (produced if need be) equal to A'A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s1f",
+      "works_on": [
+        "given:g1",
+        "s1e"
+      ],
+      "produces": "O'D' through K' parallel to OD, meeting O'C' at O'",
+      "answers": "qb54cd93a38"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:g2",
-        "s1"
+        "s0",
+        "s1c",
+        "s1f"
       ],
       "produces": "a circle through A' touching O'C', O'D' at C', D'; E its centre",
       "answers": "q875e385d20"
@@ -24,38 +79,118 @@
       "works_on": [
         "given:g1",
         "given:g2",
+        "s0",
         "s2"
       ],
       "produces": "EC', ED' produced to meet OC, OD at C, D; EA' produced to meet the given circle at A"
     },
     {
-      "id": "s4",
+      "id": "s4a",
       "works_on": [
-        "s1",
-        "s2",
-        "s3"
+        "s1c",
+        "s2"
       ],
-      "produces": "EC' at right angles to O'C', so to its parallel OC, and C'C is the distance between them; likewise for ED': C'C equals A'A equals D'D, and EC, ED at right angles to OC, OD"
+      "produces": "EC' at right angles to O'C'",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "s1c",
+        "s3",
+        "s4a"
+      ],
+      "produces": "EC at right angles to OC, the parallel of O'C'",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s4c",
+      "works_on": [
+        "s1b",
+        "s1c",
+        "s4b"
+      ],
+      "produces": "C'C equals FG', both perpendiculars between the parallels OC, O'C': C'C equals A'A",
+      "answers": "q9990895b3e"
+    },
+    {
+      "id": "s4d",
+      "works_on": [
+        "s1f",
+        "s2"
+      ],
+      "produces": "ED' at right angles to O'D'",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4e",
+      "works_on": [
+        "s1f",
+        "s3",
+        "s4d"
+      ],
+      "produces": "ED at right angles to OD, the parallel of O'D'",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s4f",
+      "works_on": [
+        "s1e",
+        "s1f",
+        "s4e"
+      ],
+      "produces": "D'D equals HK', both perpendiculars between the parallels OD, O'D': D'D equals A'A",
+      "answers": "q9990895b3e"
     },
     {
       "id": "s5",
       "works_on": [
         "s2",
-        "s4"
+        "s3",
+        "s4c",
+        "s4f"
       ],
-      "produces": "EC' equals EA' equals ED' and C'C equals A'A equals D'D: EC equals EA equals ED"
+      "produces": "EC' equals EA' equals ED' (radii) and C'C equals A'A equals D'D: EC equals EA equals ED"
     },
     {
       "id": "s6",
       "works_on": [
         "s3",
-        "s4",
         "s5"
       ],
-      "produces": "the circle with centre E and radius EC passes through C, D, A, touches OC and OD at C and D (radii at right angles to them), and touches the given circle at A (on the line of centres EA')"
+      "produces": "the circle with centre E and radius EC, passing through C, D and A"
+    },
+    {
+      "id": "s6a",
+      "works_on": [
+        "s4b",
+        "s6"
+      ],
+      "produces": "OC, at right angles to the radius EC at its end C, touches the circle at C",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s4e",
+        "s6"
+      ],
+      "produces": "OD, at right angles to the radius ED at its end D, touches the circle at D",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6c",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the circle and the given circle meet at A, on their line of centres EA': they touch at A",
+      "answers": "q731ac8770c"
     }
   ],
   "answer": [
-    "s6"
+    "s6a",
+    "s6b",
+    "s6c"
   ]
 }

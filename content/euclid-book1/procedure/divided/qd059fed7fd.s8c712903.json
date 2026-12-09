@@ -25,7 +25,17 @@
         "s1",
         "s2"
       ],
-      "produces": "CD and CD' cut off along XY on either side of C, each equal to that side: the square on CD and the square on CD' each equal the rectangle AC, CB",
+      "produces": "CD cut off along XY on one side of C equal to that side: the square on CD equals the rectangle AC, CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "CD' cut off along XY on the other side of C equal to that side: the square on CD' equals the rectangle AC, CB",
       "answers": "q3bb437485e"
     },
     {
@@ -41,7 +51,7 @@
       "id": "s5",
       "works_on": [
         "given:g1",
-        "s3"
+        "s3b"
       ],
       "produces": "the circle through A, B, D'",
       "answers": "q0266e13bd4"
@@ -60,10 +70,10 @@
       "id": "s7",
       "works_on": [
         "s1",
-        "s3",
+        "s3b",
         "s5"
       ],
-      "produces": "likewise XY touches the circle ABD' at D'",
+      "produces": "from C, CBA cuts the circle ABD' and CD' meets it, the rectangle CA, CB equal to the square on CD': XY touches the circle ABD' at D'",
       "answers": "q15348e8870"
     }
   ],

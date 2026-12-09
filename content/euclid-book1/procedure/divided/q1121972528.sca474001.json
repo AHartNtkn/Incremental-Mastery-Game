@@ -3,81 +3,161 @@
   "solution": "sca474001",
   "steps": [
     {
-      "id": "s1",
+      "id": "p1",
       "works_on": [
         "given:g1"
       ],
-      "produces": "ABC the triangle (obtuse-angled); AD, BF, CE the perpendiculars from A, B, C on BC, CA, AB, meeting at O, outside the triangle"
+      "produces": "AD the perpendicular from A on BC",
+      "answers": "qac5d1a7d69"
     },
     {
-      "id": "s2",
+      "id": "p2",
       "works_on": [
-        "s1"
+        "given:g1"
       ],
-      "produces": "the circle on BC as diameter; it passes through F and E, the angles BFC, BEC being right"
+      "produces": "BF the perpendicular from B on CA produced",
+      "answers": "qac5d1a7d69"
     },
     {
-      "id": "s3",
+      "id": "p3",
       "works_on": [
-        "s1",
-        "s2"
+        "given:g1"
       ],
-      "produces": "OT a tangent from O to the circle on BC"
+      "produces": "CE the perpendicular from C on AB produced",
+      "answers": "qac5d1a7d69"
     },
     {
-      "id": "s4",
+      "id": "o",
       "works_on": [
-        "s3"
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "produces": "AD, BF, CE meet at one point O; the triangle being obtuse-angled at A, O lies without it",
+      "answers": "q1e5d3a1da1"
+    },
+    {
+      "id": "m",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "k",
+      "works_on": [
+        "given:g1",
+        "m"
+      ],
+      "produces": "the circle with centre M and radius MB: the circle on BC as diameter"
+    },
+    {
+      "id": "f1",
+      "works_on": [
+        "p2",
+        "m"
+      ],
+      "produces": "the triangle BFC right-angled at F: MF equal to MB, so F lies on the circle on BC",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "e1",
+      "works_on": [
+        "p3",
+        "m"
+      ],
+      "produces": "the triangle BEC right-angled at E: ME equal to MB, so E lies on the circle on BC",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "t",
+      "works_on": [
+        "o",
+        "k"
+      ],
+      "produces": "OT a tangent from O, which is without it, to the circle on BC",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "r",
+      "works_on": [
+        "o",
+        "t"
       ],
       "produces": "the circle with centre O and radius OT"
     },
     {
-      "id": "s5",
+      "id": "q1",
       "works_on": [
-        "s2",
-        "s3"
+        "o",
+        "k",
+        "f1",
+        "t"
       ],
-      "produces": "square on OT equals rectangle OB, OF and rectangle OC, OE"
+      "produces": "OFB cuts the circle on BC at F and B and OT touches it: rectangle OB, OF equal to the square on OT",
+      "answers": "qdc490f5a51"
     },
     {
-      "id": "s6",
+      "id": "q2",
       "works_on": [
-        "s1"
+        "o",
+        "k",
+        "e1",
+        "t"
       ],
-      "produces": "angles AFB, ADB right: B, F, A, D on one circle; angles ADC, AEC right: D, A, E, C on one circle; so rectangle OB, OF equals rectangle OD, OA equals rectangle OC, OE"
+      "produces": "OEC cuts the circle on BC at E and C and OT touches it: rectangle OC, OE equal to the square on OT",
+      "answers": "qdc490f5a51"
     },
     {
-      "id": "s7",
+      "id": "q3",
       "works_on": [
-        "s1",
-        "s4",
-        "s5"
+        "o",
+        "p1",
+        "p2"
       ],
-      "produces": "F on OB on the same side of O as B, with rectangle OB, OF equal to the square on the radius, and CA through F at right angles to OB: CA is the polar of B"
+      "produces": "in the triangle OAB, AF perpendicular to OB and BD perpendicular to OA: rectangle OB, OF equal to rectangle OA, OD",
+      "answers": "q4007637422"
     },
     {
-      "id": "s8",
+      "id": "v1",
       "works_on": [
-        "s1",
-        "s4",
-        "s5"
+        "given:g2",
+        "o",
+        "p2",
+        "q1",
+        "r"
       ],
-      "produces": "E on OC on the same side of O as C, with rectangle OC, OE equal to the square on the radius, and AB through E at right angles to OC: AB is the polar of C"
+      "produces": "F on OB on the same side of O as B, rectangle OB, OF equal to the square on the radius OT, and CA through F at right angles to OB: CA is the polar of B"
     },
     {
-      "id": "s9",
+      "id": "v2",
       "works_on": [
-        "s1",
-        "s4",
-        "s5",
-        "s6"
+        "given:g2",
+        "o",
+        "p3",
+        "q2",
+        "r"
       ],
-      "produces": "D on OA on the same side of O as A, with rectangle OA, OD equal to the square on the radius, and BC through D at right angles to OA: BC is the polar of A"
+      "produces": "E on OC on the same side of O as C, rectangle OC, OE equal to the square on the radius OT, and AB through E at right angles to OC: AB is the polar of C"
+    },
+    {
+      "id": "v3",
+      "works_on": [
+        "given:g2",
+        "o",
+        "p1",
+        "q1",
+        "q3",
+        "r"
+      ],
+      "produces": "D on OA on the same side of O as A, rectangle OA, OD equal to rectangle OB, OF, so to the square on the radius OT, and BC through D at right angles to OA: BC is the polar of A"
     }
   ],
   "answer": [
-    "s7",
-    "s8",
-    "s9"
+    "r",
+    "v1",
+    "v2",
+    "v3"
   ]
 }

@@ -26,7 +26,9 @@
         "s8",
         "s9",
         "s10",
+        "s10b",
         "s11",
+        "s11b",
         "s12",
         "s13",
         "s14"
@@ -97,8 +99,16 @@
         "s8",
         "s9"
       ],
-      "produces": "DA joined; the square on DA equals the squares on AG and GD, which together equal the square on the radius; so DA equals the radius and A is on the circle",
+      "produces": "DA joined; the square on DA equals the squares on AG and GD, which together equal the square on the radius",
       "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10b",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "DA equals the radius, their squares being equal: A is on the circle",
+      "answers": "q19cb1e0a87"
     },
     {
       "id": "s11",
@@ -107,15 +117,24 @@
         "s8",
         "s9"
       ],
-      "produces": "DB joined; the square on DB equals the squares on BG and GD, which together equal the square on the radius; so DB equals the radius and B is on the circle",
+      "produces": "DB joined; the square on DB equals the squares on BG and GD, which together equal the square on the radius",
       "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11b",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "DB equals the radius, their squares being equal: B is on the circle",
+      "answers": "q19cb1e0a87"
     },
     {
       "id": "s12",
       "works_on": [
         "s5",
-        "s10",
-        "s11"
+        "s9",
+        "s10b",
+        "s11b"
       ],
       "produces": "every point of the line between A and B is nearer D than A is, being nearer the foot G of the perpendicular, so it is within the circle",
       "answers": "q3a051163f1"
@@ -124,8 +143,9 @@
       "id": "s13",
       "works_on": [
         "s5",
-        "s10",
-        "s11"
+        "s9",
+        "s10b",
+        "s11b"
       ],
       "produces": "every point of the line beyond A or B is farther from D than A is, being farther from the foot G of the perpendicular, so it is without the circle",
       "answers": "q3a051163f1"
@@ -133,8 +153,8 @@
     {
       "id": "s14",
       "works_on": [
-        "s10",
-        "s11",
+        "s10b",
+        "s11b",
         "s12",
         "s13"
       ],

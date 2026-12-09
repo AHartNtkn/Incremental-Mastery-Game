@@ -15,20 +15,44 @@
       "works_on": [
         "s1"
       ],
-      "produces": "each of the two halves bisected: four equal angles, each a quarter of the given angle",
+      "produces": "the first half bisected: two equal angles, each a quarter of the given angle",
       "answers": "q1b4feb2b96"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s1"
       ],
-      "produces": "each of the four parts bisected, and each new set of parts bisected again in turn: 8, 16, ... equal angles making up the given angle",
+      "produces": "the second half bisected: two equal angles, each a quarter of the given angle",
       "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the given angle divided into four equal parts"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "any one of the equal parts the angle is divided into bisected: two equal angles, each half of that part",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "every part bisected in the same way doubles the number of equal parts: from four, eight, then sixteen, and so on"
     }
   ],
   "answer": [
-    "s2",
-    "s3"
+    "s4",
+    "s6"
   ]
 }

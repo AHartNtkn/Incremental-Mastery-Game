@@ -1,0 +1,64 @@
+{
+  "problem": "q72f3707468",
+  "solution": "sb7f01218",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BD joined; triangle ABD: AD greater than AB, so angle ABD greater than angle ADB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "triangle CBD: CD greater than BC, so angle CBD greater than angle BDC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "adding: angle ABC greater than angle ADC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC joined; triangle ACD: AD greater than CD, so angle ACD greater than angle CAD",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s4"
+      ],
+      "produces": "triangle ABC: AB greater than BC, so angle BCA greater than angle BAC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "adding: angle BCD greater than angle BAD"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

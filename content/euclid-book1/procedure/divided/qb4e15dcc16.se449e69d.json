@@ -3,12 +3,21 @@
   "solution": "se449e69d",
   "steps": [
     {
+      "id": "s0",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the angle in a segment of the circle greater than a semicircle is less than a right angle, and in a segment less than a semicircle greater than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
       "id": "s1",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s0"
       ],
-      "produces": "XYZS any inscribed rectangle: its angle at Y is right, so its diagonal XZ is a diameter"
+      "produces": "XYZS any inscribed rectangle: the angle XYZ in the segment XYZ is a right angle, so that segment is neither greater nor less than a semicircle: XZ is a diameter"
     },
     {
       "id": "s2",

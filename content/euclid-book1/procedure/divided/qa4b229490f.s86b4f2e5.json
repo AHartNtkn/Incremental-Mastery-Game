@@ -34,14 +34,23 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "DC equal to AB (parallelogram ABCD); CF equal to BE (parallelogram EBCF)",
+      "produces": "DC equal to AB, opposite sides of the parallelogram ABCD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CF equal to BE, opposite sides of the parallelogram EBCF",
       "answers": "q0b302a528b"
     },
     {
       "id": "s5",
       "works_on": [
         "s3",
-        "s4"
+        "s4",
+        "s4b"
       ],
       "produces": "triangles DCF and ABE with DC, CF equal to AB, BE and the angles DCF, ABE equal: triangle DCF equal to triangle ABE",
       "answers": "q937ccc267d"
@@ -59,13 +68,22 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "when E coincides with D: the diameter DB bisects ABCD and also DBCF: each double of triangle DBC",
+      "produces": "when E coincides with D: the diameter DB bisects ABCD: ABCD double of triangle DBC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diameter DB bisects DBCF: DBCF double of triangle DBC",
       "answers": "q0b302a528b"
     },
     {
       "id": "s8",
       "works_on": [
-        "s7"
+        "s7",
+        "s7b"
       ],
       "produces": "ABCD and DBCF, each double of triangle DBC, are equal"
     }

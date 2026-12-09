@@ -7,7 +7,25 @@
       "works_on": [
         "given:g2"
       ],
-      "produces": "O' the centre of the escribed circle, r' its radius; the radii from O' to the points of contact with BC, AC produced (E') and AB produced are each r' and perpendicular to those lines",
+      "produces": "O' the centre of the escribed circle, r' its radius; O'E', the radius to the point of contact E' with AC produced, is r' and perpendicular to AC",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the radius from O' to the point of contact with AB produced is r' and perpendicular to AB",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s1c",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the radius from O' to the point of contact with BC is r' and perpendicular to BC",
       "answers": "q61de11c396"
     },
     {
@@ -16,7 +34,25 @@
         "s1",
         "given:g1"
       ],
-      "produces": "the rectangle r', AC double of triangle AO'C; the rectangle r', AB double of triangle AO'B; the rectangle r', BC double of triangle BO'C",
+      "produces": "the rectangle r', AC double of triangle AO'C, r' being its perpendicular from O' to the base AC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "s1b",
+        "given:g1"
+      ],
+      "produces": "the rectangle r', AB double of triangle AO'B",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s2c",
+      "works_on": [
+        "s1c",
+        "given:g1"
+      ],
+      "produces": "the rectangle r', BC double of triangle BO'C",
       "answers": "qc53d45360e"
     },
     {
@@ -31,6 +67,8 @@
       "id": "s4",
       "works_on": [
         "s2",
+        "s2b",
+        "s2c",
         "s3"
       ],
       "produces": "the rectangle r', (AC + AB - BC) equals twice triangle ABC",

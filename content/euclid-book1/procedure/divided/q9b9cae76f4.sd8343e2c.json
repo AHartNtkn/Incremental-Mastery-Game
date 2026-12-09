@@ -5,10 +5,19 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g1",
+        "given:g1"
+      ],
+      "produces": "AB the line to be divided; a straight line drawn from A at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "s1",
         "given:g2"
       ],
-      "produces": "AB the line to be divided; AC drawn at right angles to AB at A, equal to the other given line"
+      "produces": "AC cut off on that line equal to the other given line",
+      "answers": "q3bb437485e"
     },
     {
       "id": "s2",
@@ -21,7 +30,7 @@
     {
       "id": "s3",
       "works_on": [
-        "s1",
+        "s1b",
         "s2"
       ],
       "produces": "OC joined; the circle with centre O and radius OC, cutting AB produced at E beyond B and at F beyond A"
@@ -37,7 +46,7 @@
     {
       "id": "s5",
       "works_on": [
-        "s1",
+        "s1b",
         "s3"
       ],
       "produces": "AC at right angles to the diameter EF at A, with C on the circle EF: the square on AC equals the rectangle EA, AF",
@@ -49,10 +58,26 @@
         "s4",
         "s5"
       ],
-      "produces": "the rectangle BE, EA equals the rectangle EA, AF, that is the square on AC: AB divided externally at E, and likewise at F, into segments whose rectangle equals the square on the other line"
+      "produces": "the rectangle BE, EA equals the rectangle EA, AF, that is the square on AC: AB divided externally at E into segments whose rectangle equals the square on the other line"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "FB equals EA, AF being equal to BE and AB common"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "the rectangle AF, FB equals the rectangle AF, EA, that is the square on AC: AB divided externally at F likewise"
     }
   ],
   "answer": [
-    "s6"
+    "s6",
+    "s8"
   ]
 }

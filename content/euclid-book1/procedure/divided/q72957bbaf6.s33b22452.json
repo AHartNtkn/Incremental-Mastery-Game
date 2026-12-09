@@ -1,0 +1,52 @@
+{
+  "problem": "q72957bbaf6",
+  "solution": "s33b22452",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DAC the given vertical angle; D any point on one arm, E on the other, DE cutting off the triangle DAE equal to the given area",
+      "answers": "qe57bb3eb91"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line whose square equals the rectangle AD, AE",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB and AC cut off on the two arms, each equal to that line; BC joined: ABC isosceles with the given vertical angle",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle AB, AC, the square on AB, equal to the rectangle AD, AE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "triangles ABC and ADE have the angle at A common and the rectangles of the sides about it equal, so ABC equal to ADE, the given area",
+      "answers": "qec24c892a6"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

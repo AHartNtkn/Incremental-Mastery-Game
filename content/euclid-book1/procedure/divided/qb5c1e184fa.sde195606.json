@@ -1,0 +1,59 @@
+{
+  "problem": "qb5c1e184fa",
+  "solution": "sde195606",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the centre within the triangle: for each side, the opposite corner is on the side of it where the centre is, so each angle of the triangle is in a segment greater than a semicircle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qd82f6e9d8a",
+      "produces": "each angle of the triangle is less than a right angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the centre in one side: that side is a diameter and the angle opposite it is in a semicircle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "qd82f6e9d8a",
+      "produces": "the angle opposite that side is a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the centre outside the triangle beyond one side: the opposite corner is on the other side of it from the centre, so the angle opposite it is in a segment less than a semicircle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "qd82f6e9d8a",
+      "produces": "the angle opposite that side is greater than a right angle"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4",
+    "s6"
+  ]
+}

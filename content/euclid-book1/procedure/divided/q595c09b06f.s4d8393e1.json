@@ -104,19 +104,88 @@
       "answers": "q9f524c3667"
     },
     {
+      "id": "s13a",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AX the tangent from A to the circle with centre C",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s13b",
+      "works_on": [
+        "s13a"
+      ],
+      "produces": "CX perpendicular to AX",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s13c",
+      "works_on": [
+        "s13b"
+      ],
+      "produces": "square on AX together with square on CX equal to square on CA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13d",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AY the tangent from A to the circle with centre B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s13e",
+      "works_on": [
+        "s13d"
+      ],
+      "produces": "BY perpendicular to AY",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s13f",
+      "works_on": [
+        "s13e"
+      ],
+      "produces": "square on AY together with square on BY equal to square on BA",
+      "answers": "q15a305bc26"
+    },
+    {
       "id": "s13",
+      "works_on": [
+        "s1",
+        "s13c",
+        "s13f"
+      ],
+      "produces": "AX equal to AY, A being on the radical axis; CV equal to CX and BU to BY, radii: so square on CV less square on BU equal to square on CA less square on BA"
+    },
+    {
+      "id": "s14a",
       "works_on": [
         "s1"
       ],
-      "produces": "square on CV less square on BU equal to square on CA less square on BA (the tangents from A to the two circles equal, A on the radical axis)"
+      "produces": "square on CA less square on BA equal to the rectangle under the sum and the difference of CA and BA",
+      "answers": "qe4cb865a7f"
     },
     {
-      "id": "s14",
+      "id": "s14b",
       "works_on": [
         "s1",
         "s6"
       ],
-      "produces": "square on CA less square on BA equal to twice rectangle BC, AM"
+      "produces": "AM half the difference of CA and BA, CB being bisected at M and divided at A",
+      "answers": "q63c86274c9"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s14a",
+        "s14b"
+      ],
+      "produces": "the sum of CA and BA being BC and their difference twice AM: square on CA less square on BA equal to twice rectangle BC, AM"
     },
     {
       "id": "s15",
@@ -129,13 +198,32 @@
       "produces": "square on PV less square on PU equal to twice rectangle BC, QM less twice rectangle BC, AM, that is twice rectangle BC, QA"
     },
     {
-      "id": "s16",
+      "id": "s16a",
       "works_on": [
         "s1",
-        "s4",
+        "s4"
+      ],
+      "produces": "PN parallel to CB, both being at right angles to RA",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16b",
+      "works_on": [
+        "s1",
         "s5"
       ],
-      "produces": "QA equal to PN (PNAQ a rectangle)",
+      "produces": "PQ parallel to RA, both being at right angles to CB",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s4",
+        "s5",
+        "s16a",
+        "s16b"
+      ],
+      "produces": "PNAQ a parallelogram, so QA equal to PN",
       "answers": "q0b302a528b"
     },
     {

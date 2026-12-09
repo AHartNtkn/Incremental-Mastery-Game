@@ -8,31 +8,57 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "O the centre of the circle about ABC; OA = OC (radii)"
+      "produces": "ABC the triangle, O the centre of the circle about it: OA = OB = OC (radii)"
+    },
+    {
+      "id": "p1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE drawn from B perpendicular to AC, E its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "p2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CF drawn from C perpendicular to AB, F its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "p3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD drawn from A perpendicular to BC, D its foot; DEF the triangle of the feet",
+      "answers": "qac5d1a7d69"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1",
+        "p1"
       ],
-      "answers": "qe1d9187530",
-      "produces": "angle OAC = angle OCA, i.e. angle OAE = angle OCA (E on AC)"
+      "produces": "angle OAC = angle OCA, i.e. angle OAE = angle OCA (E on AC)",
+      "answers": "qe1d9187530"
     },
     {
       "id": "s3",
       "works_on": [
+        "s1",
         "s2"
       ],
-      "answers": "qd9571792ea",
-      "produces": "in triangle AOC: angle AOC + twice angle OAE = two right angles"
+      "produces": "in triangle AOC: angle AOC + twice angle OAE = two right angles",
+      "answers": "qd9571792ea"
     },
     {
       "id": "s4",
       "works_on": [
         "s1"
       ],
-      "answers": "q76098dfd25",
-      "produces": "angle AOC (at the centre) = twice angle ABC (at the circumference, on the same arc AC)"
+      "produces": "angle AOC (at the centre) = twice angle ABC (at the circumference, on the same arc AC)",
+      "answers": "q76098dfd25"
     },
     {
       "id": "s5",
@@ -45,18 +71,19 @@
     {
       "id": "s6",
       "works_on": [
-        "given:g1"
+        "p1",
+        "p2"
       ],
-      "answers": "qc3776af069",
-      "produces": "angles BFC and BEC both right, on base BC on the same side: B, F, E, C lie on one circle"
+      "produces": "angles BFC and BEC both right, on base BC on the same side: B, F, E, C lie on one circle",
+      "answers": "qc3776af069"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "answers": "q7e717caa6a",
-      "produces": "in the quadrilateral BFEC in that circle, exterior angle AEF = interior opposite angle FBC = angle ABC"
+      "produces": "in the quadrilateral BFEC in that circle, exterior angle AEF = interior opposite angle FBC = angle ABC",
+      "answers": "q7e717caa6a"
     },
     {
       "id": "s8",
@@ -71,18 +98,147 @@
       "works_on": [
         "s8"
       ],
-      "answers": "qd9571792ea",
-      "produces": "in triangle AKE the remaining angle AKE = one right angle: OA at right angles to EF"
+      "produces": "in triangle AKE the remaining angle AKE = one right angle: OA at right angles to EF",
+      "answers": "qd9571792ea"
     },
     {
-      "id": "s10",
+      "id": "b1",
       "works_on": [
-        "s9"
+        "s1",
+        "p2"
       ],
-      "produces": "likewise, with D the foot of the perpendicular from A, OB at right angles to FD and OC at right angles to DE: each line from a corner to the centre is at right angles to a side of the triangle DEF"
+      "produces": "angle OBA = angle OAB, i.e. angle OBF = angle OAB (F on AB)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "b2",
+      "works_on": [
+        "s1",
+        "b1"
+      ],
+      "produces": "in triangle AOB: angle AOB + twice angle OBF = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "b3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AOB (at the centre) = twice angle ACB (at the circumference, on the same arc AB)",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "b4",
+      "works_on": [
+        "b2",
+        "b3"
+      ],
+      "produces": "angle ACB + angle OBF = one right angle"
+    },
+    {
+      "id": "b5",
+      "works_on": [
+        "p2",
+        "p3"
+      ],
+      "produces": "angles AFC and ADC both right, on base AC on the same side: A, F, D, C lie on one circle",
+      "answers": "qc3776af069"
+    },
+    {
+      "id": "b6",
+      "works_on": [
+        "b5"
+      ],
+      "produces": "in the quadrilateral AFDC in that circle, exterior angle BFD = interior opposite angle ACD = angle ACB",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "b7",
+      "works_on": [
+        "b4",
+        "b6"
+      ],
+      "produces": "angle BFD + angle OBF = one right angle; L the meet of OB and FD"
+    },
+    {
+      "id": "b8",
+      "works_on": [
+        "b7"
+      ],
+      "produces": "in triangle BLF the remaining angle BLF = one right angle: OB at right angles to FD",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "s1",
+        "p3"
+      ],
+      "produces": "angle OCB = angle OBC, i.e. angle OCD = angle OBC (D on BC)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "s1",
+        "c1"
+      ],
+      "produces": "in triangle BOC: angle BOC + twice angle OCD = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BOC (at the centre) = twice angle BAC (at the circumference, on the same arc BC)",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "c2",
+        "c3"
+      ],
+      "produces": "angle BAC + angle OCD = one right angle"
+    },
+    {
+      "id": "c5",
+      "works_on": [
+        "p1",
+        "p3"
+      ],
+      "produces": "angles ADB and AEB both right, on base AB on the same side: A, B, D, E lie on one circle",
+      "answers": "qc3776af069"
+    },
+    {
+      "id": "c6",
+      "works_on": [
+        "c5"
+      ],
+      "produces": "in the quadrilateral ABDE in that circle, exterior angle CDE = interior opposite angle BAE = angle BAC",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "c7",
+      "works_on": [
+        "c4",
+        "c6"
+      ],
+      "produces": "angle CDE + angle OCD = one right angle; M the meet of OC and DE"
+    },
+    {
+      "id": "c8",
+      "works_on": [
+        "c7"
+      ],
+      "produces": "in triangle CMD the remaining angle CMD = one right angle: OC at right angles to DE",
+      "answers": "qd9571792ea"
     }
   ],
   "answer": [
-    "s10"
+    "s9",
+    "b8",
+    "c8"
   ]
 }

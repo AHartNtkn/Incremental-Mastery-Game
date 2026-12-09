@@ -1,0 +1,41 @@
+{
+  "problem": "q9b5c254425",
+  "solution": "sbba02e77",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q15a305bc26",
+      "produces": "ABC, XYZ the triangles with right angles at C and Z, AC = XZ, AB = XY: the square on AB = the squares on AC and BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q15a305bc26",
+      "produces": "the square on XY = the squares on XZ and YZ"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB = XY and AC = XZ, so the square on BC = the square on YZ: BC = YZ"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "q8c18acafaa",
+      "produces": "triangles ACB, XZY have the three sides equal, each to each: they are equal in every respect, the angles opposite equal sides equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

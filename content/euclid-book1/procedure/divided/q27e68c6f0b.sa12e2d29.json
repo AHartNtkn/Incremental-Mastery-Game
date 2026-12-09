@@ -1,0 +1,138 @@
+{
+  "problem": "q27e68c6f0b",
+  "solution": "sa12e2d29",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "ME, MF, MC, MH, ML, MK joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "EM and MD together greater than ED",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EM equal to AM (radii), so AM and MD together, that is AD, greater than ED"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangles EMD, FMD: EM equal to FM, MD common, angle EMD greater than FMD, so ED greater than FD",
+      "answers": "qcfdcd12abc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the same way FD greater than CD",
+      "answers": "qcfdcd12abc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "DA the greatest, DE greater than DF, DF greater than DC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "MK and KD together greater than MD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "MK equal to MG (radii), so KD greater than GD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "K within triangle MLD: MK and KD together less than ML and LD",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "MK equal to ML (radii), so KD less than LD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the same way LD less than HD",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s11",
+        "s12"
+      ],
+      "produces": "DG the least, DK less than DL, DL less than DH"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "at M on MD the angle DMB equal to the angle DMK, B on the circumference; DB joined",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "triangles KMD, BMD: KM equal to BM, MD common, angles at M equal, so DK equal to DB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s15"
+      ],
+      "produces": "if another DN were equal to DK, DN would equal DB, one nearer to the least equal to one more remote, against s13: only DK and DB, one on each side of DG"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s13",
+    "s16"
+  ]
+}

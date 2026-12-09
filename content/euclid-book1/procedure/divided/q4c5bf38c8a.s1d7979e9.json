@@ -8,12 +8,19 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "with AF, BE the perpendiculars from A, B to BC, CA meeting at G: CG joined and produced to meet AB at D, and EF joined"
+      "produces": "with AF, BE the perpendiculars from A, B to BC, CA meeting at G: CG joined and produced to meet AB at D"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "EF joined"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:g2"
       ],
       "produces": "a circle passes through C, E, G, F, the angles of CEGF at E and F being right angles",
       "answers": "q11bbb6d263"
@@ -21,7 +28,9 @@
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s2",
+        "s1",
+        "s1b"
       ],
       "produces": "angle GEF = angle GCF, angles in the same segment on GF",
       "answers": "q111a76fea5"
@@ -29,7 +38,7 @@
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "given:g2"
       ],
       "produces": "a circle on AB passes through E and F, the angles AEB and AFB being right angles",
       "answers": "q37f8e21a09"
@@ -37,7 +46,8 @@
     {
       "id": "s5",
       "works_on": [
-        "s4"
+        "s4",
+        "s1b"
       ],
       "produces": "angle BEF (= angle GEF) = angle BAF, angles in the same segment on BF",
       "answers": "q111a76fea5"
@@ -55,7 +65,8 @@
       "works_on": [
         "s1"
       ],
-      "produces": "angle AGD = angle CGF, vertically opposite angles"
+      "produces": "angle AGD = angle CGF, vertically opposite angles",
+      "answers": "q6f8c3b3ad0"
     },
     {
       "id": "s8",
@@ -70,7 +81,7 @@
       "id": "s9",
       "works_on": [
         "s8",
-        "s1"
+        "given:g2"
       ],
       "produces": "angle ADG is a right angle, angle CFG being right: CD is perpendicular to AB"
     },

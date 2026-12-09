@@ -3,22 +3,40 @@
   "solution": "s434baa86",
   "steps": [
     {
-      "id": "s1",
+      "id": "j1",
       "works_on": [
         "given:g1",
         "given:g2"
       ],
-      "answers": "qd82f6e9d8a",
-      "produces": "circles LMN and LMR cutting at L and M, LN and LR diameters; NM joined: angle LMN, in a semicircle, is a right angle"
+      "produces": "circles LMN and LMR cutting at L and M, LN and LR diameters; NM joined"
+    },
+    {
+      "id": "j2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "MR joined"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "j1"
+      ],
+      "produces": "angle LMN, in a semicircle of the circle LMN, is a right angle",
+      "answers": "qd82f6e9d8a"
     },
     {
       "id": "s2",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "j2"
       ],
-      "answers": "qd82f6e9d8a",
-      "produces": "MR joined: angle LMR, in a semicircle, is a right angle"
+      "produces": "angle LMR, in a semicircle of the circle LMR, is a right angle",
+      "answers": "qd82f6e9d8a"
     },
     {
       "id": "s3",
@@ -26,8 +44,8 @@
         "s1",
         "s2"
       ],
-      "answers": "qc24d8b26f6",
-      "produces": "angles LMN and LMR together equal two right angles, MN and MR on opposite sides of LM: NM and MR are in one straight line, so N, M, R are in one straight line"
+      "produces": "angles LMN and LMR together equal two right angles, MN and MR on opposite sides of LM: NM and MR are in one straight line, so N, M, R are in one straight line",
+      "answers": "qc24d8b26f6"
     }
   ],
   "answer": [

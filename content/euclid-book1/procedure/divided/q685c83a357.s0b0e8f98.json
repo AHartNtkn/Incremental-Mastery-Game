@@ -1,0 +1,189 @@
+{
+  "problem": "q685c83a357",
+  "solution": "s0b0e8f98",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangle ACB right-angled at C, lettered so that AC is less than CB; its sides produced through the acute angle at A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CAB greater than angle CBA",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles CAB and CBA together equal a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle CAB greater than half a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced through C to F: angle ACF a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "CD bisecting the angle ACF",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle ACD half a right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BA produced through A: angles DAC and CAB together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "angles ACD and DAC together less than two right angles: CD and BA produced meet at D",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "DE perpendicular from D on CA produced through A",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "DF perpendicular from D on BC produced through C",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "in triangle DFC, angle DFC right and angle DCF half a right angle: angle FDC half a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "DF equal to FC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "DE and FC, both perpendicular to CE, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s5",
+        "s11"
+      ],
+      "produces": "DF and EC, both perpendicular to CF, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "CEDF a parallelogram: DE equal to CF, DF equal to CE, angle EDF equal to angle ECF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s5",
+        "s10",
+        "s11",
+        "s13",
+        "s16"
+      ],
+      "produces": "CEDF has its four sides equal and its four angles right: a square escribed to triangle ACB, its sides on CA and BC produced and its corner D on BA produced"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "triangle BDC half the rectangle under BC and DF",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "triangle ADC half the rectangle under AC and DE",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s16",
+        "s19"
+      ],
+      "produces": "triangle ADC half the rectangle under AC and DF"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s9",
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "produces": "triangle ABC, the difference of triangles BDC and ADC, half the rectangle under DF and the difference of BC and CA: the rectangle under the square's side and the difference of base and altitude equals twice the triangle"
+    }
+  ],
+  "answer": [
+    "s17",
+    "s21"
+  ]
+}

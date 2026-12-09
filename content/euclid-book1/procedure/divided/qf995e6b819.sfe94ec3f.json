@@ -1,0 +1,51 @@
+{
+  "problem": "qf995e6b819",
+  "solution": "sfe94ec3f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AC and BD the chords cutting at E; FA, FB, FC, FD and FE joined; FA, FB, FC, FD equal, as radii: triangles AFC and DFB isosceles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle AFC isosceles, E in its base AC: the square on AF equals the rectangle AE, EC together with the square on FE",
+      "answers": "q04cb86e5e5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle DFB isosceles, E in its base DB: the square on DF equals the rectangle DE, EB together with the square on FE",
+      "answers": "q04cb86e5e5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "DF equal to AF, so the rectangle AE, EC with the square on FE equals the rectangle DE, EB with the square on FE; taking the square on FE from each, the rectangle AE, EC equals the rectangle DE, EB"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

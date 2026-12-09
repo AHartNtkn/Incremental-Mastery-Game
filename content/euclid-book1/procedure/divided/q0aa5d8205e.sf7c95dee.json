@@ -1,0 +1,38 @@
+{
+  "problem": "q0aa5d8205e",
+  "solution": "sf7c95dee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at C and cut unequally at D, D between C and B: AB = 2CB = 2CD + 2DB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB = AD + DB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2CD + 2DB = AD + DB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "taking 2DB from both: 2CD = AD - DB, so CD = half (AD - DB)"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

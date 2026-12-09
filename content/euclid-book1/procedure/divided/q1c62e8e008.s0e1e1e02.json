@@ -1,0 +1,61 @@
+{
+  "problem": "q1c62e8e008",
+  "solution": "s0e1e1e02",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCDE the pentagon; BD joined; the circle about triangle BCD",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "supposing the circle does not pass through E: it cuts DE, or DE produced, at E'; CE and CE' joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles CDE and DCB: DE equal to CB, CD common, angle CDE equal to angle DCB, so angle CED equal to angle CBD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle CBD equal to angle CE'D, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle CED equal to angle CE'D, an exterior angle of triangle CEE' equal to the interior opposite angle, which is impossible: the circle passes through E",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "in the same way, the circle passes through A: it is the circle about the pentagon"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

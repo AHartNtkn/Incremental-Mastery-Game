@@ -1,0 +1,75 @@
+{
+  "problem": "q56f9d57619",
+  "solution": "s15a923d1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E a point of AB nearer to B than to A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle CED with centre A and radius AE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "BF cut off from BA equal to AE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "circle CFD with centre B and radius BF, cutting circle CED at C and D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CD joined, cutting AB at G"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "AC, BC, AD, BD joined: AC = AE = BF = BC and AD = AE = BF = BD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "answers": "q1b02661305",
+      "produces": "in triangles ACD, BCD with three sides equal: angle ACD = angle BCD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "in triangles ACG, BCG: AC = BC, CG common, angle ACG = angle BCG, so AG = BG: AB is bisected at G"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

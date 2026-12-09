@@ -1,0 +1,42 @@
+{
+  "problem": "qdb6a501601",
+  "solution": "s7b334ca3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC, DEF right-angled at B and E, with AB equal to DE and the hypotenuses AC, DF equal, placed so that AB and DE coincide as KM, with C at L and F at N on opposite sides of KM"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles KML and KMN are right angles on opposite sides of KM: LM and MN are in one straight line LMN",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "KL equals KN in triangle KLN: angle KLM equals angle KNM",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles KLM, KNM with angles KML, KMN right, angles KLM, KNM equal and KM common: LM equals MN, that is BC equals EF, and the triangles are equal in every respect",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

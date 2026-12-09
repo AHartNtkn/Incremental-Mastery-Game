@@ -42,7 +42,8 @@
         "s2",
         "s4"
       ],
-      "produces": "equal triangles EAB, CAD on equal bases EB, CD have equal altitudes: AP equal to AQ"
+      "produces": "equal triangles EAB, CAD on equal bases EB, CD have equal altitudes: AP equal to AQ",
+      "answers": "q7db8aa1068"
     },
     {
       "id": "s6",
@@ -75,16 +76,41 @@
       "id": "s9",
       "works_on": [
         "s1",
-        "s2",
-        "s5",
         "s8"
       ],
-      "produces": "PAQF has right angles at P, Q and F, so at A also, and AP equal to AQ: PAQF is a square"
+      "produces": "AP and QF both at right angles to PF: AP parallel to QF",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9b",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "AQ and PF both at right angles to QF: AQ parallel to PF",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9c",
+      "works_on": [
+        "s9",
+        "s9b"
+      ],
+      "produces": "PAQF a parallelogram: AP equal to QF and AQ equal to PF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9d",
+      "works_on": [
+        "s5",
+        "s9c"
+      ],
+      "produces": "AP equal to AQ, so all four sides of PAQF equal: a rhombus (with its right angles, a square)"
     },
     {
       "id": "s10",
       "works_on": [
-        "s9"
+        "s9d"
       ],
       "produces": "the diagonal AF of the square PAQF bisects angle PFQ, that is angle EFD",
       "answers": "q1f5947d6d9"

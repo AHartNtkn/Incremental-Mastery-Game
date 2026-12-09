@@ -1,0 +1,68 @@
+{
+  "problem": "qba06333ae6",
+  "solution": "s69f23e0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; BC drawn from B at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC made equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC joined; AB produced to D with AD equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AD divided at B: the squares on AD and DB equal twice the rectangle AD, DB together with the square on AB",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AC equal to the squares on AB and BC, that is twice the square on AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the square on AD equal to twice the square on AB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "twice the square on AB with the square on BD equal to twice the rectangle AD, DB with the square on AB; taking the square on AB from each, the squares on AB and BD together equal twice the rectangle AD, DB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s7"
+  ]
+}

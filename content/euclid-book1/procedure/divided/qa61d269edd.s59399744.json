@@ -3,14 +3,21 @@
   "solution": "s59399744",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1",
-        "given:g2",
+        "given:g2"
+      ],
+      "produces": "AP joined"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "s0",
         "given:g3"
       ],
       "answers": "q45266554d3",
-      "produces": "AP joined; a rectangle on AP equal to the given rectangle, its other side a straight line X"
+      "produces": "a rectangle on AP equal to the given rectangle, its other side a straight line X"
     },
     {
       "id": "s2",
@@ -24,6 +31,7 @@
       "id": "s3",
       "works_on": [
         "s2",
+        "s0",
         "given:g1"
       ],
       "answers": "q940088e223",
@@ -43,7 +51,8 @@
         "s3",
         "s4"
       ],
-      "produces": "angle BCE = angle PCE = angle BAP = angle BAE"
+      "produces": "angle PCE, in the segment on PE, equals the angle that segment contains: angle BCE = angle PCE = angle BAP = angle BAE",
+      "answers": "q111a76fea5"
     },
     {
       "id": "s6",

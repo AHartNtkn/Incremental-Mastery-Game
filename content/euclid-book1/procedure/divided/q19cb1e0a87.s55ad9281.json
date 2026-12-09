@@ -1,0 +1,55 @@
+{
+  "problem": "q19cb1e0a87",
+  "solution": "s55ad9281",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposing the equal squares BD and FH have AB greater than EF: BL and BM cut off from BA and BC, each equal to EF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonals AC and EG bisect the squares: triangle ABC half of BD, triangle EFG half of FH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangles ABC and EFG equal (halves of equal squares)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles LBM and EFG: LB, BM equal to EF, FG, the angles at B and F right, so LBM equal to EFG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle LBM equal to triangle ABC, a part to the whole, which is impossible"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AB and EF not unequal: the sides of the equal squares are equal"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

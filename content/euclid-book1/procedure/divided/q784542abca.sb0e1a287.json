@@ -14,12 +14,21 @@
       ]
     },
     {
+      "id": "s1a",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
       "id": "s2",
       "works_on": [
         "given:g1",
-        "given:g2"
+        "given:g2",
+        "s1a"
       ],
-      "produces": "for any point E of AB, ED the tangent touching the circle at D, C the centre: CD is perpendicular to DE",
+      "produces": "for any point E of AB, ED the tangent touching the circle at D: CD is perpendicular to DE",
       "answers": "q61de11c396"
     },
     {
@@ -51,10 +60,11 @@
       "id": "s6",
       "works_on": [
         "given:g1",
-        "given:g2",
+        "s1a",
         "s5"
       ],
-      "produces": "CE drawn from the centre C perpendicular to AB, meeting it at E"
+      "produces": "CE drawn from the centre C perpendicular to AB, meeting it at E",
+      "answers": "qac5d1a7d69"
     },
     {
       "id": "s7",

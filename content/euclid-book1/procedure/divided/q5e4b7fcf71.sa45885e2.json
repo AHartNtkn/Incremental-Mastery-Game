@@ -39,22 +39,31 @@
     {
       "id": "s5",
       "works_on": [
-        "s1",
         "s4"
       ],
-      "produces": "AB bisected at D and divided at C, internally or externally: the square on AC less the square on CB equals twice the rectangle AB, DC"
+      "produces": "the square on AC less the square on CB equals the rectangle contained by AC, CB together and AC less CB",
+      "answers": "qe4cb865a7f"
     },
     {
       "id": "s6",
       "works_on": [
-        "s3",
+        "s1",
         "s4",
         "s5"
       ],
-      "produces": "twice the rectangle AB, DC is twice that rectangle, so equals the given square; so AB is divided at C into parts the difference of whose squares equals the given square"
+      "produces": "of AC, CB together and AC less CB, one is AB and the other twice DC (C within AB or on it produced), so the square on AC less the square on CB equals twice the rectangle AB, DC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "twice the rectangle AB, DC is twice the rectangle of s3, so equals the given square; so AB is divided at C into parts the difference of whose squares equals the given square"
     }
   ],
   "answer": [
-    "s6"
+    "s7"
   ]
 }

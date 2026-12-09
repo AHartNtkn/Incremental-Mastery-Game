@@ -89,22 +89,55 @@
       "produces": "DF equal to DB, radii, so DF greater than DE; but DF is a part of DE, so this is impossible: AB does not fall without the circle"
     },
     {
-      "id": "s11",
+      "id": "s11a",
       "works_on": [
         "given:g1",
         "given:g2",
         "s2",
-        "s3",
-        "s5",
-        "s6"
+        "s3"
       ],
-      "produces": "supposition: AB falls on the circumference; E any point of AB between A and B, on the circumference, DE joined; DE equal to DB, radii; angle DEB greater than angle DAE (exterior angle of triangle DAE), so greater than angle DBE, so DB greater than DE; impossible: AB does not fall on the circumference"
+      "produces": "supposition: AB falls on the circumference; E any point of AB between A and B, on the circumference; DE joined"
+    },
+    {
+      "id": "s11b",
+      "works_on": [
+        "s3",
+        "s11a"
+      ],
+      "produces": "AE, a side of triangle DAE, produced to B: exterior angle DEB greater than interior opposite angle DAE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s11c",
+      "works_on": [
+        "s6",
+        "s11b"
+      ],
+      "produces": "angle DEB greater than angle DBE"
+    },
+    {
+      "id": "s11d",
+      "works_on": [
+        "s11c"
+      ],
+      "produces": "in triangle DEB, DB greater than DE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s11e",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s11a",
+        "s11d"
+      ],
+      "produces": "DE equal to DB, radii, yet DB greater than DE; impossible: AB does not fall on the circumference"
     },
     {
       "id": "s12",
       "works_on": [
         "s10",
-        "s11"
+        "s11e"
       ],
       "produces": "the straight line AB falls within the circle"
     }

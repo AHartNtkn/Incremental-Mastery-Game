@@ -1,0 +1,274 @@
+{
+  "problem": "q3b24c73e4a",
+  "solution": "s2188c641",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABC with base BC; CA produced beyond A to K"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AI bisecting the exterior angle BAK at A",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BG perpendicular from B on AI, G on AI",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BG produced to meet CA produced (AK) at H"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "AI produced to meet CB produced at I; HI joined: the required line"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles BGA, HGA: AG common, angles AGB, AGH right, angles BAG, HAG equal; so AH equals AB",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles HAI, BAI: AH equals AB, AI common, angle HAI equals angle BAI; so angle HIA equals angle BIA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BO bisecting angle ABI, meeting AI at O",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "OP perpendicular from O on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "OQ perpendicular from O on BI",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s5"
+      ],
+      "produces": "OR perpendicular from O on IH",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s4"
+      ],
+      "produces": "OS perpendicular from O on HA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "O on the bisector of angle ABI: OP equals OQ",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9",
+        "s12"
+      ],
+      "produces": "O on AI, the bisector of angle BAH: OP equals OS",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s7",
+        "s8",
+        "s10",
+        "s11"
+      ],
+      "produces": "O on AI, the bisector of angle BIH: OQ equals OR",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "the circle with centre O and radius OP passes through P, Q, R, S and touches AB, BI, IH, HA there (each radius perpendicular to its line): it is inscribed in the quadrilateral ABIH",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s2",
+        "s8",
+        "s16"
+      ],
+      "produces": "O is the meeting point of the bisectors of the exterior angles at A and B, so this circle is the escribed circle touching AB externally; HI touches it",
+      "answers": "qde5d05941a"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced beyond C to L"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s18"
+      ],
+      "produces": "CO' bisecting the exterior angle ACL, meeting AI at O'",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "O'T perpendicular from O' on CA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "O'U perpendicular from O' on CL",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "O'V perpendicular from O' on AB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s19",
+        "s5"
+      ],
+      "produces": "O'W perpendicular from O' on HI",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "produces": "O' on the bisector of angle ACL: O'T equals O'U",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s2",
+        "s19",
+        "s20",
+        "s22"
+      ],
+      "produces": "O' on AI, the bisector of the angle between AB and AH (CA produced): O'V equals O'T",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s7",
+        "s19",
+        "s21",
+        "s23"
+      ],
+      "produces": "O' on AI, the bisector of the angle between IB and IH: O'U equals O'W",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "produces": "the circle with centre O' and radius O'T touches CA, BC produced, AB produced and HI at T, U, V, W",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s2",
+        "s19",
+        "s27"
+      ],
+      "produces": "O' is the meeting point of the bisectors of the exterior angles at A and C, so this circle is the escribed circle touching AC externally; HI touches it",
+      "answers": "qde5d05941a"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s5",
+        "s17",
+        "s28"
+      ],
+      "produces": "HI touches both escribed circles that touch the base produced and is none of the lines BC, CA, AB: it is their fourth common tangent"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s29"
+  ]
+}

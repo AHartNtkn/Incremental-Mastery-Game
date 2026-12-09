@@ -1,0 +1,41 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s9b8d387f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a point F within the figure ABCDE joined to every corner: FA, FB, FC, FD, FE, making as many triangles as the figure has sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of each triangle together equal two right angles, so the angles of all the triangles together equal twice as many right angles as the figure has sides",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of the triangles at F together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the triangles' angles other than those at F make up the angles of the figure; so the figure's angles together with four right angles equal twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

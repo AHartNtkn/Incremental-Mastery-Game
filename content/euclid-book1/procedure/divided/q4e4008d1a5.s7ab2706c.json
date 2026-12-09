@@ -1,0 +1,85 @@
+{
+  "problem": "q4e4008d1a5",
+  "solution": "s7ab2706c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OB any straight line from O to the circumference; E its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OC joined; D its middle point, a fixed point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "DE and CB joined: in triangle OCB, DE equal to half CB",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "CB a radius, so DE equal to half the radius of the circle: E lies on the circle with centre D and radius half the given radius"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "E' any point on the circle with centre D and radius half the given radius; OE' produced to B' with E'B' equal to OE'",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "CB' joined: in triangle OCB', DE' equal to half CB'",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "CB' equal to twice DE', the radius: B' on the given circle and E' the middle point of OB'"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the locus of the middle points is the circle with centre D, the middle point of OC, and radius half the radius of the given circle"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

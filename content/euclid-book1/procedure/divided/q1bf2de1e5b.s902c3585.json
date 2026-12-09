@@ -3,36 +3,70 @@
   "solution": "s902c3585",
   "steps": [
     {
-      "id": "s1",
+      "id": "c",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "X the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "b",
       "works_on": [
         "given:g1",
         "given:g2",
         "given:g3"
       ],
-      "produces": "X the centre of the circle; B any point of the circumference; A the middle point of OB"
+      "produces": "B any point of the circumference; OB the straight line from O to it"
     },
     {
-      "id": "s2",
+      "id": "a",
+      "works_on": [
+        "b"
+      ],
+      "produces": "A the middle point of OB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "j1",
       "works_on": [
         "given:g1",
-        "s1"
+        "c"
       ],
-      "produces": "P the middle point of XO; PA joined",
+      "produces": "XO joined"
+    },
+    {
+      "id": "p",
+      "works_on": [
+        "j1"
+      ],
+      "produces": "P the middle point of XO",
       "answers": "q56f9d57619"
+    },
+    {
+      "id": "j2",
+      "works_on": [
+        "a",
+        "p",
+        "b",
+        "c"
+      ],
+      "produces": "PA joined, and XB, a radius"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
-        "s2"
+        "a",
+        "p",
+        "j2"
       ],
-      "produces": "PA = half of XB, the radius, A and P being the middle points of OB and OX",
+      "produces": "in the triangle OXB, PA joins the middle points of OX and OB: PA = half of XB, the radius",
       "answers": "q83501fa2ec"
     },
     {
       "id": "s4",
       "works_on": [
-        "s2",
+        "p",
         "s3"
       ],
       "produces": "PA has the constant length half the radius from the fixed point P: A lies on the circle with centre P and radius half the given radius"
@@ -40,7 +74,7 @@
     {
       "id": "s5",
       "works_on": [
-        "s2",
+        "p",
         "s4"
       ],
       "produces": "conversely, every point of that circle is the middle point of a straight line from O to the circumference"

@@ -1,0 +1,73 @@
+{
+  "problem": "qdeec22d2cc",
+  "solution": "s65dc4f9f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB, AC any two sides; AD bisecting angle BAC, meeting BC at D",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD produced side of triangle ADC: the exterior angle ADB greater than the interior opposite angle DAC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle DAC equals angle BAD, so angle ADB greater than angle BAD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle ABD: AB, opposite the greater angle ADB, greater than BD",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD produced side of triangle ADB: the exterior angle ADC greater than the interior opposite angle BAD",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle BAD equals angle DAC, so angle ADC greater than angle DAC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle ACD: AC, opposite the greater angle ADC, greater than CD",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "AB and AC together greater than BD and DC together, that is than BC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

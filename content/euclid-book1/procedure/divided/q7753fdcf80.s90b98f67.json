@@ -1,0 +1,172 @@
+{
+  "problem": "q7753fdcf80",
+  "solution": "s90b98f67",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "PO joined, cutting the circle at A and B: AB the diameter through P"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the middle point of PO",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the semicircle on PO, on one side of PB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the half of the given line",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "a straight line from P at right angles to PB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "PD on it equal to half the given line",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "DE through D parallel to PB, meeting the semicircle at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:g1"
+      ],
+      "produces": "PE joined and produced, cutting the circle at F and C: the straight line PFC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "FG perpendicular from F on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "EH perpendicular from E on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "CI perpendicular from C on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "OE joined: angle PEO, in the semicircle on PO, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s9",
+        "s13"
+      ],
+      "produces": "OE from the centre at right angles to the chord FC bisects it: EF equal to EC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "FG, EH, CI, all perpendicular to AB, parallel to one another",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "PD and EH, both perpendicular to AB, parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s14",
+        "s11"
+      ],
+      "produces": "FG, EH, CI parallel and E the middle point of FC: FG and CI together equal twice EH",
+      "answers": "q2c7f6ba84f"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s8",
+        "s16"
+      ],
+      "produces": "PDEH a parallelogram: EH equal to PD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s7",
+        "s17",
+        "s18"
+      ],
+      "produces": "FG and CI together equal twice PD, the given line"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s19"
+  ]
+}

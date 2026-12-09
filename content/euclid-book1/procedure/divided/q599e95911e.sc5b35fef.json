@@ -3,11 +3,19 @@
   "solution": "sc5b35fef",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1"
       ],
-      "produces": "the angle adjacent to the given angle, made by producing a side through its vertex, equals the other two angles of the triangle together, being the exterior angle there",
+      "produces": "a side of the triangle produced through the vertex of the given angle, making the angle adjacent to it"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "s0"
+      ],
+      "produces": "the adjacent angle, exterior to the triangle, equals the other two angles of the triangle together",
       "answers": "qeee1e1bdd8"
     },
     {
@@ -21,6 +29,7 @@
     {
       "id": "s3",
       "works_on": [
+        "s0",
         "s2"
       ],
       "produces": "the given angle is a right angle, equal adjacent angles being right angles"

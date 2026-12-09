@@ -71,16 +71,38 @@
     {
       "id": "s8",
       "works_on": [
+        "given:g1",
+        "given:g2",
         "s2",
-        "s3",
         "s6"
       ],
-      "produces": "the rectangle QA, QC and the rectangle QD, QF each equal the square on the tangent from Q, so each equals the rectangle PQ, QG"
+      "produces": "the rectangle QA, QC equals the square on the tangent from Q",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s8b",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2",
+        "s6"
+      ],
+      "produces": "the rectangle QD, QF equals the square on the tangent from Q",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s8c",
+      "works_on": [
+        "s3",
+        "s8",
+        "s8b"
+      ],
+      "produces": "the rectangles QA, QC and QD, QF each equal the rectangle PQ, QG"
     },
     {
       "id": "s9",
       "works_on": [
-        "s8"
+        "s8c"
       ],
       "produces": "A, P, G, C lie on one circle",
       "answers": "q57a024b21a"
@@ -114,7 +136,7 @@
     {
       "id": "s13",
       "works_on": [
-        "s8"
+        "s8c"
       ],
       "produces": "F, P, G, D lie on one circle",
       "answers": "q57a024b21a"
@@ -175,7 +197,8 @@
         "given:g2",
         "s19"
       ],
-      "produces": "G on PQ produced beyond Q with the rectangle PQ, QG equal to the rectangle HQ, QK"
+      "produces": "G on PQ produced beyond Q, QG the other side of a rectangle on PQ equal to the rectangle HQ, QK: the rectangle PQ, QG equal to the rectangle HQ, QK",
+      "answers": "q45266554d3"
     },
     {
       "id": "s21",
@@ -215,17 +238,38 @@
     {
       "id": "s25",
       "works_on": [
+        "given:g1",
+        "given:g2",
         "s19",
-        "s20",
         "s23"
       ],
-      "produces": "the rectangles AQ, QC and DQ, QF each equal the rectangle HQ, QK, so each equals the rectangle PQ, QG",
+      "produces": "the rectangle AQ, QC equals the rectangle HQ, QK, both lines passing through Q",
       "answers": "q75f25cca1d"
+    },
+    {
+      "id": "s25b",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s19",
+        "s23"
+      ],
+      "produces": "the rectangle DQ, QF equals the rectangle HQ, QK, both lines passing through Q",
+      "answers": "q75f25cca1d"
+    },
+    {
+      "id": "s25c",
+      "works_on": [
+        "s20",
+        "s25",
+        "s25b"
+      ],
+      "produces": "the rectangles AQ, QC and DQ, QF each equal the rectangle PQ, QG"
     },
     {
       "id": "s26",
       "works_on": [
-        "s25"
+        "s25c"
       ],
       "produces": "A, P, C, G lie on one circle",
       "answers": "q57a024b21a"
@@ -259,7 +303,7 @@
     {
       "id": "s30",
       "works_on": [
-        "s25"
+        "s25c"
       ],
       "produces": "D, P, F, G lie on one circle",
       "answers": "q57a024b21a"

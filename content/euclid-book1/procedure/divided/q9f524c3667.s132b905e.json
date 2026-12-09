@@ -1,0 +1,52 @@
+{
+  "problem": "q9f524c3667",
+  "solution": "s132b905e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "in triangle ABC with AE perpendicular to BC: the square on AB less the square on AC equals the square on BE less the square on EC",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square on BE less the square on EC equals the rectangle contained by BE with EC and BE less EC",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BE with EC is BC; D the middle of BC, so BE less EC is twice ED"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the rectangle BC, twice DE equals twice the rectangle BC, DE",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on AB less the square on AC equals twice the rectangle BC, DE"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

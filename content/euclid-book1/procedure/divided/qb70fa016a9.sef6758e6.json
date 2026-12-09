@@ -34,27 +34,59 @@
         "s2",
         "s3"
       ],
-      "produces": "for E, and likewise for any other point F of the line: triangles ACE, DCE have AC equal to DC, CE common and the right angles at C equal, so AE equals DE; and AF equals DF"
+      "produces": "the angles ACE and DCE, made by CE on the straight line AD, together equal two right angles; ACE is right, so DCE is right",
+      "answers": "q94e0599ae3"
     },
     {
       "id": "s5",
       "works_on": [
+        "s1",
+        "s2",
         "s4"
+      ],
+      "produces": "triangles ACE, DCE: AC equal to DC, CE common, the right angles ACE and DCE equal: AE equals DE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "F any other point of the line: the angles ACF and DCF, made by CF on the straight line AD, together equal two right angles; ACF is right, so DCF is right",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "triangles ACF, DCF: AC equal to DC, CF common, the right angles ACF and DCF equal: AF equals DF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
       ],
       "produces": "in the triangle DFB: DF and FB together are greater than DB",
       "answers": "qdeec22d2cc"
     },
     {
-      "id": "s6",
+      "id": "s9",
       "works_on": [
         "s3",
-        "s4",
-        "s5"
+        "s5",
+        "s7",
+        "s8"
       ],
-      "produces": "AF and FB together are greater than DB, which is DE and EB together, that is AE and EB together: E is the point whose distances from A and B have the least sum"
+      "produces": "AF and FB together equal DF and FB, greater than DB, which is DE and EB together, that is AE and EB together: E is the point whose distances from A and B have the least sum"
     }
   ],
   "answer": [
-    "s6"
+    "s9"
   ]
 }

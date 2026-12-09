@@ -3,24 +3,70 @@
   "solution": "s70184db7",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1"
       ],
-      "produces": "ABCD with AC the diagonal: in the triangles BAC, DAC, AB equals AD, BC equals DC and AC is common, so the angle BAC equals the angle DAC",
+      "produces": "the rhombus ABCD with the diagonal AC joined: the triangles BAC, DAC have AB equal to AD, BC equal to DC and AC common"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "s0"
+      ],
+      "produces": "the angle BAC equals the angle DAC",
       "answers": "q1b02661305"
     },
     {
       "id": "s2",
       "works_on": [
+        "s0"
+      ],
+      "produces": "the angle BCA equals the angle DCA",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC bisects the angles BAD and BCD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
         "given:g1"
       ],
-      "produces": "likewise the angle BCA equals the angle DCA: AC bisects the angles BAD and BCD",
+      "produces": "the diagonal BD joined: the triangles ABD, CBD have BA equal to BC, AD equal to CD and BD common"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angle ABD equals the angle CBD",
       "answers": "q1b02661305"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angle ADB equals the angle CDB",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "BD bisects the angles ABC and ADC"
     }
   ],
   "answer": [
-    "s1",
-    "s2"
+    "s2b",
+    "s6"
   ]
 }

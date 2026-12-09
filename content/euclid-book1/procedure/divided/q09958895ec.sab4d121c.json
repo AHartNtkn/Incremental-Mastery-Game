@@ -1,0 +1,52 @@
+{
+  "problem": "q09958895ec",
+  "solution": "sab4d121c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "each pair of circles touching externally: AB passes through F, BC through D, CA through E",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the tangents at D, E, F meet in a point O, and OD, OE, OF are equal",
+      "answers": "qd29fb96617"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the circle with centre O and radius OD passes through D, E, F: it is the circle about DEF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "OD, OE, OF touch the circles at D, E, F, where the radii lie along BC, CA, AB: OD perpendicular to BC, OE to CA, OF to AB",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "BC, CA, AB at right angles to the radii OD, OE, OF of the circle with centre O at their ends: they touch it at D, E, F, so it is the circle inscribed in ABC",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

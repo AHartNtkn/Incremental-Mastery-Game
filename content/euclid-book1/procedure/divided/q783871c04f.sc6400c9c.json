@@ -1,0 +1,122 @@
+{
+  "problem": "q783871c04f",
+  "solution": "sc6400c9c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XP from X at right angles to YZ",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the square on the radius of the given circle",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "XO joined; a rectangle with one side XO equal to the square on the radius",
+      "answers": "qdb275e2d83"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "XO produced to Q, OQ equal to the other side of that rectangle: the rectangle XO, OQ equal to the square on the radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "S the middle point of XQ",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "SR at right angles to XQ, meeting XP at R",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles RSX and RSQ: RX equal to RQ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "the circle with centre R and radius RX passes through Q and, RX being at right angles to YZ at its end X, touches YZ at X"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "the chord AB of the circle with centre R drawn through O at right angles to RO: AO equal to OB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s9",
+        "s10"
+      ],
+      "produces": "the rectangle AO, OB equal to the rectangle XO, OQ, and so to the square on the radius",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "the square on AO equal to the square on the radius: AO and OB each equal to the radius",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s12"
+      ],
+      "produces": "A and B on the given circle and AB through its centre O: the common chord AB is a diameter of the given circle, so the circle with centre R bisects its circumference"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s13"
+  ]
+}

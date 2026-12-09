@@ -12,17 +12,48 @@
     {
       "id": "s2",
       "works_on": [
+        "s1"
+      ],
+      "produces": "D any point of AE: AD the first part"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
         "s1",
-        "given:g2"
+        "s2"
       ],
       "answers": "q3bb437485e",
-      "produces": "D any point of AE; DF, FG, GH, HK marked off along AE, each equal to AD: as many equal parts AD, DF, FG, GH, HK as the given number (the text takes 5)"
+      "produces": "DF marked off along AE equal to AD"
+    },
+    {
+      "id": "s2c",
+      "works_on": [
+        "s2b"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "FG marked off along AE equal to AD"
+    },
+    {
+      "id": "s2d",
+      "works_on": [
+        "s2c"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "GH marked off along AE equal to AD"
+    },
+    {
+      "id": "s2e",
+      "works_on": [
+        "s2d"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "HK marked off along AE equal to AD: as many equal parts AD, DF, FG, GH, HK as the given number (the text takes 5)"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2",
-        "s1"
+        "s1",
+        "s2e"
       ],
       "produces": "BK joined"
     },
@@ -33,13 +64,40 @@
         "s3"
       ],
       "answers": "qb54cd93a38",
-      "produces": "through D, F, G, H straight lines parallel to BK, meeting AB at J, L, M, N"
+      "produces": "through D a straight line parallel to BK, meeting AB at J"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "s2b",
+        "s3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through F a straight line parallel to BK, meeting AB at L"
+    },
+    {
+      "id": "s4c",
+      "works_on": [
+        "s2c",
+        "s3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through G a straight line parallel to BK, meeting AB at M"
+    },
+    {
+      "id": "s4d",
+      "works_on": [
+        "s2d",
+        "s3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through H a straight line parallel to BK, meeting AB at N"
     },
     {
       "id": "s5",
       "works_on": [
-        "s2",
-        "s4",
+        "s2c",
+        "s4d",
         "s3"
       ],
       "answers": "qb54cd93a38",
@@ -48,8 +106,9 @@
     {
       "id": "s6",
       "works_on": [
-        "s5",
-        "s2"
+        "s2d",
+        "s2e",
+        "s5"
       ],
       "answers": "qab2ce0ef97",
       "produces": "in triangle GKQ, H the middle point of GK and HP parallel to KQ: GP = PQ"
@@ -57,34 +116,149 @@
     {
       "id": "s7",
       "works_on": [
-        "s4",
+        "s4c",
+        "s4d",
         "s5"
       ],
       "answers": "q0b302a528b",
-      "produces": "GMNP and PNBQ are parallelograms: MN = GP and NB = PQ"
+      "produces": "GMNP a parallelogram: MN = GP"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s3",
+        "s4d",
+        "s5"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "PNBQ a parallelogram: NB = PQ"
     },
     {
       "id": "s8",
       "works_on": [
         "s6",
-        "s7"
+        "s7",
+        "s7b"
       ],
       "produces": "MN = NB"
     },
     {
       "id": "s9",
       "works_on": [
-        "s8"
+        "s2b",
+        "s4",
+        "s4b"
       ],
-      "produces": "in the same way, through each of the other points of AE a parallel to AB, each pair of neighbouring parts shown equal: AJ = JL = LM = MN"
+      "answers": "qab2ce0ef97",
+      "produces": "in triangle AFL, D the middle point of AF and DJ parallel to FL: AJ = JL"
+    },
+    {
+      "id": "s9b",
+      "works_on": [
+        "s2",
+        "s4b",
+        "s4c"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through D a straight line parallel to AB, meeting FL at R and GM at S"
+    },
+    {
+      "id": "s9c",
+      "works_on": [
+        "s2b",
+        "s2c",
+        "s9b"
+      ],
+      "answers": "qab2ce0ef97",
+      "produces": "in triangle DGS, F the middle point of DG and FR parallel to GS: DR = RS"
+    },
+    {
+      "id": "s9d",
+      "works_on": [
+        "s4",
+        "s4b",
+        "s9b"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "JLRD a parallelogram: JL = DR"
+    },
+    {
+      "id": "s9e",
+      "works_on": [
+        "s4b",
+        "s4c",
+        "s9b"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "LMSR a parallelogram: LM = RS"
+    },
+    {
+      "id": "s9f",
+      "works_on": [
+        "s9c",
+        "s9d",
+        "s9e"
+      ],
+      "produces": "JL = LM"
+    },
+    {
+      "id": "s9g",
+      "works_on": [
+        "s2b",
+        "s4c",
+        "s4d"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through F a straight line parallel to AB, meeting GM at T and HN at U"
+    },
+    {
+      "id": "s9h",
+      "works_on": [
+        "s2c",
+        "s2d",
+        "s9g"
+      ],
+      "answers": "qab2ce0ef97",
+      "produces": "in triangle FHU, G the middle point of FH and GT parallel to HU: FT = TU"
+    },
+    {
+      "id": "s9i",
+      "works_on": [
+        "s4b",
+        "s4c",
+        "s9g"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "LMTF a parallelogram: LM = FT"
+    },
+    {
+      "id": "s9j",
+      "works_on": [
+        "s4c",
+        "s4d",
+        "s9g"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "MNUT a parallelogram: MN = TU"
+    },
+    {
+      "id": "s9k",
+      "works_on": [
+        "s9h",
+        "s9i",
+        "s9j"
+      ],
+      "produces": "LM = MN"
     },
     {
       "id": "s10",
       "works_on": [
         "s8",
-        "s9"
+        "s9",
+        "s9f",
+        "s9k"
       ],
-      "produces": "AB is divided at J, L, M, N into the given number of equal parts"
+      "produces": "AJ = JL = LM = MN = NB: AB is divided at J, L, M, N into the given number of equal parts"
     }
   ],
   "answer": [

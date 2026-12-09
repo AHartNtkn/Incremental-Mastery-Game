@@ -48,13 +48,33 @@
     {
       "id": "s6",
       "works_on": [
+        "given:g1",
         "s3",
         "s5"
       ],
-      "produces": "the same taken from each corner to the next round the polygon: O joined to every remaining corner bisects the angle there, so the bisectors of all the angles meet at O"
+      "produces": "at the next corner D: OD joined; the triangles DEO and AEO: DE equals AE, sides of the regular polygon, EO common, the angles DEO and AEO equal, EO bisecting the angle DEA, so the angle ODE equals the angle OAE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s6"
+      ],
+      "produces": "the angle OAE is half the angle EAB, which equals the angle EDC, the polygon being regular: the angle ODE is half the angle EDC, so OD bisects the angle EDC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "steps s6 and s7 taken in turn from each corner to the next round the polygon: O joined to every corner bisects the angle there, so the bisectors of all the angles meet at O"
     }
   ],
   "answer": [
-    "s6"
+    "s8"
   ]
 }

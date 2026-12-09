@@ -1,0 +1,45 @@
+{
+  "problem": "q892cb08582",
+  "solution": "s3aa0ab0c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle B acute, AD perpendicular to BC: the square on AC equal to the squares on AB and BC less twice the rectangle BC, BD",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle C acute, BE perpendicular to CA: the square on AB equal to the squares on BC and CA less twice the rectangle CA, CE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle A acute, CF perpendicular to AB: the square on BC equal to the squares on CA and AB less twice the rectangle AB, AF",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "adding the three and taking away the squares on AB, BC, CA from both sides: the squares on AB, BC, CA together equal twice the sum of the rectangles AB, AF; BC, BD; CA, CE"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

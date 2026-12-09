@@ -9,15 +9,14 @@
         "given:g2",
         "given:g3"
       ],
-      "produces": "A the centre, B the point, BF the touching line with F its point of contact, BC the cutting line meeting the circle at O and C, O nearer B; AF joined"
+      "produces": "A the centre, B the point, BF the touching line with F its point of contact, BC the cutting line meeting the circle at O and C, O nearer B"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "AF is perpendicular to BF",
-      "answers": "q61de11c396"
+      "produces": "the straight line AF"
     },
     {
       "id": "s3",
@@ -25,40 +24,68 @@
         "s1",
         "s2"
       ],
+      "produces": "AF is perpendicular to BF",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
       "produces": "in the triangle BFA, right-angled at F, the square on BF is the difference of the squares on BA and AF, that is of the squares on BA and AO, since AF equals AO",
       "answers": "qd2c26df981"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "works_on": [
         "s1"
       ],
       "produces": "whether BC passes through the centre A",
       "decides": [
-        "s5",
-        "s6"
+        "s6",
+        "s7"
       ]
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "BC through A: OC is bisected at A and produced to B, so the rectangle CB, BO is the difference of the squares on BA and AO: it equals the square on BF",
-      "answers": "q49d9d2f47e"
     },
     {
       "id": "s6",
       "works_on": [
         "s1",
-        "s3"
+        "s4",
+        "s5"
       ],
-      "produces": "BC not through A: with AO and AC joined, the rectangle CB, BO is the difference of the squares on AB and AO: it equals the square on BF"
+      "produces": "BC through A: OC is bisected at A and produced to B, so the rectangle CB, BO is the difference of the squares on BA and AO: it equals the square on BF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the straight line AO"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the straight line AC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "BC not through A: in the triangle AOC, with AO equal to AC and B on OC produced, the rectangle CB, BO is the difference of the squares on AB and AO: it equals the square on BF",
+      "answers": "qb88e545b0b"
     }
   ],
   "answer": [
-    "s5",
-    "s6"
+    "s6",
+    "s9"
   ]
 }

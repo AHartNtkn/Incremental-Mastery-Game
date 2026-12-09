@@ -10,7 +10,7 @@
       "produces": "X and Y the circles: whether they have real points of intersection",
       "decides": [
         "s2",
-        "s4"
+        "s4a"
       ]
     },
     {
@@ -32,12 +32,31 @@
       "answers": "q212b3bfc43"
     },
     {
-      "id": "s4",
+      "id": "s4a",
       "works_on": [
         "given:g1",
         "s1"
       ],
-      "produces": "when they do not cut: P and Q the centres of X and Y; AB the radical axis of X and Y, meeting PQ at O",
+      "produces": "when they do not cut: P the centre of X",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "Q the centre of Y",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s4a",
+        "s4b"
+      ],
+      "produces": "AB the radical axis of X and Y, meeting PQ at O",
       "answers": "q2a70426de9"
     },
     {

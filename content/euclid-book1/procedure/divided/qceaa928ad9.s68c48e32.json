@@ -1,0 +1,88 @@
+{
+  "problem": "qceaa928ad9",
+  "solution": "s68c48e32",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral: AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle in the segment on AB outside ABCD, with angle ACB, equals two right angles (opposite angles of the quadrilateral formed by A, a point of that segment, B, C)",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle in the segment on AD outside ABCD, with angle ACD, equals two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles ACB and ACD making angle BCD: the angles in the segments on AB and AD, with angle BCD, equal four right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle in the segment on CB outside ABCD, with angle CAB, equals two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle in the segment on CD outside ABCD, with angle CAD, equals two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angles CAB and CAD making angle BAD: the angles in the segments on CB and CD, with angle BAD, equal four right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "the angles in the four outside segments, with angles BAD and BCD, equal eight right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles BAD and BCD together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the angles in the four outside segments together equal six right angles"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

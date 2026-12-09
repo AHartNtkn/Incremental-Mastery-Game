@@ -1,0 +1,47 @@
+{
+  "problem": "qc24d8b26f6",
+  "solution": "sc8cf5ab6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "supposing BD not in one straight line with CB, BE taken in one straight line with CB, on the side of AB on which BD is"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB stands on the straight line CBE: angles ABC and ABE together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "angles ABC, ABE together equal angles ABC, ABD together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "taking away the common angle ABC: angle ABE equals angle ABD, the less equal to the greater, which is impossible; so BE is not in one straight line with CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the same way no straight line other than BD is in one straight line with CB: BD is in one straight line with CB"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

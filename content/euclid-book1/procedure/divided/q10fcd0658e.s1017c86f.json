@@ -3,51 +3,153 @@
   "solution": "s1017c86f",
   "steps": [
     {
-      "id": "s1",
+      "id": "j1",
       "works_on": [
         "given:g1",
         "given:g2"
       ],
-      "produces": "OX, OY, OZ joined; the middle points of OX, OY, OZ",
-      "answers": "q56f9d57619"
+      "produces": "the straight line OX"
     },
     {
-      "id": "s2",
+      "id": "j2",
       "works_on": [
         "given:g1",
+        "given:g2"
+      ],
+      "produces": "the straight line OY"
+    },
+    {
+      "id": "j3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the straight line OZ"
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
         "given:g3"
       ],
-      "produces": "in the quadrilateral OQXR the angles OQX and ORX are right angles, together two right angles: a circle passes through O, Q, X, R, the circle about QOR; likewise O, R, Y, P lie on the circle about ROP and O, P, Z, Q on the circle about POQ",
+      "produces": "in the quadrilateral OQXR the angles OQX and ORX are right angles, together two right angles: O, Q, X, R lie on one circle, the circle about QOR",
       "answers": "q11bbb6d263"
     },
     {
-      "id": "s3",
+      "id": "c2",
       "works_on": [
-        "s2",
-        "s1",
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "in the quadrilateral ORYP the angles ORY and OPY are right angles, together two right angles: O, R, Y, P lie on one circle, the circle about ROP",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "in the quadrilateral OPZQ the angles OPZ and OQZ are right angles, together two right angles: O, P, Z, Q lie on one circle, the circle about POQ",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "d1",
+      "works_on": [
+        "c1",
+        "j1",
         "given:g4"
       ],
-      "produces": "the right angle OQX has its vertex on that circle and its arms meet it at O and X: OX a diameter, and its middle point the centre; so A is the middle point of OX, and likewise B of OY and C of OZ",
+      "produces": "the right angle OQX has its vertex on the circle about QOR and its arms meet it at O and X: OX a diameter, and its middle point the centre; so A is the middle point of OX",
       "answers": "qa6bdc6f973"
     },
     {
-      "id": "s4",
+      "id": "d2",
       "works_on": [
-        "s3"
+        "c2",
+        "j2",
+        "given:g4"
       ],
-      "produces": "in triangles OXY, OXZ, OYZ: AB parallel to XY and half of it; AC parallel to XZ and half of it; BC parallel to YZ and half of it",
+      "produces": "the right angle ORY has its vertex on the circle about ROP and its arms meet it at O and Y: OY a diameter, and its middle point the centre; so B is the middle point of OY",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "d3",
+      "works_on": [
+        "c3",
+        "j3",
+        "given:g4"
+      ],
+      "produces": "the right angle OPZ has its vertex on the circle about POQ and its arms meet it at O and Z: OZ a diameter, and its middle point the centre; so C is the middle point of OZ",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "m1",
+      "works_on": [
+        "given:g1",
+        "d1",
+        "d2"
+      ],
+      "produces": "in the triangle OXY, AB joins the middle points of OX and OY: AB parallel to XY and half of it",
       "answers": "q83501fa2ec"
     },
     {
-      "id": "s5",
+      "id": "m2",
       "works_on": [
-        "s4"
+        "given:g1",
+        "d1",
+        "d3"
       ],
-      "produces": "each angle of ABC has its arms parallel to the arms of the corresponding angle of XYZ: angle BAC equal to angle YXZ, angle ABC to angle XYZ, angle ACB to angle XZY; ABC equiangular to XYZ"
+      "produces": "in the triangle OXZ, AC joins the middle points of OX and OZ: AC parallel to XZ and half of it",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "m3",
+      "works_on": [
+        "given:g1",
+        "d2",
+        "d3"
+      ],
+      "produces": "in the triangle OYZ, BC joins the middle points of OY and OZ: BC parallel to YZ and half of it",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "a1",
+      "works_on": [
+        "m1",
+        "m2"
+      ],
+      "produces": "the arms AB, AC of angle BAC are parallel to the arms XY, XZ of angle YXZ: angle BAC equal to angle YXZ",
+      "answers": "qed91705231"
+    },
+    {
+      "id": "a2",
+      "works_on": [
+        "m1",
+        "m3"
+      ],
+      "produces": "the arms BA, BC of angle ABC are parallel to the arms YX, YZ of angle XYZ: angle ABC equal to angle XYZ",
+      "answers": "qed91705231"
+    },
+    {
+      "id": "a3",
+      "works_on": [
+        "m2",
+        "m3"
+      ],
+      "produces": "the arms CA, CB of angle ACB are parallel to the arms ZX, ZY of angle XZY: angle ACB equal to angle XZY; ABC equiangular to XYZ",
+      "answers": "qed91705231"
     }
   ],
   "answer": [
-    "s4",
-    "s5"
+    "m1",
+    "m2",
+    "m3",
+    "a1",
+    "a2",
+    "a3"
   ]
 }

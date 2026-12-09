@@ -31,18 +31,46 @@
       "works_on": [
         "s3"
       ],
-      "produces": "the four angles AEB, BED, DEC, CEA at E are equal"
+      "answers": "q1b02661305",
+      "produces": "triangles AEB and BED, with their three sides equal each to each: angle AEB = angle BED"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "q1b02661305",
+      "produces": "triangles BED and DEC, with their three sides equal each to each: angle BED = angle DEC"
+    },
+    {
+      "id": "s4c",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "q1b02661305",
+      "produces": "triangles DEC and CEA, with their three sides equal each to each: angle DEC = angle CEA"
     },
     {
       "id": "s5",
       "works_on": [
-        "s4"
+        "s1"
       ],
-      "produces": "each angle at E is a right angle, so the diagonals bisect each other at right angles"
+      "answers": "q94e0599ae3",
+      "produces": "BE standing on AD at E: angles AEB and BED together equal two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s4b",
+        "s4c",
+        "s5"
+      ],
+      "produces": "the four angles at E are equal and two adjacent ones make two right angles: each is a right angle, so the diagonals bisect each other at right angles"
     }
   ],
   "answer": [
     "s2",
-    "s5"
+    "s6"
   ]
 }

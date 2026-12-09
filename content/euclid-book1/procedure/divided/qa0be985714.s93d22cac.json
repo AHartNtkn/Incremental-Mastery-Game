@@ -1,0 +1,101 @@
+{
+  "problem": "qa0be985714",
+  "solution": "s93d22cac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with D, E, F the middle points of BC, CA, AB; BE and CF meeting at G; in triangle BCA, BE goes to the middle of CA: triangle BEA equals triangle BEC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle GCA, GE goes to the middle of CA: triangle GEA equals triangle GEC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "taking the second from the first: triangle BGA equals triangle BGC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle CAB, CF goes to the middle of AB: triangle CFA equals triangle CFB",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "in triangle GAB, GF goes to the middle of AB: triangle GFA equals triangle GFB",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "taking the second from the first: triangle CGA equals triangle CGB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle BGA equals triangle CGA"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle GBC, GD goes to the middle of BC: triangle BGD equals triangle CGD",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles BGA and BGD together equal triangles CGA and CGD together; the four make up triangle ABC, so BGA and BGD together are half triangle ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ABC, AD goes to the middle of BC: triangle ABD is half triangle ABC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "the figure ABDG equals triangle ABD, which it could not if G were off AD: G is on AD, so AD, BE, CF meet at G"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

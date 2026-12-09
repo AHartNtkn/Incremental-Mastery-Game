@@ -1,0 +1,53 @@
+{
+  "problem": "q82947291cb",
+  "solution": "sfd94b83b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "if the circles do not each lie outside the other without meeting, they touch (externally or internally), or cut, or one lies within the other",
+      "decides": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "touching: the join of the centres equals the sum of the radii (externally) or their difference (internally), so is not greater than the sum",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "cutting: the join of the centres less than the sum of the radii"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "one within the other: the join of the centres less than the difference of the radii, so less than their sum"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "in every case the sum of the radii is not less than the join, against what is given: each circle lies outside the other without meeting it"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

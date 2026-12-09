@@ -11,10 +11,30 @@
       "produces": "CD and CE, the diameters of the circles ADC and BCE through the point of contact C; AD and BE joined"
     },
     {
+      "id": "s1b",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the circles touch externally or internally",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s8",
+        "s8b",
+        "s9",
+        "s9b",
+        "s10",
+        "s10b"
+      ]
+    },
+    {
       "id": "s2",
       "works_on": [
         "given:g1",
-        "s1"
+        "s1",
+        "s1b"
       ],
       "produces": "when the circles touch externally, D, C, E lie in one straight line, the line of centres passing through C",
       "answers": "qc1f944a1d8"
@@ -23,7 +43,8 @@
       "id": "s3",
       "works_on": [
         "given:g1",
-        "s1"
+        "s1",
+        "s1b"
       ],
       "produces": "when the circles touch internally, C, D, E lie in one straight line, the line of centres produced passing through C",
       "answers": "qc9d877627a"
@@ -65,11 +86,20 @@
       "id": "s8",
       "works_on": [
         "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "touching externally: angle ADC = angle CEB, the triangles ACD and BCE having two angles of the one equal to two angles of the other",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s8b",
+      "works_on": [
         "s5",
         "s6",
         "s7"
       ],
-      "produces": "angle ADC = angle CEB, the triangles ACD and BCE having two angles of the one equal to two angles of the other",
+      "produces": "touching internally: angle ADC = angle CEB, the triangles ACD and BCE having two angles of the one equal to two angles of the other",
       "answers": "q5520a52b9f"
     },
     {
@@ -77,19 +107,36 @@
       "works_on": [
         "s8"
       ],
-      "produces": "the segments ADC on AC and CEB on CB are similar, the angles ADC and CEB in them being equal"
+      "produces": "touching externally: the segments ADC on AC and CEB on CB are similar, the angles ADC and CEB in them being equal"
+    },
+    {
+      "id": "s9b",
+      "works_on": [
+        "s8b"
+      ],
+      "produces": "touching internally: the segments ADC on AC and CEB on CB are similar, the angles ADC and CEB in them being equal"
     },
     {
       "id": "s10",
       "works_on": [
         "s9"
       ],
-      "produces": "the other segments on AC and CB are also similar",
+      "produces": "touching externally: the other segments on AC and CB are also similar",
+      "answers": "q82f68e9c43"
+    },
+    {
+      "id": "s10b",
+      "works_on": [
+        "s9b"
+      ],
+      "produces": "touching internally: the other segments on AC and CB are also similar",
       "answers": "q82f68e9c43"
     }
   ],
   "answer": [
     "s9",
-    "s10"
+    "s10",
+    "s9b",
+    "s10b"
   ]
 }

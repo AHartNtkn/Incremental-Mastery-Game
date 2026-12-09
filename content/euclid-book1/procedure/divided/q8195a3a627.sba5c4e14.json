@@ -1,0 +1,82 @@
+{
+  "problem": "q8195a3a627",
+  "solution": "sba5c4e14",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "quadrilateral with sides AB, BD, DC, CA and diagonals AD, BC; O the middle point of AD, P the middle point of BC; AP, PD, OP joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABC with AP drawn to the middle point P of BC: the squares on AB, AC together equal twice the squares on BP, AP",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle DBC with DP drawn to the middle point P of BC: the squares on BD, DC together equal twice the squares on BP, DP",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the squares on the four sides together equal four times the square on BP with twice the squares on AP, PD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle APD with PO drawn to the middle point O of AD: the squares on AP, PD together equal twice the squares on AO, PO",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the squares on the four sides together equal four times the squares on BP, AO, PO"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BP half of BC: four times the square on BP equals the square on BC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO half of AD: four times the square on AO equals the square on AD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the squares on the four sides together equal the squares on the diagonals BC, AD together with four times the square on PO"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

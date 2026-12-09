@@ -1,0 +1,106 @@
+{
+  "problem": "qd0c1e4d4a1",
+  "solution": "s61aca041",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B, C, D consecutive corners; the tangents at them PAQ, QBR, RCS, SDT"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles RBC and RCB each equal to the angle in the alternate segment cut off by BC",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles SCD and SDC each equal to the angle in the alternate segment cut off by CD",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "chords BC and CD equal, so the arcs BC and CD equal",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angles in the alternate segments, standing on the equal arcs BC and CD, are equal",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "angles RBC, RCB, SCD, SDC all equal"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "triangles RBC and SCD equal in all respects (BC equal to CD between equal angles): RB equal to SC, RC equal to SD, angle R equal to angle S",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "RB equal to RC and SC equal to SD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "DS, SC, CR, RB all equal"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "in the same way all the tangents from P, Q, R, S, T are equal and all the angles at P, Q, R, S, T are equal"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "the outer polygon equiangular, and equilateral since each side is twice one of the equal tangents (RS equal to RC and CS)"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s11"
+      ],
+      "produces": "its sides touch the circle: a regular polygon about the circle with as many sides as the inscribed one"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

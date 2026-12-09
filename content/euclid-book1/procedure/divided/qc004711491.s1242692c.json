@@ -8,12 +8,51 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "for the larger triangle ABC with circumcentre O: G, H, K the middle points of OA, OB, OC; D the middle point of BC; GH, HK, KG and OD joined, L the point where OD meets HK"
+      "produces": "for the larger triangle ABC with circumcentre O: G, the middle point of OA",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "H, the middle point of OB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s1c",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "K, the middle point of OC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s1d",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s1e",
+      "works_on": [
+        "s1",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "produces": "GH, HK, KG and OD joined; L the point where OD meets HK"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1b",
+        "s1c",
+        "s1e"
       ],
       "produces": "in triangle BOC, HK joins the middle points of OB and OC, so HK is parallel to BC and half of it",
       "answers": "q83501fa2ec"
@@ -29,7 +68,9 @@
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "s1",
+        "s1b",
+        "s1e"
       ],
       "produces": "in triangle AOB, HG joins the middle points of OB and OA, so HG is parallel to AB and half of it",
       "answers": "q83501fa2ec"
@@ -53,7 +94,9 @@
     {
       "id": "s7",
       "works_on": [
-        "s1"
+        "s1",
+        "s1c",
+        "s1e"
       ],
       "produces": "in triangle AOC, GK joins the middle points of OA and OC, so GK is parallel to AC and half of it",
       "answers": "q83501fa2ec"
@@ -110,7 +153,9 @@
       "id": "s14",
       "works_on": [
         "given:g2",
-        "s1"
+        "s1",
+        "s1b",
+        "s1c"
       ],
       "produces": "OG, OH, OK are halves of the equal radii OA, OB, OC, so they are equal and O is the circumcentre of triangle GHK, with radius OH"
     },
@@ -139,7 +184,7 @@
     {
       "id": "s17",
       "works_on": [
-        "s1",
+        "s1b",
         "s16"
       ],
       "produces": "the circumradius OB of ABC is double the circumradius OH of the smaller triangle, as H is the middle point of OB"
@@ -148,7 +193,8 @@
       "id": "s18",
       "works_on": [
         "given:g2",
-        "s1"
+        "s1d",
+        "s1e"
       ],
       "produces": "OD is perpendicular to BC, as it joins the centre to the middle point of the chord BC",
       "answers": "qab29da0347"
@@ -165,7 +211,9 @@
     {
       "id": "s20",
       "works_on": [
-        "s1",
+        "s1b",
+        "s1d",
+        "s1e",
         "s2"
       ],
       "produces": "in triangle OBD, HL passes through the middle point H of OB parallel to BD, so it bisects OD: OL equals LD",
@@ -179,11 +227,123 @@
         "s19",
         "s20"
       ],
-      "produces": "the perpendicular OD from O on BC is double the perpendicular OL from O on the corresponding side HK; the same holds for each side"
+      "produces": "the perpendicular OD from O on BC is double the perpendicular OL from O on the corresponding side HK"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, the middle point of CA",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22",
+        "s7"
+      ],
+      "produces": "OE joined, meeting GK at M"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "given:g2",
+        "s22",
+        "s23"
+      ],
+      "produces": "OE is perpendicular to CA, as it joins the centre to the middle point of the chord CA",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s7",
+        "s24"
+      ],
+      "produces": "OM is perpendicular to GK, as GK is parallel to CA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s1c",
+        "s7",
+        "s23"
+      ],
+      "produces": "in triangle OCE, KM passes through the middle point K of OC parallel to CE, so it bisects OE: OM equals ME",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s16",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "produces": "the perpendicular OE from O on CA is double the perpendicular OM from O on the corresponding side GK"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s28",
+        "s4"
+      ],
+      "produces": "OF joined, meeting GH at N"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "given:g2",
+        "s28",
+        "s29"
+      ],
+      "produces": "OF is perpendicular to AB, as it joins the centre to the middle point of the chord AB",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s4",
+        "s30"
+      ],
+      "produces": "ON is perpendicular to GH, as GH is parallel to AB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s1",
+        "s4",
+        "s29"
+      ],
+      "produces": "in triangle OAF, GN passes through the middle point G of OA parallel to AF, so it bisects OF: ON equals NF",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s16",
+        "s30",
+        "s31",
+        "s32"
+      ],
+      "produces": "the perpendicular OF from O on AB is double the perpendicular ON from O on the corresponding side GH"
     }
   ],
   "answer": [
     "s17",
-    "s21"
+    "s21",
+    "s27",
+    "s33"
   ]
 }

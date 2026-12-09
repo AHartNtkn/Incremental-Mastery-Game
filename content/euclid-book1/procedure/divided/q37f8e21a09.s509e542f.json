@@ -16,7 +16,11 @@
         "given:g1",
         "s1"
       ],
-      "produces": "suppose F, the vertex of another triangle, falls within or without the circumference; BF, produced if need be, meets the circumference at E; FD and ED joined"
+      "produces": "suppose F, the vertex of another triangle, falls within or without the circumference; BF, produced if need be, meets the circumference at E; FD and ED joined",
+      "decides": [
+        "s5",
+        "s5b"
+      ]
     },
     {
       "id": "s3",
@@ -40,14 +44,23 @@
       "works_on": [
         "s2"
       ],
-      "produces": "one of the angles BED, BFD greater than the other (exterior and interior opposite angles of triangle EFD)",
+      "produces": "when F is within the circumference: the angle BFD, exterior to the triangle EFD, greater than the interior opposite angle BED",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "when F is without the circumference: the angle BED, exterior to the triangle EFD, greater than the interior opposite angle BFD",
       "answers": "qd018251ef7"
     },
     {
       "id": "s6",
       "works_on": [
         "s4",
-        "s5"
+        "s5",
+        "s5b"
       ],
       "produces": "the supposition is absurd: F lies on the circumference, so every vertex lies on the segment BAD"
     }

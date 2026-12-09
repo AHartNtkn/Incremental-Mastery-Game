@@ -11,8 +11,8 @@
       "produces": "which of three cases holds: neither AB nor AB produced cuts the circle; AB cuts it; AB produced cuts it",
       "decides": [
         "s2",
-        "s4",
-        "s8"
+        "s5",
+        "s12"
       ]
     },
     {
@@ -22,76 +22,78 @@
         "given:g2",
         "s1"
       ],
-      "produces": "the two circles through A and B touching the given circle, one externally at E and one internally at F",
+      "produces": "the circle through A and B touching the given circle externally, at E",
       "answers": "qd8fa827755"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the circle through A and B touching the given circle internally, at F",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
       ],
       "produces": "angle AEB is the greatest and angle AFB the least angle AB subtends at a point of the circumference",
       "answers": "qb70340ac8a"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "works_on": [
         "given:g1",
         "given:g2",
         "s1"
       ],
-      "produces": "the two circles through A and B touching the given circle, both touching it internally, one at a contact point on each side of AB",
+      "produces": "a circle through A and B touching the given circle internally, at P on one side of AB",
       "answers": "qd8fa827755"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "every other point of the circumference on the same side of AB as a contact point lies within the touching circle through that contact point"
     },
     {
       "id": "s6",
       "works_on": [
-        "s4",
-        "s5"
+        "given:g1",
+        "given:g2",
+        "s1"
       ],
-      "produces": "on each side of AB, the angle AB subtends at the contact point is less than at any other point of the circumference on that side: the least angles are at the contact points",
-      "answers": "q555691ce86"
+      "produces": "the other circle through A and B touching the given circle internally, at Q on the other side of AB",
+      "answers": "qd8fa827755"
     },
     {
       "id": "s7",
       "works_on": [
-        "given:g1",
-        "given:g2",
-        "s1"
+        "s5"
       ],
-      "produces": "the greatest angle is at the points where AB cuts the circle, and there it equals two right angles"
+      "produces": "every other point of the given circumference on P's side of AB lies within the circle ABP"
     },
     {
       "id": "s8",
       "works_on": [
-        "given:g1",
-        "given:g2",
-        "s1"
+        "s5",
+        "s7"
       ],
-      "produces": "the two circles through A and B touching the given circle, both touching it externally, one at a contact point on each side of AB",
-      "answers": "qd8fa827755"
+      "produces": "the angle AB subtends at P is less than at any other point of the circumference on P's side: the least angle on that side is at P",
+      "answers": "q555691ce86"
     },
     {
       "id": "s9",
       "works_on": [
-        "s8"
+        "s6"
       ],
-      "produces": "every other point of the circumference on the same side of AB as a contact point lies outside the touching circle through that contact point"
+      "produces": "every other point of the given circumference on Q's side of AB lies within the circle ABQ"
     },
     {
       "id": "s10",
       "works_on": [
-        "s8",
+        "s6",
         "s9"
       ],
-      "produces": "on each side of AB, the angle AB subtends at the contact point is greater than at any other point of the circumference on that side: the greatest angles are at the contact points",
+      "produces": "the angle AB subtends at Q is less than at any other point of the circumference on Q's side: the least angle on that side is at Q",
       "answers": "q555691ce86"
     },
     {
@@ -101,14 +103,77 @@
         "given:g2",
         "s1"
       ],
+      "produces": "the greatest angle is at the points where AB cuts the circle, and there it equals two right angles"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a circle through A and B touching the given circle externally, at P on one side of AB",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the other circle through A and B touching the given circle externally, at Q on the other side of AB",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "every other point of the given circumference on P's side of AB lies outside the circle ABP"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "the angle AB subtends at P is greater than at any other point of the circumference on P's side: the greatest angle on that side is at P",
+      "answers": "q555691ce86"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "every other point of the given circumference on Q's side of AB lies outside the circle ABQ"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s16"
+      ],
+      "produces": "the angle AB subtends at Q is greater than at any other point of the circumference on Q's side: the greatest angle on that side is at Q",
+      "answers": "q555691ce86"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
       "produces": "the least angle is at the points where AB produced cuts the circle, and there it is zero"
     }
   ],
   "answer": [
-    "s3",
-    "s6",
-    "s7",
+    "s4",
+    "s8",
     "s10",
-    "s11"
+    "s11",
+    "s15",
+    "s17",
+    "s18"
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "problem": "q8a80f2de76",
+  "solution": "s12f5638e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA the given line; equilateral triangle BGA described on it: GA, GB, BA equal",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle with centre G through A; it passes through B, GB being equal to GA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "an equilateral and equiangular hexagon inscribed in the circle with a corner at A",
+      "answers": "q43919a41ee"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the side of the inscribed hexagon equals the radius GA, which equals BA, so B is the corner next to A and the hexagon stands on BA",
+      "answers": "q5a3aa2a16a"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

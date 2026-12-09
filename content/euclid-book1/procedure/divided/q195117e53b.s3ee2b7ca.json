@@ -1,0 +1,59 @@
+{
+  "problem": "q195117e53b",
+  "solution": "s3ee2b7ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre of the circle, P the point: a chord AB of the given length placed in the circle",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OE perpendicular from O to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the circle with centre O and radius OE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "from P, a straight line touching the circle of radius OE, at the point F, and cutting the given circle at C and D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "OF is the radius to the point of contact: OF is perpendicular to CD, and OF equals OE",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "CD and AB are equally distant from the centre: CD equals AB, the given length",
+      "answers": "qe6fd96036a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "problem": "q767f49cceb",
+  "solution": "s2ca30e7e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two lines AX and BX laid along one straight line from the common end X: either on opposite sides of X, so that AB is their sum and X divides AB internally, or on the same side, so that AB is their difference and X divides AB externally",
+      "answers": "q3bb437485e",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "M the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "X within AB: the squares on AX and BX together equal twice the square on AM with twice the square on MX",
+      "answers": "qdd959f187d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "X within AB: AM half the sum of AX and BX, MX half their difference",
+      "answers": "q63c86274c9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on the sum AB equals four times the square on AM; the square on the difference, twice MX, equals four times the square on MX",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the square on the sum of AX and BX with the square on their difference equals twice the squares on AX and BX"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "X in AB produced: the squares on AX and BX together equal twice the square on AM with twice the square on MX",
+      "answers": "qec23a0c9b5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "X in AB produced: MX half the sum of AX and BX, and AM, half of AB, half their difference",
+      "answers": "qdeeeabb718"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the square on the sum, twice MX, equals four times the square on MX; the square on the difference AB equals four times the square on AM",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "the square on the sum of AX and BX with the square on their difference equals twice the squares on AX and BX"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

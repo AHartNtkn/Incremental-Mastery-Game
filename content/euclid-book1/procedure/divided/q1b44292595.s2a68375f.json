@@ -1,0 +1,94 @@
+{
+  "problem": "q1b44292595",
+  "solution": "s2a68375f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the greater line, C in AB with BC the less, AC their difference; the square ADEB on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diagonal BD; through C, CF parallel to AD cutting BD at G and DE at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "through G, HGK parallel to AB, H in AD, K in BE",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "HF and CK, the parallelograms about the diagonal, are squares: HF the square on HG, equal to AC; CK the square on CB, so BK equal to BC",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the complements AG and GE equal",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "adding CK to each: AK equal to CE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AK and CE together are twice AK, and AK is the rectangle AB, BC (BK equal to BC): AK and CE together twice the rectangle AB, BC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "AK and CE together make the gnomon AKF and the square CK: the gnomon AKF with CK equal to twice the rectangle AB, BC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AE with CK equal to the squares on AB and BC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s8",
+        "s9"
+      ],
+      "produces": "taking the gnomon AKF with CK from AE with CK leaves HF, the square on AC: the square on AC equal to the squares on AB, BC less twice the rectangle AB, BC"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

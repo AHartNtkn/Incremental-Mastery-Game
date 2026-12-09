@@ -1,0 +1,50 @@
+{
+  "problem": "qb624393af7",
+  "solution": "seb5381ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC equilateral, AD the perpendicular on BC; ABC is isosceles with vertex A: AD bisects BC, BD is half BC",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle ADB is right: the square on AB equals the squares on AD and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD is half BC, and BC equals AB: the square on BD is a quarter of the square on AB",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AB equals the square on AD with a quarter of the square on AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "three quarters of the square on AB equal the square on AD: three times the square on AB equals four times the square on AD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

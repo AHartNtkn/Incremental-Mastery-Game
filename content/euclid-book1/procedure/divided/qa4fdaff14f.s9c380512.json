@@ -61,11 +61,38 @@
       "id": "s7",
       "works_on": [
         "s1",
+        "s6"
+      ],
+      "answers": "q52e831fc0d",
+      "produces": "ACEI a parallelogram with a right angle at C: a rectangle"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "answers": "q52e831fc0d",
+      "produces": "DBKH a parallelogram with a right angle at B: a rectangle"
+    },
+    {
+      "id": "s7c",
+      "works_on": [
+        "s1",
         "s5",
         "s6"
       ],
       "answers": "q52e831fc0d",
-      "produces": "ACEI, CDFE, DBKH, ADFI, EFHL are parallelograms each with a right angle, so all are rectangles"
+      "produces": "ADFI a parallelogram with a right angle at A: a rectangle"
+    },
+    {
+      "id": "s7d",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "answers": "q52e831fc0d",
+      "produces": "EFHL a parallelogram with a right angle at L: a rectangle"
     },
     {
       "id": "s8",
@@ -74,15 +101,25 @@
         "s2"
       ],
       "answers": "q0b302a528b",
-      "produces": "opposite sides equal: AI = CE = DB, DF = CE = DB, EF = CD"
+      "produces": "opposite sides of ACEI equal: AI = CE = DB"
+    },
+    {
+      "id": "s8b",
+      "works_on": [
+        "s4",
+        "s5",
+        "s2"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "opposite sides of the parallelogram CDFE equal: DF = CE = DB, EF = CD"
     },
     {
       "id": "s9",
       "works_on": [
         "s7",
+        "s7b",
         "s8",
-        "s1",
-        "given:g1"
+        "s1"
       ],
       "answers": "qbd98f5b661",
       "produces": "rectangle ACEI = rectangle DBKH (AC = CB = BK, AI = DB, right angles)"
@@ -91,7 +128,7 @@
       "id": "s10",
       "works_on": [
         "s9",
-        "s7"
+        "s7c"
       ],
       "produces": "DBKH + CDFE = ACEI + CDFE = ADFI"
     },
@@ -99,16 +136,17 @@
       "id": "s11",
       "works_on": [
         "s10",
-        "s8"
+        "s7c",
+        "s8b"
       ],
-      "produces": "ADFI = rectangle AD, DB (since AI = DB)"
+      "produces": "ADFI = rectangle AD, DB (since DF = DB)"
     },
     {
       "id": "s12",
       "works_on": [
         "s3",
-        "s8",
-        "s7"
+        "s8b",
+        "s7d"
       ],
       "produces": "EL = CD = EF, so the rectangle EFHL is the square on CD"
     },
@@ -116,7 +154,7 @@
       "id": "s13",
       "works_on": [
         "s1",
-        "s10",
+        "s7b",
         "s11",
         "s12"
       ],

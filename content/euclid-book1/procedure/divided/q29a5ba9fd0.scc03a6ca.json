@@ -1,0 +1,101 @@
+{
+  "problem": "q29a5ba9fd0",
+  "solution": "scc03a6ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the regular polygon a pentagon ABCDE of side s, P the point, p1 the perpendicular from P on AB: twice triangle APB equals the rectangle s, p1",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "p2 the perpendicular on BC: twice triangle BPC equals the rectangle s, p2",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "p3 the perpendicular on CD: twice triangle CPD equals the rectangle s, p3",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "p4 the perpendicular on DE: twice triangle DPE equals the rectangle s, p4",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "p5 the perpendicular on EA: twice triangle EPA equals the rectangle s, p5",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the five triangles make up the pentagon: twice the pentagon equals s times p1, p2, p3, p4, p5 together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the inscribed circle, R its radius, perpendicular to AB: twice triangle AOB equals the rectangle s, R",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles AOB, BOC, COD, DOE, EOA each stand on a side s with height R, so are equal: the pentagon is five times triangle AOB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "twice the pentagon equals five times the rectangle s, R"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "s times p1, p2, p3, p4, p5 together equals five times s, R: p1, p2, p3, p4, p5 together equal five times R, the inscribed radius taken as many times as the polygon has sides"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "problem": "qe24b0079d7",
+  "solution": "s696d87a7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "for the two lines: square on half their sum equals the given rectangle together with the square on half their difference",
+      "answers": "qf9d1d4447c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the rectangle being fixed, the square on half the sum is least when the square on half the difference vanishes; so the sum is least when the two lines are equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a square equal to the given rectangle",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "each required line equal to a side of that square"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "problem": "q3ee3435c8b",
+  "solution": "s475ba1b5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XYZ right-angled at X, the circle on XY as diameter meeting YZ at Q, QP the tangent at Q meeting XZ at P; XQ joined. XZ at right angles to the diameter XY at X touches the circle at X",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PX and PQ, the two tangents from P, equal",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle PXQ equal to angle PQX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle XQY, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle XQZ, together with angle XQY equal to two right angles, a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle XQZ, right-angled at Q, angles QXZ and QZX together equal a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle PQZ, the right angle XQZ less angle PQX, equal to angle PZQ, the right angle less angle PXQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "PQ equal to PZ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "PX equal to PZ: the tangent at Q bisects XZ at P"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

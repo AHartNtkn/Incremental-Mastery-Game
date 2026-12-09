@@ -1,0 +1,76 @@
+{
+  "problem": "q4c82126e70",
+  "solution": "s71bf4cd2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre of the inscribed circle: AO bisects angle BAC and CO bisects angle ACB",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "angles CAF and BAF are equal angles at the circumference: arc CF equals arc BF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "chord CF equals chord BF",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "angle COF, exterior to triangle AOC, equals angles OCA and OAC together, that is half angle C with half angle A",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "angles FCB and FAB are in the same segment: angle FCB equals angle FAB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle OCF, made of OCB and BCF, equals half angle C with half angle A"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "in triangle FOC, angle FOC equals angle FCO: FO equals FC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "FB, FO, FC are equal"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

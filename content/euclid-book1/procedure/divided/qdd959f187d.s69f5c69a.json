@@ -16,42 +16,53 @@
         "given:g1",
         "s1"
       ],
-      "produces": "at two opposite corners of the square on AD, two squares each equal to the square on AC, their sides along the sides of the square on AD",
+      "produces": "at one corner of the square on AD, a square equal to the square on AC, its sides along the sides of the square on AD",
       "answers": "q822986e9b0"
     },
     {
       "id": "s3",
       "works_on": [
         "given:g1",
-        "s2"
+        "s1"
       ],
-      "produces": "the two squares overlap in a square whose side is AC + AC - AD = CB - CD = DB: the square on DB"
+      "produces": "at the opposite corner of the square on AD, a second square equal to the square on AC, its sides along the sides of the square on AD",
+      "answers": "q822986e9b0"
     },
     {
       "id": "s4",
       "works_on": [
         "given:g1",
-        "s2"
+        "s2",
+        "s3"
       ],
-      "produces": "the two remaining squares completing the figure each have side AD - AC = CD: together double the square on CD"
+      "produces": "the two squares overlap in a square whose side is AC + AC - AD = CB - CD = DB: the square on DB"
     },
     {
       "id": "s5",
       "works_on": [
-        "s3",
-        "s4"
+        "given:g1",
+        "s2",
+        "s3"
       ],
-      "produces": "square on AD = twice square on AC + twice square on CD - square on DB"
+      "produces": "the two remaining squares completing the figure each have side AD - AC = CD: together double the square on CD"
     },
     {
       "id": "s6",
       "works_on": [
+        "s4",
         "s5"
+      ],
+      "produces": "square on AD = twice square on AC + twice square on CD - square on DB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
       ],
       "produces": "squares on AD and DB together = twice the squares on AC and CD"
     }
   ],
   "answer": [
-    "s6"
+    "s7"
   ]
 }

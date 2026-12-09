@@ -48,28 +48,144 @@
       "works_on": [
         "s1"
       ],
-      "produces": "in the right-angled triangles AFC and AEB, OCE (that is FCA) and OBF (that is EBA) are each the complement of the angle BAC, so they are equal",
+      "produces": "in the right-angled triangle AFC, the angle OCE (that is FCA) is the complement of the angle BAC",
       "answers": "q1580b95936"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q1580b95936",
+      "produces": "in the right-angled triangle AEB, the angle OBF (that is EBA) is the complement of the angle BAC"
+    },
+    {
+      "id": "s6c",
+      "works_on": [
+        "s6",
+        "s6b"
+      ],
+      "produces": "the angle OCE equals OBF"
     },
     {
       "id": "s7",
       "works_on": [
         "s3",
         "s5",
-        "s6"
+        "s6c"
       ],
       "produces": "the angle ODE equals ODF: AD bisects the angle FDE"
     },
     {
-      "id": "s8",
+      "id": "s9",
       "works_on": [
-        "s7"
+        "s1"
       ],
-      "produces": "in the same way at E and at F: BE bisects the angle DEF and CF bisects the angle EFD"
+      "answers": "q11bbb6d263",
+      "produces": "the angles OEA and OFA are right: O, E, A, F are concyclic"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle OEF equals OAF, in the same segment"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle OED equals OCD, in the same segment"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q1580b95936",
+      "produces": "in the right-angled triangle ADB, the angle OAF (that is DAB) is the complement of the angle ABC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q1580b95936",
+      "produces": "in the right-angled triangle CFB, the angle OCD (that is FCB) is the complement of the angle ABC"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "the angle OAF equals OCD"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s11",
+        "s14"
+      ],
+      "produces": "the angle OEF equals OED: BE bisects the angle DEF"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s9"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle OFE equals OAE, in the same segment"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s4"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "the angle OFD equals OBD, in the same segment"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q1580b95936",
+      "produces": "in the right-angled triangle ADC, the angle OAE (that is DAC) is the complement of the angle ACB"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q1580b95936",
+      "produces": "in the right-angled triangle BEC, the angle OBD (that is EBC) is the complement of the angle ACB"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "s19"
+      ],
+      "produces": "the angle OAE equals OBD"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "produces": "the angle OFE equals OFD: CF bisects the angle EFD"
     }
   ],
   "answer": [
     "s7",
-    "s8"
+    "s15",
+    "s21"
   ]
 }

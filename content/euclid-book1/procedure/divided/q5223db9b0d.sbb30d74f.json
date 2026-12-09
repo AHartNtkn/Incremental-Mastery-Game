@@ -24,12 +24,20 @@
         "s1",
         "s2"
       ],
-      "produces": "PX, PY joined; YP produced to meet the circle at Z, YZ the diameter through Y"
+      "produces": "PX joined"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "PY joined and produced to meet the circle at Z: YZ the diameter through Y"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1",
+        "given:g2",
         "s3"
       ],
       "produces": "angle PXO is a right angle, PX joining the centre to the point of contact of OX",
@@ -38,8 +46,8 @@
     {
       "id": "s5",
       "works_on": [
-        "s1",
-        "s3"
+        "given:g2",
+        "s3b"
       ],
       "produces": "angle PYO is a right angle, PY joining the centre to the point of contact of OY",
       "answers": "q61de11c396"
@@ -47,7 +55,9 @@
     {
       "id": "s6",
       "works_on": [
-        "s3"
+        "s1",
+        "s3",
+        "s3b"
       ],
       "produces": "the angles of the quadrilateral XPYO together = four right angles",
       "answers": "q94fb4c4924"
@@ -64,7 +74,9 @@
     {
       "id": "s8",
       "works_on": [
-        "s3"
+        "s1",
+        "s3",
+        "s3b"
       ],
       "produces": "angles PXY, XPY, PYX of triangle PXY together = two right angles",
       "answers": "qd9571792ea"
@@ -80,7 +92,9 @@
     {
       "id": "s10",
       "works_on": [
-        "s3"
+        "s1",
+        "s3",
+        "s3b"
       ],
       "produces": "PX = PY, so angle PXY = angle PYX",
       "answers": "qe1d9187530"
@@ -89,7 +103,8 @@
       "id": "s11",
       "works_on": [
         "s9",
-        "s10"
+        "s10",
+        "s3b"
       ],
       "produces": "angle XOY = twice angle PYX = twice angle XYZ, the angle between the chord of contact XY and the diameter YZ"
     }

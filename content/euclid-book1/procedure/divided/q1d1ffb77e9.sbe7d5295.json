@@ -3,85 +3,102 @@
   "solution": "sbe7d5295",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1",
         "given:g2"
       ],
-      "produces": "whether the sides AB and AD are equal",
+      "produces": "ABC the triangle, D the middle point of BC: AD standing on BC makes the angles ADB and ADC together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "s0"
+      ],
+      "produces": "which case: AD perpendicular to BC (both angles right), or not (one obtuse, lettered ADB, and ADC acute)",
       "decides": [
-        "s2",
-        "s5"
+        "s3a",
+        "s3b",
+        "s4",
+        "s6",
+        "s7",
+        "s8",
+        "s8b",
+        "s9"
       ]
     },
     {
-      "id": "s2",
+      "id": "s3a",
       "works_on": [
         "given:g1",
         "given:g2",
         "s1"
       ],
-      "produces": "AC is perpendicular to BD: angles ACB and ACD are right",
-      "answers": "q97e33f9efa"
+      "produces": "AD perpendicular to BC: square on AB equal to squares on AD and BD",
+      "answers": "q15a305bc26"
     },
     {
-      "id": "s3",
+      "id": "s3b",
       "works_on": [
-        "s2"
+        "given:g1",
+        "given:g2",
+        "s1"
       ],
-      "produces": "square on AB = square on AC + square on CB, and square on AD = square on AC + square on CD",
+      "produces": "AD perpendicular to BC: square on AC equal to squares on AD and CD",
       "answers": "q15a305bc26"
     },
     {
       "id": "s4",
       "works_on": [
-        "s3"
+        "s3a",
+        "s3b",
+        "given:g2"
       ],
-      "produces": "square on AB + square on AD = twice square on AC + twice square on CB (CD = CB)"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:g1",
-        "given:g2",
-        "s1"
-      ],
-      "produces": "taking AB the greater side: angle ACB is greater than angle ACD (AC common, CB = CD), and the two make two right angles, so ACB is obtuse and ACD acute"
+      "produces": "squares on AB and AC together equal twice the square on AD with twice the square on BD (CD equal to BD)"
     },
     {
       "id": "s6",
       "works_on": [
         "given:g1",
-        "s5"
+        "s1"
       ],
-      "produces": "AF, the perpendicular from A to BD produced, F beyond C on the side of D",
+      "produces": "AE perpendicular from A to BC produced, E beyond D on the side of C",
       "answers": "qac5d1a7d69"
     },
     {
       "id": "s7",
       "works_on": [
-        "s5",
+        "s1",
         "s6"
       ],
-      "produces": "square on AB = square on AC + square on CB + twice rectangle BC, CF",
+      "produces": "angle ADB obtuse: square on AB = square on AD + square on BD + twice rectangle BD, DE",
       "answers": "qcf1d5041d9"
     },
     {
       "id": "s8",
       "works_on": [
-        "s5",
+        "s1",
         "s6"
       ],
-      "produces": "square on AD = square on AC + square on CD - twice rectangle CD, CF",
+      "produces": "angle ADC acute: square on AC = square on AD + square on CD - twice rectangle CD, DE",
       "answers": "q4081989261"
+    },
+    {
+      "id": "s8b",
+      "works_on": [
+        "s8",
+        "given:g2"
+      ],
+      "produces": "CD equal to BD: square on AC = square on AD + square on BD - twice rectangle BD, DE"
     },
     {
       "id": "s9",
       "works_on": [
         "s7",
-        "s8"
+        "s8b"
       ],
-      "produces": "as BC = CD, square on AB exceeds square on AC + square on CB by as much as square on AC + square on CB exceeds square on AD: square on AB + square on AD = twice square on AC + twice square on CB"
+      "produces": "adding: square on AB + square on AC = twice square on AD + twice square on BD"
     }
   ],
   "answer": [

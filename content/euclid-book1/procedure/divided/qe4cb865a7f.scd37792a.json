@@ -1,0 +1,57 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "scd37792a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the greater line and AC the less, cut off from AB from A; CB the remainder, equal to AB less AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB divided at C: the square on AB equals the rectangle AB, AC together with the rectangle AB, CB",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB divided at C: the rectangle AB, AC equals the square on AC together with the rectangle AC, CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AB equals the square on AC together with the rectangles AB, CB and AC, CB; so the square on AB less the square on AC equals the rectangles AB, CB and AC, CB together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the rectangles AB, CB and AC, CB together equal the rectangle contained by AB and AC together, and CB; so the square on AB less the square on AC equals that rectangle",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "CB is AB less AC: the square on AB less the square on AC equals the rectangle contained by the sum of AB, AC and their difference"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

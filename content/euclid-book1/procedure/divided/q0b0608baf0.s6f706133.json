@@ -1,0 +1,43 @@
+{
+  "problem": "q0b0608baf0",
+  "solution": "s6f706133",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "parallelogram ABCD with diagonal BD; AM, CN the perpendiculars from A, C on BD: angles AMB, CND right, so equal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD meets the parallels AB, CD: the alternate angles ABM, CDN equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB equals CD, opposite sides of the parallelogram",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles ABM, CDN: angle AMB equals angle CND, angle ABM equals angle CDN, and AB equals CD, opposite the equal right angles; so AM equals CN",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

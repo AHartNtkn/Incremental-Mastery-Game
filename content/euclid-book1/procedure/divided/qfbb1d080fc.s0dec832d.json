@@ -18,23 +18,45 @@
         "given:g4",
         "s1"
       ],
-      "produces": "GD, the perpendicular to BC at its middle point D, and AI, the perpendicular from A to BC, are parallel"
+      "produces": "GD and AI, both perpendicular to BC, are parallel",
+      "answers": "qe31ee85f79"
     },
     {
       "id": "s3",
       "works_on": [
         "s1",
+        "given:g4"
+      ],
+      "produces": "the angles GHD, IHA are equal, being vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s1",
         "s2",
         "given:g4"
       ],
-      "produces": "triangles GHD, IHA are equiangular: the angles at H vertically opposite, the angles HDG, HAI alternate"
+      "produces": "the angles HDG, HAI are equal, being alternate angles made by AD with the parallels GD, AI",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3c",
+      "works_on": [
+        "s3",
+        "s3b"
+      ],
+      "produces": "the third angles HGD, HIA are equal: the triangles GHD, IHA are equiangular",
+      "answers": "q5520a52b9f"
     },
     {
       "id": "s4",
       "works_on": [
-        "s3"
+        "s3",
+        "s3b",
+        "s3c"
       ],
-      "produces": "the rectangle GH, HA equals the rectangle IH, HD",
+      "produces": "in the equiangular triangles GHD, IHA: the rectangle GH, HA equals the rectangle IH, HD",
       "answers": "q0945afda66"
     },
     {

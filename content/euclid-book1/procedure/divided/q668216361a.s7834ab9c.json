@@ -5,53 +5,56 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g1",
-        "given:g2"
+        "given:g1"
       ],
-      "produces": "O the centre, AB the diameter, AD and BE the tangents at A and B meeting the tangent at C in D and E: the angles OAD, OBE, OCD, OCE are right angles",
-      "answers": "q61de11c396"
+      "produces": "O the centre of the circle; AB the diameter whose ends the tangents AD, BE touch at, meeting the tangent at C in D and E",
+      "answers": "qcd673df8c5"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:g1",
+        "s1",
         "given:g2"
       ],
-      "produces": "CE equals EB and CD equals DA, the tangents from E and from D",
-      "answers": "q22178a3d49"
+      "produces": "OA perpendicular to the tangent AD: the angle OAD is a right angle",
+      "answers": "q61de11c396"
     },
     {
       "id": "s3",
       "works_on": [
         "s1",
-        "s2"
+        "given:g2"
       ],
-      "produces": "triangles OCE, OBE: CE equals EB, OC equals OB, and the right angles OCE, OBE between them equal: the angle CEO equals OEB, so EO bisects the angle CEB; likewise DO bisects the angle CDA"
+      "produces": "OB perpendicular to the tangent BE: the angle OBE is a right angle",
+      "answers": "q61de11c396"
     },
     {
       "id": "s4",
       "works_on": [
-        "given:g1",
+        "s1",
         "given:g2"
       ],
-      "produces": "the angles of the quadrilateral ABED together equal four right angles",
-      "answers": "q94fb4c4924"
+      "produces": "OC joined, perpendicular to the tangent DE: the angles OCD, OCE are right angles",
+      "answers": "q61de11c396"
     },
     {
       "id": "s5",
       "works_on": [
-        "s1",
-        "s4"
+        "given:g1",
+        "given:g2"
       ],
-      "produces": "the angles at A and B are right, so the angles CDA and CEB together equal two right angles"
+      "produces": "CE equals EB, the tangents from E",
+      "answers": "q22178a3d49"
     },
     {
       "id": "s6",
       "works_on": [
         "s3",
+        "s4",
         "s5"
       ],
-      "produces": "the angles CDO and CEO, halves of CDA and CEB, together equal one right angle"
+      "produces": "triangles OCE, OBE: CE equals EB, OC equals OB, and the right angles OCE, OBE between them equal: the angle CEO equals OEB, so EO bisects the angle CEB",
+      "answers": "q937ccc267d"
     },
     {
       "id": "s7",
@@ -59,19 +62,63 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "the angles of the triangle DOE together equal two right angles",
-      "answers": "qd9571792ea"
+      "produces": "CD equals DA, the tangents from D",
+      "answers": "q22178a3d49"
     },
     {
       "id": "s8",
       "works_on": [
-        "s6",
+        "s2",
+        "s4",
         "s7"
+      ],
+      "produces": "triangles OCD, OAD: CD equals DA, OC equals OA, and the right angles OCD, OAD between them equal: the angle CDO equals ODA, so DO bisects the angle CDA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the angles of the quadrilateral ABED together equal four right angles",
+      "answers": "q94fb4c4924"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3",
+        "s9"
+      ],
+      "produces": "the angles at A and B are right, so the angles CDA and CEB together equal two right angles"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s8",
+        "s10"
+      ],
+      "produces": "the angles CDO and CEO, halves of CDA and CEB, together equal one right angle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of the triangle DOE together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
       ],
       "produces": "the angle DOE equals two right angles less one right angle: DOE is a right angle"
     }
   ],
   "answer": [
-    "s8"
+    "s13"
   ]
 }

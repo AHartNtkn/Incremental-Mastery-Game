@@ -1,0 +1,88 @@
+{
+  "problem": "q324f2347d8",
+  "solution": "sfbda7282",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "F the middle point of AC; in triangle APC with PF to the middle of AC: the squares on PA and PC equal twice the square on AF with twice the square on PF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "G the middle point of BD; in triangle PBD: the squares on PB and PD equal twice the square on PG with twice the square on BG",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "adding: the squares on PA, PB, PC, PD equal twice the squares on AF and BG with twice the squares on PF and PG"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "X the middle point of FG; in triangle PFG: the squares on PF and PG equal twice the square on PX with twice the square on FX",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "doubling: twice the squares on PF and PG equal four times the square on PX with four times the square on FX"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the squares on PA, PB, PC, PD equal twice the square on AF with twice the square on FX, twice the square on BG with twice the square on FX, and four times the square on PX"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle AXC with XF to the middle of AC: the squares on XA and XC equal twice the square on AF with twice the square on FX",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle BXD with XG to the middle of BD: the squares on XB and XD equal twice the square on BG with twice the square on GX, and GX equals FX, so with twice the square on FX",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the squares on PA, PB, PC, PD equal the squares on XA, XB, XC, XD with four times the square on XP"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "q681bd1e59f",
+  "solution": "s2646fb83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CA perpendicular from the centre of inversion C to the given line, meeting it at A; P any point of the line",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a the inverse of A on CA, p the inverse of P on CP: the rectangle CP, Cp equal to the square on the radius, equal to the rectangle CA, Ca"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "P, p, a, A concyclic",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle Cpa equal to angle PAa, the interior opposite angle of the quadrilateral PpaA, a right angle",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle Cpa right-angled at p, so p lies on the circle on Ca as diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "conversely, any point q other than C of the circle on Ca as diameter: angle Cqa, in a semicircle, is a right angle; Cq meets the line at Q",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle Qqa and angle QAa both right angles, together two right angles, so Q, q, a, A are concyclic",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6b",
+        "s2"
+      ],
+      "produces": "the rectangle CQ, Cq equal to the rectangle CA, Ca, the square on the radius: q is the inverse of Q; so the inverse of the line is the whole circle on Ca as diameter, a circle through C",
+      "answers": "q9c30ac0e4f"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

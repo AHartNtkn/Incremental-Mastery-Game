@@ -1,0 +1,47 @@
+{
+  "problem": "q0579008c0c",
+  "solution": "s0574e6ad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral, AC and BD its diagonals: triangle ADC half of ABCD and triangle BCD half of ABCD, so triangle ADC equal to triangle BCD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal triangles ADC and BCD on the same base DC and on the same side of it: AB parallel to CD",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "likewise triangle DAC (cut off by AC) and triangle DAB (cut off by BD) each half of ABCD, so equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the equal triangles DAC and DAB on the same base AD and on the same side of it: AD parallel to BC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "both pairs of opposite sides parallel: ABCD a parallelogram"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

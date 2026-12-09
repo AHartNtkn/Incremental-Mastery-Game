@@ -1,0 +1,71 @@
+{
+  "problem": "q8009266fcd",
+  "solution": "s6c55533d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "circles ABC, DBG meeting at B; E the centre of circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the centre of circle DBG",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF joined; BH drawn from B perpendicular to EF, H on EF",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BH produced to meet circle ABC again at C; FB, FC joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "EH, through the centre E, cuts the chord BC of circle ABC at right angles, so bisects it: BH equals CH",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles FHB, FHC: BH equals CH, FH common, the right angles BHF, CHF equal; so BF equals CF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "BF is a radius of circle DBG, so CF, equal to it, is a radius too: C, on circle ABC, is also on circle DBG, and the circles meet again at C"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -9,7 +9,7 @@
         "given:g2"
       ],
       "answers": "q03702d0ef3",
-      "produces": "ABCD the parallelogram, E in the diagonal AC, EB and ED joined; the diagonal BD cuts AC at F, and BF = FD"
+      "produces": "ABCD the parallelogram, E in the diagonal AC or in AC produced, EB and ED joined; the diagonal BD cuts AC at F, and BF = FD"
     },
     {
       "id": "s2",
@@ -33,7 +33,7 @@
         "s2",
         "s3"
       ],
-      "produces": "triangle BAE = triangle DAE (sum or difference of the equal triangles of s2 and s3, as E lies on the far or near side of F from A)"
+      "produces": "triangle BAE = triangle DAE (the sum or the difference of the equal triangles of s2 and s3, as E and A lie on opposite sides of F or the same side)"
     },
     {
       "id": "s5",
@@ -49,14 +49,15 @@
         "s5",
         "s4"
       ],
-      "produces": "triangle BEC = triangle DEC (the remainders when the equal triangles BAE, DAE are taken from ABC, ADC)"
+      "produces": "with E in AC: triangle BEC = triangle DEC (the remainders when the equal triangles BAE, DAE are taken from ABC, ADC)"
     },
     {
       "id": "s7",
       "works_on": [
-        "s6"
+        "s4",
+        "s5"
       ],
-      "produces": "with E in AC produced, the same steps with the triangles of s4 added to ABC, ADC instead of taken from them give BEC = DEC and BAE = DAE again"
+      "produces": "with E in AC produced: triangle BEC = triangle DEC (beyond C, the remainders when ABC, ADC are taken from the equal triangles BAE, DAE; beyond A, the sums of BAE, DAE with ABC, ADC)"
     }
   ],
   "answer": [

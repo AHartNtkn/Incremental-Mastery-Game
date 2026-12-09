@@ -1,0 +1,69 @@
+{
+  "problem": "qabcccae00f",
+  "solution": "sbee17889",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "answers": "qf4c3d45e93",
+      "produces": "in triangle PAR, right-angled at A, Z is the middle point of the hypotenuse PR: ZA = ZR"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "in isosceles triangle ZAR: angle ZAR = angle ZRA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q2f9b20692b",
+      "produces": "XY, joining the middle points of PQ and QR, is parallel to RP"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q2f9b20692b",
+      "produces": "XZ, joining the middle points of PQ and RP, is parallel to QR"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "RZXY is a parallelogram: angle YXZ = angle ZRY"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle ZAR = angle YXZ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "answers": "q2f47a13a55",
+      "produces": "in quadrilateral XZAY, the exterior angle ZAR equals the angle at the opposite corner X: X, Y, Z, A are concyclic"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

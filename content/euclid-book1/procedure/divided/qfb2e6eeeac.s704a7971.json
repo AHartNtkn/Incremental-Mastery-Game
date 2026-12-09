@@ -53,11 +53,88 @@
       "produces": "D, on O'A with rectangle O'D, O'A equal to the square on the radius, is the inverse of A with respect to Y, and is the middle point of B'C'"
     },
     {
-      "id": "s7",
+      "id": "s7a",
       "works_on": [
         "s1"
       ],
-      "produces": "in the same way, the inverses of B and C with respect to Y are E and F, the middle points of C'A' and A'B'"
+      "produces": "O'B joined, cutting C'A' at E; BC' = BA', the tangents from B to Y",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s1",
+        "s7a"
+      ],
+      "produces": "O'B bisects C'A' at right angles at E: BC'A' and O'C'A' (O'C' = O'A', radii of Y) are isosceles triangles on opposite sides of the base C'A'; E is the middle point of C'A'",
+      "answers": "q46bb4659ca"
+    },
+    {
+      "id": "s7c",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle O'C'B is a right angle, O'C' being the radius to the point of contact of BC'",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s7d",
+      "works_on": [
+        "s7b",
+        "s7c"
+      ],
+      "produces": "rectangle O'E, O'B = square on O'C', the square on the radius of Y (right triangle O'C'B, C'E perpendicular on the hypotenuse O'B)",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s7e",
+      "works_on": [
+        "s7b",
+        "s7d"
+      ],
+      "produces": "E, on O'B with rectangle O'E, O'B equal to the square on the radius, is the inverse of B with respect to Y, and is the middle point of C'A'"
+    },
+    {
+      "id": "s8a",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O'C joined, cutting A'B' at F; CA' = CB', the tangents from C to Y",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s8b",
+      "works_on": [
+        "s1",
+        "s8a"
+      ],
+      "produces": "O'C bisects A'B' at right angles at F: CA'B' and O'A'B' (O'A' = O'B', radii of Y) are isosceles triangles on opposite sides of the base A'B'; F is the middle point of A'B'",
+      "answers": "q46bb4659ca"
+    },
+    {
+      "id": "s8c",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle O'A'C is a right angle, O'A' being the radius to the point of contact of CA'",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8d",
+      "works_on": [
+        "s8b",
+        "s8c"
+      ],
+      "produces": "rectangle O'F, O'C = square on O'A', the square on the radius of Y (right triangle O'A'C, A'F perpendicular on the hypotenuse O'C)",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s8e",
+      "works_on": [
+        "s8b",
+        "s8d"
+      ],
+      "produces": "F, on O'C with rectangle O'F, O'C equal to the square on the radius, is the inverse of C with respect to Y, and is the middle point of A'B'"
     },
     {
       "id": "s8",
@@ -72,7 +149,8 @@
       "id": "s9",
       "works_on": [
         "s6",
-        "s7",
+        "s7e",
+        "s8e",
         "s8"
       ],
       "produces": "the inverse of X passes through D, E, F, the inverses of A, B, C on X: it is the circle through the middle points of B'C', C'A', A'B'"

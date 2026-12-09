@@ -43,12 +43,21 @@
         "given:g1",
         "s4"
       ],
-      "produces": "rectangle XB, XD equal to rectangle XQ, XD; so XB equal to XQ"
+      "produces": "rectangle XB, XD equal to rectangle XQ, XD, each being equal to rectangle XA, XC"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "XB equal to XQ, the equal rectangles having the common side XD as their equal altitudes",
+      "answers": "q7db8aa1068"
     },
     {
       "id": "s6",
       "works_on": [
-        "s5"
+        "s3",
+        "s5b"
       ],
       "produces": "XB equal to XQ is impossible, one being part of the other; so the circle through C, D, A passes through B: A, B, C, D concyclic"
     },
@@ -74,12 +83,21 @@
         "given:g1",
         "s8"
       ],
-      "produces": "rectangle YB, YC equal to rectangle YP, YC; so YB equal to YP"
+      "produces": "rectangle YB, YC equal to rectangle YP, YC, each being equal to rectangle YA, YD"
+    },
+    {
+      "id": "s9b",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "YB equal to YP, the equal rectangles having the common side YC as their equal altitudes",
+      "answers": "q7db8aa1068"
     },
     {
       "id": "s10",
       "works_on": [
-        "s9"
+        "s7",
+        "s9b"
       ],
       "produces": "YB equal to YP is impossible, one being part of the other; so the circle through C, D, A passes through B: A, B, C, D concyclic"
     }

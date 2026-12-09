@@ -1,0 +1,49 @@
+{
+  "problem": "q970dbbfc75",
+  "solution": "s3824afaa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the equilateral triangle ABC: AB equal to AC, so angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA equal to BC, so angle BAC equal to angle BCA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ABC, BCA, CAB together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "each angle of ABC one third of two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "two right angles are six thirds of a right angle, so each angle is two thirds of a right angle"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

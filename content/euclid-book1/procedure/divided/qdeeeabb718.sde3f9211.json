@@ -1,0 +1,31 @@
+{
+  "problem": "qdeeeabb718",
+  "solution": "sde3f9211",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C, B, D in this order: CD - BD = CB = half AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, C, D in this order: AD - CD = AC = half AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BD, CD, AD exceed one another by the same amount (half AB): CD = half (AD + BD)"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

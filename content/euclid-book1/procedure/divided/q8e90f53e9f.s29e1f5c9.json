@@ -23,14 +23,39 @@
       "works_on": [
         "s1"
       ],
-      "produces": "the angles XPQ and XQP between the tangents and the chord PQ each equal the angle PRQ in the alternate segment; likewise at the other sides",
+      "produces": "the angle XPQ between the tangent at P and the chord PQ equals the angle PRQ in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle XQP between the tangent at Q and the chord QP equals the angle PRQ in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3c",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle YPR between the tangent at P and the chord PR equals the angle PQR in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3d",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle YRP between the tangent at R and the chord RP equals the angle PQR in the alternate segment",
       "answers": "q60f58d30f9"
     },
     {
       "id": "s4",
       "works_on": [
         "s2",
-        "s3"
+        "s3",
+        "s3b"
       ],
       "produces": "the angles XPQ and XQP are each a third of two right angles"
     },
@@ -39,30 +64,73 @@
       "works_on": [
         "s4"
       ],
-      "produces": "the angles of the triangle PQX together equal two right angles, so the angle PXQ is also a third of two right angles; likewise at Y and Z",
+      "produces": "the angles of the triangle PQX together equal two right angles, so the angle PXQ is also a third of two right angles",
       "answers": "qd9571792ea"
     },
     {
       "id": "s6",
       "works_on": [
+        "s4",
         "s5"
       ],
-      "produces": "PQX is equiangular, so PX equals PQ; likewise PY equals PR"
+      "produces": "in the triangle PQX the angle PQX equals the angle PXQ, so PX equals PQ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "s2",
+        "s3c",
+        "s3d"
+      ],
+      "produces": "the angles YPR and YRP are each a third of two right angles"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s4b"
+      ],
+      "produces": "the angles of the triangle PRY together equal two right angles, so the angle PYR is also a third of two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s4b",
+        "s5b"
+      ],
+      "produces": "in the triangle PRY the angle PRY equals the angle PYR, so PY equals PR",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7a",
+      "works_on": [
+        "s1",
+        "s5",
+        "s5b"
+      ],
+      "produces": "the angles of XYZ at X and Y are each a third of two right angles, and its three angles together equal two right angles, so the angle at Z is also a third of two right angles",
+      "answers": "qd9571792ea"
     },
     {
       "id": "s7",
       "works_on": [
-        "s5"
+        "s5",
+        "s5b",
+        "s7a"
       ],
-      "produces": "XYZ has its three angles equal, so its sides are equal: it is the equilateral triangle described about the circle"
+      "produces": "XYZ has its three angles equal, so its sides are equal: it is the equilateral triangle described about the circle",
+      "answers": "q8e47e97ff7"
     },
     {
       "id": "s8",
       "works_on": [
+        "given:g2",
         "s6",
+        "s6b",
         "s7"
       ],
-      "produces": "XY, a side of XYZ, is XP and PY together, PQ and PR, that is twice PQ"
+      "produces": "XY, a side of XYZ, is XP and PY together, that is PQ and PR, that is twice PQ, PQ and PR being sides of the equilateral PQR"
     },
     {
       "id": "s9",

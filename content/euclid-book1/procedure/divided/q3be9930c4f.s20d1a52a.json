@@ -11,11 +11,29 @@
       "produces": "B and C the centres of the given circles, A the centre of the touching circle, D and E its points of contact with them"
     },
     {
-      "id": "s2",
+      "id": "s7",
       "works_on": [
         "s1"
       ],
-      "produces": "whether the assigned contacts make AB and AC differ by a fixed length or add up to one",
+      "produces": "AB equal to the sum of the radii AD, BD or their difference, as the contact at D is external or internal",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC equal to the sum of the radii AE, CE or their difference, as the contact at E is external or internal",
+      "answers": "q328669f63a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8"
+      ],
+      "produces": "whether the assigned contacts make AB and AC differ by a fixed length or add up to one (AD, AE being radii of one circle)",
       "decides": [
         "s3",
         "s5"
@@ -25,13 +43,16 @@
       "id": "s3",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s7",
+        "s8"
       ],
       "produces": "AB - AC = BD - CE, the difference of the given radii: A is the vertex of a triangle on the fixed base BC with a fixed difference of sides"
     },
     {
       "id": "s4",
       "works_on": [
+        "given:g1",
         "s3",
         "given:g3"
       ],
@@ -42,13 +63,16 @@
       "id": "s5",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s7",
+        "s8"
       ],
       "produces": "AB + AC = BD + CE, the sum of the given radii: A is the vertex of a triangle on the fixed base BC with a fixed sum of sides"
     },
     {
       "id": "s6",
       "works_on": [
+        "given:g1",
         "s5",
         "given:g3"
       ],

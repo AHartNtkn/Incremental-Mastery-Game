@@ -3,19 +3,26 @@
   "solution": "sd71b1c97",
   "steps": [
     {
+      "id": "s0",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP joined"
+    },
+    {
       "id": "s1",
       "works_on": [
-        "given:g2",
+        "s0",
         "given:g3"
       ],
       "produces": "a rectangle on AP equal to the given rectangle; X its other side",
-      "answers": "q5f15af6609"
+      "answers": "q45266554d3"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:g1",
-        "given:g2",
+        "s0",
         "s1"
       ],
       "produces": "AP produced beyond P to Q with PQ equal to X, so that the rectangle AP, PQ equals the given rectangle",
@@ -57,12 +64,21 @@
       "produces": "N, a point where the arc of that segment meets AC; NP joined and produced to meet AB at M"
     },
     {
-      "id": "s7",
+      "id": "s6b",
       "works_on": [
         "s5",
         "s6"
       ],
-      "produces": "angle MNQ equals angle MAQ, both on MQ and on the same side of it, so A, M, Q, N lie on one circle",
+      "answers": "q111a76fea5",
+      "produces": "angle PNQ, in the segment on PQ, equals the angle that segment contains, angle PAM"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s6b"
+      ],
+      "produces": "angle MNQ (that is PNQ) equals angle MAQ (that is PAM), both on MQ and on the same side of it, so A, M, Q, N lie on one circle",
       "answers": "qd2cc34ec1f"
     },
     {

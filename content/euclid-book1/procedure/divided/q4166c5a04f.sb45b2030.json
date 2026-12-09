@@ -1,0 +1,65 @@
+{
+  "problem": "q4166c5a04f",
+  "solution": "sb45b2030",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE bisecting the angle ABC, meeting AC at E",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "ED through E parallel to BC, meeting AB at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle DEB equal to angle EBC; angle AED equal to angle ACB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle AED a right angle: DE is the perpendicular from D on AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle DEB equal to angle EBD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle DBE, BD equal to DE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "D in AB with DB equal to the perpendicular DE from D on AC"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

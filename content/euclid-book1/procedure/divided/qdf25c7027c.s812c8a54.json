@@ -14,15 +14,14 @@
       "works_on": [
         "s1"
       ],
-      "produces": "whether H falls on N, or on another point K of MN or MN produced",
+      "produces": "whether H falls on N, on a point K of MN produced beyond N, or on a point K of MN between M and N",
       "decides": [
         "s3",
         "s4",
-        "s5",
-        "s6",
         "s7",
         "s8",
-        "s9"
+        "s9",
+        "s10"
       ]
     },
     {
@@ -60,31 +59,49 @@
     {
       "id": "s7",
       "works_on": [
+        "s2",
         "s4"
       ],
-      "produces": "the angles LNK and LNM together equal two right angles, LN standing on the straight line MK",
+      "produces": "where K is on MN produced beyond N: the angles LNK and LNM together equal two right angles, LN standing on the straight line MK at N",
       "answers": "q94e0599ae3"
     },
     {
       "id": "s8",
       "works_on": [
-        "s4",
         "s6",
         "s7"
       ],
-      "produces": "the angles LKM and LNM together equal two right angles: where K is on MN produced, LKM is LKN, which equals LNK; where K is on MN, LNM is LNK, which equals LKN, and LKN with LKM makes two right angles"
+      "produces": "where K is on MN produced beyond N: the angles LKM and LNM together equal two right angles, LKM being LKN, which equals LNK"
     },
     {
       "id": "s9",
       "works_on": [
-        "s4",
-        "s8"
+        "s2",
+        "s4"
       ],
-      "produces": "the angles GHF and MNL together equal two right angles"
+      "produces": "where K is on MN between M and N: the angles LKM and LKN together equal two right angles, LK standing on the straight line MN at K",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "where K is on MN between M and N: the angles LKM and LNM together equal two right angles, LNM being LNK, which equals LKN"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s8",
+        "s10"
+      ],
+      "produces": "the angles GHF and MNL together equal two right angles, GHF being equal to LKM"
     }
   ],
   "answer": [
     "s3",
-    "s9"
+    "s11"
   ]
 }

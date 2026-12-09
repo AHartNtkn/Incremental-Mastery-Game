@@ -26,10 +26,37 @@
       ],
       "produces": "the vertex of every triangle on the base AB, on the side of the segment, with vertical angle equal to the given angle lies on the arc ACB",
       "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on AB, on the other side of it, the segment ADB of a circle containing an angle equal to the given angle, equal to the segment ACB",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "for any point D on the arc ADB, triangle ADB on the base AB has its vertical angle ADB equal to the given angle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the vertex of every triangle on the base AB, on the side of ADB, with vertical angle equal to the given angle lies on the arc ADB",
+      "answers": "q37f8e21a09"
     }
   ],
   "answer": [
     "s2",
-    "s3"
+    "s3",
+    "s5",
+    "s6"
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "problem": "q7fc622aae4",
+  "solution": "s40b95c18",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the finite line, C its middle point, DE the indefinite line, AD, CF, BE the parallels: whether DE meets AB or not",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AH drawn through A parallel to DE, meeting CF (produced if necessary) at G and BE (produced if necessary) at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AGFD a parallelogram: GF equal to AD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "GHEF a parallelogram: GF equal to HE, so HE equal to AD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "in triangle ABH, CG through the middle point C of AB parallel to BH: CG equal to half BH",
+      "answers": "qbf213a5ba3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "DE not meeting AB: BH is BE less HE, CF is CG with GF, so CF equal to half of BE less HE together with HE, that is half of AD and BE together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "DE meeting AB: BH is BE with EH, CF is CG less GF, so CF equal to half of BE and EH together less EH, that is half the difference of BE and AD"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

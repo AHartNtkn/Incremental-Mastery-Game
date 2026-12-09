@@ -1,0 +1,77 @@
+{
+  "problem": "qfa45f58e4e",
+  "solution": "s4d1e4856",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; D, E, F the middle points of AB, AC, BC; DE, EF, FD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE, joining the middle points of AB, AC, parallel to BC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EF, joining the middle points of AC, BC, parallel to AB",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "FD, joining the middle points of BC, AB, parallel to AC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "ADFE a parallelogram (AD parallel to FE, AE parallel to DF): its diagonal DE bisects it, triangle ADE equal to triangle FED",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CEDF a parallelogram (CE parallel to DF, CF parallel to ED): its diagonal EF bisects it, triangle CEF equal to triangle DFE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BFED a parallelogram (BF parallel to ED, BD parallel to FE): its diagonal DF bisects it, triangle BFD equal to triangle EDF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles ADE, CEF, BFD each equal triangle DEF: the four triangles are all equal"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "problem": "q9d6637716c",
+  "solution": "se3243944",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AF joined; F the middle point of DC: in triangle ADC the squares on AD, AC together equal twice the square on DF with twice the square on FA",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF joined: in triangle BDC the squares on BC, BD together equal twice the square on DF with twice the square on FB",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the squares on AD, BC, AC, BD together equal four times the square on DF with twice the squares on FA and FB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "four times the square on DF equals the square on DC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "in triangle AFB, E the middle point of AB: the squares on FA, FB together equal twice the square on AE with twice the square on EF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "four times the square on AE equals the square on AB",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the squares on AD, BC together with the squares on the diagonals AC, BD equal the squares on AB, DC together with four times the square on EF"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

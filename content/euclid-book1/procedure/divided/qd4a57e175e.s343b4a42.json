@@ -8,14 +8,14 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "the circle with centre A and radius AB, cutting BC at E between B and C; AE joined"
+      "produces": "the circle with centre A and radius AB, cutting BC at E between B and C"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "AE equal to AB (radii of the circle)"
+      "produces": "the straight line AE"
     },
     {
       "id": "s3",
@@ -23,27 +23,36 @@
         "s1",
         "s2"
       ],
-      "produces": "in triangle ABE with AB equal to AE: angle AEB equal to angle ABE",
-      "answers": "qe1d9187530"
+      "produces": "AE equal to AB (radii of the circle)"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle ABE with AB equal to AE: angle AEB equal to angle ABE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
       ],
       "produces": "in triangle AEC with CE produced to B: exterior angle AEB greater than angle ACB",
       "answers": "qd018251ef7"
     },
     {
-      "id": "s5",
+      "id": "s6",
       "works_on": [
-        "s3",
-        "s4"
+        "s4",
+        "s5"
       ],
       "produces": "angle ABE greater than angle ACB; since E lies in BC, angle ABE is angle ABC: angle ABC greater than angle ACB"
     }
   ],
   "answer": [
-    "s5"
+    "s6"
   ]
 }

@@ -8,21 +8,21 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "circles ABC, ABD meeting at A and B; the lines CAD, C'AD' through A; CC' and DD' joined and produced to meet at O; AB joined"
+      "produces": "circles ABC, ABD meeting at A and B; the lines CAD, C'AD' through A, C and C' on the circle ABC, D and D' on the circle ABD"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "the angles CBD, COD together equal two right angles"
+      "produces": "CC' joined and produced"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "the angles C'BD', COD together equal two right angles"
+      "produces": "DD' joined and produced"
     },
     {
       "id": "s4",
@@ -30,10 +30,34 @@
         "s2",
         "s3"
       ],
+      "produces": "O, where CC' and DD' meet"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the angles CBD, COD together equal two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the angles C'BD', COD together equal two right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
       "produces": "the angle CBD equals the angle C'BD': the two lines subtend equal angles at B"
     }
   ],
   "answer": [
-    "s4"
+    "s7"
   ]
 }

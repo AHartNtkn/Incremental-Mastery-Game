@@ -1,0 +1,43 @@
+{
+  "problem": "q149104428a",
+  "solution": "s5d737b4e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the common centre; two straight lines through P, each cutting every circle of the system at right angles"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "O the centre of inversion, P' the inverse of P: the inverse of each line through P is a circle through O and P'",
+      "answers": "q681bd1e59f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "the two circles through O and P' cut the inverse of every circle of the system at right angles",
+      "answers": "q1cb4050978"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "circles all cut at right angles by two circles through the same two points O and P' form a coaxal system: the inverses form a coaxal system"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

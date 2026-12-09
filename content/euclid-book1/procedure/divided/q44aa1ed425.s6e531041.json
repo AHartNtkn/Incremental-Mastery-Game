@@ -11,16 +11,45 @@
       "produces": "A and B the centres of the circles, B the centre of the lesser; DE the line"
     },
     {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a straight line at right angles to DE from a point of it, on the side of DE away from B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "on that perpendicular, from DE, a part equal to the radius of B",
+      "answers": "q3bb437485e"
+    },
+    {
       "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "through the end of that part a straight line parallel to DE: on the side of DE away from B, at a distance from it equal to the radius of B",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s11",
       "works_on": [
         "s1"
       ],
-      "produces": "a straight line parallel to DE, on the side of DE away from B, at a distance from DE equal to the radius of B"
+      "produces": "from a radius of A a part equal to the radius of B cut off: the remainder the difference of the radii",
+      "answers": "q3bb437485e"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s1",
+        "s11"
       ],
       "produces": "the circle with centre A and radius the difference of the radii of A and B"
     },
@@ -38,34 +67,113 @@
       "id": "s5",
       "works_on": [
         "s1",
-        "s4"
+        "s4",
+        "given:g1"
       ],
       "produces": "O the centre of that circle; ON meeting ED at R, OA meeting the circle A at P, OB meeting the circle B at Q"
     },
     {
-      "id": "s6",
+      "id": "s12",
       "works_on": [
         "s2",
         "s5"
       ],
+      "produces": "ON perpendicular to the parallel, the radius to the point where it touches",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s12"
+      ],
+      "produces": "ON, perpendicular to the parallel, perpendicular to DE also",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s10",
+        "s13"
+      ],
+      "produces": "RN, the part of ON between the parallels, equal to the perpendicular part of s10, so to the radius of B",
+      "answers": "q9990895b3e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s14"
+      ],
       "produces": "OB equals ON, radii, and QB equals RN, each equal to the radius of B: OR equals OQ"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the circle O and the circle of s3 touching at M: O, M, A in one straight line",
+      "answers": "qc1f944a1d8"
     },
     {
       "id": "s7",
       "works_on": [
         "s3",
-        "s5"
+        "s5",
+        "s11",
+        "s15"
       ],
       "produces": "OM equals OB, radii, and AM, the difference of the radii, taken from AP leaves PM equal to QB: OP equals OQ"
     },
     {
-      "id": "s8",
+      "id": "s16",
       "works_on": [
         "s5",
         "s6",
         "s7"
       ],
-      "produces": "the circle with centre O and radius OP passes through Q and R, and touches the circles A and B at P and Q and the line DE at R"
+      "produces": "the circle with centre O and radius OP passes through Q and R"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g1",
+        "s13",
+        "s16"
+      ],
+      "produces": "that circle touches DE at R, DE being at right angles to its radius OR at R",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s5",
+        "s16"
+      ],
+      "produces": "that circle touches the circle A at P, the two meeting at P on their line of centres OA",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s16"
+      ],
+      "produces": "that circle touches the circle B at Q, the two meeting at Q on their line of centres OB",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "produces": "the circle with centre O and radius OP touches the line DE and both given circles"
     }
   ],
   "answer": [

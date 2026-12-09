@@ -34,7 +34,16 @@
         "s2",
         "s3"
       ],
-      "produces": "MR subtends right angles at C and Q, on the same side of it: M, C, Q, R concyclic; likewise MS subtends right angles at C and P: M, C, P, S concyclic",
+      "produces": "MR subtends right angles at C and Q, on the same side of it: M, C, Q, R concyclic",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "MS subtends right angles at C and P, on the same side of it: M, C, P, S concyclic",
       "answers": "q37f8e21a09"
     },
     {
@@ -42,7 +51,15 @@
       "works_on": [
         "s4"
       ],
-      "produces": "angle CRM equal to angle CQM (same segment on CM); angle CSM equal to angle CPM",
+      "produces": "angle CRM equal to angle CQM, in the same segment on CM",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s4b"
+      ],
+      "produces": "angle CSM equal to angle CPM, in the same segment on CM",
       "answers": "q111a76fea5"
     },
     {
@@ -58,6 +75,7 @@
       "id": "s7",
       "works_on": [
         "s5",
+        "s5b",
         "s6"
       ],
       "produces": "angle CSM equal to angle CRM"

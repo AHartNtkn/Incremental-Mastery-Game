@@ -1,0 +1,87 @@
+{
+  "problem": "qc9295586fc",
+  "solution": "s24d1ffe0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B the given points, CD the given line; BE drawn from B perpendicular to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE produced beyond E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF cut off from BE produced equal to BE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AF joined, meeting CD at G: the required point"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "H any other point in CD; AH, BH, FH joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles BEG, FEG: BE equals FE, EG common, the right angles at E equal; so BG equals GF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "triangles BEH, FEH: BE equals FE, EH common, the right angles at E equal; so BH equals HF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle AHF: AH and HF together greater than AF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "AF is AG and GF together, that is AG and GB; so AH and HB together greater than AG and GB"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s9"
+  ]
+}

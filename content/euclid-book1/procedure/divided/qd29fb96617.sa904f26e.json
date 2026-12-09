@@ -7,79 +7,192 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "X, Y, Z the centres of the three circles; XY, YZ, XZ pass through B, C, A, the points of contact of the circles X and Y, Y and Z, X and Z",
+      "produces": "X, Y, Z the centres of the three circles; XY passes through B, the point of contact of the circles X and Y",
       "answers": "qc1f944a1d8"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:g1"
       ],
-      "produces": "the tangents at A and B meeting at D; CD joined; DX, DY, DZ joined"
+      "produces": "YZ passes through C, the point of contact of the circles Y and Z",
+      "answers": "qc1f944a1d8"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
-        "s2"
+        "given:g1"
       ],
-      "produces": "the angles DBY and DAZ right, the tangents being perpendicular to the radii YB and ZA",
-      "answers": "q61de11c396"
+      "produces": "XZ passes through A, the point of contact of the circles X and Z",
+      "answers": "qc1f944a1d8"
     },
     {
       "id": "s4",
       "works_on": [
-        "s3"
+        "given:g1"
       ],
-      "produces": "the square on DY equals the squares on DB and BY; the square on DZ equals the squares on DA and AZ"
+      "produces": "the tangent at A, common to the circles X and Z"
     },
     {
       "id": "s5",
       "works_on": [
-        "s2"
+        "given:g1"
       ],
-      "produces": "DA equals DB, the two tangents from D to the circle with centre X",
-      "answers": "q22178a3d49"
+      "produces": "the tangent at B, common to the circles X and Y"
     },
     {
       "id": "s6",
       "works_on": [
         "s4",
-        "s5",
-        "s1"
+        "s5"
       ],
-      "produces": "the square on DY less the square on DZ equals the square on YB less the square on ZA, that is the square on YC less the square on CZ"
+      "produces": "D, where the tangents at A and B meet"
     },
     {
       "id": "s7",
       "works_on": [
         "s6",
+        "s2"
+      ],
+      "produces": "the straight line CD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
         "s1"
+      ],
+      "produces": "the straight line DY"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "the straight line DZ"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "the angle DBY right, the tangent DB being perpendicular to the radius YB",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "the angle DAZ right, the tangent DA being perpendicular to the radius ZA",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "the square on DY equals the squares on DB and BY",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "the square on DZ equals the squares on DA and AZ",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "DA equals DB, the two tangents from D to the circle with centre X",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the square on DY less the square on DZ equals the square on YB less the square on ZA"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s2"
+      ],
+      "produces": "YB = YC and ZA = ZC, radii: the square on DY less the square on DZ equals the square on YC less the square on CZ"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s7",
+        "s2"
       ],
       "produces": "D and C have the same difference of the squares on their distances from Y and Z, so D lies on the perpendicular to YZ through C: CD at right angles to YZ",
       "answers": "q677bd1be34"
     },
     {
-      "id": "s8",
+      "id": "s18",
       "works_on": [
-        "s7",
-        "s1"
+        "s17"
       ],
-      "produces": "DC, at right angles to the radii YC and ZC at their end C, touches the circles with centres Y and Z at C: the tangent at C passes through D, so the three tangents meet at D",
+      "produces": "DC, at right angles to the radius YC at its end C, touches the circle with centre Y at C, and is the only straight line touching it there",
       "answers": "qb44959bf86"
     },
     {
-      "id": "s9",
+      "id": "s19",
       "works_on": [
-        "s8",
-        "s5"
+        "s17"
       ],
-      "produces": "DC equals DB, the two tangents from D to the circle with centre Y; so DA, DB, DC all equal",
+      "produces": "DC, at right angles to the radius ZC at its end C, touches the circle with centre Z at C",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "s19",
+        "s6"
+      ],
+      "produces": "DC is the tangent at C, so the tangents at A, B and C meet at D"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s18",
+        "s5",
+        "s6"
+      ],
+      "produces": "DC equals DB, the two tangents from D to the circle with centre Y",
       "answers": "q22178a3d49"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s14",
+        "s21"
+      ],
+      "produces": "DA, DB, DC all equal"
     }
   ],
   "answer": [
-    "s8",
-    "s9"
+    "s20",
+    "s22"
   ]
 }

@@ -12,6 +12,38 @@
       "answers": "q7a723e762a"
     },
     {
+      "id": "s12",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PQ parallel to BD and equal to half BD, P and Q being the middle points of AD and AB in the triangle ABD",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QR parallel to AC and equal to half AC, Q and R being the middle points of BA and BC in the triangle ABC",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s13b",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PS parallel to AC, P and S being the middle points of DA and DC in the triangle ADC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s13c",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "RS parallel to BD, R and S being the middle points of CB and CD in the triangle CBD",
+      "answers": "q2f9b20692b"
+    },
+    {
       "id": "s2",
       "works_on": [
         "s1",
@@ -35,7 +67,8 @@
       "works_on": [
         "given:g2",
         "given:g4",
-        "s3"
+        "s3",
+        "s13"
       ],
       "produces": "BE = EO, QE being drawn through the middle point Q of AB in the triangle ABO parallel to AO (QR parallel to AC)",
       "answers": "qab2ce0ef97"
@@ -45,7 +78,8 @@
       "works_on": [
         "given:g2",
         "given:g4",
-        "s3"
+        "s3",
+        "s13b"
       ],
       "produces": "OF = FD, PF being drawn through the middle point P of AD in the triangle ADO parallel to AO (PS parallel to AC)",
       "answers": "qab2ce0ef97"
@@ -74,7 +108,8 @@
       "works_on": [
         "given:g2",
         "given:g4",
-        "s7"
+        "s7",
+        "s12"
       ],
       "produces": "AG = GO, QG being drawn through the middle point Q of AB in the triangle BAO parallel to BO (PQ parallel to BD)",
       "answers": "qab2ce0ef97"
@@ -84,7 +119,8 @@
       "works_on": [
         "given:g2",
         "given:g4",
-        "s7"
+        "s7",
+        "s13c"
       ],
       "produces": "OH = HC, SH being drawn through the middle point S of CD in the triangle DCO parallel to DO (RS parallel to BD)",
       "answers": "qab2ce0ef97"
@@ -108,22 +144,6 @@
       "answers": "qcc320fcffe"
     },
     {
-      "id": "s12",
-      "works_on": [
-        "given:g2"
-      ],
-      "produces": "PQ = half BD, P and Q being the middle points of AD and AB in the triangle ABD",
-      "answers": "q83501fa2ec"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "given:g2"
-      ],
-      "produces": "QR = half AC, Q and R being the middle points of BA and BC in the triangle ABC",
-      "answers": "q83501fa2ec"
-    },
-    {
       "id": "s14",
       "works_on": [
         "s12",
@@ -141,34 +161,18 @@
       "answers": "q2f08207dd5"
     },
     {
-      "id": "s16",
-      "works_on": [
-        "given:g2"
-      ],
-      "produces": "PQ parallel to BD, P and Q being the middle points of AD and AB in the triangle ABD",
-      "answers": "q2f9b20692b"
-    },
-    {
-      "id": "s17",
-      "works_on": [
-        "given:g2"
-      ],
-      "produces": "QR parallel to AC, Q and R being the middle points of BA and BC in the triangle ABC",
-      "answers": "q2f9b20692b"
-    },
-    {
       "id": "s18",
       "works_on": [
-        "s16",
-        "s17"
+        "s12",
+        "s13"
       ],
-      "produces": "if PQRS is a rectangle, the angle PQR is right, so BD and AC, parallel to PQ and QR, are at right angles at O"
+      "produces": "if PQRS is a rectangle, the angle PQR is right; BD and AC, parallel to its arms PQ and QR, make at O an angle equal or supplementary to it: BD and AC are at right angles at O",
+      "answers": "qed91705231"
     },
     {
       "id": "s19",
       "works_on": [
         "s6",
-        "s10",
         "s18"
       ],
       "produces": "if PQRS is a rectangle, AB = AD, the triangles AOB and AOD having AO common, BO = OD and the right angles at O equal",

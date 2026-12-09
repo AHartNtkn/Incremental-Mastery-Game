@@ -5,29 +5,38 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g1",
-        "given:g2"
+        "given:g1"
       ],
-      "produces": "with O the centre and CD the touching line meeting the circle at C: OC is the shortest straight line from O to CD, every other point of CD lying outside the circle and so further from O than the radius OC"
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
     },
     {
       "id": "s2",
       "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "with CD the touching line meeting the circle at C: OC is the shortest straight line from O to CD, every other point of CD lying outside the circle and so further from O than the radius OC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
         "given:g2"
       ],
       "produces": "the perpendicular from O to CD is shorter than any other straight line from O to CD",
       "answers": "q00142de41c"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "works_on": [
-        "s1",
-        "s2"
+        "s2",
+        "s3"
       ],
       "produces": "OC, being the shortest, is that perpendicular: OC is perpendicular to CD"
     }
   ],
   "answer": [
-    "s3"
+    "s4"
   ]
 }

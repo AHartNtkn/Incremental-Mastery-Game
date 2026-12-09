@@ -1,0 +1,160 @@
+{
+  "problem": "qca177d68e3",
+  "solution": "s97d2a273",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "quadrilateral ABCD with diagonals AC, BD; E, F, G, H the middle points of AB, BC, CD, DA; EF, FG, GH, HE, EG, HF joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BAC: EF parallel to AC and AC equal to twice EF",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle DAC: HG parallel to AC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABD: EH parallel to BD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CBD: FG parallel to BD and BD equal to twice FG",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "EF and HG both parallel to AC: EF parallel to HG",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "EH and FG both parallel to BD: EH parallel to FG; so EFGH is a parallelogram",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC twice EF: the square on AC equals four times the square on EF",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BD twice FG: the square on BD equals four times the square on FG",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "opposite sides of the parallelogram EFGH: EF equals GH and FG equals EH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the squares on AC, BD together equal four times the squares on EF, FG, which equal twice the squares on EF, FG, GH, HE together, taken as the squares on EF, FG with those on GH, HE"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "O the meeting point of the diagonals EG, HF of the parallelogram EFGH: they bisect each other, EO equal to OG, HO equal to OF",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "triangle EFG with FO drawn to the middle point O of EG: the squares on EF, FG together equal twice the squares on EO, OF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "triangle EHG with HO drawn to the middle point O of EG: the squares on GH, HE together equal twice the squares on EO, OH",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the squares on AC, BD together equal twice four times the square on EO together with twice the squares on OF, OH, OH being equal to OF: twice four times the squares on EO and OF"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "EO half of EG: four times the square on EO equals the square on EG",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "OF half of HF: four times the square on OF equals the square on HF",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "the squares on AC, BD together equal twice the squares on EG, HF together"
+    }
+  ],
+  "answer": [
+    "s18"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "problem": "q72da545a1d",
+  "solution": "sda89061e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "the diameter AE through O parallel to the given line DB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "AD joined, meeting the circle again at F; ED joined, meeting it again at G"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "OF and OG joined and produced to meet DB at C and H"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle CDF equal to the alternate angle OAF (AE parallel to DB)",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle CFD equal to the vertical angle OFA",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "OA equal to OF, so angle OAF equal to angle OFA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle CFD equal to angle CDF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "CF equal to CD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "OC equal to OF and FC, the sum of the radii: the circle with centre C and radius CD passes through D and touches the given circle at F",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "in like manner HD equal to HG, and the circle with centre H and radius HD passes through D and touches the given circle at G"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s11"
+  ]
+}

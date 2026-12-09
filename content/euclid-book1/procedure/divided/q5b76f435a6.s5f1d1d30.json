@@ -5,37 +5,58 @@
     {
       "id": "s1",
       "works_on": [
-        "given:g1",
-        "given:g2"
+        "given:g1"
       ],
-      "produces": "the radius ZP of the circle with centre Z drawn parallel to the given line XY"
+      "produces": "Z the centre of the given circle",
+      "answers": "qcd673df8c5"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:g2",
-        "s1"
+        "s1",
+        "given:g2"
       ],
-      "produces": "PQ drawn from P perpendicular to XY, meeting it at Q"
+      "produces": "ZP drawn through Z parallel to the given line XY, meeting the circle at P, so ZP a radius",
+      "answers": "qb54cd93a38"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
-        "s2"
+        "s2",
+        "given:g2"
       ],
-      "produces": "angle ZPQ = angle PQX (alternate angles, ZP parallel to XY) = a right angle"
+      "produces": "PQ drawn from P perpendicular to XY, meeting it at Q",
+      "answers": "qac5d1a7d69"
     },
     {
       "id": "s4",
       "works_on": [
+        "s2",
         "s3"
       ],
-      "produces": "PQ touches the circle at P, being at right angles to the radius ZP at its end"
+      "produces": "ZP parallel to XY, PQ cutting them: angle ZPQ equals the alternate angle PQX",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "angle ZPQ a right angle, since angle PQX is one"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "PQ, at right angles to the radius ZP at its end P, touches the circle",
+      "answers": "qb44959bf86"
     }
   ],
   "answer": [
-    "s2",
-    "s4"
+    "s3",
+    "s6"
   ]
 }

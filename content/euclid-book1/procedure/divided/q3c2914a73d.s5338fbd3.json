@@ -20,17 +20,26 @@
       "answers": "qf1d9fb3b5f"
     },
     {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DE any other chord through P"
+    },
+    {
       "id": "s3",
       "works_on": [
-        "given:g2",
-        "s1"
+        "s1",
+        "s13"
       ],
-      "produces": "DE any other chord through P; OM perpendicular to DE, M on DE",
+      "produces": "OM perpendicular from O to DE, M on DE",
       "answers": "qac5d1a7d69"
     },
     {
       "id": "s4",
       "works_on": [
+        "given:g2",
         "s3"
       ],
       "produces": "the angle OMP is a right angle, so the angle OPM is less than a right angle",
@@ -73,10 +82,24 @@
     {
       "id": "s9",
       "works_on": [
-        "s5",
-        "s8"
+        "s5"
       ],
-      "produces": "the square on OP is greater than the square on OM, so the square on PC is less than the square on MD: PC is less than MD"
+      "produces": "the square on OP is greater than the square on OM, OP being greater than OM"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the square on PC is less than the square on MD"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "PC is less than MD"
     },
     {
       "id": "s10",
@@ -99,7 +122,7 @@
     {
       "id": "s12",
       "works_on": [
-        "s9",
+        "s15",
         "s10",
         "s11"
       ],

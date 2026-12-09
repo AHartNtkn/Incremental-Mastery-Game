@@ -1,0 +1,51 @@
+{
+  "problem": "qb5c1e184fa",
+  "solution": "sfa470cb4",
+  "steps": [
+    {
+      "id": "c0",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, S the centre of the circle about it: whether S falls within the triangle, on a side BC, or outside beyond BC, which picks s1, s2 or s3",
+      "decides": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "S within: each of the angles ABC, BCA, CAB is in a segment greater than a semicircle, so each is less than a right angle: the triangle is acute-angled",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "S on BC: BC a diameter, angle BAC in a semicircle, so a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "S outside beyond BC: angle BAC in a segment less than a semicircle, so greater than a right angle",
+      "answers": "qd82f6e9d8a"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s3"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "problem": "q2e9fcde693",
+  "solution": "s07b5bab4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA equals BC in triangle BAC: angle BAC equals angle BCA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangles BAO, BCO with BA equal to BC, AO equal to CO and angle BAO equal to angle BCO: angle BOA equals angle BOC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BO makes equal adjacent angles BOA, BOC with AC: each is a right angle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DA equals DC in triangle DAC: angle DAC equals angle DCA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangles DAO, DCO with DA equal to DC, AO equal to CO and angle DAO equal to angle DCO: angle AOD equals angle COD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "DO makes equal adjacent angles AOD, COD with AC: each is a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "angles AOB and AOD, on opposite sides of OA, together equal two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "OB and OD are in one straight line",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

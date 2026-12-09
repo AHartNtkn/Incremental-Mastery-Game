@@ -1,0 +1,58 @@
+{
+  "problem": "qd6d309b8a4",
+  "solution": "sae1feea1",
+  "steps": [
+    {
+      "id": "s0",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ABD compared with angle BAD: equal, greater or less",
+      "decides": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the case angle ABD equal to angle BAD: the centre is D, which is in AC, so the segment ABC is a semicircle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the case angle ABD greater than angle BAD: the centre E is where AE, making angle BAE equal to angle ABD, meets BD; angle BAE is greater than angle BAD, so E lies in BD produced beyond D, without the segment ABC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the centre E falls without the segment ABC, so the segment is less than a semicircle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the case angle ABD less than angle BAD: angle BAE is less than angle BAD, so E lies between B and D, within the segment ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the centre E falls within the segment ABC, so the segment is greater than a semicircle"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3",
+    "s5"
+  ]
+}

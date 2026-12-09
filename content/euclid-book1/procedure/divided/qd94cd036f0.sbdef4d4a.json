@@ -1,0 +1,167 @@
+{
+  "problem": "qd94cd036f0",
+  "solution": "sbdef4d4a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "E the meeting point of AB and DC, F that of AD and BC; L, M, N the middle points of BD, AC, EF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "LA, LC joined: triangles ALB, ALD on the equal bases BL, LD with the common vertex A are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles DLC, BLC on the equal bases DL, LB with the common vertex C are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the four triangles about L make up ABCD: triangles ALB and DLC together equal half the quadrilateral ABCD, L lying within the bases AB, CD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "MB, MD joined: triangles AMB, CMB on the equal bases AM, MC with the common vertex B are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles AMD, CMD on the equal bases AM, MC with the common vertex D are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the four triangles about M make up ABCD: triangles AMB and DMC together equal half the quadrilateral ABCD, M lying within the bases AB, CD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "NG drawn through N parallel to AB, meeting BF at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "NH drawn through N parallel to DC, meeting CF at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "triangle EFB: NG through the middle point N of EF parallel to EB bisects BF at G",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "triangle EFC: NH through the middle point N of EF parallel to EC bisects CF at H",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "AG joined: triangles ANB, AGB on the same base AB between the same parallels AB, NG are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12"
+      ],
+      "produces": "triangles AGB, AGF on the equal bases BG, GF with the common vertex A are equal: AGB half of AFB",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "triangle ANB half of triangle AFB"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "DH joined: triangles DNC, DHC on the same base DC between the same parallels DC, NH are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s11",
+        "s15"
+      ],
+      "produces": "triangles DHC, DHF on the equal bases CH, HF with the common vertex D are equal: DHC half of DFC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "triangle DNC half of triangle DFC"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14",
+        "s17"
+      ],
+      "produces": "the difference of triangles ANB and DNC is half the difference of triangles AFB and DFC, that is half the quadrilateral ABCD, N lying without the bases AB, CD"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s4",
+        "s7",
+        "s18"
+      ],
+      "produces": "for the bases AB, CD, the sum or difference of the triangles with vertex L, M or N on them equals half ABCD: the locus of such a vertex is one straight line, so L, M, N lie in one straight line",
+      "answers": "q1596239d2e"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

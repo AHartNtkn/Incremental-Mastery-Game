@@ -3,8 +3,17 @@
   "solution": "s0b0336de",
   "steps": [
     {
+      "id": "s0",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AP and PB joined"
+    },
+    {
       "id": "s1",
       "works_on": [
+        "s0",
         "given:g4"
       ],
       "produces": "PA = PR, P being the middle point of the hypotenuse QR of the triangle QAR right-angled at A",
@@ -21,6 +30,7 @@
     {
       "id": "s3",
       "works_on": [
+        "s0",
         "given:g1",
         "given:g2",
         "given:g3",
@@ -40,6 +50,7 @@
     {
       "id": "s5",
       "works_on": [
+        "s0",
         "given:g4"
       ],
       "produces": "angle ABP = angle PRA + angle BPR, ABP being the exterior angle at B of the triangle BPR",

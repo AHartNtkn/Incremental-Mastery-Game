@@ -8,18 +8,38 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "an inscribed triangle with one side held fixed and its opposite vertex moving along a side of the fixed triangle: the two varying sides together are least when they make equal angles with that side",
+      "produces": "an inscribed triangle with the side opposite its vertex on the first side of the fixed triangle held fixed, that vertex moving along the first side: the two sides meeting there together are least when they make equal angles with the first side",
       "answers": "q57d72e64e4"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the same with the vertex on the second side of the fixed triangle moving: the two sides meeting there together are least when they make equal angles with the second side",
+      "answers": "q57d72e64e4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the same with the vertex on the third side of the fixed triangle moving: the two sides meeting there together are least when they make equal angles with the third side",
+      "answers": "q57d72e64e4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
       ],
       "produces": "the perimeter, the fixed side together with the two varying sides, can be lessened at any vertex where the two sides do not make equal angles with the side of the fixed triangle; so the inscribed triangle of least perimeter has its sides making equal angles with the sides of the fixed triangle at all three vertices"
     }
   ],
   "answer": [
-    "s2"
+    "s4"
   ]
 }

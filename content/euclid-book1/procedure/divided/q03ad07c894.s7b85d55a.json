@@ -1,0 +1,99 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "s7b85d55a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "ABC the triangle, P the point of the circle about it: PL drawn perpendicular to BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "PN drawn perpendicular to AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "LN joined and produced to meet AC produced at M"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "answers": "q37f8e21a09",
+      "produces": "angles PNB, PLB right, on PB: a circle goes round PBLN"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "in the circle PBLN: angle PBN = angle PLN, that is angle PBA = angle PLM"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s3"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "in the circle about ABC: angle PBA = angle PCM"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle PLM = angle PCM"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "answers": "q37f8e21a09",
+      "produces": "PM subtends equal angles at L and C: P, L, C, M lie on a circle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "answers": "qef379bfeb9",
+      "produces": "in the quadrilateral PLCM in that circle, angle PLC is right, so angle PMC is right: PM is perpendicular to AC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "M is the foot of the perpendicular from P on AC, and L, N, M are in one straight line: the three feet are collinear"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

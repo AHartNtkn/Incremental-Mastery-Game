@@ -22,23 +22,33 @@
       "answers": "qb54cd93a38"
     },
     {
+      "id": "s3b",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "HB joined"
+    },
+    {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "HB joined; HF falling on the parallels AH, EF: the angles AHF, HFE together equal two right angles",
+      "produces": "HF falling on the parallels AH, EF: the angles AHF, HFE together equal two right angles",
       "answers": "q0f802d47b2"
     },
     {
       "id": "s4",
       "works_on": [
-        "s3"
+        "s3",
+        "s3b"
       ],
-      "produces": "the angles BHF, HFE together less than two right angles"
+      "produces": "the angles BHF, HFE together less than two right angles, BHF being less than AHF"
     },
     {
       "id": "s5",
       "works_on": [
+        "s3b",
         "s4"
       ],
       "produces": "HB and FE produced meet, at K",
@@ -75,11 +85,20 @@
         "s1",
         "s6"
       ],
-      "produces": "the angle ABM equals the angle GBE, vertically opposite; so the angle ABM equals D"
+      "produces": "the angle ABM equals the angle GBE, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "the angle ABM equals D, GBE being equal to D"
     }
   ],
   "answer": [
     "s8",
-    "s9"
+    "s10"
   ]
 }

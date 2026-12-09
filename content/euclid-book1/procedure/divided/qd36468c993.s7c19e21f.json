@@ -9,33 +9,61 @@
         "given:g2",
         "given:g3"
       ],
-      "produces": "A, B the points; C the point of the convex circumference at which AC, BC make equal angles with the tangent CE at C; D any other point of the convex circumference, with AD, BD joined; AD meeting the tangent at E, and EB joined"
+      "produces": "A, B the points; C the point of the convex circumference at which AC, BC make equal angles with the tangent CE at C; D any other point of the convex circumference, with AD, BD the lines from A and B to it"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "AC + CB < AE + EB: A and B on the same side of the tangent, and AC, CB making equal angles with it",
-      "answers": "q57d72e64e4"
+      "produces": "E, where AD meets the tangent CE"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "produces": "AE + EB < AD + DB, E lying on AD between A and D"
+      "produces": "the straight line EB"
     },
     {
       "id": "s4",
       "works_on": [
+        "s1",
         "s2",
         "s3"
+      ],
+      "produces": "AC + CB < AE + EB: A and B on the same side of the tangent, and AC, CB making equal angles with it",
+      "answers": "q57d72e64e4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in the triangle EDB, EB < ED + DB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "adding AE to both, with AE + ED = AD (E lying on AD between A and D): AE + EB < AD + DB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
       ],
       "produces": "AC + CB < AD + DB, for every point D of the convex circumference other than C"
     }
   ],
   "answer": [
-    "s4"
+    "s7"
   ]
 }

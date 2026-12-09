@@ -1,0 +1,147 @@
+{
+  "problem": "q9bc798de5f",
+  "solution": "s8315267f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "L, M, N the feet of the perpendiculars from P on BC, CA, AB, LMN the given straight line: PL meets the circle again at V"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "LP produced through P to U, PU equal to VL",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "K the centre of the circle about ABC: KD drawn perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "KE drawn perpendicular to PV: E the middle point of PV",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "KDLE a rectangle: LE equal to KD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "UL, which is PL together with VL, equal to twice LE, E being the middle point of PV; so UL equal to twice KD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "AO' equal to twice KD",
+      "answers": "q7ef8780632"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "UL and AO' both perpendicular to BC: UL parallel to AO'",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "UL and AO' equal and parallel, joined by AU and O'L: AU equal and parallel to LO'; ULO'A a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "AV parallel to LMN",
+      "answers": "q1ca9225b2d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s8",
+        "given:g4"
+      ],
+      "produces": "S the point where AO' meets LMN: AS parallel to VL and AV parallel to LS, so AVLS a parallelogram; AS equal to VL",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s2"
+      ],
+      "produces": "AS equal to VL, so to PU, and AS parallel to PU; joined by AU and SP: SP equal and parallel to AU; AUPS a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s9"
+      ],
+      "produces": "PS and LO' each parallel to AU: PS parallel to LO'",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s8",
+        "s11"
+      ],
+      "produces": "PL parallel to SO' (both perpendicular to BC) and PS parallel to LO': PLO'S a parallelogram"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "its diagonals PO' and LS bisect each other: PO' bisected by LS, that is by LMN",
+      "answers": "q03702d0ef3"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

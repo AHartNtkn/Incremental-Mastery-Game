@@ -23,7 +23,8 @@
       "works_on": [
         "s2"
       ],
-      "produces": "an equilateral triangle inscribed in the circle, its corners alternate corners of the hexagon: the circumference divided into 3 equal parts"
+      "produces": "an equilateral triangle inscribed in the circle, its corners alternate corners of the hexagon: the circumference divided into 3 equal parts",
+      "answers": "q789631e2ec"
     },
     {
       "id": "s4",
@@ -42,29 +43,77 @@
       "answers": "qcb39f77841"
     },
     {
-      "id": "s6",
+      "id": "s6a",
       "works_on": [
-        "s1",
-        "s2",
-        "s4",
-        "s5"
+        "s1"
       ],
-      "produces": "from each inscribed regular polygon of n sides, by bisecting every arc its sides cut off, the inscribed regular polygon of 2n sides, and so on repeatedly: inscribed regular polygons of 6, 12, 24, ...; 8, 16, 32, ...; 10, 20, 40, ...; 30, 60, 120, ... sides",
-      "answers": "q70080ebbe6"
+      "answers": "q70080ebbe6",
+      "produces": "from the inscribed regular polygon of 4 sides, by bisecting every arc its sides cut off, the inscribed regular polygon of twice as many sides, and so on repeatedly: inscribed regular polygons of 8, 16, 32, ... sides"
     },
     {
-      "id": "s7",
+      "id": "s6b",
+      "works_on": [
+        "s2"
+      ],
+      "answers": "q70080ebbe6",
+      "produces": "from the inscribed regular polygon of 6 sides, by bisecting every arc its sides cut off, the inscribed regular polygon of twice as many sides, and so on repeatedly: inscribed regular polygons of 12, 24, 48, ... sides"
+    },
+    {
+      "id": "s6c",
+      "works_on": [
+        "s4"
+      ],
+      "answers": "q70080ebbe6",
+      "produces": "from the inscribed regular polygon of 5 sides, by bisecting every arc its sides cut off, the inscribed regular polygon of twice as many sides, and so on repeatedly: inscribed regular polygons of 10, 20, 40, ... sides"
+    },
+    {
+      "id": "s6d",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "q70080ebbe6",
+      "produces": "from the inscribed regular polygon of 15 sides, by bisecting every arc its sides cut off, the inscribed regular polygon of twice as many sides, and so on repeatedly: inscribed regular polygons of 30, 60, 120, ... sides"
+    },
+    {
+      "id": "s7a",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s2",
+        "s6b"
+      ],
+      "answers": "q20d33f4906",
+      "produces": "about the circle, regular polygons of 3, 6, 12, 24, ... sides, one for each inscribed regular polygon of that number of sides"
+    },
+    {
+      "id": "s7b",
       "works_on": [
         "given:g1",
         "s1",
-        "s3",
-        "s2",
-        "s4",
-        "s5",
-        "s6"
+        "s6a"
       ],
-      "produces": "for each inscribed regular polygon, a regular polygon of the same number of sides described about the circle",
-      "answers": "q20d33f4906"
+      "answers": "q20d33f4906",
+      "produces": "about the circle, regular polygons of 4, 8, 16, 32, ... sides, one for each inscribed regular polygon of that number of sides"
+    },
+    {
+      "id": "s7c",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s6c"
+      ],
+      "answers": "q20d33f4906",
+      "produces": "about the circle, regular polygons of 5, 10, 20, 40, ... sides, one for each inscribed regular polygon of that number of sides"
+    },
+    {
+      "id": "s7d",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s6d"
+      ],
+      "answers": "q20d33f4906",
+      "produces": "about the circle, regular polygons of 15, 30, 60, 120, ... sides, one for each inscribed regular polygon of that number of sides"
     }
   ],
   "answer": [
@@ -73,7 +122,13 @@
     "s3",
     "s4",
     "s5",
-    "s6",
-    "s7"
+    "s6a",
+    "s6b",
+    "s6c",
+    "s6d",
+    "s7a",
+    "s7b",
+    "s7c",
+    "s7d"
   ]
 }

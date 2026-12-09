@@ -1,0 +1,67 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s188855cf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the triangles named so that DE is not greater than DF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "triangle ABC placed on DEF with AB on DE: since angle BAC is greater than angle EDF, AC falls outside the triangle DEF, at DG; triangle DEG with DG equal to AC and EG equal to BC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "DG equal to DF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "FG joined; angle DFG equal to angle DGF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "angle EFG greater than angle DFG, and angle EGF less than angle DGF: angle EFG greater than angle EGF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle EFG, EG greater than EF",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "problem": "q8597bdf9c4",
+  "solution": "sa9470af9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, C the centres of the two circles; the contact is internal or external",
+      "decides": [
+        "s2",
+        "s6"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "internal contact: OC produced passes through a point of contact P, so OP equals OC and CP together",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "Q assumed a second point of contact; OQ, CQ joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle OCQ: OQ less than OC and CQ together",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CQ equals CP (radii of one circle), so OQ less than OC and CP together, that is less than OP"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "external contact: OC passes through a point of contact P, so OC equals OP and PC together",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "Q assumed a second point of contact; OQ, CQ joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle OCQ: OC less than OQ and QC together",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "OP equals OQ and CP equals CQ (radii), so OP and PC together equal OQ and QC together, while OC, equal to OP and PC together, was less than them"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s5",
+        "s9"
+      ],
+      "produces": "internal case: OQ equals OP (radii of one circle) yet is less than OP; external case: the equality and inequality of s9 contradict; in neither case is there a second point of contact"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

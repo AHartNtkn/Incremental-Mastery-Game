@@ -1,0 +1,88 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s019d65e9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "angle CAO made at A with AC, on the side of AC away from AB, equal to angle FDE",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AO cut off equal to DE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "CO joined; triangles CAO, FDE: CA, AO equal FD, DE and angle CAO equals angle FDE; so CO equals EF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "angle BAO is angle BAC with angle CAO, and angle CAO (equal to EDF) is less than angle BAC: angle BAC greater than half of angle BAO"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AH bisecting angle BAO; as angle BAC exceeds half of it, AH meets BC, at H; OH joined",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5",
+        "given:g2"
+      ],
+      "produces": "triangles BAH, OAH: BA equals OA (both equal DE), AH common, angle BAH equals angle OAH; so BH equals OH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "BC, made of BH and HC, equals OH and HC together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangle OHC: OH and HC together greater than OC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s7",
+        "s8"
+      ],
+      "produces": "BC greater than OC, which equals EF: BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

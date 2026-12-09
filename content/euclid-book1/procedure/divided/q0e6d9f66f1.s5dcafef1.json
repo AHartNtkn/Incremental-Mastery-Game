@@ -1,0 +1,59 @@
+{
+  "problem": "q0e6d9f66f1",
+  "solution": "s5dcafef1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC and DEF the triangles, AC equal to DE, CB equal to EF, angles ACB and DEF together two right angles; BC produced to G with CG equal to EF, so equal to BC; AG joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced to G: angles ACB and ACG together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angles ACB, DEF and angles ACB, ACG each together two right angles, so angle ACG equal to angle DEF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles ACG and DEF: AC equal to DE, CG equal to EF, angle ACG equal to angle DEF, so triangle ACG equal to triangle DEF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABG: C the middle point of BG, AC from the corner A to it: triangle ABC equal to triangle ACG",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle ABC equal to triangle DEF in area"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

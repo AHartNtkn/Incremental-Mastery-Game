@@ -8,12 +8,20 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "triangle ABC with D, E, F the middle points of BC, CA, AB; the lines DO, EO at right angles to BC, CA meet at a point O, since BC and CA are not parallel"
+      "produces": "triangle ABC with D, E, F the middle points of BC, CA, AB; DO, EO, FO the lines at right angles to BC, CA, AB through them"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the lines at right angles to BC and CA through D and E meet at a point O",
+      "answers": "qc6026cae6b"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1b"
       ],
       "produces": "OA, OB, OC, OF joined"
     },
@@ -21,6 +29,7 @@
       "id": "s3",
       "works_on": [
         "s1",
+        "s1b",
         "s2"
       ],
       "produces": "triangles BDO, CDO: BD = CD, DO common, angle BDO = angle CDO, both right; so BO = CO",
@@ -30,6 +39,7 @@
       "id": "s4",
       "works_on": [
         "s1",
+        "s1b",
         "s2"
       ],
       "produces": "triangles CEO, AEO: CE = AE, EO common, angle CEO = angle AEO, both right; so CO = AO",

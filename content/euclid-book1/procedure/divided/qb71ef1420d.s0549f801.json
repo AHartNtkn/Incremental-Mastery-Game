@@ -7,19 +7,29 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "triangle BAC with AB and AC the two given sides and the angle A right"
+      "produces": "AB one given side: a straight line from A at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC cut off on it equal to the other given side: triangle BAC with the two given sides and the angle A right",
+      "answers": "q3bb437485e"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1b"
       ],
       "produces": "the circle with centre A and radius AC; D any other point on it: triangle BAD has the same two sides, AD being equal to AC"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
+        "s1b",
         "s2"
       ],
       "produces": "DE perpendicular from D to AB",
@@ -36,6 +46,7 @@
     {
       "id": "s5",
       "works_on": [
+        "s1b",
         "s2",
         "s4"
       ],
@@ -44,7 +55,7 @@
     {
       "id": "s6",
       "works_on": [
-        "s1",
+        "s1b",
         "s3",
         "s5"
       ],

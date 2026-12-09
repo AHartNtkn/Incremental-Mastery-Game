@@ -1,0 +1,56 @@
+{
+  "problem": "q2dcb51a35d",
+  "solution": "s9fe024d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A and B the points where the circles cut; AC and AD the diameters from A; AB the common chord, CB and DB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ABC, in a semicircle of the circle with diameter AC, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ABD, in a semicircle of the circle with diameter AD, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angles ABC and ABD on opposite sides of AB together equal two right angles, so CB and BD are in one straight line: CD passes through B",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CD makes a right angle with AB at B: CD is at right angles to the common chord"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

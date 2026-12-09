@@ -15,7 +15,7 @@
       "works_on": [
         "s1"
       ],
-      "produces": "AG produced to meet the circle at D, AD a diameter; GC joined"
+      "produces": "AG produced to meet the circle at D, AD a diameter; GC and GE joined"
     },
     {
       "id": "s3",
@@ -23,25 +23,62 @@
         "s1",
         "s2"
       ],
-      "produces": "CK, the perpendicular from C to AD, its foot K",
-      "answers": "qac5d1a7d69"
+      "produces": "K the point where CE meets AD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles AGC and AGE: AC equal to AE, GC equal to GE (radii), AG common: angle CAG equal to angle EAG",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s9"
+      ],
+      "produces": "triangles ACK and AEK: AC equal to AE, AK common, angles CAK and EAK equal: angles AKC and AKE equal, so each is right, and CK is perpendicular to AD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the angles of the triangle ACE are equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the three angles of ACE together equal two right angles, so the angle AEC is a third of two right angles",
+      "answers": "qd9571792ea"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "s1",
+        "s12"
       ],
-      "produces": "the angle AGC at the centre is double the angle AEC at the circumference on the same arc, so two thirds of two right angles: obtuse",
+      "produces": "the angle AGC at the centre is double the angle AEC at the circumference on the same arc AC, so two thirds of two right angles: obtuse",
       "answers": "q76098dfd25"
     },
     {
       "id": "s5",
       "works_on": [
         "s2",
-        "s3",
+        "s10",
         "s4"
       ],
-      "produces": "in the triangle AGC, obtuse at G, with K on AG produced: the square on AC equals the squares on AG, GC together with twice the rectangle AG, GK",
+      "produces": "in the triangle AGC, obtuse at G, with K the foot of the perpendicular from C on AG produced: the square on AC equals the squares on AG, GC together with twice the rectangle AG, GK",
       "answers": "qcf1d5041d9"
     },
     {
@@ -49,9 +86,9 @@
       "works_on": [
         "s1",
         "s2",
-        "s3"
+        "s10"
       ],
-      "produces": "the radius GD is the radius perpendicular to the side CE (the straight line through the centre at right angles to CE bisects CE, so passes through A, AC being equal to AE); CE meets it at K and bisects it: GK is half of GD",
+      "produces": "GD the radius at right angles to the side CE, which meets it at K: CE bisects GD, so GK is half of GD",
       "answers": "q8bd1643d68"
     },
     {

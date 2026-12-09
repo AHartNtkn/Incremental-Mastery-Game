@@ -7,14 +7,24 @@
       "works_on": [
         "given:g1"
       ],
-      "produces": "A the centre of the greater circle, B the centre of the smaller, a and b their radii; P any point of the locus: the tangents from P equal, so the squares on them equal"
+      "produces": "A the centre of the greater circle, B the centre of the smaller, a and b their radii; P any point of the locus, PT and PU its equal tangents to them at T and U: the squares on PT and PU equal"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:g1"
+        "given:g1",
+        "s1"
       ],
-      "produces": "the radius to the point of contact is at right angles to the tangent",
+      "produces": "AT, the radius to the point of contact, at right angles to PT",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BU, the radius to the point of contact, at right angles to PU",
       "answers": "q61de11c396"
     },
     {
@@ -23,14 +33,24 @@
         "s1",
         "s2"
       ],
-      "produces": "the square on PA equals the square on P's tangent to the first circle with the square on a; the square on PB equals the square on its tangent to the second with the square on b",
+      "produces": "in the triangle PTA, right-angled at T: the square on PA equals the squares on PT and on a",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s1",
+        "s2b"
+      ],
+      "produces": "in the triangle PUB, right-angled at U: the square on PB equals the squares on PU and on b",
       "answers": "q15a305bc26"
     },
     {
       "id": "s4",
       "works_on": [
         "s1",
-        "s3"
+        "s3",
+        "s3b"
       ],
       "produces": "the square on PA exceeds the square on PB by the square on a less the square on b, a known square"
     },
@@ -39,19 +59,54 @@
       "works_on": [
         "s4"
       ],
-      "produces": "points whose squares on their distances from A and B differ by a known square lie on a certain straight line at right angles to AB",
+      "produces": "the points whose squares on their distances from A and B differ by that known square lie on a certain straight line at right angles to AB, and every point of it has that difference",
       "answers": "q677bd1be34"
     },
     {
       "id": "s6",
       "works_on": [
-        "s3",
+        "given:g1",
         "s5"
       ],
-      "produces": "Q any point of that line outside both circles: the square on QA exceeds that on QB by the square on a less that on b, so the squares on its tangents, QA squared less a squared and QB squared less b squared, are equal: its tangents are equal; the locus is that straight line"
+      "produces": "Q any point of that line outside both circles, QV and QW its tangents to them at V and W: AV at right angles to QV",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "given:g1",
+        "s6"
+      ],
+      "produces": "BW at right angles to QW",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in the triangle QVA, right-angled at V: the square on QA equals the squares on QV and on a",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s6b"
+      ],
+      "produces": "in the triangle QWB, right-angled at W: the square on QB equals the squares on QW and on b",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7",
+        "s7b"
+      ],
+      "produces": "the square on QA exceeds that on QB by the square on a less that on b, so the squares on QV and QW are equal: QV equals QW; the locus is that straight line at right angles to AB"
     }
   ],
   "answer": [
-    "s6"
+    "s8"
   ]
 }

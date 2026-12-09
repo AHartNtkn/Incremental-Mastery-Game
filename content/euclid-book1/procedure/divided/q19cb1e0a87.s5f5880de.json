@@ -10,42 +10,127 @@
       "produces": "AF and CH the equal squares, AB and AE sides of AF, CD and CG sides of CH: suppose, if possible, AB greater than CD"
     },
     {
-      "id": "s2",
+      "id": "s2a",
       "works_on": [
         "s1"
       ],
-      "produces": "AI cut off from AB and AK from AE, each equal to CG, that is to CD; IK joined",
+      "produces": "AI cut off from AB equal to CD",
       "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AK cut off from AE equal to CG, AE being equal to AB and CG to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2c",
+      "works_on": [
+        "s2a",
+        "s2b"
+      ],
+      "produces": "IK joined"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s2a",
+        "s2b",
+        "s2c"
       ],
-      "produces": "the triangles IAK and GCD: IA, AK equal to DC, CG and the right angles at A and C equal; so the triangle IAK equals the triangle GCD"
+      "produces": "the triangles IAK and DCG: IA, AK equal to DC, CG and the right angles at A and C equal; so the triangle IAK equals the triangle DCG",
+      "answers": "q937ccc267d"
     },
     {
-      "id": "s4",
+      "id": "s4a",
       "works_on": [
         "given:g1"
       ],
-      "produces": "the diagonals EB and GD bisect the squares: the triangles EAB and GCD, halves of the equal squares AF and CH, equal",
+      "produces": "the diagonal EB bisects the square AF: the triangle EAB half of AF",
       "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4b",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonal GD bisects the square CH: the triangle GCD half of CH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4c",
+      "works_on": [
+        "s4a",
+        "s4b"
+      ],
+      "produces": "the triangles EAB and GCD, halves of the equal squares AF and CH, are equal"
     },
     {
       "id": "s5",
       "works_on": [
         "s3",
-        "s4"
+        "s4c"
       ],
       "produces": "the triangle IAK, a part of EAB, equals the whole EAB, which is absurd: AB is not greater than CD"
     },
     {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "suppose, if possible, CD greater than AB"
+    },
+    {
+      "id": "t2a",
+      "works_on": [
+        "t1"
+      ],
+      "produces": "CL cut off from CD equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "t2b",
+      "works_on": [
+        "t1"
+      ],
+      "produces": "CM cut off from CG equal to AE, CG being equal to CD and AE to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "t2c",
+      "works_on": [
+        "t2a",
+        "t2b"
+      ],
+      "produces": "LM joined"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t2a",
+        "t2b",
+        "t2c"
+      ],
+      "produces": "the triangles LCM and BAE: LC, CM equal to BA, AE and the right angles at C and A equal; so the triangle LCM equals the triangle BAE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t3",
+        "s4c"
+      ],
+      "produces": "the triangle LCM, a part of GCD, equals the whole GCD, which is absurd: CD is not greater than AB"
+    },
+    {
       "id": "s6",
       "works_on": [
-        "s5"
+        "s5",
+        "t5"
       ],
-      "produces": "likewise CD is not greater than AB: the sides AB and CD equal"
+      "produces": "neither of AB, CD is greater than the other: the sides AB and CD are equal"
     }
   ],
   "answer": [

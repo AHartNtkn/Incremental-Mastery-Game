@@ -11,7 +11,7 @@
       "produces": "ABC the triangle, O the point: whether O lies on a side, say CA, or not",
       "decides": [
         "s2",
-        "s4"
+        "s6"
       ]
     },
     {
@@ -19,34 +19,69 @@
       "works_on": [
         "s1"
       ],
-      "produces": "O inside or outside ABC: AO and BO together greater than AB, BO and CO greater than BC, CO and AO greater than CA, from the triangles AOB, BOC, COA",
+      "produces": "O inside or outside ABC: in the triangle AOB, AO and BO together greater than AB",
       "answers": "qdeec22d2cc"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2"
+        "s1"
       ],
-      "produces": "adding, twice AO, BO, CO together greater than AB, BC, CA together: AO, BO, CO together greater than half the perimeter"
+      "produces": "in the triangle BOC, BO and CO together greater than BC",
+      "answers": "qdeec22d2cc"
     },
     {
       "id": "s4",
       "works_on": [
         "s1"
       ],
-      "produces": "O on the side CA: CO and AO together equal CA, while AO and BO together are greater than AB and BO and CO greater than BC, from the triangles AOB, BOC",
+      "produces": "in the triangle COA, CO and AO together greater than CA",
       "answers": "qdeec22d2cc"
     },
     {
       "id": "s5",
       "works_on": [
+        "s2",
+        "s3",
         "s4"
+      ],
+      "produces": "adding, twice AO, BO, CO together greater than AB, BC, CA together: AO, BO, CO together greater than half the perimeter"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O on the side CA: CO and AO together equal CA"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the triangle AOB, AO and BO together greater than AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the triangle BOC, BO and CO together greater than BC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
       ],
       "produces": "adding, twice AO, BO, CO together greater than AB, BC, CA together: AO, BO, CO together greater than half the perimeter"
     }
   ],
   "answer": [
-    "s3",
-    "s5"
+    "s5",
+    "s9"
   ]
 }

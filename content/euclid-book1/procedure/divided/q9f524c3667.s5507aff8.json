@@ -1,0 +1,64 @@
+{
+  "problem": "q9f524c3667",
+  "solution": "s5507aff8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "the difference of the squares on AB and AC equal to the difference of the squares on BE and EC",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "E falls within BC or on BC produced",
+      "decides": [
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "E within BC: BC equal to BE and EC together, and DE half the difference of BE and EC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the difference of the squares on BE and EC equal to the rectangle under their sum and difference, that is twice the rectangle BC, DE",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "E on BC produced: BC equal to the difference of BE and EC, and DE half their sum"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the difference of the squares on BE and EC equal to the rectangle under their sum and difference, that is twice the rectangle BC, DE",
+      "answers": "qe4cb865a7f"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

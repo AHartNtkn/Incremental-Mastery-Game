@@ -1,0 +1,43 @@
+{
+  "problem": "q2f9b20692b",
+  "solution": "sa59b8cdb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with base BC, D the middle point of AB, E of AC: BE joined bisects triangle ABC, so triangle EBC is half of ABC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD joined bisects triangle ABC, so triangle DBC is half of ABC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle DBC equal to triangle EBC, both on base BC on the same side of it"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DE parallel to BC",
+      "answers": "q4b2497d82f"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

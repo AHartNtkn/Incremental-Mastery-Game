@@ -1,0 +1,87 @@
+{
+  "problem": "q3095972ec7",
+  "solution": "s16e08cef",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced to D with BD equal to BC: AD is the line made of AB and BC, and CD is twice CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD is twice CB: the square on CD is four times the square on CB",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD divided at B into CB and BD, each equal to CB: the rectangle AC, CD is twice the rectangle AC, CB, so twice the rectangle AC, CD is four times the rectangle AC, CB",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "adding: the square on CD with twice the rectangle AC, CD equals four times the square on CB with four times the rectangle AC, CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB divided at C: the rectangle AB, BC equals the square on CB with the rectangle AC, CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "four times the rectangle AB, BC equals four times the square on CB with four times the rectangle AC, CB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the square on CD with twice the rectangle AC, CD equals four times the rectangle AB, BC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "adding the square on AC: the squares on AC and CD with twice the rectangle AC, CD equal four times the rectangle AB, BC with the square on AC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD divided at C: the square on AD equals the squares on AC and CD with twice the rectangle AC, CD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "four times the rectangle AB, BC with the square on AC equals the square on AD, the line made of AB and BC"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -8,14 +8,15 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "AD the perpendicular from A on BC with foot D, CF the perpendicular from C on AB with foot F, both through O; AD produced meeting the circle at G; CG joined"
+      "produces": "AD, BE, CF the perpendiculars from A, B, C on BC, CA, AB, with feet D, E, F, meeting in O; AD, BE, CF produced meeting the circle at G, H, K; CG joined"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "angle DOC = angle FOA, vertically opposite angles"
+      "produces": "angle DOC = angle FOA, vertically opposite angles",
+      "answers": "q6f8c3b3ad0"
     },
     {
       "id": "s3",
@@ -48,15 +49,110 @@
         "s1",
         "s5"
       ],
-      "produces": "triangles ODC and GDC: right angles at D, equal angles at C, DC common; so OD = DG: OG is bisected by BC"
+      "produces": "triangles ODC and GDC: right angles at D, equal angles at C, DC common; so OD = DG: OG is bisected by BC",
+      "answers": "qd2ddb239e0"
     },
     {
-      "id": "s7",
+      "id": "s7a",
       "works_on": [
-        "given:g2",
-        "s6"
+        "s1"
       ],
-      "produces": "OH and OK are bisected by CA and AB, by steps s1 to s6 at the perpendiculars from B and C"
+      "produces": "AH joined"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle EOA = angle DOB, vertically opposite angles",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7c",
+      "works_on": [
+        "s1",
+        "s7b"
+      ],
+      "produces": "angle OAE = angle DBO, triangles OEA and ODB having right angles at E and D and equal angles at O",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s7d",
+      "works_on": [
+        "s1",
+        "s7a"
+      ],
+      "produces": "angle DBO = angle EAH, that is angle CBH = angle CAH, angles in the same segment on CH",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7e",
+      "works_on": [
+        "s7c",
+        "s7d"
+      ],
+      "produces": "angle OAE = angle EAH"
+    },
+    {
+      "id": "s7f",
+      "works_on": [
+        "s1",
+        "s7a",
+        "s7e"
+      ],
+      "produces": "triangles OEA and HEA: right angles at E, equal angles at A, EA common; so OE = EH: OH is bisected by CA",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s7g",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BK joined"
+    },
+    {
+      "id": "s7h",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle FOB = angle EOC, vertically opposite angles",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7i",
+      "works_on": [
+        "s1",
+        "s7h"
+      ],
+      "produces": "angle OBF = angle ECO, triangles OFB and OEC having right angles at F and E and equal angles at O",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s7j",
+      "works_on": [
+        "s1",
+        "s7g"
+      ],
+      "produces": "angle ECO = angle FBK, that is angle ACK = angle ABK, angles in the same segment on AK",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7k",
+      "works_on": [
+        "s7i",
+        "s7j"
+      ],
+      "produces": "angle OBF = angle FBK"
+    },
+    {
+      "id": "s7l",
+      "works_on": [
+        "s1",
+        "s7g",
+        "s7k"
+      ],
+      "produces": "triangles OFB and KFB: right angles at F, equal angles at B, FB common; so OF = FK: OK is bisected by AB",
+      "answers": "qd2ddb239e0"
     },
     {
       "id": "s8",
@@ -70,7 +166,8 @@
       "works_on": [
         "s1"
       ],
-      "produces": "rectangle AD, DG = rectangle BD, DC, AG and BC being chords of the circle cutting at D"
+      "produces": "rectangle AD, DG = rectangle BD, DC, AG and BC being chords of the circle cutting at D",
+      "answers": "qf995e6b819"
     },
     {
       "id": "s10",
@@ -81,18 +178,58 @@
       "produces": "rectangle AD, DO = rectangle BD, DC"
     },
     {
-      "id": "s11",
+      "id": "s11a",
       "works_on": [
-        "given:g2",
-        "s10"
+        "s7f"
       ],
-      "produces": "the same at the perpendiculars from B and C, by steps s8 to s10"
+      "produces": "rectangle BE, EO = rectangle BE, EH"
+    },
+    {
+      "id": "s11b",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rectangle BE, EH = rectangle CE, EA, BH and CA being chords of the circle cutting at E",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s11c",
+      "works_on": [
+        "s11a",
+        "s11b"
+      ],
+      "produces": "rectangle BE, EO = rectangle CE, EA"
+    },
+    {
+      "id": "s11d",
+      "works_on": [
+        "s7l"
+      ],
+      "produces": "rectangle CF, FO = rectangle CF, FK"
+    },
+    {
+      "id": "s11e",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rectangle CF, FK = rectangle AF, FB, CK and AB being chords of the circle cutting at F",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s11f",
+      "works_on": [
+        "s11d",
+        "s11e"
+      ],
+      "produces": "rectangle CF, FO = rectangle AF, FB"
     }
   ],
   "answer": [
     "s6",
-    "s7",
+    "s7f",
+    "s7l",
     "s10",
-    "s11"
+    "s11c",
+    "s11f"
   ]
 }

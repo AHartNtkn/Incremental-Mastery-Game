@@ -28,20 +28,45 @@
       "produces": "the square on AD exceeds the square on BD by the given square"
     },
     {
-      "id": "s4",
+      "id": "s7",
       "works_on": [
         "given:g1",
         "given:g2",
         "s3"
       ],
-      "produces": "D the one point of AB, or of AB produced through B, the square on whose distance from A exceeds that on its distance from B by the given square: D a fixed point",
+      "produces": "whether the given square is less than the square on AB, or not",
+      "decides": [
+        "s4",
+        "s8"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3",
+        "s7"
+      ],
+      "produces": "where the given square is less than the square on AB: D the one point of AB the square on whose distance from A exceeds that on its distance from B by the given square, a fixed point",
       "answers": "q34d745ca8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3",
+        "s7"
+      ],
+      "produces": "where the given square is not less than the square on AB: D the one point of AB produced through B, or B itself, the square on whose distance from A exceeds that on its distance from B by the given square, a fixed point"
     },
     {
       "id": "s5",
       "works_on": [
         "s1",
-        "s4"
+        "s4",
+        "s8"
       ],
       "produces": "every point C of the locus lies on the straight line through the fixed point D at right angles to AB"
     },
@@ -50,9 +75,11 @@
       "works_on": [
         "given:g2",
         "s4",
+        "s8",
         "s5"
       ],
-      "produces": "conversely, for any point C of that perpendicular, the square on AC exceeds the square on BC by as much as the square on AD exceeds that on BD, i.e. by the given square: the locus is that perpendicular"
+      "produces": "conversely, for any point C of that perpendicular, CD being perpendicular to the base of the triangle ACB, the square on AC exceeds the square on BC by as much as the square on AD exceeds that on BD, that is by the given square: the locus is that perpendicular",
+      "answers": "qfa9cb41d57"
     }
   ],
   "answer": [

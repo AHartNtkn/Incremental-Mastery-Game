@@ -1,0 +1,69 @@
+{
+  "problem": "q069d8e6c0d",
+  "solution": "sd19bd353",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "XY meets the circle at R and S, R, S on the straight line XY"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diameter PQ cuts the chord RS at right angles at Y, so bisects it: YR equals YS",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "RS bisected at Y and produced to X: the square on XY equals the rectangle XR, XS together with the square on YR",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "the secants XRS, XAB from the point X without the circle: the rectangle XR, XS equals the rectangle XA, XB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "chords RS and PQ cutting at Y: the rectangle YR, YS equals the rectangle PY, YQ",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "YS equals YR, so the square on YR equals the rectangle PY, YQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "the square on XY equals the rectangle XA, XB together with the rectangle PY, YQ"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

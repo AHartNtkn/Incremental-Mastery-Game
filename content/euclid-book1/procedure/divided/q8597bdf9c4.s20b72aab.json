@@ -10,7 +10,9 @@
       "produces": "supposed: the circles ABC, BDC touch, internally or externally, at two points B and C; BC joined",
       "decides": [
         "s6",
-        "s7"
+        "s6b",
+        "s7",
+        "s7b"
       ]
     },
     {
@@ -43,25 +45,56 @@
         "s3",
         "s4"
       ],
-      "produces": "AD passes through the centres of both circles",
+      "produces": "AD, bisecting the chord BC of the circle ABC at right angles, passes through the centre of ABC",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AD, bisecting the chord BC of the circle BDC at right angles, passes through the centre of BDC",
       "answers": "qf424e73960"
     },
     {
       "id": "s6",
       "works_on": [
         "s1",
-        "s5"
+        "s5",
+        "s5b"
       ],
-      "produces": "when they touch internally: the line through the centres, AD, passes through the points of contact B and C",
+      "produces": "when they touch internally: the line through the centres, AD, passes through the point of contact B",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s1",
+        "s5",
+        "s5b"
+      ],
+      "produces": "when they touch internally: the line through the centres, AD, passes through the point of contact C",
       "answers": "qc9d877627a"
     },
     {
       "id": "s7",
       "works_on": [
         "s1",
-        "s5"
+        "s5",
+        "s5b"
       ],
-      "produces": "when they touch externally: the line through the centres, AD, passes through the points of contact B and C",
+      "produces": "when they touch externally: the line through the centres, AD, passes through the point of contact B",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s7b",
+      "works_on": [
+        "s1",
+        "s5",
+        "s5b"
+      ],
+      "produces": "when they touch externally: the line through the centres, AD, passes through the point of contact C",
       "answers": "qc1f944a1d8"
     },
     {
@@ -69,7 +102,9 @@
       "works_on": [
         "s3",
         "s6",
-        "s7"
+        "s6b",
+        "s7",
+        "s7b"
       ],
       "produces": "AD, at right angles to BC at its middle point E, cannot pass through B or C, which is impossible: the circles touch at one point only"
     }

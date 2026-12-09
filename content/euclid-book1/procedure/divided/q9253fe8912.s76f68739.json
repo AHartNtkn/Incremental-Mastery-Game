@@ -1,0 +1,90 @@
+{
+  "problem": "q9253fe8912",
+  "solution": "s76f68739",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "each angle of the equilateral triangle XYZ is a third of two right angles",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ, PR, QR the tangents at X, Y, Z (X in PQ, Y in PR, Z in QR); angle PXY equal to angle XZY and angle PYX equal to angle XZY, the angles in the alternate segments",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles PXY and PYX each a third of two right angles, so angle XPY, the rest of two right angles in triangle PXY, is a third of two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "likewise angle Q and angle R each a third of two right angles; angles QXZ, QZX, RYZ, RZY each a third of two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle PQR equiangular, hence equilateral",
+      "answers": "q8e47e97ff7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles PXY and XZY: angles PXY, PYX equal to angles XZY, ZYX, and XY equal to YZ; so PX equal to XZ and PY equal to XY",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s6",
+        "s3",
+        "s1"
+      ],
+      "produces": "PX, PY equal to ZX, XY and the angles XPY, ZXY between them equal (each a third of two right angles); so triangle PXY equal in area to triangle XYZ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "likewise triangles QXZ and RYZ each equal to triangle XYZ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6b",
+        "s7"
+      ],
+      "produces": "triangle PQR, made up of triangles PXY, QXZ, RYZ and XYZ, is four times triangle XYZ"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8"
+  ]
+}

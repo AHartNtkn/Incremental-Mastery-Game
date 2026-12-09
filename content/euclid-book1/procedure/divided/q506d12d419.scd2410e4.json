@@ -1,0 +1,50 @@
+{
+  "problem": "q506d12d419",
+  "solution": "scd2410e4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "diagonal AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE drawn through B parallel to AC, meeting DC produced at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE joined: triangle AED, the required triangle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AEC, ABC on the same base AC between the same parallels AC, BE are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle ACD added to each: triangle AED equals the quadrilateral ABCD"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

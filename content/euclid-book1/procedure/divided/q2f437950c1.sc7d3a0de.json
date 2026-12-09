@@ -3,9 +3,25 @@
   "solution": "sc7d3a0de",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:g1"
+      ],
+      "produces": "whether the circles touch internally or externally",
+      "decides": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "s0"
       ],
       "produces": "when the circles touch internally: O, O' their centres, A the point of contact; OO' produced passes through A, O' between O and A",
       "answers": "qc9d877627a"
@@ -28,7 +44,8 @@
     {
       "id": "s4",
       "works_on": [
-        "given:g1"
+        "given:g1",
+        "s0"
       ],
       "produces": "when the circles touch externally: OO' passes through A: OO' equal to OA and AO' together",
       "answers": "qc1f944a1d8"

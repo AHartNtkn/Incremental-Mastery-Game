@@ -1,0 +1,74 @@
+{
+  "problem": "q65da70e994",
+  "solution": "s07d5d906",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle inscribed in ABC, touching a, b, c at P, Q, R",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle escribed to BC, touching BC at X and AC, AB produced at Y, Z",
+      "answers": "q83cb3c194c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "tangents from one point equal: AY equal to AZ, BX equal to BZ, CX equal to CY",
+      "answers": "q4f4214b299"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "tangents from one point equal: AQ equal to AR, BP equal to BR, CP equal to CQ",
+      "answers": "q4f4214b299"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AY and AZ together equal AC, CY, AB, BZ together, that is AC, CX, AB, BX, that is a, b, c together: AY equal to AZ equal to s, the half perimeter"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "BZ equal to AZ less AB, that is s less c, equal to BX; CY equal to AY less AC, that is s less b, equal to CX"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AR, BR, CQ and AQ, BP, CP make up the perimeter in equal pairs: AR, BP, CP together equal s; BP and CP together are a, so AR equal to AQ equal to s less a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "likewise BP equal to BR equal to s less b, and CP equal to CQ equal to s less c, equal to BX"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+  ]
+}

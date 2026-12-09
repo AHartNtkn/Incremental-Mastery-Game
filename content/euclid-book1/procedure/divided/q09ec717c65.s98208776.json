@@ -8,7 +8,17 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "at X, a common point of the circles XYP and XYZ: XQ the tangent to circle XYP and XQ' the tangent to circle XYZ"
+      "produces": "at X, a common point of the circles XYP and XYZ: XQ the tangent to circle XYP",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s1b",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "at X: XQ' the tangent to circle XYZ",
+      "answers": "q36dd9e88a9"
     },
     {
       "id": "s2",
@@ -21,7 +31,7 @@
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s1b"
       ],
       "produces": "angle Q'XZ equals angle XYZ, the angle in the alternate segment of circle XYZ on the chord XZ",
       "answers": "q60f58d30f9"
@@ -37,6 +47,8 @@
     {
       "id": "s5",
       "works_on": [
+        "s1",
+        "s1b",
         "s4"
       ],
       "produces": "adding angle ZXP to each: the angle Q'XQ between the tangents at X equals angle ZXP with angles XYP and XYZ, that is angle ZXP with angle ZYP"
@@ -47,7 +59,17 @@
         "given:g1",
         "given:g2"
       ],
-      "produces": "at Z, a common point of the circles XZP and YZP: ZS the tangent to circle XZP and ZS' the tangent to circle YZP"
+      "produces": "at Z, a common point of the circles XZP and YZP: ZS the tangent to circle XZP",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "at Z: ZS' the tangent to circle YZP",
+      "answers": "q36dd9e88a9"
     },
     {
       "id": "s7",
@@ -60,7 +82,7 @@
     {
       "id": "s8",
       "works_on": [
-        "s6"
+        "s6b"
       ],
       "produces": "the angle between ZS' and the chord ZY equals angle ZPY, the angle in the alternate segment of circle YZP",
       "answers": "q60f58d30f9"
@@ -68,6 +90,8 @@
     {
       "id": "s9",
       "works_on": [
+        "s6",
+        "s6b",
         "s7",
         "s8"
       ],

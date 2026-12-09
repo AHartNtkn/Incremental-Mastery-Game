@@ -1,0 +1,89 @@
+{
+  "problem": "q3a5aec4841",
+  "solution": "s99a62b46",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O and S the centres, X the point of contact: OS joined passes through X",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "XY and XP the chords, angle YXP a right angle, YP joined: in triangle XYP angles XYP and XPY together equal one right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angles OXY, YXP, PXS at X on the straight line OS together equal two right angles; angle YXP being right, angles OXY and PXS together equal one right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OY joined, OX equal to OY: angle OXY equal to angle OYX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "SP joined, SX equal to SP: angle SXP equal to angle SPX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angles OYP and SPY, that is angles OYX, XYP, XPY, XPS, together equal two right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "YP falling on OY and SP making the interior angles on the same side equal to two right angles: OY parallel to SP",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g1"
+      ],
+      "produces": "OY equal to SP, radii of equal circles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s1"
+      ],
+      "produces": "OY and SP equal and parallel, joined towards the same parts by YP and OS: YP equal and parallel to OS",
+      "answers": "q8bb397a0df"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "qace4916d48",
+  "solution": "se1f81f4f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC right-angled at C with angle ABC twice angle BAC: BC produced to D with CD equal to BC; AD joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle ACD a right angle, angle ACB being right",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangles ACB and ACD, AC common, CB equal to CD, angle ACB equal to angle ACD: angle BAC equal to angle DAC and angle ABC equal to angle ADC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle BAD, twice angle BAC, equal to angle ABC and to angle ADC: triangle ABD has its three angles equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "BD, DA, AB equal",
+      "answers": "q8e47e97ff7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "AB equal to BD, which is twice BC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

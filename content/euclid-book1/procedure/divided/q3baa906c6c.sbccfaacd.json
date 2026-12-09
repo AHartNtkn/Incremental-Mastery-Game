@@ -16,21 +16,23 @@
       "works_on": [
         "s1"
       ],
-      "produces": "A, E, G, P lie on one circle (angles PEA and PGA right, on PA)"
+      "produces": "a circle about A, E, G, P: in the quadrilateral EAGP the opposite angles PEA and PGA are right, together two right angles",
+      "answers": "q11bbb6d263"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "D, F, H, P lie on one circle (angles PFD and PHD right, on PD)"
+      "produces": "a circle about D, F, H, P: in the quadrilateral FDHP the opposite angles PFD and PHD are right, together two right angles",
+      "answers": "q11bbb6d263"
     },
     {
       "id": "s4",
       "works_on": [
         "s2"
       ],
-      "produces": "angle PEG = angle PAG = angle PAC, in one segment",
+      "produces": "angle PEG = angle PAG = angle PAC, in one segment of the circle AEGP",
       "answers": "q111a76fea5"
     },
     {
@@ -38,7 +40,7 @@
       "works_on": [
         "s3"
       ],
-      "produces": "angle PHF = angle PDF, in one segment",
+      "produces": "angle PHF = angle PDF, in one segment of the circle DFHP",
       "answers": "q111a76fea5"
     },
     {
@@ -70,10 +72,17 @@
     {
       "id": "s9",
       "works_on": [
-        "s2",
+        "s2"
+      ],
+      "produces": "angle EGP = angle EAP, in one segment of the circle AEGP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s25",
+      "works_on": [
         "s3"
       ],
-      "produces": "angle EGP = angle EAP and angle PFH = angle PDH = angle PDB, in one segment",
+      "produces": "angle PFH = angle PDH = angle PDB, in one segment of the circle DFHP",
       "answers": "q111a76fea5"
     },
     {
@@ -83,38 +92,151 @@
         "given:g2",
         "s1"
       ],
-      "produces": "angle EAP = angle PDB, the exterior angle at A of the inscribed quadrilateral with corners P, A, B, D equal to the interior angle at D opposite it",
+      "produces": "angle EAP = angle PDB, the exterior angle at A of the inscribed quadrilateral PABD equal to the interior angle at D opposite it",
       "answers": "q7e717caa6a"
     },
     {
       "id": "s11",
       "works_on": [
         "s9",
+        "s25",
         "s10"
       ],
       "produces": "angle EGP = angle PFH"
     },
     {
-      "id": "s12",
+      "id": "s26",
       "works_on": [
         "s8",
         "s11"
       ],
-      "produces": "triangles PEG and PHF are equiangular, so rectangle PE, PF = rectangle PG, PH",
+      "produces": "triangles PEG and PHF equiangular, the angles at E, G equal to those at H, F",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s26"
+      ],
+      "produces": "rectangle PE, PF = rectangle PG, PH, the non-corresponding sides about the equal angles at E and H, at G and F",
       "answers": "q0945afda66"
     },
     {
       "id": "s13",
       "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "PK, PL the perpendiculars on the other pair of opposite sides AD, BC; the joins KG, LH, PB"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s13"
+      ],
+      "produces": "a circle about A, K, G, P: in the quadrilateral KAGP the opposite angles PKA and PGA are right, together two right angles",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s13"
+      ],
+      "produces": "a circle about B, L, H, P: in the quadrilateral LBHP the opposite angles PLB and PHB are right, together two right angles",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "angle PKG = angle PAG = angle PAC, in one segment of the circle AKGP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "angle PHL = angle PBL = angle PBC, in one segment of the circle BLHP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s18",
+      "works_on": [
         "given:g1",
         "given:g2",
-        "given:g3"
+        "s13"
       ],
-      "produces": "the same steps with B and D exchanged (the other pair of opposite sides AD, BC, the diagonals unchanged): rectangle of the perpendiculars on AD and BC = rectangle PG, PH"
+      "produces": "angle PAC = angle PBC, in one segment of the given circle on PC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle PKG = angle PHL"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "angle PGK = angle PAK = angle PAD, in one segment of the circle AKGP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "angle PLH = angle PBH = angle PBD, in one segment of the circle BLHP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s13"
+      ],
+      "produces": "angle PAD = angle PBD, in one segment of the given circle on PD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "produces": "angle PGK = angle PLH"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s19",
+        "s23"
+      ],
+      "produces": "triangles PKG and PHL equiangular, the angles at K, G equal to those at H, L",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s27"
+      ],
+      "produces": "rectangle PK, PL = rectangle PG, PH, the non-corresponding sides about the equal angles at K and H, at G and L",
+      "answers": "q0945afda66"
     }
   ],
   "answer": [
     "s12",
-    "s13"
+    "s24"
   ]
 }

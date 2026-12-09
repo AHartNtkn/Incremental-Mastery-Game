@@ -1,0 +1,86 @@
+{
+  "problem": "q5b4cd2b389",
+  "solution": "sf3199789",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X and Y the centres, O and M the points of section, O the given one: XY bisected at D",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "DO joined; ZOA drawn through O at right angles to DO, ending at Z on the circle with centre X and at A on the circle with centre Y",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "XB perpendicular to ZA from X, B on ZA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "YC perpendicular to ZA from Y, C on ZA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "XB, DO, YC all perpendicular to ZA: they are parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "the parallels XB, DO, YC cut off equal parts XD, DY from XY: they cut off equal parts BO, OC from ZA",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "XB from the centre is perpendicular to the chord ZO: it bisects it, ZO is twice BO",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "YC from the centre is perpendicular to the chord OA: it bisects it, OA is twice OC",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "ZO equals OA: ZA is bisected at O"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

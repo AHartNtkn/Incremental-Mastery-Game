@@ -20,44 +20,92 @@
       "answers": "q3bb437485e"
     },
     {
+      "id": "s3j",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AD and DB joined"
+    },
+    {
       "id": "s3",
       "works_on": [
         "s1",
-        "s2"
+        "s2",
+        "s3j"
       ],
-      "produces": "AD, DB joined: the square on AD equals the squares on AC, CD, that is twice the square on AC; likewise the square on DB is twice the square on CB",
+      "produces": "the square on AD equals the squares on AC, CD, that is twice the square on AC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3b",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3j"
+      ],
+      "produces": "the square on DB equals the squares on CB, CD, that is twice the square on CB",
       "answers": "q15a305bc26"
     },
     {
       "id": "s4",
       "works_on": [
         "given:g1",
-        "s3"
+        "s3",
+        "s3b"
       ],
       "produces": "the squares on AD, DB together equal twice the square on AC with twice the square on CB, that is four times the square on AC"
+    },
+    {
+      "id": "s5a",
+      "works_on": [
+        "s2",
+        "s3j"
+      ],
+      "produces": "CA equals CD, so the angle CAD equals the angle CDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5b",
+      "works_on": [
+        "s2",
+        "s3j"
+      ],
+      "produces": "CB equals CD, so the angle CBD equals the angle CDB",
+      "answers": "qe1d9187530"
     },
     {
       "id": "s5",
       "works_on": [
         "s1",
-        "s2"
+        "s3j"
       ],
-      "produces": "the angles of each of the triangles ACD, BCD together equal two right angles",
+      "produces": "the angles of the triangle ACD together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5c",
+      "works_on": [
+        "s1",
+        "s3j"
+      ],
+      "produces": "the angles of the triangle BCD together equal two right angles",
       "answers": "qd9571792ea"
     },
     {
       "id": "s6",
       "works_on": [
         "s1",
-        "s2",
-        "s5"
+        "s5a",
+        "s5b",
+        "s5",
+        "s5c"
       ],
-      "produces": "CA equals CD and CB equals CD, so the angles CDA and CDB are each half a right angle: the angle ADB is a right angle"
+      "produces": "the angle at C in each being right, the angles CDA and CDB are each half a right angle: the angle ADB is a right angle"
     },
     {
       "id": "s7",
       "works_on": [
-        "s3",
+        "s3j",
         "s6"
       ],
       "produces": "the square on AB equals the squares on AD, DB",

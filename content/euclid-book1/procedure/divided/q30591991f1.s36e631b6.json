@@ -1,0 +1,49 @@
+{
+  "problem": "q30591991f1",
+  "solution": "s36e631b6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the parallelogram, AC the diagonal: opposite angles BAD and BCD equal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC bisects the equal angles BAD and BCD, so angle BAC equal to angle BCA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle ABC: angle BAC equal to angle BCA, so AB equal to BC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "opposite sides equal: AB equal to CD, BC equal to AD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AB, BC, CD, DA all equal: the parallelogram is equilateral"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

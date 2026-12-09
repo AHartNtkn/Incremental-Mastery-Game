@@ -1,0 +1,131 @@
+{
+  "problem": "q7ca3f27520",
+  "solution": "s987a8ea0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ABCD touching the circle at F on AB, G on BC, H on CD, E on DA; OA, OB, OC, OD, OE, OF, OG, OH joined; angles AFO and AEO right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on AO equal to the squares on AF, FO and to the squares on AE, EO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "FO equal to EO (radii), so the squares on AF and AE equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AF equal to AE",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the same way BF equal to BG, CG equal to CH, DH equal to DE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "AB equal to AE and BG together; CD equal to CG and DE together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "AB and CD together equal to AD and BC together"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles AFO, AEO have their three sides equal: angle FAO equal to angle EAO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s5",
+        "s9"
+      ],
+      "produces": "triangles AFO and AEO equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in the same way triangles BFO and BGO equal, CGO and CHO equal, DHO and DEO equal"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "triangle AOB equal to AEO and BGO together; triangle DOC equal to DEO and CGO together; so AOB and DOC together equal to AOD and BOC together, half the quadrilateral"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two triangles on AB and CD with the middle point of either diagonal as common vertex are together half the quadrilateral"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "the points P with ABP and CDP together equal to half the quadrilateral lie on one straight line",
+      "answers": "q1596239d2e"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "O and the middle points of both diagonals lie on that line: the join of the middle points of the diagonals passes through O"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s15"
+  ]
+}

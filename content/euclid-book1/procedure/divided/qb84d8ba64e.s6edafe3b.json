@@ -1,0 +1,66 @@
+{
+  "problem": "qb84d8ba64e",
+  "solution": "s6edafe3b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, F, G, H the points where the circle touches AB, BC, CD, DA"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE, AH the tangents from A: AE equals AH",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE, BF the tangents from B: BE equals BF",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF, CG the tangents from C: CF equals CG",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DG, DH the tangents from D: DG equals DH",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "AE, BE, CG, DG together equal AH, BF, CF, DH together: AB and CD together equal AD and BC together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the two equal sums make up the perimeter AB, BC, CD, DA: each equals half the perimeter"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "problem": "q09b9514d09",
+  "solution": "s0cb11f07",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "B the point, ED the line, BA the perpendicular, BC the oblique: suppose A falls on the side of the obtuse angle BCE (C, A, E in this order)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAE, a right angle, is less than the obtuse angle BCE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "in triangle BCA with CA produced to E: the exterior angle BAE > angle BCA, that is angle BCE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the two cannot both hold: A falls on the side of the acute angle, so the oblique makes an acute angle with the line on the side of the perpendicular"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

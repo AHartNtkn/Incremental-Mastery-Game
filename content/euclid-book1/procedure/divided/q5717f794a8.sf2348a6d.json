@@ -1,0 +1,102 @@
+{
+  "problem": "q5717f794a8",
+  "solution": "sf2348a6d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C the centre of the given circle; the straight line through C perpendicular to the given line, meeting the circle at D, the end more remote from the line",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "A the given point; AD joined, meeting the circle again at E; CE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "the straight line from A at right angles to the given line, meeting CE produced at F",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AF parallel to CD, both perpendicular to the given line",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "angle EAF equal to the alternate angle CDE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AEF equal to the vertically opposite angle CED",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CE equal to CD, radii, so angle CED equal to angle CDE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle AEF equal to angle EAF, so FA equal to FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "the circle with centre F and radius FA passes through E and touches the given line at A, FA being at right angles to it",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s2",
+        "s3"
+      ],
+      "produces": "E is common to the two circles and lies on CF, the line of their centres, so the circle with centre F touches the given circle at E",
+      "answers": "q731ac8770c"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10"
+  ]
+}

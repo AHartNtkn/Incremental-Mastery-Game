@@ -1,0 +1,57 @@
+{
+  "problem": "qd4a57e175e",
+  "solution": "s29561945",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "AB produced to E with AE = AC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "CE joined: in isosceles triangle ACE, angle ACE = angle AEC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "in triangle BCE with EB produced to A: the exterior angle ABC > angle BEC (= angle AEC)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ABC > angle ACE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "B lies between A and E, so CB lies within angle ACE: angle ACE > angle ACB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ABC > angle ACB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "problem": "q5223db9b0d",
+  "solution": "scd6e417d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OX, OY the tangents from O, Z the centre, ZO joined: OX equal to OY and ZO bisects angle XOY",
+      "answers": "q106e38488a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XY joined, cut by ZO at R: in the isosceles triangle OXY, OR bisecting the vertical angle bisects XY at right angles",
+      "answers": "q8073b8dd96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XZS the diameter through X: ZX perpendicular to XO",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle XOZ, right-angled at X: angles XOZ and XZO together equal one right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle RXZ, right-angled at R: angles RXZ and XZR together equal one right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle XOZ equal to angle RXZ, which is angle YXS, each being the complement of angle XZO"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle XOY, twice angle XOZ, equal to twice angle YXS"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "problem": "q6fc9b2c678",
+  "solution": "s01d23d3d",
+  "steps": [
+    {
+      "id": "c0",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "whether the sum or the difference of the sides is given, which picks the construction from s1 or from s10",
+      "decides": [
+        "s1",
+        "s10"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "sum given: a straight line EB equal to the given sum"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the given vertical angle bisected: half the vertical angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "at E, with EB, an angle BEG equal to half the vertical angle; EG drawn indefinitely",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "from B to EG a straight line BC equal to the given base",
+      "answers": "q438a39e33b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at C, with CE, an angle ECA equal to angle CEA; CA meeting EB at A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle AEC: angle AEC equal to angle ACE, so AE equal to AC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "BA and AC together equal BA and AE together, that is EB, the given sum"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "EA produced to B: the exterior angle BAC of triangle AEC equals angles AEC and ACE together, each half the vertical angle, so angle BAC equals the given vertical angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangle BAC has base BC equal to the given base, vertical angle BAC equal to the given angle, and BA and AC together equal to the given sum: the triangle required"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "difference given: a straight line DB equal to the given difference, BD produced beyond D towards A"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "one arm of the vertical angle produced: the adjacent angle, which with the vertical angle makes two right angles, its supplement",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the supplement bisected: half the supplement of the vertical angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12"
+      ],
+      "produces": "at D, with DA (BD produced), an angle ADF equal to half the supplement; DF drawn indefinitely",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s10",
+        "s13"
+      ],
+      "produces": "from B to DF a straight line BC equal to the given base",
+      "answers": "q438a39e33b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "at C, with CD, an angle ACD equal to angle ADC; CA meeting BD produced at A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "triangle ADC: angle ADC equal to angle ACD, so AD equal to AC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s10",
+        "s16"
+      ],
+      "produces": "BA less AC equals BA less AD, that is DB, the given difference"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s11",
+        "s13",
+        "s15"
+      ],
+      "produces": "triangle ADC: angles ADC and ACD together equal the supplement of the vertical angle, and the three angles equal two right angles, so angle DAC, which is angle BAC, equals the given vertical angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s14",
+        "s17",
+        "s18"
+      ],
+      "produces": "triangle BAC has base BC equal to the given base, vertical angle BAC equal to the given angle, and BA less AC equal to the given difference: the triangle required"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s19"
+  ]
+}

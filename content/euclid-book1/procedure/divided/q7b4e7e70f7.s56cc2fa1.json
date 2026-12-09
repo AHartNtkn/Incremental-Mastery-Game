@@ -1,0 +1,59 @@
+{
+  "problem": "q7b4e7e70f7",
+  "solution": "s56cc2fa1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "AB the base, O its middle point and the centre of the circle, C the vertex on the circumference: CA, CB, CO joined and CM drawn perpendicular to AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qcf1d5041d9",
+      "produces": "in triangle AOC, obtuse at O: the square on AC = the squares on OA, OC + twice the rectangle OA, OM"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q4081989261",
+      "produces": "in triangle BOC, acute at O: the square on BC + twice the rectangle OB, OM = the squares on OB, OC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "OB = OA: the square on BC + twice the rectangle OA, OM = the squares on OA, OC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the squares on AC, BC together = twice the square on OA + twice the square on OC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OA, half the given base, and OC, a radius of the given circle, are the same for every vertex: the sum of the squares on the sides is invariable"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

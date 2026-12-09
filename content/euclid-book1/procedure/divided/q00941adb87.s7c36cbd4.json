@@ -48,19 +48,37 @@
       "answers": "qa354be00f5"
     },
     {
-      "id": "s6",
+      "id": "s6a",
       "works_on": [
         "s1",
         "s2",
         "s4"
       ],
-      "produces": "triangles CHO and CNP are equiangular (right angles at H and N, angle at C common), so rectangle CH, CP = rectangle CO, CN"
+      "produces": "triangle COP, angle OCP acute (angle NCP of the triangle CNP, right-angled at N), PN the perpendicular from P on CO produced: square on OP less than the squares on CO, CP by twice rectangle CO, CN",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s6b",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle COP, angle OCP acute, OH the perpendicular from O on CP: square on OP less than the squares on CP, CO by twice rectangle CP, CH",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s6c",
+      "works_on": [
+        "s6a",
+        "s6b"
+      ],
+      "produces": "rectangle CH, CP = rectangle CO, CN"
     },
     {
       "id": "s7",
       "works_on": [
         "s5",
-        "s6"
+        "s6c"
       ],
       "produces": "rectangle CN, CO = square on CQ"
     },

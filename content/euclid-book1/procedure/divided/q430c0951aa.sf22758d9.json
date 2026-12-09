@@ -15,7 +15,7 @@
       "works_on": [
         "s1"
       ],
-      "produces": "each of the other two angles less than a right angle: the right angle the greatest angle"
+      "produces": "each of the other two angles less than a right angle"
     },
     {
       "id": "s3",
@@ -23,11 +23,28 @@
         "given:g1",
         "s2"
       ],
-      "produces": "the hypotenuse, opposite the greatest angle, greater than each other side",
+      "produces": "the hypotenuse greater than one of the other sides, the right angle opposite it being greater than the angle opposite that side",
       "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the hypotenuse greater than the remaining side, the right angle opposite it being greater than the angle opposite that side",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the hypotenuse the greatest side"
     }
   ],
   "answer": [
-    "s3"
+    "s5"
   ]
 }
