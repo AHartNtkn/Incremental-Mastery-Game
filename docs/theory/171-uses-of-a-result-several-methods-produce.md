@@ -19,6 +19,11 @@ A learner can do a step that uses Q with any one method of Q, since every method
 
 The per-problem rule keeps its meaning at the level of questions. A problem needs Q when every one of its solutions uses some method of Q, whichever one. B needs Q when any of its problems needs Q.
 
-**Computing it.** First, map every use to its question. Second, take the intersection over each problem's solutions and the union over B's problems, as now. Third, resolve each question to its method in topological order of the graph in which B comes after every method of every question it uses. Each method's ancestor count is then known before B is reached. If that graph has a cycle, the build is refused as now.
+**Computing it.** Map every use to its question, then take the intersection over each problem's solutions and the union over B's problems, as before. Then settle the skills in order of how many skills come before them:
+- A skill is ready once every question it uses has a settled method.
+- Of the ready skills, the one with the fewest skills before it (using the fewest-before settled method of each question) is settled next.
+- Every skill settled later has at least as many before it, since each skill has more than any of its prerequisites. So each pick is the method with the fewest before it.
+- A method that could only come after B, through B itself, is never settled before B and never picked for it.
+The build is refused only where some question's every method waits on the skill using it.
 
 **What labels must record.** `labels.json` gets `method_of: {skill: question}` for every skill that is one of several methods of a question. A skill with no entry is the only method of its question.

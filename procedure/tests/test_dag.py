@@ -234,6 +234,20 @@ class SeveralMethods(unittest.TestCase):
         s.problem("t2", "twice", [("times", ["given:x"]), ("twice", ["s0"])])
         self.assertEqual(s.nodes()["twice"]["prereqs"], ["mul"])
 
+    def test_a_method_that_could_only_come_after_the_skill_using_it_is_never_picked(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):  # mul plainly
+            s.problem(p, "mul", [("mul", ["given:x", "given:y"])])
+        for p in ("h1", "h2"):  # mul through twice, which itself uses times
+            s.problem(p, "sum3", [("twice", ["given:x"]), ("sum3", ["s0"])])
+        s.labels["method_of"] = {"mul": "times", "sum3": "times"}
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("times", ["given:x"]), ("twice", ["s0"])])
+        n = s.nodes()
+        self.assertEqual(n["twice"]["prereqs"], ["mul"])
+        self.assertEqual(n["sum3"]["prereqs"], ["twice"])
+
     def test_a_step_naming_one_of_several_methods_is_refused(self):
         s = Subject()
         add_problem(s, "p1")

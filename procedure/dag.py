@@ -205,29 +205,34 @@ def build(collected, divided, labels, answers, base):
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
 
     # where several methods produce a result a skill uses, only the one with the fewest skills before it comes
-    # before the skill (P step 4). Methods are resolved before what uses them, so their counts are known.
+    # before the skill (P step 4). Skills are settled in order of how many skills come before them: a skill is
+    # ready once each question it uses has a settled method, and the ready skill with the fewest before it is
+    # settled next. Every skill settled later has at least as many before it, so each pick is the fewest, and a
+    # method that could only come after the skill using it is never picked.
     def methods(q):
         return [m for m in multi[q] if m in nodes] if q in multi else [q]
-    every = {g: set().union(*[methods(q) for q in prereqs[g]]) if prereqs[g] else set() for g in prereqs}
-    try:
-        resolve_order = list(graphlib.TopologicalSorter(every).static_order())
-    except graphlib.CycleError:
-        raise DagError("\n".join("skills whose uses, by any of their methods, come before each other: "
-                                  + ", ".join(sorted(c)) for c in cycles(every)))
-    before = {}  # skill -> the skills before it, itself included
-    for g in resolve_order:
-        if g not in prereqs:
-            continue
-
-        def pick(q):
-            ms = methods(q)
-            if not ms:
+    for g in prereqs:
+        for q in prereqs[g]:
+            if not methods(q):
                 refusals.append(f"{g}: uses {q}, which no skill of the graph does")
-                return q
-            return min(ms, key=lambda m: (len(before.get(m, {m})), m))
-        prereqs[g] = {pick(q) for q in prereqs[g]}
-        case_uses[g] = sorted(pick(q) for q in case_uses[g])
-        before[g] = {g}.union(*[before.get(a, {a}) for a in prereqs[g]])
+    needs = {g: {q for q in prereqs[g] if methods(q)} for g in prereqs}
+    before = {}  # skill -> the skills before it, itself included
+
+    def pick(q):
+        return min((m for m in methods(q) if m in before), key=lambda m: (len(before[m]), m))
+    waiting = set(prereqs)
+    while waiting:
+        ready = [g for g in waiting if all(any(m in before for m in methods(q)) for q in needs[g])]
+        if not ready:
+            stuck = {g: {m for q in needs[g] for m in methods(q) if m in waiting} for g in waiting}
+            raise DagError("\n".join("skills that come before each other by every method: " + ", ".join(sorted(c))
+                                      for c in cycles(stuck)) or "skills wait on each other")
+        sized = {g: {g}.union(*[before[pick(q)] for q in needs[g]]) for g in ready}
+        g = min(ready, key=lambda r: (len(sized[r]), r))
+        before[g] = sized[g]
+        prereqs[g] = {pick(q) for q in needs[g]}
+        case_uses[g] = sorted(pick(q) for q in case_uses[g] if q in needs[g])
+        waiting.discard(g)
 
     # choosing between methods
     forms = labels.get("forms") or {}
