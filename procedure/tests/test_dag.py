@@ -107,6 +107,22 @@ class Uses(unittest.TestCase):
         # an edge only where doing the skill always involves the other: every case adds, only some double
         self.assertEqual(n["total(a, b, c)"]["prereqs"], ["sum(a, b)"])
 
+    def test_one_question_with_givens_written_differently_is_one_skill(self):
+        # total and total_written ask the same question with a given written differently; the second's problems
+        # also double: a case of the one skill, and its double awaits the material's verdict
+        written = dict(fam("total_written", "total", ["a", "b", "c"]), notation={"a": "words"})
+        n = nodes([SUM, TWICE, TOTAL, written],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
+                  item("q", "total", trace(("add", []), ("z", []))), item("q2", "total", trace(("add", []), ("z", []))),
+                  item("r", "total_written", trace(("add", []), ("dbl", []), ("z", []))),
+                  item("r2", "total_written", trace(("add", []), ("dbl", []), ("z", []))))
+        totals = [k for k in n if k.startswith("total(")]
+        self.assertEqual(len(totals), 1)
+        self.assertEqual(n[totals[0]]["problems"], 4)
+        self.assertEqual(n[totals[0]]["prereqs"], ["sum(a, b)"])
+        self.assertEqual([c["case"] for c in dag.build.candidates], ["total_written | twice"])
+
     def test_two_methods_of_one_problem_are_two_skills(self):
         n = nodes([SUM, TWICE, TOTAL],
                   item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),

@@ -31,8 +31,10 @@ What P says, and how this file applies it:
   on each case is declared in productions.py (CASES) by a reader of the sources, and the cases still awaiting
   one are written to procedure/cases.json.
 - One method, whatever the question (P "Find skills by solving problems"). Problems that ask different
-  questions or write their givens differently are one skill when the same method answers them: skills of
-  different forms whose solutions have the same own steps and use the same skills are joined. Ordering several
+  questions or write their givens differently are one skill when the same method answers them. Forms of one
+  question (one checker) solved by the same method, where one's solutions do all another's do and more, are
+  cases of one skill: the more awaits the material's verdict like any case. Skills of different questions whose
+  solutions have the same own steps and use the same skills are joined. Ordering several
   answers or picking one out is a skill of its own only when it has a step of its own beyond the skills it uses.
 - Choosing between methods (P "The graph"). Where one problem is solved by more than one method, choosing
   between them is a skill of its own only where another problem of the same form is solved with just one.
@@ -398,30 +400,104 @@ def build(fams, items, P, subject="?"):
         p.discard(k)
         pred[ids[k]] = {ids[u] for u in p}
 
-    # one method, whatever the question (P "Find skills by solving problems"): skills of different forms whose
-    # solutions have the same own steps and use the same skills are one skill. Worked out as the coarsest grouping
-    # where members agree on their own rules and on the groups of the skills they use.
+    # one method, whatever the question (P "Find skills by solving problems"). Skills are joined in two passes.
     sid = {ids[k]: k for k in skills}
-    cls = {v: (frozenset(reg[k]["rules"]),) for v, k in sid.items()}
-    cls.update({cid: ("choose", cid) for cid in choices})
+    inv = {v: k for k, v in ids.items()}
+
+    def fname_id(v):
+        k = inv[v]
+        return fname(k[1] if k[0] == "choose" else k[0])
+    rules = {v: set(reg[k]["rules"]) for v, k in sid.items()}
+    # 1. The same question asked with its givens written differently (one checker, forms that differ in notation,
+    # relations or goal), solved by the same method: where one skill's solutions do all another's do (its own
+    # rules and the skills it uses) and more, the more is what its givens call for, so the two are cases of one
+    # skill. What every member uses is the joined skill's; the rest are its cases, each awaiting the material's
+    # verdict (CASES) like a case inside one form, and a member whose extra is taught separately stays apart.
+    def sig(v):
+        return {("r", x) for x in rules[v]} | {("s", u) for u in pred[v]}
+
+    def joined(vs):
+        up = {v: v for v in vs}
+
+        def find(v):
+            while up[v] != v:
+                v = up[v]
+            return v
+        vs = sorted(vs)
+        for i, v in enumerate(vs):
+            for w in vs[i + 1:]:
+                kv, kw = sid[v], sid[w]
+                if kv[0] != kw[0] and kv[0][0] == kw[0][0] and kv[1] == kw[1] and (sig(v) <= sig(w) or sig(w) <= sig(v)):
+                    up[find(w)] = find(v)
+        out = collections.defaultdict(set)
+        for v in vs:
+            out[find(v)].add(v)
+        return list(out.values())
+    pending = {}
+    final, todo = [], joined(set(sid))
+    while todo:
+        g = todo.pop()
+        if len(g) == 1:
+            final.append(g)
+            continue
+        core = set.intersection(*[pred[v] for v in g])
+        apart = set()
+        for v in sorted(g):
+            for X in sorted(pred[v] - core):
+                key = f"{fname_id(v)} | {fname_id(X)}"
+                if cases_decl.get(key) == "separate":
+                    apart.add(v)
+                elif key not in cases_decl:
+                    c = pending.setdefault(key, {"case": key, "skill_families": sorted({f for w in g for f in ffam.get(sid[w][0], [])}),
+                                                 "extra_step_families": ffam.get(inv[X][1] if inv[X][0] == "choose" else inv[X][0], []),
+                                                 "problems_with_the_step": set(), "problems_without_it": set()})
+                    c["problems_with_the_step"] |= reg[sid[v]]["where"]
+                    c["problems_without_it"] |= set().union(*[reg[sid[w]]["where"] for w in g if X not in pred[w]])
+        if not apart:
+            final.append(g)
+            continue
+        if g - apart:
+            todo.append(g - apart)
+        again = joined(apart)
+        todo += [{v} for v in apart] if len(again) == 1 and again[0] == g else again
+    for c in pending.values():
+        c["problems_without_it"] = sorted(c["problems_without_it"] - c["problems_with_the_step"])
+        c["problems_with_the_step"] = sorted(c["problems_with_the_step"])
+    build.candidates += [c for c in pending.values() if c["problems_without_it"]]
+    rep = {}
+    for g in final:
+        r = sorted(g, key=lambda v: (-len(reg[sid[v]]["where"]), v))[0]
+        for v in g:
+            rep[v] = r
+    rep.update({cid: cid for cid in choices})
+    together = collections.defaultdict(list)
+    for v, r in rep.items():
+        together[r].append(v)
+    pred = {r: {rep[u] for u in set.intersection(*[pred[v] for v in vs])} - {r} for r, vs in together.items()}
+    rules = {r: set().union(*[rules[v] for v in vs]) for r, vs in together.items() if r in sid}
+    # 2. Different questions answered by the same method: skills of different questions whose solutions have the
+    # same own steps and use the same skills are one skill, worked out as the coarsest grouping where members
+    # agree on their own rules and on the groups of the skills they use.
+    cls = {v: (frozenset(rules[v]),) if v in rules else ("choose", v) for v in together}
     while True:
-        nxt = {v: (c[0], frozenset(cls[u] for u in pred[v])) if v in sid else c for v, c in cls.items()}
+        nxt = {v: (c[0], frozenset(cls[u] for u in pred[v])) if v in rules else c for v, c in cls.items()}
         if len(set(nxt.values())) == len(set(cls.values())):
             break
         cls = nxt
     groups = collections.defaultdict(list)
     for v in sorted(cls):
         groups[cls[v]].append(v)
-    rep = {}
+    rep2 = {}
     for g in groups.values():
-        r = sorted(g, key=lambda v: (v not in sid, -len(reg[sid[v]]["where"]) if v in sid else 0, v))[0]
+        r = sorted(g, key=lambda v: (v not in rules, -sum(len(reg[sid[w]]["where"]) for w in together[v]) if v in rules else 0, v))[0]
         for v in g:
-            rep[v] = r
-    together = collections.defaultdict(list)
-    for v, r in rep.items():
-        together[r].append(v)
-    pred = {r: {rep[u] for v in vs for u in pred[v]} - {r} for r, vs in together.items()}
-    choices = {cid: {rep[x] for x in xs} for cid, xs in choices.items()}
+            rep2[v] = r
+    t2 = collections.defaultdict(list)
+    for v, r in rep2.items():
+        t2[r] += together[v]
+    pred = {r: {rep2[u] for v in t2[r] if v in together for u in pred[v]} - {r} for r in t2}
+    together = t2
+    choices = {cid: {rep2[rep[x]] for x in xs} for cid, xs in choices.items()}
 
     try:
         topo = list(graphlib.TopologicalSorter({v: sorted(p) for v, p in pred.items()}).static_order())
@@ -452,7 +528,7 @@ def build(fams, items, P, subject="?"):
         where = set().union(*[reg[x]["where"] for x in ks])
         nodes.append({"id": v, "title": title(k), "newUnit": v, "composite": False, "prereqs": reduced[v],
                       "components": [v], "takes": list(k[0][1]), "produces": k[0][0],
-                      "own_rules": sorted(reg[k]["rules"]), "problems": len(where),
+                      "own_rules": sorted(set().union(*[reg[x]["rules"] for x in ks])), "problems": len(where),
                       **({"same_method_as": [w for w in sorted(together[v]) if w != v]} if len(ks) > 1 else {})})
         forms_out[v] = {"families": sorted({f for x in ks for f in form_fams.get(x[0], [])}), "problems": sorted(where)}
     n_out = sum(outside(q) for q in items.values())

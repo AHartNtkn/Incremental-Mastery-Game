@@ -50,7 +50,10 @@
     "mix.decide_keep",
     "mix.decide_no_trade"
    ],
-   "problems": 13
+   "problems": 24,
+   "same_method_as": [
+    "amount_difference(x, y)~ab24c3#1"
+   ]
   },
   {
    "id": "amount_difference(x, y)~292658",
@@ -130,52 +133,31 @@
     "frac.whole_as",
     "mix.write"
    ],
-   "problems": 6
-  },
-  {
-   "id": "amount_difference(x, y)~8f8a33#1",
-   "title": "amount_difference(x, y)~8f8a33#1: the first method",
-   "newUnit": "amount_difference(x, y)~8f8a33#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_difference(x, y)~8f8a33#1"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference",
-   "own_rules": [
-    "mix.write"
-   ],
-   "problems": 13,
+   "problems": 11,
    "same_method_as": [
-    "amount_left(x, y)~6cebb9#1",
-    "amount_left(x, y)~8f8a33#1"
+    "amount_difference(x, y)~8f8a33#1"
    ]
   },
   {
-   "id": "amount_difference(x, y)~ab24c3#1",
-   "title": "amount_difference(x, y)~ab24c3#1: the first method",
-   "newUnit": "amount_difference(x, y)~ab24c3#1",
+   "id": "amount_left(x, y)~6cebb9#1",
+   "title": "amount_left(x, y)~6cebb9#1: the first method",
+   "newUnit": "amount_left(x, y)~6cebb9#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "amount_difference(x, y)~ab24c3#1"
+    "amount_left(x, y)~6cebb9#1"
    ],
    "takes": [
     "x",
     "y"
    ],
-   "produces": "amount_difference",
+   "produces": "amount_left",
    "own_rules": [
-    "frac.whole_as",
-    "mix.decide_no_trade"
+    "mix.write"
    ],
-   "problems": 13,
+   "problems": 8,
    "same_method_as": [
-    "missing_addend_amount(a, s)~53c4b3#1"
+    "amount_left(x, y)~8f8a33#1"
    ]
   },
   {
@@ -239,26 +221,26 @@
    ]
   },
   {
-   "id": "polygon_angle_classify(shape)",
-   "title": "polygon_angle_classify(shape)",
-   "newUnit": "polygon_angle_classify(shape)",
+   "id": "angle_kind_drawn(angle)~92373a",
+   "title": "angle_kind_drawn(angle)~92373a",
+   "newUnit": "angle_kind_drawn(angle)~92373a",
    "composite": false,
    "prereqs": [],
    "components": [
-    "polygon_angle_classify(shape)"
+    "angle_kind_drawn(angle)~92373a"
    ],
    "takes": [
-    "shape"
+    "angle"
    ],
-   "produces": "polygon_angle_classify",
+   "produces": "angle_kind_drawn",
    "own_rules": [
     "ang.kind_seen"
    ],
    "problems": 5,
    "same_method_as": [
-    "angle_kind_drawn(angle)~92373a",
     "angle_kind_drawn(angle)~ac3a36",
-    "angle_kind_drawn(angle)~d9664e"
+    "angle_kind_drawn(angle)~d9664e",
+    "polygon_angle_classify(shape)"
    ]
   },
   {
@@ -464,7 +446,10 @@
     "geo.length_unknown",
     "geo.opposite_equal"
    ],
-   "problems": 3
+   "problems": 4,
+   "same_method_as": [
+    "perimeter_from_attributes(shape)~4d446c"
+   ]
   },
   {
    "id": "crossing_angles(d)",
@@ -525,7 +510,10 @@
    "own_rules": [
     "frac.of_parts"
    ],
-   "problems": 78
+   "problems": 81,
+   "same_method_as": [
+    "k_times_x(k, order, x)"
+   ]
   },
   {
    "id": "comparison_to_equation(a, b, k)",
@@ -704,25 +692,10 @@
     "dec.pad",
     "test.same"
    ],
-   "problems": 1
-  },
-  {
-   "id": "to_decimal(x)",
-   "title": "to_decimal(x)",
-   "newUnit": "to_decimal(x)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "to_decimal(x)"
-   ],
-   "takes": [
-    "x"
-   ],
-   "produces": "to_decimal",
-   "own_rules": [
-    "dec.write"
-   ],
-   "problems": 11
+   "problems": 2,
+   "same_method_as": [
+    "dec_equal_among(x, xs)~f85b26"
+   ]
   },
   {
    "id": "dec_words(x)",
@@ -1140,25 +1113,24 @@
    "problems": 10
   },
   {
-   "id": "line_mark(line, x)~32f7da",
-   "title": "line_mark(line, x)~32f7da",
-   "newUnit": "line_mark(line, x)~32f7da",
+   "id": "line_value(line)~aeb231",
+   "title": "line_value(line)~aeb231",
+   "newUnit": "line_value(line)~aeb231",
    "composite": false,
    "prereqs": [],
    "components": [
-    "line_mark(line, x)~32f7da"
+    "line_value(line)~aeb231"
    ],
    "takes": [
-    "line",
-    "x"
+    "line"
    ],
-   "produces": "line_mark",
+   "produces": "line_value",
    "own_rules": [
     "line.gaps"
    ],
    "problems": 40,
    "same_method_as": [
-    "line_value(line)~aeb231",
+    "line_mark(line, x)~32f7da",
     "line_value(line)~b55f2f"
    ]
   },
@@ -1185,6 +1157,24 @@
     "line_plot_make(data)~40fb89",
     "line_plot_make(data)~8dcefd"
    ]
+  },
+  {
+   "id": "to_decimal(x)",
+   "title": "to_decimal(x)",
+   "newUnit": "to_decimal(x)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "to_decimal(x)"
+   ],
+   "takes": [
+    "x"
+   ],
+   "produces": "to_decimal",
+   "own_rules": [
+    "dec.write"
+   ],
+   "problems": 11
   },
   {
    "id": "lines_relation(figure, lines)~e4ae99",
@@ -1230,23 +1220,27 @@
    "problems": 1
   },
   {
-   "id": "missing_addend_amount(b, s)~e724b2",
-   "title": "missing_addend_amount(b, s)~e724b2",
-   "newUnit": "missing_addend_amount(b, s)~e724b2",
+   "id": "missing_addend_amount(a, s)~53c4b3#1",
+   "title": "missing_addend_amount(a, s)~53c4b3#1: the first method",
+   "newUnit": "missing_addend_amount(a, s)~53c4b3#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "missing_addend_amount(b, s)~e724b2"
+    "missing_addend_amount(a, s)~53c4b3#1"
    ],
    "takes": [
-    "b",
+    "a",
     "s"
    ],
    "produces": "missing_addend_amount",
    "own_rules": [
+    "frac.whole_as",
     "mix.decide_no_trade"
    ],
-   "problems": 1
+   "problems": 3,
+   "same_method_as": [
+    "missing_addend_amount(b, s)~e724b2"
+   ]
   },
   {
    "id": "missing_digit_compare(a, b)",
@@ -1429,24 +1423,6 @@
    "produces": "side_from_perimeter_attributes",
    "own_rules": [
     "geo.mirror_sides"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "perimeter_from_attributes(shape)~4d446c",
-   "title": "perimeter_from_attributes(shape)~4d446c",
-   "newUnit": "perimeter_from_attributes(shape)~4d446c",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "perimeter_from_attributes(shape)~4d446c"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "geo.length_unknown"
    ],
    "problems": 1
   },
@@ -1752,31 +1728,9 @@
     "cnt.listed",
     "test.meets"
    ],
-   "problems": 1
-  },
-  {
-   "id": "shape_meeting_angle_counts(obtuse, shapes)",
-   "title": "shape_meeting_angle_counts(obtuse, shapes)",
-   "newUnit": "shape_meeting_angle_counts(obtuse, shapes)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "shape_meeting_angle_counts(obtuse, shapes)"
-   ],
-   "takes": [
-    "obtuse",
-    "shapes"
-   ],
-   "produces": "shape_meeting_angle_counts",
-   "own_rules": [
-    "ang.is_obtuse",
-    "cnt.listed",
-    "test.meets"
-   ],
-   "problems": 3,
+   "problems": 2,
    "same_method_as": [
-    "shapes_with_attributes(of, shapes)~771ab3",
-    "shapes_with_attributes(of, shapes)~cd95aa"
+    "shape_meeting_angle_counts(obtuse, shapes)"
    ]
   },
   {
@@ -1839,9 +1793,14 @@
     "geo.symmetry_lines",
     "sel.none"
    ],
-   "problems": 6,
+   "problems": 15,
    "same_method_as": [
-    "symmetry_lines(figure)~d6a76e"
+    "symmetry_lines(figure)~089d76",
+    "symmetry_lines(figure)~5b7341",
+    "symmetry_lines(figure)~6a63da",
+    "symmetry_lines(figure)~acc74a",
+    "symmetry_lines(figure)~d6a76e",
+    "symmetry_lines(figure)~f3aca5"
    ]
   },
   {
@@ -1865,7 +1824,11 @@
     "geo.perpendicular_pairs",
     "test.meets"
    ],
-   "problems": 4
+   "problems": 6,
+   "same_method_as": [
+    "shapes_with_attributes(of, shapes)~771ab3",
+    "shapes_with_attributes(of, shapes)~cd95aa"
+   ]
   },
   {
    "id": "sides_parallel(pair, shape)",
@@ -1922,30 +1885,6 @@
     "geo.folds_on"
    ],
    "problems": 1
-  },
-  {
-   "id": "symmetry_lines(figure)~acc74a",
-   "title": "symmetry_lines(figure)~acc74a",
-   "newUnit": "symmetry_lines(figure)~acc74a",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "symmetry_lines(figure)~acc74a"
-   ],
-   "takes": [
-    "figure"
-   ],
-   "produces": "symmetry_lines",
-   "own_rules": [
-    "geo.symmetry_lines"
-   ],
-   "problems": 9,
-   "same_method_as": [
-    "symmetry_lines(figure)~089d76",
-    "symmetry_lines(figure)~5b7341",
-    "symmetry_lines(figure)~6a63da",
-    "symmetry_lines(figure)~f3aca5"
-   ]
   },
   {
    "id": "symmetry_lines_of_kind(shape)",
@@ -2005,7 +1944,10 @@
    "own_rules": [
     "mcmp.find_times"
    ],
-   "problems": 7
+   "problems": 8,
+   "same_method_as": [
+    "times_k(a, b)~0b1167"
+   ]
   },
   {
    "id": "times_larger(a, k)~9867d2",
@@ -2024,7 +1966,10 @@
    "own_rules": [
     "mcmp.find_larger"
    ],
-   "problems": 29
+   "problems": 30,
+   "same_method_as": [
+    "times_larger(a, k)~dd6683"
+   ]
   },
   {
    "id": "times_missing_whole(p, x)",
@@ -2127,10 +2072,9 @@
    "own_rules": [
     "frac.of_parts"
    ],
-   "problems": 16,
+   "problems": 13,
    "same_method_as": [
     "groups_of_groups_total(a, b, x)",
-    "k_times_x(k, order, x)",
     "whole_whole_frac(a, b, x)"
    ]
   },
@@ -2273,27 +2217,6 @@
    "problems": 1
   },
   {
-   "id": "times_larger(a, k)~dd6683",
-   "title": "times_larger(a, k)~dd6683",
-   "newUnit": "times_larger(a, k)~dd6683",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "times_larger(a, k)~dd6683"
-   ],
-   "takes": [
-    "a",
-    "k"
-   ],
-   "produces": "times_larger",
-   "own_rules": [
-    "mcmp.find_larger"
-   ],
-   "problems": 1
-  },
-  {
    "id": "amount_difference(x, y)~27bc7b#2",
    "title": "amount_difference(x, y)~27bc7b#2: by turn each into parts",
    "newUnit": "amount_difference(x, y)~27bc7b#2",
@@ -2310,58 +2233,38 @@
    ],
    "produces": "amount_difference",
    "own_rules": [
-    "frac.whole_as"
+    "frac.whole_as",
+    "mix.write"
    ],
-   "problems": 24,
+   "problems": 30,
    "same_method_as": [
+    "amount_difference(x, y)~6cebb9#2",
     "amount_difference(x, y)~ab24c3#2"
    ]
   },
   {
-   "id": "amount_difference(x, y)~6cebb9#2",
-   "title": "amount_difference(x, y)~6cebb9#2: by turn each into parts",
-   "newUnit": "amount_difference(x, y)~6cebb9#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1"
-   ],
-   "components": [
-    "amount_difference(x, y)~6cebb9#2"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference",
-   "own_rules": [
-    "frac.whole_as",
-    "mix.write"
-   ],
-   "problems": 6
-  },
-  {
-   "id": "amount_difference(x, y)~8f8a33#2",
-   "title": "amount_difference(x, y)~8f8a33#2: by turn each into parts",
-   "newUnit": "amount_difference(x, y)~8f8a33#2",
+   "id": "amount_left(x, y)~6cebb9#2",
+   "title": "amount_left(x, y)~6cebb9#2: by turn each into parts",
+   "newUnit": "amount_left(x, y)~6cebb9#2",
    "composite": false,
    "prereqs": [
     "amount_difference(x, y)~27bc7b#1",
     "product(a, b)#1"
    ],
    "components": [
-    "amount_difference(x, y)~8f8a33#2"
+    "amount_left(x, y)~6cebb9#2"
    ],
    "takes": [
     "x",
     "y"
    ],
-   "produces": "amount_difference",
+   "produces": "amount_left",
    "own_rules": [
     "mix.write"
    ],
    "problems": 13,
    "same_method_as": [
-    "amount_left(x, y)~6cebb9#2",
+    "amount_difference(x, y)~8f8a33#2",
     "amount_left(x, y)~8f8a33#2"
    ]
   },
@@ -2583,33 +2486,13 @@
    "produces": "minute_turn",
    "own_rules": [
     "ang.full_turn",
-    "clock.minutes_in_turn"
-   ],
-   "problems": 9
-  },
-  {
-   "id": "minute_turn(end, start)",
-   "title": "minute_turn(end, start)",
-   "newUnit": "minute_turn(end, start)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "components": [
-    "minute_turn(end, start)"
-   ],
-   "takes": [
-    "end",
-    "start"
-   ],
-   "produces": "minute_turn",
-   "own_rules": [
-    "ang.full_turn",
     "clock.minutes_in_turn",
     "clock.read"
    ],
-   "problems": 2
+   "problems": 11,
+   "same_method_as": [
+    "minute_turn(end, start)"
+   ]
   },
   {
    "id": "minutes_for_turn_d(d)",
@@ -2724,27 +2607,6 @@
    "produces": "rule_pattern_terms",
    "own_rules": [
     "cnt.items"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "times_k(a, b)~0b1167",
-   "title": "times_k(a, b)~0b1167",
-   "newUnit": "times_k(a, b)~0b1167",
-   "composite": false,
-   "prereqs": [
-    "quotient_ab(a, b)#3"
-   ],
-   "components": [
-    "times_k(a, b)~0b1167"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "times_k",
-   "own_rules": [
-    "mcmp.find_times"
    ],
    "problems": 1
   },
@@ -2898,9 +2760,15 @@
    ],
    "produces": "perimeter_from_attributes",
    "own_rules": [
+    "ang.is_right",
+    "cnt.listed",
+    "geo.is_rectangle",
     "geo.opposite_equal"
    ],
-   "problems": 1
+   "problems": 2,
+   "same_method_as": [
+    "perimeter_from_attributes(shape, unit)#2"
+   ]
   },
   {
    "id": "perimeter_from_attributes(shape)~67e7de",
@@ -2932,7 +2800,7 @@
    "newUnit": "angles_of_kind(angles, figure, kind)~704db1",
    "composite": false,
    "prereqs": [
-    "polygon_angle_classify(shape)"
+    "angle_kind_drawn(angle)~92373a"
    ],
    "components": [
     "angles_of_kind(angles, figure, kind)~704db1"
@@ -2957,7 +2825,7 @@
    "newUnit": "count_corner_kind(kind, shape)",
    "composite": false,
    "prereqs": [
-    "polygon_angle_classify(shape)"
+    "angle_kind_drawn(angle)~92373a"
    ],
    "components": [
     "count_corner_kind(kind, shape)"
@@ -3779,7 +3647,6 @@
    "composite": false,
    "prereqs": [
     "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
     "k_times_x(k, x)~5f116d"
    ],
    "components": [
@@ -3793,7 +3660,11 @@
    "own_rules": [
     "frac.whole_as"
    ],
-   "problems": 1
+   "problems": 3,
+   "same_method_as": [
+    "missing_addend_amount(a, s)~5174d2#2",
+    "missing_addend_amount(a, s)~5cdf45#2"
+   ]
   },
   {
    "id": "missing_addend_amount(a, s)~5174d2#1",
@@ -3814,74 +3685,10 @@
    "own_rules": [
     "frac.whole_as"
    ],
-   "problems": 1
-  },
-  {
-   "id": "missing_addend_amount(a, s)~5174d2#2",
-   "title": "missing_addend_amount(a, s)~5174d2#2: by turn each into parts",
-   "newUnit": "missing_addend_amount(a, s)~5174d2#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "missing_addend_amount(a, s)~5174d2#2"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "missing_addend_amount(a, s)~5cdf45#1",
-   "title": "missing_addend_amount(a, s)~5cdf45#1: the first method",
-   "newUnit": "missing_addend_amount(a, s)~5cdf45#1",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
+   "problems": 2,
+   "same_method_as": [
     "missing_addend_amount(a, s)~5cdf45#1"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "missing_addend_amount(a, s)~5cdf45#2",
-   "title": "missing_addend_amount(a, s)~5cdf45#2: by turn each into parts",
-   "newUnit": "missing_addend_amount(a, s)~5cdf45#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "missing_addend_amount(a, s)~5cdf45#2"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 1
+   ]
   },
   {
    "id": "missing_addend_amount(a, s)~6b0bd9",
@@ -4003,34 +3810,6 @@
    "problems": 1
   },
   {
-   "id": "perimeter_from_attributes(shape, unit)#2",
-   "title": "perimeter_from_attributes(shape, unit)#2: by turn each into parts",
-   "newUnit": "perimeter_from_attributes(shape, unit)#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "count_corners(shape)~a0271b",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "perimeter_from_attributes(shape, unit)#2"
-   ],
-   "takes": [
-    "shape",
-    "unit"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "ang.is_right",
-    "cnt.listed",
-    "geo.is_rectangle",
-    "geo.opposite_equal"
-   ],
-   "problems": 1
-  },
-  {
    "id": "shape_cut_kind(shape)",
    "title": "shape_cut_kind(shape)",
    "newUnit": "shape_cut_kind(shape)",
@@ -4072,11 +3851,10 @@
     "cnt.listed",
     "geo.is_right_triangle"
    ],
-   "problems": 9,
+   "problems": 8,
    "same_method_as": [
     "shape_is(of, shape)~b7ac09",
-    "shape_is(of, shape)~d3c16e",
-    "shapes_of_kind(of, shapes)~e3698c"
+    "shape_is(of, shape)~d3c16e"
    ]
   },
   {
@@ -4104,29 +3882,6 @@
    "problems": 3
   },
   {
-   "id": "shapes_of_kind(of, shapes)~134cef",
-   "title": "shapes_of_kind(of, shapes)~134cef",
-   "newUnit": "shapes_of_kind(of, shapes)~134cef",
-   "composite": false,
-   "prereqs": [
-    "count_corners(shape)~a0271b"
-   ],
-   "components": [
-    "shapes_of_kind(of, shapes)~134cef"
-   ],
-   "takes": [
-    "of",
-    "shapes"
-   ],
-   "produces": "shapes_of_kind",
-   "own_rules": [
-    "ang.is_right",
-    "cnt.listed",
-    "geo.is_rectangle"
-   ],
-   "problems": 1
-  },
-  {
    "id": "shapes_of_kind(of, shapes)~5a034e",
    "title": "shapes_of_kind(of, shapes)~5a034e",
    "newUnit": "shapes_of_kind(of, shapes)~5a034e",
@@ -4145,36 +3900,18 @@
    "own_rules": [
     "ang.is_right",
     "cnt.listed",
+    "geo.equal_sides",
     "geo.is_rectangle",
+    "geo.is_rhombus",
     "geo.is_right_triangle",
     "geo.parallel_pairs"
    ],
-   "problems": 6
-  },
-  {
-   "id": "shapes_of_kind(of, shapes)~af6423",
-   "title": "shapes_of_kind(of, shapes)~af6423",
-   "newUnit": "shapes_of_kind(of, shapes)~af6423",
-   "composite": false,
-   "prereqs": [
-    "count_corners(shape)~a0271b"
-   ],
-   "components": [
-    "shapes_of_kind(of, shapes)~af6423"
-   ],
-   "takes": [
-    "of",
-    "shapes"
-   ],
-   "produces": "shapes_of_kind",
-   "own_rules": [
-    "ang.is_right",
-    "cnt.listed",
-    "geo.equal_sides",
-    "geo.is_rectangle",
-    "geo.is_rhombus"
-   ],
-   "problems": 3
+   "problems": 11,
+   "same_method_as": [
+    "shapes_of_kind(of, shapes)~134cef",
+    "shapes_of_kind(of, shapes)~af6423",
+    "shapes_of_kind(of, shapes)~e3698c"
+   ]
   },
   {
    "id": "shapes_with_attributes(of, shapes)~53e3d2",
@@ -4315,48 +4052,6 @@
     "pv.unit_of_place"
    ],
    "problems": 3
-  },
-  {
-   "id": "dec_equal_among(x, xs)~f85b26",
-   "title": "dec_equal_among(x, xs)~f85b26",
-   "newUnit": "dec_equal_among(x, xs)~f85b26",
-   "composite": false,
-   "prereqs": [
-    "to_decimal(x)"
-   ],
-   "components": [
-    "dec_equal_among(x, xs)~f85b26"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ],
-   "produces": "dec_equal_among",
-   "own_rules": [
-    "dec.pad",
-    "test.same"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "model_value(model)#2",
-   "title": "model_value(model)#2: the first method",
-   "newUnit": "model_value(model)#2",
-   "composite": false,
-   "prereqs": [
-    "to_decimal(x)"
-   ],
-   "components": [
-    "model_value(model)#2"
-   ],
-   "takes": [
-    "model"
-   ],
-   "produces": "model_value",
-   "own_rules": [
-    "dec.read_model"
-   ],
-   "problems": 14
   },
   {
    "id": "forms_match_among(pairs)",
@@ -4818,40 +4513,12 @@
    "problems": 233
   },
   {
-   "id": "line_between(between, line, nearer)~3eb97d",
-   "title": "line_between(between, line, nearer)~3eb97d",
-   "newUnit": "line_between(between, line, nearer)~3eb97d",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3",
-    "to_decimal(x)"
-   ],
-   "components": [
-    "line_between(between, line, nearer)~3eb97d"
-   ],
-   "takes": [
-    "between",
-    "line",
-    "nearer"
-   ],
-   "produces": "line_between",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 1
-  },
-  {
    "id": "line_between(between, line, nearer)~d4eb23",
    "title": "line_between(between, line, nearer)~d4eb23",
    "newUnit": "line_between(between, line, nearer)~d4eb23",
    "composite": false,
    "prereqs": [
-    "line_mark(line, x)~32f7da",
+    "line_value(line)~aeb231",
     "product(a, b)#1"
    ],
    "components": [
@@ -4864,9 +4531,13 @@
    ],
    "produces": "line_between",
    "own_rules": [
+    "dec.read",
     "pv.tenths_as_hundredths"
    ],
-   "problems": 2
+   "problems": 3,
+   "same_method_as": [
+    "line_between(between, line, nearer)~3eb97d"
+   ]
   },
   {
    "id": "line_mark(line, x)~48ce7e",
@@ -4875,7 +4546,7 @@
    "composite": false,
    "prereqs": [
     "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
+    "line_value(line)~aeb231",
     "quotient_ab(a, b)#3"
    ],
    "components": [
@@ -4888,66 +4559,16 @@
    "produces": "line_mark",
    "own_rules": [
     "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 19,
-   "same_method_as": [
-    "line_mark(line, x)~4cb39d",
-    "line_mark(line, x)~822684"
-   ]
-  },
-  {
-   "id": "line_mark(line, x)~a03e77",
-   "title": "line_mark(line, x)~a03e77",
-   "newUnit": "line_mark(line, x)~a03e77",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "components": [
-    "line_mark(line, x)~a03e77"
-   ],
-   "takes": [
-    "line",
-    "x"
-   ],
-   "produces": "line_mark",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "line_mark(line, x)~abadc1#1",
-   "title": "line_mark(line, x)~abadc1#1: the first method",
-   "newUnit": "line_mark(line, x)~abadc1#1",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "components": [
-    "line_mark(line, x)~abadc1#1"
-   ],
-   "takes": [
-    "line",
-    "x"
-   ],
-   "produces": "line_mark",
-   "own_rules": [
-    "dec.read",
     "frac.whole_as",
     "pv.tenths_as_hundredths"
    ],
-   "problems": 1
+   "problems": 21,
+   "same_method_as": [
+    "line_mark(line, x)~4cb39d",
+    "line_mark(line, x)~822684",
+    "line_mark(line, x)~a03e77",
+    "line_mark(line, x)~abadc1#1"
+   ]
   },
   {
    "id": "line_mark(line, x)~abadc1#2",
@@ -4958,7 +4579,7 @@
     "amount_difference(x, y)~27bc7b#1",
     "amount_sum(xs)~eab550",
     "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
+    "line_value(line)~aeb231",
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
@@ -4984,7 +4605,7 @@
    "composite": false,
    "prereqs": [
     "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da",
+    "line_value(line)~aeb231",
     "product(a, b)#1",
     "quotient_ab(a, b)#3",
     "to_decimal(x)"
@@ -5000,6 +4621,26 @@
     "dec.read"
    ],
    "problems": 1
+  },
+  {
+   "id": "model_value(model)#2",
+   "title": "model_value(model)#2: the first method",
+   "newUnit": "model_value(model)#2",
+   "composite": false,
+   "prereqs": [
+    "to_decimal(x)"
+   ],
+   "components": [
+    "model_value(model)#2"
+   ],
+   "takes": [
+    "model"
+   ],
+   "produces": "model_value",
+   "own_rules": [
+    "dec.read_model"
+   ],
+   "problems": 14
   },
   {
    "id": "model_decimal_among(model, xs)",
@@ -5182,9 +4823,6 @@
    "newUnit": "side_from_perimeter_attributes(P, shape)~4511f5#1",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "quotient_ab(a, b)#3",
     "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
    "components": [
@@ -5198,8 +4836,10 @@
    "own_rules": [
     "geo.stated_symmetry"
    ],
-   "problems": 2,
+   "problems": 4,
    "same_method_as": [
+    "side_from_perimeter_attributes(P, shape)~6d4ca5",
+    "side_from_perimeter_attributes(P, shape)~dbdf16",
     "side_from_perimeter_attributes(P, shape)~df2620#1"
    ]
   },
@@ -5230,49 +4870,6 @@
    "same_method_as": [
     "side_from_perimeter_attributes(P, shape)~df2620#2"
    ]
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape)~6d4ca5",
-   "title": "side_from_perimeter_attributes(P, shape)~6d4ca5",
-   "newUnit": "side_from_perimeter_attributes(P, shape)~6d4ca5",
-   "composite": false,
-   "prereqs": [
-    "side_from_perimeter_attributes(P, shape)~7b75be"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape)~6d4ca5"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.stated_symmetry"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape)~dbdf16",
-   "title": "side_from_perimeter_attributes(P, shape)~dbdf16",
-   "newUnit": "side_from_perimeter_attributes(P, shape)~dbdf16",
-   "composite": false,
-   "prereqs": [
-    "quotient_ab(a, b)#3",
-    "side_from_perimeter_attributes(P, shape)~7b75be"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape)~dbdf16"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.stated_symmetry"
-   ],
-   "problems": 1
   },
   {
    "id": "shapes_with_attributes(of, shapes)~5e675f",
@@ -5652,27 +5249,26 @@
    "problems": 1
   },
   {
-   "id": "make_with_units(units, x)~0b5e49",
-   "title": "make_with_units(units, x)~0b5e49",
-   "newUnit": "make_with_units(units, x)~0b5e49",
+   "id": "data_min_max(data, which)~14d8a2",
+   "title": "data_min_max(data, which)~14d8a2",
+   "newUnit": "data_min_max(data, which)~14d8a2",
    "composite": false,
    "prereqs": [
     "choose:frac_xy_relation(x, y)"
    ],
    "components": [
-    "make_with_units(units, x)~0b5e49"
+    "data_min_max(data, which)~14d8a2"
    ],
    "takes": [
-    "units",
-    "x"
+    "data",
+    "which"
    ],
-   "produces": "make_with_units",
+   "produces": "data_min_max",
    "own_rules": [
     "sel.extreme"
    ],
-   "problems": 7,
+   "problems": 3,
    "same_method_as": [
-    "data_min_max(data, which)~14d8a2",
     "data_min_max(data, which)~b2b7dd"
    ]
   },
@@ -5805,61 +5401,16 @@
    ],
    "produces": "frac_in_range",
    "own_rules": [
-    "test.rel_matches"
-   ],
-   "problems": 5,
-   "same_method_as": [
-    "frac_in_range(above, xs)",
-    "frac_meeting_clues(clues, xs)~c68bd7"
-   ]
-  },
-  {
-   "id": "frac_meeting_clues(clues, xs)~ac0e9b",
-   "title": "frac_meeting_clues(clues, xs)~ac0e9b",
-   "newUnit": "frac_meeting_clues(clues, xs)~ac0e9b",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "frac_meeting_clues(clues, xs)~ac0e9b"
-   ],
-   "takes": [
-    "clues",
-    "xs"
-   ],
-   "produces": "frac_meeting_clues",
-   "own_rules": [
     "frac.whole_as",
     "test.rel_matches"
    ],
-   "problems": 6,
+   "problems": 12,
    "same_method_as": [
-    "frac_in_range(at_least, xs)"
-   ]
-  },
-  {
-   "id": "frac_in_range(between, xs)",
-   "title": "frac_in_range(between, xs)",
-   "newUnit": "frac_in_range(between, xs)",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "frac_in_range(between, xs)"
-   ],
-   "takes": [
-    "between",
-    "xs"
-   ],
-   "produces": "frac_in_range",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "x_vs_b(b, x)~6e740e"
+    "frac_in_range(above, xs)",
+    "frac_in_range(at_least, xs)",
+    "frac_in_range(between, xs)",
+    "frac_meeting_clues(clues, xs)~ac0e9b",
+    "frac_meeting_clues(clues, xs)~c68bd7"
    ]
   },
   {
@@ -5870,7 +5421,7 @@
    "prereqs": [
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da"
+    "line_value(line)~aeb231"
    ],
    "components": [
     "line_distance(b, line)"
@@ -5896,7 +5447,7 @@
    "prereqs": [
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d",
-    "line_mark(line, x)~32f7da"
+    "line_value(line)~aeb231"
    ],
    "components": [
     "line_vs_b(b, between, line, nearer)"
@@ -5935,39 +5486,21 @@
    "own_rules": [
     "line.gaps"
    ],
-   "problems": 2
-  },
-  {
-   "id": "line_vs_b(b, line)~f17ade",
-   "title": "line_vs_b(b, line)~f17ade",
-   "newUnit": "line_vs_b(b, line)~f17ade",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
+   "problems": 4,
+   "same_method_as": [
     "line_vs_b(b, line)~f17ade"
-   ],
-   "takes": [
-    "b",
-    "line"
-   ],
-   "produces": "line_vs_b",
-   "own_rules": [
-    "line.gaps"
-   ],
-   "problems": 2
+   ]
   },
   {
-   "id": "make_with_units(units, x)~dd67ae",
-   "title": "make_with_units(units, x)~dd67ae",
-   "newUnit": "make_with_units(units, x)~dd67ae",
+   "id": "make_with_units(units, x)~0b5e49",
+   "title": "make_with_units(units, x)~0b5e49",
+   "newUnit": "make_with_units(units, x)~0b5e49",
    "composite": false,
    "prereqs": [
     "choose:frac_xy_relation(x, y)"
    ],
    "components": [
-    "make_with_units(units, x)~dd67ae"
+    "make_with_units(units, x)~0b5e49"
    ],
    "takes": [
     "units",
@@ -5977,9 +5510,10 @@
    "own_rules": [
     "sel.extreme"
    ],
-   "problems": 5,
+   "problems": 9,
    "same_method_as": [
-    "make_with_units(units, x)~8a2616"
+    "make_with_units(units, x)~8a2616",
+    "make_with_units(units, x)~dd67ae"
    ]
   },
   {
@@ -6026,33 +5560,13 @@
    ],
    "produces": "pair_meeting",
    "own_rules": [
-    "test.same"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pair_meeting(condition, xs)~94e0df",
-   "title": "pair_meeting(condition, xs)~94e0df",
-   "newUnit": "pair_meeting(condition, xs)~94e0df",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "pair_meeting(condition, xs)~94e0df"
-   ],
-   "takes": [
-    "condition",
-    "xs"
-   ],
-   "produces": "pair_meeting",
-   "own_rules": [
     "frac.whole_as",
     "test.same"
    ],
-   "problems": 1
+   "problems": 2,
+   "same_method_as": [
+    "pair_meeting(condition, xs)~94e0df"
+   ]
   },
   {
    "id": "sum_vs(limit, xs)~4bb9fb",
@@ -6136,6 +5650,27 @@
    ]
   },
   {
+   "id": "x_vs_b(b, x)~6e740e",
+   "title": "x_vs_b(b, x)~6e740e",
+   "newUnit": "x_vs_b(b, x)~6e740e",
+   "composite": false,
+   "prereqs": [
+    "choose:frac_xy_relation(x, y)"
+   ],
+   "components": [
+    "x_vs_b(b, x)~6e740e"
+   ],
+   "takes": [
+    "b",
+    "x"
+   ],
+   "produces": "x_vs_b",
+   "own_rules": [
+    "frac.whole_as"
+   ],
+   "problems": 1
+  },
+  {
    "id": "x_vs_b(b, x)~f5cc91#2",
    "title": "x_vs_b(b, x)~f5cc91#2: by compare each with one half",
    "newUnit": "x_vs_b(b, x)~f5cc91#2",
@@ -6214,50 +5749,6 @@
    "problems": 2
   },
   {
-   "id": "dec_equal_test(x, y)~292658#1",
-   "title": "dec_equal_test(x, y)~292658#1: the first method",
-   "newUnit": "dec_equal_test(x, y)~292658#1",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "quotient_ab(a, b)#3"
-   ],
-   "components": [
-    "dec_equal_test(x, y)~292658#1"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "dec_equal_test",
-   "own_rules": [
-    "frac.cmp_like"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "dec_equal_test(x, y)~292658#2",
-   "title": "dec_equal_test(x, y)~292658#2: by each tenth is ten hundredths",
-   "newUnit": "dec_equal_test(x, y)~292658#2",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812"
-   ],
-   "components": [
-    "dec_equal_test(x, y)~292658#2"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "dec_equal_test",
-   "own_rules": [
-    "frac.cmp_like",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 2
-  },
-  {
    "id": "dec_equal_test(x, y)~30c756#1",
    "title": "dec_equal_test(x, y)~30c756#1: the first method",
    "newUnit": "dec_equal_test(x, y)~30c756#1",
@@ -6278,7 +5769,10 @@
     "dec.read",
     "frac.cmp_like"
    ],
-   "problems": 7
+   "problems": 9,
+   "same_method_as": [
+    "dec_equal_test(x, y)~292658#1"
+   ]
   },
   {
    "id": "dec_equal_test(x, y)~30c756#2",
@@ -6301,8 +5795,9 @@
     "frac.cmp_like",
     "pv.tenths_as_hundredths"
    ],
-   "problems": 15,
+   "problems": 17,
    "same_method_as": [
+    "dec_equal_test(x, y)~292658#2",
     "dec_equal_test(x, y)~4bb1b2",
     "dec_equal_test(x, y)~bff4ae"
    ]
@@ -6397,28 +5892,6 @@
    "problems": 1
   },
   {
-   "id": "expr_equal_test(left, right)~5b4e01#1",
-   "title": "expr_equal_test(left, right)~5b4e01#1: the first method",
-   "newUnit": "expr_equal_test(left, right)~5b4e01#1",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~5b4e01#1"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 2
-  },
-  {
    "id": "expr_equal_test(left, right)~5b4e01#2",
    "title": "expr_equal_test(left, right)~5b4e01#2: by turn each into parts",
    "newUnit": "expr_equal_test(left, right)~5b4e01#2",
@@ -6438,7 +5911,10 @@
    "own_rules": [
     "frac.whole_as"
    ],
-   "problems": 1
+   "problems": 2,
+   "same_method_as": [
+    "expr_equal_test(left, right)~ddc5bb#2"
+   ]
   },
   {
    "id": "expr_equal_test(left, right)~ddc5bb#1",
@@ -6459,29 +5935,10 @@
    "own_rules": [
     "frac.whole_as"
    ],
-   "problems": 9
-  },
-  {
-   "id": "expr_equal_test(left, right)~ddc5bb#2",
-   "title": "expr_equal_test(left, right)~ddc5bb#2: by turn each into parts",
-   "newUnit": "expr_equal_test(left, right)~ddc5bb#2",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~ddc5bb#2"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 1
+   "problems": 11,
+   "same_method_as": [
+    "expr_equal_test(left, right)~5b4e01#1"
+   ]
   },
   {
    "id": "fracs_equal_to_model(model, xs)",
@@ -6513,8 +5970,7 @@
    "composite": false,
    "prereqs": [
     "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)",
-    "model_value(model)#1"
+    "choose:frac_xy_relation(x, y)"
    ],
    "components": [
     "models_equal_to(models, x)~31f6cb"
@@ -6528,31 +5984,9 @@
     "cnt.parts",
     "cnt.shaded"
    ],
-   "problems": 1
-  },
-  {
-   "id": "models_equal_to(models, x)~37a3f2",
-   "title": "models_equal_to(models, x)~37a3f2",
-   "newUnit": "models_equal_to(models, x)~37a3f2",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "models_equal_to(models, x)~37a3f2"
-   ],
-   "takes": [
-    "models",
-    "x"
-   ],
-   "produces": "models_equal_to",
-   "own_rules": [
-    "cnt.parts",
-    "cnt.shaded"
-   ],
-   "problems": 2,
+   "problems": 3,
    "same_method_as": [
+    "models_equal_to(models, x)~37a3f2",
     "models_equal_to(models, x)~b109f1"
    ]
   },
@@ -6600,33 +6034,13 @@
    ],
    "produces": "subset_sum",
    "own_rules": [
-    "sel.choose"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "subset_sum(k, sizes, t)~b7e729",
-   "title": "subset_sum(k, sizes, t)~b7e729",
-   "newUnit": "subset_sum(k, sizes, t)~b7e729",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "subset_sum(k, sizes, t)~b7e729"
-   ],
-   "takes": [
-    "k",
-    "sizes",
-    "t"
-   ],
-   "produces": "subset_sum",
-   "own_rules": [
     "frac.whole_as",
     "sel.choose"
    ],
-   "problems": 1
+   "problems": 2,
+   "same_method_as": [
+    "subset_sum(k, sizes, t)~b7e729"
+   ]
   },
   {
    "id": "choose:dec_equal_test(x, y)~30c756",
@@ -6647,8 +6061,8 @@
    "newUnit": "choose:expr_equal_test(left, right)~5b4e01",
    "composite": false,
    "prereqs": [
-    "expr_equal_test(left, right)~5b4e01#1",
-    "expr_equal_test(left, right)~5b4e01#2"
+    "expr_equal_test(left, right)~5b4e01#2",
+    "expr_equal_test(left, right)~ddc5bb#1"
    ],
    "components": [
     "choose:expr_equal_test(left, right)~5b4e01"
@@ -6660,8 +6074,8 @@
    "newUnit": "choose:expr_equal_test(left, right)~ddc5bb",
    "composite": false,
    "prereqs": [
-    "expr_equal_test(left, right)~ddc5bb#1",
-    "expr_equal_test(left, right)~ddc5bb#2"
+    "expr_equal_test(left, right)~5b4e01#2",
+    "expr_equal_test(left, right)~ddc5bb#1"
    ],
    "components": [
     "choose:expr_equal_test(left, right)~ddc5bb"
@@ -6669,8 +6083,8 @@
   }
  ],
  "notes": [
-  "302 skills from 2298 collected problems of 537 forms; 498 edges where a skill's solutions use another, 440 after transitive reduction (P steps 3-4)",
-  "103 skills joined into others solved by the same method",
+  "273 skills from 2298 collected problems of 537 forms; 422 edges where a skill's solutions use another, 380 after transitive reduction (P steps 3-4)",
+  "132 skills joined into others solved by the same method",
   "224 form-and-method pairs are practice of the skills they use, not skills",
   "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'rel.flip', 'test.greater', 'test.less']",
   "calls that are a form's whole solution: ['add_many', 'column_add_many', 'column_sub', 'compare', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'insert_all', 'make_wholes', 'missing_part_of', 'multiply', 'quotient', 'round_digit', 'round_half', 'sub_any']",
