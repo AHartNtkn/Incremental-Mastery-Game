@@ -4,7 +4,7 @@
 §4 remains. Leave-one-out is judged for the typical player, at the curated best, so the overshoot of a player
 who beats the curation no longer enters the budget (§2) and questions 1 and 2 are withdrawn. The budget of
 notes 85 and 88 that this note leaned on is itself superseded by note 161. Governs: ε of B_p(g);
-`game/src/core/puzzles.ts` `puzzleBonus`; `interfaces/src/engine/puzzle.ts` `epsilon`. Until it is
+`game/src/core/puzzles.ts` `puzzleBonus`; `interfaces/src/library/puzzle.ts` `epsilon`. Until it is
 settled ε stays a chosen input of each puzzle.
 
 **The question.** Each puzzle pays

@@ -1,28 +1,15 @@
-// The content contract "mastery-dag/1", agreed with the DAG thread
-// (content/grade4/README.md documents the producer side). The game reads a
-// DAG file in this shape plus item modules on the interfaces engine; it
-// hard-codes no subject content.
+// The content contract "mastery-dag/1": a subject's DAG file (content/<subject>/dag.json, the dag stage) and
+// its items, each skill's problems posed on its library component (interfaces/src/<subject>/items.json, the
+// interfaces stage; interfaces/src/library). The game hard-codes no subject content.
 
-import type { Catalog } from "../../../interfaces/src/engine/session";
-import type { Item } from "../../../interfaces/src/engine/types";
-import { least, opening } from "../../../interfaces/src/engine/skillfree";
-import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
+import type { Rules } from "../../../interfaces/src/engine/rules";
+import { opening } from "../../../interfaces/src/engine/skillfree";
+import type { SkillItem } from "../../../interfaces/src/library/item";
+import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { CoinSchedule } from "../core/coin-schedule";
-import type { Instrument } from "../../../interfaces/src/render/ItemView";
+import type { ItemPar } from "../core/pace";
 
 export type UnitDecl = { title: string; role?: string };
-
-export type DagItem = {
-  node: string;
-  kind: "lesson" | "gate" | "review";
-  /** Widget / interface id: selects the view the game draws the item with. */
-  format?: string;
-  widget?: string;
-  params?: Record<string, unknown>;
-  status?: "certified" | "provisional";
-  /** The item's par in minutes (procedure/durations.py item_par; src/core/pace.ts). */
-  par?: { read?: number; commit?: Record<string, number> };
-};
 
 export type DagNode = {
   id: string;
@@ -35,9 +22,8 @@ export type DagNode = {
   prereqs: string[];
   /** K(node): every unit its gate exercises on every route, including the new one. */
   components: string[];
-  lesson?: string[];
-  gate?: string[] | Record<string, unknown>;
-  review?: string[];
+  /** The checker the skill's result is judged by (the step library's own name). */
+  produces?: string;
   minutes?: { lesson?: number; review?: number };
   est_minutes?: { lesson?: number; review?: number };
 };
@@ -52,7 +38,6 @@ export type DagFile = {
   local?: string[];
   units?: Record<string, UnitDecl>;
   nodes: DagNode[];
-  items?: Record<string, DagItem>;
   capstone?: unknown;
 };
 
@@ -90,28 +75,21 @@ export type Monument = Point & { id: string; puzzle: string };
 /** What the game needs from a content package. */
 export type ContentPackage = {
   dag: DagFile;
-  catalog: Catalog<any>;
-  items: Record<string, Item<any>>;
+  /** Each skill's item, by skill id: its problems posed on its library component. */
+  items: Record<string, SkillItem>;
+  /** The subject's rules, which judge every attempt; present whenever there are items. */
+  rules?: Rules;
+  /** Each item's par (procedure/durations.py item_par, durations.out.json), by skill id. */
+  par?: Record<string, ItemPar>;
   /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161). Absent until
    *  it is; then no coin side is shown. */
   schedule?: CoinSchedule;
   /** The subject's town (game/content/<subject>/town/), if any of it is authored. */
   town?: TownFiles;
-  /** The subject's compiled instrument (its pick and drop laws, boards, fields): compiled items are drawn with
-   *  the interfaces' own renderer, ItemView, when it is present. */
-  instrument?: Instrument;
-  /** Plain-text rendering of an item's state, for the generic view. */
-  show?: (itemId: string, s: any) => string;
   /** The subject's puzzles by id (interfaces/src/<subject>/puzzles.ts, PUZZLES), each held by one monument. */
   puzzles?: Record<string, Puzzle<any>>;
   label: string;
 };
-
-/** The item and the catalog it runs on. */
-export function resolveItem(pkg: ContentPackage, id: string | undefined): { item: Item<any>; catalog: Catalog<any> } | undefined {
-  if (!id || !pkg.items[id]) return undefined;
-  return { item: pkg.items[id], catalog: pkg.catalog };
-}
 
 /** The normalized node the game uses. */
 export type Node = {
@@ -120,12 +98,12 @@ export type Node = {
   unit: string;
   prereqs: string[];
   components: string[];
-  lessonItems: string[];
-  gateItems: string[];
-  reviewItems: string[];
-  /** Where none of the lesson's problems can be posed with the skill's prerequisites alone (a choice whose
-   *  every problem serves some other step, design.md A5): the sets of skills one of which must also be learned
-   *  before the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
+  /** The skill's item, when it has one: its lesson and its reviews pose that item's problems. A skill with no
+   *  item yet can't be taught, and is not offered. */
+  item?: string;
+  /** Where none of the item's problems can be posed with the skill's prerequisites alone (a choice whose every
+   *  problem serves some other step, design.md A5): the sets of skills one of which must also be learned before
+   *  the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
   opens?: string[][];
   /** The skill's lesson and review in standard minutes (the DAG's `minutes`, from the durations stage), when the
    *  course gives both: what skill prices are computed from (core/economy.ts). */
@@ -133,26 +111,12 @@ export type Node = {
 };
 
 export function normalize(pkg: ContentPackage): Node[] {
-  const { dag } = pkg;
-  const items = dag.items ?? {};
-  const itemsOf = (node: string, kind: DagItem["kind"]) => Object.entries(items).filter(([, it]) => it.node === node && it.kind === kind).map(([id]) => id);
-  const nodes = dag.nodes.map((n): Node => {
-    const unit = n.newUnit;
-    // a skill whose DAG lists no items is served by the item its module compiles under the skill's own id
-    // (one item per skill, posing the skill's problems: interfaces/scripts/package_items.ts)
-    const own = pkg.items[n.id] ? [n.id] : [];
-    const listed = Array.isArray(n.gate) ? n.gate : itemsOf(n.id, "gate");
-    const gate = listed.length ? listed : own;
-    const lesson = n.lesson ?? itemsOf(n.id, "lesson");
-    const review = n.review ?? itemsOf(n.id, "review");
-    const comps = n.components?.length ? n.components : [unit];
-    // the lesson poses its lesson item and its scored item, so it opens once a problem of each is posable
-    const lessonItems = lesson.length ? lesson : gate;
-    const ways = [...new Set([lessonItems[0], gate[0]].filter(Boolean))].map((id) => opening(pkg.items[id]?.draw)).filter((x): x is string[][] => !!x);
-    const opens = ways.length ? least(ways.reduce((a, b) => a.flatMap((x) => b.map((y) => [...new Set([...x, ...y])].sort())))) : undefined;
+  const nodes = pkg.dag.nodes.map((n): Node => {
+    const item = pkg.items[n.id] ? n.id : undefined;
+    const opens = item ? opening(pkg.items[item].draw) : undefined;
     return {
-      id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
-      lessonItems, gateItems: gate, reviewItems: review.length ? review : gate, ...(opens ? { opens } : {}),
+      id: n.id, title: n.title, unit: n.newUnit, prereqs: n.prereqs ?? [], components: n.components?.length ? n.components : [n.newUnit],
+      ...(item ? { item } : {}), ...(opens ? { opens } : {}),
       ...(n.minutes?.lesson && n.minutes?.review ? { minutes: { lesson: n.minutes.lesson, review: n.minutes.review } } : {}),
     };
   });
@@ -160,7 +124,6 @@ export function normalize(pkg: ContentPackage): Node[] {
   for (const n of nodes) {
     for (const p of n.prereqs) if (!ids.has(p)) throw new Error(`node ${n.id}: unknown prerequisite ${p}`);
     for (const p of (n.opens ?? []).flat()) if (!ids.has(p)) throw new Error(`node ${n.id}: a problem needs unknown skill ${p}`);
-    for (const it of [...n.gateItems, ...n.lessonItems, ...n.reviewItems]) if (!resolveItem(pkg, it)) console.warn(`node ${n.id}: item ${it} has no module yet`);
   }
   return nodes;
 }

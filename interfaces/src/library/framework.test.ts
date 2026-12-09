@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { begin, call, callResult, own, records, type ComponentDef, type ComponentState } from "./framework";
+import { allMoves, begin, call, callResult, draggedPiece, own, records, type AnyDef, type ComponentDef, type ComponentState } from "./framework";
 import { LIBRARY } from "./index";
 
 // Two made-up skills, only to exercise the framework: "inner" joins two heaps by one own step; "outer"
@@ -9,7 +9,8 @@ const inner: ComponentDef<Inner> = {
   skill: "inner",
   start: (g) => begin("inner", { heaps: [g.a as number, g.b as number] }),
   draggable: () => null as never,
-  moves: () => [],
+  moves: (s) => (s.joined === undefined ? [{ ...own(s, "join", s.heaps, s.heaps[0] + s.heaps[1], { joined: s.heaps[0] + s.heaps[1] }), g: "heap-0" }] : []),
+  dragged: (to) => (to as Inner & { g: string }).g,
   result: (s) => s.joined,
 };
 type Outer = ComponentState & { heaps: number[]; total?: number };
@@ -18,10 +19,18 @@ const outer: ComponentDef<Outer> = {
   start: (g) => begin("outer", { heaps: g.xs as number[] }),
   draggable: () => null as never,
   moves: () => [],
+  dragged: () => "none",
   result: (s) => s.total,
 };
 
 describe("component framework (note 169)", () => {
+  it("names the piece a drop drags, down the chain of calls it is made in", () => {
+    const lib = (k: string): AnyDef | undefined => (k === "inner" ? inner : undefined);
+    const s = call(outer.start({ xs: [3, 4, 5] }), inner, "first", { a: 3, b: 4 });
+    const [to] = allMoves(outer, s, lib);
+    expect(draggedPiece(outer, s, to, lib)).toEqual({ at: ["first"], id: "heap-0" });
+  });
+
   it("starts from the givens alone, with nothing recorded", () => {
     const s = outer.start({ xs: [3, 4, 5] });
     expect(s).toEqual({ skill: "outer", heaps: [3, 4, 5], steps: [], calls: {} });

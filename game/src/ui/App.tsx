@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { GROWTH_MAX } from "../content/canvas";
 import type { ContentPackage, Node } from "../content/schema";
-import { normalize, resolveItem } from "../content/schema";
+import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capOf, collect, daysUntil, daysUntilFull, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
@@ -47,7 +47,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
   // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
   const puzzles = pkg.puzzles ?? {};
-  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, pkg.catalog, nodes, pkg.dag.local)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, nodes)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? noSchedule());
@@ -92,7 +92,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const price = priceNow(g);
   const reviews = pendingReviews(g);
-  const choices = lessonChoices(g, nodes, model);
+  // a skill with no item yet can't be taught, so it is not offered (src/content/package.ts)
+  const choices = lessonChoices(g, nodes, model).filter((id) => byId.get(id)?.item);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   const ripe = g.purse.center;
@@ -254,7 +255,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         );
       })()}
       {playing && puzzles[playing] && (
-        <PuzzleCard pkg={pkg} puzzle={puzzles[playing]} dev={dev}
+        <PuzzleCard pkg={pkg} puzzle={puzzles[playing]}
           onSolved={(scores) => setG((x) => solvePuzzle(x, nodes, playing, scores))}
           onClose={() => setPlaying(null)} />
       )}
@@ -264,7 +265,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           pkg={pkg}
           node={card}
           kind={open.kind}
-          dev={dev}
           problems={g.problems}
           now={nowDays(g)}
           learned={learnedIn(g)}

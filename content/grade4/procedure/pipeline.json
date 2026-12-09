@@ -110,7 +110,7 @@
   },
   {
    "id": "durations",
-   "governs": "note 44; note 42 Q2-Q3; note 67 §4 and C10 (each node's lesson and review minutes written into dag.json; rerun after the dag stage)",
+   "governs": "note 166 (the typical player, in expectation); note 170 (a run's drags are its replay's drops); design.md A5 (the lesson, which problem comes up, when a review is due); each node's lesson and review minutes written into dag.json, rerun after the dag stage",
    "run": [
     [
      "python3",
@@ -118,7 +118,7 @@
      "../../grade4"
     ]
    ],
-   "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input declared from its sources. Each item's runs are counted in drops of its problems' replays (note 170).",
+   "note": "durations.json (`klm`: the standard drag, Done and reading speed, each with its source) is a chosen input. Each skill's lesson and review minutes are the typical player's expected time over its item (procedure/durations.py); durations.out.json also holds each item's par for the game's pace rating.",
    "outputs": [
     "durations.out.json",
     "/content/grade4/dag.json"

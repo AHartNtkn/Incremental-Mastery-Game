@@ -1,40 +1,14 @@
 {
- "box": {
-  "commit:drag": [
-   0.04,
-   0.075833
-  ],
-  "extra_options": [
-   0.0,
-   0.0225
-  ],
-  "done": [
-   0.026667,
-   0.050833
-  ],
-  "undo": [
-   0.026667,
-   0.050833
-  ],
-  "sentences": [
-   0.003333,
-   0.937143
-  ]
+ "klm": {
+  "drag": 0.0625,
+  "done": 0.044167,
+  "wpm": 238
  },
- "speed": [
-  1.0,
-  1.0
- ],
  "sources": {
-  "klm": "Card, Moran & Newell (1980, 1983); Kieras (1993), 'Using the Keystroke-Level Model to Estimate Execution Times': M .6-1.35 s, P .8-1.5 s, B .1 s (press or release), K .12 s (expert) to 1.2 s (worst typist, unfamiliar with keyboard).",
-  "commit:drag": "M + P + B + P + B (point at the piece, press, point at the target, release), each operator at its low and high end.",
-  "extra_options": "low 0; high one M per extra option. UNSOURCED as an upper bound: it has no term for locating a destination that grows with the number of destinations (note 78 review 2 M4).",
-  "done": "M + P + BB (decide, point at the Done, Next or Close button, press and release it; theory 110 rule 6), each operator at its low and high end.",
-  "undo": "M + P + BB, as done: one click on the undo control, which is the same gesture (theory 110; whether the session allows undo, cap.undo, is open there).",
-  "reading": "Brysbaert (2019), 'How many words do we read per minute? A review and meta-analysis of reading rate', Journal of Memory and Language 109, 104047: adults read English non-fiction silently at 238 words per minute on average, most between 175 and 300.",
-  "sentences": "low: a one-word line at 300 words per minute; high: the longest line the items show (164 words, a guide direction naming the fact cards a step reads) at 175 words per minute.",
-  "speed": "[1, 1]: the K, P and M ranges are KLM's adult ranges (Card, Moran & Newell; Kieras 1993) and Book I's players are adults, so the box already spans them.",
-  "commit:entry": "none: every Book I step is a drag (P \u00a77.18 rule 8); no entry template is published.",
-  "limits": "The sentence high is bounded by the longest displayed line of the compiled items as of 2026-12-03; an item with a longer line needs this box revised from the same sources."
+  "klm": "Card, Moran & Newell (1983), The Psychology of Human-Computer Interaction; Kieras (1993), 'Using the Keystroke-Level Model to Estimate Execution Times': the standard operator times M = 1.35 s (mental preparation), P = 1.1 s (point with a mouse), B = 0.1 s (press or release a button).",
+  "drag": "M + P + B + P + B (decide, point at the piece, press, point at the target, release) = 3.75 s.",
+  "done": "M + P + BB (decide, point at the Done, Next or Close button, press and release it) = 2.65 s.",
+  "wpm": "Brysbaert (2019), 'How many words do we read per minute? A review and meta-analysis of reading rate', Journal of Memory and Language 109, 104047: adults read English non-fiction silently at 238 words per minute on average. Book I's players are adults.",
+  "typical": "Each value is the standard (typical) one, not a range end: lesson and review minutes are the typical player's expected time (note 166)."
  }
 }

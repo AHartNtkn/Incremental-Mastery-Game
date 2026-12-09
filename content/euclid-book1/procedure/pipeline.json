@@ -173,11 +173,10 @@
   },
   {
    "id": "interfaces",
-   "governs": "note 56 §4; interfaces/src/engine/compile.ts",
-   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/euclid-book1/) is a chosen input written by the kit thread.",
+   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5; docs/theory/169 (how components fit inside each other); docs/theory/170 (how a skill's problems are posed on its component)",
+   "note": "One item per skill (scripts/package_library.ts): the skill's problems (solved/) posed on its component in the library (interfaces/src/library/euclid-book1/, made one per skill by procedure/tasks.md job 4). Each problem's first worked solution is replayed on the component, one drop per step, and the replay is the worked example's script. A problem the component can't replay, an own step the component works out itself (note 163 test 2), and a skill whose posing a player without it passes more than MAX_GUESS of the time (engine/skillfree.ts) are listed in items.json findings.",
    "outputs": [
-    "/interfaces/src/euclid-book1/items.json",
-    "/interfaces/src/euclid-book1/index.ts"
+    "/interfaces/src/euclid-book1/items.json"
    ],
    "run": [
     [
@@ -186,7 +185,7 @@
      "../../../interfaces",
      "run",
      "-s",
-     "package",
+     "package-library",
      "--",
      "euclid-book1"
     ]
@@ -194,7 +193,7 @@
   },
   {
    "id": "durations",
-   "governs": "note 44; note 42 Q2-Q3; note 67 §4 and C10 (each node's lesson and review minutes written into dag.json; rerun after the dag stage)",
+   "governs": "note 166 (the typical player, in expectation); note 170 (a run's drags are its replay's drops); design.md A5 (the lesson, which problem comes up, when a review is due); each node's lesson and review minutes written into dag.json, rerun after the dag stage",
    "run": [
     [
      "python3",
@@ -202,7 +201,7 @@
      "../../euclid-book1"
     ]
    ],
-   "note": "durations.json is the declared cost box (note 44 item 3), from its sources.",
+   "note": "durations.json (`klm`: the standard drag, Done and reading speed, each with its source) is a chosen input. Each skill's lesson and review minutes are the typical player's expected time over its item (procedure/durations.py); durations.out.json also holds each item's par for the game's pace rating.",
    "outputs": [
     "durations.out.json",
     "/content/euclid-book1/dag.json"

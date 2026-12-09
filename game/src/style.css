@@ -89,23 +89,16 @@ input.wide { width: 14em; }
 .prompt { margin: 0; font-size: 18px; font-weight: 600; }
 .guide { margin: 0; color: var(--accent); font-weight: 600; }
 .guide .goal { color: var(--ink); }
+/* the piece the walk's next drop drags */
+.canvas .hint { animation: hint 1.4s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { filter: drop-shadow(0 0 2px var(--accent)); } 50% { filter: drop-shadow(0 0 7px var(--accent)); } }
 .stage { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
 .hint { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); } .hint i { flex: 1; height: 4px; border-radius: 2px; background: var(--well); overflow: hidden; } .hint i b { display: block; height: 100%; background: var(--accent); }
 .runner .say { color: var(--bad); }
 
-/* Problem views */
-.numw .numq { font-size: 28px; font-variant-numeric: tabular-nums; } .numw .blank { color: var(--muted); }
-.numa { font-size: 18px; margin: 0; } .numa .blank { color: var(--muted); }
-.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.slots { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-.slots li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 12px; border-radius: 12px; background: var(--well); }
-.slots li.open { background: var(--chip-x); } .slots li.waiting { opacity: .55; } .slots li.directed { outline: 2px solid var(--accent); }
-.slabel { flex: 1 1 200px; min-width: 0; }
-.sval { font-weight: 800; font-variant-numeric: tabular-nums; }
-.chips { display: flex; flex-wrap: wrap; gap: 4px; } .chips button { padding: 3px 10px; min-width: 2.4em; }
-.canvas { overflow-x: auto; }
-.protwrap { display: grid; gap: 4px; } .protractor { max-width: 100%; height: auto; display: block; touch-action: none; } .protwrap p { margin: 0; font-size: 13px; color: var(--muted); }
-.generic .show { background: var(--well); padding: 8px; border-radius: 8px; white-space: pre-wrap; } .generic .offers { display: flex; flex-wrap: wrap; gap: 6px; }
+/* A problem on its component: drawn at the component's own size, scrolled where the card is narrower */
+.card.wide { width: min(948px, 100%); }
+.canvas { max-width: 100%; overflow: auto; }
 .muted { color: var(--muted); } .small { font-size: 13px; } .fail { color: var(--bad); }
 
 .ffwd { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--paper) 88%, transparent); font-size: 18px; line-height: 1; }

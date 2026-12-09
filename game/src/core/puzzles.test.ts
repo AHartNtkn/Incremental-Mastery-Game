@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { addSolution, gap, puzzleBonus, scaled, unionVolume } from "./puzzles";
-import { Session } from "../../../interfaces/src/engine/session";
-import { puzzleItem, scoresOf } from "../../../interfaces/src/engine/puzzle";
-import { puzzleUnits } from "../content/monuments";
-import { CATALOG, PUZZLES } from "../content/stub";
+import { scoresOf } from "../../../interfaces/src/library/puzzle";
+import { records } from "../../../interfaces/src/library/framework";
+import { puzzleSkills } from "../content/monuments";
+import { PUZZLES } from "../content/stub";
 import { buyMonument, canBuyMonument, newCoins, puzzleFactor, puzzleGain, recordSolution, setCoinSchedule, setPuzzles, currentSchedule } from "./coins";
 
 const B = [{ worst: 30, ideal: 24 }, { worst: 4, ideal: 1 }];
@@ -46,17 +46,18 @@ describe("a puzzle pays on the hypervolume its solutions dominate (note 76 Prop.
   });
 });
 
-describe("the puzzle slot runs the puzzle's moves only, in play mode (note 76 Prop. 8 conditions 1, 2)", () => {
+describe("the puzzle slot is the puzzle's workspace, played freely (note 76 Prop. 8 conditions 1, 2)", () => {
   const p = PUZZLES.field;
-  it("offers exactly the puzzle's move kinds and keeps every move, graded or not", () => {
-    const item = puzzleItem(p, puzzleUnits(p, CATALOG));
-    const s = new Session(CATALOG, item, "play");
-    expect(new Set(s.offers().map((m) => m.kind))).toEqual(new Set(p.moves));
-    expect(s.commit({ kind: "resize.area", args: [2, 3] }).accepted).toBe(true);
-    expect(s.submit().ok).toBe(false);
-    expect(s.commit({ kind: "resize.area", args: [4, 9] }).accepted).toBe(true);
-    expect(s.submit().ok).toBe(true);
-    expect(scoresOf(p, s.state, s.moves)).toEqual([26, 2]);
+  it("uses the skills of the components it is built from, keeps every drop, and scores a solution", () => {
+    expect(puzzleSkills(p)).toEqual(["area"]);
+    const pick = (s: typeof start, w: number, h: number) => p.def.moves(s).find((x) => x.w === w && x.h === h)!;
+    const start = p.def.start(p.givens);
+    const a = pick(start, 2, 3);
+    expect(p.solved(a)).toBe(false);
+    const b = pick(a, 4, 9);
+    expect(p.solved(b)).toBe(true);
+    expect(records(b).length).toBe(2);
+    expect(scoresOf(p, b)).toEqual([26, 2]);
   });
 });
 
