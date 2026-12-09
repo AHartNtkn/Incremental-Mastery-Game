@@ -76,11 +76,16 @@
     [
      "python3",
      "tools/problems.py"
+    ],
+    [
+     "python3",
+     "tools/gate_work.py"
     ]
    ],
-   "note": "Each skill's problems are written for it in problems/<node>.json (each problem's givens as a page writes them; a writer solves one first with `tools/problems.py solve <node> '<givens>'`) and its well-known wrong methods in wrong.py, each with its source. The tool works the skill's taught method on each problem with the skill side's solver, sorts the worked solutions by the graph's rules (procedure/dag.py Classifier), computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is not this skill's, that is a sampled one, that a listed wrong method passes, or that repeats one, and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It prints nothing of the skill side but the worked solutions of the writer's own givens.",
+   "note": "Each skill's problems are written for it in problems/<node>.json (each problem's givens as a page writes them; a writer solves one first with `tools/problems.py solve <node> '<givens>'`) and its well-known wrong methods in wrong.py, each with its source. The tool works the skill's taught method on each problem with the skill side's solver, sorts the worked solutions by the graph's rules (procedure/dag.py Classifier), computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is not this skill's, that is a sampled one, that a listed wrong method passes, or that repeats one, and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It prints nothing of the skill side but the worked solutions of the writer's own givens. tools/gate_work.py then publishes each skill's most drags over its problems (gate_work.json), the only thing the puzzle task reads of the skills' problems.",
    "outputs": [
-    "solved/*.json"
+    "solved/*.json",
+    "gate_work.json"
    ]
   },
   {
@@ -110,17 +115,12 @@
      "package",
      "--",
      "grade4"
-    ],
-    [
-     "python3",
-     "tools/gate_work.py"
     ]
    ],
    "note": "One item per skill (scripts/package_items.ts, engine/skill.ts): the skill's problems (solved/) posed on its page, the first the worked example; every move is the component of its step type, judged by the subject's rule on the values it was given. A skill passes when each asked step is made right from that problem's own values. The members posed together are as many as keep a skill-free strategy's pass at or below MAX_GUESS (engine/skillfree.ts); a skill that cannot is listed in items.json findings, as is a problem whose asked step has no component. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
    "outputs": [
     "/interfaces/src/grade4/items.json",
-    "/interfaces/src/grade4/index.ts",
-    "gate_work.json"
+    "/interfaces/src/grade4/index.ts"
    ]
   },
   {
