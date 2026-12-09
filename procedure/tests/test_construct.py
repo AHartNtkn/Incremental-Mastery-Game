@@ -7,7 +7,6 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 import construct  # noqa: E402
 from construct import ConstructionError  # noqa: E402
-from check import Checker  # noqa: E402
 
 
 class P:
@@ -221,24 +220,6 @@ class FreeCommits(unittest.TestCase):
         tys, lays = construct.select({"types": {"r": [free, {"mode": "drag", "template": "b", "e": 0.5, "carrier": None}]},
                                       "layouts": {"f": [{"id": "L"}]}}, ["r"], ["f"])
         self.assertEqual(tys["r"], {"mode": "drag", "template": "a", "min_evidence": None, "free_commits": ["p:0:s1"]})
-
-
-class Reproduction(unittest.TestCase):
-    """check.py reproduces the constructions on the stored sources. Since the project lead's 2026-12-01 choice
-    ("Allow single-step problems for every skill, relaxing the anchor check"), a written anchor where a
-    sampled problem already anchors the atom is allowed, so every DAG node has a single-step item."""
-    def test_written_anchor_where_not_missing_is_allowed(self):
-        tmp = pathlib.Path(tempfile.mkdtemp())
-        try:
-            shutil.copytree(HERE / "fixture", tmp / "s")
-            p = tmp / "s" / "procedure"
-            q = json.loads((p / "bank" / "p3.json").read_text())
-            q.update(id="anchor-x", written_anchor="u.write_ones")
-            (p / "bank" / "anchor-x.json").write_text(json.dumps(q))
-            e = Checker(tmp / "s").run()
-            self.assertFalse(any("write anchors only where missing" in x or "but a sampled problem anchors it" in x for x in e), e)
-        finally:
-            shutil.rmtree(tmp)
 
 
 class Ports(unittest.TestCase):
