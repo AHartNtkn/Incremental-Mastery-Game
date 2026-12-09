@@ -850,6 +850,15 @@ def run(subject):
     listed = proc / "domain" / "collect" / "base.json"
     if listed.exists():
         dag["assumed"] = [b["id"] for b in json.loads(listed.read_text())]
+    # what a player sees a skill called: written for each skill by its id (titles.json), since an id names a
+    # skill for the tools; a skill none is written for yet shows its id
+    named = subject / "titles.json"
+    titles = json.loads(named.read_text()) if named.exists() else {}
+    for n in dag["nodes"]:
+        n["title"] = titles.get(n["id"], n["title"])
+    stale = sorted(set(titles) - {n["id"] for n in dag["nodes"]})
+    if stale:
+        dag["notes"].append(f"titles written for skills the graph no longer has: {stale}")
     (subject / "dag.json").write_text(json.dumps(dag, indent=1, ensure_ascii=False) + "\n")
     # which collected families and problems each skill was found from: the skill side's own record, never
     # read by the making side (procedure/tasks.md)
