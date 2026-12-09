@@ -216,13 +216,17 @@ def work_title(line, heads):
     return any(difflib.SequenceMatcher(None, got, h.lower()).ratio() >= 0.8 for h in heads)
 
 
+# a section number left alone on a line by a page's head ("§22.]")
+SECTION_MARK = re.compile(r"^\W*§\s*\d+\W*$")
+
+
 def text(lines, a, b, names=(), heads=()):
     body = [t.rstrip() for i, t in enumerate(lines[a - 1:b], a)
             if not (running_head(t) or book_head(t) or PAGE_HEAD.match(t.strip()) or title_line(t) or page_mark(t) or FOOTNOTE.match(t)
-                    or HEAD.match(t) and mid_page(lines, i) or work_title(t, heads) or CITATION.search(t))]
+                    or HEAD.match(t) and mid_page(lines, i) or work_title(t, heads) or CITATION.search(t) or SECTION_MARK.match(t))]
     out = CITED_OPEN.sub("", CITED.sub("", "\n".join(body)))
     for n in names:
-        out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b", "—", out)
+        out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b(['’]s\b)?", "—", out)
     out = re.sub(r"\(\s*—\s*\)|\[\s*—\s*\]", "", out)   # an attribution in brackets that was only a name
     return re.sub(r'\n{3,}', '\n\n', out).strip()
 

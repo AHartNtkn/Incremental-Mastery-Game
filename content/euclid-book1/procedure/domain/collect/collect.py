@@ -37,12 +37,16 @@ The base (P "Where the graph starts") is what every collected source treats as a
 is every "what" that every source in sources.json lists. A source that lists nothing leaves the base
 empty, and then every step of every solution belongs to a skill.
 
+ours.json: solutions of our own, {"<problem id>": {"text": ...}}, for a result that collected solutions cite but no
+source solves in full. The problem is the one problems.json already holds, or a new one named ours.<name> with its
+gives, asks_kind (a letter above) and asks. Each is written by its own writer, from the problem alone, using
+only results inside the domain (DOMAIN.md); its solution's id is fixed by the problem it solves.
+
 Parts taught but solved by no problem (P step 1). Every chapter and section heading of every source's teaching
 parts, and of the parts of those sources not collected, was read; a section counts as taught where the source
 explains its subject there, not where it only sets exercises. Each such section has at least one problem on its
 subject that some source solves in full (a source's sections outside Book I's domain, DOMAIN.md, aside), so no
-problem of ours is needed and collected.json holds no solution with ours: true. A source added later is checked
-the same way.
+problem of ours is needed for that. A source added later is checked the same way.
 
 problems.json: every problem with every place it was found. collected.json: the problems some source solves in
 full, each with every source's solution, as job 2 reads them (procedure/solutions.py gives the format): no
@@ -139,6 +143,18 @@ def build():
             errs.append(f"{name}:{n}: =({target}) is no collected problem")
         else:
             problems[target]["found"].append(where)
+    ours = json.loads((HERE / "ours.json").read_text()) if (HERE / "ours.json").exists() else {}
+    for i, o in ours.items():
+        if i not in problems:
+            if not (i.startswith("ours.") and o.get("gives") and o.get("asks") and o.get("asks_kind") in KINDS):
+                errs.append(f"ours.json {i}: no such problem; a new one is named ours.<name> and needs gives, asks_kind "
+                            f"and asks")
+                continue
+            problems[i] = {"id": i, "gives": o["gives"], "asks_kind": KINDS[o["asks_kind"]], "asks": o["asks"], "found": []}
+        if not o.get("text"):
+            continue   # written when its writer returns
+        problems[i]["found"].append({"source": "ours", "solved": True, "text": o["text"], "ours": True,
+                                     "solution": solution_id(f"ours.{i}")})
     for s in sources.values():
         for a in s.get("assumes", []):
             if not (a.get("what") and isinstance(a.get("line"), int) and a.get("says")):
@@ -174,12 +190,13 @@ def main():
     out = sorted(problems.values(), key=lambda p: p["id"])
     collected = []
     for p in out:
-        texts = [(w.pop("solution"), w.pop("text")) for w in p["found"] if "text" in w]
+        texts = [(w.pop("solution"), w.pop("text"), w.pop("ours", False)) for w in p["found"] if "text" in w]
+        p["found"] = [w for w in p["found"] if w["source"] != "ours"]
         if texts:
             collected.append({"id": blind_id(p["id"]),
                               "gives": {f"g{i}": g for i, g in enumerate(p["gives"], 1)},
                               "asks": p["asks"],
-                              "solutions": [{"id": i, "ours": False, "text": t} for i, t in texts]})
+                              "solutions": [{"id": i, "ours": o, "text": t} for i, t, o in texts]})
     collected.sort(key=lambda p: p["id"])
     (HERE / "problems.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     (HERE / "collected.json").write_text(json.dumps(collected, indent=1, ensure_ascii=False) + "\n")
