@@ -118,6 +118,12 @@ def build(collected, divided, labels, answers, base):
     multi = lookup.multi_method_questions(labels)
     asked |= {q for q in multi if any(m in asked for m in multi[q])}
 
+    base_ids = {f"base:{b['id']}" for b in base}
+
+    def is_base(sk):
+        """A skill of the base, or a method of one: never taught, never a node (P "Where the graph starts")."""
+        return sk in base_ids or method_of.get(sk) in base_ids
+
     def question(sk):
         return method_of.get(sk, sk) if method_of.get(sk) in multi else sk
 
@@ -142,10 +148,12 @@ def build(collected, divided, labels, answers, base):
                         case_of.setdefault(k, set()).add(cid)
     groups = {}
     for k, sk in labels["solutions"].items():
+        if is_base(sk):
+            continue
         for g in sorted(case_of.get(k) or {sk}):
             groups.setdefault(g, []).append(k)
     used = {lookup.skill_of(labels, u) for k in split for u in split[k][1]} - set(multi)
-    for sk in (set(sols) | used) - set(groups):
+    for sk in {x for x in set(sols) | used if not is_base(x)} - set(groups):
         groups[sk] = []
 
     # quirks: one problem's skill, not taught in its own right
@@ -156,7 +164,7 @@ def build(collected, divided, labels, answers, base):
 
     def expand(lab, seen=()):
         """The skills a use of `lab` stands for: itself, or for a combination what all its solutions use."""
-        if lab in quirks:
+        if lab in quirks or is_base(lab):
             return set()
         if lab not in combos:
             return {lab}
@@ -234,24 +242,32 @@ def build(collected, divided, labels, answers, base):
         case_uses[g] = sorted(pick(q) for q in case_uses[g] if q in needs[g])
         waiting.discard(g)
 
-    # choosing between methods
+    # choosing between methods: a skill where a problem two methods solve has the same form as another problem
+    # only one of them solves. It is named by what it decides (P step 3, naming item 3): which method a problem of
+    # that form takes, so there is one per form, and it needs the methods it chooses among.
     forms = labels.get("forms") or {}
     solvable = {p: set(v) for p, v in (labels.get("solvable") or {}).items()}
     for p in {k.split(".")[0] for k in labels["solutions"]}:
         solvable.setdefault(p, set()).update(labels["solutions"][k] for k in labels["solutions"] if k.split(".")[0] == p)
+    chosen = {}  # form -> the methods choosing among which is a skill
     for p, ms in sorted(solvable.items()):
-        ms = sorted(m for m in ms if m in nodes)
+        ms = sorted(m for m in ms if m in nodes or m in combos or is_base(m))
+        if len(ms) < 2:
+            continue
+        f = forms.get(p)
+        if f is None:
+            refusals.append(f"{p}: solved by {', '.join(ms)}, but labels.json gives it no form")
+            continue
         for i, a in enumerate(ms):
             for b in ms[i + 1:]:
-                f = forms.get(p)
-                if f is None:
-                    refusals.append(f"{p}: solved by {a} and {b}, but labels.json gives it no form")
-                    continue
                 if any(forms.get(o) == f and len({a, b} & solvable.get(o, set())) == 1 for o in solvable if o != p):
-                    cid = f"choose:{a}|{b}"
-                    prereqs[cid] = {a, b}
-                    case_uses[cid], own_rules[cid] = [], []
-                    nodes[cid] = []
+                    chosen.setdefault(f, set()).update({a, b})
+    for f, ms in sorted(chosen.items()):
+        cid = f"choose:{f}"
+        # a method that is a combination is the skills it uses (its expansion); a base method needs nothing
+        prereqs[cid] = {pick(q) if q in multi else q for q in set().union(*[expand(m) for m in ms])}
+        case_uses[cid], own_rules[cid] = [], []
+        nodes[cid] = []
 
     for g, ps in prereqs.items():
         for a in ps:

@@ -166,9 +166,22 @@ class MethodsAndQuestions(unittest.TestCase):
         s.problem("both", "mul", [("base", ["given:x"]), ("mul", ["s0"])], sol="b")
         s.labels["forms"] = {"both": "F", "a1": "F"}
         s.labels["solvable"] = {"a1": ["add"]}
-        self.assertEqual(s.nodes()["choose:add|mul"]["prereqs"], ["add", "mul"])
+        self.assertEqual(s.nodes()["choose:F"]["prereqs"], ["add", "mul"])
         s.labels["solvable"] = {"a1": ["add", "mul"]}
-        self.assertNotIn("choose:add|mul", s.nodes())
+        self.assertNotIn("choose:F", s.nodes())
+
+
+class Base(unittest.TestCase):
+    def test_a_problem_solved_in_the_base_is_no_skill_and_its_use_needs_nothing(self):
+        s = Subject()
+        s.labels["skills"] = {**SKILLS, "base:fact": {"takes": "two digits", "produces": "their product"}}
+        s.problem("f1", "base:fact", [("base:fact", ["given:x", "given:y"])])
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("base:fact", ["given:x"]), ("twice", ["s0"])])
+        g = dag.build(s.collected, s.divided, s.labels, s.answers, [{"id": "fact"}])[0]
+        n = {x["id"]: x for x in g["nodes"]}
+        self.assertNotIn("base:fact", n)
+        self.assertEqual(n["twice"]["prereqs"], [])
 
 
 class Combinations(unittest.TestCase):
