@@ -60,7 +60,7 @@
 
 **Step 4: connect the skills.** Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A. What produced B's inputs inside some larger collected problem doesn't count. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
 
-**The graph.** A skill is identified by what it takes in and what it produces, and found by the rules of step 3. Where one problem can be solved with different sets of skills, choosing between them is a skill of its own only where other problems of the same form can be solved with just one of them. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
+**The graph.** The graph has one node per skill, and its edges are the ones step 4 draws. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
 
 - *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
 
