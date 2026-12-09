@@ -9,6 +9,7 @@ true in the figure's coordinates (`numeric`), which catches a wrongly
 written rule but proves nothing on its own.
 """
 import importlib.util
+import contextlib
 import math
 import re
 import pathlib
@@ -202,12 +203,26 @@ class Trace:
             return self._cite(rule, inputs, result, reason)
         return self._record(rule, inputs, vals, result, reason, decision, free)
 
+    @contextlib.contextmanager
+    def use(self, name, reason):
+        """A step that uses another skill as a whole, written by the solution: the steps written inside the
+        `with` are that skill's solution on these inputs, beneath the one step (P step 2). `name` names the
+        skill the same way wherever it is used (a lemma's name in tools/lemmas/), so the steps of every use
+        are one skill's solutions."""
+        cid = len(self.calls)
+        self.calls.append({"id": cid, "name": name, "parent": self.open[-1] if self.open else None, "reason": reason})
+        self.open.append(cid)
+        try:
+            yield cid
+        finally:
+            self.open.pop()
+
     def _cite(self, rule, inputs, result, reason):
         """The proposition `rule` used as a whole: a call whose steps are its proof on these inputs. What the
         proof concludes must be what the proposition states of them, fact by fact. Inside a proof only an
         earlier proposition is cited, so no proof assumes what it proves (P "No circular solutions")."""
-        if self.open:
-            outer = self.calls[self.open[-1]]["name"]
+        outer = next((self.calls[c]["name"] for c in reversed(self.open) if self.calls[c]["name"] in PROOFS), None)
+        if outer is not None:
             if not book_order(rule) < book_order(outer):
                 raise ValueError(f"the proof of {outer} cites {rule}, which does not come before it")
         cid = len(self.calls)
