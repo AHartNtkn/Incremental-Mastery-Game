@@ -10,7 +10,11 @@ every number and every piece of wording from the collected problems. So for each
   produces   the checker its result is judged by (the step library's own name)
   contains   the skills its solutions use directly (its prerequisites in dag.json; the ones those contain follow
              from the graph)
-  own_steps  the rules of the step library its solutions apply that are its own, not another skill's
+  own_steps  the rules of the step library that are its own in at least some of its solutions, not another skill's.
+             Whether one step is the player's is that step's own `base` tag: a rule can be base on some values
+             (a digit's value below 1,000) and the skill's own on others (18 thousands is 18,000), and the base
+             is decided per step by its values (P "Where the graph starts")
+  case_uses  the skills only some of its cases use (no edge: an edge needs every case to use it)
   givens     for each given it takes, what kind of value it is: `written`, how its problems write it (a whole
              number, a fraction "n/d", a mixed number "w n/d", a decimal, other writing, a flag, or a list or
              table of these), where the subject's families say so; and `sorts`, the step library's sorts
