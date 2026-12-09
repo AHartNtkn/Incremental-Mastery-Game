@@ -17,6 +17,9 @@ def frac_op(xs,add):
     if not n: return None
     ks,ds=n
     if 'dec' in ks: return 'dec_sum' if add else 'dec_difference'
+    ts=[frac.term(str(x)) for x in xs]
+    if add and len(ts)==2 and sorted(t[0] for t in ts)==['frac','whole'] and all(t[1]<1 for t in ts if t[0]=='frac'):
+        return 'mixed_notation'  # a whole number and a fraction less than 1: the sum is the mixed number they write
     if ks=={'frac'}:
         if len(ds)==1: return 'frac_add_like' if add else 'frac_sub_like'
         if ds<={10,100}: return 'frac_add_tenths_hundredths' if add else None

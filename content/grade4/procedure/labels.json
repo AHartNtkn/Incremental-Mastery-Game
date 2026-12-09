@@ -2582,8 +2582,9 @@
   "difference": [
    "counts_units_in",
    "expanded",
+   "from_expanded",
    "from_unit_counts",
-   "sum"
+   "unit_add_sub"
   ],
   "digit_value_ratio": [
    "unit_times_unit"
@@ -2678,6 +2679,7 @@
    "frac_add_like",
    "frac_compare_common_denominator",
    "times_ten",
+   "unit_add_sub",
    "whole_times_frac"
   ],
   "fact_family": [
@@ -2823,8 +2825,8 @@
   ],
   "from_unit_counts": [
    "compose_units",
-   "sum",
-   "to_decimal"
+   "to_decimal",
+   "unit_add_sub"
   ],
   "groups_of_size": [
    "div_fact_remainder"
@@ -2856,7 +2858,8 @@
   "less_by": [
    "difference",
    "expanded",
-   "from_unit_counts"
+   "from_unit_counts",
+   "unit_add_sub"
   ],
   "measure_compare": [
    "convert",
@@ -2882,7 +2885,8 @@
    "convert",
    "convert_compound",
    "mixed_sum",
-   "sum"
+   "sum",
+   "unit_add_sub"
   ],
   "measure_times": [
    "convert"
@@ -2922,6 +2926,7 @@
    "convert_compound",
    "difference",
    "sum",
+   "unit_add_sub",
    "unit_ratio"
   ],
   "mixed_order": [
@@ -2987,7 +2992,8 @@
    "compose_units",
    "expanded",
    "from_unit_counts",
-   "sum"
+   "sum",
+   "unit_add_sub"
   ],
   "multiple_ones_digits": [
    "product"
@@ -3017,7 +3023,7 @@
   "number_words": [
    "counts_units_in",
    "expanded",
-   "sum"
+   "unit_add_sub"
   ],
   "packages_for_amount": [
    "convert",
@@ -3059,6 +3065,7 @@
    "compose_units",
    "from_unit_counts",
    "sum",
+   "unit_add_sub",
    "unit_times_digit",
    "unit_times_unit"
   ],
@@ -3073,12 +3080,15 @@
    "from_unit_counts",
    "sum",
    "times_ten",
+   "unit_add_sub",
    "unit_times_unit"
   ],
   "product_partial": [
    "expanded",
+   "from_expanded",
    "from_unit_counts",
    "sum",
+   "unit_add_sub",
    "unit_times_digit",
    "unit_times_unit"
   ],
@@ -3166,7 +3176,8 @@
    "more_by"
   ],
   "sum": [
-   "compose_units"
+   "compose_units",
+   "unit_add_sub"
   ],
   "sum_then_times": [
    "product_partial",
@@ -3194,6 +3205,11 @@
    "mixed_sum",
    "mixed_to_fraction",
    "sum"
+  ],
+  "take_away_many_estimate": [
+   "difference",
+   "sum",
+   "unit_add_sub"
   ],
   "tape_sentence": [
    "frac_add_like",
@@ -3241,11 +3257,23 @@
    "whole_as_fraction",
    "whole_times_frac"
   ],
+  "total_with_mores_estimate": [
+   "sum",
+   "unit_add_sub"
+  ],
   "turn_fraction_angle": [
    "angle_measure_drawn"
   ],
   "unfolded_perimeter": [
    "times_ten"
+  ],
+  "unit_add_bundle": [
+   "unit_add_sub"
+  ],
+  "unit_add_sub": [
+   "compose_units",
+   "counts_units_in",
+   "from_unit_counts"
   ],
   "unit_ratio": [
    "convert",
@@ -3268,8 +3296,8 @@
   "whole_run_sum": [
    "divide",
    "product",
-   "sum",
-   "times_ten"
+   "times_ten",
+   "unit_add_sub"
   ],
   "whole_times_frac": [
    "mixed_notation",
@@ -3295,32 +3323,32 @@
  },
  "skills": {
   "all_claim_test": {
-   "produces": "whether it is true, and a number that shows it false if not",
-   "takes": "a statement that every whole number of some kind (in a range, if one is given) has a property"
+   "produces": "true or false; when false, a whole number for which it fails",
+   "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
   },
   "all_segments": {
-   "produces": "every segment joining two of them",
-   "takes": "points, no three in a line"
+   "produces": "all the segments with two of the points as endpoints",
+   "takes": "several points with no three on one line"
   },
   "amount_more_by": {
    "produces": "the amount d more than a",
    "takes": "an amount a and an amount d of the same kind, each in one unit or two, and maybe the unit asked"
   },
   "angle_classify_drawn": {
-   "produces": "whether it is acute, right, obtuse or straight",
-   "takes": "a drawn angle (two rays from one point)"
+   "produces": "its kind: acute, right, obtuse or straight",
+   "takes": "a drawn angle"
   },
   "angle_from_corners": {
-   "produces": "the measure of the angle they make",
-   "takes": "corners of known shapes placed side by side at one point, together making an angle"
+   "produces": "the measure of the angle they fill",
+   "takes": "corners of shapes whose angles are known, fitted together at one point"
   },
   "angle_measure_drawn": {
    "produces": "its measure in degrees",
-   "takes": "a drawn angle and a protractor"
+   "takes": "a drawn angle, with a protractor to hand"
   },
   "angle_missing_part": {
-   "produces": "the measure of each unknown part",
-   "takes": "a whole angle (right, straight or full turn), the measures of some of its parts, and a count n of equal unknown parts"
+   "produces": "the measure of one unknown part",
+   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown"
   },
   "angle_turn_fraction": {
    "produces": "what fraction of a full turn it is",
@@ -3335,20 +3363,20 @@
    "takes": "a measure d"
   },
   "area_model_divide": {
-   "produces": "the other side of each part and of the whole rectangle",
-   "takes": "an area diagram: a rectangle with one side w, its area split into parts of the given areas and an area left over that makes no part (0 if none); the other side's parts are labelled with their lengths, or not (lengths None)"
+   "produces": "the length of each part along the other side, and that whole side",
+   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder"
   },
   "area_rows_equiv": {
-   "produces": "the shaded area with the rows drawn: as a fraction in (d × r)-ths, as a sum of unit fractions and as a whole number times a unit fraction",
-   "takes": "an area model: a rectangle cut into d equal columns with n shaded, and a count r of equal rows"
+   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
+   "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
   },
   "array_part_plus_times": {
    "produces": "the two amounts together",
    "takes": "r rows of c, and a whole number k: a second amount is k times r × c"
   },
   "as_whole_times_unit": {
-   "produces": "n/d written as a whole number times a unit fraction",
-   "takes": "a fraction n/d"
+   "produces": "the fraction as its numerator times the unit fraction of its denominator",
+   "takes": "a fraction"
   },
   "base:add_sub_within_1000": {
    "produces": "a + b (or a − b)",
@@ -3367,12 +3395,12 @@
    "takes": "whole numbers a and b, each 0 to 9"
   },
   "benchmark_nearest": {
-   "produces": "where x lies relative to 0, 1/2 and 1, and which of them it is nearest",
-   "takes": "a fraction x between 0 and 1"
+   "produces": "which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "takes": "a fraction between 0 and 1"
   },
   "border_area": {
-   "produces": "the area of the border they leave uncovered",
-   "takes": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border"
+   "produces": "the area of the border left showing",
+   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
   },
   "chain_more_total": {
    "produces": "a + b + c",
@@ -3383,8 +3411,8 @@
    "takes": "an end amount and how much it grew"
   },
   "claim_true": {
-   "produces": "whether it is true, and why",
-   "takes": "a general statement about shapes"
+   "produces": "true or false, with the reason",
+   "takes": "a general claim about a kind of shape"
   },
   "clock_angle": {
    "produces": "the measure of the smaller angle between the clock's hands",
@@ -3399,8 +3427,8 @@
    "takes": "a whole number n and two numbers a < n < b"
   },
   "coins_value_cents": {
-   "produces": "their total value in cents",
-   "takes": "counts of coins (pennies, dimes, quarters)"
+   "produces": "what they are worth in cents",
+   "takes": "numbers of pennies, dimes and quarters"
   },
   "collections_compare": {
    "produces": "which collection's total size is greater",
@@ -3419,72 +3447,72 @@
    "takes": "fractions x and y"
   },
   "common_factor_among": {
-   "produces": "the candidates that are factors of every one of the numbers",
-   "takes": "whole numbers and a list of candidates"
+   "produces": "the candidates that divide every one of the whole numbers",
+   "takes": "several whole numbers and some candidate numbers"
   },
   "compare_difference": {
-   "produces": "how much more a is than b",
-   "takes": "amounts a and b"
+   "produces": "how much the larger exceeds the smaller",
+   "takes": "two amounts"
   },
   "compare_with_more": {
    "produces": "a and the second amount compared with >, < or =",
    "takes": "an amount a and an amount d: a second amount is d more than a"
   },
   "complete_symmetric": {
-   "produces": "the whole figure that has the line as a line of symmetry",
-   "takes": "half of a figure and a line"
+   "produces": "the whole figure, symmetric about the line",
+   "takes": "half a figure and a line along its edge"
   },
   "compose_units": {
-   "produces": "the same amount as a count of the next larger unit and a count of u less than 10",
-   "takes": "a count c of a place-value unit u"
+   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
+   "takes": "a count of ten or more of one place-value unit"
   },
   "construct_with_attributes": {
-   "produces": "such a shape drawn with ruler and angle tools (protractor or right angle template), and its most specific name",
-   "takes": "attribute counts a shape must have (sides, equal sides, kinds of angles, parallel pairs) and the paper it is drawn on (plain, square grid or triangular grid)"
+   "produces": "a drawing of such a shape and its most specific name",
+   "takes": "the attributes a shape must have (numbers of sides, equal sides, angle kinds, parallel sides) and the kind of paper to draw on"
   },
   "containers_for_groups": {
    "produces": "the fewest containers that hold all k groups",
    "takes": "k equal groups of size x and a container size c"
   },
   "containers_needed": {
-   "produces": "the fewest containers that hold them all",
-   "takes": "a count given as a × b and a container size k"
+   "produces": "the least number of containers that holds every item",
+   "takes": "a number of items given as a product, and how many one container holds"
   },
   "conversion_scale_claim": {
    "produces": "whether k times a's amount in the smaller unit gives k × a in the smaller unit, and why",
    "takes": "an amount a in a unit, a whole number k, and a smaller unit"
   },
   "conversion_table": {
-   "produces": "each count in the smaller unit (a two-column table), and the rule that converts them",
-   "takes": "a larger unit and a smaller unit of the same kind, and a list of counts of the larger unit"
+   "produces": "those amounts in the smaller unit as a table, and the rule from one column to the other",
+   "takes": "two units of one kind and some amounts in the larger"
   },
   "convert": {
-   "produces": "q in the smaller unit",
-   "takes": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind"
+   "produces": "the amount in the smaller unit",
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
   },
   "convert_check": {
-   "produces": "whether the claim is right, and if not the right amount",
-   "takes": "an amount in a unit, a smaller unit of the same kind, and a claimed amount in the smaller unit"
+   "produces": "whether the proposed value is right, and the right value if not",
+   "takes": "an amount, a smaller unit of the same kind, and a proposed value in that unit"
   },
   "convert_compound": {
-   "produces": "the amount in the smaller unit",
-   "takes": "an amount in two units and the smaller unit"
+   "produces": "the amount in the smaller unit alone",
+   "takes": "an amount written in two units of one kind"
   },
   "convert_to_mixed": {
-   "produces": "the amount as a whole count of the larger unit and the rest in the smaller",
-   "takes": "an amount in a unit and a larger unit of the same kind"
+   "produces": "the amount as whole larger units with the remainder in the smaller unit",
+   "takes": "an amount in one unit and a larger unit of the same kind"
   },
   "convert_up": {
    "produces": "the amount in the larger unit",
-   "takes": "an amount in a unit and a larger unit of the same kind"
+   "takes": "an amount in one unit and a larger unit of the same kind"
   },
   "corner_by_fitting": {
-   "produces": "the measure of the corner",
-   "takes": "a shape and one of its corners, copies of which fit around a point corner to corner"
+   "produces": "the measure of that corner",
+   "takes": "a shape, copies of one of whose corners fill the space around a point"
   },
   "count_affordable": {
-   "produces": "the greatest number of items the money buys",
-   "takes": "an amount of money and a price"
+   "produces": "the most items the money pays for",
+   "takes": "a sum of money and the price of one item"
   },
   "count_multiples_upto": {
    "produces": "how many multiples of k there are from 1 to n",
@@ -3503,8 +3531,8 @@
    "takes": "an amount x and a unit fraction u"
   },
   "counts_units_in": {
-   "produces": "how many u they make",
-   "takes": "counts of place-value units and a smaller unit u"
+   "produces": "how many of the smaller unit the amount is",
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
   },
   "crossing_lines_angles": {
    "produces": "the measures of the other angles",
@@ -3515,52 +3543,52 @@
    "takes": "a length L, a piece c cut off it, and a whole number k: what is left is k times a second length"
   },
   "data_range": {
-   "produces": "the difference between the greatest and least",
-   "takes": "a list of measurements (or a line plot)"
+   "produces": "the largest minus the smallest",
+   "takes": "a set of measurements"
   },
   "data_total": {
    "produces": "their total",
    "takes": "a list of measurements (or a line plot)"
   },
   "dec_compare": {
-   "produces": "which is greater (or that they are equal)",
-   "takes": "decimals x and y"
+   "produces": "which is greater, or that they are equal",
+   "takes": "two decimals"
   },
   "dec_difference": {
    "produces": "their difference as a decimal",
    "takes": "two numbers written as decimals, the first at least the second"
   },
   "dec_equal_test": {
-   "produces": "whether they are equal",
-   "takes": "two numbers, each a decimal or a fraction in tenths or hundredths"
+   "produces": "whether they are the same number",
+   "takes": "two numbers in tenths or hundredths, each written as a decimal or a fraction"
   },
   "dec_expanded": {
-   "produces": "its expanded form, each term a digit times its unit, with the units written as fractions, as decimals, or both ways",
-   "takes": "a number with tenths or hundredths, given as counts of place-value units, a decimal or a mixed number"
+   "produces": "the number as a sum of digits times place-value units, the units written as fractions, decimals or both",
+   "takes": "a number with tenths or hundredths, as a decimal, a mixed number or counts of units"
   },
   "dec_greater_among": {
    "produces": "the decimals in the list greater than x",
    "takes": "a decimal x and a list of decimals"
   },
   "dec_order": {
-   "produces": "the list in that order",
-   "takes": "a list of decimals and a direction"
+   "produces": "the decimals in that order",
+   "takes": "several decimals and whether to go up or down"
   },
   "dec_sum": {
-   "produces": "their sum",
-   "takes": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers"
+   "produces": "the total",
+   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
   },
   "dec_units_in": {
-   "produces": "how many u make x",
-   "takes": "a decimal x and a unit u (tenths or hundredths)"
+   "produces": "how many of that unit the decimal is",
+   "takes": "a decimal and a unit, tenths or hundredths"
   },
   "dec_words": {
    "produces": "x in words",
    "takes": "a decimal x"
   },
   "decimal_to_fraction": {
-   "produces": "it written as a fraction in tenths or hundredths",
-   "takes": "a decimal x"
+   "produces": "the same number as a fraction over 10 or 100",
+   "takes": "a decimal with tenths or hundredths"
   },
   "diagonal_quarters": {
    "produces": "whether the 4 pieces are fourths of it (equal in area)",
@@ -3583,24 +3611,24 @@
    "takes": "a whole number n, a place in it and a divisor b"
   },
   "digit_places_compare": {
-   "produces": "in which of the two places the digit has the greater value",
-   "takes": "a number and two of its places holding the same digit"
+   "produces": "which of the two places gives that digit the larger value",
+   "takes": "a number in which one digit appears in two places"
   },
   "digit_value": {
-   "produces": "the value of that digit",
-   "takes": "a whole number n and a place in it (or a digit that occurs once)"
+   "produces": "what the digit in that place is worth",
+   "takes": "a whole number and one of its places"
   },
   "digit_value_ratio": {
-   "produces": "how many times the value of g in the second is the value of g in the first",
-   "takes": "two whole numbers each with digit g once"
+   "produces": "how many times its value in one is its value in the other",
+   "takes": "two whole numbers that share a digit, appearing once in each"
   },
   "digit_values_compare": {
    "produces": "how the values of the d's compare (how many times one is another)",
    "takes": "a whole number n and a digit d that appears in it more than once"
   },
   "digits_number_rounding": {
-   "produces": "a number made of the digits that rounds to t at the nearest u",
-   "takes": "digits to use once each, a unit u, a target t, and which (any, greatest or least)"
+   "produces": "a number built from the digits that rounds to the target at that unit",
+   "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted"
   },
   "distribute_over_mixed": {
    "produces": "it written as (k × w) + (k × f)",
@@ -3635,8 +3663,8 @@
    "takes": "a whole number a and a one-digit divisor b"
   },
   "divides_test": {
-   "produces": "whether k is a factor of n (n is a multiple of k)",
-   "takes": "whole numbers k and n"
+   "produces": "whether the first is a factor of the second",
+   "takes": "two whole numbers"
   },
   "division_claim_check": {
    "produces": "whether the claim is right, and if not, what is wrong and the right quotient and remainder",
@@ -3647,12 +3675,12 @@
    "takes": "a division a ÷ b of a two-digit whole number"
   },
   "draw_angle": {
-   "produces": "a second ray from the same endpoint making a d° angle",
-   "takes": "a ray and a measure d"
+   "produces": "a second ray from its endpoint that makes an angle of that size",
+   "takes": "a ray and a number of degrees"
   },
   "draw_named": {
-   "produces": "a drawing of it, and its name in symbols",
-   "takes": "a kind of figure (segment, line, ray or angle) and the named points it must pass through or start at"
+   "produces": "the figure drawn through them and its name in symbols",
+   "takes": "a kind of figure (segment, ray, line or angle) and labelled points it must use"
   },
   "draw_parallel": {
    "produces": "a line parallel to it",
@@ -3667,8 +3695,8 @@
    "takes": "a start time and an end time, and a unit of time"
   },
   "enough_for": {
-   "produces": "whether the amount is enough for all n",
-   "takes": "an amount, a count n and the amount each of the n needs (maybe in another unit)"
+   "produces": "whether the amount covers all of them",
+   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit"
   },
   "equal_amounts_among": {
    "produces": "the labels whose amounts are equal",
@@ -3683,8 +3711,8 @@
    "takes": "an equation (a product or quotient) and a whole number k"
   },
   "equation_true_fix": {
-   "produces": "whether it is true, and if it is false a right side that makes it true",
-   "takes": "an equation in whole numbers, fractions and mixed numbers"
+   "produces": "whether it holds, and a right-hand side that would make it hold if not",
+   "takes": "an equation with whole numbers, fractions or mixed numbers"
   },
   "equiv_all": {
    "produces": "whether they are all equal",
@@ -3695,12 +3723,12 @@
    "takes": "a fraction x"
   },
   "equiv_fix": {
-   "produces": "whether it is true, and if not, a right-hand side that makes it true",
-   "takes": "a statement x = y between two fractions"
+   "produces": "whether it holds, and a corrected right-hand side if not",
+   "takes": "a claimed equality between two fractions"
   },
   "equiv_into_parts": {
-   "produces": "the equal fraction made by cutting n/d into p equal parts",
-   "takes": "a fraction n/d and a count p of equal parts (a multiple of n)"
+   "produces": "the equal fraction got by cutting it into that many pieces",
+   "takes": "a fraction and a number of equal pieces that is a multiple of its numerator"
   },
   "equiv_many": {
    "produces": "k different fractions equal to x",
@@ -3711,68 +3739,68 @@
    "takes": "area models of equal rectangles showing equal fractions, each cut into 2 more equal parts than the last with 1 more part shaded"
   },
   "equiv_odd_one_out": {
-   "produces": "the one not equal to the others, and how you know",
-   "takes": "a list of fractions, all but one equal"
+   "produces": "the one that differs, and the reason",
+   "takes": "several fractions of which all but one are equal"
   },
   "equiv_reduce": {
-   "produces": "the fraction made by dividing x's numerator and denominator by k",
-   "takes": "a fraction x and a common factor k of its numerator and denominator"
+   "produces": "the equal fraction with both divided by that number",
+   "takes": "a fraction and a number that divides both its numerator and denominator"
   },
   "equiv_scale": {
-   "produces": "the fraction made by multiplying x's numerator and denominator by k",
-   "takes": "a fraction x and a whole number k"
+   "produces": "the equal fraction with numerator and denominator both multiplied by that number",
+   "takes": "a fraction and a whole number"
   },
   "equiv_show": {
    "produces": "a demonstration that x = y",
    "takes": "fractions x and y that are equal"
   },
   "equiv_test": {
-   "produces": "whether x = y",
-   "takes": "fractions x and y"
+   "produces": "whether they are equal",
+   "takes": "two fractions"
   },
   "equiv_with_denominator": {
-   "produces": "the fraction with denominator d equal to x, or that there is none",
-   "takes": "a fraction x and a denominator d"
+   "produces": "the equal fraction with that denominator, or that none exists",
+   "takes": "a fraction and a target denominator"
   },
   "estimate_closer": {
    "produces": "which estimate is closer to its value",
    "takes": "an expression x − y (or x + y) in mixed numbers and two estimates of it"
   },
   "estimate_quotient": {
-   "produces": "about how many times as many a is as b",
-   "takes": "whole numbers a and b"
+   "produces": "roughly how many times the second fits into the first",
+   "takes": "two whole numbers"
   },
   "expanded": {
-   "produces": "n in expanded form",
-   "takes": "a whole number n"
+   "produces": "the number as a sum of each digit times its place value",
+   "takes": "a whole number"
   },
   "expr_compare": {
-   "produces": "whether they are equal",
-   "takes": "two expressions in fractions and whole numbers (sums, differences, products)"
+   "produces": "whether they have the same value",
+   "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
   },
   "fact_family": {
-   "produces": "the two addition and two subtraction sentences relating them",
+   "produces": "the two addition and two subtraction equations they make",
    "takes": "three numbers, one the sum of the other two"
   },
   "factor_pairs": {
-   "produces": "every factor pair of n",
-   "takes": "a whole number n"
+   "produces": "all pairs of whole numbers whose product is that number",
+   "takes": "a whole number"
   },
   "factor_regroup": {
-   "produces": "n written as c × (d × q) with a = c × d, showing c and d are factors of n too",
-   "takes": "a whole number n = a × q (a may be left for the learner to find: None), and a factor d of a"
+   "produces": "the number regrouped as a product of three factors, showing more of its factors",
+   "takes": "a whole number written as a product, and a factor of one of its factors"
   },
   "factors": {
-   "produces": "every factor of n",
-   "takes": "a whole number n"
+   "produces": "all its factors",
+   "takes": "a whole number"
   },
   "figure_angle": {
-   "produces": "that angle's measure",
-   "takes": "lines and rays through one point (named by points on them, with any right angles marked), the measures of some angles there, and one angle to find"
+   "produces": "the measure of a named angle at that point",
+   "takes": "rays and lines meeting at one point, some angles there measured or marked right"
   },
   "figure_claim_true": {
-   "produces": "whether the statement is true, and why",
-   "takes": "a drawn figure with its stated facts, and a statement about it"
+   "produces": "true or false, with the reason",
+   "takes": "a figure with what is known about it, and a claim about it"
   },
   "fits_under": {
    "produces": "the amounts in the list that can be added to a without going over L",
@@ -3780,7 +3808,7 @@
   },
   "forms_compare": {
    "produces": "which is greater, or that they are equal",
-   "takes": "two whole numbers, each given in standard form, expanded form, words, as counts of place-value units, or as the sum or difference of two such ({\"sum\": [x, y]}, {\"difference\": [x, y]})"
+   "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such"
   },
   "frac_add_like": {
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -3795,8 +3823,8 @@
    "takes": "fractions whose denominators differ, one a multiple of the other"
   },
   "frac_as_whole_times": {
-   "produces": "n/d written as a whole number times a fraction other than a unit fraction (or several ways)",
-   "takes": "a fraction n/d"
+   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
+   "takes": "a fraction"
   },
   "frac_compare_as_mixed": {
    "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
@@ -3831,16 +3859,16 @@
    "takes": "a fraction or mixed number"
   },
   "frac_estimate_difference": {
-   "produces": "an estimate of x − y, from x and y rounded to benchmark numbers (wholes or halves)",
-   "takes": "fractions or mixed numbers x ≥ y"
+   "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
+   "takes": "two fractions or mixed numbers, the first not less than the second"
   },
   "frac_estimate_sum": {
-   "produces": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
-   "takes": "fractions or mixed numbers x and y"
+   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
+   "takes": "two fractions or mixed numbers"
   },
   "frac_greatest": {
-   "produces": "the greatest of them",
-   "takes": "a list of fractions"
+   "produces": "the largest",
+   "takes": "several fractions"
   },
   "frac_less_than": {
    "produces": "a fraction less than b",
@@ -3848,43 +3876,43 @@
   },
   "frac_missing_addend": {
    "produces": "the unknown addend",
-   "takes": "an equation with one addend unknown: ? + b = s or a + ? = s, in fractions or mixed numbers"
+   "takes": "an addition equation in fractions or mixed numbers with one addend unknown"
   },
   "frac_model_make": {
-   "produces": "a model of it: wholes cut into d equal parts, n of them shaded",
-   "takes": "a fraction n/d"
+   "produces": "a picture of wholes cut into as many equal parts as the denominator, with as many parts shaded as the numerator",
+   "takes": "a fraction"
   },
   "frac_model_read": {
-   "produces": "the fraction the shaded parts show, each whole being 1",
-   "takes": "a shaded model"
+   "produces": "the fraction shaded, taking each whole as 1",
+   "takes": "a picture of wholes cut into equal parts, some shaded"
   },
   "frac_of_unequal_wholes": {
    "produces": "how x of one whole can be more than y of another whole",
    "takes": "fractions x < y"
   },
   "frac_order": {
-   "produces": "the list from least to greatest",
-   "takes": "a list of fractions"
+   "produces": "the fractions from least to greatest",
+   "takes": "several fractions"
   },
   "frac_run_sum": {
-   "produces": "the sum 0/n + 1/n + 2/n + ... + n/n",
-   "takes": "a denominator n"
+   "produces": "the sum of every fraction with that denominator from zero up to one whole",
+   "takes": "a denominator"
   },
   "frac_sub_like": {
    "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)",
    "takes": "fractions x ≥ y with the same denominator"
   },
   "frac_vs_benchmark": {
-   "produces": "whether x is less than, equal to or greater than b",
-   "takes": "a fraction x and a benchmark b (1/2 or 1)"
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "takes": "a fraction and either 1/2 or 1"
   },
   "from_expanded": {
-   "produces": "the number in standard form",
-   "takes": "a sum of place values (expanded form)"
+   "produces": "the number written with digits",
+   "takes": "a number written as a sum of place values"
   },
   "from_unit_counts": {
-   "produces": "the number in standard form",
-   "takes": "counts of place-value units"
+   "produces": "the number written with digits",
+   "takes": "an amount written as counts of place-value units"
   },
   "full_groups_count": {
    "produces": "how many full groups of x the total makes before what is left is less than x",
@@ -3900,11 +3928,11 @@
   },
   "greatest_least": {
    "produces": "that number",
-   "takes": "a list of numbers and which (greatest or least)"
+   "takes": "several numbers, and whether the greatest or least is wanted"
   },
   "greatest_multiple_below": {
-   "produces": "the greatest multiple of k less than n",
-   "takes": "a whole number k and a bound n"
+   "produces": "its largest multiple below the bound",
+   "takes": "a whole number and a bound"
   },
   "groups_area_expression": {
    "produces": "an area model of them and an expression for the total area",
@@ -3935,40 +3963,40 @@
    "takes": "a count k and an amount x (k amounts of x in all), and a piece size s"
   },
   "groups_rescale": {
-   "produces": "the total of m such groups",
-   "takes": "the total t of n equal groups, and a count m"
+   "produces": "the total of that many groups",
+   "takes": "the total of some number of equal groups, and another number of groups"
   },
   "groups_scaled_total": {
    "produces": "the total of k_g times as many groups, each k_x times as large",
    "takes": "a count of groups g and a group size x, and whole numbers k_g and k_x"
   },
   "groups_total": {
-   "produces": "how much in all",
-   "takes": "k equal groups, each of size x (a whole number or fraction)"
+   "produces": "the total",
+   "takes": "a number of equal groups and the size of one (whole or fraction)"
   },
   "groups_total_less_many": {
    "produces": "how much is left",
    "takes": "k equal groups of size x, and amounts taken away from their total"
   },
   "has_perpendicular": {
-   "produces": "whether two of its sides are perpendicular",
+   "produces": "whether any two of its sides are perpendicular",
    "takes": "a drawn shape"
   },
   "hour_turn": {
-   "produces": "how many degrees the hour hand turns between them",
-   "takes": "a start and end time"
+   "produces": "how many degrees the hour hand turns from one to the other",
+   "takes": "a starting and an ending time"
   },
   "how_many_fit": {
-   "produces": "how many pieces of size s make A",
-   "takes": "an amount A and a piece size s (in units of the same kind, maybe different units)"
+   "produces": "how many pieces make the total",
+   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
   },
   "kinds_differ": {
    "produces": "the attributes that tell them apart",
    "takes": "two kinds of shape (named), neither a special case of the other"
   },
   "labelled_differ_by": {
-   "produces": "the label whose amount is d more (or less) than that label's",
-   "takes": "a table of labelled amounts, one label, an amount d and a direction (more or less)"
+   "produces": "the name whose amount differs from that one by that much in that direction",
+   "takes": "a table of named amounts, one name, a difference and whether more or less is meant"
   },
   "labelled_times": {
    "produces": "the label whose amount is k times a",
@@ -3983,20 +4011,20 @@
    "takes": "a start amount and k equal groups of size x taken from it"
   },
   "less_by": {
-   "produces": "the number d less than n (the number that is d less than n)",
-   "takes": "a whole number n and an amount d"
+   "produces": "the number that much smaller",
+   "takes": "a whole number and an amount"
   },
   "less_by_chain": {
    "produces": "the last amount",
    "takes": "an amount a and amounts d1, d2, ...: the second amount is d1 less than a, the third d2 less than the second, and so on"
   },
   "line_plot_make": {
-   "produces": "a line plot of them",
-   "takes": "a list of measurements"
+   "produces": "a line plot showing them",
+   "takes": "a set of measurements"
   },
   "lines_relation": {
-   "produces": "whether they are parallel, perpendicular, or neither",
-   "takes": "a drawing with named points, and two of its lines or sides named by their endpoints"
+   "produces": "whether the two are parallel, perpendicular or neither",
+   "takes": "a figure with labelled points and two of its lines or sides"
   },
   "make_with_units": {
    "produces": "a number of each unit that together make x (or every such combination)",
@@ -4007,8 +4035,8 @@
    "takes": "two amounts of the same kind in different units, and a unit"
   },
   "measure_compare": {
-   "produces": "which is greater (or that they are equal)",
-   "takes": "two amounts of the same kind, each in its own unit (or given as an expression)"
+   "produces": "which is greater, or that they are equal",
+   "takes": "two amounts of one kind, each in its own unit or as an expression"
   },
   "measure_difference": {
    "produces": "a − b in the smaller unit",
@@ -4020,31 +4048,31 @@
   },
   "measure_order": {
    "produces": "the amounts in that order",
-   "takes": "amounts of the same kind in different units, and a direction"
+   "takes": "amounts of one kind in various units, and whether to go up or down"
   },
   "measure_relation_true": {
-   "produces": "whether the relation holds, and why",
-   "takes": "two amounts of the same kind, each in its own unit, and a relation between them (<, > or =)"
+   "produces": "whether the relation holds, and the reason",
+   "takes": "two amounts of one kind in their own units, and a relation (<, > or =)"
   },
   "measure_sum": {
    "produces": "their total in that unit",
-   "takes": "amounts of the same kind in different units, and a unit"
+   "takes": "amounts of one kind in various units, and the unit wanted"
   },
   "measure_times": {
-   "produces": "how many times as much a is as b",
-   "takes": "amounts a and b of the same kind in different units"
+   "produces": "how many times the second the first is",
+   "takes": "two amounts of one kind in different units"
   },
   "minute_turn": {
-   "produces": "how many degrees the minute hand turns in it",
-   "takes": "a length of time, or a start and end time"
+   "produces": "how many degrees the minute hand turns over it",
+   "takes": "a time span, or a starting and an ending time"
   },
   "missing_addend": {
    "produces": "the unknown addend",
    "takes": "an equation a + ? = s (or ? + b = s) in whole numbers"
   },
   "missing_digit_compare": {
-   "produces": "which is greater, for every value of the digit (or for which values)",
-   "takes": "two whole numbers with one unknown digit each, the same digit in both (where it goes in each)"
+   "produces": "which number is greater for each value the digit could take",
+   "takes": "two whole numbers sharing one unknown digit, placed in each"
   },
   "missing_digit_round": {
    "produces": "every digit that makes the number round to t at the nearest u",
@@ -4052,11 +4080,11 @@
   },
   "missing_factor": {
    "produces": "the unknown factor",
-   "takes": "an equation a × ? = p or ? × b = p in whole numbers"
+   "takes": "a multiplication equation in whole numbers with one factor unknown"
   },
   "missing_part": {
    "produces": "the other part",
-   "takes": "a whole amount and one of its two parts"
+   "takes": "a whole and one of its two parts"
   },
   "missing_part_groups": {
    "produces": "the one unknown part",
@@ -4075,16 +4103,16 @@
    "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
   },
   "mixed_difference": {
-   "produces": "a − b",
-   "takes": "amounts a ≥ b of the same kind, each in one unit or two, and `unit` 'any' or 'mixed' as in mixed_sum"
+   "produces": "the larger minus the smaller",
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
   },
   "mixed_notation": {
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
    "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
   },
   "mixed_order": {
-   "produces": "the list in that order",
-   "takes": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction"
+   "produces": "the numbers in that order",
+   "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
   },
   "mixed_rename": {
    "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
@@ -4112,10 +4140,10 @@
   },
   "mixed_sum": {
    "produces": "their total",
-   "takes": "amounts of the same kind, each in one unit or two, and how the answer is asked: `unit` 'any' (no unit named) or 'mixed' (a count of the larger unit and the rest in the smaller)"
+   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
   },
   "mixed_to_fraction": {
-   "produces": "it written as a fraction with the same denominator",
+   "produces": "the same number as a single fraction over its denominator",
    "takes": "a mixed number"
   },
   "mixed_units_in": {
@@ -4127,8 +4155,8 @@
    "takes": "a shaded model of tenths or hundredths (hundredths grids)"
   },
   "money_as_dollars": {
-   "produces": "their total value as a fraction of a dollar and as a decimal number of dollars",
-   "takes": "counts of coins (pennies, dimes, quarters)"
+   "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
+   "takes": "numbers of pennies, dimes and quarters"
   },
   "money_missing_part": {
    "produces": "how much more the first is than the second, as a decimal number of dollars",
@@ -4139,12 +4167,12 @@
    "takes": "amounts of money, each given as counts of dollars and coins, and a price"
   },
   "money_sum": {
-   "produces": "their total in dollars, as a decimal or as a fraction of a dollar",
-   "takes": "two amounts of money, each given as counts of dollars and coins"
+   "produces": "their total in dollars, as a decimal or a fraction",
+   "takes": "two sums of money, each as dollars and coins"
   },
   "more_by": {
-   "produces": "the number d more than n",
-   "takes": "a whole number n and an amount d"
+   "produces": "the number that much larger",
+   "takes": "a whole number and an amount"
   },
   "more_than_least": {
    "produces": "how much more a is than the least of the others",
@@ -4155,16 +4183,16 @@
    "takes": "a whole number b and a multiple v of it"
   },
   "multiple_ones_digits": {
-   "produces": "every digit the ones place of a multiple of k can have",
-   "takes": "a whole number k"
+   "produces": "every digit that can be in the ones place of one of its multiples",
+   "takes": "a whole number"
   },
   "multiples_upto": {
-   "produces": "every multiple of k from k up to the limit",
-   "takes": "a whole number k (or several) and a limit n (or: until a multiple of m)"
+   "produces": "all its multiples from itself up to the limit",
+   "takes": "a whole number and a limit"
   },
   "name_drawn_shape": {
    "produces": "its attributes and its most specific name",
-   "takes": "a drawn shape, with the facts known about its parts"
+   "takes": "a drawn shape and what is known about its sides and angles"
   },
   "name_parts": {
    "produces": "its sides as segments and its angles, named",
@@ -4179,12 +4207,12 @@
    "takes": "number lines from 0 to 1, each cut into its own number of equal parts, and a fraction 1/d"
   },
   "nl_locate": {
-   "produces": "the mark (or place between marks) where x lies",
-   "takes": "a number line and a number x"
+   "produces": "where the number falls on the line",
+   "takes": "a marked number line and a number"
   },
   "nl_plot_benchmarks": {
-   "produces": "a point for each fraction",
-   "takes": "fractions between whole numbers w and w + 1, and a number line with only w, w + 1/2 and w + 1 marked"
+   "produces": "each fraction placed on the line",
+   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between"
   },
   "nl_read": {
    "produces": "the number at the point",
@@ -4199,24 +4227,24 @@
    "takes": "a figure drawn with no lengths, its shape described"
   },
   "num_compare_forms": {
-   "produces": "which is greater (or that they are equal)",
-   "takes": "two numbers written in different forms (decimal, fraction, mixed number or counts of place-value units)"
+   "produces": "which is greater, or that they are equal",
+   "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
   },
   "number_words": {
-   "produces": "n in words",
-   "takes": "a whole number n"
+   "produces": "the number written in words",
+   "takes": "a whole number"
   },
   "one_plus_products": {
    "produces": "n/d written as d × 1/d plus a whole number times 1/d",
    "takes": "a fraction n/d greater than 1"
   },
   "ordered_factor_pairs": {
-   "produces": "every ordered pair of whole numbers whose product is n",
-   "takes": "a whole number n"
+   "produces": "every ordered pair of whole numbers with that product",
+   "takes": "a whole number"
   },
   "packages_for_amount": {
-   "produces": "the least number of packages holding at least the needed amount",
-   "takes": "a package size and a needed amount (maybe in different units)"
+   "produces": "the fewest packages that hold at least that much",
+   "takes": "how much one package holds and how much is needed, perhaps in different units"
   },
   "packages_needed": {
    "produces": "the least number of packages holding at least n",
@@ -4235,8 +4263,8 @@
    "takes": "lines given by how they are drawn: each through a named point, perpendicular to a named line"
   },
   "parallel_pairs": {
-   "produces": "its pairs of parallel sides (or that it has none)",
-   "takes": "a drawn polygon with its vertices labelled"
+   "produces": "which pairs of its sides are parallel, or that none are",
+   "takes": "a drawn polygon with labelled corners"
   },
   "part_of_groups": {
    "produces": "the fraction of the whole that j of the groups are",
@@ -4244,7 +4272,7 @@
   },
   "part_plus_less": {
    "produces": "the two amounts together",
-   "takes": "an amount a and an amount d: a second amount is d less than a"
+   "takes": "an amount and a difference; a second amount is the first less the difference"
   },
   "part_plus_less_estimate": {
    "produces": "the two amounts together, estimated by rounding a and d to the nearest u first",
@@ -4256,7 +4284,7 @@
   },
   "part_plus_times": {
    "produces": "the two amounts together",
-   "takes": "an amount a and a whole number k: a second amount is k times a"
+   "takes": "an amount and a whole number; a second amount is that many times the first"
   },
   "part_plus_times_overlap": {
    "produces": "the length of the two joined",
@@ -4271,44 +4299,44 @@
    "takes": "a product a × b and a worked solution of it: the partial products written and their sum"
   },
   "pattern_contains": {
-   "produces": "whether v is a term (and at which step)",
-   "takes": "a pattern's first term and the amount added each step, and a value v"
+   "produces": "whether the number appears in the pattern, and where",
+   "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a number"
   },
   "pattern_fill": {
    "produces": "the missing terms",
-   "takes": "a pattern made by adding or subtracting one amount each step, some terms given and the others missing (null)"
+   "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "pattern_next_from_terms": {
    "produces": "the next term",
    "takes": "the first terms of a pattern made by one rule"
   },
   "pattern_term": {
-   "produces": "the n-th term",
-   "takes": "a pattern's first term, the amount added each step, and a step number n"
+   "produces": "the term at that position",
+   "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a position"
   },
   "pattern_term_parity": {
    "produces": "whether the n-th term is even or odd",
    "takes": "a pattern's first terms and a position n"
   },
   "pattern_terms": {
-   "produces": "the first k terms (or the next k after given terms)",
-   "takes": "a pattern's first term and the amount added each step, and a count k"
+   "produces": "that many terms of the pattern",
+   "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms"
   },
   "per_each_total": {
    "produces": "the total for all n",
    "takes": "a count n and the amounts each one costs or needs (two or more)"
   },
   "perimeter_of_kind": {
-   "produces": "its perimeter",
-   "takes": "a kind of shape (named) and one side length"
+   "produces": "the perimeter",
+   "takes": "a named kind of shape and the length of one side"
   },
   "perimeters_compare": {
-   "produces": "whether their perimeters are equal, or which is greater",
-   "takes": "two rectangles' lengths and widths"
+   "produces": "which perimeter is greater, or that they are equal",
+   "takes": "the lengths and widths of two rectangles"
   },
   "perpendicular_pairs": {
-   "produces": "its right angles, and the pair of perpendicular sides at each (or that it has none)",
-   "takes": "a drawn figure with its vertices labelled"
+   "produces": "its right angles and the perpendicular sides at each, or that there are none",
+   "takes": "a drawn figure with labelled corners"
   },
   "pieces_from_part": {
    "produces": "how many pieces of size s make the whole amount",
@@ -4319,24 +4347,24 @@
    "takes": "a whole number written without commas"
   },
   "prime_test": {
-   "produces": "whether n is prime or composite",
-   "takes": "a whole number n > 1"
+   "produces": "whether it is prime or composite",
+   "takes": "a whole number greater than 1"
   },
   "primes_among": {
    "produces": "the prime numbers in the list",
    "takes": "a list of whole numbers"
   },
   "primes_upto": {
-   "produces": "every prime number from 1 to n",
-   "takes": "a limit n"
+   "produces": "all prime numbers up to it",
+   "takes": "a limit"
   },
   "product": {
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
   },
   "product_as_unit_times": {
-   "produces": "it written as a whole number times a unit fraction, and its value",
-   "takes": "an expression k × x, k whole, x a fraction or mixed number"
+   "produces": "the product as a whole number times a unit fraction, and its value",
+   "takes": "a whole number times a fraction or mixed number"
   },
   "product_by_regrouping": {
    "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
@@ -4347,16 +4375,16 @@
    "takes": "whole numbers a and b, one of them 9, 99 or 999 (one less than a power of ten)"
   },
   "product_partial": {
-   "produces": "a × b as the sum of partial products: each place-value part of one factor times each place-value part of the other",
-   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
   },
   "protractor_claim": {
    "produces": "whether the claim is right, and why",
    "takes": "a drawn angle, how a protractor is placed on it, and the reading claimed as its measure"
   },
   "ratio_of": {
-   "produces": "how many times b is a",
-   "takes": "whole numbers a and b, a a multiple of b"
+   "produces": "how many times the second the first is",
+   "takes": "two whole numbers, the first a multiple of the second"
   },
   "rect_area_from_perimeter_ratio": {
    "produces": "its area",
@@ -4367,20 +4395,20 @@
    "takes": "a rectangle's width w and a whole number k (its length is k times w), and a smaller rectangle's length and width"
   },
   "rect_area_less_rects": {
-   "produces": "the area of the rest",
-   "takes": "a rectangle's length and width, and the lengths and widths of smaller rectangles placed inside it without overlapping"
+   "produces": "the area not covered by them",
+   "takes": "a rectangle and smaller rectangles inside it that do not overlap"
   },
   "rect_area_lw": {
    "produces": "its area",
-   "takes": "a rectangle's length and width (maybe in different units)"
+   "takes": "the length and width of a rectangle, perhaps in different units"
   },
   "rect_areas_sum": {
-   "produces": "their total area",
-   "takes": "several rectangles' lengths and widths"
+   "produces": "their combined area",
+   "takes": "the lengths and widths of several rectangles"
   },
   "rect_perimeter": {
    "produces": "its perimeter",
-   "takes": "a rectangle's length and width"
+   "takes": "the length and width of a rectangle"
   },
   "rect_perimeter_from_area_side": {
    "produces": "its perimeter",
@@ -4399,16 +4427,16 @@
    "takes": "a rectangle's length and perimeter, and a whole number k"
   },
   "rect_scaled_ratio": {
-   "produces": "how many times the first rectangle's measure the second's is",
-   "takes": "a rectangle's length and width, a whole number k (a second rectangle has each side k times as long) and a measure (perimeter or area)"
+   "produces": "how many times the original measure the stretched one is",
+   "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
   },
   "rect_scaled_sides": {
    "produces": "the sides of a rectangle k_l times as long and k_w times as wide",
    "takes": "a rectangle's length and width, and whole numbers k_l and k_w"
   },
   "rect_side_from_area": {
-   "produces": "the other side length",
-   "takes": "a rectangle's area and one side length"
+   "produces": "the other side",
+   "takes": "the area of a rectangle and one side"
   },
   "rect_side_from_area_times": {
    "produces": "the rectangle's other side",
@@ -4416,51 +4444,51 @@
   },
   "rect_side_from_perimeter": {
    "produces": "its width",
-   "takes": "a rectangle's perimeter and length"
+   "takes": "the perimeter of a rectangle and its length"
   },
   "rect_sides_from_area_perimeter": {
    "produces": "its length and width",
-   "takes": "a rectangle's area and perimeter (whole-number sides)"
+   "takes": "the area and perimeter of a rectangle with whole-number sides"
   },
   "rectilinear_area": {
    "produces": "its area",
    "takes": "a polygon whose sides meet at right angles, with its side lengths given or implied"
   },
   "relation_total": {
-   "produces": "the total of all the amounts",
-   "takes": "named amounts, each given as a number or as another named amount plus or minus d ([name, ±d])"
+   "produces": "the total of them all",
+   "takes": "named amounts, each given outright or as another named amount plus or minus some amount"
   },
   "relations_find": {
-   "produces": "the expression's value in that unit",
-   "takes": "named amounts: some given, each other one given by a relation to the others (k times one, or one plus or minus an amount, maybe in another unit); an expression in the names; and the unit to give it in (two units, such as 'ft in', for an amount in both; 'any' when no unit is named)"
+   "produces": "the value of the expression in that unit",
+   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
   },
   "repeat_nth": {
    "produces": "the item at position n",
    "takes": "a repeating unit and a position n"
   },
   "repeat_positions": {
-   "produces": "the positions of that item up to the limit (or its first k positions)",
-   "takes": "a repeating unit, an item in it, and a limit (or a count k)"
+   "produces": "the positions where that item appears",
+   "takes": "a repeating pattern, one of its items, and a limit or count"
   },
   "repeated_sum_as_product": {
-   "produces": "a multiplication expression equal to it (k × x)",
-   "takes": "a sum of k equal addends x"
+   "produces": "the same sum as a multiplication",
+   "takes": "a sum of equal addends"
   },
   "rest_in_unit": {
    "produces": "the rest of the whole, as a fraction with denominator d",
    "takes": "a fraction x of a whole and a denominator d"
   },
   "round": {
-   "produces": "the multiple of u nearest n (n rounded to the nearest u)",
-   "takes": "a whole number n and a unit u (10, 100, 1,000, ...)"
+   "produces": "the multiple of that unit nearest the number",
+   "takes": "a whole number and a place-value unit"
   },
   "round_among": {
    "produces": "the numbers in the list that round to t at the nearest u",
    "takes": "a list of whole numbers, a unit u and a target t"
   },
   "round_preimage_extreme": {
-   "produces": "the greatest (or least) whole number that rounds to t at the nearest u",
-   "takes": "a multiple t of a unit u, and which (greatest or least)"
+   "produces": "the greatest or least whole number that rounds to it at that unit",
+   "takes": "a multiple of a place-value unit, and whether the greatest or least is wanted"
   },
   "rounded_difference": {
    "produces": "a − b with each first rounded to the nearest u",
@@ -4495,11 +4523,11 @@
    "takes": "a fraction and two wholes of different sizes"
   },
   "same_unit_fraction": {
-   "produces": "that unit fraction, found by composing each",
-   "takes": "two fractions that are equal to one unit fraction"
+   "produces": "that unit fraction",
+   "takes": "two fractions that each equal one and the same unit fraction"
   },
   "shape_possible": {
-   "produces": "whether a shape of that kind can meet it",
+   "produces": "whether some shape of that kind meets the condition",
    "takes": "a kind of shape and a condition on its angles"
   },
   "shapes_of_kind": {
@@ -4507,8 +4535,8 @@
    "takes": "drawn shapes and a kind of shape (named)"
   },
   "share_equally": {
-   "produces": "how many in each group, and how many are left over",
-   "takes": "a total t and a number of equal groups k"
+   "produces": "the size of each group and what is left over",
+   "takes": "a total and a number of equal groups"
   },
   "share_left_over": {
    "produces": "how many are left over",
@@ -4523,20 +4551,20 @@
    "takes": "a total t shared equally into n groups, as many as possible in each, and a count m"
   },
   "side_from_perimeter_attributes": {
-   "produces": "the unknown side lengths",
-   "takes": "a shape's perimeter, and its drawing with some side lengths labelled and its stated attributes (equal or parallel sides, lines of symmetry)"
+   "produces": "the lengths of the sides not given",
+   "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
   },
   "side_pair_describe": {
    "produces": "a pair of its sides and whether they are parallel, perpendicular or neither",
    "takes": "a drawn polygon with named vertices"
   },
   "special_case_attribute": {
-   "produces": "the attribute that makes the first a special case of the second",
-   "takes": "two kinds of shape (named), every shape of the first being one of the second"
+   "produces": "what the first kind has that makes it a special case of the second",
+   "takes": "two kinds of shape, the first always also of the second kind"
   },
   "square_side_from_perimeter": {
-   "produces": "its side length",
-   "takes": "a square's perimeter"
+   "produces": "the length of a side",
+   "takes": "the perimeter of a square"
   },
   "start_from_losses": {
    "produces": "the start amount",
@@ -4559,8 +4587,8 @@
    "takes": "amounts a and b and a whole number k"
   },
   "sum_vs": {
-   "produces": "whether their total is less than, equal to or more than the limit",
-   "takes": "amounts (two or more) and a limit"
+   "produces": "whether their total is below, at or above the limit",
+   "takes": "two or more amounts and a limit"
   },
   "sums_compare": {
    "produces": "which list's total is less, and by how much",
@@ -4572,51 +4600,51 @@
   },
   "symmetry_lines_of_kind": {
    "produces": "its lines of symmetry",
-   "takes": "a kind of shape (named)"
+   "takes": "a named kind of shape"
   },
   "symmetry_tells": {
-   "produces": "what the lines of symmetry tell about those angles, and why",
-   "takes": "a drawn figure with its lines of symmetry marked, and some of its angles named"
+   "produces": "what the symmetry shows about those angles, and the reason",
+   "takes": "a figure with its lines of symmetry and some angles named"
   },
   "take_away": {
    "produces": "how much is left",
    "takes": "an amount x and an amount y taken away from it"
   },
   "take_away_many": {
-   "produces": "how much is left (or how much short)",
-   "takes": "an amount and several amounts taken away from it"
+   "produces": "what remains, or how far short it falls",
+   "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_estimate": {
-   "produces": "how much is left, estimated by rounding x and each of ys to the nearest u first",
-   "takes": "an amount x, amounts ys taken away from it, and a unit u"
+   "produces": "an estimate of what remains, rounding every amount to that unit first",
+   "takes": "a starting amount, several amounts removed from it, and a place-value unit"
   },
   "tape_as_whole_times_unit": {
-   "produces": "the shaded fraction as a sum of unit fractions and as a whole number times a unit fraction",
-   "takes": "a tape diagram of equal parts, d of them making 1, n of them shaded"
+   "produces": "the shaded part as a sum of unit fractions and as a whole number times a unit fraction",
+   "takes": "a strip of equal parts, a known number of them making 1, some shaded"
   },
   "tape_from_sentence": {
    "produces": "a tape diagram of it: equal parts of 1/d, with brackets for the total and for each addend",
    "takes": "a number sentence x = y1 + y2 + ... in fractions with one denominator d"
   },
   "tape_products": {
-   "produces": "the total as a sum with each bracket written as a whole number times the unit fraction",
-   "takes": "a tape diagram of equal parts, d of them making 1, with brackets grouping runs of parts"
+   "produces": "the total as a sum, each bracket written as a whole number times the unit fraction",
+   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
   },
   "tape_sentence": {
-   "produces": "the fraction each bracket shows and the number sentence writing their total as the sum of the brackets",
-   "takes": "a tape diagram of equal parts, d of them making 1, with brackets grouping runs of parts"
+   "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
+   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
   },
   "time_after": {
    "produces": "the time that long after it",
    "takes": "a time and a duration"
   },
   "time_before": {
-   "produces": "the time that long before it",
-   "takes": "a time and a duration"
+   "produces": "the time that much earlier",
+   "takes": "a time of day and a length of time"
   },
   "times_as_many": {
-   "produces": "the amount that is k times as many as a",
-   "takes": "an amount a and a whole number k"
+   "produces": "the amount that many times as large",
+   "takes": "an amount and a whole number"
   },
   "times_as_many_chain_total": {
    "produces": "a, b and c together",
@@ -4627,28 +4655,28 @@
    "takes": "an amount a and whole numbers k1 < k2"
   },
   "times_as_many_find_k": {
-   "produces": "how many times as many b is as a",
-   "takes": "amounts a and b (b a multiple of a)"
+   "produces": "how many times the first the second is",
+   "takes": "two amounts, the second a multiple of the first"
   },
   "times_as_many_find_small": {
    "produces": "the unknown amount",
-   "takes": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount"
+   "takes": "an amount and a whole number, the amount being that many times an unknown one"
   },
   "times_as_many_in_unit": {
    "produces": "k times a, in the smaller unit",
    "takes": "an amount a in a unit, a whole number k, and how many of a smaller unit make one of that unit"
   },
   "times_as_many_less": {
-   "produces": "the amount d less than k times a",
-   "takes": "an amount a, a whole number k and an amount d"
+   "produces": "that many times the first amount, less the second",
+   "takes": "an amount, a whole number and a second amount"
   },
   "times_as_many_model": {
    "produces": "a diagram comparing a with k times as many",
    "takes": "an amount a and a whole number k"
   },
   "times_as_many_more_than": {
-   "produces": "how many more k times as many as a is than a",
-   "takes": "an amount a and a whole number k"
+   "produces": "how much more than the amount that many times it is",
+   "takes": "an amount and a whole number"
   },
   "times_as_many_then_less_total": {
    "produces": "a, b and c together",
@@ -4659,24 +4687,24 @@
    "takes": "an equation k × ? = n/d"
   },
   "times_model_make": {
-   "produces": "a model of k groups of x",
-   "takes": "an expression k × x"
+   "produces": "a picture of that many groups of the amount",
+   "takes": "a multiplication of a whole number by an amount"
   },
   "times_plus_then_part_plus_times": {
    "produces": "c and e together",
    "takes": "an amount a, whole numbers k1 and k2 and an amount d: b is k1 times a, c is d more than b, and e is k2 times c"
   },
   "times_ten": {
-   "produces": "the product, each digit moved to the place 10, 100 or 1,000 times as large",
-   "takes": "a whole number of two or more digits (or given as counts of place-value units) and 10, 100 or 1,000"
+   "produces": "their product",
+   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
   },
   "to_decimal": {
-   "produces": "it written as a decimal",
-   "takes": "a fraction with denominator 10 or 100 (or a mixed number)"
+   "produces": "the same number as a decimal",
+   "takes": "a fraction over 10 or 100, or a mixed number with one"
   },
   "to_mixed": {
-   "produces": "n/d as a whole number and a fraction (a mixed number)",
-   "takes": "a fraction n/d more than 1"
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "takes": "a fraction greater than 1"
   },
   "to_next_group": {
    "produces": "how much more makes the total reach the next whole number of groups",
@@ -4699,36 +4727,40 @@
    "takes": "a base amount a, amounts a + d for each d in a list ds, and a list of other amounts"
   },
   "total_with_mores_estimate": {
-   "produces": "the total estimated by rounding a, each d and each other amount to the nearest u before adding",
-   "takes": "a base amount a, amounts a + d for each d in a list ds, a list of other amounts, and a unit u"
+   "produces": "an estimate of the total, rounding each given number to that unit first",
+   "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit"
   },
   "turn_fraction_angle": {
-   "produces": "the measure in degrees",
-   "takes": "a fraction f of a full turn"
+   "produces": "that turn in degrees",
+   "takes": "a fraction of a full turn"
   },
   "two_kinds_from_parts": {
    "produces": "how many items of the fewer kind",
    "takes": "a total count T of parts, each item having p parts, and items of two kinds, one kind k times as many as the other"
   },
   "unfolded_perimeter": {
-   "produces": "the perimeter of the unfolded shape",
-   "takes": "a triangle's side lengths and one of its sides, the triangle being a shape folded in half along that side (a line of symmetry of the shape)"
+   "produces": "the perimeter of the whole shape",
+   "takes": "the sides of a triangle that is half of a shape folded along one of those sides"
   },
   "unit_add_bundle": {
    "produces": "a u + b u, in the largest unit possible",
    "takes": "counts a and b of the same place-value unit u"
   },
+  "unit_add_sub": {
+   "produces": "their sum or difference, as a count of that unit and as a number",
+   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
+  },
   "unit_form_difference": {
-   "produces": "a − b of that unit, in unit form",
-   "takes": "counts a ≥ b of one fractional unit"
+   "produces": "their difference as a count of that unit",
+   "takes": "two counts of one fractional unit, the first not less than the second"
   },
   "unit_form_sum": {
-   "produces": "a + b of that unit, in unit form",
-   "takes": "counts a and b of one fractional unit"
+   "produces": "their sum as a count of that unit",
+   "takes": "two counts of one fractional unit"
   },
   "unit_ratio": {
-   "produces": "how many times as much the larger is as the smaller",
-   "takes": "two units of the same kind"
+   "produces": "how many of the smaller make one of the larger",
+   "takes": "two units measuring the same kind of thing"
   },
   "unit_times_digit": {
    "produces": "k × c of that unit, as a count of the unit and as a number",
@@ -4755,28 +4787,28 @@
    "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
   },
   "whole_compare": {
-   "produces": "which is greater (or that they are equal)",
-   "takes": "whole numbers a and b"
+   "produces": "which is greater, or that they are equal",
+   "takes": "two whole numbers"
   },
   "whole_order": {
    "produces": "the list in that order",
    "takes": "a list of whole numbers and a direction"
   },
   "whole_run_sum": {
-   "produces": "the sum of every whole number from the start to n",
-   "takes": "a whole number n (and a start, 0 or 1)"
+   "produces": "the sum of all whole numbers from the start up to it",
+   "takes": "a whole number, and whether to start from 0 or 1"
   },
   "whole_times_frac": {
-   "produces": "its value as a fraction",
-   "takes": "an expression k × x, k whole, x a fraction"
+   "produces": "their product as a fraction",
+   "takes": "a whole number and a fraction"
   },
   "whole_times_frac_mixed": {
-   "produces": "its value as a whole or mixed number",
-   "takes": "an expression k × x, k whole, x a fraction"
+   "produces": "their product as a whole or mixed number",
+   "takes": "a whole number and a fraction"
   },
   "whole_times_mixed": {
-   "produces": "its value",
-   "takes": "an expression k × m (or m × k), k whole, m a mixed number"
+   "produces": "their product",
+   "takes": "a whole number and a mixed number"
   },
   "words_number": {
    "produces": "it in standard form",
@@ -5488,7 +5520,7 @@
   "q3d1bb5eabd.scc14b5e7": "per_each_total",
   "q3d24fee12b.s1f77732f": "div_fact_remainder",
   "q3d323d029d.s1c265eee": "parallel_pairs",
-  "q3d3e26f358.s2160a0b6": "mixed_add",
+  "q3d3e26f358.s2160a0b6": "mixed_notation",
   "q3d4225a8d8.s6707bd54": "measure_relation_true",
   "q3d45ce4ec3.sf32e9a79": "prime_test",
   "q3d45e0ac16.sc86407e2": "whole_times_frac",
@@ -6079,7 +6111,7 @@
   "q6f64004826.se6c17ff1": "times_as_many_chain_total",
   "q6f7ba89d91.s4ed5c630": "prime_test",
   "q6f93abfab3.se62f274d": "more_by",
-  "q6fb04895a0.s712e7325": "sum",
+  "q6fb04895a0.s712e7325": "unit_add_sub",
   "q6fdd2d1ff6.s5f5d69fa": "missing_factor",
   "q6fde21e60a.s5d9abe22": "line_plot_make",
   "q70302dc226.sedf7935f": "sum",
@@ -6368,7 +6400,7 @@
   "q8ac7e91429.s88823b16": "gain_losses_missing",
   "q8ac7e91429.s8f289514": "gain_losses_missing",
   "q8ad56080fd.s44196661": "compare_difference",
-  "q8b0f90752a.s777bf74f": "sum",
+  "q8b0f90752a.s777bf74f": "unit_add_sub",
   "q8b1c4dcc4e.se872332c": "angle_classify_drawn",
   "q8b2a125a31.s8768532c": "factors",
   "q8b2a15c855.s32e43c89": "collections_compare",
@@ -6475,7 +6507,7 @@
   "q955b1c9fbe.s5619d27b": "prime_test",
   "q9567f9a287.s55511ef4": "convert",
   "q9567f9a287.se35129c2": "convert",
-  "q95899d66b8.s53e26225": "difference",
+  "q95899d66b8.s53e26225": "unit_add_sub",
   "q959c2f73ff.s768c9b6d": "tape_sentence",
   "q95b4dcda58.s6d5887e2": "frac_add_like",
   "q95d41ea448.s1e3f6f9b": "missing_part",
@@ -6765,7 +6797,7 @@
   "qad24dc3e7d.sbf647dd8": "mixed_difference",
   "qad5f7ac4a5.sf4ef9f9d": "convert",
   "qad6fc43236.sae93a5a2": "unit_times_unit",
-  "qad767dbe4b.s9ba922ef": "difference",
+  "qad767dbe4b.s9ba922ef": "unit_add_sub",
   "qadd6850864.s5aafe014": "area_rows_equiv",
   "qadd6850864.sc9fa73e2": "area_rows_equiv",
   "qae013320c4.s8ab25b1e": "frac_add_unlike",
@@ -7069,7 +7101,7 @@
   "qc749aef23d.sa3168438": "rect_scaled_perimeter",
   "qc761cbf4c3.s02d539bb": "whole_compare",
   "qc79f2c5afc.s132653ae": "product",
-  "qc7a41ec436.sc9cafe11": "difference",
+  "qc7a41ec436.sc9cafe11": "unit_add_sub",
   "qc7a78b38c3.sa1305d33": "mixed_add",
   "qc7a950e227.s5a9d0491": "frac_add_tenths_hundredths",
   "qc7b51650f2.s361f1745": "prime_test",
@@ -7185,7 +7217,7 @@
   "qd0c3a6a6d0.se44a2192": "missing_part",
   "qd0d3125ed3.s2b2baba3": "div_ten",
   "qd0d3125ed3.s46713d9b": "div_ten",
-  "qd0ff6d61d2.s28648c88": "mixed_add",
+  "qd0ff6d61d2.s28648c88": "mixed_notation",
   "qd1b838e8e0.s4d676df8": "measure_compare",
   "qd1d95a68bf.s3958f486": "frac_compare_as_mixed",
   "qd1d95a68bf.sebe5484a": "frac_compare_as_mixed",
@@ -7219,7 +7251,7 @@
   "qd4733374c3.se759974f": "hour_turn",
   "qd4795be16a.s48594b2e": "special_case_attribute",
   "qd47c90f3fa.s1b24b931": "round",
-  "qd47d2e00f5.sdd21d461": "difference",
+  "qd47d2e00f5.sdd21d461": "unit_add_sub",
   "qd48c526838.s36e4783e": "unit_ratio",
   "qd4921b2aec.s2112c1a3": "mixed_difference",
   "qd4ae325647.se4dcf33d": "frac_add_like",
@@ -7297,7 +7329,7 @@
   "qda201388d4.s73c0e5af": "measure_sum",
   "qda29ea3fd5.s78b4a32d": "to_mixed",
   "qda2b4e0c8b.s03546cd1": "whole_times_mixed",
-  "qda2fe0922a.s7aa7abb0": "mixed_add",
+  "qda2fe0922a.s7aa7abb0": "mixed_notation",
   "qda8f73b77a.sbc552079": "mixed_difference",
   "qda8f73b77a.sbff083eb": "mixed_difference",
   "qda8f73b77a.sf8ff8a0d": "mixed_difference",
@@ -7691,7 +7723,7 @@
   "qfa7d10323b.s10897d6a": "frac_missing_addend",
   "qfa999afadb.s38985a9d": "round",
   "qfad6ce9ebf.s15cbffc8": "divide",
-  "qfad9c8f6d5.se38cf19c": "mixed_add",
+  "qfad9c8f6d5.se38cf19c": "mixed_notation",
   "qfae5bd2de5.s760395c0": "whole_times_frac",
   "qfaef24f682.s6f1dfeb0": "count_unit_in",
   "qfaf0a05869.sd7a2fe33": "pattern_terms",
@@ -8440,10 +8472,6 @@
    "mixed_add",
    "mixed_add_improper",
    "mixed_add_make_one"
-  ],
-  "q3d3e26f358": [
-   "mixed_add",
-   "mixed_add_improper"
   ],
   "q3d6807d47c": [
    "mixed_sub",
@@ -9402,11 +9430,6 @@
    "product",
    "product_partial"
   ],
-  "q95899d66b8": [
-   "difference",
-   "difference_add_up",
-   "difference_count_up"
-  ],
   "q961632ec2f": [
    "mixed_sub",
    "mixed_sub_count_down",
@@ -9711,11 +9734,6 @@
   "qacd073e924": [
    "product",
    "product_partial"
-  ],
-  "qad767dbe4b": [
-   "difference",
-   "difference_add_up",
-   "difference_count_up"
   ],
   "qae28b1576c": [
    "difference",
@@ -10048,11 +10066,6 @@
    "product",
    "product_partial"
   ],
-  "qc7a41ec436": [
-   "difference",
-   "difference_add_up",
-   "difference_count_up"
-  ],
   "qc7a78b38c3": [
    "mixed_add",
    "mixed_add_improper"
@@ -10160,10 +10173,6 @@
    "mixed_sub_from_one",
    "mixed_sub_improper"
   ],
-  "qd0ff6d61d2": [
-   "mixed_add",
-   "mixed_add_improper"
-  ],
   "qd1d95a68bf": [
    "frac_compare_as_mixed",
    "frac_compare_common_denominator",
@@ -10184,11 +10193,6 @@
    "divide_partial_quotients"
   ],
   "qd39bba2145": [
-   "difference",
-   "difference_add_up",
-   "difference_count_up"
-  ],
-  "qd47d2e00f5": [
    "difference",
    "difference_add_up",
    "difference_count_up"
@@ -10269,10 +10273,6 @@
    "product_partial"
   ],
   "qd9990f720c": [
-   "mixed_add",
-   "mixed_add_improper"
-  ],
-  "qda2fe0922a": [
    "mixed_add",
    "mixed_add_improper"
   ],
@@ -10575,10 +10575,6 @@
    "divide_by_parts",
    "divide_partial_quotients"
   ],
-  "qfad9c8f6d5": [
-   "mixed_add",
-   "mixed_add_improper"
-  ],
   "qfb04817abd": [
    "frac_compare_common_denominator",
    "frac_compare_common_numerator",
@@ -10786,8 +10782,8 @@
   "q05937b6fbb.s3f0e041a.s4": "convert",
   "q059632700b.s7f9df7e1.s1": "frac_vs_benchmark",
   "q05a340fd0a.sffe86280.s1": "base",
-  "q05a340fd0a.sffe86280.s10": "base",
-  "q05a340fd0a.sffe86280.s11": "base",
+  "q05a340fd0a.sffe86280.s10": "unit_add_sub",
+  "q05a340fd0a.sffe86280.s11": "unit_add_sub",
   "q05a340fd0a.sffe86280.s12": "from_unit_counts",
   "q05a340fd0a.sffe86280.s2": "base",
   "q05a340fd0a.sffe86280.s3": "counts_units_in",
@@ -10795,8 +10791,8 @@
   "q05a340fd0a.sffe86280.s5": "counts_units_in",
   "q05a340fd0a.sffe86280.s6": "base",
   "q05a340fd0a.sffe86280.s7": "base",
-  "q05a340fd0a.sffe86280.s8": "base",
-  "q05a340fd0a.sffe86280.s9": "base",
+  "q05a340fd0a.sffe86280.s8": "unit_add_sub",
+  "q05a340fd0a.sffe86280.s9": "unit_add_sub",
   "q05ae377d36.s47766d4c.s1": "groups_total",
   "q05ae377d36.s47766d4c.s2": "base",
   "q05ae377d36.s47766d4c.s3": "groups_total",
@@ -10884,13 +10880,13 @@
   "q07dfae8e13.s3763a54f.s6": "base",
   "q07ec556229.s53efcb99.s1": "factor_pairs",
   "q07ec556229.s53efcb99.s2": "factors",
-  "q0805a8d5b3.sd9d7a20e.s1": "base",
+  "q0805a8d5b3.sd9d7a20e.s1": "unit_add_sub",
   "q0805a8d5b3.sd9d7a20e.s2": "expr_compare",
   "q080b512a6b.s2b2ed398.s1": "factor_pairs",
   "q080b512a6b.s2b2ed398.s2": "factors",
   "q084725e3c5.s0dd6f230.s1": "share_equally",
   "q084725e3c5.s0dd6f230.s2": "div_fact_remainder",
-  "q084725e3c5.s0dd6f230.s3": "share_equally",
+  "q084725e3c5.s0dd6f230.s3": "base",
   "q084725e3c5.s0dd6f230.s4": "share_equally",
   "q084725e3c5.s0dd6f230.s5": "base",
   "q084725e3c5.s0dd6f230.s6": "share_equally",
@@ -10932,9 +10928,9 @@
   "q09b83c9aab.s65129c2a.s2": "base",
   "q09b83c9aab.s65129c2a.s3": "base",
   "q09b83c9aab.s65129c2a.s4": "base",
-  "q09b83c9aab.s65129c2a.s5": "base",
-  "q09b83c9aab.s65129c2a.s6": "base",
-  "q09b83c9aab.s65129c2a.s7": "base",
+  "q09b83c9aab.s65129c2a.s5": "unit_add_sub",
+  "q09b83c9aab.s65129c2a.s6": "unit_add_sub",
+  "q09b83c9aab.s65129c2a.s7": "unit_add_sub",
   "q09b83c9aab.s65129c2a.s8": "from_unit_counts",
   "q09ead33321.s5b49a37b.s1": "missing_digit_compare",
   "q09f8fdbfb4.sf285aa6d.s1": "decimal_to_fraction",
@@ -10980,8 +10976,8 @@
   "q0b06297578.s3c46c677.s4": "base",
   "q0b06297578.s3c46c677.s5": "base",
   "q0b06297578.s3c46c677.s6": "base",
-  "q0b06297578.s3c46c677.s7": "base",
-  "q0b06297578.s3c46c677.s8": "base",
+  "q0b06297578.s3c46c677.s7": "unit_add_sub",
+  "q0b06297578.s3c46c677.s8": "unit_add_sub",
   "q0b06297578.s3c46c677.s9": "from_unit_counts",
   "q0b252151f1.s2ce3f910.s1": "unit_times_digit",
   "q0b33f8caf2.sc94adbcb.s1": "non_triangle_points",
@@ -11072,12 +11068,12 @@
   "q0dba8f2915.s47bea1e4.s5": "base",
   "q0dba8f2915.s47bea1e4.s6": "base",
   "q0dba8f2915.s47bea1e4.s7": "base",
-  "q0dba8f2915.s47bea1e4.s8": "base",
-  "q0dba8f2915.s47bea1e4.s9": "base",
+  "q0dba8f2915.s47bea1e4.s8": "unit_add_sub",
+  "q0dba8f2915.s47bea1e4.s9": "unit_add_sub",
   "q0dba8f2915.s8dfcb362.s1": "base",
   "q0dba8f2915.s8dfcb362.s2": "base",
   "q0dba8f2915.s8dfcb362.s3": "base",
-  "q0dba8f2915.s8dfcb362.s4": "sum",
+  "q0dba8f2915.s8dfcb362.s4": "unit_add_sub",
   "q0dba8f2915.s8dfcb362.s5": "sum",
   "q0dba8f2915.sc5ba72a7.s1": "difference_add_up",
   "q0dba8f2915.sc5ba72a7.s2": "difference_add_up",
@@ -11150,7 +11146,7 @@
   "q0f0b11cb1a.sfefd1458.s2": "counts_units_in",
   "q0f0b11cb1a.sfefd1458.s3": "decimal_to_fraction",
   "q0f37c33b70.sdb42349d.s1": "expanded",
-  "q0f37c33b70.sdb42349d.s2": "base",
+  "q0f37c33b70.sdb42349d.s2": "unit_add_sub",
   "q0f37c33b70.sdb42349d.s3": "from_unit_counts",
   "q0f3917b2b4.s1271eaf1.s1": "to_decimal",
   "q0f3917b2b4.s1271eaf1.s2": "to_decimal",
@@ -11334,7 +11330,7 @@
   "q138dfb551a.sd4df562e.s1": "base",
   "q138dfb551a.sd4df562e.s2": "base",
   "q138dfb551a.sd4df562e.s3": "base",
-  "q138dfb551a.sd4df562e.s4": "base",
+  "q138dfb551a.sd4df562e.s4": "unit_add_sub",
   "q138dfb551a.sd4df562e.s5": "from_unit_counts",
   "q13977af487.s1b925ad9.s1": "div_fact_remainder",
   "q13977af487.s1b925ad9.s10": "base",
@@ -11507,7 +11503,7 @@
   "q15c13c73a9.sec9ad954.s3": "unit_times_digit",
   "q15c13c73a9.sec9ad954.s4": "unit_times_digit",
   "q15c13c73a9.sec9ad954.s5": "base",
-  "q15c13c73a9.sec9ad954.s6": "base",
+  "q15c13c73a9.sec9ad954.s6": "unit_add_sub",
   "q15c13c73a9.sec9ad954.s7": "from_unit_counts",
   "q15d3b28009.sa3b2c20d.s1": "frac_estimate_sum",
   "q15d3b28009.sa3b2c20d.s2": "frac_estimate_sum",
@@ -11967,7 +11963,7 @@
   "q1f9b1c54ea.s0876c317.s1": "mixed_notation",
   "q1f9b1c54ea.s0876c317.s2": "to_decimal",
   "q1f9b1c54ea.s0876c317.s3": "dec_sum",
-  "q1f9ee53269.s78f0bdca.s1": "base",
+  "q1f9ee53269.s78f0bdca.s1": "unit_add_sub",
   "q1f9ee53269.s78f0bdca.s2": "more_by",
   "q1fb13a0840.sc286620c.s1": "round",
   "q1fb13a0840.sc286620c.s2": "round",
@@ -12022,7 +12018,7 @@
   "q2130dd6c2a.s6d073ea0.s2": "unit_times_digit",
   "q2130dd6c2a.s6d073ea0.s3": "base",
   "q2130dd6c2a.s6d073ea0.s4": "sum",
-  "q21363e02dd.s88ff877c.s1": "base",
+  "q21363e02dd.s88ff877c.s1": "unit_add_sub",
   "q21363e02dd.s88ff877c.s2": "compose_units",
   "q219fe9fa4a.se2341f23.s1": "div_fact_remainder",
   "q219fe9fa4a.se2341f23.s10": "base",
@@ -12084,7 +12080,7 @@
   "q226afab773.sd1e6064b.s1": "base",
   "q226afab773.sd1e6064b.s2": "base",
   "q226afab773.sd1e6064b.s3": "base",
-  "q226afab773.sd1e6064b.s4": "base",
+  "q226afab773.sd1e6064b.s4": "unit_add_sub",
   "q226afab773.sd1e6064b.s5": "from_unit_counts",
   "q22a1484953.s370879f5.s1": "angle_classify_drawn",
   "q22a1484953.s370879f5.s2": "angle_classify_drawn",
@@ -12227,16 +12223,16 @@
   "q268bc81dd7.sa1cf48f0.s2": "base",
   "q268bc81dd7.sa1cf48f0.s3": "base",
   "q268bc81dd7.sa1cf48f0.s4": "base",
-  "q268bc81dd7.sa1cf48f0.s5": "base",
+  "q268bc81dd7.sa1cf48f0.s5": "unit_add_sub",
   "q268bc81dd7.sa1cf48f0.s6": "from_unit_counts",
   "q2697d6d4be.s504ac657.s1": "whole_times_frac_mixed",
   "q2697d6d4be.s504ac657.s2": "to_mixed",
   "q2698981c27.sfd77a496.s1": "unit_times_digit",
   "q2698981c27.sfd77a496.s2": "from_unit_counts",
   "q269e4d3bac.s9c30120e.s1": "convert",
-  "q269e4d3bac.s9c30120e.s2": "sum",
+  "q269e4d3bac.s9c30120e.s2": "unit_add_sub",
   "q26f1c906ac.s6000f3bb.s1": "compose_units",
-  "q26f1c906ac.s6000f3bb.s2": "base",
+  "q26f1c906ac.s6000f3bb.s2": "unit_add_sub",
   "q26f1c906ac.s6000f3bb.s3": "compose_units",
   "q26f1c906ac.s6000f3bb.s4": "from_unit_counts",
   "q271458c505.s2d8f3312.s1": "frac_decompose",
@@ -12311,7 +12307,7 @@
   "q281c60393a.s43dc07ef.s8": "base",
   "q281c60393a.s43dc07ef.s9": "div_fact_remainder",
   "q281c60393a.s903c21df.s1": "div_fact_remainder",
-  "q281c60393a.s903c21df.s2": "divide",
+  "q281c60393a.s903c21df.s2": "base",
   "q281c60393a.s903c21df.s3": "div_fact_remainder",
   "q281c60393a.s903c21df.s4": "div_fact_remainder",
   "q281c60393a.s903c21df.s5": "base",
@@ -12419,7 +12415,7 @@
   "q2a88467c15.sdbbda36f.s5": "measure_order",
   "q2a8b141cd0.s5b83a09a.s1": "product_partial",
   "q2a9b407cae.s5d76c6bf.s1": "expanded",
-  "q2a9b407cae.s5d76c6bf.s2": "base",
+  "q2a9b407cae.s5d76c6bf.s2": "unit_add_sub",
   "q2a9b407cae.s5d76c6bf.s3": "from_unit_counts",
   "q2ab5ddca1b.s247aad2a.s1": "unit_ratio",
   "q2ab5ddca1b.s247aad2a.s2": "convert",
@@ -12442,7 +12438,7 @@
   "q2acc560a3f.sdeccf865.s1": "round",
   "q2acc560a3f.sdeccf865.s2": "round",
   "q2acc560a3f.sdeccf865.s3": "part_plus_less_estimate",
-  "q2acc560a3f.sdeccf865.s4": "sum",
+  "q2acc560a3f.sdeccf865.s4": "unit_add_sub",
   "q2ad94da113.sac7d7fdb.s1": "div_fact_remainder",
   "q2ad94da113.sac7d7fdb.s2": "base",
   "q2ad94da113.sac7d7fdb.s3": "base",
@@ -12664,7 +12660,7 @@
   "q2fb993cb8e.s1be4bf1f.s1": "round",
   "q2fb993cb8e.s1be4bf1f.s2": "round",
   "q2fb993cb8e.s1be4bf1f.s3": "total_with_mores_estimate",
-  "q2fb993cb8e.s1be4bf1f.s4": "sum",
+  "q2fb993cb8e.s1be4bf1f.s4": "unit_add_sub",
   "q2fc51805a4.s09e355af.s1": "angle_missing_part",
   "q2ff7a1390a.s5fe2dedc.s1": "unit_times_digit",
   "q30049be497.s9e74d2fb.s1": "unit_ratio",
@@ -12676,8 +12672,8 @@
   "q3012b19d5d.sf511b102.s1": "equiv_with_denominator",
   "q3012b19d5d.sf511b102.s2": "frac_less_than",
   "q3088608916.se0b4cc6c.s1": "base",
-  "q3088608916.se0b4cc6c.s10": "base",
-  "q3088608916.se0b4cc6c.s11": "base",
+  "q3088608916.se0b4cc6c.s10": "unit_add_sub",
+  "q3088608916.se0b4cc6c.s11": "unit_add_sub",
   "q3088608916.se0b4cc6c.s12": "from_unit_counts",
   "q3088608916.se0b4cc6c.s2": "base",
   "q3088608916.se0b4cc6c.s3": "counts_units_in",
@@ -12685,8 +12681,8 @@
   "q3088608916.se0b4cc6c.s5": "counts_units_in",
   "q3088608916.se0b4cc6c.s6": "base",
   "q3088608916.se0b4cc6c.s7": "base",
-  "q3088608916.se0b4cc6c.s8": "base",
-  "q3088608916.se0b4cc6c.s9": "base",
+  "q3088608916.se0b4cc6c.s8": "unit_add_sub",
+  "q3088608916.se0b4cc6c.s9": "unit_add_sub",
   "q30cc639ca4.se9ff23d9.s1": "construct_with_attributes",
   "q30cc639ca4.se9ff23d9.s2": "construct_with_attributes",
   "q30cc639ca4.se9ff23d9.s3": "construct_with_attributes",
@@ -12698,9 +12694,9 @@
   "q314215f53f.s50b1ca85.s2": "base",
   "q314215f53f.s50b1ca85.s3": "base",
   "q314215f53f.s50b1ca85.s4": "base",
-  "q314215f53f.s50b1ca85.s5": "base",
-  "q314215f53f.s50b1ca85.s6": "base",
-  "q314215f53f.s50b1ca85.s7": "base",
+  "q314215f53f.s50b1ca85.s5": "unit_add_sub",
+  "q314215f53f.s50b1ca85.s6": "unit_add_sub",
+  "q314215f53f.s50b1ca85.s7": "unit_add_sub",
   "q314215f53f.s50b1ca85.s8": "from_unit_counts",
   "q315bf19580.s6d95fe7a.s1": "unit_ratio",
   "q315bf19580.s6d95fe7a.s2": "convert",
@@ -13061,7 +13057,7 @@
   "q3952b71ab7.sb8b47069.s2": "unit_times_unit",
   "q3952b71ab7.sb8b47069.s3": "from_unit_counts",
   "q3952b71ab7.sb8b47069.s4": "base",
-  "q3952b71ab7.sb8b47069.s5": "sum",
+  "q3952b71ab7.sb8b47069.s5": "unit_add_sub",
   "q397814b131.s34d880ed.s1": "base",
   "q397814b131.s34d880ed.s2": "conversion_table",
   "q397814b131.s34d880ed.s3": "convert",
@@ -13249,7 +13245,7 @@
   "q3ded58876c.s79f46d91.s2": "base",
   "q3ded58876c.s79f46d91.s3": "base",
   "q3ded58876c.s79f46d91.s4": "compose_units",
-  "q3ded58876c.s79f46d91.s5": "base",
+  "q3ded58876c.s79f46d91.s5": "unit_add_sub",
   "q3ded58876c.s79f46d91.s6": "from_unit_counts",
   "q3ded7e5ab0.s92dc86aa.s1": "frac_run_sum",
   "q3ded7e5ab0.s92dc86aa.s2": "frac_run_sum",
@@ -13266,7 +13262,7 @@
   "q3e2ce659a0.s9a2a5421.s1": "base",
   "q3e2ce659a0.s9a2a5421.s10": "base",
   "q3e2ce659a0.s9a2a5421.s11": "from_unit_counts",
-  "q3e2ce659a0.s9a2a5421.s12": "sum",
+  "q3e2ce659a0.s9a2a5421.s12": "unit_add_sub",
   "q3e2ce659a0.s9a2a5421.s2": "base",
   "q3e2ce659a0.s9a2a5421.s3": "base",
   "q3e2ce659a0.s9a2a5421.s4": "unit_times_digit",
@@ -13375,7 +13371,7 @@
   "q40bac60cb5.s5f883275.s1": "equiv_with_denominator",
   "q40d9f301af.s18ad1480.s1": "base",
   "q40d9f301af.s18ad1480.s10": "from_unit_counts",
-  "q40d9f301af.s18ad1480.s11": "sum",
+  "q40d9f301af.s18ad1480.s11": "unit_add_sub",
   "q40d9f301af.s18ad1480.s12": "sum",
   "q40d9f301af.s18ad1480.s2": "base",
   "q40d9f301af.s18ad1480.s3": "base",
@@ -13516,8 +13512,8 @@
   "q44c328c308.saa9359af.s2": "base",
   "q44c328c308.saa9359af.s3": "base",
   "q44c328c308.saa9359af.s4": "base",
-  "q44c328c308.saa9359af.s5": "base",
-  "q44c328c308.saa9359af.s6": "base",
+  "q44c328c308.saa9359af.s5": "unit_add_sub",
+  "q44c328c308.saa9359af.s6": "unit_add_sub",
   "q44c328c308.saa9359af.s7": "from_unit_counts",
   "q44d0f271b4.s2a08bebc.s1": "base",
   "q44d0f271b4.s2a08bebc.s2": "base",
@@ -13550,7 +13546,7 @@
   "q452bbb3026.sc1f37068.s3": "base",
   "q452bbb3026.sc1f37068.s4": "base",
   "q452bbb3026.sc1f37068.s5": "sum",
-  "q452bbb3026.sc1f37068.s6": "sum",
+  "q452bbb3026.sc1f37068.s6": "unit_add_sub",
   "q452bbb3026.sc1f37068.s7": "convert_to_mixed",
   "q452bbb3026.sc1f37068.s8": "base",
   "q452bbb3026.sc1f37068.s9": "mixed_sum",
@@ -13686,10 +13682,10 @@
   "q483e83a6ba.s82102651.s2": "unit_times_digit",
   "q483e83a6ba.s82102651.s3": "base",
   "q483e83a6ba.s82102651.s4": "unit_times_digit",
-  "q483e83a6ba.s82102651.s5": "base",
+  "q483e83a6ba.s82102651.s5": "unit_add_sub",
   "q483e83a6ba.s82102651.s6": "compose_units",
   "q483e83a6ba.s82102651.s7": "unit_times_digit",
-  "q483e83a6ba.s82102651.s8": "base",
+  "q483e83a6ba.s82102651.s8": "unit_add_sub",
   "q483e83a6ba.s82102651.s9": "from_unit_counts",
   "q48419e9c9b.s91e959b6.s1": "unit_form_difference",
   "q484b658328.s09265259.s1": "frac_estimate_sum",
@@ -13721,9 +13717,9 @@
   "q494b618b7f.s63f6804d.s2": "counts_units_in",
   "q494b618b7f.s63f6804d.s3": "base",
   "q494b618b7f.s63f6804d.s4": "base",
-  "q494b618b7f.s63f6804d.s5": "base",
-  "q494b618b7f.s63f6804d.s6": "base",
-  "q494b618b7f.s63f6804d.s7": "base",
+  "q494b618b7f.s63f6804d.s5": "unit_add_sub",
+  "q494b618b7f.s63f6804d.s6": "unit_add_sub",
+  "q494b618b7f.s63f6804d.s7": "unit_add_sub",
   "q494b618b7f.s63f6804d.s8": "from_unit_counts",
   "q494e34925c.s3597b639.s1": "convert",
   "q494e34925c.s3597b639.s2": "product",
@@ -13738,7 +13734,7 @@
   "q4a756be4b2.s2b48ae67.s1": "base",
   "q4a756be4b2.s2b48ae67.s2": "base",
   "q4a756be4b2.s2b48ae67.s3": "compose_units",
-  "q4a756be4b2.s2b48ae67.s4": "base",
+  "q4a756be4b2.s2b48ae67.s4": "unit_add_sub",
   "q4a756be4b2.s2b48ae67.s5": "from_unit_counts",
   "q4a89e9cfd3.sfc63f0de.s1": "convert_to_mixed",
   "q4a89e9cfd3.sfc63f0de.s2": "sum",
@@ -14136,8 +14132,8 @@
   "q531c516b9f.s2a262dc2.s2": "base",
   "q531c516b9f.s2a262dc2.s3": "compose_units",
   "q531c516b9f.s2a262dc2.s4": "compose_units",
-  "q531c516b9f.s2a262dc2.s5": "base",
-  "q531c516b9f.s2a262dc2.s6": "base",
+  "q531c516b9f.s2a262dc2.s5": "unit_add_sub",
+  "q531c516b9f.s2a262dc2.s6": "unit_add_sub",
   "q531c516b9f.s2a262dc2.s7": "from_unit_counts",
   "q533150e1b0.sa600f51d.s1": "base",
   "q533150e1b0.sa600f51d.s2": "convert",
@@ -14258,8 +14254,8 @@
   "q5593b60055.s5d1d55ca.s3": "base",
   "q5593b60055.s5d1d55ca.s4": "base",
   "q5593b60055.s5d1d55ca.s5": "base",
-  "q5593b60055.s5d1d55ca.s6": "base",
-  "q5593b60055.s5d1d55ca.s7": "base",
+  "q5593b60055.s5d1d55ca.s6": "unit_add_sub",
+  "q5593b60055.s5d1d55ca.s7": "unit_add_sub",
   "q5593b60055.s5d1d55ca.s8": "from_unit_counts",
   "q55cd3367f0.sd05bbcc0.s1": "expanded",
   "q55cd3367f0.sd05bbcc0.s2": "div_fact_remainder",
@@ -14294,7 +14290,7 @@
   "q55d5ac42d3.s5df7678b.s5": "unit_times_digit",
   "q55d5ac42d3.s5df7678b.s6": "unit_times_unit",
   "q55d5ac42d3.s5df7678b.s7": "from_unit_counts",
-  "q55d5ac42d3.s5df7678b.s8": "sum",
+  "q55d5ac42d3.s5df7678b.s8": "unit_add_sub",
   "q55d5ac42d3.s5df7678b.s9": "sum",
   "q56273609b3.sc2991293.s1": "convert",
   "q56273609b3.sc2991293.s2": "unit_ratio",
@@ -14302,7 +14298,7 @@
   "q56864492cc.s55a2c9c9.s1": "missing_digit_compare",
   "q568835f495.s6c4de52a.s1": "base",
   "q568835f495.s6c4de52a.s10": "from_unit_counts",
-  "q568835f495.s6c4de52a.s11": "sum",
+  "q568835f495.s6c4de52a.s11": "unit_add_sub",
   "q568835f495.s6c4de52a.s12": "sum",
   "q568835f495.s6c4de52a.s2": "base",
   "q568835f495.s6c4de52a.s3": "base",
@@ -14328,7 +14324,7 @@
   "q56da6bb9cf.s1c461ba1.s1": "base",
   "q56da6bb9cf.s1c461ba1.s2": "base",
   "q56da6bb9cf.s1c461ba1.s3": "base",
-  "q56da6bb9cf.s1c461ba1.s4": "base",
+  "q56da6bb9cf.s1c461ba1.s4": "unit_add_sub",
   "q56da6bb9cf.s1c461ba1.s5": "from_unit_counts",
   "q5703437a98.sab34c134.s1": "div_fact_remainder",
   "q5703437a98.sab34c134.s2": "unit_times_digit",
@@ -14658,10 +14654,10 @@
   "q5e22fd49c4.se7b8bbaf.s4": "base",
   "q5e22fd49c4.sedd933b6.s1": "base",
   "q5e22fd49c4.sedd933b6.s2": "base",
-  "q5e22fd49c4.sedd933b6.s3": "base",
-  "q5e22fd49c4.sedd933b6.s4": "sum",
+  "q5e22fd49c4.sedd933b6.s3": "unit_add_sub",
+  "q5e22fd49c4.sedd933b6.s4": "unit_add_sub",
   "q5e22fd49c4.sedd933b6.s5": "sum",
-  "q5e22fd49c4.sedd933b6.s6": "sum",
+  "q5e22fd49c4.sedd933b6.s6": "unit_add_sub",
   "q5e22fd49c4.sedd933b6.s7": "convert_to_mixed",
   "q5e22fd49c4.sedd933b6.s8": "sum",
   "q5e6887baa8.s0097e4b3.s1": "whole_times_frac",
@@ -14736,11 +14732,11 @@
   "q5fcf00483b.s3d8f42aa.s1": "convert_compound",
   "q5fcf00483b.s3d8f42aa.s2": "expanded",
   "q5fcf00483b.s3d8f42aa.s3": "difference",
-  "q5fcf00483b.s3d8f42aa.s4": "sum",
+  "q5fcf00483b.s3d8f42aa.s4": "unit_add_sub",
   "q5fcf00483b.s3d8f42aa.s5": "part_plus_less",
-  "q5fcf00483b.s3d8f42aa.s6": "sum",
+  "q5fcf00483b.s3d8f42aa.s6": "unit_add_sub",
   "q5fcf00483b.s3d8f42aa.s7": "sum",
-  "q5fcf00483b.s3d8f42aa.s8": "sum",
+  "q5fcf00483b.s3d8f42aa.s8": "unit_add_sub",
   "q5fcf00483b.s3d8f42aa.s9": "convert_to_mixed",
   "q5fcf00483b.saed1f053.s1": "mixed_difference",
   "q5fcf00483b.saed1f053.s2": "base",
@@ -14850,9 +14846,9 @@
   "q62917895f8.s45b121b1.s2": "base",
   "q62917895f8.s45b121b1.s3": "base",
   "q62917895f8.s45b121b1.s4": "base",
-  "q62917895f8.s45b121b1.s5": "base",
-  "q62917895f8.s45b121b1.s6": "base",
-  "q62917895f8.s45b121b1.s7": "base",
+  "q62917895f8.s45b121b1.s5": "unit_add_sub",
+  "q62917895f8.s45b121b1.s6": "unit_add_sub",
+  "q62917895f8.s45b121b1.s7": "unit_add_sub",
   "q62917895f8.s45b121b1.s8": "from_unit_counts",
   "q62c6bd278e.sdabcbc24.s1": "equiv_scale",
   "q62c6bd278e.sdabcbc24.s2": "equiv_scale",
@@ -14959,7 +14955,7 @@
   "q64a7d398e5.s1d5f90c0.s1": "angle_classify_drawn",
   "q64a7d398e5.s1d5f90c0.s2": "angle_classify_drawn",
   "q64bd10751a.s17697c03.s1": "sum",
-  "q64bd10751a.s17697c03.s2": "sum",
+  "q64bd10751a.s17697c03.s2": "unit_add_sub",
   "q64bd10751a.s17697c03.s3": "sum",
   "q64bd10751a.s7810daf2.s1": "counts_units_in",
   "q64bd10751a.s7810daf2.s2": "base",
@@ -14967,8 +14963,8 @@
   "q64bd10751a.s7810daf2.s4": "base",
   "q64bd10751a.s7810daf2.s5": "base",
   "q64bd10751a.s7810daf2.s6": "base",
-  "q64bd10751a.s7810daf2.s7": "base",
-  "q64bd10751a.s7810daf2.s8": "base",
+  "q64bd10751a.s7810daf2.s7": "unit_add_sub",
+  "q64bd10751a.s7810daf2.s8": "unit_add_sub",
   "q64bd10751a.s7810daf2.s9": "from_unit_counts",
   "q64bd10751a.se9d0e90d.s1": "difference_add_up",
   "q64bd10751a.se9d0e90d.s2": "difference_add_up",
@@ -15128,16 +15124,16 @@
   "q6925a4620a.sea1ede37.s2": "unit_times_unit",
   "q6925a4620a.sea1ede37.s3": "from_unit_counts",
   "q692b9ef272.sae1bc323.s1": "base",
-  "q692b9ef272.sae1bc323.s10": "base",
+  "q692b9ef272.sae1bc323.s10": "unit_add_sub",
   "q692b9ef272.sae1bc323.s11": "from_unit_counts",
   "q692b9ef272.sae1bc323.s2": "counts_units_in",
   "q692b9ef272.sae1bc323.s3": "counts_units_in",
   "q692b9ef272.sae1bc323.s4": "counts_units_in",
   "q692b9ef272.sae1bc323.s5": "base",
   "q692b9ef272.sae1bc323.s6": "base",
-  "q692b9ef272.sae1bc323.s7": "base",
-  "q692b9ef272.sae1bc323.s8": "base",
-  "q692b9ef272.sae1bc323.s9": "base",
+  "q692b9ef272.sae1bc323.s7": "unit_add_sub",
+  "q692b9ef272.sae1bc323.s8": "unit_add_sub",
+  "q692b9ef272.sae1bc323.s9": "unit_add_sub",
   "q6930089af4.s3c4dba59.s1": "multiples_upto",
   "q6930089af4.s3c4dba59.s2": "greatest_multiple_below",
   "q6944a23b48.s14a7b063.s1": "div_fact_remainder",
@@ -15146,14 +15142,14 @@
   "q6954b619f4.s37413572.s3": "counts_units_in",
   "q6954b619f4.s37413572.s4": "base",
   "q6954b619f4.s37413572.s5": "base",
-  "q6954b619f4.s37413572.s6": "base",
+  "q6954b619f4.s37413572.s6": "unit_add_sub",
   "q6954b619f4.s37413572.s7": "base",
   "q6954b619f4.s37413572.s8": "base",
   "q69842c0972.sb4708db7.s1": "div_fact_remainder",
-  "q69842c0972.sb4708db7.s2": "divide",
+  "q69842c0972.sb4708db7.s2": "base",
   "q69842c0972.sb4708db7.s3": "base",
   "q69842c0972.sb4708db7.s4": "base",
-  "q69842c0972.sb4708db7.s5": "divide",
+  "q69842c0972.sb4708db7.s5": "base",
   "q69842c0972.sb4708db7.s6": "base",
   "q69c2287fb0.saf5eeb8f.s1": "unit_times_digit",
   "q69c2287fb0.saf5eeb8f.s2": "base",
@@ -15255,9 +15251,9 @@
   "q6dcfb0da95.s711a5596.s2": "counts_units_in",
   "q6dcfb0da95.s711a5596.s3": "base",
   "q6dcfb0da95.s711a5596.s4": "base",
-  "q6dcfb0da95.s711a5596.s5": "base",
-  "q6dcfb0da95.s711a5596.s6": "base",
-  "q6dcfb0da95.s711a5596.s7": "base",
+  "q6dcfb0da95.s711a5596.s5": "unit_add_sub",
+  "q6dcfb0da95.s711a5596.s6": "unit_add_sub",
+  "q6dcfb0da95.s711a5596.s7": "unit_add_sub",
   "q6dcfb0da95.s711a5596.s8": "from_unit_counts",
   "q6dd584420d.s1d851dbc.s1": "mixed_notation",
   "q6dd584420d.s1d851dbc.s2": "as_whole_times_unit",
@@ -15323,10 +15319,10 @@
   "q6f7ba89d91.s4ed5c630.s1": "factor_pairs",
   "q6f7ba89d91.s4ed5c630.s2": "prime_test",
   "q6f93abfab3.se62f274d.s1": "compose_units",
-  "q6f93abfab3.se62f274d.s2": "base",
+  "q6f93abfab3.se62f274d.s2": "unit_add_sub",
   "q6f93abfab3.se62f274d.s3": "from_unit_counts",
   "q6fb04895a0.s712e7325.s1": "compose_units",
-  "q6fb04895a0.s712e7325.s2": "base",
+  "q6fb04895a0.s712e7325.s2": "unit_add_sub",
   "q6fb04895a0.s712e7325.s3": "from_unit_counts",
   "q6fdd2d1ff6.s5f5d69fa.s1": "missing_factor",
   "q6fde21e60a.s5d9abe22.s1": "line_plot_make",
@@ -15337,7 +15333,7 @@
   "q6fde21e60a.s5d9abe22.s6": "line_plot_make",
   "q70302dc226.sedf7935f.s1": "base",
   "q70302dc226.sedf7935f.s2": "base",
-  "q70302dc226.sedf7935f.s3": "base",
+  "q70302dc226.sedf7935f.s3": "unit_add_sub",
   "q70302dc226.sedf7935f.s4": "from_unit_counts",
   "q7041805354.s38f3bfc1.s1": "convert",
   "q7041805354.s38f3bfc1.s2": "product",
@@ -15575,7 +15571,7 @@
   "q7706039da6.s4cb8b633.s5": "unit_times_digit",
   "q7706039da6.s4cb8b633.s6": "base",
   "q7706039da6.s4cb8b633.s7": "unit_times_digit",
-  "q7706039da6.s4cb8b633.s8": "base",
+  "q7706039da6.s4cb8b633.s8": "unit_add_sub",
   "q7706039da6.s4cb8b633.s9": "from_unit_counts",
   "q770a7df688.s10397301.s1": "mixed_notation",
   "q770a7df688.s10397301.s2": "base",
@@ -15689,7 +15685,7 @@
   "q79a57e0990.sab14e9dc.s2": "base",
   "q79a57e0990.sab14e9dc.s3": "base",
   "q79a57e0990.sab14e9dc.s4": "base",
-  "q79a57e0990.sab14e9dc.s5": "base",
+  "q79a57e0990.sab14e9dc.s5": "unit_add_sub",
   "q79a57e0990.sab14e9dc.s6": "from_unit_counts",
   "q79b461636f.sf6bbbc8d.s1": "rect_perimeter",
   "q79b461636f.sf6bbbc8d.s2": "base",
@@ -15784,7 +15780,7 @@
   "q7bd5e52518.s754b7aed.s2": "divide",
   "q7bd5e52518.sfd1ec7e8.s1": "rect_side_from_area",
   "q7bd5e52518.sfd1ec7e8.s2": "divide_by_parts",
-  "q7c69e9c1c9.s8187c6a9.s1": "difference",
+  "q7c69e9c1c9.s8187c6a9.s1": "unit_add_sub",
   "q7c69e9c1c9.s8187c6a9.s2": "less_by",
   "q7c69e9c1c9.sf87156d8.s1": "pattern_next_from_terms",
   "q7c69e9c1c9.sf87156d8.s2": "less_by",
@@ -15975,7 +15971,7 @@
   "q81081f9160.s6b80d436.s5": "dec_sum",
   "q810d1eb420.se474d71e.s1": "rect_side_from_area",
   "q810d1eb420.se474d71e.s2": "divide_by_parts",
-  "q81803a457b.sc464c020.s1": "base",
+  "q81803a457b.sc464c020.s1": "unit_add_sub",
   "q81803a457b.sc464c020.s2": "from_unit_counts",
   "q8187400535.s0ab6ee5c.s1": "convert_compound",
   "q8187400535.s0ab6ee5c.s2": "product",
@@ -16181,7 +16177,7 @@
   "q865db51d6d.s07ff19ff.s4": "unit_times_digit",
   "q865db51d6d.s07ff19ff.s5": "base",
   "q865db51d6d.s07ff19ff.s6": "unit_times_unit",
-  "q865db51d6d.s07ff19ff.s7": "base",
+  "q865db51d6d.s07ff19ff.s7": "unit_add_sub",
   "q865db51d6d.s07ff19ff.s8": "from_unit_counts",
   "q865db51d6d.s07ff19ff.s9": "sum",
   "q866e7625b8.see816e25.s1": "unit_ratio",
@@ -16295,7 +16291,7 @@
   "q897d518feb.s0f2d7a15.s6": "unit_times_digit",
   "q897d518feb.s0f2d7a15.s7": "base",
   "q897d518feb.s0f2d7a15.s8": "unit_times_unit",
-  "q897d518feb.s0f2d7a15.s9": "base",
+  "q897d518feb.s0f2d7a15.s9": "unit_add_sub",
   "q899ac6de4b.sc2313ef1.s1": "unfolded_perimeter",
   "q899ac6de4b.sc2313ef1.s2": "unfolded_perimeter",
   "q899ac6de4b.sc2313ef1.s3": "base",
@@ -16325,7 +16321,7 @@
   "q8a298cbeda.sc913e951.s5": "base",
   "q8a4ad8d9dc.s59c5a01d.s1": "compose_units",
   "q8a4ad8d9dc.s59c5a01d.s2": "compose_units",
-  "q8a4ad8d9dc.s59c5a01d.s3": "base",
+  "q8a4ad8d9dc.s59c5a01d.s3": "unit_add_sub",
   "q8a4ad8d9dc.s59c5a01d.s4": "from_unit_counts",
   "q8a597d1333.s5b714d9d.s1": "factor_regroup",
   "q8a597d1333.s5b714d9d.s2": "base",
@@ -16402,7 +16398,7 @@
   "q8c322f0a0a.sa0a9277e.s2": "base",
   "q8c322f0a0a.sa0a9277e.s3": "unit_times_unit",
   "q8c322f0a0a.sa0a9277e.s4": "from_unit_counts",
-  "q8c322f0a0a.sa0a9277e.s5": "sum",
+  "q8c322f0a0a.sa0a9277e.s5": "unit_add_sub",
   "q8c3326c06a.s41335ea7.s1": "mixed_rename",
   "q8c3326c06a.s41335ea7.s2": "mixed_sub",
   "q8c4dbd56e1.s3129aecb.s1": "groups_scaled_total",
@@ -16454,7 +16450,7 @@
   "q8d88cb0c74.s5a782363.s2": "base",
   "q8d88cb0c74.s5a782363.s3": "base",
   "q8d88cb0c74.s5a782363.s4": "base",
-  "q8d88cb0c74.s5a782363.s5": "base",
+  "q8d88cb0c74.s5a782363.s5": "unit_add_sub",
   "q8d88cb0c74.s5a782363.s6": "from_unit_counts",
   "q8d8b81e5b9.s0073b3aa.s1": "mixed_add",
   "q8d8b81e5b9.s0073b3aa.s2": "base",
@@ -16653,7 +16649,7 @@
   "q93aca31335.s1ee1a46c.s2": "base",
   "q93aca31335.s1ee1a46c.s3": "product",
   "q93f84e7706.s01bf568f.s1": "expanded",
-  "q93f84e7706.s01bf568f.s2": "sum",
+  "q93f84e7706.s01bf568f.s2": "unit_add_sub",
   "q93f84e7706.s01bf568f.s3": "base",
   "q93f84e7706.s01bf568f.s4": "number_words",
   "q940519d883.s363a5ee2.s1": "angle_classify_drawn",
@@ -16710,7 +16706,7 @@
   "q94b185a28d.sd43dde06.s7": "sum",
   "q94e1082949.sdc6165c2.s1": "expanded",
   "q94e1082949.sdc6165c2.s2": "units_in",
-  "q94e1082949.sdc6165c2.s3": "base",
+  "q94e1082949.sdc6165c2.s3": "unit_add_sub",
   "q950a016d63.sf8db6e87.s1": "part_plus_times",
   "q950a016d63.sf8db6e87.s2": "part_plus_times",
   "q9517ddf4d2.s60630114.s1": "from_unit_counts",
@@ -16735,7 +16731,7 @@
   "q95899d66b8.s53e26225.s2": "base",
   "q95899d66b8.s53e26225.s3": "base",
   "q95899d66b8.s53e26225.s4": "base",
-  "q95899d66b8.s53e26225.s5": "base",
+  "q95899d66b8.s53e26225.s5": "unit_add_sub",
   "q95899d66b8.s53e26225.s6": "from_unit_counts",
   "q959c2f73ff.s768c9b6d.s1": "tape_sentence",
   "q959c2f73ff.s768c9b6d.s2": "tape_sentence",
@@ -16762,7 +16758,7 @@
   "q96aa7f4afd.sd684b3b9.s2": "mixed_notation",
   "q96aa7f4afd.sd684b3b9.s3": "frac_missing_addend",
   "q96ef59488e.sba57e6b1.s1": "compose_units",
-  "q96ef59488e.sba57e6b1.s2": "base",
+  "q96ef59488e.sba57e6b1.s2": "unit_add_sub",
   "q96ef59488e.sba57e6b1.s3": "from_unit_counts",
   "q96f19e1cf2.s11b3a7f6.s1": "equiv_with_denominator",
   "q96f19e1cf2.s11b3a7f6.s2": "sum",
@@ -16779,7 +16775,7 @@
   "q973c61ef15.s31708343.s1": "frac_compare_benchmark",
   "q973c61ef15.s31708343.s2": "frac_compare_benchmark",
   "q973c61ef15.s31708343.s3": "frac_compare_benchmark",
-  "q973ed3243e.s29dcd5bc.s1": "base",
+  "q973ed3243e.s29dcd5bc.s1": "unit_add_sub",
   "q973ed3243e.s29dcd5bc.s2": "from_unit_counts",
   "q977476b312.s3717b4fc.s1": "round",
   "q977476b312.s3717b4fc.s2": "round",
@@ -16860,7 +16856,7 @@
   "q98a9dc6129.se90614da.s2": "construct_with_attributes",
   "q98a9dc6129.se90614da.s3": "construct_with_attributes",
   "q98a9dc6129.se90614da.s4": "construct_with_attributes",
-  "q98ae1169f7.sfb940538.s1": "base",
+  "q98ae1169f7.sfb940538.s1": "unit_add_sub",
   "q98ae1169f7.sfb940538.s2": "compose_units",
   "q98ca9e3833.s450ce70f.s1": "measure_times",
   "q98ca9e3833.s450ce70f.s2": "convert",
@@ -16907,8 +16903,8 @@
   "q99e780ebce.s8731ba43.s1": "take_away_many_estimate",
   "q99e780ebce.s8731ba43.s2": "take_away_many_estimate",
   "q99e780ebce.s8731ba43.s3": "take_away_many_estimate",
-  "q99e780ebce.s8731ba43.s4": "sum",
-  "q99e780ebce.s8731ba43.s5": "difference",
+  "q99e780ebce.s8731ba43.s4": "unit_add_sub",
+  "q99e780ebce.s8731ba43.s5": "unit_add_sub",
   "q99f3b8fd31.sc3bab57f.s1": "div_fact_remainder",
   "q99f3b8fd31.sc3bab57f.s10": "base",
   "q99f3b8fd31.sc3bab57f.s11": "base",
@@ -17011,7 +17007,7 @@
   "q9bf3d57cef.s91b74871.s5": "from_unit_counts",
   "q9bf3d57cef.s91b74871.s6": "unit_times_digit",
   "q9bf3d57cef.s91b74871.s7": "from_unit_counts",
-  "q9bf3d57cef.s91b74871.s8": "sum",
+  "q9bf3d57cef.s91b74871.s8": "from_expanded",
   "q9bf3d57cef.s95bafd61.s1": "base",
   "q9bf3d57cef.s95bafd61.s2": "base",
   "q9bf3d57cef.s95bafd61.s3": "base",
@@ -17019,7 +17015,7 @@
   "q9bf3d57cef.s95bafd61.s5": "unit_times_digit",
   "q9bf3d57cef.s95bafd61.s6": "compose_units",
   "q9bf3d57cef.s95bafd61.s7": "unit_times_digit",
-  "q9bf3d57cef.s95bafd61.s8": "base",
+  "q9bf3d57cef.s95bafd61.s8": "unit_add_sub",
   "q9bf3d57cef.s95bafd61.s9": "from_unit_counts",
   "q9bf42899b1.s7a86ca55.s1": "division_claim_check",
   "q9bf42899b1.s7a86ca55.s2": "base",
@@ -17144,7 +17140,7 @@
   "q9faf147418.s00e79bc7.s1": "ratio_of",
   "q9fb9a97fde.sfd16314a.s1": "common_factor_among",
   "q9fb9a97fde.sfd16314a.s2": "equiv_reduce",
-  "q9fbda46aba.sea9b4547.s1": "sum",
+  "q9fbda46aba.sea9b4547.s1": "unit_add_sub",
   "q9fbda46aba.sea9b4547.s2": "mixed_difference",
   "q9fbda46aba.sea9b4547.s3": "mixed_difference",
   "q9fe233a557.s2dcd409c.s1": "to_decimal",
@@ -17256,9 +17252,9 @@
   "qa1af2c9abb.s2efdae59.s2": "counts_units_in",
   "qa1af2c9abb.s2efdae59.s3": "base",
   "qa1af2c9abb.s2efdae59.s4": "base",
-  "qa1af2c9abb.s2efdae59.s5": "base",
-  "qa1af2c9abb.s2efdae59.s6": "base",
-  "qa1af2c9abb.s2efdae59.s7": "base",
+  "qa1af2c9abb.s2efdae59.s5": "unit_add_sub",
+  "qa1af2c9abb.s2efdae59.s6": "unit_add_sub",
+  "qa1af2c9abb.s2efdae59.s7": "unit_add_sub",
   "qa1af2c9abb.s2efdae59.s8": "from_unit_counts",
   "qa1c781fefd.s8a994004.s1": "to_decimal",
   "qa1c781fefd.s8a994004.s2": "dec_compare",
@@ -17644,15 +17640,15 @@
   "qaa9c2ba7ec.s8e6a371b.s7": "base",
   "qaa9c2ba7ec.s8e6a371b.s8": "sum",
   "qaab8fe5d2b.sbab0fff9.s1": "expanded",
-  "qaab8fe5d2b.sbab0fff9.s10": "sum",
+  "qaab8fe5d2b.sbab0fff9.s10": "from_expanded",
   "qaab8fe5d2b.sbab0fff9.s2": "expanded",
   "qaab8fe5d2b.sbab0fff9.s3": "counts_units_in",
   "qaab8fe5d2b.sbab0fff9.s4": "counts_units_in",
   "qaab8fe5d2b.sbab0fff9.s5": "base",
   "qaab8fe5d2b.sbab0fff9.s6": "base",
   "qaab8fe5d2b.sbab0fff9.s7": "base",
-  "qaab8fe5d2b.sbab0fff9.s8": "difference",
-  "qaab8fe5d2b.sbab0fff9.s9": "difference",
+  "qaab8fe5d2b.sbab0fff9.s8": "unit_add_sub",
+  "qaab8fe5d2b.sbab0fff9.s9": "unit_add_sub",
   "qaac6aefadd.s8472a27d.s1": "mixed_rename",
   "qaac6aefadd.s8472a27d.s2": "mixed_sub",
   "qaaeef55121.sa6dc422c.s1": "whole_times_frac_mixed",
@@ -17692,9 +17688,9 @@
   "qabf6e2d2f3.s66bee2c7.s3": "counts_units_in",
   "qabf6e2d2f3.s66bee2c7.s4": "base",
   "qabf6e2d2f3.s66bee2c7.s5": "base",
-  "qabf6e2d2f3.s66bee2c7.s6": "base",
-  "qabf6e2d2f3.s66bee2c7.s7": "base",
-  "qabf6e2d2f3.s66bee2c7.s8": "base",
+  "qabf6e2d2f3.s66bee2c7.s6": "unit_add_sub",
+  "qabf6e2d2f3.s66bee2c7.s7": "unit_add_sub",
+  "qabf6e2d2f3.s66bee2c7.s8": "unit_add_sub",
   "qabf6e2d2f3.s66bee2c7.s9": "from_unit_counts",
   "qac09d60416.s0ae766c6.s1": "frac_vs_benchmark",
   "qac09d60416.s0ae766c6.s2": "frac_vs_benchmark",
@@ -17748,7 +17744,7 @@
   "qad767dbe4b.s9ba922ef.s2": "base",
   "qad767dbe4b.s9ba922ef.s3": "base",
   "qad767dbe4b.s9ba922ef.s4": "base",
-  "qad767dbe4b.s9ba922ef.s5": "base",
+  "qad767dbe4b.s9ba922ef.s5": "unit_add_sub",
   "qad767dbe4b.s9ba922ef.s6": "from_unit_counts",
   "qadd6850864.s5aafe014.s1": "equiv_scale",
   "qadd6850864.sc9fa73e2.s1": "area_rows_equiv",
@@ -18042,7 +18038,7 @@
   "qb659199527.s373e2f88.s1": "base",
   "qb659199527.s373e2f88.s10": "unit_times_unit",
   "qb659199527.s373e2f88.s11": "from_unit_counts",
-  "qb659199527.s373e2f88.s12": "sum",
+  "qb659199527.s373e2f88.s12": "unit_add_sub",
   "qb659199527.s373e2f88.s13": "sum",
   "qb659199527.s373e2f88.s2": "product",
   "qb659199527.s373e2f88.s3": "base",
@@ -18071,9 +18067,9 @@
   "qb689b58b7e.s043cf2d5.s4": "base",
   "qb689b58b7e.s043cf2d5.s5": "base",
   "qb689b58b7e.s043cf2d5.s6": "base",
-  "qb689b58b7e.s043cf2d5.s7": "base",
-  "qb689b58b7e.s043cf2d5.s8": "base",
-  "qb689b58b7e.s043cf2d5.s9": "base",
+  "qb689b58b7e.s043cf2d5.s7": "unit_add_sub",
+  "qb689b58b7e.s043cf2d5.s8": "unit_add_sub",
+  "qb689b58b7e.s043cf2d5.s9": "unit_add_sub",
   "qb6cd95ccff.s62285b6f.s1": "multiples_upto",
   "qb6cd95ccff.s62285b6f.s2": "multiple_ones_digits",
   "qb6fb1445ba.s29353708.s1": "divide",
@@ -18389,7 +18385,7 @@
   "qbf23456a3b.s11ca2550.s2": "sum",
   "qbf23456a3b.s11ca2550.s3": "sum",
   "qbf23456a3b.sf4b01048.s1": "compose_units",
-  "qbf23456a3b.sf4b01048.s2": "base",
+  "qbf23456a3b.sf4b01048.s2": "unit_add_sub",
   "qbf23456a3b.sf4b01048.s3": "from_unit_counts",
   "qbf39fd76fd.s56528917.s1": "less_by_chain",
   "qbf39fd76fd.s56528917.s2": "difference",
@@ -18466,7 +18462,7 @@
   "qc0c530df2f.s2b0e0fb0.s1": "base",
   "qc0c530df2f.s2b0e0fb0.s2": "base",
   "qc0c530df2f.s2b0e0fb0.s3": "base",
-  "qc0c530df2f.s2b0e0fb0.s4": "base",
+  "qc0c530df2f.s2b0e0fb0.s4": "unit_add_sub",
   "qc0c530df2f.s2b0e0fb0.s5": "from_unit_counts",
   "qc0fa476dbd.s472dc770.s1": "unit_times_digit",
   "qc0fa476dbd.s472dc770.s2": "from_unit_counts",
@@ -18540,9 +18536,9 @@
   "qc29d194578.sdc1e563c.s2": "base",
   "qc29d194578.sdc1e563c.s3": "base",
   "qc29d194578.sdc1e563c.s4": "base",
-  "qc29d194578.sdc1e563c.s5": "base",
-  "qc29d194578.sdc1e563c.s6": "base",
-  "qc29d194578.sdc1e563c.s7": "base",
+  "qc29d194578.sdc1e563c.s5": "unit_add_sub",
+  "qc29d194578.sdc1e563c.s6": "unit_add_sub",
+  "qc29d194578.sdc1e563c.s7": "unit_add_sub",
   "qc29d194578.sdc1e563c.s8": "from_unit_counts",
   "qc29f364f3c.se1e2214e.s1": "frac_decompose",
   "qc29f364f3c.se1e2214e.s2": "frac_sub_like",
@@ -18807,7 +18803,7 @@
   "qc749aef23d.sa3168438.s4": "rect_perimeter",
   "qc761cbf4c3.s02d539bb.s1": "whole_compare",
   "qc79f2c5afc.s132653ae.s1": "base",
-  "qc79f2c5afc.s132653ae.s10": "sum",
+  "qc79f2c5afc.s132653ae.s10": "unit_add_sub",
   "qc79f2c5afc.s132653ae.s11": "sum",
   "qc79f2c5afc.s132653ae.s2": "base",
   "qc79f2c5afc.s132653ae.s3": "unit_times_digit",
@@ -18821,9 +18817,9 @@
   "qc7a41ec436.sc9cafe11.s2": "base",
   "qc7a41ec436.sc9cafe11.s3": "base",
   "qc7a41ec436.sc9cafe11.s4": "base",
-  "qc7a41ec436.sc9cafe11.s5": "base",
-  "qc7a41ec436.sc9cafe11.s6": "base",
-  "qc7a41ec436.sc9cafe11.s7": "base",
+  "qc7a41ec436.sc9cafe11.s5": "unit_add_sub",
+  "qc7a41ec436.sc9cafe11.s6": "unit_add_sub",
+  "qc7a41ec436.sc9cafe11.s7": "unit_add_sub",
   "qc7a41ec436.sc9cafe11.s8": "from_unit_counts",
   "qc7a78b38c3.sa1305d33.s1": "base",
   "qc7a78b38c3.sa1305d33.s2": "frac_add_like",
@@ -18898,16 +18894,16 @@
   "qc8c0c6b2b4.sf6a8f979.s9": "div_fact_remainder",
   "qc8c9435aa1.s38ac1b42.s1": "expanded",
   "qc8c9435aa1.s38ac1b42.s2": "expanded",
-  "qc8c9435aa1.s38ac1b42.s3": "sum",
-  "qc8c9435aa1.s38ac1b42.s4": "sum",
+  "qc8c9435aa1.s38ac1b42.s3": "unit_add_sub",
+  "qc8c9435aa1.s38ac1b42.s4": "unit_add_sub",
   "qc8c9435aa1.s38ac1b42.s5": "base",
   "qc8c9435aa1.s38ac1b42.s6": "base",
-  "qc8c9435aa1.s38ac1b42.s7": "base",
-  "qc8c9435aa1.s38ac1b42.s8": "sum",
+  "qc8c9435aa1.s38ac1b42.s7": "unit_add_sub",
+  "qc8c9435aa1.s38ac1b42.s8": "from_expanded",
   "qc8c9435aa1.s6ed1e490.s1": "base",
   "qc8c9435aa1.s6ed1e490.s2": "base",
   "qc8c9435aa1.s6ed1e490.s3": "compose_units",
-  "qc8c9435aa1.s6ed1e490.s4": "base",
+  "qc8c9435aa1.s6ed1e490.s4": "unit_add_sub",
   "qc8c9435aa1.s6ed1e490.s5": "from_unit_counts",
   "qc8d0dedbd0.s1227a9e9.s1": "mixed_notation",
   "qc8d0dedbd0.s1227a9e9.s2": "whole_times_mixed",
@@ -18960,7 +18956,7 @@
   "qc9b17829cd.sfb64479d.s2": "base",
   "qc9b17829cd.sfb64479d.s3": "base",
   "qc9b17829cd.sfb64479d.s4": "compose_units",
-  "qc9b17829cd.sfb64479d.s5": "base",
+  "qc9b17829cd.sfb64479d.s5": "unit_add_sub",
   "qc9b17829cd.sfb64479d.s6": "from_unit_counts",
   "qc9bac45623.sc6a8930a.s1": "product",
   "qc9cef10341.s5c0dc79f.s1": "frac_decompose",
@@ -19025,7 +19021,7 @@
   "qcb51e9fb11.s8b4dc1cc.s2": "frac_add_like",
   "qcb56b31d0c.s14ceb324.s1": "base",
   "qcb56b31d0c.s14ceb324.s2": "compose_units",
-  "qcb56b31d0c.s14ceb324.s3": "base",
+  "qcb56b31d0c.s14ceb324.s3": "unit_add_sub",
   "qcb56b31d0c.s14ceb324.s4": "compose_units",
   "qcb56b31d0c.s14ceb324.s5": "from_unit_counts",
   "qcb6b668326.s879adc94.s1": "factor_pairs",
@@ -19150,7 +19146,7 @@
   "qcd973fb94a.s957a6425.s1": "base",
   "qcd973fb94a.s957a6425.s2": "base",
   "qcd973fb94a.s957a6425.s3": "compose_units",
-  "qcd973fb94a.s957a6425.s4": "base",
+  "qcd973fb94a.s957a6425.s4": "unit_add_sub",
   "qcd973fb94a.s957a6425.s5": "from_unit_counts",
   "qcd9df74c12.s1ea086a7.s1": "base",
   "qcd9df74c12.s1ea086a7.s2": "time_before",
@@ -19161,9 +19157,9 @@
   "qcddb163948.s20953032.s2": "base",
   "qcddb163948.s20953032.s3": "base",
   "qcddb163948.s20953032.s4": "base",
-  "qcddb163948.s20953032.s5": "base",
-  "qcddb163948.s20953032.s6": "base",
-  "qcddb163948.s20953032.s7": "base",
+  "qcddb163948.s20953032.s5": "unit_add_sub",
+  "qcddb163948.s20953032.s6": "unit_add_sub",
+  "qcddb163948.s20953032.s7": "unit_add_sub",
   "qcddb163948.s20953032.s8": "from_unit_counts",
   "qcdfe249681.s8b6e6c6d.s1": "base",
   "qcdfe249681.s8b6e6c6d.s2": "product_partial",
@@ -19204,9 +19200,9 @@
   "qce5f273075.s852097ee.s3": "counts_units_in",
   "qce5f273075.s852097ee.s4": "base",
   "qce5f273075.s852097ee.s5": "base",
-  "qce5f273075.s852097ee.s6": "base",
-  "qce5f273075.s852097ee.s7": "base",
-  "qce5f273075.s852097ee.s8": "base",
+  "qce5f273075.s852097ee.s6": "unit_add_sub",
+  "qce5f273075.s852097ee.s7": "unit_add_sub",
+  "qce5f273075.s852097ee.s8": "unit_add_sub",
   "qce5f273075.s852097ee.s9": "from_unit_counts",
   "qce9a024bb2.s3dad98d0.s1": "shape_possible",
   "qce9a024bb2.s3dad98d0.s2": "shape_possible",
@@ -19249,7 +19245,7 @@
   "qd02e94784d.sa3e0a553.s1": "convert",
   "qd02e94784d.sa3e0a553.s2": "convert_compound",
   "qd063167f99.seca27459.s1": "frac_sub_like",
-  "qd097d06207.s28feb3bd.s1": "base",
+  "qd097d06207.s28feb3bd.s1": "unit_add_sub",
   "qd097d06207.s28feb3bd.s2": "from_unit_counts",
   "qd0ad02ce96.s4b37cc9d.s1": "angle_missing_part",
   "qd0ad02ce96.s4b37cc9d.s2": "angle_missing_part",
@@ -19343,7 +19339,7 @@
   "qd3392db741.s09b8072e.s3": "compose_units",
   "qd3392db741.s09b8072e.s4": "compose_units",
   "qd3392db741.s09b8072e.s5": "compose_units",
-  "qd3392db741.s09b8072e.s6": "base",
+  "qd3392db741.s09b8072e.s6": "unit_add_sub",
   "qd3392db741.s09b8072e.s7": "from_unit_counts",
   "qd33b53a260.s3769c590.s1": "equiv_into_parts",
   "qd33b53a260.s3769c590.s2": "equiv_scale",
@@ -19369,9 +19365,9 @@
   "qd39bba2145.s82ab5624.s1": "counts_units_in",
   "qd39bba2145.s82ab5624.s2": "base",
   "qd39bba2145.s82ab5624.s3": "base",
-  "qd39bba2145.s82ab5624.s4": "base",
-  "qd39bba2145.s82ab5624.s5": "base",
-  "qd39bba2145.s82ab5624.s6": "base",
+  "qd39bba2145.s82ab5624.s4": "unit_add_sub",
+  "qd39bba2145.s82ab5624.s5": "unit_add_sub",
+  "qd39bba2145.s82ab5624.s6": "unit_add_sub",
   "qd39bba2145.s82ab5624.s7": "from_unit_counts",
   "qd3c4a4adc8.sdc8ad8c7.s1": "frac_sub_like",
   "qd3d144adbb.se8c0fe2c.s1": "frac_order",
@@ -19399,7 +19395,7 @@
   "qd47d2e00f5.sdd21d461.s2": "counts_units_in",
   "qd47d2e00f5.sdd21d461.s3": "base",
   "qd47d2e00f5.sdd21d461.s4": "base",
-  "qd47d2e00f5.sdd21d461.s5": "base",
+  "qd47d2e00f5.sdd21d461.s5": "unit_add_sub",
   "qd47d2e00f5.sdd21d461.s6": "base",
   "qd47d2e00f5.sdd21d461.s7": "base",
   "qd48c526838.s36e4783e.s1": "unit_ratio",
@@ -19493,9 +19489,9 @@
   "qd69190ba5b.sa66aae3d.s2": "base",
   "qd69190ba5b.sa66aae3d.s3": "base",
   "qd69190ba5b.sa66aae3d.s4": "base",
-  "qd69190ba5b.sa66aae3d.s5": "base",
-  "qd69190ba5b.sa66aae3d.s6": "base",
-  "qd69190ba5b.sa66aae3d.s7": "base",
+  "qd69190ba5b.sa66aae3d.s5": "unit_add_sub",
+  "qd69190ba5b.sa66aae3d.s6": "unit_add_sub",
+  "qd69190ba5b.sa66aae3d.s7": "unit_add_sub",
   "qd69190ba5b.sa66aae3d.s8": "from_unit_counts",
   "qd6b8f99a84.s4b064ecc.s1": "base",
   "qd6b8f99a84.s4b064ecc.s2": "unit_times_digit",
@@ -19546,7 +19542,7 @@
   "qd78f219998.s00dd70bd.s1": "base",
   "qd78f219998.s00dd70bd.s2": "base",
   "qd78f219998.s00dd70bd.s3": "base",
-  "qd78f219998.s00dd70bd.s4": "base",
+  "qd78f219998.s00dd70bd.s4": "unit_add_sub",
   "qd78f219998.s00dd70bd.s5": "from_unit_counts",
   "qd79d40aa7a.s878fd539.s1": "frac_vs_benchmark",
   "qd79d40aa7a.s878fd539.s2": "frac_vs_benchmark",
@@ -19874,7 +19870,7 @@
   "qe1599a5893.s4e2672a0.s2": "compose_units",
   "qe1599a5893.s4e2672a0.s3": "from_unit_counts",
   "qe1599a5893.s4e2672a0.s4": "from_unit_counts",
-  "qe1599a5893.s4e2672a0.s5": "sum",
+  "qe1599a5893.s4e2672a0.s5": "unit_add_sub",
   "qe160933dc8.s51544c36.s1": "mixed_notation",
   "qe160933dc8.s51544c36.s2": "to_decimal",
   "qe160933dc8.s51544c36.s3": "dec_sum",
@@ -19887,7 +19883,7 @@
   "qe177e92574.sd28962d4.s2": "equiv_test",
   "qe1848534e2.s9ecb93d4.s1": "whole_run_sum",
   "qe1848534e2.s9ecb93d4.s2": "times_ten",
-  "qe1848534e2.s9ecb93d4.s3": "sum",
+  "qe1848534e2.s9ecb93d4.s3": "unit_add_sub",
   "qe18de09ec7.s02c44a18.s1": "dec_order",
   "qe18de09ec7.s02c44a18.s2": "dec_order",
   "qe18de09ec7.s02c44a18.s3": "dec_compare",
@@ -20116,13 +20112,13 @@
   "qe663a67bdc.s510b8a31.s1": "from_unit_counts",
   "qe663a67bdc.s510b8a31.s2": "from_unit_counts",
   "qe663a67bdc.s510b8a31.s3": "from_unit_counts",
-  "qe663a67bdc.s510b8a31.s4": "sum",
+  "qe663a67bdc.s510b8a31.s4": "unit_add_sub",
   "qe663a67bdc.s59e40a0c.s1": "from_unit_counts",
   "qe663a67bdc.s59e40a0c.s2": "base",
-  "qe663a67bdc.s59e40a0c.s3": "sum",
+  "qe663a67bdc.s59e40a0c.s3": "unit_add_sub",
   "qe663a67bdc.s6b0782f7.s1": "from_unit_counts",
   "qe663a67bdc.s6b0782f7.s2": "from_unit_counts",
-  "qe663a67bdc.s6b0782f7.s3": "sum",
+  "qe663a67bdc.s6b0782f7.s3": "unit_add_sub",
   "qe69162ceae.s178f5233.s1": "to_mixed",
   "qe69162ceae.s178f5233.s2": "to_mixed",
   "qe69162ceae.s178f5233.s3": "frac_compare_as_mixed",
@@ -20414,7 +20410,7 @@
   "qeebd137ecc.seeff4527.s1": "base",
   "qeebd137ecc.seeff4527.s2": "base",
   "qeebd137ecc.seeff4527.s3": "base",
-  "qeebd137ecc.seeff4527.s4": "base",
+  "qeebd137ecc.seeff4527.s4": "unit_add_sub",
   "qeebd137ecc.seeff4527.s5": "from_unit_counts",
   "qeee66ed50f.sf64cfc33.s1": "convert_up",
   "qeee66ed50f.sf64cfc33.s2": "nl_locate",
@@ -20423,7 +20419,7 @@
   "qeeeb28cc73.s4cce12f5.s3": "to_decimal",
   "qeeeddad514.s950a694a.s1": "expanded",
   "qeeeddad514.s950a694a.s2": "counts_units_in",
-  "qeeeddad514.s950a694a.s3": "base",
+  "qeeeddad514.s950a694a.s3": "unit_add_sub",
   "qeeeddad514.s950a694a.s4": "names_correct",
   "qeefa713e78.sd16ffa17.s1": "dec_compare",
   "qef035086ab.sd1b1bcef.s1": "equation_shows_times",
@@ -20445,7 +20441,7 @@
   "qefd4128893.s4caa9776.s2": "take_away_many_estimate",
   "qefd4128893.s4caa9776.s3": "take_away_many_estimate",
   "qefd4128893.s4caa9776.s4": "sum",
-  "qefd4128893.s4caa9776.s5": "difference",
+  "qefd4128893.s4caa9776.s5": "unit_add_sub",
   "qefe35c1650.s1429409b.s1": "frac_sub_like",
   "qefe49e5da5.saa5a756f.s1": "product",
   "qefe49e5da5.saa5a756f.s2": "difference",
@@ -20736,8 +20732,8 @@
   "qf52062e9e2.s6d726fb8.s1": "base",
   "qf52062e9e2.s6d726fb8.s2": "base",
   "qf52062e9e2.s6d726fb8.s3": "base",
-  "qf52062e9e2.s6d726fb8.s4": "base",
-  "qf52062e9e2.s6d726fb8.s5": "base",
+  "qf52062e9e2.s6d726fb8.s4": "unit_add_sub",
+  "qf52062e9e2.s6d726fb8.s5": "unit_add_sub",
   "qf52062e9e2.s6d726fb8.s6": "from_unit_counts",
   "qf521fa2516.se7d2ebf8.s1": "missing_digit_compare",
   "qf5422f6832.sa52483bc.s1": "same_fraction_different_wholes",
@@ -20805,7 +20801,7 @@
   "qf66307c23b.sf51018dc.s2": "base",
   "qf66307c23b.sf51018dc.s3": "base",
   "qf66307c23b.sf51018dc.s4": "base",
-  "qf66307c23b.sf51018dc.s5": "base",
+  "qf66307c23b.sf51018dc.s5": "unit_add_sub",
   "qf66307c23b.sf51018dc.s6": "from_unit_counts",
   "qf697f8b5ca.s529dd88b.s1": "div_fact_remainder",
   "qf697f8b5ca.s529dd88b.s2": "unit_times_digit",
@@ -20895,9 +20891,9 @@
   "qf8480b2eb3.s421d4192.s3": "counts_units_in",
   "qf8480b2eb3.s421d4192.s4": "base",
   "qf8480b2eb3.s421d4192.s5": "base",
-  "qf8480b2eb3.s421d4192.s6": "base",
-  "qf8480b2eb3.s421d4192.s7": "base",
-  "qf8480b2eb3.s421d4192.s8": "base",
+  "qf8480b2eb3.s421d4192.s6": "unit_add_sub",
+  "qf8480b2eb3.s421d4192.s7": "unit_add_sub",
+  "qf8480b2eb3.s421d4192.s8": "unit_add_sub",
   "qf8480b2eb3.s421d4192.s9": "from_unit_counts",
   "qf86760374a.s129227bc.s1": "sum",
   "qf86760374a.s129227bc.s2": "convert_to_mixed",
@@ -20913,10 +20909,10 @@
   "qf8cfbfff77.s5643d91b.s2": "counts_units_in",
   "qf8cfbfff77.s5643d91b.s3": "base",
   "qf8cfbfff77.s5643d91b.s4": "base",
-  "qf8cfbfff77.s5643d91b.s5": "base",
-  "qf8cfbfff77.s5643d91b.s6": "base",
-  "qf8cfbfff77.s5643d91b.s7": "base",
-  "qf8cfbfff77.s5643d91b.s8": "base",
+  "qf8cfbfff77.s5643d91b.s5": "unit_add_sub",
+  "qf8cfbfff77.s5643d91b.s6": "unit_add_sub",
+  "qf8cfbfff77.s5643d91b.s7": "unit_add_sub",
+  "qf8cfbfff77.s5643d91b.s8": "unit_add_sub",
   "qf8cfbfff77.s5643d91b.s9": "from_unit_counts",
   "qf8d0755ee1.s3cc9d437.s1": "decimal_to_fraction",
   "qf8d0755ee1.s3cc9d437.s2": "dec_compare",
@@ -21069,7 +21065,7 @@
   "qfb57777a5a.sb227e771.s2": "base",
   "qfb57777a5a.sb227e771.s3": "unit_times_unit",
   "qfb57777a5a.sb227e771.s4": "from_unit_counts",
-  "qfb57777a5a.sb227e771.s5": "sum",
+  "qfb57777a5a.sb227e771.s5": "unit_add_sub",
   "qfb95bd2c75.se16c7151.s1": "rect_perimeter",
   "qfb95bd2c75.se16c7151.s2": "rect_scaled_ratio",
   "qfb95bd2c75.se16c7151.s3": "rect_scaled_ratio",
@@ -21094,7 +21090,7 @@
   "qfbb5a258c9.s05a75bec.s1": "compose_units",
   "qfbb5a258c9.s05a75bec.s2": "compose_units",
   "qfbc3079a57.s687a459b.s1": "unit_ratio",
-  "qfbc9c69c45.s15e54153.s1": "base",
+  "qfbc9c69c45.s15e54153.s1": "unit_add_sub",
   "qfbc9c69c45.s15e54153.s2": "from_unit_counts",
   "qfbe29eb037.s2402e57a.s1": "mixed_notation",
   "qfbe29eb037.s2402e57a.s2": "to_decimal",
@@ -21195,12 +21191,12 @@
   "qfeab97f501.s6a0502d2.s2": "difference",
   "qfeab97f501.s7277f776.s1": "expanded",
   "qfeab97f501.s7277f776.s2": "expanded",
-  "qfeab97f501.s7277f776.s3": "sum",
+  "qfeab97f501.s7277f776.s3": "unit_add_sub",
   "qfeab97f501.s7277f776.s4": "sum",
-  "qfeab97f501.s7277f776.s5": "sum",
+  "qfeab97f501.s7277f776.s5": "unit_add_sub",
   "qfeab97f501.s7277f776.s6": "expanded",
   "qfeab97f501.s7277f776.s7": "difference",
-  "qfeab97f501.s7277f776.s8": "sum",
+  "qfeab97f501.s7277f776.s8": "unit_add_sub",
   "qfecebce447.s001b9b57.s1": "sum",
   "qfecebce447.s001b9b57.s2": "sum",
   "qfecebce447.s001b9b57.s3": "sum",

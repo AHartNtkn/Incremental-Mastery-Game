@@ -13,11 +13,11 @@ def qty(s):
 def unitcounts(s):
     """'1 ten thousand 7 thousands 8 hundreds' -> list of (c,u) or None"""
     s=s.strip(); parts=re.findall(rf'({NUM}) ({UN})',s)
-    rest=re.sub(rf'({NUM}) ({UN})','',s).replace(',','').replace('and','').strip()
+    rest=re.sub(rf'({NUM}) ({UN})','',s).replace(',','').replace('and','').replace('left','').strip()
     if not parts or rest: return None
     return [(num(c),UNITS[u]) for c,u in parts]
 def head(t):
-    return t.split(':')[0].strip()
+    return re.sub(r', fewer than \d+$','',t.split(':')[0].strip())
 def _res(s):
     us=unitcounts(s)
     if us and len(us)>1: return (sum(c*u for c,u in us),None)
@@ -39,9 +39,19 @@ def arith(t):
         us={q[1] or 1 for q in terms}
         if len(us)==1:  # like units: counting units
             cs=[q[0] for q in terms]+[res[0][0]]
-            if max(cs)<=1000 and (len(res)==1 or val(res[1])<=1000 or res[0][1] in (None,1)): return 'base'
-            if max(cs)<=1000 and len(res)==2: return 'base' if val(res[1])<1000 and (res[1][1] or 1)<=100 else 'base+compose'
+            within=max(val(q) for q in terms+res[:1])<=1000  # base.json add_sub_within_1000 is by value
+            if max(cs)<=1000 and (len(res)==1 or val(res[1])<=1000 or res[0][1] in (None,1)): return 'base' if within else 'unit_add_sub'
+            if max(cs)<=1000 and len(res)==2: return ('base' if within else 'unit_add_sub') if val(res[1])<1000 and (res[1][1] or 1)<=100 else 'base+compose'
         vs=[val(q) for q in terms]
+        if us=={1}:
+            def tz(x):
+                k=0
+                while x%10==0 and x>0: x//=10; k+=1
+                return k
+            k=min(tz(x) for x in vs+[val(res[0])])
+            if k>=1 and max(vs+[val(res[0])])//10**k<=1000: return 'base' if max(vs+[val(res[0])])<=1000 else 'unit_add_sub'  # counts of one unit 10^k
+            if op=='+' and len({tz(x) for x in vs})==len(vs) and all(x//10**tz(x)<=9 for x in vs):
+                return 'base' if sum(vs)<1000 else 'from_expanded'  # a number written from its place values
         if op=='+': return 'base' if sum(vs)<=1000 else 'sum'
         return 'base' if vs[0]<=1000 else 'difference'
     if op=='×':
