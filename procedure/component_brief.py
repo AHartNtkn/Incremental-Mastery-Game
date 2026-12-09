@@ -105,7 +105,7 @@ def brief(subject, sid):
             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
             f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
             f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files).",
-            f"- Look at it, and drag it: `node --import tsx interfaces/scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
+            f"- Look at it, and drag it: from `interfaces/`, `node --import tsx scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
             "writes a screenshot before and after each drag and prints each drop's records. Look at every screenshot.",
             "- In your report, for each own step: the one drag that does it, what the player supplies in it, and why that is not "
             "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "

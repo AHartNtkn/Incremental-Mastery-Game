@@ -1,7 +1,7 @@
 // Look at one library component (note 169): screenshots of it on givens of your own, before and after drags
 // you make with the mouse, and the records each drop left.
 //
-//   node --import tsx interfaces/scripts/look.ts <subject> '<skill id>' '<givens json>' <out dir> ['<drags json>']
+//   node --import tsx scripts/look.ts      (from interfaces/) <subject> '<skill id>' '<givens json>' <out dir> ['<drags json>']
 //
 // <drags json> is a list of [x1, y1, x2, y2] in the component's own coordinates (its top-left is 0, 0): each
 // is pressed at (x1, y1), moved to (x2, y2) and released. Writes <out>/0.png (as started) and <out>/<k>.png
