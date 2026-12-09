@@ -1,6 +1,6 @@
 """Book I's collected problems (P step 1), built from the transcripts in found/.
 
-    python3 collect.py          # check every transcript, write problems.json, solve_these.json and base.json
+    python3 collect.py          # check every transcript, write problems.json, collected.json and base.json
 
 A transcript found/<source>.<part>.txt holds what one part of one source sets on Book I, one problem
 per line, in the source's order:
@@ -39,8 +39,8 @@ empty, and then every step of every solution belongs to a skill.
 
 problems.json: every problem with every place it was found. collected.json: the problems some source solves in
 full, each with every source's solution, as job 2 reads them (procedure/solutions.py gives the format): no
-problem, given or solution says where it came from. solve_these.json: every problem without where it came from,
-as the earlier job 2 tools read them. base.json: the base, by name, without the evidence for it, which names the
+problem, given or solution says where it came from. A solution's id is fixed by the place that prints it, so ids
+stay the same when other solutions are added or dropped. base.json: the base, by name, without the evidence for it, which names the
 sources.
 """
 import hashlib
@@ -109,6 +109,7 @@ def build():
                      "kind": head.get("kind"), "solved": key in printed}
             if key in printed:
                 where["text"] = printed[key]["text"]   # for collected.json only
+                where["solution"] = solution_id(f"{path.stem}.{key}")
             if gives.startswith("="):
                 if asks:
                     where["shows"] = asks
@@ -152,6 +153,12 @@ def blind_id(problem_id):
     return "q" + hashlib.sha256(problem_id.encode()).hexdigest()[:10]
 
 
+def solution_id(place):
+    """A solution's id: fixed by the place that prints it, so it stays the same when other solutions come or go,
+    and says nothing of where that is."""
+    return "s" + hashlib.sha256(place.encode()).hexdigest()[:8]
+
+
 def main():
     problems, errs = build()
     if errs:
@@ -160,22 +167,15 @@ def main():
     out = sorted(problems.values(), key=lambda p: p["id"])
     collected = []
     for p in out:
-        texts = [w.pop("text") for w in p["found"] if "text" in w]
+        texts = [(w.pop("solution"), w.pop("text")) for w in p["found"] if "text" in w]
         if texts:
             collected.append({"id": blind_id(p["id"]),
                               "gives": {f"g{i}": g for i, g in enumerate(p["gives"], 1)},
                               "asks": p["asks"],
-                              "solutions": [{"id": f"s{i}", "ours": False, "text": t} for i, t in enumerate(texts, 1)]})
+                              "solutions": [{"id": i, "ours": False, "text": t} for i, t in texts]})
     collected.sort(key=lambda p: p["id"])
     (HERE / "problems.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     (HERE / "collected.json").write_text(json.dumps(collected, indent=1, ensure_ascii=False) + "\n")
-    blind = []
-    for p in out:
-        blind.append({"id": blind_id(p["id"]), "gives": p["gives"], "asks_kind": p["asks_kind"], "asks": p["asks"],
-                      "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")}),
-                      "solved_in_source": any(w["solved"] for w in p["found"])})
-    blind.sort(key=lambda p: p["id"])
-    (HERE / "solve_these.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
     sources = json.loads((HERE / "sources.json").read_text())
     shared = base(sources)
     (HERE / "base.json").write_text(json.dumps([{"id": w} for w in shared], indent=1, ensure_ascii=False) + "\n")
