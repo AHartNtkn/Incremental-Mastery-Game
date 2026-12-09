@@ -63,6 +63,7 @@ def arith(t):
             return x,k
         (d1,i),(d2,j)=sig(A),sig(B)
         if A==1 or B==1: return 'base'
+        if (d1==1 and i>=1) or (d2==1 and j>=1): return 'times_ten'  # one factor a power of ten
         if d1<=9 and d2<=9:
             if i==0 and j==0: return 'base'
             if i==0 or j==0: return 'unit_times_digit'

@@ -11,6 +11,12 @@
   "skill": "whole_as_fraction",
   "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
  },
+ "asked:3905c039c94f": {
+  "kind": "asked",
+  "produces": "their sum written as one decimal",
+  "skill": "dec_notation",
+  "takes": "a whole number and a decimal less than 1"
+ },
  "asked:48b243240319": {
   "kind": "asked",
   "produces": "the decimal written in words",
@@ -28,6 +34,12 @@
   "produces": "the same number as a fraction over 10 or 100",
   "skill": "decimal_to_fraction",
   "takes": "a decimal with tenths or hundredths"
+ },
+ "asked:746e4420a325": {
+  "kind": "asked",
+  "produces": "roughly how many times the second fits into the first",
+  "skill": "estimate_quotient",
+  "takes": "two whole numbers"
  },
  "asked:7d04bff88a46": {
   "kind": "asked",
@@ -77,6 +89,12 @@
   "skill": "units_in",
   "takes": "a whole number and a place-value unit of ten or more"
  },
+ "asked:fdcea0b39670": {
+  "kind": "asked",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+  "skill": "mixed_sub_from_one",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+ },
  "case:011e5a59a10c": {
   "extra_step": {
    "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b",
@@ -98,6 +116,17 @@
   "produces": "where the number falls on the line",
   "skill": "nl_locate",
   "takes": "a marked number line and a number"
+ },
+ "case:02575aa49f7f": {
+  "extra_step": {
+   "produces": "the number that much smaller",
+   "skill": "less_by",
+   "takes": "a whole number and an amount"
+  },
+  "kind": "case",
+  "produces": "the missing terms, by a method that also finds the number that much larger",
+  "skill": "pattern_fill_by_more_by",
+  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
  },
  "case:03375904f9f5": {
   "extra_step": {
@@ -154,22 +183,11 @@
   "skill": "equiv_test",
   "takes": "two fractions"
  },
- "case:06437829845b": {
-  "extra_step": {
-   "produces": "the number as a sum of each digit times its place value",
-   "skill": "expanded",
-   "takes": "a whole number"
-  },
-  "kind": "case",
-  "produces": "the number written in words",
-  "skill": "number_words",
-  "takes": "a whole number"
- },
  "case:0690fa8044fe": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the amount in the smaller unit",
@@ -208,6 +226,17 @@
   "produces": "what remains, or how far short it falls",
   "skill": "take_away_many",
   "takes": "a starting amount and several amounts removed from it"
+ },
+ "case:08c10eeaa2d3": {
+  "extra_step": {
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+  },
+  "kind": "case",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
+  "takes": "fractions with denominators 10 and 100"
  },
  "case:09266844a19f": {
   "extra_step": {
@@ -264,16 +293,16 @@
   "skill": "dec_expanded",
   "takes": "a number with tenths or hundredths, as a decimal, a mixed number or counts of units"
  },
- "case:0a32502c5214": {
+ "case:0b0c5082ed0e": {
   "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
+   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "skill": "sum",
+   "takes": "two or more whole numbers whose sum is more than 1,000"
   },
   "kind": "case",
-  "produces": "the numbers in that order",
-  "skill": "mixed_order",
-  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
+  "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
+  "skill": "mixed_add_make_one",
+  "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
  },
  "case:0b2dea6724e6": {
   "extra_step": {
@@ -286,27 +315,16 @@
   "skill": "less_by",
   "takes": "a whole number and an amount"
  },
- "case:0c5168cb7cca": {
+ "case:0bc995120a66": {
   "extra_step": {
-   "produces": "the same number as a fraction over 10 or 100",
-   "skill": "decimal_to_fraction",
-   "takes": "a decimal with tenths or hundredths"
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
   },
   "kind": "case",
-  "produces": "the numbers in that order",
-  "skill": "mixed_order",
-  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
- },
- "case:0c5a5914effd": {
-  "extra_step": {
-   "produces": "the unknown addend",
-   "skill": "frac_missing_addend",
-   "takes": "an addition equation in fractions or mixed numbers with one addend unknown"
-  },
-  "kind": "case",
-  "produces": "what remains, or how far short it falls",
-  "skill": "take_away_many",
-  "takes": "a starting amount and several amounts removed from it"
+  "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal, by a method that also finds what they are worth in cents",
+  "skill": "money_as_dollars_by_coins_value_cents",
+  "takes": "numbers of pennies, dimes and quarters"
  },
  "case:0ccd7f8c1b92": {
   "extra_step": {
@@ -330,17 +348,6 @@
   "skill": "equiv_any",
   "takes": "a fraction x"
  },
- "case:0da7a26ed3f0": {
-  "extra_step": {
-   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
-   "skill": "mixed_notation",
-   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
-  },
-  "kind": "case",
-  "produces": "their sum in hundredths, the tenths first renamed as hundredths",
-  "skill": "frac_add_tenths_hundredths",
-  "takes": "fractions with denominators 10 and 100"
- },
  "case:0df02bb12411": {
   "extra_step": {
    "produces": "the fraction as its numerator times the unit fraction of its denominator",
@@ -351,17 +358,6 @@
   "produces": "the same number as a single fraction over its denominator",
   "skill": "mixed_to_fraction",
   "takes": "a mixed number"
- },
- "case:0f3d66faa162": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
-  "skill": "tape_sentence",
-  "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
  },
  "case:10420ffcc99c": {
   "extra_step": {
@@ -385,16 +381,16 @@
   "skill": "equiv_any",
   "takes": "a fraction x"
  },
- "case:104df06ec760": {
+ "case:12f3c969f18d": {
   "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
   },
   "kind": "case",
-  "produces": "how many pieces make the total",
-  "skill": "how_many_fit",
-  "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
+  "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "tape_sentence_by_frac_decompose",
+  "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
  },
  "case:136f3210d222": {
   "extra_step": {
@@ -418,16 +414,16 @@
   "skill": "measure_difference",
   "takes": "amounts a and b of the same kind in different units"
  },
- "case:13f2874bef9a": {
+ "case:13f67eb4d3d3": {
   "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
   },
   "kind": "case",
-  "produces": "their product",
-  "skill": "times_ten",
-  "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+  "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+  "skill": "to_decimal_by_dec_notation",
+  "takes": "a fraction over 10 or 100, or a mixed number with one"
  },
  "case:1418a1e4b189": {
   "extra_step": {
@@ -439,17 +435,6 @@
   "produces": "the other part",
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
- },
- "case:142ab30779eb": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "a × b",
-  "skill": "base:one_digit_product",
-  "takes": "whole numbers a and b, each 0 to 9"
  },
  "case:1575c4a1e5ad": {
   "extra_step": {
@@ -472,17 +457,6 @@
   "produces": "their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
   "skill": "mixed_sub_count_up",
   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator"
- },
- "case:161f2ff3b230": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "the other part",
-  "skill": "missing_part",
-  "takes": "a whole and one of its two parts"
  },
  "case:162036bd07a2": {
   "extra_step": {
@@ -517,17 +491,6 @@
   "skill": "rect_area_lw",
   "takes": "the length and width of a rectangle, perhaps in different units"
  },
- "case:18b0060f9ecc": {
-  "extra_step": {
-   "produces": "the number written with digits",
-   "skill": "from_unit_counts",
-   "takes": "an amount written as counts of place-value units"
-  },
-  "kind": "case",
-  "produces": "k × c of that unit, as a count of the unit and as a number, found by way of their product",
-  "skill": "unit_times_digit_via_times_ten",
-  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
- },
  "case:19f211bef36d": {
   "extra_step": {
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
@@ -538,28 +501,6 @@
   "produces": "the larger minus the smaller",
   "skill": "mixed_difference",
   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
- },
- "case:19fcb7061028": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "their total in dollars, as a decimal or a fraction",
-  "skill": "money_sum",
-  "takes": "two sums of money, each as dollars and coins"
- },
- "case:1a09520ae573": {
-  "extra_step": {
-   "produces": "the unknown factor",
-   "skill": "missing_factor",
-   "takes": "a multiplication equation in whole numbers with one factor unknown"
-  },
-  "kind": "case",
-  "produces": "the length of a side",
-  "skill": "square_side_from_perimeter",
-  "takes": "the perimeter of a square"
  },
  "case:1a0c0769dad5": {
   "extra_step": {
@@ -594,17 +535,6 @@
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
  },
- "case:1ad458591ebc": {
-  "extra_step": {
-   "produces": "the equal fraction with that denominator, or that none exists",
-   "skill": "equiv_with_denominator",
-   "takes": "a fraction and a target denominator"
-  },
-  "kind": "case",
-  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
- },
  "case:1b2949426abe": {
   "extra_step": {
    "produces": "the number written with digits",
@@ -615,6 +545,28 @@
   "produces": "the number that much larger",
   "skill": "more_by",
   "takes": "a whole number and an amount"
+ },
+ "case:1bc50227c2e5": {
+  "extra_step": {
+   "produces": "the same number as a decimal",
+   "skill": "to_decimal",
+   "takes": "a fraction over 10 or 100, or a mixed number with one"
+  },
+  "kind": "case",
+  "produces": "the number they make, as a decimal or a mixed number",
+  "skill": "dec_from_unit_counts",
+  "takes": "counts of place-value units, some of them tenths or hundredths"
+ },
+ "case:1be03bfd1efb": {
+  "extra_step": {
+   "produces": "the number written with digits",
+   "skill": "from_unit_counts",
+   "takes": "an amount written as counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "which is greater, or that they are equal, by a method that also finds the number they make, written with digits",
+  "skill": "forms_compare_by_from_unit_counts_regroup",
+  "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such"
  },
  "case:1c0ea93a0fbc": {
   "extra_step": {
@@ -627,16 +579,16 @@
   "skill": "take_away_many_estimate",
   "takes": "a starting amount, several amounts removed from it, and a place-value unit"
  },
- "case:1c992fb86b8b": {
+ "case:1cbc69aa85d2": {
   "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
-  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
+  "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
+  "skill": "unit_times_unit",
+  "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
  },
  "case:1dfee218bdb8": {
   "extra_step": {
@@ -682,28 +634,6 @@
   "skill": "frac_decompose",
   "takes": "a fraction or mixed number"
  },
- "case:1fd505558cb3": {
-  "extra_step": {
-   "produces": "how many of the smaller unit the amount is",
-   "skill": "counts_units_in",
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
-  },
-  "kind": "case",
-  "produces": "the missing terms",
-  "skill": "pattern_fill",
-  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
- },
- "case:221d07697a4a": {
-  "extra_step": {
-   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
-   "skill": "mixed_notation",
-   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
-  },
-  "kind": "case",
-  "produces": "the other part",
-  "skill": "missing_part",
-  "takes": "a whole and one of its two parts"
- },
  "case:22809b080d72": {
   "extra_step": {
    "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
@@ -736,17 +666,6 @@
   "produces": "its perimeter",
   "skill": "rect_perimeter",
   "takes": "the length and width of a rectangle"
- },
- "case:23c1c6354323": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "which is greater, or that they are equal",
-  "skill": "forms_compare",
-  "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such"
  },
  "case:23d3b19fbefe": {
   "extra_step": {
@@ -803,16 +722,16 @@
   "skill": "mixed_difference",
   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
  },
- "case:2770707f8321": {
+ "case:270367d71153": {
   "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
   },
   "kind": "case",
-  "produces": "the total of them all",
-  "skill": "relation_total",
-  "takes": "named amounts, each given outright or as another named amount plus or minus some amount"
+  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_decompose",
+  "takes": "a fraction or mixed number"
  },
  "case:27805b35d2e1": {
   "extra_step": {
@@ -825,17 +744,6 @@
   "skill": "dec_sum",
   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
  },
- "case:28a6497764d3": {
-  "extra_step": {
-   "produces": "their sum in hundredths, the tenths first renamed as hundredths",
-   "skill": "frac_add_tenths_hundredths",
-   "takes": "fractions with denominators 10 and 100"
-  },
-  "kind": "case",
-  "produces": "which is greater, or that they are equal",
-  "skill": "num_compare_forms",
-  "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
- },
  "case:29183b524b5f": {
   "extra_step": {
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
@@ -847,27 +755,27 @@
   "skill": "take_away_many",
   "takes": "a starting amount and several amounts removed from it"
  },
- "case:2a11fbe183a6": {
+ "case:29626b369849": {
   "extra_step": {
-   "produces": "the unknown addend",
-   "skill": "frac_missing_addend",
-   "takes": "an addition equation in fractions or mixed numbers with one addend unknown"
+   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "skill": "frac_compare_same_part",
+   "takes": "two fractions with the same denominator or the same numerator"
   },
   "kind": "case",
-  "produces": "the other part",
-  "skill": "missing_part",
-  "takes": "a whole and one of its two parts"
+  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "frac_compare_benchmark_by_frac_vs_benchmark",
+  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
- "case:2a1356fccb9c": {
+ "case:29b4a1fe02cc": {
   "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
+   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "skill": "difference",
+   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
   },
   "kind": "case",
-  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-  "skill": "frac_add_like",
-  "takes": "two or more fractions with the same denominator"
+  "produces": "the missing terms, by a method that also finds the number that much larger",
+  "skill": "pattern_fill_by_more_by",
+  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
  },
  "case:2a35764049d5": {
   "extra_step": {
@@ -891,6 +799,17 @@
   "skill": "divide_partial_quotients",
   "takes": "a whole number a and a one-digit divisor b"
  },
+ "case:2c4885e7fecf": {
+  "extra_step": {
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths",
+   "skill": "frac_add_tenths_hundredths",
+   "takes": "fractions with denominators 10 and 100"
+  },
+  "kind": "case",
+  "produces": "which is greater, or that they are equal, by a method that also finds their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
+  "skill": "num_compare_forms_by_frac_add_tenths_hundredths_as_decimals",
+  "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
+ },
  "case:2c699493a274": {
   "extra_step": {
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
@@ -913,17 +832,6 @@
   "skill": "forms_compare",
   "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such"
  },
- "case:2f55765b61a7": {
-  "extra_step": {
-   "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
-   "skill": "unit_times_unit",
-   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
-  },
-  "kind": "case",
-  "produces": "how many times its value in one is its value in the other",
-  "skill": "digit_value_ratio",
-  "takes": "two whole numbers that share a digit, appearing once in each"
- },
  "case:2fb2f11841b2": {
   "extra_step": {
    "produces": "a pair of fractions equal to x and y with one denominator",
@@ -935,38 +843,27 @@
   "skill": "frac_compare_common_denominator",
   "takes": "two fractions or mixed numbers with different denominators and different numerators"
  },
- "case:308ae29eb8fc": {
+ "case:30771301841f": {
   "extra_step": {
-   "produces": "all prime numbers up to it",
-   "skill": "primes_upto",
-   "takes": "a limit"
+   "produces": "their product as a fraction",
+   "skill": "whole_times_frac",
+   "takes": "a whole number and a fraction"
   },
   "kind": "case",
-  "produces": "true or false; when false, a whole number for which it fails",
-  "skill": "all_claim_test",
-  "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+  "skill": "frac_add_like",
+  "takes": "two or more fractions with the same denominator"
  },
- "case:314fa4a1aaf7": {
+ "case:3196b7a80042": {
   "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
+   "produces": "the number written with digits",
+   "skill": "from_unit_counts",
+   "takes": "an amount written as counts of place-value units"
   },
   "kind": "case",
-  "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
-  "skill": "tape_sentence",
-  "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
- },
- "case:31e18b8ecde7": {
-  "extra_step": {
-   "produces": "the number that much smaller",
-   "skill": "less_by",
-   "takes": "a whole number and an amount"
-  },
-  "kind": "case",
-  "produces": "the missing terms",
-  "skill": "pattern_fill",
-  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
+  "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
+  "skill": "div_ten",
+  "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000"
  },
  "case:3291ae3e0803": {
   "extra_step": {
@@ -989,6 +886,17 @@
   "produces": "the amount that many times as large",
   "skill": "times_as_many",
   "takes": "an amount and a whole number"
+ },
+ "case:33a7ccb30be0": {
+  "extra_step": {
+   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "skill": "sum",
+   "takes": "two or more whole numbers whose sum is more than 1,000"
+  },
+  "kind": "case",
+  "produces": "how many of the smaller unit the amount is",
+  "skill": "counts_units_in",
+  "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
  },
  "case:33b68811015b": {
   "extra_step": {
@@ -1023,17 +931,6 @@
   "skill": "product",
   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
  },
- "case:34d9b7967f96": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "their total in dollars, as a decimal or a fraction",
-  "skill": "money_sum",
-  "takes": "two sums of money, each as dollars and coins"
- },
  "case:34f01982080d": {
   "extra_step": {
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
@@ -1044,6 +941,17 @@
   "produces": "the amount in the smaller unit alone",
   "skill": "convert_compound",
   "takes": "an amount written in two units of one kind"
+ },
+ "case:3536cb5cbe93": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "the perimeter",
+  "skill": "perimeter_of_kind",
+  "takes": "a named kind of shape and the length of one side"
  },
  "case:35a7e85c4834": {
   "extra_step": {
@@ -1067,27 +975,27 @@
   "skill": "equiv_with_denominator",
   "takes": "a fraction and a target denominator"
  },
+ "case:365e1c38c3af": {
+  "extra_step": {
+   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "skill": "difference",
+   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
+  },
+  "kind": "case",
+  "produces": "a − b in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+  "skill": "measure_difference_by_sum",
+  "takes": "amounts a and b of the same kind in different units"
+ },
  "case:36718720b182": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "how many times the second the first is",
   "skill": "ratio_of",
   "takes": "two whole numbers, the first a multiple of the second"
- },
- "case:36b155bc6db5": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
  },
  "case:36de285e5726": {
   "extra_step": {
@@ -1099,6 +1007,28 @@
   "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
   "skill": "mixed_add_make_one",
   "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
+ },
+ "case:3739c738043e": {
+  "extra_step": {
+   "produces": "the equal fraction with numerator and denominator both multiplied by that number",
+   "skill": "equiv_scale",
+   "takes": "a fraction and a whole number"
+  },
+  "kind": "case",
+  "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "frac_compare_as_mixed_by_frac_vs_benchmark",
+  "takes": "two fractions or mixed numbers, at least one greater than 1"
+ },
+ "case:37a097efdd3c": {
+  "extra_step": {
+   "produces": "the equal fraction with both divided by that number",
+   "skill": "equiv_reduce",
+   "takes": "a fraction and a number that divides both its numerator and denominator"
+  },
+  "kind": "case",
+  "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "frac_compare_as_mixed_by_frac_vs_benchmark",
+  "takes": "two fractions or mixed numbers, at least one greater than 1"
  },
  "case:37baa16dda0a": {
   "extra_step": {
@@ -1122,6 +1052,17 @@
   "skill": "difference",
   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
  },
+ "case:39009629e82b": {
+  "extra_step": {
+   "produces": "the other part",
+   "skill": "missing_part",
+   "takes": "a whole and one of its two parts"
+  },
+  "kind": "case",
+  "produces": "the other part, by a method that also finds the unknown addend",
+  "skill": "missing_part_by_frac_missing_addend",
+  "takes": "a whole and one of its two parts"
+ },
  "case:3908b3461108": {
   "extra_step": {
    "produces": "the same number as a single fraction over its denominator",
@@ -1132,17 +1073,6 @@
   "produces": "how many u make x",
   "skill": "count_unit_in",
   "takes": "an amount x and a unit fraction u"
- },
- "case:391a6e8beb4c": {
-  "extra_step": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "skill": "divide",
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
-  },
-  "kind": "case",
-  "produces": "the fewest packages that hold at least that much",
-  "skill": "packages_for_amount",
-  "takes": "how much one package holds and how much is needed, perhaps in different units"
  },
  "case:392c56592cea": {
   "extra_step": {
@@ -1166,27 +1096,16 @@
   "skill": "whole_times_mixed",
   "takes": "a whole number and a mixed number"
  },
- "case:3a3f3e72df3d": {
+ "case:3a7bdda90143": {
   "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
   },
   "kind": "case",
-  "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-  "skill": "mixed_sub",
-  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
- },
- "case:3aace917e740": {
-  "extra_step": {
-   "produces": "how many times the second the first is",
-   "skill": "ratio_of",
-   "takes": "two whole numbers, the first a multiple of the second"
-  },
-  "kind": "case",
-  "produces": "how many pieces make the total",
-  "skill": "how_many_fit",
-  "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
+  "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "to_mixed_by_frac_decompose",
+  "takes": "a fraction greater than 1"
  },
  "case:3b8acba67966": {
   "extra_step": {
@@ -1199,22 +1118,11 @@
   "skill": "number_words",
   "takes": "a whole number"
  },
- "case:3d53eeb17e98": {
-  "extra_step": {
-   "produces": "the decimals in that order",
-   "skill": "dec_order",
-   "takes": "several decimals and whether to go up or down"
-  },
-  "kind": "case",
-  "produces": "the numbers in that order",
-  "skill": "mixed_order",
-  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
- },
  "case:3d60da0ea10c": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used",
@@ -1231,17 +1139,6 @@
   "produces": "the larger minus the smaller",
   "skill": "mixed_difference",
   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
- },
- "case:3f79d9913d53": {
-  "extra_step": {
-   "produces": "the equal fraction with both divided by that number",
-   "skill": "equiv_reduce",
-   "takes": "a fraction and a number that divides both its numerator and denominator"
-  },
-  "kind": "case",
-  "produces": "a demonstration that x = y",
-  "skill": "equiv_show",
-  "takes": "fractions x and y that are equal"
  },
  "case:406161270f68": {
   "extra_step": {
@@ -1276,17 +1173,6 @@
   "skill": "times_as_many_more_than",
   "takes": "an amount and a whole number"
  },
- "case:410b48005937": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "k × c of that unit, as a count of the unit and as a number, found by way of their product",
-  "skill": "unit_times_digit_via_times_ten",
-  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
- },
  "case:414285a2d1cf": {
   "extra_step": {
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
@@ -1308,6 +1194,17 @@
   "produces": "which is greater, or that they are equal",
   "skill": "dec_compare",
   "takes": "two decimals"
+ },
+ "case:429e2f0fc251": {
+  "extra_step": {
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+  },
+  "kind": "case",
+  "produces": "what remains, or how far short it falls, by a method that also finds the unknown addend",
+  "skill": "take_away_many_by_frac_missing_addend",
+  "takes": "a starting amount and several amounts removed from it"
  },
  "case:42c951c31b05": {
   "extra_step": {
@@ -1364,27 +1261,16 @@
   "skill": "rounded_sum",
   "takes": "whole numbers and a unit u"
  },
- "case:46e03008fd3c": {
-  "extra_step": {
-   "produces": "what they are worth in cents",
-   "skill": "coins_value_cents",
-   "takes": "numbers of pennies, dimes and quarters"
-  },
-  "kind": "case",
-  "produces": "their total in dollars, as a decimal or a fraction",
-  "skill": "money_sum",
-  "takes": "two sums of money, each as dollars and coins"
- },
- "case:47252bf44674": {
+ "case:46f38771c261": {
   "extra_step": {
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "skill": "sum",
    "takes": "two or more whole numbers whose sum is more than 1,000"
   },
   "kind": "case",
-  "produces": "whether the relation holds, and the reason",
-  "skill": "measure_relation_true",
-  "takes": "two amounts of one kind in their own units, and a relation (<, > or =)"
+  "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "divides_test_by_difference",
+  "takes": "two whole numbers"
  },
  "case:472cd3696282": {
   "extra_step": {
@@ -1397,17 +1283,6 @@
   "skill": "mixed_sub_count_up",
   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator"
  },
- "case:478b2fad9ff1": {
-  "extra_step": {
-   "produces": "the product as a whole number times a unit fraction, and its value",
-   "skill": "product_as_unit_times",
-   "takes": "a whole number times a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "how many u make x",
-  "skill": "count_unit_in",
-  "takes": "an amount x and a unit fraction u"
- },
  "case:495a684dfff4": {
   "extra_step": {
    "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
@@ -1418,28 +1293,6 @@
   "produces": "the other part",
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
- },
- "case:4b7a4791d2ac": {
-  "extra_step": {
-   "produces": "the equal fraction with both divided by that number",
-   "skill": "equiv_reduce",
-   "takes": "a fraction and a number that divides both its numerator and denominator"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark",
-  "skill": "frac_compare_benchmark",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
- },
- "case:4c067353bdad": {
-  "extra_step": {
-   "produces": "the fraction as its numerator times the unit fraction of its denominator",
-   "skill": "as_whole_times_unit",
-   "takes": "a fraction"
-  },
-  "kind": "case",
-  "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
-  "skill": "frac_as_whole_times",
-  "takes": "a fraction"
  },
  "case:4c3277954590": {
   "extra_step": {
@@ -1463,17 +1316,6 @@
   "skill": "times_as_many",
   "takes": "an amount and a whole number"
  },
- "case:4ca4539fe105": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "a − b in the smaller unit",
-  "skill": "measure_difference",
-  "takes": "amounts a and b of the same kind in different units"
- },
  "case:4cc52694e0a5": {
   "extra_step": {
    "produces": "the amount in the smaller unit",
@@ -1485,16 +1327,16 @@
   "skill": "relations_find",
   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
  },
- "case:4d989e7b7ddc": {
+ "case:4da94ae2e607": {
   "extra_step": {
-   "produces": "all its factors",
-   "skill": "factors",
-   "takes": "a whole number"
+   "produces": "the same number as a single fraction over its denominator",
+   "skill": "mixed_to_fraction",
+   "takes": "a mixed number"
   },
   "kind": "case",
-  "produces": "whether it is prime or composite",
-  "skill": "prime_test",
-  "takes": "a whole number greater than 1"
+  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_decompose",
+  "takes": "a fraction or mixed number"
  },
  "case:4eeebb241b11": {
   "extra_step": {
@@ -1518,17 +1360,6 @@
   "skill": "relations_find",
   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
  },
- "case:509f4d2a82b0": {
-  "extra_step": {
-   "produces": "the same number as a decimal",
-   "skill": "to_decimal",
-   "takes": "a fraction over 10 or 100, or a mixed number with one"
-  },
-  "kind": "case",
-  "produces": "the number written with digits",
-  "skill": "from_unit_counts",
-  "takes": "an amount written as counts of place-value units"
- },
  "case:51187fb72fef": {
   "extra_step": {
    "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
@@ -1540,16 +1371,16 @@
   "skill": "product_partial",
   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
  },
- "case:514addca4972": {
+ "case:51460b7b8a7b": {
   "extra_step": {
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "skill": "mixed_sub",
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
+   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "skill": "frac_compare_same_part",
+   "takes": "two fractions with the same denominator or the same numerator"
   },
   "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+  "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "frac_compare_common_numerator_by_mixed_sub",
+  "takes": "two fractions with different denominators and different numerators"
  },
  "case:518737bbc85b": {
   "extra_step": {
@@ -1604,7 +1435,7 @@
   "kind": "case",
   "produces": "their product",
   "skill": "times_ten",
-  "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+  "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
  },
  "case:55f35a6fd072": {
   "extra_step": {
@@ -1672,17 +1503,6 @@
   "skill": "start_gain_loss",
   "takes": "a start amount, an amount gained and an amount lost"
  },
- "case:57dc95dca1b8": {
-  "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
-  },
-  "kind": "case",
-  "produces": "the product as a whole number times a unit fraction, and its value",
-  "skill": "product_as_unit_times",
-  "takes": "a whole number times a fraction or mixed number"
- },
  "case:587d17c8e642": {
   "extra_step": {
    "produces": "the number written with digits",
@@ -1693,6 +1513,17 @@
   "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
   "skill": "product_by_regrouping",
   "takes": "whole numbers a and b, one a multiple of 10"
+ },
+ "case:59275da67853": {
+  "extra_step": {
+   "produces": "the equal fraction with both divided by that number",
+   "skill": "equiv_reduce",
+   "takes": "a fraction and a number that divides both its numerator and denominator"
+  },
+  "kind": "case",
+  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "frac_compare_benchmark_by_frac_vs_benchmark",
+  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
  "case:594b543d267a": {
   "extra_step": {
@@ -1715,6 +1546,17 @@
   "produces": "the two amounts together",
   "skill": "part_plus_times",
   "takes": "an amount and a whole number; a second amount is that many times the first"
+ },
+ "case:5b008390e0e8": {
+  "extra_step": {
+   "produces": "the number written with digits",
+   "skill": "from_unit_counts",
+   "takes": "an amount written as counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "the number they make, written with digits",
+  "skill": "from_unit_counts_regroup",
+  "takes": "counts of place-value units, at least one count ten or more"
  },
  "case:5c1f69f21018": {
   "extra_step": {
@@ -1749,38 +1591,27 @@
   "skill": "mixed_add",
   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
  },
- "case:5c3fc999d0c4": {
+ "case:5c68380c2773": {
   "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+   "skill": "product_partial",
+   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
   },
   "kind": "case",
-  "produces": "the perimeter",
-  "skill": "perimeter_of_kind",
-  "takes": "a named kind of shape and the length of one side"
+  "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "divides_test_by_difference",
+  "takes": "two whole numbers"
  },
- "case:5d2d7e5788cd": {
+ "case:5d13d551f0dc": {
   "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
   },
   "kind": "case",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-  "skill": "divide_bracket",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
- },
- "case:5d9ab9f04d64": {
-  "extra_step": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "skill": "divide",
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
-  },
-  "kind": "case",
-  "produces": "the sum of every fraction with that denominator from zero up to one whole",
-  "skill": "frac_run_sum",
-  "takes": "a denominator"
+  "produces": "the total",
+  "skill": "dec_sum",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
  },
  "case:5e7bf99bf06f": {
   "extra_step": {
@@ -1837,17 +1668,6 @@
   "skill": "take_away_many",
   "takes": "a starting amount and several amounts removed from it"
  },
- "case:5fd52cd22f61": {
-  "extra_step": {
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
-   "skill": "frac_compare_common_denominator",
-   "takes": "two fractions or mixed numbers with different denominators and different numerators"
-  },
-  "kind": "case",
-  "produces": "whether the fraction is less than, equal to or greater than it",
-  "skill": "frac_vs_benchmark",
-  "takes": "a fraction and either 1/2 or 1"
- },
  "case:6049d610eef5": {
   "extra_step": {
    "produces": "how many of the smaller make one of the larger",
@@ -1881,17 +1701,6 @@
   "skill": "frac_add_unlike",
   "takes": "fractions whose denominators differ, one a multiple of the other"
  },
- "case:62bb43324056": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
- },
  "case:63851e3a1af2": {
   "extra_step": {
    "produces": "k × c of that unit, as a count of the unit and as a number",
@@ -1914,27 +1723,16 @@
   "skill": "nl_locate",
   "takes": "a marked number line and a number"
  },
- "case:6481e7059b66": {
+ "case:64a6ca1ab3a3": {
   "extra_step": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "skill": "divide",
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
+   "produces": "the number written with digits",
+   "skill": "from_expanded",
+   "takes": "a number written as a sum of place values"
   },
   "kind": "case",
-  "produces": "the total of that many groups",
-  "skill": "groups_rescale",
-  "takes": "the total of some number of equal groups, and another number of groups"
- },
- "case:64ace84eecae": {
-  "extra_step": {
-   "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
-   "skill": "product",
-   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
-  },
-  "kind": "case",
-  "produces": "every digit that can be in the ones place of one of its multiples",
-  "skill": "multiple_ones_digits",
-  "takes": "a whole number"
+  "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+  "skill": "product_partial",
+  "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
  },
  "case:64d73b4fa8b1": {
   "extra_step": {
@@ -1969,17 +1767,6 @@
   "skill": "frac_decompose",
   "takes": "a fraction or mixed number"
  },
- "case:665e45a044bc": {
-  "extra_step": {
-   "produces": "its perimeter",
-   "skill": "rect_perimeter",
-   "takes": "the length and width of a rectangle"
-  },
-  "kind": "case",
-  "produces": "how many times the original measure the stretched one is",
-  "skill": "rect_scaled_ratio",
-  "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
- },
  "case:666f53e35e55": {
   "extra_step": {
    "produces": "k × c of that unit, as a count of the unit and as a number",
@@ -2012,17 +1799,6 @@
   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
   "skill": "frac_estimate_sum",
   "takes": "two fractions or mixed numbers"
- },
- "case:6735538c5947": {
-  "extra_step": {
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "skill": "mixed_sub",
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
-  },
-  "kind": "case",
-  "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
-  "skill": "frac_compare_common_numerator",
-  "takes": "two fractions with different denominators and different numerators"
  },
  "case:677d20d802d2": {
   "extra_step": {
@@ -2090,39 +1866,6 @@
   "skill": "rounded_sum",
   "takes": "whole numbers and a unit u"
  },
- "case:68c458201871": {
-  "extra_step": {
-   "produces": "the number that much larger",
-   "skill": "more_by",
-   "takes": "a whole number and an amount"
-  },
-  "kind": "case",
-  "produces": "the missing terms",
-  "skill": "pattern_fill",
-  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
- },
- "case:692d27820417": {
-  "extra_step": {
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "skill": "mixed_sub",
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
-  },
-  "kind": "case",
-  "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
-  "skill": "frac_compare_common_denominator",
-  "takes": "two fractions or mixed numbers with different denominators and different numerators"
- },
- "case:6943d6ace9b2": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "the multiple of that unit nearest the number",
-  "skill": "round",
-  "takes": "a whole number and a place-value unit"
- },
  "case:69753781fc9b": {
   "extra_step": {
    "produces": "the amount in the smaller unit",
@@ -2144,17 +1887,6 @@
   "produces": "the end amount",
   "skill": "start_gain_loss",
   "takes": "a start amount, an amount gained and an amount lost"
- },
- "case:6ab6176486a4": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "their total in dollars, as a decimal or a fraction",
-  "skill": "money_sum",
-  "takes": "two sums of money, each as dollars and coins"
  },
  "case:6b72f16e31c7": {
   "extra_step": {
@@ -2200,16 +1932,38 @@
   "skill": "relations_find",
   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
  },
- "case:6ceaf040407a": {
+ "case:6bf6d3a97c72": {
   "extra_step": {
-   "produces": "the equal fraction with that denominator, or that none exists",
-   "skill": "equiv_with_denominator",
-   "takes": "a fraction and a target denominator"
+   "produces": "the same number as a decimal",
+   "skill": "to_decimal",
+   "takes": "a fraction over 10 or 100, or a mixed number with one"
   },
   "kind": "case",
-  "produces": "a demonstration that x = y",
-  "skill": "equiv_show",
-  "takes": "fractions x and y that are equal"
+  "produces": "the numbers in that order, by a method that also finds the decimals in that order",
+  "skill": "mixed_order_by_dec_order",
+  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
+ },
+ "case:6c82f0a3dd29": {
+  "extra_step": {
+   "produces": "how many of the smaller unit the amount is",
+   "skill": "counts_units_in",
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
+  },
+  "kind": "case",
+  "produces": "the missing terms, by a method that also finds the number that much larger",
+  "skill": "pattern_fill_by_more_by",
+  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
+ },
+ "case:6d5c543bf830": {
+  "extra_step": {
+   "produces": "the equal fraction with both divided by that number",
+   "skill": "equiv_reduce",
+   "takes": "a fraction and a number that divides both its numerator and denominator"
+  },
+  "kind": "case",
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_add_like_by_frac_decompose",
+  "takes": "two or more fractions with the same denominator"
  },
  "case:6d5efcf7ccfa": {
   "extra_step": {
@@ -2277,28 +2031,6 @@
   "skill": "benchmark_nearest",
   "takes": "a fraction between 0 and 1"
  },
- "case:6f0c8a60fb6d": {
-  "extra_step": {
-   "produces": "their product",
-   "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
-  },
-  "kind": "case",
-  "produces": "roughly how many times the second fits into the first",
-  "skill": "estimate_quotient",
-  "takes": "two whole numbers"
- },
- "case:6f100c71b80c": {
-  "extra_step": {
-   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-   "skill": "div_fact_remainder",
-   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
-  },
-  "kind": "case",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-  "skill": "divide_bracket",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
- },
  "case:6f842c44773b": {
   "extra_step": {
    "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
@@ -2343,6 +2075,17 @@
   "skill": "per_each_total",
   "takes": "a count n and the amounts each one costs or needs (two or more)"
  },
+ "case:70b47b0f693b": {
+  "extra_step": {
+   "produces": "k × c of that unit, as a count of the unit and as a number",
+   "skill": "unit_times_digit",
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+  },
+  "kind": "case",
+  "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "divides_test_by_difference",
+  "takes": "two whole numbers"
+ },
  "case:70e403528545": {
   "extra_step": {
    "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
@@ -2354,38 +2097,27 @@
   "skill": "angle_missing_part",
   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown"
  },
- "case:70fdd1461caf": {
+ "case:71bb8569148b": {
   "extra_step": {
-   "produces": "their product",
-   "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "skill": "sum",
+   "takes": "two or more whole numbers whose sum is more than 1,000"
   },
   "kind": "case",
-  "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
-  "skill": "product_by_regrouping",
-  "takes": "whole numbers a and b, one a multiple of 10"
+  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+  "skill": "mixed_add",
+  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
  },
- "case:713662862a1e": {
+ "case:71d33d445d4b": {
   "extra_step": {
    "produces": "their sum or difference, as a count of that unit and as a number",
    "skill": "unit_add_sub",
    "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
   },
   "kind": "case",
-  "produces": "the number written with digits",
-  "skill": "from_unit_counts",
-  "takes": "an amount written as counts of place-value units"
- },
- "case:7198028da5f7": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "the lengths of the sides not given",
-  "skill": "side_from_perimeter_attributes",
-  "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
+  "produces": "the number they make, written with digits",
+  "skill": "from_unit_counts_regroup",
+  "takes": "counts of place-value units, at least one count ten or more"
  },
  "case:71f2da8e4659": {
   "extra_step": {
@@ -2420,6 +2152,17 @@
   "skill": "missing_factor",
   "takes": "a multiplication equation in whole numbers with one factor unknown"
  },
+ "case:72d5a8879fc7": {
+  "extra_step": {
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
+  },
+  "kind": "case",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
+  "skill": "frac_add_tenths_hundredths_as_decimals",
+  "takes": "fractions with denominators 10 and 100"
+ },
  "case:731563b5d3e3": {
   "extra_step": {
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
@@ -2442,16 +2185,27 @@
   "skill": "whole_run_sum",
   "takes": "a whole number, and whether to start from 0 or 1"
  },
- "case:73f95054937a": {
+ "case:74546373bcce": {
   "extra_step": {
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "skill": "frac_vs_benchmark",
-   "takes": "a fraction and either 1/2 or 1"
+   "produces": "the missing terms",
+   "skill": "pattern_fill",
+   "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "kind": "case",
-  "produces": "each fraction placed on the line",
-  "skill": "nl_plot_benchmarks",
-  "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between"
+  "produces": "the missing terms, by a method that also finds the number that much larger",
+  "skill": "pattern_fill_by_more_by",
+  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
+ },
+ "case:748d2ae5c05d": {
+  "extra_step": {
+   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
+   "skill": "compose_units",
+   "takes": "a count of ten or more of one place-value unit"
+  },
+  "kind": "case",
+  "produces": "the number they make, written with digits",
+  "skill": "from_unit_counts_regroup",
+  "takes": "counts of place-value units, at least one count ten or more"
  },
  "case:74b0c2e1d100": {
   "extra_step": {
@@ -2463,6 +2217,17 @@
   "produces": "the total for all n",
   "skill": "per_each_total",
   "takes": "a count n and the amounts each one costs or needs (two or more)"
+ },
+ "case:75034a491ff1": {
+  "extra_step": {
+   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
+   "skill": "compose_units",
+   "takes": "a count of ten or more of one place-value unit"
+  },
+  "kind": "case",
+  "produces": "their sum or difference, as a count of that unit and as a number",
+  "skill": "unit_add_sub",
+  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
  },
  "case:75945a2edc41": {
   "extra_step": {
@@ -2508,50 +2273,6 @@
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
  },
- "case:769e17de4e54": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
- },
- "case:76cde41d6d46": {
-  "extra_step": {
-   "produces": "their product",
-   "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
-  },
-  "kind": "case",
-  "produces": "a × b",
-  "skill": "base:one_digit_product",
-  "takes": "whole numbers a and b, each 0 to 9"
- },
- "case:771d74be46cf": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "the product as a whole number times a unit fraction, and its value",
-  "skill": "product_as_unit_times",
-  "takes": "a whole number times a fraction or mixed number"
- },
- "case:773cf42756f0": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "whether their total is below, at or above the limit",
-  "skill": "sum_vs",
-  "takes": "two or more amounts and a limit"
- },
  "case:7751e03d7078": {
   "extra_step": {
    "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
@@ -2563,17 +2284,6 @@
   "skill": "sum_then_times",
   "takes": "amounts a and b and a whole number k"
  },
- "case:77e7201668b4": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "how many of the smaller make one of the larger",
-  "skill": "unit_ratio",
-  "takes": "two units measuring the same kind of thing"
- },
  "case:785482395be3": {
   "extra_step": {
    "produces": "the same number as a whole number and a fraction less than 1",
@@ -2584,28 +2294,6 @@
   "produces": "where the number falls on the line",
   "skill": "nl_locate",
   "takes": "a marked number line and a number"
- },
- "case:7a3d79accffc": {
-  "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
-  },
-  "kind": "case",
-  "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
-  "skill": "area_rows_equiv",
-  "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
- },
- "case:7ae5551a8cfe": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "the missing terms",
-  "skill": "pattern_fill",
-  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
  },
  "case:7b2f0a222df7": {
   "extra_step": {
@@ -2662,17 +2350,6 @@
   "skill": "div_fact_remainder",
   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
  },
- "case:7dfbcf015b29": {
-  "extra_step": {
-   "produces": "which is greater, by comparing each with the benchmark",
-   "skill": "frac_compare_benchmark",
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark, found by way of which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
-  "skill": "frac_compare_benchmark_via_benchmark_nearest",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
- },
  "case:7e3649669521": {
   "extra_step": {
    "produces": "their sum or difference, as a count of that unit and as a number",
@@ -2717,6 +2394,28 @@
   "skill": "convert",
   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
  },
+ "case:7f463dd53821": {
+  "extra_step": {
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
+  },
+  "kind": "case",
+  "produces": "the numbers in that order, by a method that also finds the decimals in that order",
+  "skill": "mixed_order_by_dec_order",
+  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
+ },
+ "case:7f672f744dca": {
+  "extra_step": {
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
+  },
+  "kind": "case",
+  "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "tape_sentence_by_frac_decompose",
+  "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
+ },
  "case:7f79c9bde160": {
   "extra_step": {
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
@@ -2750,17 +2449,6 @@
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
  },
- "case:83582d269f90": {
-  "extra_step": {
-   "produces": "their sum or difference, as a count of that unit and as a number",
-   "skill": "unit_add_sub",
-   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
-  },
-  "kind": "case",
-  "produces": "the number written in words",
-  "skill": "number_words",
-  "takes": "a whole number"
- },
  "case:847746cad7a4": {
   "extra_step": {
    "produces": "the number written with digits",
@@ -2776,7 +2464,7 @@
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the perimeter of the whole shape",
@@ -2805,16 +2493,27 @@
   "skill": "measure_sum",
   "takes": "amounts of one kind in various units, and the unit wanted"
  },
- "case:859fd6d641c3": {
+ "case:858ddcb56355": {
   "extra_step": {
-   "produces": "the amount in the smaller unit",
-   "skill": "convert",
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
   },
   "kind": "case",
-  "produces": "how many pieces make the total",
-  "skill": "how_many_fit",
-  "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
+  "produces": "the equal fraction with that denominator, or that none exists",
+  "skill": "equiv_with_denominator",
+  "takes": "a fraction and a target denominator"
+ },
+ "case:85c6c3c2c865": {
+  "extra_step": {
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+  },
+  "kind": "case",
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_add_like_by_frac_decompose",
+  "takes": "two or more fractions with the same denominator"
  },
  "case:8610ca00845b": {
   "extra_step": {
@@ -2827,6 +2526,17 @@
   "skill": "num_compare_forms",
   "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
  },
+ "case:870467aa6e56": {
+  "extra_step": {
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+  },
+  "kind": "case",
+  "produces": "the other part, by a method that also finds the unknown addend",
+  "skill": "missing_part_by_frac_missing_addend",
+  "takes": "a whole and one of its two parts"
+ },
  "case:88cab483e4da": {
   "extra_step": {
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
@@ -2838,16 +2548,16 @@
   "skill": "mixed_add_make_one",
   "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
  },
- "case:88d89e03ca49": {
+ "case:89e8f30ba28c": {
   "extra_step": {
-   "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)",
-   "skill": "frac_sub_like",
-   "takes": "fractions x ≥ y with the same denominator"
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark, found by way of which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
-  "skill": "frac_compare_benchmark_via_benchmark_nearest",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
+  "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "divide",
+  "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
  },
  "case:89fec6165146": {
   "extra_step": {
@@ -2871,16 +2581,27 @@
   "skill": "collections_total",
   "takes": "a list of (count, size) pairs"
  },
- "case:8b5035b3e825": {
+ "case:8b2d69572b31": {
   "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
   },
   "kind": "case",
-  "produces": "where the number falls on the line",
-  "skill": "nl_locate",
-  "takes": "a marked number line and a number"
+  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_decompose",
+  "takes": "a fraction or mixed number"
+ },
+ "case:8b40395251e3": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+  "skill": "product_partial",
+  "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
  },
  "case:8b7b777e4d23": {
   "extra_step": {
@@ -2893,17 +2614,6 @@
   "skill": "frac_add_like",
   "takes": "two or more fractions with the same denominator"
  },
- "case:8b8450425d50": {
-  "extra_step": {
-   "produces": "the number regrouped as a product of three factors, showing more of its factors",
-   "skill": "factor_regroup",
-   "takes": "a whole number written as a product, and a factor of one of its factors"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
- },
  "case:8b91ce281399": {
   "extra_step": {
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
@@ -2915,71 +2625,49 @@
   "skill": "mixed_add",
   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
  },
- "case:8b933def12ba": {
-  "extra_step": {
-   "produces": "what they are worth in cents",
-   "skill": "coins_value_cents",
-   "takes": "numbers of pennies, dimes and quarters"
-  },
-  "kind": "case",
-  "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
-  "skill": "money_as_dollars",
-  "takes": "numbers of pennies, dimes and quarters"
- },
  "case:8c772581d2cf": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the sum of all whole numbers from the start up to it",
   "skill": "whole_run_sum",
   "takes": "a whole number, and whether to start from 0 or 1"
  },
- "case:8ca90a787bd7": {
+ "case:8d66c687ad14": {
   "extra_step": {
-   "produces": "the equal fraction with both divided by that number",
-   "skill": "equiv_reduce",
-   "takes": "a fraction and a number that divides both its numerator and denominator"
+   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+   "skill": "product_partial",
+   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
   },
   "kind": "case",
-  "produces": "whether the fraction is less than, equal to or greater than it",
-  "skill": "frac_vs_benchmark",
-  "takes": "a fraction and either 1/2 or 1"
+  "produces": "their product as a fraction",
+  "skill": "whole_times_frac",
+  "takes": "a whole number and a fraction"
  },
- "case:8cb749ba2b01": {
+ "case:8d83150355ad": {
   "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
+   "skill": "frac_add_tenths_hundredths_as_decimals",
+   "takes": "fractions with denominators 10 and 100"
   },
   "kind": "case",
-  "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
-  "skill": "frac_as_whole_times",
-  "takes": "a fraction"
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
+  "takes": "fractions with denominators 10 and 100"
  },
- "case:8d1959832b23": {
+ "case:8e3146897fee": {
   "extra_step": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "skill": "divide",
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
+   "produces": "which is greater, by comparing each with the benchmark",
+   "skill": "frac_compare_benchmark",
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
   },
   "kind": "case",
-  "produces": "the amount in the larger unit",
-  "skill": "convert_up",
-  "takes": "an amount in one unit and a larger unit of the same kind"
- },
- "case:8db3a0ca84a9": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
-  "skill": "tape_sentence",
-  "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
+  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "frac_compare_benchmark_by_frac_vs_benchmark",
+  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
  "case:8ec421035107": {
   "extra_step": {
@@ -2992,16 +2680,16 @@
   "skill": "frac_estimate_sum",
   "takes": "two fractions or mixed numbers"
  },
- "case:8f2464de5e63": {
+ "case:9055301f92f6": {
   "extra_step": {
-   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
-   "skill": "compose_units",
-   "takes": "a count of ten or more of one place-value unit"
+   "produces": "how many of the smaller make one of the larger",
+   "skill": "unit_ratio",
+   "takes": "two units measuring the same kind of thing"
   },
   "kind": "case",
-  "produces": "the number written with digits",
-  "skill": "from_unit_counts",
-  "takes": "an amount written as counts of place-value units"
+  "produces": "the equal fraction with that denominator, or that none exists",
+  "skill": "equiv_with_denominator",
+  "takes": "a fraction and a target denominator"
  },
  "case:90a8436ba5de": {
   "extra_step": {
@@ -3025,17 +2713,6 @@
   "skill": "time_before",
   "takes": "a time of day and a length of time"
  },
- "case:92066a2056ef": {
-  "extra_step": {
-   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
-   "skill": "frac_compare_same_part",
-   "takes": "two fractions with the same denominator or the same numerator"
-  },
-  "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
- },
  "case:9220684ff7ee": {
   "extra_step": {
    "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
@@ -3051,7 +2728,7 @@
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the other side",
@@ -3069,17 +2746,6 @@
   "skill": "whole_times_frac_mixed",
   "takes": "a whole number and a fraction"
  },
- "case:92fd74cc7f2f": {
-  "extra_step": {
-   "produces": "their sum or difference, as a count of that unit and as a number",
-   "skill": "unit_add_sub",
-   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
-  },
-  "kind": "case",
-  "produces": "their sum or difference, as a count of that unit and as a number, found by way of the number written with digits",
-  "skill": "unit_add_sub_via_from_unit_counts",
-  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
- },
  "case:939f36edae0c": {
   "extra_step": {
    "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
@@ -3091,17 +2757,6 @@
   "skill": "product",
   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
  },
- "case:93f2b016317b": {
-  "extra_step": {
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "skill": "sum",
-   "takes": "two or more whole numbers whose sum is more than 1,000"
-  },
-  "kind": "case",
-  "produces": "the lengths of the sides not given",
-  "skill": "side_from_perimeter_attributes",
-  "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
- },
  "case:946cf6effdf4": {
   "extra_step": {
    "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
@@ -3112,6 +2767,17 @@
   "produces": "the sum of all whole numbers from the start up to it",
   "skill": "whole_run_sum",
   "takes": "a whole number, and whether to start from 0 or 1"
+ },
+ "case:94aa34437e6f": {
+  "extra_step": {
+   "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "skill": "product",
+   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+  },
+  "kind": "case",
+  "produces": "their product as a fraction",
+  "skill": "whole_times_frac",
+  "takes": "a whole number and a fraction"
  },
  "case:94da72fd8e77": {
   "extra_step": {
@@ -3146,17 +2812,6 @@
   "skill": "times_as_many",
   "takes": "an amount and a whole number"
  },
- "case:95375e9f8044": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "whether their total is below, at or above the limit",
-  "skill": "sum_vs",
-  "takes": "two or more amounts and a limit"
- },
  "case:954853677d5c": {
   "extra_step": {
    "produces": "the number written with digits",
@@ -3168,38 +2823,49 @@
   "skill": "div_fact_remainder",
   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
  },
+ "case:9588f9129954": {
+  "extra_step": {
+   "produces": "the amount in the smaller unit",
+   "skill": "convert",
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
+  },
+  "kind": "case",
+  "produces": "the equal fraction with that denominator, or that none exists",
+  "skill": "equiv_with_denominator",
+  "takes": "a fraction and a target denominator"
+ },
+ "case:95eddee3dc19": {
+  "extra_step": {
+   "produces": "the equal fraction with both divided by that number",
+   "skill": "equiv_reduce",
+   "takes": "a fraction and a number that divides both its numerator and denominator"
+  },
+  "kind": "case",
+  "produces": "whether the fraction is less than, equal to or greater than it, by a method that also finds their product as a fraction",
+  "skill": "frac_vs_benchmark_by_whole_times_frac",
+  "takes": "a fraction and either 1/2 or 1"
+ },
  "case:9601f36de912": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the area of the border left showing",
   "skill": "border_area",
   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
  },
- "case:9727fbd4aeff": {
+ "case:96535d669392": {
   "extra_step": {
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
-   "skill": "frac_compare_common_denominator",
-   "takes": "two fractions or mixed numbers with different denominators and different numerators"
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
-  "produces": "whether they have the same value",
-  "skill": "expr_compare",
-  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
- },
- "case:985b1de30db0": {
-  "extra_step": {
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "skill": "difference",
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
+  "produces": "the equal fraction with numerator and denominator both multiplied by that number",
+  "skill": "equiv_scale",
+  "takes": "a fraction and a whole number"
  },
  "case:98eb13277d62": {
   "extra_step": {
@@ -3256,17 +2922,6 @@
   "skill": "measure_order",
   "takes": "amounts of one kind in various units, and whether to go up or down"
  },
- "case:9a7f1e03352b": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
-  "skill": "money_as_dollars",
-  "takes": "numbers of pennies, dimes and quarters"
- },
  "case:9ab8c8ef4514": {
   "extra_step": {
    "produces": "the equal fraction with both divided by that number",
@@ -3299,17 +2954,6 @@
   "produces": "the value of the expression in that unit",
   "skill": "relations_find",
   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
- },
- "case:9b2723dbae36": {
-  "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
-  },
-  "kind": "case",
-  "produces": "whether the fraction is less than, equal to or greater than it",
-  "skill": "frac_vs_benchmark",
-  "takes": "a fraction and either 1/2 or 1"
  },
  "case:9b7917bdec26": {
   "extra_step": {
@@ -3344,39 +2988,6 @@
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
  },
- "case:9c7a93e4dabe": {
-  "extra_step": {
-   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
-   "skill": "frac_compare_same_part",
-   "takes": "two fractions with the same denominator or the same numerator"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark, found by way of which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
-  "skill": "frac_compare_benchmark_via_benchmark_nearest",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
- },
- "case:9c8527270e6b": {
-  "extra_step": {
-   "produces": "the equal fraction with that denominator, or that none exists",
-   "skill": "equiv_with_denominator",
-   "takes": "a fraction and a target denominator"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark, found by way of which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
-  "skill": "frac_compare_benchmark_via_benchmark_nearest",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
- },
- "case:9c97352ff459": {
-  "extra_step": {
-   "produces": "the same number as a decimal",
-   "skill": "to_decimal",
-   "takes": "a fraction over 10 or 100, or a mixed number with one"
-  },
-  "kind": "case",
-  "produces": "the numbers in that order",
-  "skill": "mixed_order",
-  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
- },
  "case:9ccdd5280739": {
   "extra_step": {
    "produces": "the number written with digits",
@@ -3410,16 +3021,16 @@
   "skill": "convert_compound",
   "takes": "an amount written in two units of one kind"
  },
- "case:9eb9b991a911": {
+ "case:9f5e79bfbeda": {
   "extra_step": {
-   "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
-   "skill": "unit_times_unit",
-   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+   "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
+   "skill": "whole_as_fraction",
+   "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
   },
   "kind": "case",
-  "produces": "their product",
-  "skill": "times_ten",
-  "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+  "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "to_mixed_by_frac_decompose",
+  "takes": "a fraction greater than 1"
  },
  "case:9f77cdefee6b": {
   "extra_step": {
@@ -3546,7 +3157,7 @@
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "the amount that many times as large",
@@ -3564,6 +3175,17 @@
   "skill": "times_as_many",
   "takes": "an amount and a whole number"
  },
+ "case:a3a954b332a5": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+  "skill": "product",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
  "case:a3ae8e80294b": {
   "extra_step": {
    "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
@@ -3574,28 +3196,6 @@
   "produces": "how many groups of x, and how many are left over",
   "skill": "groups_of_size",
   "takes": "a total t and a group size x"
- },
- "case:a4359d5a7699": {
-  "extra_step": {
-   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
-   "skill": "mixed_notation",
-   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
-  },
-  "kind": "case",
-  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
- },
- "case:a4e256d7655b": {
-  "extra_step": {
-   "produces": "the amount in the smaller unit",
-   "skill": "convert",
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
-  },
-  "kind": "case",
-  "produces": "the fewest packages that hold at least that much",
-  "skill": "packages_for_amount",
-  "takes": "how much one package holds and how much is needed, perhaps in different units"
  },
  "case:a527b49b034e": {
   "extra_step": {
@@ -3641,17 +3241,6 @@
   "skill": "mixed_sub",
   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
  },
- "case:a790fe71a1d3": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "each fraction placed on the line",
-  "skill": "nl_plot_benchmarks",
-  "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between"
- },
  "case:a7a3f63bc4a0": {
   "extra_step": {
    "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
@@ -3662,6 +3251,17 @@
   "produces": "the total",
   "skill": "dec_sum",
   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
+ },
+ "case:a893433c8943": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "factor_regroup",
+  "takes": "a whole number written as a product, and a factor of one of its factors"
  },
  "case:a90f702c2ab4": {
   "extra_step": {
@@ -3705,18 +3305,7 @@
   "kind": "case",
   "produces": "their product",
   "skill": "times_ten",
-  "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
- },
- "case:ab4034ed941b": {
-  "extra_step": {
-   "produces": "the number regrouped as a product of three factors, showing more of its factors",
-   "skill": "factor_regroup",
-   "takes": "a whole number written as a product, and a factor of one of its factors"
-  },
-  "kind": "case",
-  "produces": "the product as a whole number times a unit fraction, and its value",
-  "skill": "product_as_unit_times",
-  "takes": "a whole number times a fraction or mixed number"
+  "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
  },
  "case:ab7f2664ace3": {
   "extra_step": {
@@ -3739,17 +3328,6 @@
   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
   "skill": "difference",
   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
- },
- "case:abc2cad222aa": {
-  "extra_step": {
-   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
-   "skill": "mixed_notation",
-   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
-  },
-  "kind": "case",
-  "produces": "the fraction shaded, taking each whole as 1",
-  "skill": "frac_model_read",
-  "takes": "a picture of wholes cut into equal parts, some shaded"
  },
  "case:ac253e32bbd7": {
   "extra_step": {
@@ -3795,6 +3373,17 @@
   "skill": "share_equally",
   "takes": "a total and a number of equal groups"
  },
+ "case:ad3687272d21": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+  "skill": "div_fact_remainder",
+  "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
+ },
  "case:adb169585764": {
   "extra_step": {
    "produces": "k × c of that unit, as a count of the unit and as a number",
@@ -3805,17 +3394,6 @@
   "produces": "its width",
   "skill": "rect_side_from_perimeter",
   "takes": "the perimeter of a rectangle and its length"
- },
- "case:add8286f4e3e": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "whether it holds, and a right-hand side that would make it hold if not",
-  "skill": "equation_true_fix",
-  "takes": "an equation with whole numbers, fractions or mixed numbers"
  },
  "case:aeec75f7d13c": {
   "extra_step": {
@@ -3838,17 +3416,6 @@
   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
   "skill": "difference",
   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
- },
- "case:af3eaa31e987": {
-  "extra_step": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "skill": "divide",
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
-  },
-  "kind": "case",
-  "produces": "whether it holds, and a right-hand side that would make it hold if not",
-  "skill": "equation_true_fix",
-  "takes": "an equation with whole numbers, fractions or mixed numbers"
  },
  "case:af42ce2c219a": {
   "extra_step": {
@@ -3883,17 +3450,6 @@
   "skill": "more_by",
   "takes": "a whole number and an amount"
  },
- "case:b0f13e5d5a19": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "how many degrees the hour hand turns from one to the other",
-  "skill": "hour_turn",
-  "takes": "a starting and an ending time"
- },
  "case:b17d5c921756": {
   "extra_step": {
    "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
@@ -3905,17 +3461,6 @@
   "skill": "compare_difference",
   "takes": "two amounts"
  },
- "case:b1dddf9661c6": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "the size of each group and what is left over",
-  "skill": "share_equally",
-  "takes": "a total and a number of equal groups"
- },
  "case:b25a7392770a": {
   "extra_step": {
    "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
@@ -3926,17 +3471,6 @@
   "produces": "whether the first is a factor of the second",
   "skill": "divides_test",
   "takes": "two whole numbers"
- },
- "case:b2b8cfa12371": {
-  "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
-  },
-  "kind": "case",
-  "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
-  "skill": "area_rows_equiv",
-  "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
  },
  "case:b2d1a3ca33a2": {
   "extra_step": {
@@ -3959,17 +3493,6 @@
   "produces": "whether they have the same value",
   "skill": "expr_compare",
   "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
- },
- "case:b351bbc2f02c": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:b37d0cb71015": {
   "extra_step": {
@@ -4015,28 +3538,6 @@
   "skill": "groups_total",
   "takes": "a number of equal groups and the size of one (whole or fraction)"
  },
- "case:b67bed2abaf7": {
-  "extra_step": {
-   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-   "skill": "div_fact_remainder",
-   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
-  },
-  "kind": "case",
-  "produces": "roughly how many times the second fits into the first",
-  "skill": "estimate_quotient",
-  "takes": "two whole numbers"
- },
- "case:b6a334e9c69c": {
-  "extra_step": {
-   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
-   "skill": "product_partial",
-   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
- },
  "case:b6b4ebd20d25": {
   "extra_step": {
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -4052,7 +3553,7 @@
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "whether they have the same value",
@@ -4069,17 +3570,6 @@
   "produces": "their sum in hundredths, the tenths first renamed as hundredths",
   "skill": "frac_add_tenths_hundredths",
   "takes": "fractions with denominators 10 and 100"
- },
- "case:b8b1d899195a": {
-  "extra_step": {
-   "produces": "how many of the smaller unit the amount is",
-   "skill": "counts_units_in",
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
-  },
-  "kind": "case",
-  "produces": "the size of each group and what is left over",
-  "skill": "share_equally",
-  "takes": "a total and a number of equal groups"
  },
  "case:b8e92f4c10f6": {
   "extra_step": {
@@ -4125,17 +3615,6 @@
   "skill": "missing_part",
   "takes": "a whole and one of its two parts"
  },
- "case:ba7a0ce218c8": {
-  "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
-  },
-  "kind": "case",
-  "produces": "a demonstration that x = y",
-  "skill": "equiv_show",
-  "takes": "fractions x and y that are equal"
- },
  "case:ba9260bdca3a": {
   "extra_step": {
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -4146,17 +3625,6 @@
   "produces": "the sum of every fraction with that denominator from zero up to one whole",
   "skill": "frac_run_sum",
   "takes": "a denominator"
- },
- "case:bb032bc0c5f0": {
-  "extra_step": {
-   "produces": "the total",
-   "skill": "groups_total",
-   "takes": "a number of equal groups and the size of one (whole or fraction)"
-  },
-  "kind": "case",
-  "produces": "the two amounts together",
-  "skill": "part_plus_times",
-  "takes": "an amount and a whole number; a second amount is that many times the first"
  },
  "case:bb85c3768dae": {
   "extra_step": {
@@ -4180,6 +3648,17 @@
   "skill": "mixed_add",
   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
  },
+ "case:bcd441945ff9": {
+  "extra_step": {
+   "produces": "how many of the smaller unit the amount is",
+   "skill": "counts_units_in",
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
+  },
+  "kind": "case",
+  "produces": "their sum or difference, as a count of that unit and as a number",
+  "skill": "unit_add_sub",
+  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
+ },
  "case:bd8b532fc3eb": {
   "extra_step": {
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -4191,6 +3670,17 @@
   "skill": "take_away_many",
   "takes": "a starting amount and several amounts removed from it"
  },
+ "case:bdae112c013e": {
+  "extra_step": {
+   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "skill": "sum",
+   "takes": "two or more whole numbers whose sum is more than 1,000"
+  },
+  "kind": "case",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
+  "skill": "frac_add_tenths_hundredths_as_decimals",
+  "takes": "fractions with denominators 10 and 100"
+ },
  "case:be45b4a4145c": {
   "extra_step": {
    "produces": "the fraction as its numerator times the unit fraction of its denominator",
@@ -4201,28 +3691,6 @@
   "produces": "whether it holds, and a right-hand side that would make it hold if not",
   "skill": "equation_true_fix",
   "takes": "an equation with whole numbers, fractions or mixed numbers"
- },
- "case:bec733d8a0e4": {
-  "extra_step": {
-   "produces": "every ordered pair of whole numbers with that product",
-   "skill": "ordered_factor_pairs",
-   "takes": "a whole number"
-  },
-  "kind": "case",
-  "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
-  "skill": "frac_as_whole_times",
-  "takes": "a fraction"
- },
- "case:bec9c3ad3e7c": {
-  "extra_step": {
-   "produces": "the same number as a single fraction over its denominator",
-   "skill": "mixed_to_fraction",
-   "takes": "a mixed number"
-  },
-  "kind": "case",
-  "produces": "the product as a whole number times a unit fraction, and its value",
-  "skill": "product_as_unit_times",
-  "takes": "a whole number times a fraction or mixed number"
  },
  "case:bee5680774e4": {
   "extra_step": {
@@ -4279,27 +3747,16 @@
   "skill": "groups_total",
   "takes": "a number of equal groups and the size of one (whole or fraction)"
  },
- "case:c021cbca74ba": {
+ "case:c00d15e6f7d8": {
   "extra_step": {
-   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
-   "skill": "mixed_notation",
-   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+   "produces": "the number written with digits",
+   "skill": "from_unit_counts",
+   "takes": "an amount written as counts of place-value units"
   },
   "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
- },
- "case:c064f754baea": {
-  "extra_step": {
-   "produces": "the fraction as its numerator times the unit fraction of its denominator",
-   "skill": "as_whole_times_unit",
-   "takes": "a fraction"
-  },
-  "kind": "case",
-  "produces": "the product as a whole number times a unit fraction, and its value",
-  "skill": "product_as_unit_times",
-  "takes": "a whole number times a fraction or mixed number"
+  "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "unit_times_digit_by_factor_regroup",
+  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
  },
  "case:c1952113895c": {
   "extra_step": {
@@ -4333,28 +3790,6 @@
   "produces": "their total in dollars, as a decimal or a fraction",
   "skill": "money_sum",
   "takes": "two sums of money, each as dollars and coins"
- },
- "case:c310de0b57fc": {
-  "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
-  },
-  "kind": "case",
-  "produces": "whether it holds, and a right-hand side that would make it hold if not",
-  "skill": "equation_true_fix",
-  "takes": "an equation with whole numbers, fractions or mixed numbers"
- },
- "case:c5549c7a67a6": {
-  "extra_step": {
-   "produces": "the equal fraction with numerator and denominator both multiplied by that number",
-   "skill": "equiv_scale",
-   "takes": "a fraction and a whole number"
-  },
-  "kind": "case",
-  "produces": "the numbers in that order",
-  "skill": "mixed_order",
-  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
  },
  "case:c55ab5ac05bb": {
   "extra_step": {
@@ -4422,17 +3857,6 @@
   "skill": "angle_from_corners",
   "takes": "corners of shapes whose angles are known, fitted together at one point"
  },
- "case:c6962e1779bf": {
-  "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
-  },
-  "kind": "case",
-  "produces": "the same number as a whole number and a fraction less than 1",
-  "skill": "to_mixed",
-  "takes": "a fraction greater than 1"
- },
  "case:c6c4363c511a": {
   "extra_step": {
    "produces": "their sum or difference, as a count of that unit and as a number",
@@ -4443,28 +3867,6 @@
   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
   "skill": "sum",
   "takes": "two or more whole numbers whose sum is more than 1,000"
- },
- "case:c713f7ecec15": {
-  "extra_step": {
-   "produces": "its area",
-   "skill": "rect_area_lw",
-   "takes": "the length and width of a rectangle, perhaps in different units"
-  },
-  "kind": "case",
-  "produces": "how many times the original measure the stretched one is",
-  "skill": "rect_scaled_ratio",
-  "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
- },
- "case:c76aff1a0930": {
-  "extra_step": {
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "skill": "frac_vs_benchmark",
-   "takes": "a fraction and either 1/2 or 1"
-  },
-  "kind": "case",
-  "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
-  "skill": "frac_compare_as_mixed",
-  "takes": "two fractions or mixed numbers, at least one greater than 1"
  },
  "case:c78f394db8f3": {
   "extra_step": {
@@ -4477,38 +3879,38 @@
   "skill": "area_rows_equiv",
   "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
  },
- "case:c80468fdb5cf": {
+ "case:c7c5ff2b1b51": {
   "extra_step": {
-   "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
-   "skill": "mixed_add",
-   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
+   "produces": "the same number as a fraction over 10 or 100",
+   "skill": "decimal_to_fraction",
+   "takes": "a decimal with tenths or hundredths"
   },
   "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+  "produces": "the other part, by a method that also finds the unknown addend",
+  "skill": "missing_part_by_frac_missing_addend",
+  "takes": "a whole and one of its two parts"
  },
  "case:c816603d6d80": {
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "its area",
   "skill": "rect_area_lw",
   "takes": "the length and width of a rectangle, perhaps in different units"
  },
- "case:c83e27fc8398": {
+ "case:c85b48071e31": {
   "extra_step": {
-   "produces": "the amount in the smaller unit",
-   "skill": "convert",
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
+   "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "skill": "product",
+   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
   },
   "kind": "case",
-  "produces": "the length of a side",
-  "skill": "square_side_from_perimeter",
-  "takes": "the perimeter of a square"
+  "produces": "the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "factor_regroup",
+  "takes": "a whole number written as a product, and a factor of one of its factors"
  },
  "case:c87244cb39c3": {
   "extra_step": {
@@ -4531,17 +3933,6 @@
   "produces": "the value of the expression in that unit",
   "skill": "relations_find",
   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
- },
- "case:c9ec64169b9d": {
-  "extra_step": {
-   "produces": "whether the first is a factor of the second",
-   "skill": "divides_test",
-   "takes": "two whole numbers"
-  },
-  "kind": "case",
-  "produces": "true or false; when false, a whole number for which it fails",
-  "skill": "all_claim_test",
-  "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
  },
  "case:ca6a430cf842": {
   "extra_step": {
@@ -4620,16 +4011,16 @@
   "skill": "mixed_difference",
   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
  },
- "case:cd53fba0cb67": {
+ "case:cd61e9406558": {
   "extra_step": {
-   "produces": "their product as a fraction",
-   "skill": "whole_times_frac",
-   "takes": "a whole number and a fraction"
+   "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
+   "skill": "whole_as_fraction",
+   "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
   },
   "kind": "case",
-  "produces": "the same number as a single fraction over its denominator",
-  "skill": "mixed_to_fraction",
-  "takes": "a mixed number"
+  "produces": "the equal fraction with that denominator, or that none exists",
+  "skill": "equiv_with_denominator",
+  "takes": "a fraction and a target denominator"
  },
  "case:cdd84a434872": {
   "extra_step": {
@@ -4741,16 +4132,16 @@
   "skill": "frac_add_unlike",
   "takes": "fractions whose denominators differ, one a multiple of the other"
  },
- "case:d0ba093bc6ac": {
+ "case:d0dbdf9df99d": {
   "extra_step": {
-   "produces": "how many of the smaller unit the amount is",
-   "skill": "counts_units_in",
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
+   "produces": "the equal fraction with numerator and denominator both multiplied by that number",
+   "skill": "equiv_scale",
+   "takes": "a fraction and a whole number"
   },
   "kind": "case",
-  "produces": "their sum or difference, as a count of that unit and as a number, found by way of the number written with digits",
-  "skill": "unit_add_sub_via_from_unit_counts",
-  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
+  "produces": "the numbers in that order, by a method that also finds the decimals in that order",
+  "skill": "mixed_order_by_dec_order",
+  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
  },
  "case:d0fbc13d5183": {
   "extra_step": {
@@ -4762,17 +4153,6 @@
   "produces": "the multiple of that unit nearest the number",
   "skill": "round",
   "takes": "a whole number and a place-value unit"
- },
- "case:d109fd3f772c": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "the fractions from least to greatest",
-  "skill": "frac_order",
-  "takes": "several fractions"
  },
  "case:d1aafb63ae10": {
   "extra_step": {
@@ -4800,23 +4180,12 @@
   "extra_step": {
    "produces": "their product",
    "skill": "times_ten",
-   "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "kind": "case",
   "produces": "whether the first is a factor of the second",
   "skill": "divides_test",
   "takes": "two whole numbers"
- },
- "case:d40200565661": {
-  "extra_step": {
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "skill": "frac_vs_benchmark",
-   "takes": "a fraction and either 1/2 or 1"
-  },
-  "kind": "case",
-  "produces": "where the number falls on the line",
-  "skill": "nl_locate",
-  "takes": "a marked number line and a number"
  },
  "case:d5449796455c": {
   "extra_step": {
@@ -4862,6 +4231,17 @@
   "skill": "divide_by_parts",
   "takes": "a whole number a and a one-digit divisor b"
  },
+ "case:d6f20f97dd51": {
+  "extra_step": {
+   "produces": "k × c of that unit, as a count of the unit and as a number",
+   "skill": "unit_times_digit",
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+  },
+  "kind": "case",
+  "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b",
+  "skill": "divide_nearby_multiple",
+  "takes": "a whole number a near a round multiple R of a one-digit divisor b, with R − a a multiple of b"
+ },
  "case:d7dbe9e37b42": {
   "extra_step": {
    "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
@@ -4894,17 +4274,6 @@
   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
   "skill": "mixed_sub",
   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
- },
- "case:d8fcc208fd60": {
-  "extra_step": {
-   "produces": "its measure in degrees",
-   "skill": "angle_measure_drawn",
-   "takes": "a drawn angle, with a protractor to hand"
-  },
-  "kind": "case",
-  "produces": "that turn in degrees",
-  "skill": "turn_fraction_angle",
-  "takes": "a fraction of a full turn"
  },
  "case:db39b89beadc": {
   "extra_step": {
@@ -4950,17 +4319,6 @@
   "skill": "sum_then_times",
   "takes": "amounts a and b and a whole number k"
  },
- "case:dd6ccd22164f": {
-  "extra_step": {
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "skill": "mixed_sub",
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
-  },
-  "kind": "case",
-  "produces": "the fractions from least to greatest",
-  "skill": "frac_order",
-  "takes": "several fractions"
- },
  "case:ddf69ddaa203": {
   "extra_step": {
    "produces": "how many of the smaller unit the amount is",
@@ -4994,27 +4352,16 @@
   "skill": "product_partial",
   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
  },
- "case:de9414675c70": {
+ "case:de73197ba0ef": {
   "extra_step": {
-   "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
-   "skill": "mixed_add_make_one",
-   "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
+   "produces": "k × c of that unit, as a count of the unit and as a number",
+   "skill": "unit_times_digit",
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
   },
   "kind": "case",
-  "produces": "whether their total is below, at or above the limit",
-  "skill": "sum_vs",
-  "takes": "two or more amounts and a limit"
- },
- "case:dee19164c490": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "their sum in hundredths, the tenths first renamed as hundredths",
-  "skill": "frac_add_tenths_hundredths",
-  "takes": "fractions with denominators 10 and 100"
+  "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "unit_times_digit_by_factor_regroup",
+  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
  },
  "case:df72bd7d78c6": {
   "extra_step": {
@@ -5037,6 +4384,28 @@
   "produces": "the amount in the smaller unit alone",
   "skill": "convert_compound",
   "takes": "an amount written in two units of one kind"
+ },
+ "case:dfb7279b7c62": {
+  "extra_step": {
+   "produces": "the number written with digits",
+   "skill": "from_unit_counts",
+   "takes": "an amount written as counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "their sum or difference, as a count of that unit and as a number",
+  "skill": "unit_add_sub",
+  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
+ },
+ "case:e042f3d7c248": {
+  "extra_step": {
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
+  },
+  "kind": "case",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
+  "skill": "frac_add_tenths_hundredths_as_decimals",
+  "takes": "fractions with denominators 10 and 100"
  },
  "case:e2488835c837": {
   "extra_step": {
@@ -5071,17 +4440,6 @@
   "skill": "whole_times_frac",
   "takes": "a whole number and a fraction"
  },
- "case:e3149141d13e": {
-  "extra_step": {
-   "produces": "all its multiples from itself up to the limit",
-   "skill": "multiples_upto",
-   "takes": "a whole number and a limit"
-  },
-  "kind": "case",
-  "produces": "whether the first is a factor of the second",
-  "skill": "divides_test",
-  "takes": "two whole numbers"
- },
  "case:e3ade591f808": {
   "extra_step": {
    "produces": "their product as a fraction",
@@ -5103,17 +4461,6 @@
   "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used",
   "skill": "divide_partial_quotients",
   "takes": "a whole number a and a one-digit divisor b"
- },
- "case:e4eb564b1ab6": {
-  "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
-  },
-  "kind": "case",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:e5117dbac4a1": {
   "extra_step": {
@@ -5137,16 +4484,27 @@
   "skill": "frac_estimate_sum",
   "takes": "two fractions or mixed numbers"
  },
- "case:e648c43b4d4e": {
+ "case:e6e16a1e3c86": {
   "extra_step": {
-   "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
-   "skill": "unit_times_unit",
-   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
   },
   "kind": "case",
-  "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
-  "skill": "product_by_regrouping",
-  "takes": "whole numbers a and b, one a multiple of 10"
+  "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+  "skill": "to_decimal_by_dec_notation",
+  "takes": "a fraction over 10 or 100, or a mixed number with one"
+ },
+ "case:e779359aae33": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "how many times its value in one is its value in the other",
+  "skill": "digit_value_ratio",
+  "takes": "two whole numbers that share a digit, appearing once in each"
  },
  "case:e78cebb4835d": {
   "extra_step": {
@@ -5159,16 +4517,27 @@
   "skill": "fact_family",
   "takes": "three numbers, one the sum of the other two"
  },
- "case:e819efbf490e": {
+ "case:e796a31e6710": {
   "extra_step": {
-   "produces": "the number regrouped as a product of three factors, showing more of its factors",
-   "skill": "factor_regroup",
-   "takes": "a whole number written as a product, and a factor of one of its factors"
+   "produces": "k × c of that unit, as a count of the unit and as a number",
+   "skill": "unit_times_digit",
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
   },
   "kind": "case",
-  "produces": "k × c of that unit, as a count of the unit and as a number",
-  "skill": "unit_times_digit",
-  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+  "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
+  "skill": "unit_times_unit",
+  "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+ },
+ "case:e7be4292367b": {
+  "extra_step": {
+   "produces": "the same number as a whole number and a fraction less than 1",
+   "skill": "to_mixed",
+   "takes": "a fraction greater than 1"
+  },
+  "kind": "case",
+  "produces": "the other part, by a method that also finds the unknown addend",
+  "skill": "missing_part_by_frac_missing_addend",
+  "takes": "a whole and one of its two parts"
  },
  "case:e825ddb95af4": {
   "extra_step": {
@@ -5180,17 +4549,6 @@
   "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
   "skill": "frac_compare_common_denominator",
   "takes": "two fractions or mixed numbers with different denominators and different numerators"
- },
- "case:e84854fda0eb": {
-  "extra_step": {
-   "produces": "how many of the smaller unit the amount is",
-   "skill": "counts_units_in",
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
-  },
-  "kind": "case",
-  "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small, found by way of the number written with digits",
-  "skill": "div_ten_via_from_unit_counts",
-  "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000"
  },
  "case:e8a531a1b5bb": {
   "extra_step": {
@@ -5225,6 +4583,17 @@
   "skill": "groups_total",
   "takes": "a number of equal groups and the size of one (whole or fraction)"
  },
+ "case:e9e3f23b7a2d": {
+  "extra_step": {
+   "produces": "their product",
+   "skill": "times_ten",
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
+  },
+  "kind": "case",
+  "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b",
+  "skill": "divide_nearby_multiple",
+  "takes": "a whole number a near a round multiple R of a one-digit divisor b, with R − a a multiple of b"
+ },
  "case:e9e642839f06": {
   "extra_step": {
    "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
@@ -5258,17 +4627,6 @@
   "skill": "frac_compare_distance_to_one",
   "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)"
  },
- "case:eb3bb7d984f0": {
-  "extra_step": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "skill": "frac_decompose",
-   "takes": "a fraction or mixed number"
-  },
-  "kind": "case",
-  "produces": "the same number as a whole number and a fraction less than 1",
-  "skill": "to_mixed",
-  "takes": "a fraction greater than 1"
- },
  "case:ebe808dda809": {
   "extra_step": {
    "produces": "the amount as whole larger units with the remainder in the smaller unit",
@@ -5290,6 +4648,17 @@
   "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
   "skill": "mixed_add_make_one",
   "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
+ },
+ "case:ec787b117344": {
+  "extra_step": {
+   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
+   "skill": "compose_units",
+   "takes": "a count of ten or more of one place-value unit"
+  },
+  "kind": "case",
+  "produces": "the number they make, as a decimal or a mixed number",
+  "skill": "dec_from_unit_counts",
+  "takes": "counts of place-value units, some of them tenths or hundredths"
  },
  "case:ecc921972026": {
   "extra_step": {
@@ -5357,17 +4726,6 @@
   "skill": "mixed_sub",
   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
  },
- "case:ee02ee51d8f1": {
-  "extra_step": {
-   "produces": "the same number as a fraction over 10 or 100",
-   "skill": "decimal_to_fraction",
-   "takes": "a decimal with tenths or hundredths"
-  },
-  "kind": "case",
-  "produces": "the other part",
-  "skill": "missing_part",
-  "takes": "a whole and one of its two parts"
- },
  "case:ee1f5d1e93a9": {
   "extra_step": {
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
@@ -5423,17 +4781,6 @@
   "skill": "nl_locate",
   "takes": "a marked number line and a number"
  },
- "case:ef6ca9393ada": {
-  "extra_step": {
-   "produces": "the same number as a single fraction over its denominator",
-   "skill": "mixed_to_fraction",
-   "takes": "a mixed number"
-  },
-  "kind": "case",
-  "produces": "whether it holds, and a right-hand side that would make it hold if not",
-  "skill": "equation_true_fix",
-  "takes": "an equation with whole numbers, fractions or mixed numbers"
- },
  "case:efca767d100f": {
   "extra_step": {
    "produces": "the equal fraction with both divided by that number",
@@ -5444,17 +4791,6 @@
   "produces": "the two amounts together",
   "skill": "part_plus_times",
   "takes": "an amount and a whole number; a second amount is that many times the first"
- },
- "case:f0c1f07d4a14": {
-  "extra_step": {
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "skill": "frac_vs_benchmark",
-   "takes": "a fraction and either 1/2 or 1"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark",
-  "skill": "frac_compare_benchmark",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
  "case:f0e83ff24b77": {
   "extra_step": {
@@ -5489,28 +4825,6 @@
   "skill": "frac_compare_as_mixed",
   "takes": "two fractions or mixed numbers, at least one greater than 1"
  },
- "case:f3272c714dd5": {
-  "extra_step": {
-   "produces": "all pairs of whole numbers whose product is that number",
-   "skill": "factor_pairs",
-   "takes": "a whole number"
-  },
-  "kind": "case",
-  "produces": "whether it is prime or composite",
-  "skill": "prime_test",
-  "takes": "a whole number greater than 1"
- },
- "case:f45fd6168580": {
-  "extra_step": {
-   "produces": "the same number as a decimal",
-   "skill": "to_decimal",
-   "takes": "a fraction over 10 or 100, or a mixed number with one"
-  },
-  "kind": "case",
-  "produces": "their sum in hundredths, the tenths first renamed as hundredths",
-  "skill": "frac_add_tenths_hundredths",
-  "takes": "fractions with denominators 10 and 100"
- },
  "case:f4e937836f19": {
   "extra_step": {
    "produces": "k × c of that unit, as a count of the unit and as a number",
@@ -5532,17 +4846,6 @@
   "produces": "the unknown addend",
   "skill": "frac_missing_addend",
   "takes": "an addition equation in fractions or mixed numbers with one addend unknown"
- },
- "case:f6ec2fe6e062": {
-  "extra_step": {
-   "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
-   "skill": "compose_units",
-   "takes": "a count of ten or more of one place-value unit"
-  },
-  "kind": "case",
-  "produces": "their sum or difference, as a count of that unit and as a number, found by way of the number written with digits",
-  "skill": "unit_add_sub_via_from_unit_counts",
-  "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
  },
  "case:f722978f9fd4": {
   "extra_step": {
@@ -5588,6 +4891,17 @@
   "skill": "times_as_many",
   "takes": "an amount and a whole number"
  },
+ "case:f7f43e60c879": {
+  "extra_step": {
+   "produces": "the same number as a decimal",
+   "skill": "to_decimal",
+   "takes": "a fraction over 10 or 100, or a mixed number with one"
+  },
+  "kind": "case",
+  "produces": "the other part, by a method that also finds the unknown addend",
+  "skill": "missing_part_by_frac_missing_addend",
+  "takes": "a whole and one of its two parts"
+ },
  "case:f874f73e151c": {
   "extra_step": {
    "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
@@ -5599,38 +4913,16 @@
   "skill": "take_away_many_estimate",
   "takes": "a starting amount, several amounts removed from it, and a place-value unit"
  },
- "case:f8dfb010d7cd": {
+ "case:f9ded2d6f742": {
   "extra_step": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "skill": "frac_add_like",
-   "takes": "two or more fractions with the same denominator"
+   "produces": "the same number as a fraction over 10 or 100",
+   "skill": "decimal_to_fraction",
+   "takes": "a decimal with tenths or hundredths"
   },
   "kind": "case",
-  "produces": "the fraction shaded, taking each whole as 1",
-  "skill": "frac_model_read",
-  "takes": "a picture of wholes cut into equal parts, some shaded"
- },
- "case:f9436f30567e": {
-  "extra_step": {
-   "produces": "whether the first is a factor of the second",
-   "skill": "divides_test",
-   "takes": "two whole numbers"
-  },
-  "kind": "case",
-  "produces": "all pairs of whole numbers whose product is that number",
-  "skill": "factor_pairs",
-  "takes": "a whole number"
- },
- "case:f97761273252": {
-  "extra_step": {
-   "produces": "the number regrouped as a product of three factors, showing more of its factors",
-   "skill": "factor_regroup",
-   "takes": "a whole number written as a product, and a factor of one of its factors"
-  },
-  "kind": "case",
-  "produces": "whether they have the same value",
-  "skill": "expr_compare",
-  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
+  "produces": "the numbers in that order, by a method that also finds the decimals in that order",
+  "skill": "mixed_order_by_dec_order",
+  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
  },
  "case:fa5dae73c26e": {
   "extra_step": {
@@ -5664,17 +4956,6 @@
   "produces": "their product as a whole or mixed number",
   "skill": "whole_times_frac_mixed",
   "takes": "a whole number and a fraction"
- },
- "case:fbb1649e8417": {
-  "extra_step": {
-   "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
-   "skill": "mixed_add",
-   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
-  },
-  "kind": "case",
-  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
  },
  "case:fbcffffe109e": {
   "extra_step": {
@@ -5720,11 +5001,16 @@
   "skill": "whole_times_frac",
   "takes": "a whole number and a fraction"
  },
- "own_right:01938d54d200": {
-  "kind": "own_right",
-  "produces": "the total, found by way of the same number as a fraction over 10 or 100",
-  "skill": "dec_sum_via_decimal_to_fraction",
-  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
+ "case:fdfd3ae364b4": {
+  "extra_step": {
+   "produces": "the amount as whole larger units with the remainder in the smaller unit",
+   "skill": "convert_to_mixed",
+   "takes": "an amount in one unit and a larger unit of the same kind"
+  },
+  "kind": "case",
+  "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds what they are worth in cents",
+  "skill": "money_sum_by_coins_value_cents",
+  "takes": "two sums of money, each as dollars and coins"
  },
  "own_right:04980c3338bd": {
   "kind": "own_right",
@@ -5732,11 +5018,11 @@
   "skill": "angle_turn_fraction",
   "takes": "an angle in degrees"
  },
- "own_right:06b553b0e3dc": {
+ "own_right:073e8e98c785": {
   "kind": "own_right",
-  "produces": "how many of the smaller unit the amount is, found by way of their product",
-  "skill": "counts_units_in_via_times_ten",
-  "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
+  "produces": "whether it holds, and a right-hand side that would make it hold if not, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "equation_true_fix_by_frac_decompose",
+  "takes": "an equation with whole numbers, fractions or mixed numbers"
  },
  "own_right:0758324e08ae": {
   "kind": "own_right",
@@ -5750,11 +5036,11 @@
   "skill": "name_parts",
   "takes": "a drawn polygon with labelled corners"
  },
- "own_right:0857046df7de": {
+ "own_right:09c755c91dce": {
   "kind": "own_right",
-  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), found by way of the total",
-  "skill": "frac_add_like_via_dec_sum",
-  "takes": "two or more fractions with the same denominator"
+  "produces": "which is greater, by renaming them with a common denominator and comparing numerators, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "frac_compare_common_denominator_by_mixed_sub",
+  "takes": "two fractions or mixed numbers with different denominators and different numerators"
  },
  "own_right:0aeef3f05e71": {
   "kind": "own_right",
@@ -5768,6 +5054,18 @@
   "skill": "sums_compare",
   "takes": "two lists of amounts"
  },
+ "own_right:0fd0c740ca67": {
+  "kind": "own_right",
+  "produces": "a × b, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "base:one_digit_product_by_difference",
+  "takes": "whole numbers a and b, each 0 to 9"
+ },
+ "own_right:10c0bc83b599": {
+  "kind": "own_right",
+  "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds every ordered pair of whole numbers with that product",
+  "skill": "frac_as_whole_times_by_ordered_factor_pairs",
+  "takes": "a fraction"
+ },
  "own_right:1167e28828eb": {
   "kind": "own_right",
   "produces": "the number of pairs of its sides that are perpendicular",
@@ -5780,6 +5078,12 @@
   "skill": "non_triangle_points",
   "takes": "named points on a grid"
  },
+ "own_right:13ab21b0c014": {
+  "kind": "own_right",
+  "produces": "a demonstration that x = y, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+  "skill": "equiv_show_by_frac_add_like",
+  "takes": "fractions x and y that are equal"
+ },
  "own_right:1463e4f85eba": {
   "kind": "own_right",
   "produces": "whether its total size exceeds the limit",
@@ -5791,6 +5095,12 @@
   "produces": "which of the numbers round to the target at that unit",
   "skill": "round_among",
   "takes": "several whole numbers, a place-value unit and a target"
+ },
+ "own_right:172b04822aab": {
+  "kind": "own_right",
+  "produces": "the size of each group and what is left over, by a method that also finds k × c of that unit, as a count of the unit and as a number",
+  "skill": "share_equally_by_unit_times_digit",
+  "takes": "a total and a number of equal groups"
  },
  "own_right:1a8b2a3e75c5": {
   "kind": "own_right",
@@ -5815,12 +5125,6 @@
   "produces": "whether the term at that position is even or odd",
   "skill": "pattern_term_parity",
   "takes": "the first terms of a pattern and a position"
- },
- "own_right:21d5d885d98d": {
-  "kind": "own_right",
-  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), found by way of the same number as a single fraction over its denominator",
-  "skill": "frac_decompose_via_mixed_to_fraction",
-  "takes": "a fraction or mixed number"
  },
  "own_right:2337f59dbfc1": {
   "kind": "own_right",
@@ -5852,12 +5156,6 @@
   "skill": "labelled_times",
   "takes": "a table of labelled amounts, an amount a and a whole number k"
  },
- "own_right:27247bf799bc": {
-  "kind": "own_right",
-  "produces": "the total, found by way of the equal fraction with numerator and denominator both multiplied by that number",
-  "skill": "dec_sum_via_equiv_scale",
-  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
- },
  "own_right:2786bc418b47": {
   "kind": "own_right",
   "produces": "the number written with digits",
@@ -5870,17 +5168,23 @@
   "skill": "rect_side_from_area_times",
   "takes": "an area A, a whole number k (A is k times a rectangle's area) and one side of that rectangle"
  },
+ "own_right:2857c13801f6": {
+  "kind": "own_right",
+  "produces": "how many pieces make the total, by a method that also finds how many times the second the first is",
+  "skill": "how_many_fit_by_ratio_of",
+  "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
+ },
  "own_right:2926a8b69f6e": {
   "kind": "own_right",
   "produces": "which estimate is closer to its value",
   "skill": "estimate_closer",
   "takes": "an expression x − y (or x + y) in mixed numbers and two estimates of it"
  },
- "own_right:2cc3afaa11aa": {
+ "own_right:30033a7479b4": {
   "kind": "own_right",
-  "produces": "k × c of that unit, as a count of the unit and as a number, found by way of their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
-  "skill": "unit_times_digit_via_unit_times_unit",
-  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+  "produces": "the fraction as its numerator times the unit fraction of its denominator, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "as_whole_times_unit_by_frac_decompose",
+  "takes": "a fraction"
  },
  "own_right:302d7c61835b": {
   "kind": "own_right",
@@ -5894,6 +5198,12 @@
   "skill": "frac_of_unequal_wholes",
   "takes": "two fractions, the first smaller"
  },
+ "own_right:31423699e825": {
+  "kind": "own_right",
+  "produces": "whether they have the same value, by a method that also finds which is greater, by renaming them with a common denominator and comparing numerators",
+  "skill": "expr_compare_by_frac_compare_common_denominator",
+  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
+ },
  "own_right:3244121c60a8": {
   "kind": "own_right",
   "produces": "the time that long after it",
@@ -5906,23 +5216,17 @@
   "skill": "money_short_of",
   "takes": "several sums of money given as dollars and coins, and a price"
  },
+ "own_right:3637c7783ab8": {
+  "kind": "own_right",
+  "produces": "the multiple of that unit nearest the number, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "round_by_difference",
+  "takes": "a whole number and a place-value unit"
+ },
  "own_right:37ff5c6241ba": {
   "kind": "own_right",
   "produces": "whether the 4 pieces are fourths of it (equal in area)",
   "skill": "diagonal_quarters",
   "takes": "a rectangle that is not a square, cut along both its diagonals"
- },
- "own_right:3a450d9d2635": {
-  "kind": "own_right",
-  "produces": "the equal fraction with both divided by that number, found by way of the candidates that divide every one of the whole numbers",
-  "skill": "equiv_reduce_via_common_factor_among",
-  "takes": "a fraction and a number that divides both its numerator and denominator"
- },
- "own_right:3c2aeed5c791": {
-  "kind": "own_right",
-  "produces": "the equal fraction with that denominator, or that none exists, found by way of the fraction as its numerator times the unit fraction of its denominator",
-  "skill": "equiv_with_denominator_via_as_whole_times_unit",
-  "takes": "a fraction and a target denominator"
  },
  "own_right:3c68cfd57b83": {
   "kind": "own_right",
@@ -5935,6 +5239,18 @@
   "produces": "all its lines of symmetry",
   "skill": "symmetry_lines",
   "takes": "a drawn figure"
+ },
+ "own_right:3de8235cc20b": {
+  "kind": "own_right",
+  "produces": "the equal fraction with both divided by that number, by a method that also finds the candidates that divide every one of the whole numbers",
+  "skill": "equiv_reduce_by_common_factor_among",
+  "takes": "a fraction and a number that divides both its numerator and denominator"
+ },
+ "own_right:3e19fb52e327": {
+  "kind": "own_right",
+  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies; and x − y as a fraction with that denominator (taking away counts of the unit fraction)",
+  "skill": "frac_compare_benchmark_by_benchmark_nearest_frac_sub_like",
+  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
  "own_right:3e6d4ed4503c": {
   "kind": "own_right",
@@ -5972,29 +5288,17 @@
   "skill": "dec_words",
   "takes": "a decimal"
  },
- "own_right:4a2fe380478c": {
+ "own_right:4b7d99c6c465": {
   "kind": "own_right",
-  "produces": "the same number as a decimal, found by way of the same number as a whole number and a fraction less than 1",
-  "skill": "to_decimal_via_to_mixed",
-  "takes": "a fraction over 10 or 100, or a mixed number with one"
- },
- "own_right:4afc2e049e18": {
-  "kind": "own_right",
-  "produces": "the fraction as its numerator times the unit fraction of its denominator, found by way of it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-  "skill": "as_whole_times_unit_via_frac_decompose",
-  "takes": "a fraction"
+  "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
+  "skill": "dec_sum_as_fractions",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
  },
  "own_right:4ba5305663d5": {
   "kind": "own_right",
   "produces": "a × b, by multiplying the other factor by the power of ten and subtracting the other factor once",
   "skill": "product_compensation",
   "takes": "whole numbers a and b, one of them 9, 99 or 999 (one less than a power of ten)"
- },
- "own_right:5358d3c8898e": {
-  "kind": "own_right",
-  "produces": "the equal fraction with that denominator, or that none exists, found by way of the amount in the smaller unit",
-  "skill": "equiv_with_denominator_via_convert",
-  "takes": "a fraction and a target denominator"
  },
  "own_right:537f611d8ab9": {
   "kind": "own_right",
@@ -6050,6 +5354,12 @@
   "skill": "missing_part_via_rate",
   "takes": "a whole in one unit, how much of a second unit one of the first is, and one part in the second unit"
  },
+ "own_right:6001e729741b": {
+  "kind": "own_right",
+  "produces": "the fractions from least to greatest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "frac_order_by_frac_decompose",
+  "takes": "several fractions"
+ },
  "own_right:602691ee2148": {
   "kind": "own_right",
   "produces": "the attributes that tell them apart",
@@ -6067,6 +5377,12 @@
   "produces": "the area of the larger rectangle not covered by the smaller",
   "skill": "rect_area_left",
   "takes": "a rectangle's width w and a whole number k (its length is k times w), and a smaller rectangle's length and width"
+ },
+ "own_right:636f04242152": {
+  "kind": "own_right",
+  "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "packages_for_amount_by_divide",
+  "takes": "how much one package holds and how much is needed, perhaps in different units"
  },
  "own_right:692209a68a26": {
   "kind": "own_right",
@@ -6086,17 +5402,17 @@
   "skill": "same_fraction_different_wholes",
   "takes": "a fraction and two wholes of different sizes"
  },
- "own_right:6cc093408871": {
-  "kind": "own_right",
-  "produces": "the total, found by way of the equal fraction with that denominator, or that none exists",
-  "skill": "dec_sum_via_equiv_with_denominator",
-  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
- },
  "own_right:703d26f0030a": {
   "kind": "own_right",
   "produces": "whether the claim is right, and if not, what is wrong and the right quotient and remainder",
   "skill": "division_claim_check",
   "takes": "a division a ÷ b and a claimed quotient and remainder"
+ },
+ "own_right:7084b523b93b": {
+  "kind": "own_right",
+  "produces": "whether it holds, and a right-hand side that would make it hold if not, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "equation_true_fix_by_divide",
+  "takes": "an equation with whole numbers, fractions or mixed numbers"
  },
  "own_right:70df4d161aa8": {
   "kind": "own_right",
@@ -6110,11 +5426,23 @@
   "skill": "part_plus_more",
   "takes": "an amount a and an amount d: a second amount is d more than a"
  },
+ "own_right:7173a3f21f52": {
+  "kind": "own_right",
+  "produces": "the numbers in that order",
+  "skill": "mixed_order",
+  "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
+ },
  "own_right:7349b4d653f8": {
   "kind": "own_right",
   "produces": "how much is left",
   "skill": "left_after_groups",
   "takes": "a start amount and k equal groups of size x taken from it"
+ },
+ "own_right:746e4420a325": {
+  "kind": "own_right",
+  "produces": "roughly how many times the second fits into the first",
+  "skill": "estimate_quotient",
+  "takes": "two whole numbers"
  },
  "own_right:7851062cbac1": {
   "kind": "own_right",
@@ -6122,23 +5450,11 @@
   "skill": "share_left_over",
   "takes": "a total t shared equally into k groups, as many as possible in each"
  },
- "own_right:78c9c4b90601": {
-  "kind": "own_right",
-  "produces": "the equal fraction with that denominator, or that none exists, found by way of it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-  "skill": "equiv_with_denominator_via_frac_decompose",
-  "takes": "a fraction and a target denominator"
- },
  "own_right:799363be9c80": {
   "kind": "own_right",
   "produces": "a fraction less than b",
   "skill": "frac_less_than",
   "takes": "a fraction b"
- },
- "own_right:7c795ba88c3b": {
-  "kind": "own_right",
-  "produces": "the equal fraction with that denominator, or that none exists, found by way of their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-  "skill": "equiv_with_denominator_via_frac_add_like",
-  "takes": "a fraction and a target denominator"
  },
  "own_right:7d04bff88a46": {
   "kind": "own_right",
@@ -6158,12 +5474,6 @@
   "skill": "dec_greater_among",
   "takes": "a decimal x and a list of decimals"
  },
- "own_right:7e57fbf80e0f": {
-  "kind": "own_right",
-  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), found by way of their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-  "skill": "frac_decompose_via_frac_add_like",
-  "takes": "a fraction or mixed number"
- },
  "own_right:7fa3e6d82be5": {
   "kind": "own_right",
   "produces": "which of a and b is nearer n",
@@ -6181,6 +5491,12 @@
   "produces": "the shaded amount as a decimal",
   "skill": "model_decimal",
   "takes": "a picture of tenths or hundredths with some shaded"
+ },
+ "own_right:81af7d847e45": {
+  "kind": "own_right",
+  "produces": "where the number falls on the line, by a method that also finds whether the fraction is less than, equal to or greater than it",
+  "skill": "nl_locate_by_frac_vs_benchmark",
+  "takes": "a marked number line and a number"
  },
  "own_right:81c3b397d500": {
   "kind": "own_right",
@@ -6200,6 +5516,24 @@
   "skill": "last_side_from_perimeter",
   "takes": "a polygon's perimeter and the total length of all its sides but one"
  },
+ "own_right:862190ec0eff": {
+  "kind": "own_right",
+  "produces": "whether they have the same value, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "expr_compare_by_factor_regroup",
+  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
+ },
+ "own_right:86669db3ad1b": {
+  "kind": "own_right",
+  "produces": "that turn in degrees, by a method that also finds its measure in degrees",
+  "skill": "turn_fraction_angle_by_angle_measure_drawn",
+  "takes": "a fraction of a full turn"
+ },
+ "own_right:885134c1d91d": {
+  "kind": "own_right",
+  "produces": "the length of a side, by a method that also finds the unknown factor",
+  "skill": "square_side_from_perimeter_by_missing_factor",
+  "takes": "the perimeter of a square"
+ },
  "own_right:8ae138593554": {
   "kind": "own_right",
   "produces": "n/d written as d × 1/d plus a whole number times 1/d",
@@ -6211,6 +5545,12 @@
   "produces": "the three amounts together",
   "skill": "total_with_less_and_more",
   "takes": "an amount b, an amount d1 and an amount d2: a second amount is d1 less than b, a third is d2 more than b"
+ },
+ "own_right:8baf82919b62": {
+  "kind": "own_right",
+  "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "convert_up_by_divide",
+  "takes": "an amount in one unit and a larger unit of the same kind"
  },
  "own_right:8bb42558a934": {
   "kind": "own_right",
@@ -6242,17 +5582,23 @@
   "skill": "change_start",
   "takes": "an end amount and how much it grew"
  },
- "own_right:927c30450c21": {
-  "kind": "own_right",
-  "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding, found by way of the number written with digits",
-  "skill": "product_partial_via_from_expanded",
-  "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
- },
  "own_right:93b4f59ea318": {
   "kind": "own_right",
   "produces": "how many u make x",
   "skill": "mixed_units_in",
   "takes": "a mixed number x and a unit u (tenths or hundredths)"
+ },
+ "own_right:9400c1b8bbb2": {
+  "kind": "own_right",
+  "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "divides_test_by_factor_regroup",
+  "takes": "two whole numbers"
+ },
+ "own_right:96697e58c54b": {
+  "kind": "own_right",
+  "produces": "how many of the smaller make one of the larger, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+  "skill": "unit_ratio_by_sum",
+  "takes": "two units measuring the same kind of thing"
  },
  "own_right:9790ba1af029": {
   "kind": "own_right",
@@ -6266,11 +5612,23 @@
   "skill": "equation_shows_times",
   "takes": "a multiplication or division equation and a whole number"
  },
+ "own_right:99baca3a675c": {
+  "kind": "own_right",
+  "produces": "every digit that can be in the ones place of one of its multiples, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+  "skill": "multiple_ones_digits_by_product",
+  "takes": "a whole number"
+ },
  "own_right:9ab134d42e81": {
   "kind": "own_right",
   "produces": "how the values of the d's compare (how many times one is another)",
   "skill": "digit_values_compare",
   "takes": "a whole number n and a digit d that appears in it more than once"
+ },
+ "own_right:9bd2ee71930e": {
+  "kind": "own_right",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+  "skill": "mixed_sub_from_one_by_frac_compare_same_part",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "own_right:9ca3cd9c9a73": {
   "kind": "own_right",
@@ -6314,6 +5672,18 @@
   "skill": "repeat_nth",
   "takes": "a repeating pattern and a position"
  },
+ "own_right:9f6c66bbe886": {
+  "kind": "own_right",
+  "produces": "roughly how many times the second fits into the first, by a method that also finds their product",
+  "skill": "estimate_quotient_by_times_ten",
+  "takes": "two whole numbers"
+ },
+ "own_right:9ff6375440b4": {
+  "kind": "own_right",
+  "produces": "the fraction shaded, taking each whole as 1, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+  "skill": "frac_model_read_by_frac_add_like",
+  "takes": "a picture of wholes cut into equal parts, some shaded"
+ },
  "own_right:9ff764dd6bff": {
   "kind": "own_right",
   "produces": "how many complete groups the combined amount makes",
@@ -6338,6 +5708,24 @@
   "skill": "clock_angle",
   "takes": "a time of day"
  },
+ "own_right:a9fb73c727a3": {
+  "kind": "own_right",
+  "produces": "roughly how many times the second fits into the first, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+  "skill": "estimate_quotient_by_div_fact_remainder",
+  "takes": "two whole numbers"
+ },
+ "own_right:aa782431d7a2": {
+  "kind": "own_right",
+  "produces": "whether their total is below, at or above the limit, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "sum_vs_by_difference",
+  "takes": "two or more amounts and a limit"
+ },
+ "own_right:ac462113a561": {
+  "kind": "own_right",
+  "produces": "true or false; when false, a whole number for which it fails, by a method that also finds whether the first is a factor of the second",
+  "skill": "all_claim_test_by_divides_test",
+  "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
+ },
  "own_right:acc501e67193": {
   "kind": "own_right",
   "produces": "a, b and c together",
@@ -6350,17 +5738,11 @@
   "skill": "rectilinear_area",
   "takes": "a polygon whose corners are all right angles, with enough side lengths known"
  },
- "own_right:ad13a627c8b4": {
+ "own_right:af2da5629805": {
   "kind": "own_right",
-  "produces": "the equal fraction with numerator and denominator both multiplied by that number, found by way of their product",
-  "skill": "equiv_scale_via_times_ten",
-  "takes": "a fraction and a whole number"
- },
- "own_right:ad970d0481c6": {
-  "kind": "own_right",
-  "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "mixed_add_make_one_via_sum",
-  "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
+  "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "equiv_with_denominator_by_frac_decompose",
+  "takes": "a fraction and a target denominator"
  },
  "own_right:af5d223c2092": {
   "kind": "own_right",
@@ -6374,17 +5756,47 @@
   "skill": "times_plus_then_part_plus_times",
   "takes": "an amount a, whole numbers k1 and k2 and an amount d: b is k1 times a, c is d more than b, and e is k2 times c"
  },
+ "own_right:b10b711cebc7": {
+  "kind": "own_right",
+  "produces": "the lengths of the sides not given, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+  "skill": "side_from_perimeter_attributes_by_difference_sum",
+  "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
+ },
+ "own_right:b4a8312529bf": {
+  "kind": "own_right",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub_from_one_by_mixed_sub",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+ },
+ "own_right:b65a46c1dfaf": {
+  "kind": "own_right",
+  "produces": "how many times the original measure the stretched one is, by a method that also finds its area",
+  "skill": "rect_scaled_ratio_by_rect_area_lw",
+  "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
+ },
  "own_right:b792966f79d8": {
   "kind": "own_right",
   "produces": "the fraction of the whole that j of the groups are",
   "skill": "part_of_groups",
   "takes": "k equal groups and a count j ≤ k"
  },
+ "own_right:b891a7bd5037": {
+  "kind": "own_right",
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
+ },
  "own_right:b8a1ea11dbe2": {
   "kind": "own_right",
   "produces": "how much longer L is than the second length",
   "skill": "cut_then_times_compare",
   "takes": "a length L, a piece c cut off it, and a whole number k: what is left is k times a second length"
+ },
+ "own_right:b8e2dd8b9b2f": {
+  "kind": "own_right",
+  "produces": "whether the relation holds, and the reason, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+  "skill": "measure_relation_true_by_sum",
+  "takes": "two amounts of one kind in their own units, and a relation (<, > or =)"
  },
  "own_right:b91ac53ad411": {
   "kind": "own_right",
@@ -6410,6 +5822,18 @@
   "skill": "nl_read",
   "takes": "a number line with a point marked"
  },
+ "own_right:be8af8cfa58e": {
+  "kind": "own_right",
+  "produces": "the product as a whole number times a unit fraction, and its value, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+  "skill": "product_as_unit_times_by_factor_regroup",
+  "takes": "a whole number times a fraction or mixed number"
+ },
+ "own_right:beb30a6d0a9e": {
+  "kind": "own_right",
+  "produces": "how many times the original measure the stretched one is, by a method that also finds its perimeter",
+  "skill": "rect_scaled_ratio_by_rect_perimeter",
+  "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
+ },
  "own_right:c2ab2af6c80c": {
   "kind": "own_right",
   "produces": "the unknown fraction",
@@ -6421,12 +5845,6 @@
   "produces": "the rest of the whole, as a fraction with denominator d",
   "skill": "rest_in_unit",
   "takes": "a fraction x of a whole and a denominator d"
- },
- "own_right:c440afc39360": {
-  "kind": "own_right",
-  "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next, found by way of the number as a sum of each digit times its place value",
-  "skill": "sum_via_expanded",
-  "takes": "two or more whole numbers whose sum is more than 1,000"
  },
  "own_right:c50d93486fc2": {
   "kind": "own_right",
@@ -6488,24 +5906,6 @@
   "skill": "equiv_model_next",
   "takes": "area models of equal rectangles showing equal fractions, each cut into 2 more equal parts than the last with 1 more part shaded"
  },
- "own_right:d15afb98504f": {
-  "kind": "own_right",
-  "produces": "their product as a fraction, found by way of their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
-  "skill": "whole_times_frac_via_product_partial",
-  "takes": "a whole number and a fraction"
- },
- "own_right:d1ac83d3bfe4": {
-  "kind": "own_right",
-  "produces": "the number regrouped as a product of three factors, showing more of its factors, found by way of the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-  "skill": "factor_regroup_via_divide",
-  "takes": "a whole number written as a product, and a factor of one of its factors"
- },
- "own_right:d1b7f4d14fb3": {
-  "kind": "own_right",
-  "produces": "how many of the smaller unit the amount is, found by way of their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-  "skill": "counts_units_in_via_sum",
-  "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
- },
  "own_right:d1c176ee749b": {
   "kind": "own_right",
   "produces": "its area",
@@ -6518,17 +5918,41 @@
   "skill": "tape_from_sentence",
   "takes": "a number sentence x = y1 + y2 + ... in fractions with one denominator d"
  },
+ "own_right:d38ea33570c1": {
+  "kind": "own_right",
+  "produces": "how many degrees the hour hand turns from one to the other, by a method that also finds k × c of that unit, as a count of the unit and as a number",
+  "skill": "hour_turn_by_unit_times_digit",
+  "takes": "a starting and an ending time"
+ },
  "own_right:d3fac9f02285": {
   "kind": "own_right",
   "produces": "how much a must pass to b for the two to be equal",
   "skill": "equalize_transfer",
   "takes": "two amounts a and b, a greater than b"
  },
+ "own_right:d822597f2e15": {
+  "kind": "own_right",
+  "produces": "how many pieces make the total, by a method that also finds k × c of that unit, as a count of the unit and as a number",
+  "skill": "how_many_fit_by_unit_times_digit",
+  "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
+ },
  "own_right:d837f83ad65f": {
   "kind": "own_right",
   "produces": "another line parallel to it",
   "skill": "draw_parallel",
   "takes": "a line"
+ },
+ "own_right:d9683e8d84f9": {
+  "kind": "own_right",
+  "produces": "the sum of every fraction with that denominator from zero up to one whole, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "frac_run_sum_by_divide",
+  "takes": "a denominator"
+ },
+ "own_right:d99468fad465": {
+  "kind": "own_right",
+  "produces": "the number written in words, by a method that also finds their sum or difference, as a count of that unit and as a number",
+  "skill": "number_words_by_unit_add_sub",
+  "takes": "a whole number"
  },
  "own_right:da7c6ea3278c": {
   "kind": "own_right",
@@ -6542,17 +5966,41 @@
   "skill": "missing_digit_round",
   "takes": "a whole number with one unknown digit, a unit u and a target t"
  },
+ "own_right:db5a5a756ac2": {
+  "kind": "own_right",
+  "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
+  "skill": "counts_units_in_by_times_ten",
+  "takes": "an amount written as counts of place-value units, and a smaller place-value unit"
+ },
  "own_right:dd360b67f126": {
   "kind": "own_right",
   "produces": "which collection has the greater total size",
   "skill": "collections_compare",
   "takes": "two collections, each given as how many items of each size"
  },
+ "own_right:df62730108e0": {
+  "kind": "own_right",
+  "produces": "how many u make x, by a method that also finds the product as a whole number times a unit fraction, and its value",
+  "skill": "count_unit_in_by_product_as_unit_times",
+  "takes": "an amount x and a unit fraction u"
+ },
  "own_right:e1f6f83e928f": {
   "kind": "own_right",
   "produces": "how many angles of that size fill the space around a point exactly",
   "skill": "angles_fill_turn",
   "takes": "an angle size in degrees"
+ },
+ "own_right:e3f19a5ce62e": {
+  "kind": "own_right",
+  "produces": "the two amounts together, by a method that also finds the total",
+  "skill": "part_plus_times_by_groups_total",
+  "takes": "an amount and a whole number; a second amount is that many times the first"
+ },
+ "own_right:e470655652fe": {
+  "kind": "own_right",
+  "produces": "where the number falls on the line, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+  "skill": "nl_locate_by_frac_decompose",
+  "takes": "a marked number line and a number"
  },
  "own_right:e71d30d39b49": {
   "kind": "own_right",
@@ -6589,12 +6037,6 @@
   "produces": "whether the claim is right, and why",
   "skill": "protractor_claim",
   "takes": "a drawn angle, how a protractor is placed on it, and the reading claimed as its measure"
- },
- "own_right:ec18c0b95ce9": {
-  "kind": "own_right",
-  "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number, found by way of the number regrouped as a product of three factors, showing more of its factors",
-  "skill": "unit_times_unit_via_factor_regroup",
-  "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
  },
  "own_right:ef23f8e9dc7d": {
   "kind": "own_right",
@@ -6644,11 +6086,29 @@
   "skill": "groups_scaled_total",
   "takes": "a count of groups g and a group size x, and whole numbers k_g and k_x"
  },
+ "own_right:f8515fca4a0d": {
+  "kind": "own_right",
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), found by writing the fractions as decimals and working with those",
+  "skill": "frac_add_like_as_decimals",
+  "takes": "two or more fractions with the same denominator"
+ },
+ "own_right:f8c7ae778379": {
+  "kind": "own_right",
+  "produces": "the total of that many groups",
+  "skill": "groups_rescale",
+  "takes": "the total of some number of equal groups, and another number of groups"
+ },
  "own_right:fc7220bcf940": {
   "kind": "own_right",
   "produces": "how many items of the fewer kind",
   "skill": "two_kinds_from_parts",
   "takes": "a total count T of parts, each item having p parts, and items of two kinds, one kind k times as many as the other"
+ },
+ "own_right:ff754f3ff03c": {
+  "kind": "own_right",
+  "produces": "true or false; when false, a whole number for which it fails, by a method that also finds all prime numbers up to it",
+  "skill": "all_claim_test_by_primes_upto",
+  "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
  },
  "own_right:ffe569e5c75c": {
   "kind": "own_right",

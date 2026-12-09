@@ -46,6 +46,8 @@ def pair(L,R):
             if lk=={'dec'} and rk<= {'frac','mixed'}: return 'decimal_to_fraction'
             if rk=={'dec'} and lk<= {'frac','mixed'}: return 'to_decimal'
             if rk=={'dec'} and lk=={'whole'} or lk=={'dec'} and rk=={'whole'}: return 'base'
+        if lop=='+' and rop is None and len(lt)==2 and sorted(t[0] for t in lt)==['dec','whole'] and all(t[1]<1 for t in lt if t[0]=='dec'):
+            return 'dec_notation'  # a whole number and a decimal less than 1 written as one decimal
         if lop in('+','−') and rop is None and lk<= {'dec','whole'}: return 'dec_sum' if lop=='+' else 'dec_difference'
         return None
     if lop in ('+','−'):
@@ -63,6 +65,7 @@ def pair(L,R):
     if lop=='×':
         if len(lt)==2 and lt[0][0]=='whole' and lt[1][0] in('frac','mixed') or len(lt)==2 and lt[1][0]=='whole' and lt[0][0] in ('frac','mixed'):
             f=lt[1] if lt[0][0]=='whole' else lt[0]
+            if rop is None and f[0]=='frac' and f[1]==1: return 'whole_as_fraction' if f[2] not in (1,2,3,4,6,8) else 'base'  # k × d/d = k
             if rop is None: return 'whole_times_frac' if f[0]=='frac' else 'whole_times_mixed'
             if rop=='+' : return 'whole_times_mixed' if f[0]=='mixed' else None
         return None
@@ -92,7 +95,7 @@ def pair(L,R):
             if a[0]=='whole' and b[0]=='mixed': return 'mixed_rename'
             if a[0]=='mixed' and b[0]=='whole': return 'whole_as_fraction' if a[2] not in BASE_DEN else 'base'
     return None
-RANK=['base','mixed_notation','whole_as_fraction','frac_decompose','mixed_rename','as_whole_times_unit','frac_as_whole_times','equiv_scale','equiv_reduce','to_decimal','decimal_to_fraction','to_mixed','mixed_to_fraction','frac_add_like','frac_sub_like','frac_add_tenths_hundredths','whole_times_frac','whole_times_mixed','mixed_add','mixed_sub','dec_sum','dec_difference']
+RANK=['base','mixed_notation','dec_notation','whole_as_fraction','frac_decompose','mixed_rename','as_whole_times_unit','frac_as_whole_times','equiv_scale','equiv_reduce','to_decimal','decimal_to_fraction','to_mixed','mixed_to_fraction','frac_add_like','frac_sub_like','frac_add_tenths_hundredths','whole_times_frac','whole_times_mixed','mixed_add','mixed_sub','dec_sum','dec_difference']
 def chain(t):
     """'E1 = E2 = E3' (head before ':' or parenthetical) -> most advanced label among the moves"""
     best=None

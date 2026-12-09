@@ -163,12 +163,24 @@
   "produces": "the number as a sum of digits times place-value units, the units written as fractions, decimals or both",
   "takes": "a number with tenths or hundredths, as a decimal, a mixed number or counts of units"
  },
+ "dec_from_unit_counts": {
+  "produces": "the number they make, as a decimal or a mixed number",
+  "takes": "counts of place-value units, some of them tenths or hundredths"
+ },
+ "dec_notation": {
+  "produces": "their sum written as one decimal",
+  "takes": "a whole number and a decimal less than 1"
+ },
  "dec_order": {
   "produces": "the decimals in that order",
   "takes": "several decimals and whether to go up or down"
  },
  "dec_sum": {
   "produces": "the total",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
+ },
+ "dec_sum_as_fractions": {
+  "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
  },
  "dec_units_in": {
@@ -442,6 +454,10 @@
  "from_unit_counts": {
   "produces": "the number written with digits",
   "takes": "an amount written as counts of place-value units"
+ },
+ "from_unit_counts_regroup": {
+  "produces": "the number they make, written with digits",
+  "takes": "counts of place-value units, at least one count ten or more"
  },
  "full_groups_of_total": {
   "produces": "how many complete groups the combined amount makes",
@@ -949,7 +965,7 @@
  },
  "times_ten": {
   "produces": "their product",
-  "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
+  "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
  },
  "to_decimal": {
   "produces": "the same number as a decimal",

@@ -53,6 +53,7 @@ def method(f,pid,d,labs,generic):
         if any((l if isinstance(l,str) else c[l[1]]['form']) in('difference',) for l in labs.values()) or 'in the quotient: ' in first and '×' in first or re.match(r'^\d+ × 10 = ',first): return 'divide_partial_quotients'
         if re.match(r'^[\d,]+ = [\d,]+ \+',first) or 'for each' in txt or re.search(r'\(\d+ ÷ \d\) \+',txt): return 'divide_by_parts'
         return 'divide'
+    if f=='from_unit_counts' and any(float(u)<1 for u in g.get('counts',{})): return 'dec_from_unit_counts'
     return FORM_SKILL.get(f,f)
 def split(m,pid,d,labs):
     txt=' | '.join(s['produces'] for s in d['steps'])
@@ -76,6 +77,13 @@ def split(m,pid,d,labs):
         if 'take_away' in L or re.search(r'\b1 − \d+/\d+ = ',txt) and 'frac_decompose' in L: return 'mixed_sub_from_one'
         if 'frac_decompose' in L and 'mixed_rename' in L: return 'mixed_sub_count_down'
     if m=='mixed_add' and 'frac_decompose' in L: return 'mixed_add_make_one'
+    # a method that moves the numbers into the other notation and works there is a method of its own
+    if m in ('dec_sum','dec_difference') and 'decimal_to_fraction' in L: return m+'_as_fractions'
+    if m.startswith(('frac_add','frac_sub','mixed_add','mixed_sub')) and 'to_decimal' in L and 'decimal_to_fraction' not in L: return m+'_as_decimals'
+    # 'how many of one unit make another' asked of units that are not neighbours is a conversion
+    if m=='unit_ratio' and 'convert' in L: return 'convert'
+    # unit counts with a count of ten or more are regrouped before they are written as a number
+    if m=='from_unit_counts' and any(v>=10 for v in c[pid]['gives'].get('counts',{}).values()): return 'from_unit_counts_regroup'
     return m
 def keep_method(f): return False
 def step(f,pid,d,s):
