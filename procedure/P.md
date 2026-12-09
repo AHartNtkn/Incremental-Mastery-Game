@@ -58,7 +58,7 @@
 
 ## Step 4: connecting
 
-**Step 4: connect the skills.** Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A. What produced B's inputs inside some larger collected problem doesn't count. Nothing else adds an edge. If a use of B can't actually be carried out without A, but its solution shows no A step, that solution is missing a step, and the fix is to add that step, not the edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
+**Step 4: connect the skills.** Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A. What produced B's inputs inside some larger collected problem doesn't count. Nothing else adds an edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
 
 **Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
 
