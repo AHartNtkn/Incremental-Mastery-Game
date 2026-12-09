@@ -25,10 +25,8 @@ a problem already collected from another source, with the same gives and asks; i
 that problem and makes no new problem. The id may also be that of another "=" line, which stands for
 the problem that line names.
 
-Each place a problem was found records whether the source prints a full solution of it there
-("solved"): every place in a worked-example part does, and a place in another part does when
-sources.json gives that part "solutions" (where the source prints them, its words, and the numbers
-of any problems it leaves unsolved under "except").
+Each place a problem was found records whether the source prints a full solution of it there ("solved"):
+whether cut.py found one, in solutions.json, which also holds the solution's text.
 
 Each source in sources.json lists under "assumes" what it says the student already knows before
 starting, each with its line in the copy read and its words; a source that says nothing lists none.
@@ -39,10 +37,11 @@ The base (P "Where the graph starts") is what every collected source treats as a
 is every "what" that every source in sources.json lists. A source that lists nothing leaves the base
 empty, and then every step of every solution belongs to a skill.
 
-problems.json: every problem with every place it was found. solve_these.json: the same problems without
-where any came from, each marked with whether a source solves it in full, as job 2 reads them
-(procedure/tasks.md). base.json: the
-base, by name, without the evidence for it, which names the sources.
+problems.json: every problem with every place it was found. collected.json: the problems some source solves in
+full, each with every source's solution, as job 2 reads them (procedure/solutions.py gives the format): no
+problem, given or solution says where it came from. solve_these.json: every problem without where it came from,
+as the earlier job 2 tools read them. base.json: the base, by name, without the evidence for it, which names the
+sources.
 """
 import hashlib
 import json
@@ -95,23 +94,21 @@ def read(path, sources, errs):
 def build():
     errs = []
     sources = {s["id"]: s for s in json.loads((HERE / "sources.json").read_text())}
+    solutions = json.loads((HERE / "solutions.json").read_text())
     problems, refs, alias = {}, [], {}
     for path in sorted((HERE / "found").glob("*.txt")):
         source, part, head, rows = read(path, sources, errs)
         parts = {q["part"]: q for q in sources.get(source, {}).get("parts", [])}
         if source in sources and part not in parts:
             errs.append(f"{path.name}: part {part!r} is not one of {source}'s parts in sources.json")
-        q = parts.get(part, {})
-        sol = q.get("solutions")
-        if sol:
-            unknown = set(sol.get("except", [])) - {r[1] for r in rows}
-            if unknown:
-                errs.append(f"sources.json {source}.{part}: solutions except names no row: {sorted(unknown)}")
+        printed = solutions.get(path.stem, {})
+        numbers = [r[1] for r in rows]
         for n, number, at, kind, gives, asks in rows:
+            key = number if numbers.count(number) == 1 else f"{number}@{at}"
             where = {"source": source, "doc": head.get("doc"), "line": at, "number": number,
-                     "kind": head.get("kind"),
-                     "solved": q.get("kind") == "worked example"
-                     or bool(sol and number not in sol.get("except", []))}
+                     "kind": head.get("kind"), "solved": key in printed}
+            if key in printed:
+                where["text"] = printed[key]["text"]   # for collected.json only
             if gives.startswith("="):
                 if asks:
                     where["shows"] = asks
@@ -150,21 +147,33 @@ def base(sources):
     return sorted(shared or ())
 
 
+def blind_id(problem_id):
+    """An id that says nothing of where the problem came from, and holds no dot."""
+    return "q" + hashlib.sha256(problem_id.encode()).hexdigest()[:10]
+
+
 def main():
     problems, errs = build()
     if errs:
         print("\n".join(errs))
         sys.exit(1)
     out = sorted(problems.values(), key=lambda p: p["id"])
+    collected = []
+    for p in out:
+        texts = [w.pop("text") for w in p["found"] if "text" in w]
+        if texts:
+            collected.append({"id": blind_id(p["id"]),
+                              "gives": {f"g{i}": g for i, g in enumerate(p["gives"], 1)},
+                              "asks": p["asks"],
+                              "solutions": [{"id": f"s{i}", "ours": False, "text": t} for i, t in enumerate(texts, 1)]})
+    collected.sort(key=lambda p: p["id"])
     (HERE / "problems.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "collected.json").write_text(json.dumps(collected, indent=1, ensure_ascii=False) + "\n")
     blind = []
     for p in out:
-        d = hashlib.sha256(p["id"].encode()).hexdigest()[:10]
-        blind.append({"id": "q" + d, "gives": p["gives"], "asks_kind": p["asks_kind"], "asks": p["asks"],
+        blind.append({"id": blind_id(p["id"]), "gives": p["gives"], "asks_kind": p["asks_kind"], "asks": p["asks"],
                       "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")}),
-                      # whether some source solves it in full (a worked example): the sources' worked solutions
-                      # are the evidence skills are found from (P "Find skills by solving problems")
-                      "solved_in_source": any(w["kind"] == "worked example" for w in p["found"])})
+                      "solved_in_source": any(w["solved"] for w in p["found"])})
     blind.sort(key=lambda p: p["id"])
     (HERE / "solve_these.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
     sources = json.loads((HERE / "sources.json").read_text())
@@ -179,6 +188,7 @@ def main():
     print(f"places printing a full solution: {sum(w['solved'] for p in out for w in p['found'])} of "
           f"{sum(len(p['found']) for p in out)}; problems with at least one: "
           f"{sum(any(w['solved'] for w in p['found']) for p in out)} of {len(out)}")
+    print(f"collected.json: {len(collected)} problems, {sum(len(p['solutions']) for p in collected)} solutions")
     print(f"base: {len(shared)} entries; {stating} of {len(sources)} sources state what they assume")
 
 
