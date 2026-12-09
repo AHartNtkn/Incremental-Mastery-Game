@@ -96,9 +96,9 @@ class Uses(unittest.TestCase):
         n = nodes([TWICE, TOTAL], item("p", "twice", dbl), item("p2", "twice", dbl),
                   item("q", "total", trace(("x", ["c0"]), ("y", ["c0"]), ("z", []), ("z", []), calls=[("c0", "double", None)])),
                   item("q2", "total", trace(("x", ["c0"]), ("y", ["c0"]), ("z", []), calls=[("c0", "double", None)])))
-        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["twice(a)"])
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["double"])
         self.assertEqual(n["total(a, b, c)"]["own_rules"], ["z"])
-        self.assertEqual(n["twice(a)"]["own_rules"], ["x", "y"])
+        self.assertEqual(n["double"]["own_rules"], ["x", "y"])
 
     def test_a_form_is_a_call_only_where_every_problem_of_it_is(self):
         # est multiplies then compares; in one of its problems the product is all base, so that solution is the
@@ -112,8 +112,8 @@ class Uses(unittest.TestCase):
                   item("m2", "prod", trace(("m", ["c1"]), calls=[("c1", "mul", None)])),
                   item("e", "est", trace(("m", ["c1"]), ("x", ["c0"]), calls=c)),
                   item("e2", "est", trace(("fact", ["c1"]), ("x", ["c0"]), calls=c)))
-        self.assertEqual(sorted(n), ["cmp(a, b)", "prod(a, b)"])
-        self.assertEqual(n["cmp(a, b)"]["own_rules"], ["x"])
+        self.assertEqual(sorted(n), ["c", "mul"])
+        self.assertEqual(n["c"]["own_rules"], ["x"])
 
     def test_forms_whose_whole_solution_is_one_call_are_one_skill(self):
         # cmp and rel ask different questions; each is answered by one call of the same method, which rel's
@@ -287,8 +287,8 @@ class Edges(unittest.TestCase):
                   item("t2", "twice", trace(*tw, calls=[("c0", "tw", None)])),
                   item("q", "total", trace(*tw, ("add", []), ("z", []), calls=[("c0", "tw", None)])),
                   item("q2", "total", trace(*tw, ("add", []), ("z", []), calls=[("c0", "tw", None)])))
-        self.assertEqual(n["twice(a)"]["prereqs"], ["sum(a, b)"])
-        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["twice(a)"])
+        self.assertEqual(n["tw"]["prereqs"], ["sum(a, b)"])
+        self.assertEqual(n["total(a, b, c)"]["prereqs"], ["tw"])
 
     def test_choosing_between_ways(self):
         # one problem of total is solved either way; another of the same form only one way: choosing is a skill
@@ -323,8 +323,8 @@ class Edges(unittest.TestCase):
                   item("q", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=cy)),
                   item("q2", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=cy)))
         self.assertEqual(sorted(k for k in n if k.startswith("lst")), ["lst(xs)"])
-        self.assertEqual(n["lst(xs)"]["prereqs"], ["choose:cmp(a, b)"])
-        self.assertEqual(sorted(n["choose:cmp(a, b)"]["prereqs"]), ["cmp(a, b)", "cmp(a, b) by way y"])
+        self.assertEqual(n["lst(xs)"]["prereqs"], ["choose:c"])
+        self.assertEqual(sorted(n["choose:c"]["prereqs"]), ["c", "c by way y"])
 
 
 class Refusals(unittest.TestCase):

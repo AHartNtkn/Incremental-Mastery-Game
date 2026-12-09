@@ -8,76 +8,47 @@
  ],
  "nodes": [
   {
-   "id": "amount_difference(x, y)",
-   "title": "amount_difference(x, y): the first method",
-   "newUnit": "amount_difference(x, y)",
+   "id": "add_fractions",
+   "title": "add_fractions: the first method",
+   "newUnit": "add_fractions",
    "composite": false,
    "prereqs": [],
    "components": [
-    "amount_difference(x, y)"
+    "add_fractions"
    ],
    "takes": [
-    "x",
-    "y"
+    "xs"
    ],
-   "produces": "amount_difference",
+   "produces": "amount_sum",
    "own_rules": [
-    "cnt.prev",
     "frac.decide_same",
     "mix.decide_keep",
-    "mix.decide_no_trade",
     "mix.write",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 115,
-   "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "count_unit_in(u, x)",
-    "difference(a, b)",
-    "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
-   ]
-  },
-  {
-   "id": "amount_difference(x, y) by turn each into parts",
-   "title": "amount_difference(x, y) by turn each into parts: by turn each into parts",
-   "newUnit": "amount_difference(x, y) by turn each into parts",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_difference(x, y) by turn each into parts"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference",
-   "own_rules": [
-    "mix.decide_keep",
-    "mix.write",
+    "pv.tenths_as_hundredths",
     "pv.wholes_and_rest"
    ],
-   "problems": 90,
+   "problems": 116,
+   "same_method_as": [
+    "add_fractions by turn each into parts"
+   ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
+    "column_add_many",
     "count_unit_in(u, x)",
-    "difference(a, b)",
+    "divide",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)",
-    "quotient_remainder(a, b)",
-    "sum(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
-   "id": "product(a, b)",
-   "title": "product(a, b): the first method",
-   "newUnit": "product(a, b)",
+   "id": "multiply",
+   "title": "multiply: the first method",
+   "newUnit": "multiply",
    "composite": false,
    "prereqs": [],
    "components": [
-    "product(a, b)"
+    "multiply"
    ],
    "takes": [
     "a",
@@ -96,64 +67,6 @@
     "lesson": 1.9850013333333334,
     "review": 0.44816703333333335
    }
-  },
-  {
-   "id": "difference(a, b)",
-   "title": "difference(a, b)",
-   "newUnit": "difference(a, b)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "difference(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "difference",
-   "own_rules": [
-    "cnt.prev",
-    "pv.add_ten",
-    "pv.compose",
-    "pv.split",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup"
-   ],
-   "problems": 371
-  },
-  {
-   "id": "amount_sum(xs)",
-   "title": "amount_sum(xs): the first method",
-   "newUnit": "amount_sum(xs)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_sum(xs)"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "amount_sum",
-   "own_rules": [
-    "frac.decide_same",
-    "mix.decide_keep",
-    "mix.write",
-    "pv.tenths_as_hundredths",
-    "pv.wholes_and_rest"
-   ],
-   "problems": 116,
-   "same_method_as": [
-    "amount_sum(xs) by turn each into parts"
-   ],
-   "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "count_unit_in(u, x)",
-    "frac_as_sum(k, x)",
-    "from_expanded(terms)",
-    "product(a, b)",
-    "quotient_remainder(a, b)",
-    "sum(a, b)"
-   ]
   },
   {
    "id": "angle_kind_d(d)",
@@ -192,34 +105,6 @@
    "problems": 2
   },
   {
-   "id": "angle_missing_part(known, n, whole)",
-   "title": "angle_missing_part(known, n, whole)",
-   "newUnit": "angle_missing_part(known, n, whole)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "takes": [
-    "known",
-    "n",
-    "whole"
-   ],
-   "produces": "angle_missing_part",
-   "own_rules": [
-    "div.one",
-    "div.self",
-    "pv.count_units",
-    "pv.div10",
-    "pv.place_ratio",
-    "pv.units_in"
-   ],
-   "problems": 479,
-   "case_uses": [
-    "quotient_remainder(a, b)"
-   ]
-  },
-  {
    "id": "angles_fill_turn(d)",
    "title": "angles_fill_turn(d)",
    "newUnit": "angles_fill_turn(d)",
@@ -237,8 +122,8 @@
    ],
    "problems": 4,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "quotient_remainder(a, b)"
+    "divide",
+    "quotient"
    ]
   },
   {
@@ -279,7 +164,7 @@
    ],
    "problems": 6,
    "case_uses": [
-    "angle_missing_part(known, n, whole)"
+    "quotient"
    ]
   },
   {
@@ -301,13 +186,13 @@
    "problems": 2
   },
   {
-   "id": "divides_test(k, n)",
-   "title": "divides_test(k, n): the first method",
-   "newUnit": "divides_test(k, n)",
+   "id": "divides",
+   "title": "divides: the first method",
+   "newUnit": "divides",
    "composite": false,
    "prereqs": [],
    "components": [
-    "divides_test(k, n)"
+    "divides"
    ],
    "takes": [
     "k",
@@ -324,17 +209,17 @@
    ],
    "problems": 113,
    "case_uses": [
-    "quotient_remainder(a, b)"
+    "divide"
    ]
   },
   {
-   "id": "frac_xy_relation(x, y) by compare the sizes of the parts",
-   "title": "frac_xy_relation(x, y) by compare the sizes of the parts: by compare the sizes of the parts",
-   "newUnit": "frac_xy_relation(x, y) by compare the sizes of the parts",
+   "id": "frac_compare by compare the sizes of the parts",
+   "title": "frac_compare by compare the sizes of the parts: by compare the sizes of the parts",
+   "newUnit": "frac_compare by compare the sizes of the parts",
    "composite": false,
    "prereqs": [],
    "components": [
-    "frac_xy_relation(x, y) by compare the sizes of the parts"
+    "frac_compare by compare the sizes of the parts"
    ],
    "takes": [
     "x",
@@ -348,13 +233,13 @@
    "problems": 38
   },
   {
-   "id": "frac_xy_relation(x, y) by compare what each is short of a whole",
-   "title": "frac_xy_relation(x, y) by compare what each is short of a whole: by compare what each is short of a whole",
-   "newUnit": "frac_xy_relation(x, y) by compare what each is short of a whole",
+   "id": "frac_compare by compare what each is short of a whole",
+   "title": "frac_compare by compare what each is short of a whole: by compare what each is short of a whole",
+   "newUnit": "frac_compare by compare what each is short of a whole",
    "composite": false,
    "prereqs": [],
    "components": [
-    "frac_xy_relation(x, y) by compare what each is short of a whole"
+    "frac_compare by compare what each is short of a whole"
    ],
    "takes": [
     "x",
@@ -367,7 +252,7 @@
    ],
    "problems": 18,
    "case_uses": [
-    "difference(a, b)"
+    "column_sub"
    ]
   },
   {
@@ -391,8 +276,8 @@
    ],
    "problems": 3,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -418,13 +303,13 @@
    "problems": 1
   },
   {
-   "id": "relation_ab(a, b)",
-   "title": "relation_ab(a, b)",
-   "newUnit": "relation_ab(a, b)",
+   "id": "compare",
+   "title": "compare",
+   "newUnit": "compare",
    "composite": false,
    "prereqs": [],
    "components": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "takes": [
     "a",
@@ -437,6 +322,79 @@
     "pv.split"
    ],
    "problems": 563
+  },
+  {
+   "id": "quotient",
+   "title": "quotient: the first method",
+   "newUnit": "quotient",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "quotient"
+   ],
+   "takes": [
+    "known",
+    "n",
+    "whole"
+   ],
+   "produces": "angle_missing_part",
+   "own_rules": [
+    "div.one",
+    "div.self",
+    "pv.count_units",
+    "pv.div10",
+    "pv.place_ratio",
+    "pv.units_in"
+   ],
+   "problems": 359
+  },
+  {
+   "id": "column_add_many",
+   "title": "column_add_many",
+   "newUnit": "column_add_many",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "column_add_many"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "sum",
+   "own_rules": [
+    "add.carry",
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "pv.compose",
+    "pv.split"
+   ],
+   "problems": 481
+  },
+  {
+   "id": "column_sub",
+   "title": "column_sub",
+   "newUnit": "column_sub",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "column_sub"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "difference",
+   "own_rules": [
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup"
+   ],
+   "problems": 371
   },
   {
    "id": "frac_as_sum(k, x)",
@@ -515,13 +473,13 @@
    "problems": 5
   },
   {
-   "id": "quotient_remainder(a, b)",
-   "title": "quotient_remainder(a, b)",
-   "newUnit": "quotient_remainder(a, b)",
+   "id": "divide",
+   "title": "divide",
+   "newUnit": "divide",
    "composite": false,
    "prereqs": [],
    "components": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "takes": [
     "a",
@@ -539,8 +497,8 @@
    ],
    "problems": 439,
    "case_uses": [
-    "difference(a, b)",
-    "product(a, b)"
+    "column_sub",
+    "multiply"
    ]
   },
   {
@@ -637,6 +595,38 @@
    "problems": 2
   },
   {
+   "id": "sub_fractions",
+   "title": "sub_fractions: the first method",
+   "newUnit": "sub_fractions",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "sub_fractions"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "amount_difference",
+   "own_rules": [
+    "cnt.prev",
+    "frac.decide_same",
+    "mix.decide_keep",
+    "mix.decide_no_trade",
+    "mix.write",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 115,
+   "case_uses": [
+    "column_sub",
+    "count_unit_in(u, x)",
+    "divide",
+    "frac_as_sum(k, x)",
+    "multiply",
+    "quotient"
+   ]
+  },
+  {
    "id": "dec_equal_among(x, xs) with x decimal, xs decimal",
    "title": "dec_equal_among(x, xs) with x decimal, xs decimal",
    "newUnit": "dec_equal_among(x, xs) with x decimal, xs decimal",
@@ -725,7 +715,7 @@
    ],
    "problems": 33,
    "same_method_as": [
-    "expanded(n)"
+    "expanded"
    ]
   },
   {
@@ -857,35 +847,11 @@
    ],
    "problems": 13,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "choose:divides_test(k, n)",
+    "choose:divides",
     "frac_as_sum(k, x)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
-  },
-  {
-   "id": "sum(a, b)",
-   "title": "sum(a, b)",
-   "newUnit": "sum(a, b)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sum(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "sum",
-   "own_rules": [
-    "add.carry",
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "pv.compose",
-    "pv.split"
-   ],
-   "problems": 481
   },
   {
    "id": "expr_equal_test(left, right) with left writing, right whole",
@@ -913,26 +879,26 @@
     "expr_equal_test(left, right) with left writing, right writing"
    ],
    "case_uses": [
-    "amount_difference(x, y)",
-    "amount_sum(xs)",
-    "choose:frac_xy_relation(x, y)",
+    "add_fractions",
+    "choose:frac_compare",
+    "column_add_many",
+    "column_sub",
+    "compare",
     "count_unit_in(u, x)",
-    "difference(a, b)",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
+    "multiply",
+    "sub_fractions"
    ]
   },
   {
-   "id": "factor_pairs_n(n)",
-   "title": "factor_pairs_n(n)",
-   "newUnit": "factor_pairs_n(n)",
+   "id": "factor_pairs",
+   "title": "factor_pairs",
+   "newUnit": "factor_pairs",
    "composite": false,
    "prereqs": [],
    "components": [
-    "factor_pairs_n(n)"
+    "factor_pairs"
    ],
    "takes": [
     "n"
@@ -947,8 +913,8 @@
    ],
    "problems": 61,
    "case_uses": [
-    "choose:divides_test(k, n)",
-    "quotient_remainder(a, b)"
+    "choose:divides",
+    "divide"
    ]
   },
   {
@@ -1045,11 +1011,11 @@
     "in_unit(q, to, unit) with q mixed"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
+    "column_add_many",
+    "divide",
     "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)",
-    "sum(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -1101,12 +1067,12 @@
     "line_mark(line, x) with line whole, x whole"
    ],
    "case_uses": [
-    "amount_difference(x, y)",
-    "angle_missing_part(known, n, whole)",
-    "difference(a, b)",
+    "column_sub",
+    "divide",
     "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
+    "multiply",
+    "quotient",
+    "sub_fractions"
    ]
   },
   {
@@ -1173,10 +1139,10 @@
     "line_value(line) with line fraction+whole"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
+    "divide",
     "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -1219,10 +1185,10 @@
    ],
    "problems": 15,
    "case_uses": [
-    "choose:frac_xy_relation(x, y)",
-    "product(a, b)",
-    "quotient_remainder(a, b)",
-    "relation_ab(a, b)"
+    "choose:frac_compare",
+    "compare",
+    "divide",
+    "multiply"
    ]
   },
   {
@@ -1290,7 +1256,7 @@
    ],
    "problems": 19,
    "case_uses": [
-    "quotient_remainder(a, b)"
+    "divide"
    ]
   },
   {
@@ -1314,6 +1280,31 @@
    "problems": 36,
    "case_uses": [
     "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "multiply needing add_many",
+   "title": "multiply needing add_many: the first method",
+   "newUnit": "multiply needing add_many",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "multiply needing add_many"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "product",
+   "own_rules": [
+    "pv.place_product",
+    "pv.split",
+    "pv.term"
+   ],
+   "problems": 342,
+   "case_uses": [
+    "column_add_many",
+    "from_expanded(terms)"
    ]
   },
   {
@@ -1382,7 +1373,7 @@
     "perimeter_from_attributes(shape, unit)"
    ],
    "case_uses": [
-    "amount_sum(xs)",
+    "add_fractions",
     "count_corners(shape)",
     "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 4d446c"
    ]
@@ -1425,31 +1416,6 @@
     "pv.term"
    ],
    "problems": 1
-  },
-  {
-   "id": "product(a, b) needing sum_xs(xs)",
-   "title": "product(a, b) needing sum_xs(xs): the first method",
-   "newUnit": "product(a, b) needing sum_xs(xs)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "product(a, b) needing sum_xs(xs)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "product",
-   "own_rules": [
-    "pv.place_product",
-    "pv.split",
-    "pv.term"
-   ],
-   "problems": 342,
-   "case_uses": [
-    "from_expanded(terms)",
-    "sum(a, b)"
-   ]
   },
   {
    "id": "protractor_read(rays)",
@@ -1511,7 +1477,7 @@
     "rect_perimeter(l, w) by double each side and add"
    ],
    "case_uses": [
-    "sum(a, b)"
+    "column_add_many"
    ]
   },
   {
@@ -1776,8 +1742,39 @@
    ],
    "problems": 4,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "quotient_remainder(a, b)"
+    "divide",
+    "quotient"
+   ]
+  },
+  {
+   "id": "sub_fractions by turn each into parts",
+   "title": "sub_fractions by turn each into parts: by turn each into parts",
+   "newUnit": "sub_fractions by turn each into parts",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "sub_fractions by turn each into parts"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "amount_difference",
+   "own_rules": [
+    "mix.decide_keep",
+    "mix.write",
+    "pv.wholes_and_rest"
+   ],
+   "problems": 90,
+   "case_uses": [
+    "column_add_many",
+    "column_sub",
+    "count_unit_in(u, x)",
+    "divide",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -1818,26 +1815,6 @@
    "problems": 3
   },
   {
-   "id": "time_after(d, t)",
-   "title": "time_after(d, t)",
-   "newUnit": "time_after(d, t)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "time_after(d, t)"
-   ],
-   "takes": [
-    "d",
-    "t"
-   ],
-   "produces": "time_after",
-   "own_rules": [
-    "clock.read",
-    "clock.write"
-   ],
-   "problems": 1
-  },
-  {
    "id": "times_smaller(b, k) with b whole",
    "title": "times_smaller(b, k) with b whole",
    "newUnit": "times_smaller(b, k) with b whole",
@@ -1857,8 +1834,8 @@
    ],
    "problems": 15,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "quotient_remainder(a, b)"
+    "divide",
+    "quotient"
    ]
   },
   {
@@ -1880,8 +1857,8 @@
    ],
    "problems": 3,
    "case_uses": [
-    "frac_as_sum(k, x)",
-    "quotient_remainder(a, b)"
+    "divide",
+    "frac_as_sum(k, x)"
    ]
   },
   {
@@ -1904,7 +1881,7 @@
    ],
    "problems": 3,
    "case_uses": [
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
@@ -1926,24 +1903,54 @@
    "problems": 6
   },
   {
-   "id": "data_range(plot)",
-   "title": "data_range(plot)",
-   "newUnit": "data_range(plot)",
+   "id": "models_total(models)",
+   "title": "models_total(models)",
+   "newUnit": "models_total(models)",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)"
+    "add_fractions"
    ],
    "components": [
-    "data_range(plot)"
+    "models_total(models)"
    ],
    "takes": [
-    "plot"
+    "models"
    ],
-   "produces": "data_range",
+   "produces": "models_total",
    "own_rules": [
-    "plot.ends"
+    "cnt.parts",
+    "cnt.shaded"
    ],
-   "problems": 2
+   "problems": 3,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
+   "title": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
+   "newUnit": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
+   "composite": false,
+   "prereqs": [
+    "add_fractions"
+   ],
+   "components": [
+    "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a"
+   ],
+   "takes": [
+    "shape"
+   ],
+   "produces": "perimeter_from_attributes",
+   "own_rules": [
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
+   ],
+   "problems": 4,
+   "same_method_as": [
+    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 636749",
+    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 9c7706",
+    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; e37e12"
+   ]
   },
   {
    "id": "amount_left_many(unit, x, ys)",
@@ -1951,7 +1958,7 @@
    "newUnit": "amount_left_many(unit, x, ys)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "amount_left_many(unit, x, ys)"
@@ -1968,10 +1975,10 @@
    ],
    "problems": 2,
    "case_uses": [
-    "amount_left_many(x, ys)",
-    "difference(a, b)",
-    "quotient_remainder(a, b)",
-    "sum(a, b)"
+    "column_add_many",
+    "column_sub",
+    "divide",
+    "missing_part_of"
    ]
   },
   {
@@ -1980,7 +1987,7 @@
    "newUnit": "answer_check(claim, expr)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "answer_check(claim, expr)"
@@ -1998,7 +2005,7 @@
    ],
    "problems": 3,
    "case_uses": [
-    "relation_ab(a, b)"
+    "compare"
    ]
   },
   {
@@ -2007,7 +2014,7 @@
    "newUnit": "digit_ratio_among(g, m, r, xs)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "digit_ratio_among(g, m, r, xs)"
@@ -2034,7 +2041,7 @@
    "newUnit": "equiv_k_others(k, x)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "equiv_k_others(k, x)"
@@ -2056,15 +2063,15 @@
    ]
   },
   {
-   "id": "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)",
-   "title": "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b): by compare the sizes of the parts",
-   "newUnit": "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)",
+   "id": "frac_compare by compare the sizes of the parts needing multiply",
+   "title": "frac_compare by compare the sizes of the parts needing multiply: by compare the sizes of the parts",
+   "newUnit": "frac_compare by compare the sizes of the parts needing multiply",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
-    "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)"
+    "frac_compare by compare the sizes of the parts needing multiply"
    ],
    "takes": [
     "x",
@@ -2075,10 +2082,7 @@
     "frac.decide_num_same",
     "frac.via_numerators"
    ],
-   "problems": 85,
-   "case_uses": [
-    "angle_missing_part(known, n, whole)"
-   ]
+   "problems": 70
   },
   {
    "id": "groups_model_value(model)",
@@ -2086,7 +2090,7 @@
    "newUnit": "groups_model_value(model)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "groups_model_value(model)"
@@ -2106,7 +2110,7 @@
    "newUnit": "line_between(between, line, nearer) with line whole",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "line_between(between, line, nearer) with line whole"
@@ -2126,11 +2130,11 @@
     "line_between(between, line, nearer) with line decimal+whole"
    ],
    "case_uses": [
-    "amount_difference(x, y)",
-    "amount_sum(xs)",
-    "angle_missing_part(known, n, whole)",
+    "add_fractions",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
+    "quotient",
+    "sub_fractions",
     "to_decimal(x)"
    ]
   },
@@ -2140,7 +2144,7 @@
    "newUnit": "line_labels(line)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "line_labels(line)"
@@ -2163,7 +2167,7 @@
    "newUnit": "rect_area_lw(l, w) with l whole, w whole",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "rect_area_lw(l, w) with l whole, w whole"
@@ -2187,7 +2191,7 @@
    "newUnit": "times_as_many_test(a, b, k)",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "times_as_many_test(a, b, k)"
@@ -2209,7 +2213,7 @@
    "newUnit": "times_larger(a, k) with a whole, k whole",
    "composite": false,
    "prereqs": [
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "times_larger(a, k) with a whole, k whole"
@@ -2235,530 +2239,6 @@
    ]
   },
   {
-   "id": "amount_left_many(x, ys)",
-   "title": "amount_left_many(x, ys)",
-   "newUnit": "amount_left_many(x, ys)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)"
-   ],
-   "components": [
-    "amount_left_many(x, ys)"
-   ],
-   "takes": [
-    "x",
-    "ys"
-   ],
-   "produces": "amount_left_many",
-   "own_rules": [
-    "pv.compose"
-   ],
-   "problems": 9,
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "measure_difference(a, b)",
-   "title": "measure_difference(a, b)",
-   "newUnit": "measure_difference(a, b)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "product(a, b)"
-   ],
-   "components": [
-    "measure_difference(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_difference",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pattern_next_from_terms(terms)",
-   "title": "pattern_next_from_terms(terms)",
-   "newUnit": "pattern_next_from_terms(terms)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)"
-   ],
-   "components": [
-    "pattern_next_from_terms(terms)"
-   ],
-   "takes": [
-    "terms"
-   ],
-   "produces": "pattern_next_from_terms",
-   "own_rules": [
-    "test.equal"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "time_before(d, t)",
-   "title": "time_before(d, t)",
-   "newUnit": "time_before(d, t)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)"
-   ],
-   "components": [
-    "time_before(d, t)"
-   ],
-   "takes": [
-    "d",
-    "t"
-   ],
-   "produces": "time_before",
-   "own_rules": [
-    "clock.read",
-    "clock.write"
-   ],
-   "problems": 2,
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "frac_sum_model(xs)",
-   "title": "frac_sum_model(xs)",
-   "newUnit": "frac_sum_model(xs)",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)"
-   ],
-   "components": [
-    "frac_sum_model(xs)"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "frac_sum_model",
-   "own_rules": [
-    "draw.frac_model"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "models_total(models)",
-   "title": "models_total(models)",
-   "newUnit": "models_total(models)",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)"
-   ],
-   "components": [
-    "models_total(models)"
-   ],
-   "takes": [
-    "models"
-   ],
-   "produces": "models_total",
-   "own_rules": [
-    "cnt.parts",
-    "cnt.shaded"
-   ],
-   "problems": 3,
-   "case_uses": [
-    "frac_as_sum(k, x)"
-   ]
-  },
-  {
-   "id": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
-   "title": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
-   "newUnit": "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)"
-   ],
-   "components": [
-    "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "geo.mirror_sides",
-    "geo.stated_symmetry"
-   ],
-   "problems": 4,
-   "same_method_as": [
-    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 636749",
-    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 9c7706",
-    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; e37e12"
-   ]
-  },
-  {
-   "id": "take_away_model(parts, whole)",
-   "title": "take_away_model(parts, whole)",
-   "newUnit": "take_away_model(parts, whole)",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)",
-    "amount_sum(xs)"
-   ],
-   "components": [
-    "take_away_model(parts, whole)"
-   ],
-   "takes": [
-    "parts",
-    "whole"
-   ],
-   "produces": "take_away_model",
-   "own_rules": [
-    "draw.frac_model"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "digit_ratio_g(a, b, g)",
-   "title": "digit_ratio_g(a, b, g)",
-   "newUnit": "digit_ratio_g(a, b, g)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "digit_ratio_g(a, b, g)"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "g"
-   ],
-   "produces": "digit_ratio_g",
-   "own_rules": [
-    "pv.split",
-    "pv.term"
-   ],
-   "problems": 8
-  },
-  {
-   "id": "fit_count(A, s)",
-   "title": "fit_count(A, s)",
-   "newUnit": "fit_count(A, s)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "fit_count(A, s)"
-   ],
-   "takes": [
-    "A",
-    "s"
-   ],
-   "produces": "fit_count",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 6,
-   "case_uses": [
-    "product(a, b)"
-   ]
-  },
-  {
-   "id": "line_names(line) with line fraction+whole",
-   "title": "line_names(line) with line fraction+whole",
-   "newUnit": "line_names(line) with line fraction+whole",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ],
-   "components": [
-    "line_names(line) with line fraction+whole"
-   ],
-   "takes": [
-    "line"
-   ],
-   "produces": "line_names",
-   "own_rules": [
-    "frac.pick_scale",
-    "line.gaps"
-   ],
-   "problems": 5,
-   "case_uses": [
-    "frac_as_sum(k, x)"
-   ]
-  },
-  {
-   "id": "measure_ratio(a, b) with 0b1167",
-   "title": "measure_ratio(a, b) with 0b1167",
-   "newUnit": "measure_ratio(a, b) with 0b1167",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ],
-   "components": [
-    "measure_ratio(a, b) with 0b1167"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_ratio",
-   "own_rules": [
-    "dec.read",
-    "mix.decide_keep",
-    "pv.wholes_and_rest",
-    "unit.factor",
-    "unit.smaller"
-   ],
-   "problems": 7,
-   "case_uses": [
-    "frac_as_sum(k, x)"
-   ]
-  },
-  {
-   "id": "minute_turn(amount, unit) with amount whole",
-   "title": "minute_turn(amount, unit) with amount whole",
-   "newUnit": "minute_turn(amount, unit) with amount whole",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ],
-   "components": [
-    "minute_turn(amount, unit) with amount whole"
-   ],
-   "takes": [
-    "amount",
-    "unit"
-   ],
-   "produces": "minute_turn",
-   "own_rules": [
-    "ang.full_turn",
-    "clock.minutes_in_turn",
-    "clock.read"
-   ],
-   "problems": 11,
-   "same_method_as": [
-    "minute_turn(end, start)"
-   ],
-   "case_uses": [
-    "difference(a, b)"
-   ]
-  },
-  {
-   "id": "minutes_for_turn_d(d)",
-   "title": "minutes_for_turn_d(d)",
-   "newUnit": "minutes_for_turn_d(d)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "minutes_for_turn_d(d)"
-   ],
-   "takes": [
-    "d"
-   ],
-   "produces": "minutes_for_turn_d",
-   "own_rules": [
-    "ang.full_turn",
-    "clock.minutes_in_turn"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "minutes_for_turn_time(d, start)",
-   "title": "minutes_for_turn_time(d, start)",
-   "newUnit": "minutes_for_turn_time(d, start)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "minutes_for_turn_time(d, start)"
-   ],
-   "takes": [
-    "d",
-    "start"
-   ],
-   "produces": "minutes_for_turn_time",
-   "own_rules": [
-    "ang.full_turn",
-    "clock.minutes_in_turn",
-    "clock.read",
-    "clock.write"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pattern_rule_from_terms(terms)",
-   "title": "pattern_rule_from_terms(terms)",
-   "newUnit": "pattern_rule_from_terms(terms)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "difference(a, b)"
-   ],
-   "components": [
-    "pattern_rule_from_terms(terms)"
-   ],
-   "takes": [
-    "terms"
-   ],
-   "produces": "pattern_rule_from_terms",
-   "own_rules": [
-    "test.equal"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
-   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
-   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.mirror_sides",
-    "geo.stated_symmetry"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; df2620",
-    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; dbdf16"
-   ],
-   "case_uses": [
-    "amount_sum(xs)",
-    "difference(a, b)"
-   ]
-  },
-  {
-   "id": "square_side_from_perimeter(p)",
-   "title": "square_side_from_perimeter(p)",
-   "newUnit": "square_side_from_perimeter(p)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "square_side_from_perimeter(p)"
-   ],
-   "takes": [
-    "p"
-   ],
-   "produces": "square_side_from_perimeter",
-   "own_rules": [
-    "geo.side_count"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "times_k(a, b) with a whole, b whole",
-   "title": "times_k(a, b) with a whole, b whole",
-   "newUnit": "times_k(a, b) with a whole, b whole",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "times_k(a, b) with a whole, b whole"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "times_k",
-   "own_rules": [
-    "mcmp.find_times"
-   ],
-   "problems": 14,
-   "same_method_as": [
-    "times_k(a, b) with a writing, b writing",
-    "times_k_ab(a, b)"
-   ]
-  },
-  {
-   "id": "times_smaller(b, k) with b writing",
-   "title": "times_smaller(b, k) with b writing",
-   "newUnit": "times_smaller(b, k) with b writing",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ],
-   "components": [
-    "times_smaller(b, k) with b writing"
-   ],
-   "takes": [
-    "b",
-    "k"
-   ],
-   "produces": "times_smaller",
-   "own_rules": [
-    "mcmp.find_smaller",
-    "unit.factor"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "times_smaller(b, k, unit)"
-   ]
-  },
-  {
-   "id": "times_smaller_array(columns, k, rows)",
-   "title": "times_smaller_array(columns, k, rows)",
-   "newUnit": "times_smaller_array(columns, k, rows)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ],
-   "components": [
-    "times_smaller_array(columns, k, rows)"
-   ],
-   "takes": [
-    "columns",
-    "k",
-    "rows"
-   ],
-   "produces": "times_smaller_array",
-   "own_rules": [
-    "mcmp.find_smaller"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "turn_degrees_f(f)",
-   "title": "turn_degrees_f(f)",
-   "newUnit": "turn_degrees_f(f)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "components": [
-    "turn_degrees_f(f)"
-   ],
-   "takes": [
-    "f"
-   ],
-   "produces": "turn_degrees_f",
-   "own_rules": [
-    "ang.full_turn"
-   ],
-   "problems": 2
-  },
-  {
    "id": "blocks_value(blocks, cube)",
    "title": "blocks_value(blocks, cube)",
    "newUnit": "blocks_value(blocks, cube)",
@@ -2779,39 +2259,8 @@
    ],
    "problems": 6,
    "case_uses": [
-    "product(a, b)"
+    "multiply"
    ]
-  },
-  {
-   "id": "digits_number_rounding(digits, t, u, which)",
-   "title": "digits_number_rounding(digits, t, u, which)",
-   "newUnit": "digits_number_rounding(digits, t, u, which)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "from_expanded(terms)"
-   ],
-   "components": [
-    "digits_number_rounding(digits, t, u, which)"
-   ],
-   "takes": [
-    "digits",
-    "t",
-    "u",
-    "which"
-   ],
-   "produces": "digits_number_rounding",
-   "own_rules": [
-    "card.decide_binds",
-    "card.decide_fits_high",
-    "card.decide_fits_low",
-    "card.put",
-    "cnt.prev",
-    "pv.compose",
-    "pv.half_unit",
-    "pv.split"
-   ],
-   "problems": 3
   },
   {
    "id": "forms_match_among(pairs)",
@@ -2820,7 +2269,7 @@
    "composite": false,
    "prereqs": [
     "from_expanded(terms)",
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "forms_match_among(pairs)"
@@ -2859,29 +2308,6 @@
    "problems": 5
   },
   {
-   "id": "round_preimage(t, u)",
-   "title": "round_preimage(t, u)",
-   "newUnit": "round_preimage(t, u)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "from_expanded(terms)"
-   ],
-   "components": [
-    "round_preimage(t, u)"
-   ],
-   "takes": [
-    "t",
-    "u"
-   ],
-   "produces": "round_preimage",
-   "own_rules": [
-    "cnt.prev",
-    "pv.half_unit"
-   ],
-   "problems": 3
-  },
-  {
    "id": "choose:model_of_dec(x)",
    "title": "choose how to solve model_of_dec(x)",
    "newUnit": "choose:model_of_dec(x)",
@@ -2904,7 +2330,7 @@
    "newUnit": "clock_angle(t)",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "clock_angle(t)"
@@ -2921,94 +2347,10 @@
    ],
    "problems": 7,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "difference(a, b)",
-    "product(a, b)"
+    "column_sub",
+    "multiply",
+    "quotient"
    ]
-  },
-  {
-   "id": "clock_angle_compare(t1, t2)",
-   "title": "clock_angle_compare(t1, t2)",
-   "newUnit": "clock_angle_compare(t1, t2)",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "clock_angle_compare(t1, t2)"
-   ],
-   "takes": [
-    "t1",
-    "t2"
-   ],
-   "produces": "clock_angle_compare",
-   "own_rules": [
-    "ang.full_turn",
-    "ang.straight_is",
-    "clock.hours_in_turn",
-    "clock.minutes_in_turn",
-    "clock.read"
-   ],
-   "problems": 4,
-   "case_uses": [
-    "amount_difference(x, y)",
-    "amount_sum(xs)",
-    "choose:frac_xy_relation(x, y)",
-    "difference(a, b)",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "clue_puzzle(among, names, relations, unit) with 34a73d",
-   "title": "clue_puzzle(among, names, relations, unit) with 34a73d",
-   "newUnit": "clue_puzzle(among, names, relations, unit) with 34a73d",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "clue_puzzle(among, names, relations, unit) with 34a73d"
-   ],
-   "takes": [
-    "among",
-    "names",
-    "relations",
-    "unit"
-   ],
-   "produces": "clue_puzzle",
-   "own_rules": [
-    "sel.choose",
-    "unit.factor"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "clue_puzzle(among, names, relations, unit) with 6203fe"
-   ]
-  },
-  {
-   "id": "data_range(data) with data whole",
-   "title": "data_range(data) with data whole",
-   "newUnit": "data_range(data) with data whole",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "data_range(data) with data whole"
-   ],
-   "takes": [
-    "data"
-   ],
-   "produces": "data_range",
-   "own_rules": [
-    "sel.extreme"
-   ],
-   "problems": 1
   },
   {
    "id": "dec_extreme(which, xs)",
@@ -3016,7 +2358,7 @@
    "newUnit": "dec_extreme(which, xs)",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "dec_extreme(which, xs)"
@@ -3031,33 +2373,9 @@
    ],
    "problems": 5,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
-  },
-  {
-   "id": "dec_extreme(which, xs) by each tenth is ten hundredths",
-   "title": "dec_extreme(which, xs) by each tenth is ten hundredths: by each tenth is ten hundredths",
-   "newUnit": "dec_extreme(which, xs) by each tenth is ten hundredths",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "dec_extreme(which, xs) by each tenth is ten hundredths"
-   ],
-   "takes": [
-    "which",
-    "xs"
-   ],
-   "produces": "dec_extreme",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 3
   },
   {
    "id": "dec_ordered(order, xs)",
@@ -3065,7 +2383,7 @@
    "newUnit": "dec_ordered(order, xs)",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "dec_ordered(order, xs)"
@@ -3086,8 +2404,8 @@
     "nth_in_order(k, xs) with xs whole"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -3096,7 +2414,7 @@
    "newUnit": "dec_ordered(order, xs) by each tenth is ten hundredths",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "dec_ordered(order, xs) by each tenth is ten hundredths"
@@ -3114,20 +2432,20 @@
    ],
    "problems": 4,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
-   "id": "dec_xy_relation(x, y)",
-   "title": "dec_xy_relation(x, y): the first method",
-   "newUnit": "dec_xy_relation(x, y)",
+   "id": "dec_rel",
+   "title": "dec_rel: the first method",
+   "newUnit": "dec_rel",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
-    "dec_xy_relation(x, y)"
+    "dec_rel"
    ],
    "takes": [
     "x",
@@ -3141,20 +2459,20 @@
    ],
    "problems": 35,
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
-   "id": "dec_xy_relation(x, y) by each tenth is ten hundredths",
-   "title": "dec_xy_relation(x, y) by each tenth is ten hundredths: by each tenth is ten hundredths",
-   "newUnit": "dec_xy_relation(x, y) by each tenth is ten hundredths",
+   "id": "dec_rel by each tenth is ten hundredths",
+   "title": "dec_rel by each tenth is ten hundredths: by each tenth is ten hundredths",
+   "newUnit": "dec_rel by each tenth is ten hundredths",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
-    "dec_xy_relation(x, y) by each tenth is ten hundredths"
+    "dec_rel by each tenth is ten hundredths"
    ],
    "takes": [
     "x",
@@ -3175,7 +2493,7 @@
    "newUnit": "digit_value_compare(a, b, g)",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "digit_value_compare(a, b, g)"
@@ -3200,8 +2518,8 @@
    "newUnit": "equations_for_groups_among(equations, k, x)",
    "composite": false,
    "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare",
+    "multiply"
    ],
    "components": [
     "equations_for_groups_among(equations, k, x)"
@@ -3218,41 +2536,15 @@
    "problems": 1
   },
   {
-   "id": "equations_for_relation_among(eqs, relation)",
-   "title": "equations_for_relation_among(eqs, relation)",
-   "newUnit": "equations_for_relation_among(eqs, relation)",
+   "id": "frac_compare",
+   "title": "frac_compare: the first method",
+   "newUnit": "frac_compare",
    "composite": false,
    "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
-    "equations_for_relation_among(eqs, relation)"
-   ],
-   "takes": [
-    "eqs",
-    "relation"
-   ],
-   "produces": "equations_for_relation_among",
-   "own_rules": [
-    "eq.put_value"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "equations_for_steps_among(sets, situation)"
-   ]
-  },
-  {
-   "id": "frac_xy_relation(x, y)",
-   "title": "frac_xy_relation(x, y): the first method",
-   "newUnit": "frac_xy_relation(x, y)",
-   "composite": false,
-   "prereqs": [
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "frac_xy_relation(x, y)"
+    "frac_compare"
    ],
    "takes": [
     "x",
@@ -3266,15 +2558,15 @@
    "problems": 116
   },
   {
-   "id": "frac_xy_relation(x, y) by compare each with one half",
-   "title": "frac_xy_relation(x, y) by compare each with one half: by compare each with one half",
-   "newUnit": "frac_xy_relation(x, y) by compare each with one half",
+   "id": "frac_compare by compare each with one half",
+   "title": "frac_compare by compare each with one half: by compare each with one half",
+   "newUnit": "frac_compare by compare each with one half",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
-    "frac_xy_relation(x, y) by compare each with one half"
+    "frac_compare by compare each with one half"
    ],
    "takes": [
     "x",
@@ -3288,15 +2580,15 @@
    "problems": 73
   },
   {
-   "id": "frac_xy_relation(x, y) by compare each with one whole",
-   "title": "frac_xy_relation(x, y) by compare each with one whole: by compare each with one whole",
-   "newUnit": "frac_xy_relation(x, y) by compare each with one whole",
+   "id": "frac_compare by compare each with one whole",
+   "title": "frac_compare by compare each with one whole: by compare each with one whole",
+   "newUnit": "frac_compare by compare each with one whole",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
-    "frac_xy_relation(x, y) by compare each with one whole"
+    "frac_compare by compare each with one whole"
    ],
    "takes": [
     "x",
@@ -3309,16 +2601,16 @@
    "problems": 66
   },
   {
-   "id": "frac_xy_relation(x, y) needing product(a, b)",
-   "title": "frac_xy_relation(x, y) needing product(a, b): the first method",
-   "newUnit": "frac_xy_relation(x, y) needing product(a, b)",
+   "id": "frac_compare needing multiply",
+   "title": "frac_compare needing multiply: the first method",
+   "newUnit": "frac_compare needing multiply",
    "composite": false,
    "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare",
+    "multiply"
    ],
    "components": [
-    "frac_xy_relation(x, y) needing product(a, b)"
+    "frac_compare needing multiply"
    ],
    "takes": [
     "x",
@@ -3327,13 +2619,9 @@
    "produces": "frac_xy_relation",
    "own_rules": [
     "frac.cmp_like",
-    "frac.decide_same",
-    "frac.decide_scale_first"
+    "frac.decide_same"
    ],
-   "problems": 143,
-   "case_uses": [
-    "angle_missing_part(known, n, whole)"
-   ]
+   "problems": 58
   },
   {
    "id": "line_jump(jump, line) with line fraction+whole",
@@ -3341,8 +2629,8 @@
    "newUnit": "line_jump(jump, line) with line fraction+whole",
    "composite": false,
    "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare",
+    "multiply"
    ],
    "components": [
     "line_jump(jump, line) with line fraction+whole"
@@ -3369,7 +2657,7 @@
    "newUnit": "make_numbers_between(digits, hi, k, lo) with k whole",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "make_numbers_between(digits, hi, k, lo) with k whole"
@@ -3398,8 +2686,8 @@
    "newUnit": "measure_ordered(order, xs)",
    "composite": false,
    "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare",
+    "multiply"
    ],
    "components": [
     "measure_ordered(order, xs)"
@@ -3423,8 +2711,8 @@
    "newUnit": "measure_relation(a, b) with a writing; 1dbddb",
    "composite": false,
    "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)"
+    "compare",
+    "multiply"
    ],
    "components": [
     "measure_relation(a, b) with a writing; 1dbddb"
@@ -3440,91 +2728,9 @@
    ],
    "problems": 2,
    "case_uses": [
-    "quotient_remainder(a, b)",
-    "sum(a, b)"
+    "column_add_many",
+    "divide"
    ]
-  },
-  {
-   "id": "nearest_among(x, xs) with x decimal, xs decimal",
-   "title": "nearest_among(x, xs) with x decimal, xs decimal: the first method",
-   "newUnit": "nearest_among(x, xs) with x decimal, xs decimal",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "nearest_among(x, xs) with x decimal, xs decimal"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ],
-   "produces": "nearest_among",
-   "own_rules": [
-    "dec.read",
-    "sel.extreme"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "nearest_among(x, xs) with x writing, xs whole"
-   ],
-   "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
-   ]
-  },
-  {
-   "id": "nearest_among(x, xs) with x decimal, xs decimal by each tenth is ten hundredths",
-   "title": "nearest_among(x, xs) with x decimal, xs decimal by each tenth is ten hundredths: by each tenth is ten hundredths",
-   "newUnit": "nearest_among(x, xs) with x decimal, xs decimal by each tenth is ten hundredths",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "difference(a, b)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "nearest_among(x, xs) with x decimal, xs decimal by each tenth is ten hundredths"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ],
-   "produces": "nearest_among",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths",
-    "sel.extreme"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths",
-   "title": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths: by each tenth is ten hundredths",
-   "newUnit": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths"
-   ],
-   "takes": [
-    "k",
-    "xs"
-   ],
-   "produces": "nth_in_order",
-   "own_rules": [
-    "dec.read",
-    "ins.decide_here",
-    "ord.place",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 2
   },
   {
    "id": "perimeters_compare(r1, r2)",
@@ -3532,7 +2738,7 @@
    "newUnit": "perimeters_compare(r1, r2)",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "compare"
    ],
    "components": [
     "perimeters_compare(r1, r2)"
@@ -3550,31 +2756,8 @@
     "perimeters_compare(r1, r2) by double each side and add"
    ],
    "case_uses": [
-    "sum(a, b)"
+    "column_add_many"
    ]
-  },
-  {
-   "id": "rect_same_perimeter_less_area(r1, r2)",
-   "title": "rect_same_perimeter_less_area(r1, r2)",
-   "newUnit": "rect_same_perimeter_less_area(r1, r2)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "product(a, b)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "rect_same_perimeter_less_area(r1, r2)"
-   ],
-   "takes": [
-    "r1",
-    "r2"
-   ],
-   "produces": "rect_same_perimeter_less_area",
-   "own_rules": [
-    "geo.area_factors"
-   ],
-   "problems": 1
   },
   {
    "id": "round_among(ns, t, u) by find the halfway number",
@@ -3582,8 +2765,8 @@
    "newUnit": "round_among(ns, t, u) by find the halfway number",
    "composite": false,
    "prereqs": [
-    "from_expanded(terms)",
-    "relation_ab(a, b)"
+    "compare",
+    "from_expanded(terms)"
    ],
    "components": [
     "round_among(ns, t, u) by find the halfway number"
@@ -3608,8 +2791,800 @@
     "round_among(t, u, xs) by find the halfway number"
    ],
    "case_uses": [
-    "sum(a, b)"
+    "column_add_many"
    ]
+  },
+  {
+   "id": "rounded_u(n, u) by find the halfway number",
+   "title": "rounded_u(n, u) by find the halfway number: by find the halfway number",
+   "newUnit": "rounded_u(n, u) by find the halfway number",
+   "composite": false,
+   "prereqs": [
+    "compare"
+   ],
+   "components": [
+    "rounded_u(n, u) by find the halfway number"
+   ],
+   "takes": [
+    "n",
+    "u"
+   ],
+   "produces": "rounded_u",
+   "own_rules": [
+    "pv.compose",
+    "pv.half_unit",
+    "pv.place_of_unit",
+    "pv.split",
+    "rnd.below_unit",
+    "rnd.decide_down_half"
+   ],
+   "problems": 123,
+   "case_uses": [
+    "column_add_many",
+    "from_expanded(terms)"
+   ]
+  },
+  {
+   "id": "whole_order(ns, order)",
+   "title": "whole_order(ns, order)",
+   "newUnit": "whole_order(ns, order)",
+   "composite": false,
+   "prereqs": [
+    "compare"
+   ],
+   "components": [
+    "whole_order(ns, order)"
+   ],
+   "takes": [
+    "ns",
+    "order"
+   ],
+   "produces": "whole_order",
+   "own_rules": [
+    "ins.decide_here",
+    "ord.place"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "words_compare(n, words)",
+   "title": "words_compare(n, words)",
+   "newUnit": "words_compare(n, words)",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "from_expanded(terms)"
+   ],
+   "components": [
+    "words_compare(n, words)"
+   ],
+   "takes": [
+    "n",
+    "words"
+   ],
+   "produces": "words_compare",
+   "own_rules": [
+    "name.periods",
+    "name.read",
+    "name.thousand",
+    "sel.extreme"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "clock_angle_compare(t1, t2)",
+   "title": "clock_angle_compare(t1, t2)",
+   "newUnit": "clock_angle_compare(t1, t2)",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "clock_angle_compare(t1, t2)"
+   ],
+   "takes": [
+    "t1",
+    "t2"
+   ],
+   "produces": "clock_angle_compare",
+   "own_rules": [
+    "ang.full_turn",
+    "ang.straight_is",
+    "clock.hours_in_turn",
+    "clock.minutes_in_turn",
+    "clock.read"
+   ],
+   "problems": 4,
+   "case_uses": [
+    "add_fractions",
+    "choose:frac_compare",
+    "column_add_many",
+    "column_sub",
+    "sub_fractions"
+   ]
+  },
+  {
+   "id": "clue_puzzle(among, names, relations, unit) with 34a73d",
+   "title": "clue_puzzle(among, names, relations, unit) with 34a73d",
+   "newUnit": "clue_puzzle(among, names, relations, unit) with 34a73d",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "clue_puzzle(among, names, relations, unit) with 34a73d"
+   ],
+   "takes": [
+    "among",
+    "names",
+    "relations",
+    "unit"
+   ],
+   "produces": "clue_puzzle",
+   "own_rules": [
+    "sel.choose",
+    "unit.factor"
+   ],
+   "problems": 2,
+   "same_method_as": [
+    "clue_puzzle(among, names, relations, unit) with 6203fe"
+   ]
+  },
+  {
+   "id": "dec_extreme(which, xs) by each tenth is ten hundredths",
+   "title": "dec_extreme(which, xs) by each tenth is ten hundredths: by each tenth is ten hundredths",
+   "newUnit": "dec_extreme(which, xs) by each tenth is ten hundredths",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "dec_extreme(which, xs) by each tenth is ten hundredths"
+   ],
+   "takes": [
+    "which",
+    "xs"
+   ],
+   "produces": "dec_extreme",
+   "own_rules": [
+    "dec.read",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "digit_ratio_g(a, b, g)",
+   "title": "digit_ratio_g(a, b, g)",
+   "newUnit": "digit_ratio_g(a, b, g)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "digit_ratio_g(a, b, g)"
+   ],
+   "takes": [
+    "a",
+    "b",
+    "g"
+   ],
+   "produces": "digit_ratio_g",
+   "own_rules": [
+    "pv.split",
+    "pv.term"
+   ],
+   "problems": 8
+  },
+  {
+   "id": "equations_for_relation_among(eqs, relation)",
+   "title": "equations_for_relation_among(eqs, relation)",
+   "newUnit": "equations_for_relation_among(eqs, relation)",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "equations_for_relation_among(eqs, relation)"
+   ],
+   "takes": [
+    "eqs",
+    "relation"
+   ],
+   "produces": "equations_for_relation_among",
+   "own_rules": [
+    "eq.put_value"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "equations_for_steps_among(sets, situation)"
+   ]
+  },
+  {
+   "id": "fit_count(A, s)",
+   "title": "fit_count(A, s)",
+   "newUnit": "fit_count(A, s)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "fit_count(A, s)"
+   ],
+   "takes": [
+    "A",
+    "s"
+   ],
+   "produces": "fit_count",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 6,
+   "case_uses": [
+    "multiply"
+   ]
+  },
+  {
+   "id": "frac_compare by compare the sizes of the parts needing quotient and multiply",
+   "title": "frac_compare by compare the sizes of the parts needing quotient and multiply: by compare the sizes of the parts",
+   "newUnit": "frac_compare by compare the sizes of the parts needing quotient and multiply",
+   "composite": false,
+   "prereqs": [
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "frac_compare by compare the sizes of the parts needing quotient and multiply"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "frac_xy_relation",
+   "own_rules": [
+    "frac.decide_num_same",
+    "frac.via_numerators"
+   ],
+   "problems": 26
+  },
+  {
+   "id": "frac_compare needing quotient and multiply",
+   "title": "frac_compare needing quotient and multiply: the first method",
+   "newUnit": "frac_compare needing quotient and multiply",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "frac_compare needing quotient and multiply"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "frac_xy_relation",
+   "own_rules": [
+    "frac.cmp_like",
+    "frac.decide_same",
+    "frac.decide_scale_first"
+   ],
+   "problems": 108
+  },
+  {
+   "id": "line_names(line) with line fraction+whole",
+   "title": "line_names(line) with line fraction+whole",
+   "newUnit": "line_names(line) with line fraction+whole",
+   "composite": false,
+   "prereqs": [
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "line_names(line) with line fraction+whole"
+   ],
+   "takes": [
+    "line"
+   ],
+   "produces": "line_names",
+   "own_rules": [
+    "frac.pick_scale",
+    "line.gaps"
+   ],
+   "problems": 5,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "measure_ratio(a, b) with 0b1167",
+   "title": "measure_ratio(a, b) with 0b1167",
+   "newUnit": "measure_ratio(a, b) with 0b1167",
+   "composite": false,
+   "prereqs": [
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "measure_ratio(a, b) with 0b1167"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_ratio",
+   "own_rules": [
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor",
+    "unit.smaller"
+   ],
+   "problems": 7,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "minute_turn(amount, unit) with amount whole",
+   "title": "minute_turn(amount, unit) with amount whole",
+   "newUnit": "minute_turn(amount, unit) with amount whole",
+   "composite": false,
+   "prereqs": [
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "minute_turn(amount, unit) with amount whole"
+   ],
+   "takes": [
+    "amount",
+    "unit"
+   ],
+   "produces": "minute_turn",
+   "own_rules": [
+    "ang.full_turn",
+    "clock.minutes_in_turn",
+    "clock.read"
+   ],
+   "problems": 11,
+   "same_method_as": [
+    "minute_turn(end, start)"
+   ],
+   "case_uses": [
+    "column_sub"
+   ]
+  },
+  {
+   "id": "minutes_for_turn_d(d)",
+   "title": "minutes_for_turn_d(d)",
+   "newUnit": "minutes_for_turn_d(d)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "minutes_for_turn_d(d)"
+   ],
+   "takes": [
+    "d"
+   ],
+   "produces": "minutes_for_turn_d",
+   "own_rules": [
+    "ang.full_turn",
+    "clock.minutes_in_turn"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "minutes_for_turn_time(d, start)",
+   "title": "minutes_for_turn_time(d, start)",
+   "newUnit": "minutes_for_turn_time(d, start)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "minutes_for_turn_time(d, start)"
+   ],
+   "takes": [
+    "d",
+    "start"
+   ],
+   "produces": "minutes_for_turn_time",
+   "own_rules": [
+    "ang.full_turn",
+    "clock.minutes_in_turn",
+    "clock.read",
+    "clock.write"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths",
+   "title": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths: by each tenth is ten hundredths",
+   "newUnit": "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths",
+   "composite": false,
+   "prereqs": [
+    "compare",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths"
+   ],
+   "takes": [
+    "k",
+    "xs"
+   ],
+   "produces": "nth_in_order",
+   "own_rules": [
+    "dec.read",
+    "ins.decide_here",
+    "ord.place",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
+   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
+   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5"
+   ],
+   "takes": [
+    "P",
+    "shape"
+   ],
+   "produces": "side_from_perimeter_attributes",
+   "own_rules": [
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; df2620",
+    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; dbdf16"
+   ],
+   "case_uses": [
+    "add_fractions",
+    "column_sub"
+   ]
+  },
+  {
+   "id": "square_side_from_perimeter(p)",
+   "title": "square_side_from_perimeter(p)",
+   "newUnit": "square_side_from_perimeter(p)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "square_side_from_perimeter(p)"
+   ],
+   "takes": [
+    "p"
+   ],
+   "produces": "square_side_from_perimeter",
+   "own_rules": [
+    "geo.side_count"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "times_k(a, b) with a whole, b whole",
+   "title": "times_k(a, b) with a whole, b whole",
+   "newUnit": "times_k(a, b) with a whole, b whole",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "times_k(a, b) with a whole, b whole"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "times_k",
+   "own_rules": [
+    "mcmp.find_times"
+   ],
+   "problems": 14,
+   "same_method_as": [
+    "times_k(a, b) with a writing, b writing",
+    "times_k_ab(a, b)"
+   ]
+  },
+  {
+   "id": "times_smaller(b, k) with b writing",
+   "title": "times_smaller(b, k) with b writing",
+   "newUnit": "times_smaller(b, k) with b writing",
+   "composite": false,
+   "prereqs": [
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "times_smaller(b, k) with b writing"
+   ],
+   "takes": [
+    "b",
+    "k"
+   ],
+   "produces": "times_smaller",
+   "own_rules": [
+    "mcmp.find_smaller",
+    "unit.factor"
+   ],
+   "problems": 2,
+   "same_method_as": [
+    "times_smaller(b, k, unit)"
+   ]
+  },
+  {
+   "id": "turn_degrees_f(f)",
+   "title": "turn_degrees_f(f)",
+   "newUnit": "turn_degrees_f(f)",
+   "composite": false,
+   "prereqs": [
+    "quotient"
+   ],
+   "components": [
+    "turn_degrees_f(f)"
+   ],
+   "takes": [
+    "f"
+   ],
+   "produces": "turn_degrees_f",
+   "own_rules": [
+    "ang.full_turn"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "measure_ratio(a, b) with f2686c",
+   "title": "measure_ratio(a, b) with f2686c",
+   "newUnit": "measure_ratio(a, b) with f2686c",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "multiply",
+    "quotient"
+   ],
+   "components": [
+    "measure_ratio(a, b) with f2686c"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_ratio",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "polygon_perimeter_units(sides, unit)",
+    "rectilinear_area(sides, unit)"
+   ]
+  },
+  {
+   "id": "measure_relation(a, b) with a whole+writing",
+   "title": "measure_relation(a, b) with a whole+writing",
+   "newUnit": "measure_relation(a, b) with a whole+writing",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "compare",
+    "multiply"
+   ],
+   "components": [
+    "measure_relation(a, b) with a whole+writing"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_relation",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "measure_total(unit, xs)",
+   "title": "measure_total(unit, xs)",
+   "newUnit": "measure_total(unit, xs)",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "multiply"
+   ],
+   "components": [
+    "measure_total(unit, xs)"
+   ],
+   "takes": [
+    "unit",
+    "xs"
+   ],
+   "produces": "measure_total",
+   "own_rules": [
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor",
+    "unit.smaller"
+   ],
+   "problems": 3,
+   "case_uses": [
+    "divide",
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "perimeters_compare(r1, r2) by double a length plus a width",
+   "title": "perimeters_compare(r1, r2) by double a length plus a width: by double a length plus a width",
+   "newUnit": "perimeters_compare(r1, r2) by double a length plus a width",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "compare"
+   ],
+   "components": [
+    "perimeters_compare(r1, r2) by double a length plus a width"
+   ],
+   "takes": [
+    "r1",
+    "r2"
+   ],
+   "produces": "perimeters_compare",
+   "own_rules": [
+    "geo.rect_sides_from"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "data_range(data) with data whole",
+   "title": "data_range(data) with data whole",
+   "newUnit": "data_range(data) with data whole",
+   "composite": false,
+   "prereqs": [
+    "column_sub",
+    "compare"
+   ],
+   "components": [
+    "data_range(data) with data whole"
+   ],
+   "takes": [
+    "data"
+   ],
+   "produces": "data_range",
+   "own_rules": [
+    "sel.extreme"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "digits_number_rounding(digits, t, u, which)",
+   "title": "digits_number_rounding(digits, t, u, which)",
+   "newUnit": "digits_number_rounding(digits, t, u, which)",
+   "composite": false,
+   "prereqs": [
+    "column_sub",
+    "from_expanded(terms)"
+   ],
+   "components": [
+    "digits_number_rounding(digits, t, u, which)"
+   ],
+   "takes": [
+    "digits",
+    "t",
+    "u",
+    "which"
+   ],
+   "produces": "digits_number_rounding",
+   "own_rules": [
+    "card.decide_binds",
+    "card.decide_fits_high",
+    "card.decide_fits_low",
+    "card.put",
+    "cnt.prev",
+    "pv.compose",
+    "pv.half_unit",
+    "pv.split"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "missing_part_of",
+   "title": "missing_part_of",
+   "newUnit": "missing_part_of",
+   "composite": false,
+   "prereqs": [
+    "column_sub"
+   ],
+   "components": [
+    "missing_part_of"
+   ],
+   "takes": [
+    "x",
+    "ys"
+   ],
+   "produces": "amount_left_many",
+   "own_rules": [
+    "pv.compose"
+   ],
+   "problems": 9,
+   "case_uses": [
+    "column_add_many"
+   ]
+  },
+  {
+   "id": "nearest_among(x, xs) with x decimal, xs decimal",
+   "title": "nearest_among(x, xs) with x decimal, xs decimal: the first method",
+   "newUnit": "nearest_among(x, xs) with x decimal, xs decimal",
+   "composite": false,
+   "prereqs": [
+    "column_sub",
+    "compare"
+   ],
+   "components": [
+    "nearest_among(x, xs) with x decimal, xs decimal"
+   ],
+   "takes": [
+    "x",
+    "xs"
+   ],
+   "produces": "nearest_among",
+   "own_rules": [
+    "dec.read",
+    "sel.extreme"
+   ],
+   "problems": 2,
+   "same_method_as": [
+    "nearest_among(x, xs) with x writing, xs whole"
+   ],
+   "case_uses": [
+    "multiply",
+    "quotient"
+   ]
+  },
+  {
+   "id": "round_preimage(t, u)",
+   "title": "round_preimage(t, u)",
+   "newUnit": "round_preimage(t, u)",
+   "composite": false,
+   "prereqs": [
+    "column_sub",
+    "from_expanded(terms)"
+   ],
+   "components": [
+    "round_preimage(t, u)"
+   ],
+   "takes": [
+    "t",
+    "u"
+   ],
+   "produces": "round_preimage",
+   "own_rules": [
+    "cnt.prev",
+    "pv.half_unit"
+   ],
+   "problems": 3
   },
   {
    "id": "round_range_preimage(a, b, d, u)",
@@ -3617,9 +3592,9 @@
    "newUnit": "round_range_preimage(a, b, d, u)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "from_expanded(terms)",
-    "relation_ab(a, b)"
+    "column_sub",
+    "compare",
+    "from_expanded(terms)"
    ],
    "components": [
     "round_range_preimage(a, b, d, u)"
@@ -3645,8 +3620,8 @@
    "newUnit": "round_riddle(values)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "relation_ab(a, b)"
+    "column_sub",
+    "compare"
    ],
    "components": [
     "round_riddle(values)"
@@ -3673,9 +3648,9 @@
    "newUnit": "round_to_both(targets)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "from_expanded(terms)",
-    "relation_ab(a, b)"
+    "column_sub",
+    "compare",
+    "from_expanded(terms)"
    ],
    "components": [
     "round_to_both(targets)"
@@ -3692,81 +3667,75 @@
    "problems": 1
   },
   {
-   "id": "rounded_u(n, u) by find the halfway number",
-   "title": "rounded_u(n, u) by find the halfway number: by find the halfway number",
-   "newUnit": "rounded_u(n, u) by find the halfway number",
+   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
+   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
+   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
    "composite": false,
    "prereqs": [
-    "relation_ab(a, b)"
+    "column_add_many",
+    "column_sub"
    ],
    "components": [
-    "rounded_u(n, u) by find the halfway number"
+    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5"
    ],
    "takes": [
-    "n",
-    "u"
+    "P",
+    "shape"
    ],
-   "produces": "rounded_u",
+   "produces": "side_from_perimeter_attributes",
    "own_rules": [
-    "pv.compose",
-    "pv.half_unit",
-    "pv.place_of_unit",
-    "pv.split",
-    "rnd.below_unit",
-    "rnd.decide_down_half"
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
    ],
-   "problems": 123,
+   "problems": 1
+  },
+  {
+   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
+   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
+   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "column_sub",
+    "quotient"
+   ],
+   "components": [
+    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be"
+   ],
+   "takes": [
+    "P",
+    "shape"
+   ],
+   "produces": "side_from_perimeter_attributes",
+   "own_rules": [
+    "geo.mirror_sides"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "time_before(d, t)",
+   "title": "time_before(d, t)",
+   "newUnit": "time_before(d, t)",
+   "composite": false,
+   "prereqs": [
+    "column_sub"
+   ],
+   "components": [
+    "time_before(d, t)"
+   ],
+   "takes": [
+    "d",
+    "t"
+   ],
+   "produces": "time_before",
+   "own_rules": [
+    "clock.read",
+    "clock.write"
+   ],
+   "problems": 2,
    "case_uses": [
-    "from_expanded(terms)",
-    "sum(a, b)"
+    "column_add_many"
    ]
-  },
-  {
-   "id": "whole_order(ns, order)",
-   "title": "whole_order(ns, order)",
-   "newUnit": "whole_order(ns, order)",
-   "composite": false,
-   "prereqs": [
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "whole_order(ns, order)"
-   ],
-   "takes": [
-    "ns",
-    "order"
-   ],
-   "produces": "whole_order",
-   "own_rules": [
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "words_compare(n, words)",
-   "title": "words_compare(n, words)",
-   "newUnit": "words_compare(n, words)",
-   "composite": false,
-   "prereqs": [
-    "from_expanded(terms)",
-    "relation_ab(a, b)"
-   ],
-   "components": [
-    "words_compare(n, words)"
-   ],
-   "takes": [
-    "n",
-    "words"
-   ],
-   "produces": "words_compare",
-   "own_rules": [
-    "name.periods",
-    "name.read",
-    "name.thousand",
-    "sel.extreme"
-   ],
-   "problems": 3
   },
   {
    "id": "common_denominator_pair(x, y)",
@@ -3775,7 +3744,7 @@
    "composite": false,
    "prereqs": [
     "frac_as_sum(k, x)",
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "common_denominator_pair(x, y)"
@@ -3816,9 +3785,9 @@
    "newUnit": "equiv_with_denominator(d, x) with x mixed",
    "composite": false,
    "prereqs": [
-    "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ],
    "components": [
     "equiv_with_denominator(d, x) with x mixed"
@@ -3839,8 +3808,8 @@
    "newUnit": "frac_between(x, y)",
    "composite": false,
    "prereqs": [
-    "frac_as_sum(k, x)",
-    "relation_ab(a, b)"
+    "compare",
+    "frac_as_sum(k, x)"
    ],
    "components": [
     "frac_between(x, y)"
@@ -3855,7 +3824,7 @@
    ],
    "problems": 3,
    "case_uses": [
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
@@ -3865,7 +3834,7 @@
    "composite": false,
    "prereqs": [
     "frac_as_sum(k, x)",
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "line_names(line) with line whole"
@@ -3887,7 +3856,7 @@
    "composite": false,
    "prereqs": [
     "frac_as_sum(k, x)",
-    "product(a, b)"
+    "multiply"
    ],
    "components": [
     "model_names(model)"
@@ -3926,6 +3895,35 @@
    "problems": 1
   },
   {
+   "id": "subset_sum_between(hi, lo, xs)",
+   "title": "subset_sum_between(hi, lo, xs)",
+   "newUnit": "subset_sum_between(hi, lo, xs)",
+   "composite": false,
+   "prereqs": [
+    "column_add_many",
+    "compare",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "multiply"
+   ],
+   "components": [
+    "subset_sum_between(hi, lo, xs)"
+   ],
+   "takes": [
+    "hi",
+    "lo",
+    "xs"
+   ],
+   "produces": "subset_sum_between",
+   "own_rules": [
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor"
+   ],
+   "problems": 2
+  },
+  {
    "id": "turn_fraction(d)",
    "title": "turn_fraction(d)",
    "newUnit": "turn_fraction(d)",
@@ -3946,35 +3944,12 @@
    "problems": 7
   },
   {
-   "id": "containers_needed(a, b, k)",
-   "title": "containers_needed(a, b, k)",
-   "newUnit": "containers_needed(a, b, k)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)",
-    "quotient_remainder(a, b)"
-   ],
-   "components": [
-    "containers_needed(a, b, k)"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "k"
-   ],
-   "produces": "containers_needed",
-   "own_rules": [
-    "rem.groups_to_hold"
-   ],
-   "problems": 1
-  },
-  {
    "id": "count_combinations(units, x)",
    "title": "count_combinations(units, x)",
    "newUnit": "count_combinations(units, x)",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
     "count_combinations(units, x)"
@@ -3989,21 +3964,21 @@
    ],
    "problems": 2,
    "case_uses": [
-    "difference(a, b)",
-    "product(a, b)",
-    "sum(a, b)"
+    "column_add_many",
+    "column_sub",
+    "multiply"
    ]
   },
   {
-   "id": "divides_test(k, n) by divide",
-   "title": "divides_test(k, n) by divide: by divide",
-   "newUnit": "divides_test(k, n) by divide",
+   "id": "divides by divide",
+   "title": "divides by divide: by divide",
+   "newUnit": "divides by divide",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
-    "divides_test(k, n) by divide"
+    "divides by divide"
    ],
    "takes": [
     "k",
@@ -4016,35 +3991,12 @@
    "problems": 54
   },
   {
-   "id": "packages_for_rounded(need, size, u)",
-   "title": "packages_for_rounded(need, size, u)",
-   "newUnit": "packages_for_rounded(need, size, u)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "quotient_remainder(a, b)"
-   ],
-   "components": [
-    "packages_for_rounded(need, size, u)"
-   ],
-   "takes": [
-    "need",
-    "size",
-    "u"
-   ],
-   "produces": "packages_for_rounded",
-   "own_rules": [
-    "rem.groups_to_hold"
-   ],
-   "problems": 1
-  },
-  {
    "id": "packages_needed(k, n) with n whole",
    "title": "packages_needed(k, n) with n whole",
    "newUnit": "packages_needed(k, n) with n whole",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
     "packages_needed(k, n) with n whole"
@@ -4062,7 +4014,7 @@
     "packages_needed(k, n) with n writing"
    ],
    "case_uses": [
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
@@ -4071,9 +4023,9 @@
    "newUnit": "packages_spare(k, n)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
+    "column_sub",
+    "divide",
+    "multiply"
    ],
    "components": [
     "packages_spare(k, n)"
@@ -4089,13 +4041,35 @@
    "problems": 3
   },
   {
+   "id": "quotient needing divide",
+   "title": "quotient needing divide: the first method",
+   "newUnit": "quotient needing divide",
+   "composite": false,
+   "prereqs": [
+    "divide"
+   ],
+   "components": [
+    "quotient needing divide"
+   ],
+   "takes": [
+    "known",
+    "n",
+    "whole"
+   ],
+   "produces": "angle_missing_part",
+   "own_rules": [
+    "pv.count_units"
+   ],
+   "problems": 140
+  },
+  {
    "id": "rect_side_from_perimeter(P, l)",
    "title": "rect_side_from_perimeter(P, l)",
    "newUnit": "rect_side_from_perimeter(P, l)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "quotient_remainder(a, b)"
+    "column_sub",
+    "divide"
    ],
    "components": [
     "rect_side_from_perimeter(P, l)"
@@ -4116,7 +4090,7 @@
    "newUnit": "repeat_extend(count, unit)",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
     "repeat_extend(count, unit)"
@@ -4137,7 +4111,7 @@
    "newUnit": "repeat_nth(n, unit)",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
     "repeat_nth(n, unit)"
@@ -4159,7 +4133,7 @@
    "newUnit": "times_k(a, about, b)",
    "composite": false,
    "prereqs": [
-    "quotient_remainder(a, b)"
+    "divide"
    ],
    "components": [
     "times_k(a, about, b)"
@@ -4323,291 +4297,24 @@
    "problems": 1
   },
   {
-   "id": "estimate_quotient(a, b) by find the halfway number",
-   "title": "estimate_quotient(a, b) by find the halfway number: by find the halfway number",
-   "newUnit": "estimate_quotient(a, b) by find the halfway number",
+   "id": "data_range(plot)",
+   "title": "data_range(plot)",
+   "newUnit": "data_range(plot)",
    "composite": false,
    "prereqs": [
-    "from_expanded(terms)",
-    "quotient_remainder(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
+    "sub_fractions"
    ],
    "components": [
-    "estimate_quotient(a, b) by find the halfway number"
+    "data_range(plot)"
    ],
    "takes": [
-    "a",
-    "b"
+    "plot"
    ],
-   "produces": "estimate_quotient",
+   "produces": "data_range",
    "own_rules": [
-    "cnt.next",
-    "pv.compose",
-    "pv.count_units",
-    "pv.half_unit",
-    "pv.place_of_unit",
-    "pv.split",
-    "rnd.decide_down",
-    "rnd.decide_down_half"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "measure_ratio(a, b) with f2686c",
-   "title": "measure_ratio(a, b) with f2686c",
-   "newUnit": "measure_ratio(a, b) with f2686c",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "measure_ratio(a, b) with f2686c"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_ratio",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "polygon_perimeter_units(sides, unit)",
-    "rectilinear_area(sides, unit)"
-   ]
-  },
-  {
-   "id": "measure_relation(a, b) with a whole+writing",
-   "title": "measure_relation(a, b) with a whole+writing",
-   "newUnit": "measure_relation(a, b) with a whole+writing",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "measure_relation(a, b) with a whole+writing"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_relation",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "measure_total(unit, xs)",
-   "title": "measure_total(unit, xs)",
-   "newUnit": "measure_total(unit, xs)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "measure_total(unit, xs)"
-   ],
-   "takes": [
-    "unit",
-    "xs"
-   ],
-   "produces": "measure_total",
-   "own_rules": [
-    "dec.read",
-    "mix.decide_keep",
-    "pv.wholes_and_rest",
-    "unit.factor",
-    "unit.smaller"
-   ],
-   "problems": 3,
-   "case_uses": [
-    "frac_as_sum(k, x)",
-    "quotient_remainder(a, b)"
-   ]
-  },
-  {
-   "id": "perimeters_compare(r1, r2) by double a length plus a width",
-   "title": "perimeters_compare(r1, r2) by double a length plus a width: by double a length plus a width",
-   "newUnit": "perimeters_compare(r1, r2) by double a length plus a width",
-   "composite": false,
-   "prereqs": [
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "perimeters_compare(r1, r2) by double a length plus a width"
-   ],
-   "takes": [
-    "r1",
-    "r2"
-   ],
-   "produces": "perimeters_compare",
-   "own_rules": [
-    "geo.rect_sides_from"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "rect_from_area_and_difference(A, d)",
-   "title": "rect_from_area_and_difference(A, d): the first method",
-   "newUnit": "rect_from_area_and_difference(A, d)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "rect_from_area_and_difference(A, d)"
-   ],
-   "takes": [
-    "A",
-    "d"
-   ],
-   "produces": "rect_from_area_and_difference",
-   "own_rules": [
-    "geo.area_factors",
-    "geo.rect_sides_from"
-   ],
-   "problems": 1,
-   "same_method_as": [
-    "rect_from_area_and_difference(A, d) by double a length plus a width",
-    "rect_from_area_and_difference(A, d) by double each side and add"
-   ]
-  },
-  {
-   "id": "rects_same_area_other_perimeter(r, rects)",
-   "title": "rects_same_area_other_perimeter(r, rects): the first method",
-   "newUnit": "rects_same_area_other_perimeter(r, rects)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "rects_same_area_other_perimeter(r, rects)"
-   ],
-   "takes": [
-    "r",
-    "rects"
-   ],
-   "produces": "rects_same_area_other_perimeter",
-   "own_rules": [
-    "geo.area_factors",
-    "geo.rect_sides_from"
-   ],
-   "problems": 1,
-   "same_method_as": [
-    "rects_same_area_other_perimeter(r, rects) by double a length plus a width",
-    "rects_same_area_other_perimeter(r, rects) by double each side and add"
-   ]
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
-   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
-   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.mirror_sides",
-    "geo.stated_symmetry"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
-   "title": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
-   "newUnit": "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be",
-   "composite": false,
-   "prereqs": [
-    "angle_missing_part(known, n, whole)",
-    "difference(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.mirror_sides"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "subset_sum_between(hi, lo, xs)",
-   "title": "subset_sum_between(hi, lo, xs)",
-   "newUnit": "subset_sum_between(hi, lo, xs)",
-   "composite": false,
-   "prereqs": [
-    "frac_as_sum(k, x)",
-    "from_expanded(terms)",
-    "product(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "subset_sum_between(hi, lo, xs)"
-   ],
-   "takes": [
-    "hi",
-    "lo",
-    "xs"
-   ],
-   "produces": "subset_sum_between",
-   "own_rules": [
-    "dec.read",
-    "mix.decide_keep",
-    "pv.wholes_and_rest",
-    "unit.factor"
+    "plot.ends"
    ],
    "problems": 2
-  },
-  {
-   "id": "timeline_from_clues(clues, known)",
-   "title": "timeline_from_clues(clues, known)",
-   "newUnit": "timeline_from_clues(clues, known)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "timeline_from_clues(clues, known)"
-   ],
-   "takes": [
-    "clues",
-    "known"
-   ],
-   "produces": "timeline_from_clues",
-   "own_rules": [
-    "sel.extreme",
-    "test.equal"
-   ],
-   "problems": 1
   },
   {
    "id": "factor_pair_count(n)",
@@ -4615,7 +4322,7 @@
    "newUnit": "factor_pair_count(n)",
    "composite": false,
    "prereqs": [
-    "factor_pairs_n(n)"
+    "factor_pairs"
    ],
    "components": [
     "factor_pair_count(n)"
@@ -4638,7 +4345,7 @@
    "newUnit": "prime_or_composite(n)",
    "composite": false,
    "prereqs": [
-    "factor_pairs_n(n)"
+    "factor_pairs"
    ],
    "components": [
     "prime_or_composite(n)"
@@ -4661,8 +4368,8 @@
    "newUnit": "most_factors_upto(n)",
    "composite": false,
    "prereqs": [
-    "factor_pairs_n(n)",
-    "relation_ab(a, b)"
+    "compare",
+    "factor_pairs"
    ],
    "components": [
     "most_factors_upto(n)"
@@ -4682,7 +4389,7 @@
    "newUnit": "numbers_with_factor_count(c, n)",
    "composite": false,
    "prereqs": [
-    "factor_pairs_n(n)"
+    "factor_pairs"
    ],
    "components": [
     "numbers_with_factor_count(c, n)"
@@ -4704,9 +4411,9 @@
    "newUnit": "line_value(line) with line decimal+whole",
    "composite": false,
    "prereqs": [
-    "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
-    "product(a, b)",
+    "multiply",
+    "quotient",
     "to_decimal(x)"
    ],
    "components": [
@@ -4820,24 +4527,6 @@
    ]
   },
   {
-   "id": "choose:dec_extreme(which, xs)",
-   "title": "choose how to solve dec_extreme(which, xs)",
-   "newUnit": "choose:dec_extreme(which, xs)",
-   "composite": false,
-   "prereqs": [
-    "dec_extreme(which, xs)",
-    "dec_extreme(which, xs) by each tenth is ten hundredths"
-   ],
-   "components": [
-    "choose:dec_extreme(which, xs)"
-   ],
-   "takes": [
-    "which",
-    "xs"
-   ],
-   "produces": "dec_extreme"
-  },
-  {
    "id": "choose:dec_ordered(order, xs)",
    "title": "choose how to solve dec_ordered(order, xs)",
    "newUnit": "choose:dec_ordered(order, xs)",
@@ -4856,16 +4545,16 @@
    "produces": "dec_ordered"
   },
   {
-   "id": "choose:dec_xy_relation(x, y)",
-   "title": "choose how to solve dec_xy_relation(x, y)",
-   "newUnit": "choose:dec_xy_relation(x, y)",
+   "id": "choose:dec_rel",
+   "title": "choose how to solve dec_rel",
+   "newUnit": "choose:dec_rel",
    "composite": false,
    "prereqs": [
-    "dec_xy_relation(x, y)",
-    "dec_xy_relation(x, y) by each tenth is ten hundredths"
+    "dec_rel",
+    "dec_rel by each tenth is ten hundredths"
    ],
    "components": [
-    "choose:dec_xy_relation(x, y)"
+    "choose:dec_rel"
    ],
    "takes": [
     "x",
@@ -4874,21 +4563,41 @@
    "produces": "dec_xy_relation"
   },
   {
-   "id": "choose:frac_xy_relation(x, y)",
-   "title": "choose how to solve frac_xy_relation(x, y)",
-   "newUnit": "choose:frac_xy_relation(x, y)",
+   "id": "choose:dec_extreme(which, xs)",
+   "title": "choose how to solve dec_extreme(which, xs)",
+   "newUnit": "choose:dec_extreme(which, xs)",
    "composite": false,
    "prereqs": [
-    "frac_xy_relation(x, y)",
-    "frac_xy_relation(x, y) by compare each with one half",
-    "frac_xy_relation(x, y) by compare each with one whole",
-    "frac_xy_relation(x, y) by compare the sizes of the parts",
-    "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)",
-    "frac_xy_relation(x, y) by compare what each is short of a whole",
-    "frac_xy_relation(x, y) needing product(a, b)"
+    "dec_extreme(which, xs)",
+    "dec_extreme(which, xs) by each tenth is ten hundredths"
    ],
    "components": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:dec_extreme(which, xs)"
+   ],
+   "takes": [
+    "which",
+    "xs"
+   ],
+   "produces": "dec_extreme"
+  },
+  {
+   "id": "choose:frac_compare",
+   "title": "choose how to solve frac_compare",
+   "newUnit": "choose:frac_compare",
+   "composite": false,
+   "prereqs": [
+    "frac_compare",
+    "frac_compare by compare each with one half",
+    "frac_compare by compare each with one whole",
+    "frac_compare by compare the sizes of the parts",
+    "frac_compare by compare the sizes of the parts needing multiply",
+    "frac_compare by compare the sizes of the parts needing quotient and multiply",
+    "frac_compare by compare what each is short of a whole",
+    "frac_compare needing multiply",
+    "frac_compare needing quotient and multiply"
+   ],
+   "components": [
+    "choose:frac_compare"
    ],
    "takes": [
     "x",
@@ -4897,16 +4606,16 @@
    "produces": "frac_xy_relation"
   },
   {
-   "id": "choose:divides_test(k, n)",
-   "title": "choose how to solve divides_test(k, n)",
-   "newUnit": "choose:divides_test(k, n)",
+   "id": "choose:divides",
+   "title": "choose how to solve divides",
+   "newUnit": "choose:divides",
    "composite": false,
    "prereqs": [
-    "divides_test(k, n)",
-    "divides_test(k, n) by divide"
+    "divides",
+    "divides by divide"
    ],
    "components": [
-    "choose:divides_test(k, n)"
+    "choose:divides"
    ],
    "takes": [
     "k",
@@ -4920,7 +4629,7 @@
    "newUnit": "dec_equal_test(x, y) with x decimal, y decimal",
    "composite": false,
    "prereqs": [
-    "choose:dec_xy_relation(x, y)"
+    "choose:dec_rel"
    ],
    "components": [
     "dec_equal_test(x, y) with x decimal, y decimal"
@@ -4946,7 +4655,7 @@
    "newUnit": "data_count_at(data, v)",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "data_count_at(data, v)"
@@ -4968,7 +4677,7 @@
    "newUnit": "data_min_max(data, which) with data mixed+whole",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "data_min_max(data, which) with data mixed+whole"
@@ -4986,7 +4695,7 @@
     "data_min_max(data, which) with data mixed"
    ],
    "case_uses": [
-    "relation_ab(a, b)"
+    "compare"
    ]
   },
   {
@@ -4995,8 +4704,8 @@
    "newUnit": "data_range(data) with data mixed",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)",
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare",
+    "sub_fractions"
    ],
    "components": [
     "data_range(data) with data mixed"
@@ -5014,7 +4723,7 @@
     "data_trim_range(data, k, r)"
    ],
    "case_uses": [
-    "relation_ab(a, b)"
+    "compare"
    ]
   },
   {
@@ -5023,7 +4732,7 @@
    "newUnit": "dec_equal_among(x, xs) with x decimal, xs fraction",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)",
+    "choose:frac_compare",
     "frac_as_sum(k, x)"
    ],
    "components": [
@@ -5045,7 +4754,7 @@
    "newUnit": "equal_test_xy(x, y) with x fraction",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "equal_test_xy(x, y) with x fraction"
@@ -5064,19 +4773,19 @@
    ],
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
-   "id": "frac_ascending_xs(xs) needing frac_xy_relation(x, y)",
-   "title": "frac_ascending_xs(xs) needing frac_xy_relation(x, y)",
-   "newUnit": "frac_ascending_xs(xs) needing frac_xy_relation(x, y)",
+   "id": "frac_ascending_xs(xs) needing frac_compare",
+   "title": "frac_ascending_xs(xs) needing frac_compare",
+   "newUnit": "frac_ascending_xs(xs) needing frac_compare",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
-    "frac_ascending_xs(xs) needing frac_xy_relation(x, y)"
+    "frac_ascending_xs(xs) needing frac_compare"
    ],
    "takes": [
     "xs"
@@ -5094,7 +4803,7 @@
    "newUnit": "frac_greatest(xs)",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "frac_greatest(xs)"
@@ -5113,8 +4822,8 @@
     "make_with_units(units, x) with x whole"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -5123,7 +4832,7 @@
    "newUnit": "fracs_equal_to_model(model, xs)",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "fracs_equal_to_model(model, xs)"
@@ -5148,8 +4857,8 @@
    "newUnit": "line_distance(b, line) with b fraction, line fraction+whole",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)",
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare",
+    "sub_fractions"
    ],
    "components": [
     "line_distance(b, line) with b fraction, line fraction+whole"
@@ -5170,11 +4879,11 @@
     "line_distance(b, line) with b whole, line whole"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
+    "divide",
     "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
+    "multiply",
+    "quotient"
    ]
   },
   {
@@ -5183,7 +4892,7 @@
    "newUnit": "line_vs_b(b, line) with b fraction, line fraction+whole",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_compare"
    ],
    "components": [
     "line_vs_b(b, line) with b fraction, line fraction+whole"
@@ -5207,37 +4916,12 @@
     "line_vs_b(b, line) with b whole, line whole"
    ],
    "case_uses": [
-    "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
+    "divide",
     "frac_as_sum(k, x)",
-    "product(a, b)",
-    "quotient_remainder(a, b)"
+    "multiply",
+    "quotient"
    ]
-  },
-  {
-   "id": "measure_ordered(order, unit, xs)",
-   "title": "measure_ordered(order, unit, xs)",
-   "newUnit": "measure_ordered(order, unit, xs)",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)",
-    "sum(a, b)"
-   ],
-   "components": [
-    "measure_ordered(order, unit, xs)"
-   ],
-   "takes": [
-    "order",
-    "unit",
-    "xs"
-   ],
-   "produces": "measure_ordered",
-   "own_rules": [
-    "ins.decide_here",
-    "ord.place",
-    "unit.factor"
-   ],
-   "problems": 1
   },
   {
    "id": "mixed_order(order, xs) with xs decimal+mixed",
@@ -5245,7 +4929,7 @@
    "newUnit": "mixed_order(order, xs) with xs decimal+mixed",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)",
+    "choose:frac_compare",
     "frac_as_sum(k, x)"
    ],
    "components": [
@@ -5267,7 +4951,7 @@
    ],
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
@@ -5276,7 +4960,7 @@
    "newUnit": "models_equal_to(models, x) with x fraction; 31f6cb",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)",
+    "choose:frac_compare",
     "frac_as_sum(k, x)"
    ],
    "components": [
@@ -5305,10 +4989,10 @@
    "newUnit": "signs_to_make(target, xs)",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)",
-    "amount_sum(xs)",
-    "choose:frac_xy_relation(x, y)",
-    "count_unit_in(u, x)"
+    "add_fractions",
+    "choose:frac_compare",
+    "count_unit_in(u, x)",
+    "sub_fractions"
    ],
    "components": [
     "signs_to_make(target, xs)"
@@ -5331,8 +5015,8 @@
    "newUnit": "subset_sum(k, sizes, t) with k flag, sizes fraction+mixed, t whole",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)",
-    "choose:frac_xy_relation(x, y)"
+    "add_fractions",
+    "choose:frac_compare"
    ],
    "components": [
     "subset_sum(k, sizes, t) with k flag, sizes fraction+mixed, t whole"
@@ -5353,7 +5037,7 @@
    ],
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)"
+    "multiply"
    ]
   },
   {
@@ -5362,9 +5046,9 @@
    "newUnit": "pattern_contains(start, step, v)",
    "composite": false,
    "prereqs": [
-    "choose:divides_test(k, n)",
-    "difference(a, b)",
-    "relation_ab(a, b)"
+    "choose:divides",
+    "column_sub",
+    "compare"
    ],
    "components": [
     "pattern_contains(start, step, v)"
@@ -5380,7 +5064,7 @@
    ],
    "problems": 8,
    "case_uses": [
-    "angle_missing_part(known, n, whole)"
+    "quotient"
    ]
   },
   {
@@ -5389,7 +5073,7 @@
    "newUnit": "which_divide(n, sizes)",
    "composite": false,
    "prereqs": [
-    "choose:divides_test(k, n)"
+    "choose:divides"
    ],
    "components": [
     "which_divide(n, sizes)"
@@ -5404,14 +5088,14 @@
    ],
    "problems": 7,
    "case_uses": [
-    "angle_missing_part(known, n, whole)"
+    "quotient"
    ]
   }
  ],
  "notes": [
-  "225 skills from 2298 collected problems of 537 forms; 244 edges where a skill's solutions use another, 239 after transitive reduction (P steps 3-4)",
-  "110 skills joined into others solved by the same method",
-  "23 one-problem skills left out as quirks; 25 one-problem skills await the material's verdict",
+  "212 skills from 2298 collected problems of 537 forms; 215 edges where a skill's solutions use another, 212 after transitive reduction (P steps 3-4)",
+  "106 skills joined into others solved by the same method",
+  "39 one-problem skills left out as quirks; 0 one-problem skills await the material's verdict",
   "215 form-and-method pairs are practice of the skills they use, not skills",
   "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.equal_sides_of', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'pv.hundredths_as_tenths', 'rel.flip', 'test.greater', 'test.less']",
   "calls that are a form's whole solution: ['add_fractions', 'add_many', 'column_add_many', 'column_sub', 'compare', 'dec_rel', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'missing_part_of', 'multiply', 'quotient', 'sub_any', 'sub_fractions', 'times_fraction', 'to_improper']",

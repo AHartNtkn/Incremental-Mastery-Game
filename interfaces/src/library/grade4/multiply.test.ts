@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { records } from "../framework";
 import { LIBRARY } from "../index";
-import { bodyDrops, canPlace, isBase, productAB1, pullDrops, type ProductState } from "./product-a-b";
+import { bodyDrops, canPlace, isBase, productAB1, pullDrops, type ProductState } from "./multiply";
 
 const ROOT = resolve(new URL("../../../..", import.meta.url).pathname);
 const judge = (rule: string, inputs: unknown, result: unknown): string =>
@@ -35,9 +35,9 @@ function player(a: number, b: number) {
   return { P, pull, mul, answer, lastChip };
 }
 
-describe("product(a, b) component", () => {
+describe("multiply component", () => {
   it("is in the library and starts from the givens alone", () => {
-    expect(LIBRARY.grade4["product(a, b)"]).toBe(productAB1);
+    expect(LIBRARY.grade4["multiply"]).toBe(productAB1);
     const s = productAB1.start({ a: 23, b: 40 });
     expect(s.fac.map((c) => c.digits)).toEqual(["23", "40"]);
     expect(s.steps).toEqual([]);
