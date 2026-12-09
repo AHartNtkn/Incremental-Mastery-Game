@@ -1,6 +1,6 @@
 # Working in this repo
 
-**Documentation.** Documentation should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance.
+**Documentation.** Documentation is the files that govern the work: CLAUDE.md, README.md, docs/design.md, docs/wish-list.md, procedure/P.md, procedure/tasks.md, game/TOWN.md and interfaces/README.md. It should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance, and so does adding a file to this list. Everything else follows from the documentation and is ours to change without asking: each subject's content and its files, code and its configuration, research notes and logs.
 
 **Proposing a change to wording.** A change to documentation is put to the project lead one paragraph at a time. Where only some of a paragraph's sentences change, just those sentences are shown, each current sentence beside its replacement. Otherwise the paragraph's current wording is quoted in full, then the proposed wording in full. The next paragraph is put only once this one is accepted or dropped. When a sentence moves from one paragraph to another, both paragraphs are put as one change, with the sentence shown where it leaves and where it arrives.
 
