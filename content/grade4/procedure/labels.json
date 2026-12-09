@@ -3352,15 +3352,15 @@
   },
   "angle_turn_fraction": {
    "produces": "what fraction of a full turn it is",
-   "takes": "a measure d in degrees"
+   "takes": "an angle in degrees"
   },
   "angle_whole_from_parts": {
    "produces": "the measure of that angle",
    "takes": "the measures of adjacent angles that together make one angle"
   },
   "angles_fill_turn": {
-   "produces": "how many d° angles fit around one point without gaps or overlaps",
-   "takes": "a measure d"
+   "produces": "how many angles of that size fill the space around a point exactly",
+   "takes": "an angle size in degrees"
   },
   "area_model_divide": {
    "produces": "the length of each part along the other side, and that whole side",
@@ -3415,8 +3415,8 @@
    "takes": "a general claim about a kind of shape"
   },
   "clock_angle": {
-   "produces": "the measure of the smaller angle between the clock's hands",
-   "takes": "a time"
+   "produces": "the smaller angle between the hour and minute hands",
+   "takes": "a time of day"
   },
   "clock_angle_is": {
    "produces": "whether the clock's hands make a d° angle at that time, and why",
@@ -3431,16 +3431,16 @@
    "takes": "numbers of pennies, dimes and quarters"
   },
   "collections_compare": {
-   "produces": "which collection's total size is greater",
-   "takes": "two collections, each a list of (count, size) pairs"
+   "produces": "which collection has the greater total size",
+   "takes": "two collections, each given as how many items of each size"
   },
   "collections_total": {
    "produces": "the total size",
    "takes": "a list of (count, size) pairs"
   },
   "collections_total_vs": {
-   "produces": "whether the total size is more than the limit",
-   "takes": "a list of (count, size) pairs and a limit"
+   "produces": "whether its total size exceeds the limit",
+   "takes": "a collection given as how many items of each size, and a limit"
   },
   "common_denominator_pair": {
    "produces": "a pair of fractions equal to x and y with one denominator",
@@ -3515,11 +3515,11 @@
    "takes": "a sum of money and the price of one item"
   },
   "count_multiples_upto": {
-   "produces": "how many multiples of k there are from 1 to n",
-   "takes": "a whole number k and a limit n"
+   "produces": "how many of its multiples are at most the limit",
+   "takes": "a whole number and a limit"
   },
   "count_perpendicular_pairs": {
-   "produces": "how many pairs of perpendicular sides it has",
+   "produces": "the number of pairs of its sides that are perpendicular",
    "takes": "a drawn polygon"
   },
   "count_times_total_cost": {
@@ -3547,8 +3547,8 @@
    "takes": "a set of measurements"
   },
   "data_total": {
-   "produces": "their total",
-   "takes": "a list of measurements (or a line plot)"
+   "produces": "their sum",
+   "takes": "a set of measurements"
   },
   "dec_compare": {
    "produces": "which is greater, or that they are equal",
@@ -3583,8 +3583,8 @@
    "takes": "a decimal and a unit, tenths or hundredths"
   },
   "dec_words": {
-   "produces": "x in words",
-   "takes": "a decimal x"
+   "produces": "the decimal written in words",
+   "takes": "a decimal"
   },
   "decimal_to_fraction": {
    "produces": "the same number as a fraction over 10 or 100",
@@ -3631,8 +3631,8 @@
    "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted"
   },
   "distribute_over_mixed": {
-   "produces": "it written as (k × w) + (k × f)",
-   "takes": "an expression k × m, k whole, m = w + f a mixed number"
+   "produces": "the product as the whole number times the whole part plus the whole number times the fraction part",
+   "takes": "a whole number times a mixed number"
   },
   "div_fact_remainder": {
    "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
@@ -3683,11 +3683,11 @@
    "takes": "a kind of figure (segment, ray, line or angle) and labelled points it must use"
   },
   "draw_parallel": {
-   "produces": "a line parallel to it",
+   "produces": "another line parallel to it",
    "takes": "a line"
   },
   "draw_perpendicular": {
-   "produces": "the line through the point perpendicular to it",
+   "produces": "the line through that point at right angles to it",
    "takes": "a line and a point on it"
   },
   "elapsed_time": {
@@ -3707,8 +3707,8 @@
    "takes": "two amounts a and b, a greater than b"
   },
   "equation_shows_times": {
-   "produces": "whether one of its numbers is k times another, as the equation relates them",
-   "takes": "an equation (a product or quotient) and a whole number k"
+   "produces": "whether the equation says one of its numbers is that many times another",
+   "takes": "a multiplication or division equation and a whole number"
   },
   "equation_true_fix": {
    "produces": "whether it holds, and a right-hand side that would make it hold if not",
@@ -3887,8 +3887,8 @@
    "takes": "a picture of wholes cut into equal parts, some shaded"
   },
   "frac_of_unequal_wholes": {
-   "produces": "how x of one whole can be more than y of another whole",
-   "takes": "fractions x < y"
+   "produces": "how the smaller fraction of one whole can be more than the larger fraction of another",
+   "takes": "two fractions, the first smaller"
   },
   "frac_order": {
    "produces": "the fractions from least to greatest",
@@ -3919,8 +3919,8 @@
    "takes": "a total t and a group size x"
   },
   "full_groups_of_total": {
-   "produces": "how many full groups the total makes",
-   "takes": "amounts to put together and a group size"
+   "produces": "how many complete groups the combined amount makes",
+   "takes": "amounts to combine and a group size"
   },
   "gain_losses_missing": {
    "produces": "the second amount lost",
@@ -4027,8 +4027,8 @@
    "takes": "a figure with labelled points and two of its lines or sides"
   },
   "make_with_units": {
-   "produces": "a number of each unit that together make x (or every such combination)",
-   "takes": "an amount x and a list of unit amounts (each may be used any number of times, or a list of which must each be used)"
+   "produces": "how many of each unit make the amount, or every way to do it",
+   "takes": "an amount and some unit amounts, each usable as often as wanted or required at least once"
   },
   "measure_between": {
    "produces": "an amount in that unit between them",
@@ -4151,20 +4151,20 @@
    "takes": "a mixed number x and a unit u (tenths or hundredths)"
   },
   "model_decimal": {
-   "produces": "the decimal the shaded parts show",
-   "takes": "a shaded model of tenths or hundredths (hundredths grids)"
+   "produces": "the shaded amount as a decimal",
+   "takes": "a picture of tenths or hundredths with some shaded"
   },
   "money_as_dollars": {
    "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
    "takes": "numbers of pennies, dimes and quarters"
   },
   "money_missing_part": {
-   "produces": "how much more the first is than the second, as a decimal number of dollars",
-   "takes": "an amount of money, and a second, smaller amount given as counts of dollars and coins"
+   "produces": "the difference in dollars written with a decimal",
+   "takes": "a sum of money and a smaller one given as dollars and coins"
   },
   "money_short_of": {
-   "produces": "whether together they make the price, and if not how much more is needed",
-   "takes": "amounts of money, each given as counts of dollars and coins, and a price"
+   "produces": "whether together they cover the price, and if not how much is still needed",
+   "takes": "several sums of money given as dollars and coins, and a price"
   },
   "money_sum": {
    "produces": "their total in dollars, as a decimal or a fraction",
@@ -4179,8 +4179,8 @@
    "takes": "an amount a and other amounts of the same kind, each in one unit or two"
   },
   "multiple_index": {
-   "produces": "which multiple of b v is (v = k × b; k)",
-   "takes": "a whole number b and a multiple v of it"
+   "produces": "which multiple it is: what the number must be multiplied by to give it",
+   "takes": "a whole number and one of its multiples"
   },
   "multiple_ones_digits": {
    "produces": "every digit that can be in the ones place of one of its multiples",
@@ -4195,16 +4195,16 @@
    "takes": "a drawn shape and what is known about its sides and angles"
   },
   "name_parts": {
-   "produces": "its sides as segments and its angles, named",
-   "takes": "a drawn polygon with its vertices labelled"
+   "produces": "the names of its sides and of its angles",
+   "takes": "a drawn polygon with labelled corners"
   },
   "names_correct": {
    "produces": "which of the names are correct",
    "takes": "a whole number n and names for it (in words, or as a count of a unit)"
   },
   "nl_choose_line": {
-   "produces": "a line on which 1/d can be marked by cutting each part equally",
-   "takes": "number lines from 0 to 1, each cut into its own number of equal parts, and a fraction 1/d"
+   "produces": "a line on which the unit fraction can be marked by cutting each of its parts into equal smaller parts",
+   "takes": "several number lines from 0 to 1, each cut into equal parts, and a unit fraction"
   },
   "nl_locate": {
    "produces": "where the number falls on the line",
@@ -4216,7 +4216,7 @@
   },
   "nl_read": {
    "produces": "the number at the point",
-   "takes": "a number line with a point"
+   "takes": "a number line with a point marked"
   },
   "non_triangle_points": {
    "produces": "three of them that don't make a triangle when joined by segments, and why",
@@ -4251,8 +4251,8 @@
    "takes": "a package size k and a needed count n"
   },
   "packages_spare": {
-   "produces": "how many places are left empty in the least number of packages holding n",
-   "takes": "a package size k and a needed count n"
+   "produces": "how many spaces are left empty in the fewest packages that hold them all",
+   "takes": "how many one package holds and how many are needed"
   },
   "pair_total_compare": {
    "produces": "how much more or fewer the other amount is than a",
@@ -4307,7 +4307,7 @@
    "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "pattern_next_from_terms": {
-   "produces": "the next term",
+   "produces": "the term that comes next",
    "takes": "the first terms of a pattern made by one rule"
   },
   "pattern_term": {
@@ -4315,8 +4315,8 @@
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a position"
   },
   "pattern_term_parity": {
-   "produces": "whether the n-th term is even or odd",
-   "takes": "a pattern's first terms and a position n"
+   "produces": "whether the term at that position is even or odd",
+   "takes": "the first terms of a pattern and a position"
   },
   "pattern_terms": {
    "produces": "that many terms of the pattern",
@@ -4343,16 +4343,16 @@
    "takes": "an amount p that is 1/k of a whole amount, and a piece size s"
   },
   "place_commas": {
-   "produces": "it written with commas between its groups of three places",
-   "takes": "a whole number written without commas"
+   "produces": "the number with a comma between each group of three places",
+   "takes": "a whole number written without separators"
   },
   "prime_test": {
    "produces": "whether it is prime or composite",
    "takes": "a whole number greater than 1"
   },
   "primes_among": {
-   "produces": "the prime numbers in the list",
-   "takes": "a list of whole numbers"
+   "produces": "which of them are prime",
+   "takes": "several whole numbers"
   },
   "primes_upto": {
    "produces": "all prime numbers up to it",
@@ -4419,8 +4419,8 @@
    "takes": "two rectangles' lengths and widths"
   },
   "rect_same_perimeter_less_area": {
-   "produces": "a rectangle with R1's perimeter and less area than R2",
-   "takes": "a rectangle R1 and a rectangle R2"
+   "produces": "a rectangle with the perimeter of the first and less area than the second",
+   "takes": "two rectangles"
   },
   "rect_scaled_perimeter": {
    "produces": "the perimeter of a rectangle whose length and width are each k times as long",
@@ -4452,7 +4452,7 @@
   },
   "rectilinear_area": {
    "produces": "its area",
-   "takes": "a polygon whose sides meet at right angles, with its side lengths given or implied"
+   "takes": "a polygon whose corners are all right angles, with enough side lengths known"
   },
   "relation_total": {
    "produces": "the total of them all",
@@ -4463,8 +4463,8 @@
    "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
   },
   "repeat_nth": {
-   "produces": "the item at position n",
-   "takes": "a repeating unit and a position n"
+   "produces": "the item at that position",
+   "takes": "a repeating pattern and a position"
   },
   "repeat_positions": {
    "produces": "the positions where that item appears",
@@ -4483,8 +4483,8 @@
    "takes": "a whole number and a place-value unit"
   },
   "round_among": {
-   "produces": "the numbers in the list that round to t at the nearest u",
-   "takes": "a list of whole numbers, a unit u and a target t"
+   "produces": "which of the numbers round to the target at that unit",
+   "takes": "several whole numbers, a place-value unit and a target"
   },
   "round_preimage_extreme": {
    "produces": "the greatest or least whole number that rounds to it at that unit",
@@ -4516,7 +4516,7 @@
   },
   "same_decimal_more": {
    "produces": "how that can be",
-   "takes": "a decimal x, and that x of one whole is more than x of another"
+   "takes": "a decimal and the fact that that decimal of one whole is more than of another"
   },
   "same_fraction_different_wholes": {
    "produces": "whether that fraction of each is the same amount",
@@ -4531,8 +4531,8 @@
    "takes": "a kind of shape and a condition on its angles"
   },
   "shapes_of_kind": {
-   "produces": "the shapes of that kind",
-   "takes": "drawn shapes and a kind of shape (named)"
+   "produces": "which of them are of that kind",
+   "takes": "several drawn shapes and a kind of shape"
   },
   "share_equally": {
    "produces": "the size of each group and what is left over",
@@ -4556,7 +4556,7 @@
   },
   "side_pair_describe": {
    "produces": "a pair of its sides and whether they are parallel, perpendicular or neither",
-   "takes": "a drawn polygon with named vertices"
+   "takes": "a drawn polygon with labelled corners"
   },
   "special_case_attribute": {
    "produces": "what the first kind has that makes it a special case of the second",
@@ -4591,11 +4591,11 @@
    "takes": "two or more amounts and a limit"
   },
   "sums_compare": {
-   "produces": "which list's total is less, and by how much",
+   "produces": "which list adds up to less, and by how much",
    "takes": "two lists of amounts"
   },
   "symmetry_lines": {
-   "produces": "its lines of symmetry",
+   "produces": "all its lines of symmetry",
    "takes": "a drawn figure"
   },
   "symmetry_lines_of_kind": {
@@ -4671,8 +4671,8 @@
    "takes": "an amount, a whole number and a second amount"
   },
   "times_as_many_model": {
-   "produces": "a diagram comparing a with k times as many",
-   "takes": "an amount a and a whole number k"
+   "produces": "a picture comparing the amount with that many times it",
+   "takes": "an amount and a whole number"
   },
   "times_as_many_more_than": {
    "produces": "how much more than the amount that many times it is",
@@ -4683,8 +4683,8 @@
    "takes": "an amount a, a whole number k and an amount d: b is k times a, c is d less than b"
   },
   "times_missing_frac": {
-   "produces": "the fraction ?",
-   "takes": "an equation k × ? = n/d"
+   "produces": "the unknown fraction",
+   "takes": "a multiplication equation of a whole number by an unknown fraction, and the product"
   },
   "times_model_make": {
    "produces": "a picture of that many groups of the amount",
@@ -4771,16 +4771,16 @@
    "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
   },
   "units_in": {
-   "produces": "how many u are in n",
-   "takes": "a whole number n and a unit u (10, 100, 1,000, ...)"
+   "produces": "how many of that unit are in the number",
+   "takes": "a whole number and a place-value unit of ten or more"
   },
   "units_value": {
-   "produces": "the value of k units of u",
-   "takes": "a count k and a unit u (10, 100, ...)"
+   "produces": "what that many of the unit is worth",
+   "takes": "a count and a place-value unit of ten or more"
   },
   "unknown_digits_compare": {
-   "produces": "which is greater, whatever the digits",
-   "takes": "two whole numbers, each with one unknown digit (the two digits may differ)"
+   "produces": "which is greater whatever the unknown digits are",
+   "takes": "two whole numbers each with one digit unknown, the unknowns independent"
   },
   "whole_as_fraction": {
    "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
@@ -4791,8 +4791,8 @@
    "takes": "two whole numbers"
   },
   "whole_order": {
-   "produces": "the list in that order",
-   "takes": "a list of whole numbers and a direction"
+   "produces": "the numbers in that order",
+   "takes": "several whole numbers and whether to go up or down"
   },
   "whole_run_sum": {
    "produces": "the sum of all whole numbers from the start up to it",
@@ -4811,8 +4811,8 @@
    "takes": "a whole number and a mixed number"
   },
   "words_number": {
-   "produces": "it in standard form",
-   "takes": "a whole number in words"
+   "produces": "the number written with digits",
+   "takes": "a whole number written in words"
   }
  },
  "solutions": {
