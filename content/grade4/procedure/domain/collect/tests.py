@@ -7,7 +7,10 @@ no item text is kept: each problem is what the item gives and asks, in our own w
 options (a value, a measure, an equation's unknown), the options are dropped; where it asks which of the options
 meet a condition, the options are the list the problem gives.
 
-ref: "<year> <item>[ <part>]". kind: "exercise" for every test item.
+ref: "<year> <item>[ <part>]". kind: "solved" where the release prints a full solution (MCAS: the top-score samples
+in Sample Student Work and Scoring Guides, doe.mass.edu/mcas/student/<year>/grade4/math.html; NYSTP: the exemplary
+response and full-credit guide papers in the Scoring Leader Materials), its lines in our own words over the values;
+"exercise" otherwise. A further full-score solution by a different method is its own place, "<ref> sample <n>".
 UNRELEASED: operational items whose release gives only a description. They show that the test sets that kind
 of problem, but no problem was released, so there is nothing to collect and none is written in its place.
 """
@@ -18,8 +21,10 @@ from figures import arc, drawing, img, poly, regular, star
 PROBLEMS, COVERAGE, UNRELEASED = [], {}, {}
 
 
-def P(source, ref, form, **givens):
-    PROBLEMS.append({"source": source, "ref": ref, "form": form, "kind": "exercise", "givens": givens})
+def P(source, ref, form, solution=None, **givens):
+    """solution: the lines of a sample response the release prints that shows the full solution (kind "solved")."""
+    PROBLEMS.append({"source": source, "ref": ref, "form": form, "kind": "solved" if solution else "exercise",
+                     "givens": givens, "solution": solution})
 
 
 def C(source, ref, why):
@@ -136,8 +141,20 @@ P(S, "2021 4", "groups_total", k=5, x="1/4")
 P(S, "2021 5", "primes_among", xs=[27, 43, 52, 67, 95])
 P(S, "2021 6a", "words_number", words="one hundred sixty-eight thousand, twenty-one")
 P(S, "2021 6b", "expanded", n=168201)
-P(S, "2021 6c", "whole_compare", a=168021, b=168201)
-P(S, "2021 6d", "more_by", n=169201, d=1000)
+P(S, "2021 6c", "whole_compare", a=168021, b=168201, solution=[
+    "the two numbers have the same digits in every place but the hundreds",
+    "hundreds digit: 0 in 168,021, 2 in 168,201",
+    "168,021 < 168,201",
+])
+P(S, "2021 6d", "more_by", n=169201, d=1000, solution=[
+    "9,201 + 1,000 = 10,201",
+    "so 169,201 + 1,000 = 170,201",
+])
+P(S, "2021 6d sample 2", "more_by", n=169201, d=1000, solution=[
+    "one more thousand: 9 thousands + 1 thousand = 10 thousands",
+    "the thousands digit becomes 0 and the ten thousands digit goes up by 1",
+    "the other digits stay: 170,201",
+])
 P(S, "2021 7", "square_area", s=6)
 P(S, "2021 8", "shapes_with_attributes", shapes={"A": poly([(0, 0), (50, 0), (31, 50), (19, 50)]), "B": poly([(0, 0), (61, 0), (78, 68), (17, 68)]),
   "C": poly([(0, 0), (69, 0), (69, 43), (0, 43)]), "D": poly([(0, 0), (51, 0), (51, 51), (0, 51)]), "E": poly([(0, 0), (0, 49), (61, 49), (61, 21)])}, of={"symmetry_lines": [">=", 1]})
@@ -149,9 +166,21 @@ P(S, "2021 13", "shapes_with_attributes", shapes={"A": poly(img([(98, 518), (57,
   "C": poly(img([(58, 672), (83, 623), (108, 672)])), "D": poly(img([(243, 622), (329, 622), (285, 666)])), "E": poly(img([(58, 703), (82, 785), (166, 798)]))},
   of={"obtuse_angles": [">=", 1]})
 P(S, "2021 14a", "clock_read", clock={"hour_hand_at": 7.08, "minute_hand_at": 1}, period="a.m.")
-P(S, "2021 14b", "time_after", t="7:05 a.m.", d=["1 h", "15 min"])
-P(S, "2021 14c", "time_before", t="3:40", d="4 hours")
-P(S, "2021 14d", "time_before", t="5:30", d="45 minutes")
+P(S, "2021 14b", "time_after", t="7:05 a.m.", d=["1 h", "15 min"], solution=[
+    "7:05 + 1:15 = 8:20",
+    "8:20 a.m.",
+])
+P(S, "2021 14c", "time_before", t="3:40", d="4 hours", solution=[
+    "3:40 − 4 hours = 11:40",
+])
+P(S, "2021 14c sample 2", "time_before", t="3:40", d="4 hours", solution=[
+    "4:00 − 4 hours = 12:00",
+    "12:00 − 20 minutes = 11:40",
+    "11:40 a.m.",
+])
+P(S, "2021 14d", "time_before", t="5:30", d="45 minutes", solution=[
+    "5:30 − 45 minutes = 4:45",
+])
 P(S, "2021 15a", "part_plus_times", a=8, k=3)
 P(S, "2021 15b", "packages_needed", k=5, n=32, note="n is the result of part a")
 P(S, "2021 16a", "to_decimal", x="54/100")
@@ -181,9 +210,20 @@ P(S, "2022 6", "symmetry_lines", figure=poly([(0, 0), (96, 0), (48, 48)], angle_
 for i, eq in enumerate(["36 ÷ p = 4", "s ÷ 7 = 5", "72 ÷ 12 = a"]):
     P(S, f"2022 7 {i+1}", "related_mult_fact", eq=eq)
 P(S, "2022 8a", "rect_area_lw", l=8, w=4)
-P(S, "2022 8b", "rect_side_from_area", A=35, side=5)
-P(S, "2022 8c", "perimeters_compare", r1=(8, 4), r2=(5, 7), note="the patio's width is the result of part b")
-P(S, "2022 8d", "rect_same_perimeter_less_area", r1=(5, 7), r2=(8, 4))
+P(S, "2022 8b", "rect_side_from_area", A=35, side=5, solution=[
+    "area = length × width, so the width is the area divided by the length",
+    "35 ÷ 5 = 7",
+    "width: 7",
+])
+P(S, "2022 8c", "perimeters_compare", r1=(8, 4), r2=(5, 7), note="r2's width is the result of part b", solution=[
+    "8 + 4 + 8 + 4 = 24",
+    "7 + 5 + 7 + 5 = 24",
+    "the perimeters are equal",
+])
+P(S, "2022 8d", "rect_same_perimeter_less_area", r1=(5, 7), r2=(8, 4), solution=[
+    "11 by 1: 11 + 1 + 11 + 1 = 24, the same perimeter",
+    "11 × 1 = 11, less than 32",
+])
 P(S, "2022 9", "groups_total", k=4, x="2/5")
 P(S, "2022 10", "full_groups_of_total", total="8 × 10", size=3)
 P(S, "2022 11a 1", "convert", q=3, unit="min", to="s")
@@ -194,10 +234,27 @@ P(S, "2022 12", "product", a=4, b=700, known="4 × 7 = 28")
 P(S, "2022 13", "protractor_read", rays=[(0, 180), (45, 135)])
 P(S, "2022 14", "equiv_with_numerator", x="4/6", n=8)
 P(S, "2022 15a", "pattern_term", start=2, step=2, n=4)
-P(S, "2022 15b", "pattern_term", start=1, step=1, n=6)
-P(S, "2022 15c", "pattern_term", start=2, step=2, n=9)
-P(S, "2022 15d", "pattern_contains", start=2, step=2, v=64)
-P(S, "2022 15d squares", "pattern_term", start=1, step=1, n=32, note="step 32 is the result of the part before")
+P(S, "2022 15b", "pattern_term", start=1, step=1, n=6, solution=[
+    "step 1 has 1, step 2 has 2, step 3 has 3",
+    "so step 6 has 6",
+])
+P(S, "2022 15b sample 2", "pattern_term", start=1, step=1, n=6, solution=[
+    "one is added each step: 6 × 1 = 6",
+])
+P(S, "2022 15c", "pattern_term", start=2, step=2, n=9, solution=[
+    "step 1 has 2, step 2 has 4",
+    "9 × 2 = 18",
+])
+P(S, "2022 15d", "pattern_contains", start=2, step=2, v=64, solution=[
+    "each term is 2 times its step number",
+    "64 ÷ 2 = 32: step 32",
+])
+P(S, "2022 15d sample 2", "pattern_contains", start=2, step=2, v=64, solution=[
+    "32 × 2 = 64: step 32",
+])
+P(S, "2022 15d squares", "pattern_term", start=1, step=1, n=32, note="step 32 is the result of the part before", solution=[
+    "one is added each step: 32 × 1 = 32",
+])
 for u in [1000, 10000, 100000]:
     P(S, f"2022 16 {u}", "round", n=142839, u=u)
 P(S, "2022 17", "equiv_pair_among", xs=["4/1", "40/1", "4/10", "4/100", "40/100"])
@@ -219,10 +276,29 @@ P(S, "2023 1", "times_as_many_find_small_array", rows=4, columns=6, k=2)
 P(S, "2023 2", "pattern_contains", start=10, step=5, v=35)
 P(S, "2023 3", "shapes_with_attributes", shapes={"A": poly([(0, 0), (78, 17), (0, 35)]), "B": drawing(curves=[arc(0, 0, 33, 0, 180)], segments=[[(-33, 0), (33, 0)]]),
   "C": poly(img([(77, 633), (128, 633), (108, 668), (57, 668)])), "D": {"circle": {"r": 33}}}, of={"symmetry_lines": [">", 1]})
-P(S, "2023 4a", "frac_compare", x="7/8", y="5/6")
-P(S, "2023 4b", "frac_compare", x="5/6", y="1/2")
-P(S, "2023 4c", "same_fraction_different_wholes", x="5/6", wholes=["larger", "smaller"])
-P(S, "2023 4d", "frac_less_than", b="1/2")
+P(S, "2023 4a", "frac_compare", x="7/8", y="5/6", solution=[
+    "7/8 > 5/6",
+    "in twenty-fourths: 21/24 > 20/24",
+])
+P(S, "2023 4a sample 2", "frac_compare", x="7/8", y="5/6", solution=[
+    "7/8 > 5/6",
+    "1/8 < 1/6",
+    "7/8 is 1/8 short of a whole and 5/6 is 1/6 short, so 7/8 is nearer the whole",
+])
+P(S, "2023 4b", "frac_compare", x="5/6", y="1/2", solution=[
+    "1/2 = 3/6",
+    "5/6 > 3/6",
+    "5/6 > 1/2",
+])
+P(S, "2023 4c", "same_fraction_different_wholes", x="5/6", wholes=["larger", "smaller"], solution=[
+    "the fraction is the same, 5/6, but the larger whole is bigger",
+    "so 5/6 of the larger whole is more: not the same amount",
+])
+P(S, "2023 4d", "frac_less_than", b="1/2", solution=[
+    "1/2 = 3/6",
+    "2/6 < 3/6",
+    "so 2/6 < 1/2",
+])
 P(S, "2023 5", "count_angle_kind", shape=poly(img([(173, 35), (263, 95), (193, 95)])), kind="acute")
 P(S, "2023 6", "nl_locate", x="91/100", line={"from": "0.8", "to": "1", "parts": 20})
 P(S, "2023 7", "shapes_with_attributes", shapes={"A": poly(img([(75, 343), (170, 343), (150, 401), (57, 401)])), "B": poly(img([(244, 343), (323, 343), (323, 422), (244, 422)])),
@@ -234,9 +310,15 @@ P(S, "2023 10", "turn_fraction_angle", f="1/3")
 P(S, "2023 11", "comparison_sets_true", sets=[["0.54 > 0.65", "0.6 < 0.52", "0.76 > 0.78"], ["0.54 > 0.52", "0.6 < 0.78", "0.76 > 0.65"],
                                               ["0.54 > 0.52", "0.6 < 0.65", "0.76 > 0.78"], ["0.54 > 0.78", "0.6 < 0.52", "0.76 > 0.65"]])
 P(S, "2023 12", "angle_whole_from_parts", parts=[41, 54, 29])
-P(S, "2023 13a", "groups_total", k=5, x=19)
-P(S, "2023 13b", "groups_total", k=48, x=95, note="x is the result of part a")
-P(S, "2023 13c", "groups_total", k=7, x=4560, note="x is the result of part b")
+P(S, "2023 13a", "groups_total", k=5, x=19, solution=[
+    "19 × 5 = 95",
+])
+P(S, "2023 13b", "groups_total", k=48, x=95, note="x is the result of part a", solution=[
+    "95 × 48 = 4,560",
+])
+P(S, "2023 13c", "groups_total", k=7, x=4560, note="x is the result of part b", solution=[
+    "4,560 × 7 = 31,920",
+])
 P(S, "2023 14", "convert", q=5, unit="kg", to="g")
 P(S, "2023 15", "rect_perimeter", l=4, w=5)
 for u in [100, 1000, 10000]:
@@ -274,9 +356,25 @@ U(S, 2024, {1: "decimal equal to a hundredths fraction", 2: "equation for a comp
 P(S, "2025 1", "frac_among_range", xs=["4/2", "10/4", "3/5", "21/6"], above="5/2")
 P(S, "2025 2", "primes_among", xs=[4, 7, 18, 25, 43])
 P(S, "2025 3a", "frac_sum", xs=["5/8", "1/8"])
-P(S, "2025 3b", "take_away_many", x="1", ys=["5/8", "1/8"])
-P(S, "2025 3c", "expr_compare", left="3/4 + 1/6", right="4/10")
-P(S, "2025 3d", "frac_difference", x="6 1/8", y="2 3/8")
+P(S, "2025 3b", "take_away_many", x="1", ys=["5/8", "1/8"], solution=[
+    "1/8 + 5/8 = 6/8",
+    "8/8 − 6/8 = 2/8",
+])
+P(S, "2025 3c", "expr_compare", left="3/4 + 1/6", right="4/10", solution=[
+    "3/4 × 6/6 = 18/24",
+    "1/6 × 4/4 = 4/24",
+    "18/24 + 4/24 = 22/24",
+    "22/24 is not 4/10: not equal",
+])
+P(S, "2025 3c sample 2", "expr_compare", left="3/4 + 1/6", right="4/10", solution=[
+    "3/4 alone is greater than 4/10, and adding to it cannot give 4/10: not equal",
+])
+P(S, "2025 3d", "frac_difference", x="6 1/8", y="2 3/8", solution=[
+    "6 1/8 = 5 9/8 (one whole renamed as 8/8)",
+    "9/8 − 3/8 = 6/8",
+    "5 − 2 = 3",
+    "3 6/8",
+])
 P(S, "2025 4", "rect_perimeter", l=15, w=12)
 P(S, "2025 5", "shapes_with_attributes", shapes={"A": poly(img([(55, 253), (90, 232), (90, 292), (55, 292)])), "B": poly(img([(248, 240), (280, 232), (278, 290), (258, 290)])),
   "C": poly(img([(55, 322), (97, 322), (110, 352), (55, 378)])), "D": poly(img([(248, 322), (280, 338), (280, 370), (248, 358)])),
@@ -299,9 +397,19 @@ P(S, "2025 11", "groups_total", k=5, x="3/4")
 P(S, "2025 12", "difference", a=70368, b=2419)
 P(S, "2025 13", "model_decimal_less", model={"grid": 100, "shaded": 9})
 P(S, "2025 14a", "scale_read", labels={5: 5, 10: 10, 15: 15, 20: 20}, marks_every=1, unit="L", level=13)
-P(S, "2025 14b", "convert", q=2, unit="L", to="mL")
-P(S, "2025 14c", "convert_compound", q="3 h 45 min", to="min")
-P(S, "2025 14d", "measure_between", a="8 kg", b="7,900 g", unit="g")
+P(S, "2025 14b", "convert", q=2, unit="L", to="mL", solution=[
+    "1 L = 1,000 mL",
+    "1,000 × 2 = 2,000 mL",
+])
+P(S, "2025 14c", "convert_compound", q="3 h 45 min", to="min", solution=[
+    "1 h = 60 min",
+    "60 × 3 = 180",
+    "180 + 45 = 225 min",
+])
+P(S, "2025 14d", "measure_between", a="8 kg", b="7,900 g", unit="g", solution=[
+    "8 kg = 8,000 g",
+    "7,950 g: 7,900, 7,950, 8,000 go up in steps of 50",
+])
 P(S, "2025 15 PLM", "protractor_read", rays=[(180, 0), (110, 70)])
 P(S, "2025 15 KLP", "protractor_read", rays=[(180, 0), (35, 145)])
 P(S, "2025 16", "common_factor_among", ns=[64], candidates=[6, 8, 16, 24, 64, 128])
@@ -323,9 +431,21 @@ P(S, "2026 1", "line_plot_make", data={"1 1/2": 2, "1 3/4": 1, "2": 4, "2 1/2": 
 P(S, "2026 2", "shape_kind_from_attributes", attributes={"right_angles": 0, "parallel_pairs": 1}, kinds=["rectangle", "rhombus", "square", "trapezoid"])
 P(S, "2026 3", "models_as_hundredths_sum", tenths=4, hundredths=8)
 P(S, "2026 4", "expr_among_equal", x="1 7/8", exprs=["1 + 3/8 + 3/8", "1 + 4/8 + 3/8", "1 + 8/8 + 3/8", "1/8 + 6/8 + 1/8", "2/8 + 6/8 + 1/8", "8/8 + 6/8 + 1/8"])
-P(S, "2026 5ab", "times_as_many", a=3, k=7)
-P(S, "2026 5c", "times_as_many_find_k", a=4, b=36)
-P(S, "2026 5d", "times_as_many", a=11, k=5)
+P(S, "2026 5ab", "times_as_many", a=3, k=7, solution=[
+    "7 × 3 = g",
+    "g = 21",
+])
+P(S, "2026 5c", "times_as_many_find_k", a=4, b=36, solution=[
+    "4 × 9 = 36",
+    "9 times as many",
+])
+P(S, "2026 5c sample 2", "times_as_many_find_k", a=4, b=36, solution=[
+    "count by 4s up to 36",
+    "9 numbers counted: 9 times as many",
+])
+P(S, "2026 5d", "times_as_many", a=11, k=5, solution=[
+    "5 × 11 = 55",
+])
 P(S, "2026 6", "nl_locate", x="5/3", line={"from": "0", "to": "2", "parts": 12})
 P(S, "2026 7", "angle_whole_from_parts", parts=[87, 38, 17])
 P(S, "2026 8", "expr_among_equal", x="9 × 5/12", exprs=["5 × 1/12", "5 × 9/12", "9 × 1/12", "45 × 1/12", "45 × 5/12"])
@@ -337,8 +457,19 @@ for i, (x, y) in enumerate([("1.32", "1.23"), ("2.33", "2.3"), ("4.03", "4.03"),
     P(S, f"2026 11 {i+1}", "dec_compare", x=x, y=y)
 P(S, "2026 12a", "digits_number_rounding", digits=[2, 8, 4, 0], u=1000, t=4000, which="any")
 P(S, "2026 12b", "digits_number_rounding", digits=[9, 3, 8, 5], u=1000, t=4000, which="greatest")
-P(S, "2026 12c", "digits_number_rounding", digits=[5, 9, 3, 4], u=100, t=3500, which="least")
-P(S, "2026 12d", "digits_number_rounding", digits=list(range(10)), u=100, t=9700, which="any", choose=4)
+P(S, "2026 12c", "digits_number_rounding", digits=[5, 9, 3, 4], u=100, t=3500, which="least", solution=[
+    "the only numbers from these digits that round to 3,500 are 3,459 and 3,549",
+    "3,459 < 3,549",
+    "least: 3,459",
+])
+P(S, "2026 12d", "digits_number_rounding", digits=list(range(10)), u=100, t=9700, which="any", choose=4, solution=[
+    "9,687",
+    "it is more than 9,649 and less than 9,750, so it rounds to 9,700",
+])
+P(S, "2026 12d sample 2", "digits_number_rounding", digits=list(range(10)), u=100, t=9700, which="any", choose=4, solution=[
+    "9,687",
+    "the tens digit, 8, is more than 5, so it rounds up to 9,700",
+])
 P(S, "2026 13", "measure_order", xs=["7 m", "7 km", "7 mm", "7 cm"], order="ascending")
 P(S, "2026 14", "sum", a=68713, b=4529)
 P(S, "2026 15", "protractor_read", rays=[(0, 180), (22, 158)])
@@ -386,20 +517,101 @@ P(S, "2023 33 parallel", "has_parallel", shape=poly(img([(75, 375), (152, 300), 
 P(S, "2023 33 perpendicular", "has_perpendicular", shape=poly(img([(75, 375), (152, 300), (152, 375)])))
 P(S, "2023 34", "equations_for_groups_among", k=3, x=12, equations=["12 × n = 3", "3 × 12 = n", "3 ÷ n = 12", "12 ÷ 3 = n"])
 P(S, "2023 35", "product", a=24, b=11)
-P(S, "2023 36", "frac_sum", xs=["1 3/4", "3/4"])
+P(S, "2023 36", "frac_sum", xs=["1 3/4", "3/4"], solution=[
+    "model: a whole fully shaded and a whole with 3 of its 4 parts shaded, plus a whole with 3 of its 4 parts shaded",
+    "together: 2 2/4",
+])
 P(S, "2023 37", "round", n=88678, u=1000)
 P(S, "2023 38", "angles_fill_turn", d=1)
 P(S, "2023 39", "shapes_of_kind", shapes={"A": poly(img([(40, 518), (78, 500), (116, 518), (78, 536)])), "B": poly(img([(130, 536), (152, 500), (213, 500), (191, 536)])),
   "C": poly(img([(228, 500), (267, 500), (267, 536), (228, 536)])), "D": poly(img([(283, 500), (318, 500), (352, 536), (283, 536)])),
-  "E": poly(img([(362, 500), (420, 500), (420, 536), (362, 536)]))}, of="rectangle")
+  "E": poly(img([(362, 500), (420, 500), (420, 536), (362, 536)]))}, of="rectangle", solution=[
+    "C and E each have 4 right angles (4 angles of 90°)",
+    "so C and E are rectangles",
+])
 C(S, "2023 39 explain", "an explanation")
-P(S, "2023 40 area A", "rect_area_lw", l=8, w=5)
-P(S, "2023 40 area B", "rect_area_lw", l=10, w=4)
-P(S, "2023 40 perimeters", "perimeters_compare", r1=(8, 5), r2=(10, 4))
-P(S, "2023 41", "frac_missing_addend", a="2/12 + 7/12", s="1")
-P(S, "2023 42", "times_as_many_find_small", b=36, k=4)
-P(S, "2023 43", "count_affordable", money=110, price=9)
-P(S, "2023 44", "left_after_groups", start=4, k=9, x="1/4")
+P(S, "2023 40 area A", "rect_area_lw", l=8, w=5, solution=[
+    "8 × 5 = 40",
+])
+P(S, "2023 40 area B", "rect_area_lw", l=10, w=4, solution=[
+    "10 × 4 = 40",
+])
+P(S, "2023 40 perimeters", "perimeters_compare", r1=(8, 5), r2=(10, 4), solution=[
+    "8 + 5 + 8 + 5 = 26",
+    "10 + 4 + 10 + 4 = 28",
+    "26 and 28: the perimeters differ",
+])
+P(S, "2023 40 perimeters sample 2", "perimeters_compare", r1=(8, 5), r2=(10, 4), solution=[
+    "2 × (8 + 5) = 26",
+    "2 × (10 + 4) = 28",
+    "28 − 26 = 2: the perimeters differ",
+])
+P(S, "2023 40 perimeters sample 3", "perimeters_compare", r1=(8, 5), r2=(10, 4), solution=[
+    "20 + 8 = 28",
+    "16 + 10 = 26",
+    "28 and 26: the perimeters differ",
+])
+P(S, "2023 41", "frac_missing_addend", a="2/12 + 7/12", s="1", solution=[
+    "2/12 + 7/12 = 9/12",
+    "9/12 + 3/12 = 12/12",
+    "3/12",
+])
+P(S, "2023 41 sample 2", "frac_missing_addend", a="2/12 + 7/12", s="1", solution=[
+    "9/12 + 1/12 + 1/12 + 1/12 = 12/12",
+    "3/12",
+])
+P(S, "2023 42", "times_as_many_find_small", b=36, k=4, solution=[
+    "36 ÷ 4 = 9",
+])
+P(S, "2023 42 sample 2", "times_as_many_find_small", b=36, k=4, solution=[
+    "4 × 9 = 36",
+    "9",
+])
+P(S, "2023 42 sample 3", "times_as_many_find_small", b=36, k=4, solution=[
+    "tape diagram: 4 equal units n make 36; the other amount is 1 unit n",
+    "4 × 9 = 36",
+    "n = 9",
+])
+P(S, "2023 42 sample 4", "times_as_many_find_small", b=36, k=4, solution=[
+    "count by 4s: 4, 8, 12, 16, 20, 24, 28, 32, 36",
+    "9 fours make 36",
+    "36 ÷ 4 = 9",
+])
+P(S, "2023 43", "count_affordable", money=110, price=9, solution=[
+    "110 ÷ 9 = 12 r 2",
+    "12",
+])
+P(S, "2023 43 sample 2", "count_affordable", money=110, price=9, solution=[
+    "9 × 12 = 108",
+    "9 × 13 = 117",
+    "12",
+])
+P(S, "2023 43 sample 3", "count_affordable", money=110, price=9, solution=[
+    "count by 9s: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117",
+    "108 is the 12th: 12",
+])
+P(S, "2023 43 sample 4", "count_affordable", money=110, price=9, solution=[
+    "110 − 9 = 101",
+    "101 − 9 = 92",
+    "92 − 9 = 83",
+    "83 − 9 = 74",
+    "74 − 9 = 65",
+    "65 − 9 = 56",
+    "56 − 9 = 47",
+    "47 − 9 = 38",
+    "38 − 9 = 29",
+    "29 − 9 = 20",
+    "20 − 9 = 11",
+    "11 − 9 = 2",
+    "9 taken away 12 times: 12",
+])
+P(S, "2023 44", "left_after_groups", start=4, k=9, x="1/4", solution=[
+    "9 × 1/4 = 2 1/4",
+    "4 − 2 1/4 = 1 3/4",
+])
+P(S, "2023 44 sample 2", "left_after_groups", start=4, k=9, x="1/4", solution=[
+    "16/4 − 9/4 = 7/4",
+])
 
 # ============================================================= NYSTP 2024
 P(S, "2024 1", "times_as_many", a=9, k=3)
@@ -429,18 +641,74 @@ P(S, "2024 35", "expr_among_equal", x="2 4/6", exprs=["1 + 1 + 2/3 + 2/3", "6/6 
 P(S, "2024 36", "angle_measure_drawn", d=73)
 P(S, "2024 37", "factors", n=21)
 P(S, "2024 38", "shape_cut_kind", shape=drawing(polygon=[(0, 0), (1, 0), (1, 1), (0, 1)], segments=[[(0, 0), (1, 1)]]))
-P(S, "2024 39", "count_affordable", money=170, price=9)
+P(S, "2024 39", "count_affordable", money=170, price=9, solution=[
+    "170 ÷ 9 = 18 r 8",
+    "the 8 left is less than 9, not enough for one more",
+    "18",
+])
 for n in (4699, 4780):
     P(S, f"2024 40 {n}", "expanded", n=n)
-P(S, "2024 40 compare", "whole_compare", a=4699, b=4780)
+P(S, "2024 40 compare", "whole_compare", a=4699, b=4780, solution=[
+    "4,699 = 4,000 + 600 + 90 + 9 and 4,780 = 4,000 + 700 + 80 + 0",
+    "the thousands are the same; 700 > 600",
+    "4,699 < 4,780",
+])
 C(S, "2024 40 explain", "an explanation")
-P(S, "2024 41", "data_total", plot={"3/4": 1, "1 2/4": 2, "2": 1})
-for k, x, m in (("A", "1/4", 2), ("B", "1/2", 5)):
-    P(S, f"2024 42 {k} value", "whole_times_frac", k=m, x=x, order="x × k")
-    P(S, f"2024 42 {k} vs 1", "frac_vs_benchmark", x=f"{x} × {m}", b=1)
-P(S, "2024 43", "side_pair_describe", shape=drawing(points=dict(zip("ADCB", img([(207, 645), (287, 645), (255, 712), (175, 712)]))), polygon_names="ABCD"))
+P(S, "2024 41", "data_total", plot={"3/4": 1, "1 2/4": 2, "2": 1}, solution=[
+    "3/4 + 1 2/4 + 1 2/4 + 2",
+    "= 3/4 + 6/4 + 6/4 + 8/4",
+    "= 23/4",
+    "= 5 3/4",
+])
+P(S, "2024 41 sample 2", "data_total", plot={"3/4": 1, "1 2/4": 2, "2": 1}, solution=[
+    "wholes: 2 + 1 + 1 = 4",
+    "fractions: 3/4 + 1/2 + 1/2 = 1 3/4",
+    "4 + 1 3/4 = 5 3/4",
+])
+P(S, "2024 41 sample 3", "data_total", plot={"3/4": 1, "1 2/4": 2, "2": 1}, solution=[
+    "1 1/2 + 1 1/2 = 3",
+    "3 + 2 = 5",
+    "5 + 3/4 = 5 3/4",
+])
+P(S, "2024 42 A value", "whole_times_frac", k=2, x="1/4", order="x × k", solution=[
+    "1/4 × 2 = 2/4",
+])
+P(S, "2024 42 A value sample 2", "whole_times_frac", k=2, x="1/4", order="x × k", solution=[
+    "1/4 + 1/4 = 2/4 = 1/2",
+])
+P(S, "2024 42 A vs 1", "frac_vs_benchmark", x="1/4 × 2", b=1, solution=[
+    "1/4 × 2 = 2/4 = 1/2",
+    "1/2 < 1",
+])
+P(S, "2024 42 B value", "whole_times_frac", k=5, x="1/2", order="x × k", solution=[
+    "1/2 × 5 = 5/2",
+])
+P(S, "2024 42 B value sample 2", "whole_times_frac", k=5, x="1/2", order="x × k", solution=[
+    "1/2 + 1/2 + 1/2 + 1/2 + 1/2 = 5/2",
+])
+P(S, "2024 42 B vs 1", "frac_vs_benchmark", x="1/2 × 5", b=1, solution=[
+    "1/2 × 5 = 5/2 = 2 1/2",
+    "2 1/2 > 1",
+])
+P(S, "2024 42 B vs 1 sample 2", "frac_vs_benchmark", x="1/2 × 5", b=1, solution=[
+    "1/2 + 1/2 + 1/2 + 1/2 + 1/2 = 5/2",
+    "2/2 = 1, so 5/2 > 1",
+])
+P(S, "2024 43", "side_pair_describe", shape=drawing(points=dict(zip("ADCB", img([(207, 645), (287, 645), (255, 712), (175, 712)]))), polygon_names="ABCD"), solution=[
+    "AD is parallel to BC (or AB to DC)",
+    "extended, the two lines would never meet",
+])
 C(S, "2024 43 explain", "an explanation")
-P(S, "2024 44", "containers_needed", a=11, b=12, k=9)
+P(S, "2024 44", "containers_needed", a=11, b=12, k=9, solution=[
+    "11 × 12 = 132",
+    "132 ÷ 9 = 14 r 6",
+    "the 6 left over still need one: 15",
+])
+P(S, "2024 44 sample 2", "containers_needed", a=11, b=12, k=9, solution=[
+    "132 drawn as squares, counted",
+    "count by 9s: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117, 126, 135",
+    "132 is not reached exactly, so 14 is not enough: 15",
+])
 
 # ============================================================= NYSTP 2025
 P(S, "2025 2", "expr_among_equal", x="28/6", exprs=["14 × 1/2", "14 × 1/6", "28 × 1/2", "28 × 1/6"])
@@ -468,15 +736,87 @@ P(S, "2025 35", "comparison_totals_more", amounts=[126, 174], times=[2, 3])
 P(S, "2025 36", "is_angle", figure=drawing(rays=[img([(302, 1245), (178, 1173)]), img([(302, 1245), (157, 1245)])]))
 P(S, "2025 37", "comparison_to_equation", a=36, k=4, b=9)
 P(S, "2025 38", "triangle_kind_by_angles", angles=[36, 72, 72])
-for x in ("3/5", "4/10"):
-    P(S, f"2025 39 {x} vs 1/2", "frac_vs_benchmark", x=x, b="1/2")
-P(S, "2025 39 compare", "frac_compare", x="3/5", y="4/10")
-P(S, "2025 40", "from_unit_counts", counts={1000: 4, 10: 30})
-P(S, "2025 41", "symmetry_lines_of_kind", shape="square")
+P(S, "2025 39 3/5 vs 1/2", "frac_vs_benchmark", x="3/5", b="1/2", solution=[
+    "1/2 = 3/6",
+    "a sixth is smaller than a fifth, so 3/5 > 3/6",
+    "3/5 > 1/2",
+])
+P(S, "2025 39 3/5 vs 1/2 sample 2", "frac_vs_benchmark", x="3/5", b="1/2", solution=[
+    "1/2 = 5/10 and 3/5 = 6/10",
+    "5/10 < 6/10, so 3/5 > 1/2",
+])
+P(S, "2025 39 4/10 vs 1/2", "frac_vs_benchmark", x="4/10", b="1/2", solution=[
+    "1/2 = 5/10",
+    "4/10 < 5/10, so 4/10 < 1/2",
+])
+P(S, "2025 39 compare", "frac_compare", x="3/5", y="4/10", solution=[
+    "3/5 > 1/2 and 4/10 < 1/2",
+    "3/5 > 4/10",
+])
+P(S, "2025 39 compare sample 2", "frac_compare", x="3/5", y="4/10", solution=[
+    "number lines in fifths and in tenths, with 1/2 marked across both",
+    "3/5 is past 1/2 and 4/10 is before it",
+    "3/5 > 4/10",
+])
+P(S, "2025 40", "from_unit_counts", counts={1000: 4, 10: 30}, solution=[
+    "4 thousands = 4,000",
+    "30 tens = 300",
+    "together: 4 in the thousands, 3 in the hundreds, 0 in the tens, 0 in the ones: 4,300",
+])
+P(S, "2025 40 sample 2", "from_unit_counts", counts={1000: 4, 10: 30}, solution=[
+    "10 tens make 1 hundred, so 30 ÷ 10 = 3 hundreds",
+    "3 × 100 = 300",
+    "4 thousands = 4,000: 4,300",
+])
+P(S, "2025 40 sample 3", "from_unit_counts", counts={1000: 4, 10: 30}, solution=[
+    "4 × 1,000 = 4,000",
+    "30 × 10 = 300",
+    "4,000 + 300 = 4,300",
+])
+P(S, "2025 41", "symmetry_lines_of_kind", shape="square", solution=[
+    "folded top to bottom, the halves match",
+    "folded left to right, the halves match",
+    "folded along each diagonal, corner to corner, the halves match",
+    "4 lines of symmetry",
+])
 C(S, "2025 41 explain", "an explanation")
-P(S, "2025 42", "pattern_term_parity", terms=[1, 4, 7], n=10)
-P(S, "2025 43", "angle_missing_part", whole=135, known=[90], n=1)
-P(S, "2025 44", "per_each_total", n=5, each=["7/8", "5/8", "3/8"])
+P(S, "2025 42", "pattern_term_parity", terms=[1, 4, 7], n=10, solution=[
+    "the rule is add 3",
+    "1, 4, 7, 10, 13, 16, 19, 22, 25, 28",
+    "the 10th is 28, divisible by 2: even",
+])
+P(S, "2025 42 sample 2", "pattern_term_parity", terms=[1, 4, 7], n=10, solution=[
+    "the 2nd term, 4, is even; the 4th is 4 + 6 = 10, even",
+    "every second term adds 6, which is even, and even + even is even",
+    "so the 10th term is even",
+])
+P(S, "2025 42 sample 3", "pattern_term_parity", terms=[1, 4, 7], n=10, solution=[
+    "7 + 6 = 13 is the 5th term",
+    "5 more steps of 3: 13 + 15 = 28, the 10th term",
+    "28 is even",
+])
+P(S, "2025 43", "angle_missing_part", whole=135, known=[90], n=1, solution=[
+    "135 − 90 = 45",
+])
+P(S, "2025 43 sample 2", "angle_missing_part", whole=135, known=[90], n=1, solution=[
+    "90 + ? = 135",
+    "90 + 45 = 135",
+    "? = 45",
+])
+P(S, "2025 44", "per_each_total", n=5, each=["7/8", "5/8", "3/8"], solution=[
+    "5 × 7/8 = 35/8",
+    "5 × 5/8 = 25/8",
+    "5 × 3/8 = 15/8",
+    "35/8 + 25/8 + 15/8 = 75/8 = 9 3/8",
+])
+P(S, "2025 44 sample 2", "per_each_total", n=5, each=["7/8", "5/8", "3/8"], solution=[
+    "7/8 + 5/8 + 3/8 = 15/8",
+    "5 × 15/8 = 75/8 = 9 3/8",
+])
+P(S, "2025 44 sample 3", "per_each_total", n=5, each=["7/8", "5/8", "3/8"], solution=[
+    "7/8 + 5/8 + 3/8 = 15/8 = 1 7/8",
+    "1 7/8 × 5 = 5 35/8 = 9 3/8",
+])
 
 # ============================================================= NYSTP 2026
 P(S, "2026 1", "expanded", n=860327)
@@ -517,13 +857,69 @@ ARROW = drawing(points={"A": (0, 56), "G": (73, 56), "F": (73, 81), "E": (133, 2
 for pair in (("AG", "BC"), ("FG", "EF"), ("BC", "CD"), ("CD", "FG")):
     P(S, f"2026 34 {pair[0]}-{pair[1]}", "lines_relation", figure=ARROW, lines=list(pair))
 P(S, "2026 35", "quotient", a=26908, b=7)
-P(S, "2026 37", "frac_model_read", model=M(12, 29, wholes=3))
+P(S, "2026 37", "frac_model_read", model=M(12, 29, wholes=3), solution=[
+    "2 wholes fully shaded: 2",
+    "the third whole has 5 of its 12 parts shaded",
+    "2 5/12",
+])
 P(S, "2026 38", "angle_measure_drawn", d=129)
-P(S, "2026 40", "symmetry_lines", figure=poly([(40, 0), (80, 0), (80, 40), (120, 40), (120, 80), (80, 80), (80, 120), (40, 120), (40, 80), (0, 80), (0, 40), (40, 40)]))
+P(S, "2026 40", "symmetry_lines", figure=poly([(40, 0), (80, 0), (80, 40), (120, 40), (120, 80), (80, 80), (80, 120), (40, 120), (40, 80), (0, 80), (0, 40), (40, 40)]), solution=[
+    "a line of symmetry splits the figure into two halves that match when folded",
+    "folded down the middle and across the middle: 2 lines",
+    "folded along each diagonal: 2 more",
+    "4 lines of symmetry",
+])
 C(S, "2026 40 explain", "an explanation")
-P(S, "2026 41", "missing_factor", a=3, p=27)
-P(S, "2026 42", "groups_total", k=7, x="5/6")
-P(S, "2026 43", "digit_value_ratio", a=3451, b=3526, g=5)
-P(S, "2026 44 A side", "rect_side_from_area", area=32, side=4)
-P(S, "2026 44 B side", "rect_side_from_area", area=25, side=5)
-P(S, "2026 44 perimeters", "perimeters_compare", r1=(8, 4), r2=(5, 5), note="the unknown sides are the results of the two parts before")
+P(S, "2026 41", "missing_factor", a=3, p=27, solution=[
+    "27 ÷ 3 = b",
+    "b = 9",
+])
+P(S, "2026 41 sample 2", "missing_factor", a=3, p=27, solution=[
+    "3 × b = 27",
+    "b = 9",
+])
+P(S, "2026 41 sample 3", "missing_factor", a=3, p=27, solution=[
+    "27 ÷ 3 = b",
+    "count by 3s: 3, 6, 9, 12, 15, 18, 21, 24, 27",
+    "b = 9",
+])
+P(S, "2026 42", "groups_total", k=7, x="5/6", solution=[
+    "7 × 5/6 = 35/6",
+    "35/6 = 5 5/6",
+])
+P(S, "2026 43", "digit_value_ratio", a=3451, b=3526, g=5, solution=[
+    "the 5 in 3,451 is worth 50",
+    "the 5 in 3,526 is worth 500",
+    "50 × 10 = 500 (500 ÷ 50 = 10)",
+])
+P(S, "2026 43 sample 2", "digit_value_ratio", a=3451, b=3526, g=5, solution=[
+    "50 is 5 tens and 500 is 5 hundreds",
+    "1 hundred = 10 tens, so 500 = 50 tens",
+    "500 = 10 × 50",
+])
+P(S, "2026 43 sample 3", "digit_value_ratio", a=3451, b=3526, g=5, solution=[
+    "50 × 10 = 500",
+    "each place to the left is worth 10 times as much",
+])
+P(S, "2026 44 A side", "rect_side_from_area", area=32, side=4, solution=[
+    "32 ÷ 4 = 8",
+])
+P(S, "2026 44 A side sample 2", "rect_side_from_area", area=32, side=4, solution=[
+    "4 × 8 = 32",
+])
+P(S, "2026 44 B side", "rect_side_from_area", area=25, side=5, solution=[
+    "25 ÷ 5 = 5",
+])
+P(S, "2026 44 B side sample 2", "rect_side_from_area", area=25, side=5, solution=[
+    "5 × 5 = 25",
+])
+P(S, "2026 44 perimeters", "perimeters_compare", r1=(8, 4), r2=(5, 5), note="the unknown sides are the results of the two parts before", solution=[
+    "2 × (4 + 8) = 2 × 12 = 24",
+    "2 × (5 + 5) = 2 × 10 = 20",
+    "24 > 20",
+])
+P(S, "2026 44 perimeters sample 2", "perimeters_compare", r1=(8, 4), r2=(5, 5), note="the unknown sides are the results of the two parts before", solution=[
+    "4 + 8 + 4 + 8 = 24",
+    "5 + 5 + 5 + 5 = 20",
+    "24 > 20",
+])

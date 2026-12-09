@@ -10,10 +10,13 @@ Pictures are given as what is drawn: a shaded model {wholes, parts, shaded} is `
 spaced marks numbered from 0, the marks in `labels` labelled, and a point at mark `point` (or `points`).
 """
 FORMS = {}
+CLASHES = []   # an id defined twice: collect.py reports it
 
 
 def form(fid, givens, asks):
-    assert fid not in FORMS, fid
+    if fid in FORMS:
+        CLASHES.append(fid)
+        return
     FORMS[fid] = (givens, asks)
 
 
