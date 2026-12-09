@@ -1,0 +1,96 @@
+{
+  "problem": "qd57c7c1532",
+  "solution": "s1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "for the given lines meeting at C, one of them CA: through P, PD parallel to the other line CB, meeting CA at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DA cut off on CA beyond D equal to CD, so D is the middle point of CA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "AP joined and produced to meet CB at B: AB is the line through P proposed as cutting off the least triangle ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "any other line through P, meeting CA at R and CB at Q; through A, AM parallel to CB, meeting RQ at M",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AP equals PB, as PD passes through the middle point D of CA parallel to CB in triangle ACB",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle APM equals angle BPQ, AB and MQ cutting at P",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle AMP equals angle BQP, AM being parallel to CB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles APM and BPQ are equal, having two angles and the sides AP, PB opposite the equal angles at M and Q equal",
+      "answers": "q2450739466"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "triangle APR contains triangle APM, so it is greater than APM, and so greater than triangle BPQ"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "adding the quadrilateral CAPQ to each, triangle CQR is greater than triangle CBA; so AB makes the least triangle"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s10"
+  ]
+}

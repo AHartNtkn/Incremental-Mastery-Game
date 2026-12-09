@@ -1,0 +1,160 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "s8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with CB the greater line: CD cut off from CB equal to the less",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A on BC produced through C, with CA equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square CEFB on CB, F opposite C",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the diagonal BE of the square CEFB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "through D, the straight line DGH parallel to CE, meeting BE at G and EF at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "through G, the straight line KGL parallel to CB, meeting CE at K and BF at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "through A, a straight line parallel to CE, meeting LK produced; the rectangle on AC between AB and that line is AK, and the rectangle on AD is AG",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "KH (= KGHE) and DL (= DBLG) are squares, being parallelograms about the diagonal BE of the square CF; so DG = DB",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "KG = CD, as opposite sides of the parallelogram CDGK; so KH is the square on CD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "square on CB - square on CD = CF - KH = the gnomon CLH = CL + GF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "CL = AK, being parallelograms on the equal bases CB and AC between the same parallels AB and the line through K, G, L",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "GF = CG, being the complements of the parallelograms about the diagonal BE of CF",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "square on CB - square on CD = AK + CG = AG"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8",
+        "s13"
+      ],
+      "produces": "AG = rectangle AD, DG = rectangle AD, DB, as DG = DB"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AD = AC + CD = CB + CD, the sum of the two lines"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DB = CB - CD, the difference of the two lines"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "the difference of the squares on CB and CD equals the rectangle contained by their sum AD and their difference DB"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "problem": "q8b714496d6",
+  "solution": "s2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "TT', a straight line through A touching both circles at A",
+      "answers": "q8849b1e07b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "M, the point where AR meets the inner circle again"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angle MAT = angle MPA, the angle between the tangent AT and the chord AM of the inner circle being equal to the angle in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angle MAT (= angle RAT) = angle RQA = angle PQA, the angle between the tangent AT and the chord AR of the outer circle being equal to the angle in the alternate segment, and P lying on QR",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angle APQ = angle AMP, the angle between the tangent PQ and the chord PA of the inner circle being equal to the angle in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangles APQ and AMP, angle PQA = angle MPA and angle APQ = angle AMP, so the third angles PAQ and PAM are equal",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "angle PAQ = angle PAR, as M lies on AR: PQ and PR subtend equal angles at A"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

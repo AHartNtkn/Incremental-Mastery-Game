@@ -1,0 +1,47 @@
+{
+  "problem": "q784542abca",
+  "solution": "s1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": ["given:g1", "given:g2"],
+      "produces": "whether the line AB meets the circle: if it does, the tangents from its points have no least length and there is nothing to find; the rest takes AB not meeting the circle",
+      "decides": ["s2"]
+    },
+    {
+      "id": "s2",
+      "works_on": ["given:g1", "given:g2"],
+      "produces": "for any point E of AB, ED the tangent touching the circle at D, C the centre: CD is perpendicular to DE",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": ["s2"],
+      "produces": "the squares on DE and DC together equal the square on CE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": ["given:g2", "s3"],
+      "produces": "CD, a radius, is the same wherever E is, so the square on DE increases and decreases with the square on CE: DE is least when CE is least"
+    },
+    {
+      "id": "s5",
+      "works_on": ["given:g1", "s4"],
+      "produces": "CE is least, and so DE is least, when CE is perpendicular to AB",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s6",
+      "works_on": ["given:g1", "given:g2", "s5"],
+      "produces": "CE drawn from the centre C perpendicular to AB, meeting it at E"
+    },
+    {
+      "id": "s7",
+      "works_on": ["given:g2", "s6"],
+      "produces": "from E, ED drawn touching the circle at D: the least tangent from a point of AB",
+      "answers": "q36dd9e88a9"
+    }
+  ],
+  "answer": ["s7"]
+}

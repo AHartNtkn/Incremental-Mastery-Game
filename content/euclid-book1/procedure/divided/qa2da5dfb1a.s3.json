@@ -1,0 +1,61 @@
+{
+  "problem": "qa2da5dfb1a",
+  "solution": "s3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with the chords AD and BC of circle ABCD produced to meet at E: through D, the straight line DF parallel to BC, meeting the circle again at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "arc FB equals arc DC, as they are intercepted between the parallel chords DF and BC",
+      "answers": "q1d6b4b7af9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "arc AF is the difference of arcs AB and DC (arc AF = arc AB - arc FB = arc AB - arc DC)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ADF equals angle AEB, as AE meets the parallels DF and BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "with O the centre: angle ADF at the circumference is half angle AOF at the centre on the same arc AF",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AEB is half angle AOF, the angle at the centre on arc AF, the difference of the intercepted arcs AB and DC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}
