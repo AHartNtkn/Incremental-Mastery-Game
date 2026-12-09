@@ -77,11 +77,14 @@ def brief(subject, sid):
             f"2. Try givens with `cd content/{subject}/procedure && python3 tools/problems.py solve '{sid}' '<givens json>'`. "
             "It prints the taught method worked on them, or why they are refused. Look at the worked solution and at the "
             "problem on the component.",
-            "3. Where a well-known wrong method of the skill, documented by a source, is not yet in wrong.py, add it there "
-            "with its source, as that file's rules say.",
+            "3. Find the skill's well-known wrong methods: those that research on learners documents as common for this "
+            "skill (search the literature on the web where wrong.py's sources don't cover it). Add each one not yet in "
+            "wrong.py, with its source added to that file's list, as its rules say. A wrong method you reasoned out "
+            "yourself, with no source, is not listed, but your problem may still defeat it.",
             f"4. Add it: `python3 procedure/problem_brief.py {subject} add '{sid}' '<givens json>' '<why>'`, from the "
             "repository root. `why` says the case it shows and the wrong methods it is there to defeat.",
-            "5. Look at the whole problem once more, and change it if any part of it isn't something you're proud of.", ""]
+            "5. Open the screenshot look.ts wrote and look at your problem as the player will see it. Then look at the whole "
+            "problem once more, and change it if any part of it isn't something you're proud of.", ""]
     return "\n".join(out)
 
 

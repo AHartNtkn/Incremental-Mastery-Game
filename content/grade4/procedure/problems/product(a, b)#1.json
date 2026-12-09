@@ -1,0 +1,19 @@
+{
+ "node": "product(a, b)#1",
+ "problems": [
+  {
+   "givens": {
+    "a": 600,
+    "b": 50
+   },
+   "why": "Case: a term times a term, both with zeros, whose digit product (6 x 5 = 30) itself ends in a zero, so the answer 30,000 has more zeros than either factor shows and the place-value arithmetic (hundreds times tens = thousands) has to be done, not a zero count. Defeats: multiplying the nonzero digits and appending only the factors zeros (3,000), appending zeros of one factor only (300 or 3,000), and the digit-fact alone (30); no documented wrong method was added to wrong.py."
+  },
+  {
+   "givens": {
+    "a": 5,
+    "b": 80
+   },
+   "why": "Case: a one-digit number times a number at a place (digit times tens), where the digit fact 5 x 8 = 40 itself ends in a zero, so the answer 400 has two zeros though the second factor shows one; the fact must be written in its tens place, not a zero count. Defeats: the digit fact alone (40), the fact with only the factor zero appended and the fact zero dropped (40 or 4 x 10 = 40 reading), appending a zero to 5x8 as 5x80 -> 4 then 0 (40), and appending two zeros (4000)."
+  }
+ ]
+}
