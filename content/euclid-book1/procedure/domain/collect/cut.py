@@ -13,11 +13,16 @@ gives "solutions" with "where": "after each question"), it runs from the place's
     many lower-case letters as capitals, so a running head is not taken for it;
   - the line saying the proof is finished (END), unless the next line goes on with another case (GOON).
 cut_fixes.json then records what reading each cut found:
-  "bare"   places whose cut holds only the problem as stated, with no solution: not solved;
+  "bare"   places whose cut holds no full solution, only the problem as stated, a remark on it, or a pointer to
+           another result: not solved;
+  "shared" groups of places one text solves each of, such as one proof written for two propositions: only these
+           may have the same cut;
+  "illegible"  places whose solution the copy read has lost to its OCR, so the steps cannot be followed: not solved;
   "end"    places whose solution goes on past where the rules above stop it: its last line.
 
   "lines"  places whose solution does not start at the place's line (several places on one line, or a solution
-           printed further on): its first and last line.
+           printed further on): its first and last line, or a list of [first, last] spans read in order when the
+           solution's own lines are interleaved with another's (notation set once and used by several).
 
 Where the source prints its solutions apart from the problems (a part whose "solutions" has another "where"),
 cut_fixes.json "lines" gives, for each place it solves, the first and last line of its solution; a place of such
@@ -56,6 +61,15 @@ def running_head(line):
         any(sum(c.isupper() for c in w) >= 3 for w in words)
 
 
+# a page's running head that names the book in mixed case ("116  Euclid's  Elements.", "Lardner's Euclid, p. 91")
+BOOK_HEAD = re.compile(r"^\W*[\dIlOoSi> ]{0,5}[^=+<>]{0,12}\b[EB][uo][cefo][lI1i][il1]d\W{0,3}s?\s+([A-Za-z]{0,3}(lem|LEM|lrof|lbm|lkm|rof)\w*|p\.\s*\d+)[^=+<>]{0,20}$")
+
+
+def book_head(line):
+    t = line.strip()
+    return len(t) <= 50 and bool(BOOK_HEAD.match(t))
+
+
 # a page's title on a line of its own, in capitals; words a solution itself puts in capitals are kept
 KEEP = re.compile(r"^\W*(CONSTRUCTION|CONST|PROOF|DEM|OTHERWISE|DEMONSTRATION|ANALYSIS|SYNTHESIS|ALGEBRAICAL|"
                   r"CORRESPONDING|NOTE|CASE|COR|SCHOLIUM|CONVERSE|DISCUSSION|HENCE|THEREFORE|GIVEN|REQUIRED|TO PROVE)")
@@ -82,7 +96,24 @@ def question_number(number, in_place_exam):
         q = number.split(".")
         return int(q[1]) if len(q) > 1 and q[1].isdigit() else None
     m = re.fullmatch(r'\D*?(\d+)', number)
-    return int(m.group(1)) if m else None
+    if m:
+        return int(m.group(1))
+    m = re.search(r'(Schol|Use|Cor)\.?\s*(\d+|[IVX]+)$', number)   # a numbered remark after a proposition
+    if m and (m.group(2).isdigit() or m.group(2) in ROMAN):
+        return Remark(m.group(2))
+    return None
+
+
+class Remark(int):
+    """The number of a remark in a numbered list after a proposition ("2.", "II."): the next one is looked for in
+    the same numerals, and only with its full stop, since the scan reads an angle sign as a 4."""
+    def __new__(cls, numeral):
+        self = super().__new__(cls, int(numeral) if numeral.isdigit() else ROMAN[numeral])
+        self.roman = not numeral.isdigit()
+        return self
+
+
+ROMAN = {r: i for i, r in enumerate("I II III IV V VI VII VIII IX X XI XII XIII".split(), 1)}
 
 
 def rows(path):
@@ -98,7 +129,11 @@ def rows(path):
 
 
 def cut(lines, a, hard, n):
-    nxt = re.compile(r'^\s*\(?(%s)\)?\s*[.,]?\s+\S' % "|".join(str(n + j) for j in (1, 2, 3))) if n else None
+    if isinstance(n, Remark):
+        nums = [r for r, i in ROMAN.items() if n < i <= n + 3] if n.roman else [str(n + j) for j in (1, 2, 3)]
+        nxt = re.compile(r'^\s*(%s)\.\s*\S' % "|".join(nums))
+    else:
+        nxt = re.compile(r'^\s*\(?(%s)\)?\s*[.,]?\s+\S' % "|".join(str(n + j) for j in (1, 2, 3))) if n else None
     for i in range(a + 2, hard):
         t = lines[i - 1]
         if HEAD.match(t) or (nxt and nxt.match(t) and
@@ -128,10 +163,11 @@ CITED_OPEN = re.compile(r"(\S+[ \t]+){0,2}\S*\bPaps?\b[ \t,.]*[\w'\"^]{0,6}[ \t,
 
 def text(lines, a, b, names=()):
     body = [t.rstrip() for t in lines[a - 1:b]
-            if not (running_head(t) or title_line(t) or page_mark(t) or FOOTNOTE.match(t))]
+            if not (running_head(t) or book_head(t) or title_line(t) or page_mark(t) or FOOTNOTE.match(t))]
     out = CITED_OPEN.sub("", CITED.sub("", "\n".join(body)))
     for n in names:
         out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b", "—", out)
+    out = re.sub(r"\(\s*—\s*\)|\[\s*—\s*\]", "", out)   # an attribution in brackets that was only a name
     return re.sub(r'\n{3,}', '\n\n', out).strip()
 
 
@@ -166,7 +202,7 @@ def cuts(dirs):
         seen = [n for n, _ in rs]
         keys = [n if seen.count(n) == 1 else f"{n}@{at}" for n, at in rs]   # a number used twice: number@line
         numbers = set(keys)
-        for kind in ("bare", "end"):
+        for kind in ("bare", "illegible", "end"):
             for n in set(fixes[kind].get(key, {})) - numbers:
                 errs.append(f"cut_fixes.json {kind} {key}: {n} is no place")
         for n in set(apart) - numbers:
@@ -174,15 +210,26 @@ def cuts(dirs):
         bounds = sorted(placed[doc] | {q["lines"][1] + 1})
         got = {}
         for n, (_, at) in zip(keys, rs):
+            if n in fixes["illegible"].get(key, []):
+                continue
             if n in apart:
-                a, b = apart[n]
-                got[n] = {"lines": [a, b], "text": text(lines, a, b, fixes["names"]), "hard": b, "doc": doc}
+                spans = apart[n] if isinstance(apart[n][0], list) else [apart[n]]
+                got[n] = {"lines": apart[n], "text": "\n".join(text(lines, a, b, fixes["names"]) for a, b in spans),
+                          "hard": spans[-1][1], "doc": doc}
             elif in_place:
                 if n in fixes["bare"].get(key, []):
                     continue
                 hard = min([b for b in bounds if b > at] or [at + 1])
                 b = fixes["end"].get(key, {}).get(n) or cut(lines, at, hard, question_number(n, q["kind"] != "worked example"))
                 got[n] = {"lines": [at, b], "text": text(lines, at, b, fixes["names"]), "hard": hard - 1, "doc": doc}
+        shared = [set(g) for g in fixes.get("shared", {}).get(key, [])]
+        by_span = {}
+        for n, o in got.items():
+            by_span.setdefault(json.dumps(o["lines"]), []).append(n)
+        for span, ns in by_span.items():
+            if len(ns) > 1 and set(ns) not in shared:
+                errs.append(f"{key}: {', '.join(ns)} share the cut {span}; give each its own lines, mark the ones it "
+                            f"does not solve bare, or list them under cut_fixes.json shared")
         out[key] = got
     return out, errs
 
