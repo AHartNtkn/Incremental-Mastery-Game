@@ -1,31 +1,12 @@
-# Book I domain: what the skill side reads
+# Book I domain: which problems belong to the subject
 
-D is the set of problems the mastery target asks for: the target the
-project lead chose on 2026-11-24 is to *use Book I's results and solve new
-riders; Euclid's own proofs are practice material, not things to memorize*
-(the project lead's words (file removed 2026-12-07; see git history) §10). The sample stage
-(`procedure/tasks.md` row 1) samples D and writes all of it that the skill
-side reads into `procedure/domain/statements.json`; its sources, search and
-screen are its own record (`procedure/domain/README.md`), which the skill
-side never opens (`procedure/tasks.md` row 2).
-
-## What `statements.json` holds
-
-One entry per problem of the sample:
-
-- a traced problem: `id` (its family's id, one sampled problem per family),
-  `family`, `params` (its figure in the family's parameters) and `weight`;
-- a requested result no family names yet: `id` (`u` and a digest of its
-  words), `family` null, `statement` (the requested result in our words, the
-  whole statement and nothing else) and `weight`.
-
-A weight is the number of sampled parts that ask for the problem, a part
-read in several ways sharing its one part among its readings
-(note 50 H4), so the weights are D's frequencies. A part that asks only to
-reproduce a statement of the text has weight 0 and is not listed (the
-project lead's target; decision of 2026-11-26 in the decisions log (removed 2026-12-08; see git history)).
-Nothing in an entry, its id or the order of the file says where a problem
-was found.
+D is the set of problems the mastery target asks for. The target, chosen by
+the project lead on 2026-11-24, is to *use Book I's results and solve new
+riders; Euclid's own proofs are practice material, not things to memorize*.
+So a problem that asks only to reproduce a statement of the text is not in D.
+The trace test and the readings below say which other problems are in D.
+Collecting (P step 1) applies them to every problem the sources set, and
+keeps those in D in `procedure/domain/collect/`.
 
 ## The trace test (note 39 S3, note 134 C4)
 
@@ -103,7 +84,7 @@ read the same way in every family:
 - *Rectangle.* The term is defined two ways: as a right-angled
   parallelogram, and as an oblong (all its angles right angles, not all its
   sides equal). The two readings give different hypotheses, so a problem
-  about "a rectangle" is two problems sharing its weight, ½ each
+  about "a rectangle" is two problems, one for each reading
   (`rectangle_point_squares`: a parallelogram with one right angle, the
   others by I.29; `rectangle_point_squares_oblong`: four right angles, the
   parallels by I.28, width and height unequal).
