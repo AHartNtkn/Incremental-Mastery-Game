@@ -104,6 +104,7 @@ def brief(subject, sid):
             "## What you hand back", "",
             f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
+            "- Its `moves(state)`: every state one drop in it leads to, the same target states its drag specs offer (note 169 §3).",
             "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
             "and checks each move's record with the judge.",
             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
@@ -114,7 +115,20 @@ def brief(subject, sid):
             "- In your report, for each own step: the one drag that does it, what the player supplies in it, and why that is not "
             "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "
             "columns to drop on for a step whose result is a place is such a set.",
+            # Posing the problems on the component (added 2026-12-09). 1. The failure: product(a, b)#1's component,
+            # handed back, worked out its own step pv.term itself, so a guesser passed every posing; nothing showed it until
+            # packaging. 2. It can't be prevented at the source: whether a drop leaves the player a choice depends on the
+            # component's whole state space, which only replaying the skill's problems on it shows. 3. The packager is
+            # the stage's own tool and runs in seconds, against a component rebuilt after packaging. 4. Removed if it
+            # catches no real problem in its first 20 components.
+            f"- Pose the skill's problems on it: from `interfaces/`, `npm run -s package-library -- {subject}`. Every finding that "
+            "names this skill is yours to clear: a problem the component can't do as its worked solution does it, an own step the "
+            "component works out itself (note 163 test 2), or a guessing rate above MAX_GUESS (note 170).",
             "- If no component can pass note 163 tests 1 and 2 for some own step, build nothing and report the step and why.", ""]
+    path = ROOT / "interfaces" / "src" / "library" / subject / f"{module_name(sid)}.tsx"
+    if path.exists():
+        out += ["## The file there now", "", f"`{path.relative_to(ROOT)}` was built for an earlier definition of this skill. "
+                "Build the component again to the definition above; keep only what still meets it.", ""]
     return "\n".join(out)
 
 
