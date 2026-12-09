@@ -2,39 +2,56 @@ KIND = "relation"
 
 
 def solve():
-    # ABCD with AB equal to AD and CB equal to CD (the second part's hypothesis; then AC bisects BD, the first
-    # part's): A and C on an oblique line, M on AC nearer A than C (so M is not the middle of AC), B and D the
-    # reflections of each other in AC. P, Q, R, S the middle points of DA, AB, BC, CD; PR and QS (drawn by the statement) cut at O, which the
-    # learner marks: O is not a given point, since the figure would then show it on AC, what is to be proved.
+    # The item states two hypotheses, so two traces, each on its own figure: (1) a quadrilateral ABCD whose
+    # diagonal AC bisects BD at M (the diagonals then cut one another, so ABCD is convex), with P, Q, R, S the
+    # middle points of DA, AB, BC, CD and PR, QS cutting at O: AC passes through O. (2) AB equal to AD and CB
+    # equal to CD (AC then bisects BD, so the figure is again convex): PQRS is a rectangle.
+    g1 = figure(False)
+    g2 = figure(True)
+    return g1, [("midlines", through_o(g1)), ("rectangle", rectangle(g2))]
+
+
+def figure(kite):
+    """A and C on an oblique line, M on AC nearer A than C (so M is not the middle of AC), B and D at equal
+    distances from M on a straight line through M: oblique to AC in the first figure, at right angles to it
+    in the kite, where B and D are reflections of each other in AC."""
     import math
     A0, C0 = (0.14, 0.3), (0.9, 0.62)
     u = (C0[0] - A0[0], C0[1] - A0[1])
     L = math.hypot(*u)
-    e, n = (u[0] / L, u[1] / L), (-u[1] / L, u[0] / L)
+    e = (u[0] / L, u[1] / L)
+    th = math.radians(90 if kite else 63)
+    n = (e[0] * math.cos(th) - e[1] * math.sin(th), e[0] * math.sin(th) + e[1] * math.cos(th))
     f, h = 0.36 * L, 0.33 * L
     M0 = (A0[0] + f * e[0], A0[1] + f * e[1])
     B0 = (M0[0] + h * n[0], M0[1] + h * n[1])
     D0 = (M0[0] - h * n[0], M0[1] - h * n[1])
     mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
     P0, Q0, R0, S0 = mid(D0, A0), mid(A0, B0), mid(B0, C0), mid(C0, D0)
-    O0 = mid(P0, R0)
-    g = {k: pt(k, *v) for k, v in (("A", A0), ("B", B0), ("C", C0), ("D", D0), ("M", M0),
-                                   ("P", P0), ("Q", Q0), ("R", R0), ("S", S0))}
-    g.update(segs("AB", "BC", "CD", "DA", "AC", "BD", "PR", "QS"))
-    g.update(l1=P.line_fact("A", "M", "C"), l2=P.line_fact("B", "M", "D"),
-             l3=P.line_fact("D", "P", "A"), l4=P.line_fact("A", "Q", "B"), l5=P.line_fact("B", "R", "C"),
+    pts = (("A", A0), ("B", B0), ("C", C0), ("D", D0), ("P", P0), ("Q", Q0), ("R", R0), ("S", S0))
+    g = {k: pt(k, *v) for k, v in pts + ((() if kite else (("M", M0),)))}
+    g.update(segs("AB", "BC", "CD", "DA", "AC", "BD") if kite else segs("AB", "BC", "CD", "DA", "AC", "BD", "PR", "QS"))
+    g.update(l3=P.line_fact("D", "P", "A"), l4=P.line_fact("A", "Q", "B"), l5=P.line_fact("B", "R", "C"),
              l6=P.line_fact("C", "S", "D"),
-             h1=eq([seg("B", "M")], [seg("M", "D")]),
              h2=eq([seg("D", "P")], [seg("P", "A")]), h3=eq([seg("A", "Q")], [seg("Q", "B")]),
-             h4=eq([seg("B", "R")], [seg("R", "C")]), h5=eq([seg("C", "S")], [seg("S", "D")]),
-             h6=eq([seg("A", "B")], [seg("A", "D")]), h7=eq([seg("C", "B")], [seg("C", "D")]),
-             goal=[P.norm(["line", "AOC"]), ["pg", P.fig_name("pg", "PQRS")],
-                   eq([ang("P", "Q", "R")], ["R"]), eq([ang("R", "S", "P")], ["R"]),
-                   eq([ang("S", "P", "Q")], ["R"]), eq([ang("Q", "R", "S")], ["R"])])
-    t, (A, B, C, D, M, Pp, Q, R, S) = setup(g, *"ABCDMPQRS")
+             h4=eq([seg("B", "R")], [seg("R", "C")]), h5=eq([seg("C", "S")], [seg("S", "D")]))
+    if kite:
+        g.update(h6=eq([seg("A", "B")], [seg("A", "D")]), h7=eq([seg("C", "B")], [seg("C", "D")]),
+                 goal=[["pg", P.fig_name("pg", "PQRS")],
+                       eq([ang("P", "Q", "R")], ["R"]), eq([ang("R", "S", "P")], ["R"]),
+                       eq([ang("S", "P", "Q")], ["R"]), eq([ang("Q", "R", "S")], ["R"])])
+        g["_M"] = M0
+    else:
+        g.update(l1=P.line_fact("A", "M", "C"), l2=P.line_fact("B", "M", "D"), h1=eq([seg("B", "M")], [seg("M", "D")]),
+                 goal=[P.norm(["line", "AOC"])])
+        g["_O"] = mid(P0, R0)
+    return g
+
+
+def parallelogram(t, A, B, C, D, Pp, Q, R, S):
+    """PQRS is a parallelogram: its sides join the middle points of the sides of ABCD. Returns the
+    parallelogram's step and the parallels QP | BD, QR | AC."""
     h = t.g
-    O = t.step("g.mark", [t.segs["PR"], t.segs["QS"], Pp, R, Q, S], "mark O, where PR and QS cut one another", result=pt("O", *O0))
-    # ---- PQRS is a parallelogram
     pQP, _ = s4_midline(t, A, B, D, Q, Pp, h("h3"), h("h2"),
                         "Q and P are the middle points of AB and AD: QP is parallel to BD")
     pRS, _ = s4_midline(t, C, B, D, R, S, h("h4"), h("h5"),
@@ -47,6 +64,15 @@ def solve():
     a2 = t.step("I.30", i30(t, pQR, pPS), "QR and PS are both parallel to AC, so QR is parallel to PS")
     pg = t.step("def.parallelogram_from", [Pp, Q, R, S, a1, a2],
                 "its opposite sides are parallel: PQRS is a parallelogram")
+    return pg, pQP, pQR, a2
+
+
+def through_o(g):
+    O0 = g.pop("_O")
+    t, (A, B, C, D, M, Pp, Q, R, S) = setup(g, *"ABCDMPQRS")
+    h = t.g
+    O = t.step("g.mark", [t.segs["PR"], t.segs["QS"], Pp, R, Q, S], "mark O, where PR and QS cut one another", result=pt("O", *O0))
+    pg = parallelogram(t, A, B, C, D, Pp, Q, R, S)[0]
     _, eQO = s4_pg_diagonals_bisect(t, pg, Pp, Q, R, S, O,
                                     "PR and QS are the diagonals of the parallelogram PQRS and cut at O: they bisect one another, so QO equals OS")
     # ---- AC passes through O
@@ -76,7 +102,17 @@ def solve():
                 "together equal to two right angles: MO and ON are in one straight line")
     t.step("post.1.one_line", [c3, M, N, A, C, O],
            "M and N are on AC, and two straight lines cannot enclose a space: the straight line MON is AC, so AC passes through O")
-    # ---- with AB equal to AD and CB equal to CD, PQRS is a rectangle
+    return t
+
+
+def rectangle(g):
+    M0 = g.pop("_M")
+    t, (A, B, C, D, Pp, Q, R, S) = setup(g, *"ABCDPQRS")
+    t.goal = g["goal"]
+    h = t.g
+    pg, pQP, pQR, a2 = parallelogram(t, A, B, C, D, Pp, Q, R, S)
+    M = t.step("g.mark", [t.segs["AC"], t.segs["BD"], A, C, B, D], "mark M, where the diagonals AC and BD cut one another",
+               result=pt("M", *M0))
     d1 = t.step("ax.common", [A, C], "AC is common to the triangles BAC and DAC")
     d2 = t.step("I.8", [h("h6"), d1, h("h7")],
                 "BA, AC equal DA, AC and the base BC equals the base DC: the angles BAC and DAC are equal")
@@ -115,7 +151,7 @@ def solve():
     t.step("ax.trans", [pick(k, eq([ang("S", "P", "Q")], [ang("Q", "R", "S")])), q3],
            "the angle QRS equals the angle SPQ, so it is a right angle: the parallelogram PQRS has all its angles right, "
            "and is a rectangle")
-    return g, [("midlines", t)]
+    return t
 
 
 def line_x(t, a, b, c, d):

@@ -1,13 +1,12 @@
 """Helpers for worker s9's lemmas and solutions (no lemma here).
 
-Point names are single capital letters. A step that cites a proposition has its proof written beneath it, and
-that proof may name points of its own, so a solution never fixes a point's letter before the step that makes
-the point: it takes the letter then, from the letters no point of the trace uses."""
+A point a lemma makes takes a name no point of the trace uses (trace.fresh, through s9_letters); a solution names
+the points it makes itself."""
 
 
 def s9_letters(t, k, avoid=""):
-    """k letters no point of the trace (or `avoid`) is named by: fresh_names' order, then the capitals it leaves
-    out, never R (the right angle's term)."""
+    """k names no point of the trace (or `avoid`) uses: fresh_names' order, then the capitals it leaves out, then
+    trace.fresh's small letters; never R (the right angle's term)."""
     used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens) | set(avoid)
     return trace.fresh(t, k, avoid=used, prefer="EFGHKLMNPQSTUVWXYZOIJABCD")
 
@@ -19,18 +18,19 @@ def s9_extras(t, facts, named):
     return [t.points[n] for n in dict.fromkeys(order) if n not in named]
 
 
-def s9_parallel(t, Pr, Ar, Br, Cr, Dr, reason, then=(), line=None):
-    """Through P draw the parallel to AB (I.31) and mark where it meets the straight line CD: parallel_meet,
-    with the letters of the point naming the parallel and of the meeting point taken when each is made.
+def s9_parallel(t, Pr, Ar, Br, Cr, Dr, reason, then=(), line=None, name=None, avoid=""):
+    """Through P draw the parallel to AB (I.31) and mark where it meets the straight line CD: parallel_meet.
+    `name` names the meeting point (by default a letter no point uses); the point naming the parallel takes a
+    letter no point uses and none in `avoid` (the names the solution gives the points it makes later).
     `line`: the parallel drawn by an earlier call. Returns (the point, the fact PE parallel to AB, the line)."""
     m = t.coords
     Pn, An, Bn, Cn, Dn = (x.value["pt"] for x in (Pr, Ar, Br, Cr, Dr))
     if line is None:
-        aux = s9_letters(t, 1)[0]
+        aux = s9_letters(t, 1, avoid=avoid + (name or ""))[0]
         k0 = P.WANT["c.I31.line"]([Pr.value, Ar.value, Br.value], aux)[0]
         hit = _line_meet(m[Pn], k0, m[Cn], m[Dn])[0]
         K = free_point(t, "c.I31.line", [Pr, Ar, Br], aux, reason, avoid=[hit],
                        avoid_lines=[(m[Cn], m[Dn])] + [(m[c.value["pt"]], m[d.value["pt"]]) for c, d in then])
         line = {"K": K, "aux": aux, "fact": pick(K, P.par(Pn + aux, An + Bn)), "rays": {}}
-    name = s9_letters(t, 1)[0]
+    name = name or s9_letters(t, 1, avoid=avoid)[0]
     return parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, None, line=line)

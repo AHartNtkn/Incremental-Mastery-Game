@@ -11,7 +11,7 @@ def s4_midline(t, A, B, C, D, E, hD, hE, reason):
         if not t.drawn(d, e):
             t.step("g.join", [D, E], f"join {d}{e}")
         ray = t.produce(D, E, f"produce {d}{e} beyond {e}")
-        f = s4_fresh(t, 1)[0]
+        f = trace_fresh(t, 1)[0]
         F = t.tool("c.I3", [ray, D, E, D, E], f, f"from {d}{e} produced cut off {e}{f} equal to {d}{e}")
         t.step("g.join", [C, F], f"join {c}{f}")
         eEF = pick(F, eq([seg(e, f)], [seg(d, e)]))

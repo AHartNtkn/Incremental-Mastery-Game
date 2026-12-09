@@ -17,7 +17,7 @@ def s4_ii5(t, A, B, C, D, hC, reason, away=None, as_rect=None):
     a, b, c, d = (x.value["pt"] for x in (A, B, C, D))
     with t.use("lem:rectangle_unequal_parts_with_square_between", reason):
         m = t.coords
-        e_, f_ = s4_fresh(t, 2)
+        e_, f_ = trace_fresh(t, 2)
         # the square on CB: CEFB, E next to C and F next to B
         left = P.cross(P.sub(m[c], m[b]), P.sub(m[away.value["pt"]], m[b])) > 0 if away is not None else False
         if not left:
@@ -27,8 +27,7 @@ def s4_ii5(t, A, B, C, D, hC, reason, away=None, as_rect=None):
         E, F = t.points[e_], t.points[f_]
         R = {a: A, b: B, c: C, d: D, e_: E, f_: F}
         for x, y in ((c, e_), (e_, f_), (f_, b)):
-            if not t.drawn(x, y):
-                t.step("g.join", [R[x], R[y]], f"join {x}{y}")
+            t.step("g.join", [R[x], R[y]], f"join {x}{y}")
         sqf = pick(sq, P.facts_of(sq.value)[0])
         nm = sqf.value[1]
         pgS, right, (q1, q2) = square_is_pg(t, sqf, nm, R, pars=True)
@@ -49,12 +48,12 @@ def s4_ii5(t, A, B, C, D, hC, reason, away=None, as_rect=None):
         m = t.coords
         # through D the parallel to CE, meeting BE at H and EF at G
         hits = [_line_meet(m[d], P.add_at(m[d], P.sub(m[e_], m[c]), 1.0), m[x], m[y])[0] for x, y in ((b, e_), (e_, f_))]
-        x1 = s4_fresh(t, 1)[0]
+        x1 = trace_fresh(t, 1)[0]
         X1 = free_point(t, "c.I31.line", [D, C, E], x1, f"through {d} draw {d}{x1} parallel to {c}{e_}", avoid=hits,
                         avoid_lines=[(m[b], m[e_]), (m[e_], m[f_])])
-        h_ = s4_fresh(t, 1)[0]
+        h_ = trace_fresh(t, 1)[0]
         H = line_meet(t, D, X1, B, E, h_)
-        g_ = s4_fresh(t, 1)[0]
+        g_ = trace_fresh(t, 1)[0]
         G = line_meet(t, D, X1, E, F, g_)
         R.update({h_: H, g_: G})
         pD = pick(X1, P.par(d + x1, c + e_))
@@ -63,12 +62,12 @@ def s4_ii5(t, A, B, C, D, hC, reason, away=None, as_rect=None):
         # through H the parallel to AB, meeting CE at L and BF at M
         m = t.coords
         hits = [_line_meet(m[h_], P.add_at(m[h_], P.sub(m[b], m[a]), 1.0), m[x], m[y])[0] for x, y in ((c, e_), (b, f_))]
-        x2 = s4_fresh(t, 1)[0]
+        x2 = trace_fresh(t, 1)[0]
         X2 = free_point(t, "c.I31.line", [H, A, B], x2, f"through {h_} draw {h_}{x2} parallel to {a}{b}", avoid=hits,
                         avoid_lines=[(m[c], m[e_]), (m[b], m[f_])])
-        l_ = s4_fresh(t, 1)[0]
+        l_ = trace_fresh(t, 1)[0]
         L = line_meet(t, H, X2, C, E, l_)
-        m_ = s4_fresh(t, 1)[0]
+        m_ = trace_fresh(t, 1)[0]
         M = line_meet(t, H, X2, B, F, m_)
         R.update({l_: L, m_: M})
         pH = pick(X2, P.par(h_ + x2, a + b))
@@ -77,10 +76,10 @@ def s4_ii5(t, A, B, C, D, hC, reason, away=None, as_rect=None):
         # through A the parallel to CE, meeting LH produced at K
         m = t.coords
         hit = _line_meet(m[a], P.add_at(m[a], P.sub(m[e_], m[c]), 1.0), m[h_], m[l_])[0]
-        x3 = s4_fresh(t, 1)[0]
+        x3 = trace_fresh(t, 1)[0]
         X3 = free_point(t, "c.I31.line", [A, C, E], x3, f"through {a} draw {a}{x3} parallel to {c}{e_}", avoid=[hit],
                         avoid_lines=[(m[h_], m[l_])])
-        k_ = s4_fresh(t, 1)[0]
+        k_ = trace_fresh(t, 1)[0]
         K = line_meet(t, A, X3, H, L, k_)
         R[k_] = K
         pAK = t.step("fig.par_on_line", [pick(X3, P.par(a + x3, c + e_)), A, X3, K],

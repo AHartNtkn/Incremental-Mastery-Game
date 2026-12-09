@@ -1,4 +1,4 @@
-# The proofs of I.35-I.41 and I.43, of the constructions of I.42 and I.46, of I.47 and of the lemmas on squares
+# The proofs of I.35-I.41 and I.43, of the constructions of I.42, I.44, I.45 and I.46, of I.47, I.48 and of the lemmas on squares
 # (tools/props.py runs this file in its namespace: proof, P, Ref, fresh, byfact, pick, pt_of and the term helpers).
 # Every helper here is named _d_* so that no other group's file overwrites it.
 import math as _d_math
@@ -471,12 +471,13 @@ def i43(t, inputs, result):
 
 # ---------------------------------------------------------------- shared constructions
 
-def _d_free(t, rule, ins, name, reason, avoid=(), past=(), avoid_lines=()):
+def _d_free(t, rule, ins, name, reason, avoid=(), past=(), avoid_lines=(), away=None):
     """A construction whose point only names its line (P.FREE_ON), its point taken where the learner chooses:
     solve.free_point's rule (apart from every drawn point, the points in `avoid` and the lines in
     `avoid_lines`, beyond the points in `past`), tried at distances that are not simple multiples of the
     figure's lengths, so that the point does not fall where a later construction of the same proof puts one
-    (the squares and parallelograms of I.46-I.47 put their corners at such multiples)."""
+    (the squares and parallelograms of I.46-I.47 put their corners at such multiples). `away` = (X, Y, Z): the
+    point is taken on the side of the straight line XY away from Z."""
     import solve as _s
     vals = [x.value for x in ins]
     at0 = P.WANT[rule](vals, name)[0]
@@ -491,7 +492,9 @@ def _d_free(t, rule, ins, name, reason, avoid=(), past=(), avoid_lines=()):
     for k in ks:
         at = (O[0] + k * d[0], O[1] + k * d[1])
         if all(_s._apart(t, at, x) for x in others) and off(at) and \
-                all(_d_math.dist(at, O) > _d_math.dist(x, O) for x in past):
+                all(_d_math.dist(at, O) > _d_math.dist(x, O) for x in past) and \
+                (away is None or _d_cross(t.coords[away[0]], t.coords[away[1]], at) *
+                 _d_cross(t.coords[away[0]], t.coords[away[1]], t.coords[away[2]]) < 0):
             return t.tool(rule, ins, name, reason, at=at)
     raise AssertionError(f"{rule}: no place on the line apart from the figure")
 
@@ -511,7 +514,7 @@ def _d_parallel_line(t, Pn, An, Bn, name, avoid=(), reason=None, meets=()):
     # proposition's proof) uses it
     have = t.__dict__.setdefault("_d_pars", {})
     key = (Pn, frozenset((An, Bn)))
-    if key in have:
+    if key in have and have[key]["aux"] in t.coords and t.points.get(have[key]["aux"]) is have[key]["K"]:
         return have[key]
     k0 = P.WANT["c.I31.line"]([t.points[Pn].value, t.points[An].value, t.points[Bn].value], name)[0]
     hits = [_s._line_meet(m[Pn], k0, m[c], m[d])[0] for c, d in meets]
@@ -523,19 +526,71 @@ def _d_parallel_line(t, Pn, An, Bn, name, avoid=(), reason=None, meets=()):
     return have[key]
 
 
-def _d_meet(t, Pn, line, Cn, Dn, name):
-    """The parallel `line` through P meets the straight line CD at the new point `name`: returns the point and
-    the fact that P and it are on the parallel."""
-    import solve as _s
-    An, Bn = line["AB"]
+def _d_line_on(t, X, Y, at, towards=""):
+    """A drawn straight line of the line XY on which the place `at` lies, drawing only what is needed: a straight
+    line drawn already is used only where it is known to be of the line XY (one the trace holds X and Y on), never
+    one that only lies along it in the figure; else XY is joined, or a drawn part of it produced beyond its end
+    towards `at` (solve.line_through, without reading an incidence the trace does not hold)."""
     m = t.coords
-    hit = _s._line_meet(m[Pn], m[line["aux"]], m[Cn], m[Dn])[0]
+    known = [L for L in t.lines if X in L and Y in L]
+    ok = lambda a, b: {a, b} == {X, Y} or any(a in L and b in L for L in known)
+    for kind, a, b, ref in t.objs:
+        if not ok(a, b):
+            continue
+        if kind == "seg" and (P.between(m[a], at, m[b]) or P.same_place(at, m[a]) or P.same_place(at, m[b])):
+            return ref
+        if kind == "ray" and (P.on_ray(at, m[a], m[b]) or P.same_place(at, m[a])):
+            return ref
+    if P.between(m[X], at, m[Y]):
+        return t.step("g.join", [t.points[X], t.points[Y]], f"join {X}{Y}")
+    best = None
+    for kind, a, b, _ in t.objs:
+        if kind != "seg" or not ok(a, b):
+            continue
+        for u, w in ((a, b), (b, a)):
+            if P.on_ray(at, m[u], m[w]) and not P.between(m[u], at, m[w]):
+                if best is None or P.dist(m[w], at) < P.dist(m[best[1]], at):
+                    best = (u, w)
+    if best is None:
+        best = (X, Y) if P.on_ray(at, m[X], m[Y]) else (Y, X)
+    u, w = best
+    return t.produce(t.points[u], t.points[w], f"produce {u}{w} beyond {w}{towards}")
+
+
+def _d_meet(t, Pn, line, Cn, Dn, name):
+    """The parallel `line` through P meets the straight line CD at the new point `name`: where it meets them is
+    read (rec.meets), or, beyond both, shown by Postulate 5 (solve.post5_meets); each line is drawn as far as
+    that needs and the point marked. Returns the point and the fact that P and it are on the parallel."""
+    import solve as _s
+    m, R_ = t.coords, t.points
+    aux = line["aux"]
+    at = _s._line_meet(m[Pn], m[aux], m[Cn], m[Dn])[0]
     for E, f in line.get("met", []):
-        if hit is not None and P.same_place(hit, m[E.value["pt"]]):
+        if P.same_place(at, m[E.value["pt"]]):
             # the parallel was drawn to this point already
             return E, f
-    with _d_reserving(t, name):
-        E, f, _ = _s.parallel_meet(t, _d_R(t, Pn), _d_R(t, An), _d_R(t, Bn), _d_R(t, Cn), _d_R(t, Dn), name, None, line=line)
+    old = next((c for c in (Cn, Dn) if P.same_place(at, m[c])), None)
+    s1 = P._place_on(at, m[Pn], m[aux], Pn, aux)
+    s2 = P._place_on(at, m[Cn], m[Dn], Cn, Dn)
+    if s1.startswith("beyond") and s2.startswith("beyond"):
+        _s.post5_meets(t, R_[Pn], line["K"], R_[Cn], R_[Dn], at)
+    else:
+        w = t.step("rec.meets", [R_[Pn], line["K"], R_[Cn], R_[Dn]], "",
+                   decision=(P.meets_options(Pn, aux, Cn, Dn),
+                             f"where the straight line {Pn}{aux} meets the straight line {Cn}{Dn}: between {Pn} and {aux}, beyond {aux}, beyond {Pn} or at either, and between {Cn} and {Dn}, beyond either end or at either")).value
+        t.steps[-1]["reason"] = f"the straight line {Pn}{aux} meets {Cn}{Dn} {w}"
+    o1 = _d_line_on(t, Pn, aux, at, f", towards {Cn}{Dn}")
+    if old is not None:
+        # the parallel meets CD at its end, a point drawn already: it keeps its one name
+        E = R_[old]
+    else:
+        o2 = _d_line_on(t, Cn, Dn, at)
+        ends = [k for o in (o1, o2) for k in (o.value.get("seg") or o.value.get("ray") or [])]
+        extra = [R_[k] for k in dict.fromkeys(ends) if k not in (Pn, aux, Cn, Dn)]
+        E = t.step("g.mark", [o1, o2, R_[Pn], line["K"], R_[Cn], R_[Dn]] + extra, f"mark {name} where it meets {Cn}{Dn}",
+                   result=_d_pt(name, *at))
+    name = E.value["pt"]
+    f = t.step("fig.par_on_line", [line["fact"], R_[Pn], line["K"], E], f"{name} is on the parallel through {Pn}, so {Pn}{name} is parallel to {line['AB'][0]}{line['AB'][1]}")
     line.setdefault("met", []).append((E, f))
     return E, f
 
@@ -611,7 +666,12 @@ def _d_lemma(t, name, inputs, reason):
     lem.sq_of_equal), so no proof that uses one assumes what it proves."""
     result = P.PRODUCTIONS[name]["run"]([i.value for i in inputs])
     with t.use(name, reason):
-        refs = _d_PROOFS[name](t, list(inputs), result)
+        # the lemma's proof is written on its own figure, as a cited proposition's is (Trace._cite)
+        saved = t._enter_figure(inputs, result)
+        try:
+            refs = _d_PROOFS[name](t, list(inputs), result)
+        finally:
+            t._leave_figure(saved, result)
     assert len(refs) == 1 and refs[0].value == result, f"{name}: the proof does not conclude {result}"
     return refs[0]
 
@@ -686,14 +746,25 @@ def _d_i46_tool(t, first, second, names, reason):
     return r
 
 
+def _d_square_had(t, X, Y):
+    """The square on XY described before in the figure being worked in, or None: one described in a cited
+    proof's figure that has ended is not in it, though a point of this figure may now have one of its names."""
+    have = t.__dict__.get("_d_squares", {}).get(frozenset((X, Y)))
+    if have is None:
+        return None
+    r = have[0]
+    ats = r.value["points"]
+    if all(k in t.coords and P.same_place(t.coords[k], tuple(ats[k])) for k in ats) and \
+            all(k in t.coords for k in (X, Y)):
+        return have
+    return None
+
+
 def _d_describe(t, X, Y, reason):
     """Describe a square on XY (I.46), on the side where its corners fall on no point drawn already (a square on
     XY described before in the same proof is there). Returns the step, its corners from X, Y (X, Y, the corner
     next to Y, the corner next to X) and the step stating it is the square on XY."""
-    have = t.__dict__.get("_d_squares", {}).get(frozenset((X, Y)))
-    if have is not None and not all(k in t.coords for k in (have[3], have[4])):
-        # described in a proof's figure that has ended: not in this one
-        have = None
+    have = _d_square_had(t, X, Y)
     if have is not None:
         # the square on XY is described already in this figure
         r, first, second, m, n = have
@@ -845,9 +916,7 @@ def _d_square_out(t, Pn, Qn, away, reason):
     m = t.coords
     left = P.cross(P.sub(m[Qn], m[Pn]), P.sub(m[away], m[Pn])) > 0
     first, second = (Qn, Pn) if left else (Pn, Qn)
-    have = t.__dict__.get("_d_squares", {}).get(frozenset((Pn, Qn)))
-    if have is not None and not all(k in t.coords for k in (have[3], have[4])):
-        have = None    # described in a proof's figure that has ended
+    have = _d_square_had(t, Pn, Qn)
     if have is not None and have[1] == first:
         # described already, on that side
         r, _, _, x, y = have
@@ -1059,3 +1128,322 @@ def _d_i42(t, A, B, C, U, V, W, E, F, G, result):
     sa = t.step("fig.same_angle", [K1, Er, _d_R(t, C), Fr], f"{F} is on {E}{k1}, so the angle {C}{E}{F} is the angle {C}{E}{k1}")
     ang_ = t.step("ax.trans", [sa, eK], f"and so the angle {C}{E}{F} equals the angle {U}{V}{W}")
     return [pg, area, ang_]
+
+
+# ---------------------------------------------------------------- I.48
+
+@proof("I.48")
+def i48(t, inputs, result):
+    """Euclid I.48: the square on BC equals the squares on BA, AC. At A draw AD at right angles to AC (I.11),
+    on the side away from B, and make AD equal to AB (the circle with centre A and distance AB); join DC. The
+    square on DA equals the square on AB, and adding the square on AC, the squares on DA, AC equal the squares
+    on BA, AC. The angle DAC is right, so the square on DC equals the squares on DA, AC (I.47); so the square
+    on DC equals the square on BC, and DC equals BC. DA, AC equal BA, AC and the bases DC, BC are equal, so
+    the angle DAC equals BAC (I.8); and DAC is right, so BAC is right."""
+    f = inputs[0]
+    B, A, C = P.letters(next(x for x in result[1] + result[2] if x.startswith("a:")))
+    a, b, c = _d_R(t, A), _d_R(t, B), _d_R(t, C)
+    m = t.coords
+    K = _d_fresh(t, 1)
+    Kr = _d_free(t, "c.I11", [a, a, c], K, f"at {A} draw {A}{K} at right angles to {A}{C}, on the side away from {B}",
+                 away=(A, C, B))
+    u = P.sub(m[K], m[A])
+    r = _d_math.dist(m[A], m[B]) / _d_math.hypot(*u)
+    Dat = (m[A][0] + u[0] * r, m[A][1] + u[1] * r)
+    D = _d_fresh(t, 1)
+    # the straight line AK, produced beyond K if D is beyond it (not read off any other drawn line: that BA
+    # lies along it is what the proof shows)
+    if P.between(m[A], Dat, m[K]):
+        jK = t.step("g.join", [a, Kr], f"join {A}{K}")
+    else:
+        jK = t.produce(a, Kr, f"produce {A}{K} beyond {K}")
+    circ = t.step("g.circle", [a, b], f"with centre {A} and distance {A}{B} describe a circle")
+    ends = [k for k in (jK.value.get("seg") or jK.value.get("ray")) if k != A]
+    Dr = t.step("g.mark", [circ, jK, a, b] + [_d_R(t, k) for k in ends],
+                f"mark {D} where the circle meets {A}{K}: {A}{D} is equal to {A}{B}", result=_d_pt(D, *Dat))
+    eD = t.step("def.circle", [circ, a, b, Dr], f"{A}{D} is drawn from the centre to the circle, so it equals {A}{B}")
+    s = t.step("fig.same_angle", [Kr, a, c, Dr], f"{D} is on {A}{K}, so the angle {C}{A}{D} is the angle {C}{A}{K}")
+    rD = t.step("ax.trans", [s, pick(Kr, eq([ang(C, A, K)], ["R"]))], f"so the angle {D}{A}{C} is a right angle")
+    _d_join(t, D, C)
+    q = _d_lemma(t, "lem.sq_of_equal", [eD], f"{A}{D} equals {A}{B}, so the square on {A}{D} equals the square on {A}{B}")
+    w = t.step("I.47", [rD], f"the angle {D}{A}{C} is right: the square on {D}{C} equals the squares on {D}{A}, {A}{C}")
+    w = t.step("ax.subst", [w, q], f"put the square on {A}{B} for its equal, the square on {A}{D}", out=P.sq(A, D))
+    w = t.step("ax.trans", [w, f], f"and the squares on {B}{A}, {A}{C} equal the square on {B}{C}: the square on {D}{C} equals the square on {B}{C}")
+    w = _d_lemma(t, "lem.equal_squares", [w], f"the squares on {D}{C}, {B}{C} are equal, so {D}{C} equals {B}{C}")
+    cAC = t.step("ax.common", [a, c], f"{A}{C} is common")
+    i8 = t.step("I.8", [eD, cAC, w], f"{D}{A}, {A}{C} equal {B}{A}, {A}{C} and the base {D}{C} equals the base {B}{C}: the angle {D}{A}{C} equals the angle {B}{A}{C}")
+    i8 = _d_fact(i8, eq([ang(D, A, C)], [ang(B, A, C)]))
+    return [t.step("ax.trans", [i8, rD], f"and {D}{A}{C} is a right angle, so {B}{A}{C} is a right angle")]
+
+
+# ---------------------------------------------------------------- I.44
+
+@proof("c.I44")
+def c_i44(t, inputs, result):
+    """Euclid I.44: to AB apply, in the angle D (here UVW), a parallelogram equal to the triangle C (here PQR).
+    Construct the parallelogram BEFG equal to the triangle in the angle EBG equal to D, placed so that BE is
+    in a straight line with AB (I.42); through A draw AH parallel to BG or EF (I.31), meeting FG produced at
+    H, and join HB. HF falls on the parallels AH, EF, so the angles AHF, HFE are two right angles and BHG,
+    GFE are less than two right angles: HB, FE produced meet, at K (Post. 5). Through K draw KL parallel to
+    EA or FH, and produce HA, GB to L, M. HLKF is a parallelogram, HK its diameter, AG and ME parallelograms
+    about HK and LB, BF the complements; so LB equals BF (I.43), which equals the triangle; and the angle
+    ABM equals GBE (I.15), which equals D.
+
+    Euclid does not say how BEFG is put in its place. It is done here with what comes before: on AB produced
+    cut off BT equal to QR (I.3) and at B make the triangle ZBT equal to PQR (the angle ZBT equal to PQR,
+    I.23, and BZ equal to QP, I.2 and the circle: I.4). I.42 makes its parallelogram at the middle point E of
+    a side, with its given angle at E: made on the triangle ZTB in the angle next to UVW (UV produced to U'),
+    its corner at B is the parallelogram BEFG with the angle EBG equal to UVW (I.13, I.29)."""
+    A, B, U, V, W, Pn, Qn, Rn = (x.value["pt"] for x in inputs)
+    X, Y = list(result["points"])
+    return _d_i44(t, A, B, U, V, W, Pn, Qn, Rn, X, Y, result)
+
+
+def _d_i44(t, A, B, U, V, W, P0, Q0, R0, X, Y, result):
+    import solve as _s
+    m, R_ = t.coords, t.points
+    Xat = tuple(result["points"][X])
+    sX = _d_cross(m[A], m[B], Xat)
+    apart = lambda at, others: all(_s._apart(t, at, x) for x in list(m.values()) + list(others))
+    # ---- the triangle ZBT equal to PQR, BT on AB produced, Z on the side of AB away from X. Its corner Q at B
+    # (the triangle's own corner, where B is one), QR along AB produced; of the ways to choose them, the first
+    # whose points fall at no point of the figure
+    tri3 = [P0, Q0, R0]
+    plan = None
+    for Qn in ([B] if B in tri3 else tri3):
+        for Pn, Rn in [tuple(c for c in tri3 if c != Qn)] + [tuple(c for c in tri3 if c != Qn)[::-1]]:
+            u = P.sub(m[B], m[A])
+            Tat = P.add_at(m[B], u, _d_math.dist(m[Qn], m[Rn]))
+            for D_, E_ in ((Pn, Rn), (Rn, Pn)):
+                vals = [R_[B].value, _d_pt("§", *Tat), R_[D_].value, R_[Qn].value, R_[E_].value]
+                at0 = P.WANT["c.I23"](vals, "?")[0]
+                if _d_cross(m[A], m[B], at0) * sX < 0:
+                    d = P.sub(at0, m[B])
+                    Zat = P.add_at(m[B], d, _d_math.dist(m[Qn], m[Pn]))
+                    Sat = None if Qn == B else P.WANT["c.I2"]([R_[B].value, R_[Qn].value, R_[Pn].value], "?")[0]
+                    pts = [Tat, Zat] + ([Sat] if Sat else [])
+                    if all(apart(x, [y for y in pts if y is not x]) for x in pts):
+                        plan = (Qn, Pn, Rn, D_, E_)
+                        break
+            if plan:
+                break
+        if plan:
+            break
+    assert plan, "every way of placing the triangle at B falls on a point of the figure"
+    Qn, Pn, Rn, D_, E_ = plan
+    ray = t.produce(R_[A], R_[B], f"produce {A}{B} beyond {B}")
+    Tn = _d_fresh(t)
+    Tr = t.tool("c.I3", [ray, R_[A], R_[B], R_[Qn], R_[Rn]], Tn, f"from {B} on {A}{B} produced cut off {B}{Tn} equal to {Qn}{Rn}")
+    eBT = _d_fact(Tr, P.facts_of(Tr.value)[0])
+    k1 = _d_fresh(t)
+    K1 = _d_free(t, "c.I23", [R_[B], Tr, R_[D_], R_[Qn], R_[E_]], k1,
+                 f"on {B}{Tn} at {B} construct the angle {k1}{B}{Tn} equal to the angle {Pn}{Qn}{Rn}, on the side of {A}{B} away from where the parallelogram is to be")
+    eA = _d_fact(K1, P.facts_of(K1.value)[0])
+    u = P.sub(m[k1], m[B])
+    k = _d_math.dist(m[Qn], m[Pn]) / _d_math.hypot(*u)
+    Zat = (m[B][0] + k * u[0], m[B][1] + k * u[1])
+    arm = t.step("g.join", [R_[B], K1], f"join {B}{k1}") if P.between(m[B], Zat, m[k1]) else \
+        t.produce(R_[B], K1, f"produce {B}{k1} beyond {k1}")
+    if Qn == B:
+        # the triangle's side QP is drawn from B already: the circle with centre B and distance BP
+        circ = t.step("g.circle", [R_[B], R_[Pn]], f"with centre {B} and distance {B}{Pn} describe a circle")
+        through = R_[Pn]
+    else:
+        Sn = _d_fresh(t)
+        Sr = t.tool("c.I2", [R_[B], R_[Qn], R_[Pn]], Sn, f"at {B} place {B}{Sn} equal to {Qn}{Pn}")
+        eBS = _d_fact(Sr, P.facts_of(Sr.value)[0])
+        circ = t.step("g.circle", [R_[B], Sr], f"with centre {B} and distance {B}{Sn} describe a circle")
+        through = Sr
+    tn = through.value["pt"]
+    Zn = _d_fresh(t)
+    ends = [c for c in (arm.value.get("seg") or arm.value.get("ray")) if c != B]
+    Zr = t.step("g.mark", [circ, arm, R_[B], through] + [R_[c] for c in ends], f"mark {Zn} where the circle meets {B}{k1}",
+                result=_d_pt(Zn, *Zat))
+    eBZ = t.step("def.circle", [circ, R_[B], through, Zr], f"{B}{Zn} is drawn from the centre to the circle, so it equals {B}{tn}")
+    if Qn != B:
+        eBZ = t.step("ax.trans", [eBZ, eBS], f"so {B}{Zn} equals {Qn}{Pn}")
+    sa = t.step("fig.same_angle", [K1, R_[B], Tr, Zr], f"{Zn} is on {B}{k1}, so the angle {Zn}{B}{Tn} is the angle {k1}{B}{Tn}")
+    eA = t.step("ax.trans", [sa, eA], f"so the angle {Zn}{B}{Tn} equals the angle {Pn}{Qn}{Rn}")
+    k4 = t.step("I.4", [eBZ, eBT, eA], f"{Zn}{B}, {B}{Tn} equal {Pn}{Qn}, {Qn}{Rn} and contain equal angles: the triangle {Zn}{B}{Tn} equals the triangle {Pn}{Qn}{Rn}")
+    eTri = _d_fact(k4, eq([tri(Zn, B, Tn)], [tri(Pn, Qn, Rn)]))
+    # ---- the angle next to UVW: one arm produced beyond V to U2 (not the arm along the straight line on which
+    # the parallelogram's side at B will lie, where the angle is at B and an arm on AB)
+    Mdir = P.sub(Xat, m[B])
+    if V in (A, B) and ({A, B} - {V}) & {U, W}:
+        # the angle is at A or B with an arm along AB: that arm is produced (the other lies along a side of the
+        # parallelogram, or along the parallel through A)
+        Ua = ({A, B} - {V}).pop()
+        Wa = W if Ua == U else U
+    else:
+        for Ua, Wa in ((U, W), (W, U)):
+            if not (P.collinear(m[V], m[Ua], m[B]) and abs(P.cross(P.sub(m[Ua], m[V]), Mdir)) < 1e-9 * max(1.0, t.scale ** 2)):
+                break
+    d = P.sub(m[V], m[Ua])
+    f = t.scale / _d_math.hypot(*d)
+    Eat = ((m[B][0] + m[Tn][0]) / 2, (m[B][1] + m[Tn][1]) / 2)
+    at = next(a for a in ((m[V][0] + c * f * d[0], m[V][1] + c * f * d[1]) for c in (0.73, 1.19, 0.41, 1.61, 2.3))
+              if apart(a, [Eat]))
+    U2 = _d_fresh(t)
+    ray2 = _d_line_on(t, Ua, V, at)
+    ends = [c for c in (ray2.value.get("seg") or ray2.value.get("ray")) if c not in (Ua, V)]
+    U2r = t.step("g.point", [ray2, R_[Ua], R_[V]] + [R_[c] for c in ends], f"take a point {U2} on {Ua}{V} produced", result=_d_pt(U2, *at))
+    i13 = t.step("I.13", [R_[Wa], R_[V], R_[Ua], U2r], f"{Wa}{V} stands on the straight line {Ua}{U2}: the angles {Wa}{V}{Ua}, {Wa}{V}{U2} together equal two right angles")
+    U, W = Ua, Wa
+    # ---- BEFG (I.42), its angle at E equal to U2VW
+    En, Fn, Gn = _d_fresh(t, 3)
+    c42 = t.tool("c.I42", [Zr, Tr, R_[B], U2r, R_[V], R_[W]], En + Fn + Gn,
+                 f"construct the parallelogram {Fn}{En}{B}{Gn} equal to the triangle {Zn}{Tn}{B}, in the angle {B}{En}{Fn} equal to {U2}{V}{W}: {B}{En} is in a straight line with {A}{B}")
+    pg42, area42, ang42 = (_d_fact(c42, x) for x in P.facts_of(c42.value))
+    pEF = t.step("def.parallelogram", [pg42], f"the opposite sides {En}{Fn}, {B}{Gn} of the parallelogram are parallel", result=_d_par(En + Fn, B + Gn))
+    pEB = t.step("def.parallelogram", [pg42], f"and so are {En}{B}, {Fn}{Gn}", result=_d_par(En + B, Fn + Gn))
+    i29 = t.step("I.29.int", [pEF] + [R_[c] for c in (En, Fn, B, Gn, En, B)],
+                 f"{En}{B} falls on the parallels {En}{Fn}, {B}{Gn}: the angles {Fn}{En}{B}, {En}{B}{Gn} together equal two right angles")
+    w = t.step("ax.trans", [i29, i13], f"so the angles {Fn}{En}{B}, {En}{B}{Gn} together equal the angles {W}{V}{U}, {W}{V}{U2}")
+    w = t.step("ax.subst", [w, ang42], f"put the angle {U2}{V}{W} for its equal {B}{En}{Fn}", out=ang(B, En, Fn))
+    eEBG = t.step("ax.cancel", [w], f"take the common angle {U2}{V}{W} away: the angle {En}{B}{Gn} equals the angle {U}{V}{W}")
+    # ---- AH parallel to EF, meeting FG produced at H; HB and FE produced meet at K (Post. 5)
+    O = (U if W == B else W) if V == A and B in (U, W) else None
+    if O is not None and _d_cross(m[A], m[B], m[O]) * sX < 0:
+        # the angle is at A with an arm along AB, its other arm AO on the side away from the parallelogram: AO
+        # is the parallel to BG through A, the exterior angle EBG being equal to the interior and opposite
+        # angle BAO
+        i28 = t.step("I.28.ext", [eEBG] + [R_[c] for c in (B, Gn, A, O, B, A, En)],
+                     f"{En}{A} falls on {B}{Gn} and {A}{O} making the exterior angle {En}{B}{Gn} equal to the interior and opposite angle {B}{A}{O}: {A}{O} is parallel to {B}{Gn}")
+        lA = {"K": R_[O], "aux": O, "fact": i28, "AB": (B, Gn), "met": []}
+        if P.within_margin(_s._gap_deg(_s._line_gap(m[O], m[Fn], m[Gn]), t.scale)):
+            # O lies all but on FG: the parallel is named by a point of AO apart from it
+            d = P.sub(m[O], m[A])
+            at = next(a for a in ((m[A][0] + c * d[0], m[A][1] + c * d[1]) for c in (0.5, 0.31, 1.7, 2.3))
+                      if apart(a, []) and not P.within_margin(_s._gap_deg(_s._line_gap(a, m[Fn], m[Gn]), t.scale)))
+            o2 = _d_fresh(t)
+            arm = _d_line_on(t, A, O, at)
+            ends = [c for c in (arm.value.get("seg") or arm.value.get("ray")) if c not in (A, O)]
+            Or = t.step("g.point", [arm, R_[A], R_[O]] + [R_[c] for c in ends], f"take a point {o2} on {A}{O}", result=_d_pt(o2, *at))
+            f = t.step("fig.par_on_line", [i28, R_[A], R_[O], Or], f"{o2} is on {A}{O}, so {A}{o2} is parallel to {B}{Gn}")
+            lA = {"K": Or, "aux": o2, "fact": f, "AB": (B, Gn), "met": []}
+        Hn = _d_fresh(t)
+        Hr, pHB = _d_meet(t, A, lA, Fn, Gn, Hn)
+        pAH = t.step("I.30", _d_i30(t, pHB, pEF), f"{A}{Hn} and {En}{Fn} are both parallel to {B}{Gn}: they are parallel to one another")
+    else:
+        lA = _d_parallel_line(t, A, En, Fn, _d_fresh(t), meets=[(Fn, Gn)], reason=f"through {A} draw a straight line parallel to {En}{Fn}")
+        Hn = _d_fresh(t)
+        Hr, pAH = _d_meet(t, A, lA, Fn, Gn, Hn)
+        pHB = t.step("I.30", _d_i30(t, pAH, pEF), f"{A}{Hn} and {B}{Gn} are both parallel to {En}{Fn}: they are parallel to one another")
+    _d_join(t, Hn, B)
+    _d_join(t, Fn, En)
+    assert _s._post5_steps(t, pAH, Fn + En, A + Hn, [Fn, En], [A, Hn], Fn, Hn, En, A, B), "Postulate 5 does not apply"
+    Kn = _d_fresh(t)
+    Kat = _s._line_meet(m[Hn], m[B], m[Fn], m[En])[0]
+    o1 = t.produce(R_[Hn], R_[B], f"produce {Hn}{B} beyond {B}")
+    o2 = t.produce(R_[Fn], R_[En], f"produce {Fn}{En} beyond {En}")
+    Kr = t.step("g.mark", [o1, o2, R_[Hn], R_[B], R_[Fn], R_[En]], f"mark {Kn} where they meet", result=_d_pt(Kn, *Kat))
+    # ---- KL parallel to EA, meeting HA produced at L and GB produced at M
+    lK = _d_parallel_line(t, Kn, En, A, _d_fresh(t), meets=[(Hn, A), (Gn, B)], reason=f"through {Kn} draw a straight line parallel to {En}{A}")
+    Lr, pKL = _d_meet(t, Kn, lK, Hn, A, Y)
+    Mr, pKM = _d_meet(t, Kn, lK, Gn, B, X)
+    _d_placed(t, result)
+    L_, M_ = Y, X
+    # ---- the parallelograms
+    pLK = t.step("I.30", _d_i30(t, pKL, pEB), f"{Kn}{L_} and {Fn}{Gn} are both parallel to {En}{B}: they are parallel to one another")
+    big = t.step("def.parallelogram_from", [R_[c] for c in (Hn, L_, Kn, Fn)] + [pAH, pLK],
+                 f"{Hn}{L_} is parallel to {Kn}{Fn} and {L_}{Kn} to {Fn}{Hn}: {Hn}{L_}{Kn}{Fn} is a parallelogram")
+    p1 = t.step("def.parallelogram_from", [R_[c] for c in (Hn, A, B, Gn)] + [pHB, pEB],
+                f"{Hn}{A} is parallel to {Gn}{B} and {Hn}{Gn} to {A}{B}: {Hn}{A}{B}{Gn} is a parallelogram")
+    p2 = t.step("def.parallelogram_from", [R_[c] for c in (Kn, M_, B, En)] + [pKM, pEF],
+                f"{Kn}{M_} is parallel to {B}{En} and {M_}{B} to {Kn}{En}: {Kn}{M_}{B}{En} is a parallelogram")
+    i43 = t.step("I.43", [big, p1, p2] + [R_[c] for c in (Hn, L_, Kn, Fn, A, M_, En, Gn, B)],
+                 f"{Hn}{A}{B}{Gn} and {Kn}{M_}{B}{En} are the parallelograms about the diameter {Hn}{Kn} of {Hn}{L_}{Kn}{Fn}: the complements {A}{L_}{M_}{B}, {Gn}{B}{En}{Fn} are equal")
+    w = t.step("ax.trans", [i43, area42], f"and {Fn}{En}{B}{Gn} equals the triangle {Zn}{Tn}{B}: so {A}{B}{M_}{L_} equals it")
+    area = t.step("ax.trans", [w, eTri], f"which equals the triangle {Pn}{Qn}{Rn}: the parallelogram {A}{B}{M_}{L_} equals the triangle {Pn}{Qn}{Rn}")
+    pg = t.step("def.parallelogram_from", [R_[c] for c in (A, B, M_, L_)] + [pKL, pHB],
+                f"{A}{B} is parallel to {M_}{L_} and {B}{M_} to {L_}{A}: {A}{B}{M_}{L_} is a parallelogram")
+    v15 = t.step("I.15", [R_[c] for c in (Gn, M_, En, A, B)], f"{Gn}{M_} and {En}{A} cut one another at {B}: the vertical angles {Gn}{B}{En}, {M_}{B}{A} are equal")
+    angle = t.step("ax.trans", [v15, eEBG], f"so the angle {A}{B}{M_} equals the angle {U}{V}{W}")
+    return [pg, area, angle]
+
+
+# ---------------------------------------------------------------- I.45
+
+@proof("c.I45")
+def c_i45(t, inputs, result):
+    """Euclid I.45: to construct, in a given angle, a parallelogram equal to a given rectilineal figure, here
+    applied to the given straight line AB (as I.44 applies I.42). Cut the figure into triangles by the
+    diameters from its first corner. Apply to AB, in the angle UVW, a parallelogram equal to the first triangle
+    (I.44), and to the side opposite AB of each parallelogram so made, in the same angle, one equal to the next
+    triangle (I.44). Each new parallelogram's sides at that side are in one straight line with the old one's
+    (the angles there together equal two right angles: I.29, I.14), so the opposite sides of the whole are
+    parallel (I.30) and it is one parallelogram, made of the parts, so equal to the figure; its angle at B is
+    the first one's, UVW."""
+    A, B, U, V, W = (x.value["pt"] for x in inputs[:5])
+    poly = [x.value["pt"] for x in inputs[5:]]
+    X, Y = list(result["points"])
+    R_ = t.points
+    n = len(poly)
+    # the diameters are drawn from the corner whose least triangle is the greatest, so that no parallelogram is
+    # thinner than it need be
+    m = t.coords
+    fan = lambda i: [(poly[i], poly[(i + k) % n], poly[(i + k + 1) % n]) for k in range(1, n - 1)]
+    i0 = max(range(n), key=lambda i: min(abs(P.cross(P.sub(m[b], m[a]), P.sub(m[c], m[a]))) for a, b, c in fan(i)))
+    poly = poly[i0:] + poly[:i0]
+    tris = fan(0)
+    # ---- the figure is the triangles together
+    for c in poly[2:-1]:
+        _d_join(t, poly[0], c)
+    rest = list(poly)
+    whole = None
+    for k in range(n - 3):
+        rule = "fig.area_split" if len(rest) <= 4 else "fig.area_split_any"
+        s = t.step(rule, [R_[c] for c in rest] + [R_[rest[0]], R_[rest[2]]],
+                   f"{rest[0]}{rest[2]} cuts the figure {''.join(rest)} into the triangle {''.join(rest[:3])} and the figure {rest[0]}{''.join(rest[2:])}" if len(rest) > 4 else
+                   f"{rest[0]}{rest[2]} cuts the figure {''.join(rest)} into the triangles {''.join(rest[:3])} and {rest[0]}{''.join(rest[2:])}")
+        whole = s if whole is None else t.step("ax.subst", [whole, s], f"put its parts for the figure {''.join(rest)}",
+                                               out=_d_area([rest[i] for i in range(len(rest))]))
+        rest = [rest[0]] + rest[2:]
+    # ---- the parallelograms, laid side by side along AB
+    names_ = lambda k: tuple(_d_fresh(t, 2)) if k < len(tris) - 1 else (X, Y)
+    x, y = names_(0)
+    first = t.tool("c.I44", [R_[c] for c in (A, B, U, V, W) + tris[0]], x + y,
+                   f"to {A}{B} apply, in the angle {U}{V}{W}, the parallelogram {A}{B}{x}{y} equal to the triangle {''.join(tris[0])}")
+    pg, area, angB = (_d_fact(first, f) for f in P.facts_of(first.value))
+    pAB = t.step("def.parallelogram", [pg], f"the opposite sides {A}{B}, {x}{y} of {A}{B}{x}{y} are parallel", result=_d_par(A + B, x + y))
+    pBX = t.step("def.parallelogram", [pg], f"and so are {B}{x}, {A}{y}", result=_d_par(B + x, A + y))
+    xp, yp = x, y
+    for k in range(1, len(tris)):
+        xn, yn = names_(k)
+        s = t.tool("c.I44", [R_[c] for c in (yp, xp, U, V, W) + tris[k]], xn + yn,
+                   f"to {yp}{xp} apply, in the angle {U}{V}{W}, the parallelogram {yp}{xp}{xn}{yn} equal to the triangle {''.join(tris[k])}")
+        pgS, areaS, angS = (_d_fact(s, f) for f in P.facts_of(s.value))
+        # B, xp, xn are in one straight line
+        i29 = t.step("I.29.int", [pAB] + [R_[c] for c in (B, A, xp, yp, B, xp)],
+                     f"{B}{xp} falls on the parallels {A}{B}, {yp}{xp}: the angles {A}{B}{xp}, {B}{xp}{yp} together equal two right angles")
+        e1 = t.step("ax.trans", [angS, angB], f"the angles {yp}{xp}{xn} and {A}{B}{xp} are each equal to {U}{V}{W}, so to one another")
+        w = t.step("ax.subst", [i29, e1], f"put the angle {yp}{xp}{xn} for its equal {A}{B}{xp}", out=ang(A, B, xp))
+        lX = t.step("I.14", [w] + [R_[c] for c in (yp, xp, B, xn)],
+                    f"the angles {B}{xp}{yp}, {yp}{xp}{xn} together equal two right angles: {B}{xp}, {xp}{xn} are in one straight line")
+        # A, yp, yn are in one straight line
+        k34 = _d_i34(t, pg, f"{A}{B}{xp}{yp}", f"{A}{B}{xp}{yp} is a parallelogram: its opposite angles are equal")
+        e2 = t.step("ax.trans", [e1, _d_fact(k34, eq([ang(A, B, xp)], [ang(xp, yp, A)]))],
+                    f"and {A}{B}{xp} equals the opposite angle {xp}{yp}{A}: so {yp}{xp}{xn} equals {xp}{yp}{A}")
+        pS = t.step("def.parallelogram", [pgS], f"the opposite sides {yp}{yn}, {xp}{xn} of {yp}{xp}{xn}{yn} are parallel", result=_d_par(yp + yn, xp + xn))
+        i29b = t.step("I.29.int", [pS] + [R_[c] for c in (yp, yn, xp, xn, yp, xp)],
+                      f"{yp}{xp} falls on the parallels {yp}{yn}, {xp}{xn}: the angles {yn}{yp}{xp}, {yp}{xp}{xn} together equal two right angles")
+        w2 = t.step("ax.subst", [i29b, e2], f"put the angle {xp}{yp}{A} for its equal {yp}{xp}{xn}", out=ang(yp, xp, xn))
+        lY = t.step("I.14", [w2] + [R_[c] for c in (xp, yp, yn, A)],
+                    f"the angles {yn}{yp}{xp}, {xp}{yp}{A} together equal two right angles: {A}{yp}, {yp}{yn} are in one straight line")
+        # the whole ABxnyn is a parallelogram, its angle at B the angle UVW, equal to the triangles together
+        pS2 = t.step("def.parallelogram", [pgS], f"the opposite sides {yp}{xp}, {yn}{xn} of {yp}{xp}{xn}{yn} are parallel", result=_d_par(yp + xp, yn + xn))
+        pAB = t.step("I.30", _d_i30(t, pAB, pS2), f"{A}{B} and {xn}{yn} are both parallel to {yp}{xp}: they are parallel to one another")
+        q = t.step("fig.par_on_line", [pBX] + [R_[c] for c in (B, xp, xn)] + [lX], f"{xn} is on {B}{xp} produced, so {B}{xn} is parallel to {A}{yp}")
+        pBX = t.step("fig.par_on_line", [q] + [R_[c] for c in (A, yp, yn)] + [lY], f"{yn} is on {A}{yp} produced, so {A}{yn} is parallel to {B}{xn}")
+        pg = t.step("def.parallelogram_from", [R_[c] for c in (A, B, xn, yn)] + [pAB, pBX],
+                    f"{A}{B} is parallel to {xn}{yn} and {B}{xn} to {A}{yn}: {A}{B}{xn}{yn} is a parallelogram")
+        sa = t.step("fig.same_angle_on_line", [R_[c] for c in (xp, B, A, xn)] + [lX], f"{xn} is on {B}{xp} produced, so the angle {A}{B}{xn} is the angle {A}{B}{xp}")
+        angB = t.step("ax.trans", [sa, angB], f"so the angle {A}{B}{xn} equals the angle {U}{V}{W}")
+        sp = t.step("fig.area_split_any", [R_[c] for c in (A, B, xn, yn, xp, yp)] + [lX, lY],
+                    f"{xp}{yp} cuts {A}{B}{xn}{yn} into the parallelograms {A}{B}{xp}{yp} and {yp}{xp}{xn}{yn}")
+        w = t.step("ax.subst", [sp, area], f"put for {A}{B}{xp}{yp} the triangles {', '.join(''.join(x) for x in tris[:k])} it equals" if k > 1 else
+                   f"put for {A}{B}{xp}{yp} the triangle {''.join(tris[0])} it equals", out=_d_quad(A, B, xp, yp))
+        area = t.step("ax.subst", [w, areaS], f"and the triangle {''.join(tris[k])} for its equal {yp}{xp}{xn}{yn}", out=_d_quad(yp, xp, xn, yn))
+        xp, yp = xn, yn
+    area = t.step("ax.trans", [area, whole], f"the triangles together are the figure {''.join(poly)}: the parallelogram {A}{B}{X}{Y} equals it")
+    return [pg, area, angB]

@@ -29,18 +29,15 @@ def solve():
     g.update(h1=["pg", P.fig_name("pg", "ABCD")], h2=eq([ang("O", "B", "A")], [ang("O", "D", "A")]),
              goal=eq([ang("O", "A", "D")], [ang("O", "C", "D")]))
     t, (A, B, C, D, O) = setup(g, *"ABCDO")
-    # ---- carry the triangle BOC along BA: the point P with ABOP a parallelogram. Names are taken as each
-    # point is made, since a cited proposition's proof may name points of its own
+    # ---- carry the triangle BOC along BA: the point P with ABOP a parallelogram
     P0 = (O0[0] + A0[0] - B0[0], O0[1] + A0[1] - B0[1])
-    (M,) = fresh_names(t, 1, avoid="R")
+    (M,) = trace_fresh(t, 1)
     Mr = free_point(t, "c.I31.line", [A, B, O], M, f"through A draw a straight line A{M} parallel to BO", avoid=[P0])
-    if not t.drawn("A", M):
-        t.step("g.join", [A, Mr], f"draw the parallel A{M}")
-    (N,) = fresh_names(t, 1, avoid="R")
+    t.step("g.join", [A, Mr], f"draw the parallel A{M}")
+    (N,) = trace_fresh(t, 1)
     Nr = free_point(t, "c.I31.line", [O, B, A], N, f"through O draw a straight line O{N} parallel to BA", avoid=[P0])
-    if not t.drawn("O", N):
-        t.step("g.join", [O, Nr], f"draw the parallel O{N}")
-    (Pn,) = fresh_names(t, 1, avoid="R")
+    t.step("g.join", [O, Nr], f"draw the parallel O{N}")
+    (Pn,) = trace_fresh(t, 1)
     Pp = line_meet(t, O, Nr, A, Mr, Pn)
     pAM = pick(Mr, P.par("A" + M, "BO"))
     pOP = pick(Nr, P.par("O" + N, "BA"))

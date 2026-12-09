@@ -10,8 +10,7 @@ def solve():
     g.update(goal=[P.par("LM", "PQ"), eq([seg("L", "M")], [seg("P", "Q")])])
     t, (V, A, B, Pp, Q) = setup(g, *"VABPQ")
     D = free_point(t, "c.I31.line", [V, Pp, Q], "D", "through V draw the straight line VD parallel to PQ")
-    if not t.drawn("V", "D"):
-        t.step("g.join", [V, D], "draw the parallel VD")
+    t.step("g.join", [V, D], "draw the parallel VD")
     t.step("rec.side", [V, A, D, B], "D lies on the other side of the arm VA from B; the parallel through V is to be cut off "
            "on the side of B, so that the parallel to VA drawn through its end meets the arm VB",
            decision=(["same", "opposite"], "whether D lies on the same side of the arm VA as B or on the other side"))

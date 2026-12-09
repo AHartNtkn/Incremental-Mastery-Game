@@ -23,3 +23,28 @@ def _beyond(v):
 
 
 reg("ord.beyond", "infer", arity=6, run=_beyond)
+
+
+def _whole_part_parts(v, r):
+    """Common Notion 5 (Simson's Axiom 9), the whole is greater than its part, read on a sum: a whole made up of
+    parts is greater than some of those parts taken together, short of all of them (ax.whole_part_sum reads it
+    of one part). Input: the whole equal to its parts; result: the whole greater than the parts named."""
+    f = one_fact(v[0])
+    assert f is not None and f[0] == "=", "not an equality"
+    g = one_fact(r)
+    assert g is not None and g[0] == ">", "not an inequality"
+    for whole, parts in ((f[1], f[2]), (f[2], f[1])):
+        if sorted(g[1]) != sorted(whole):
+            continue
+        rest = list(parts)
+        try:
+            for x in g[2]:
+                rest.remove(x)
+        except ValueError:
+            continue
+        if g[2] and rest:
+            return True
+    return False
+
+
+reg("ax.whole_part_parts", "infer", arity=1, check=lambda v, r: _whole_part_parts(v, r))

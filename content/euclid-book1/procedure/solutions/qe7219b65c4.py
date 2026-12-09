@@ -1,7 +1,8 @@
 KIND = "relation"
 
-# Two statements, each on its own given figure: the squares ABCD, EFGH on the equal straight lines AB, EF
-# are equal; and conversely the equal squares KLMN, PQTU stand on equal straight lines KL, PQ.
+# Two statements, each its own trace on its own given figure: the squares ABCD, EFGH on the equal straight lines
+# AB, EF are equal; and conversely the equal squares KLMN, PQTU stand on equal straight lines KL, PQ (by
+# supposing either side the greater: the greater side has the greater square).
 
 
 def _square(names_, x0, y0, side, deg):
@@ -54,7 +55,7 @@ def _greater_square_absurd(sub, s_, args, big, small):
     X = sub.tool("c.I3.on", [R[L], R[K], R[Pn], R[Q], s_], "X", f"{K}{L} is greater than {Pn}{Q}: from {K}{L} cut off {K}X equal to {Pn}{Q}")
     g1 = sub.step("ax.trans_unequal", [s_, eKN], f"{K}{N} equals {K}{L}, so {K}{N} is greater than {Pn}{Q}")
     g2 = sub.step("ax.trans_unequal", [g1, ePU], f"and {Pn}{Q} equals {Pn}{U}, so {K}{N} is greater than {Pn}{U}")
-    Y = sub.tool("c.I3.on", [R[N], R[K], R[U], R[Pn], g2], "Y", f"from {K}{N} cut off {K}Y equal to {U}{Pn}")
+    Y = sub.tool("c.I3.on", [R[N], R[K], R[Pn], R[U], g2], "Y", f"from {K}{N} cut off {K}Y equal to {Pn}{U}")
     sub.step("g.join", [X, Y], "join XY")
     sub.step("g.join", [R[L], R[N]], f"join the diagonal {L}{N}")
     sub.step("g.join", [R[Q], R[U]], f"join the diagonal {Q}{U}")
@@ -95,14 +96,11 @@ def solve():
     g = {}
     g.update(_square("ABCD", 0.05, 0.08, 0.22, 8))
     g.update(_square("EFGH", 0.42, 0.05, 0.22, 31))
-    g.update(_square("KLMN", 0.07, 0.62, 0.2, -12))
-    g.update(_square("PQTU", 0.52, 0.55, 0.2, 22))
-    g.update(segs("AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE", "KL", "LM", "MN", "NK", "PQ", "QT", "TU", "UP"))
+    g.update(segs("AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE"))
     g.update(h1=["sq", "ABCD"], h2=["sq", "EFGH"], h3=eq([seg("A", "B")], [seg("E", "F")]),
-             h4=["sq", "KLMN"], h5=["sq", "PQTU"], h6=eq([P.quad(*"KLMN")], [P.quad(*"PQTU")]),
-             goal=[eq([P.quad(*"ABCD")], [P.quad(*"EFGH")]), eq([seg("K", "L")], [seg("P", "Q")])])
-    t, refs = setup(g, *"ABCDEFGHKLMNPQTU")
-    R = dict(zip("ABCDEFGHKLMNPQTU", refs))
+             goal=[eq([P.quad(*"ABCD")], [P.quad(*"EFGH")])])
+    t, refs = setup(g, *"ABCDEFGH")
+    R = dict(zip("ABCDEFGH", refs))
     # ---- the squares on equal straight lines are equal
     sA, rA = _sq_sides(t, t.g("h1"), "ABCD")
     sE, rE = _sq_sides(t, t.g("h2"), "EFGH")
@@ -126,8 +124,15 @@ def solve():
     s2 = t.step("ax.subst", [s1, w1], "the triangles ABD, BCD make up the square ABCD", out=tri("A", "B", "D"))
     t.step("ax.subst", [s2, w2], "and EFH, FGH the square EFGH: the squares ABCD and EFGH on the equal lines AB, EF are equal",
            out=tri("E", "F", "H"))
-    # ---- conversely: the equal squares KLMN, PQTU stand on equal straight lines
-    carried = [t.g("h4"), t.g("h5"), t.g("h6")]
+    # ---- conversely: the equal squares KLMN, PQTU stand on equal straight lines (its own hypothesis and figure)
+    g2 = {}
+    g2.update(_square("KLMN", 0.07, 0.62, 0.2, -12))
+    g2.update(_square("PQTU", 0.52, 0.55, 0.2, 22))
+    g2.update(segs("KL", "LM", "MN", "NK", "PQ", "QT", "TU", "UP"))
+    g2.update(h4=["sq", "KLMN"], h5=["sq", "PQTU"], h6=eq([P.quad(*"KLMN")], [P.quad(*"PQTU")]),
+              goal=[eq([seg("K", "L")], [seg("P", "Q")])])
+    t2 = Trace(g2)
+    carried = [t2.g("h4"), t2.g("h5"), t2.g("h6")]
 
     def figure(big_side, small_side):
         f = {}
@@ -136,11 +141,12 @@ def solve():
         f.update(segs("KL", "LM", "MN", "NK", "PQ", "QT", "TU", "UP"))
         return f
 
-    n1 = t.suppose(gt([seg("K", "L")], [seg("P", "Q")]), figure(0.24, 0.16), carried,
-                   "suppose KL were greater than PQ",
-                   lambda sub, s_, args: _greater_square_absurd(sub, s_, args, "KLMN", "PQTU"))
-    n2 = t.suppose(gt([seg("P", "Q")], [seg("K", "L")]), figure(0.16, 0.24), carried,
-                   "suppose PQ were greater than KL",
-                   lambda sub, s_, args: _greater_square_absurd(sub, s_, [args[1], args[0], args[2]], "PQTU", "KLMN"))
-    t.step("ax.trichotomy", [n1, n2], "KL is neither greater nor less than PQ, so it is equal to it: the equal squares stand on equal lines")
-    return g, [("equal_triangles", t)]
+    n1 = t2.suppose(gt([seg("K", "L")], [seg("P", "Q")]), figure(0.24, 0.16), carried,
+                    "suppose KL were greater than PQ",
+                    lambda sub, s_, args: _greater_square_absurd(sub, s_, args, "KLMN", "PQTU"))
+    n2 = t2.suppose(gt([seg("P", "Q")], [seg("K", "L")]), figure(0.16, 0.24), carried,
+                    "suppose PQ were greater than KL",
+                    lambda sub, s_, args: _greater_square_absurd(sub, s_, [args[1], args[0], args[2]], "PQTU", "KLMN"))
+    t2.step("ax.trichotomy", [n1, n2], "KL is neither greater nor less than PQ, so it is equal to it: the equal squares stand on equal lines")
+    t2.goal = g2["goal"]
+    return g, [("equal_triangles", t), ("greater_square_on_greater_line", t2)]

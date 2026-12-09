@@ -5511,7 +5511,7 @@ def _figure_findings(givens, steps):
     return out
 
 
-def dead_produces(givens, steps):
+def dead_produces(givens, steps, ends=None):
     """The produces no later step uses beyond the end produced (trace review
     5 S1). A line produced beyond B is used when a later step that takes it
     puts a point beyond B, or when a straight line a later fact speaks of is
@@ -5527,10 +5527,13 @@ def dead_produces(givens, steps):
         if st["rule"] != "g.produce":
             continue
         a, b = st["result"]["ray"]
+        # the ends where the line was produced, when the builder knows them (a name can name another point in
+        # a later figure); else the first place each name has
+        pa, pb = (ends or {}).get(st["id"]) or (m[a], m[b])
         ref = f"step:{st['id']}"
         live = any(ref in later["inputs"] and is_point(later["result"])
-                   and on_ray(tuple(later["result"]["at"]), m[a], m[b])
-                   and not between(m[a], tuple(later["result"]["at"]), m[b])
+                   and on_ray(tuple(later["result"]["at"]), pa, pb)
+                   and not between(pa, tuple(later["result"]["at"]), pb)
                    for later in steps[i + 1:])
         if not live:
             alt = copy.deepcopy(steps)

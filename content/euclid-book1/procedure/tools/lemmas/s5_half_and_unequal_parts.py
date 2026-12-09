@@ -17,11 +17,11 @@ ABHK, which is the rectangle AB, BQ (BH equals BQ, I.6), equals the gnomon about
 def s5_half_and_unequal_parts(t, A, Q, M, B, half, reason):
     a, q, mm, b = (r.value["pt"] for r in (A, Q, M, B))
     S, quad = P.sq, P.quad
-    with t.use("lem:rectangle_of_unequal_parts_with_square_between_equals_square_on_half", reason):
-        new = lambda: fresh_names(t, 1, avoid="R")[0]
+    with t.use("lem:rectangle_of_unequal_parts_with_square_between_equals_square_on_half", reason), \
+            s5_own_figure(t, [A, Q, M, B]):
+        new = lambda: trace_fresh(t, 1)[0]
         R = {a: A, q: Q, mm: M, b: B}
-        nE = new()
-        nF = trace.fresh(t, 1, avoid={nE}, prefer="EFGHKLMNPQSTUVWXYZ")[0]
+        nE, nF = trace_fresh(t, 2)
         sq = t.tool("c.I46", [M, Q], nE + nF, f"on {mm}{q} describe the square {mm}{q}{nE}{nF}")
         E, F = t.points[nE], t.points[nF]
         R.update({nE: E, nF: F})

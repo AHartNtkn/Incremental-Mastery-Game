@@ -276,6 +276,9 @@ class Trace:
             self.open.pop()
             self._leave_figure(saved, result, ok)
         self.pars += P.pars_of(result)
+        # the steps whose conclusions the call hands back to the figure that cites it
+        self.calls[cid]["gives"] = [r.ref for r in (refs if isinstance(refs, (list, tuple)) else [refs])
+                                    if isinstance(r, Ref) and r.ref]
         proved = [set(f[1]) for f in P.facts_of(result) if P.is_fact(f) and f[0] == "line"]
         for L in P.step_lines(rule, [i.value for i in inputs], result):
             if L not in proved:
@@ -319,14 +322,20 @@ class Trace:
                  [set(L) for L in self.lines], list(self.pars))
         names = set()
 
+        # the points the inputs name: a point input by its name only (where it was marked and what its
+        # construction states belong to the figure it was made in, not to this proposition's), a fact or an
+        # object by the letters of its terms; a fact's kind ("par", "line", "=") names no point
         def walk(v):
             if isinstance(v, dict):
                 if "pt" in v:
                     names.add(v["pt"])
+                    return
                 for x in v.values():
                     walk(x)
             elif isinstance(v, list):
-                for x in v:
+                for k, x in enumerate(v):
+                    if k == 0 and isinstance(x, str) and (x in ("=", ">", "<") or (len(x) > 1 and x.isalpha() and x.islower())):
+                        continue
                     walk(x)
             elif isinstance(v, str):
                 body = v.split(":", 1)[1] if re.match(r"^[A-Za-z]:", v) else v
@@ -389,6 +398,10 @@ class Trace:
         st = {"id": sid, "rule": rule, "inputs": [_ref_of(i, rule) for i in inputs], "result": result, "reason": reason}
         if self.open:
             st["in"] = list(self.open)
+        if rule == "g.produce" and isinstance(result, dict) and "ray" in result:
+            # where the produced line's ends are in the figure it is drawn in: a name may later name another
+            # point, in another proof's figure
+            self.__dict__.setdefault("produce_ends", {})[sid] = tuple(self.coords[c] for c in result["ray"])
         if free is not None:
             st["free"] = free
         if decision is not None and rule.startswith("case."):
@@ -448,7 +461,7 @@ class Trace:
     def dead_produces(self):
         """The produces no later step uses beyond their end (P.dead_produces,
         which the replay runs too)."""
-        return P.dead_produces(self.givens, self.steps)
+        return P.dead_produces(self.givens, self.steps, ends=self.__dict__.get("produce_ends", {}))
 
     def plan(self, options, chosen, feature, reason):
         """The choice of method where the admitted methods part (note 54 C4)."""
@@ -566,7 +579,8 @@ def numeric(f, m):
             a = sum(value(m, t) for t in f[1])
             b = sum(value(m, t) for t in f[2])
             tol = 1e-6 + 100 * sum(rounding_error(m, t) for t in f[1] + f[2])
-            return abs(a - b) < tol if f[0] == "=" else a > b + 1e-9
+            # equal within the figure's tolerance, greater only beyond it, so "not greater" holds of equals
+            return abs(a - b) < tol if f[0] == "=" else a > b + tol
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6

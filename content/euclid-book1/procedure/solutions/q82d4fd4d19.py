@@ -21,46 +21,45 @@ def solve():
     e2 = t.step("def.circle", [c2, E, D, F], "EF is drawn from the centre to the circle, so EF equals ED")
     t.step("g.join", [F, B], "join FB, from the last point F to the other end B")
     # the parallels to FB through D and E
-    G, pDG, _ = s9_parallel(t, D, F, B, A, B, "through D draw a straight line parallel to FB")
-    H, pEH, _ = s9_parallel(t, E, F, B, A, B, "through E draw a straight line parallel to FB")
+    made = "GHNP"
+    G, pDG, _ = s9_parallel(t, D, F, B, A, B, "through D draw a straight line parallel to FB", name="G", avoid=made)
+    H, pEH, _ = s9_parallel(t, E, F, B, A, B, "through E draw a straight line parallel to FB", name="H", avoid=made)
     # the proof: through D and E draw parallels to AB, meeting EH at N and FB at P
-    N, pDN, _ = s9_parallel(t, D, A, B, E, H, "through D draw a straight line parallel to AB")
-    Pp, pEP, _ = s9_parallel(t, E, A, B, F, B, "through E draw a straight line parallel to AB")
-    L = {"G": G.value["pt"], "H": H.value["pt"], "N": N.value["pt"], "P": Pp.value["pt"]}
-    nm = lambda x: x.format(**L)
-    pDE = t.step("I.30", i30(t, pDG, pEH), nm("D{G} and E{H} are both parallel to FB, so they are parallel to one another"))
-    pDP = t.step("I.30", i30(t, pDN, pEP), nm("D{N} and E{P} are both parallel to AB, so they are parallel to one another"))
-    # the triangles ADG, DEL
-    a1 = t.step("I.29.ext", [pDN, D, N, A, G, D, A, E] + s9_extras(t, pDN, nm("D{N}A{G}DAE")),
-                nm("AE falls on the parallels D{N}, AB: the exterior angle ED{N} equals the interior and opposite angle DA{G}"))
-    a2 = t.step("I.29.ext", [pDE, D, G, E, N, D, E, A] + s9_extras(t, pDE, nm("D{G}E{N}DEA")),
-                nm("AE falls on the parallels D{G}, E{H}: the exterior angle AD{G} equals the interior and opposite angle DE{N}"))
+    N, pDN, _ = s9_parallel(t, D, A, B, E, H, "through D draw a straight line parallel to AB", name="N", avoid=made)
+    Pp, pEP, _ = s9_parallel(t, E, A, B, F, B, "through E draw a straight line parallel to AB", name="P", avoid=made)
+    pDE = t.step("I.30", i30(t, pDG, pEH), "DG and EH are both parallel to FB, so they are parallel to one another")
+    pDP = t.step("I.30", i30(t, pDN, pEP), "DN and EP are both parallel to AB, so they are parallel to one another")
+    # the triangles ADG, DEN
+    a1 = t.step("I.29.ext", [pDN, D, N, A, G, D, A, E] + s9_extras(t, pDN, "DNAGDAE"),
+                "AE falls on the parallels DN, AB: the exterior angle EDN equals the interior and opposite angle DAG")
+    a2 = t.step("I.29.ext", [pDE, D, G, E, N, D, E, A] + s9_extras(t, pDE, "DGENDEA"),
+                "AE falls on the parallels DG, EH: the exterior angle ADG equals the interior and opposite angle DEN")
     k1 = t.step("I.26", [a1, a2, e1, A, D, G, D, E, N],
-                nm("the triangles AD{G}, DE{N} have the angles at A, D equal to the angles at D, E, and the sides AD, DE between them equal: so A{G} equals D{N}"))
-    # the triangles DEL, EFM
-    a3 = t.step("I.29.ext", [pDP, E, Pp, D, N, E, D, F] + s9_extras(t, pDP, nm("E{P}D{N}EDF")),
-                nm("DF falls on the parallels E{P}, D{N}: the exterior angle FE{P} equals the interior and opposite angle ED{N}"))
-    a4 = t.step("I.29.ext", [pEH, E, H, F, B, E, F, D] + s9_extras(t, pEH, nm("E{H}FBEFD")),
-                nm("DF falls on the parallels E{H}, FB: the exterior angle DE{H} equals the interior and opposite angle EFB"))
-    x1 = t.step("fig.same_angle", [H, E, D, N], nm("{N} is on E{H}, so the angle DE{N} is the angle DE{H}"))
-    x2 = t.step("fig.same_angle", [B, F, E, Pp], nm("{P} is on FB, so the angle EF{P} is the angle EFB"))
-    a4 = t.step("ax.subst", [a4, x1], nm("so the angle DE{N} equals the angle EFB"), out=ang("D", "E", nm("{H}")))
-    a4 = t.step("ax.subst", [a4, x2], nm("and so equals the angle EF{P}"), out=ang("E", "F", "B"))
+                "the triangles ADG, DEN have the angles at A, D equal to the angles at D, E, and the sides AD, DE between them equal: so AG equals DN")
+    # the triangles DEN, EFP
+    a3 = t.step("I.29.ext", [pDP, E, Pp, D, N, E, D, F] + s9_extras(t, pDP, "EPDNEDF"),
+                "DF falls on the parallels EP, DN: the exterior angle FEP equals the interior and opposite angle EDN")
+    a4 = t.step("I.29.ext", [pEH, E, H, F, B, E, F, D] + s9_extras(t, pEH, "EHFBEFD"),
+                "DF falls on the parallels EH, FB: the exterior angle DEH equals the interior and opposite angle EFB")
+    x1 = t.step("fig.same_angle", [H, E, D, N], "N is on EH, so the angle DEN is the angle DEH")
+    x2 = t.step("fig.same_angle", [B, F, E, Pp], "P is on FB, so the angle EFP is the angle EFB")
+    a4 = t.step("ax.subst", [a4, x1], "so the angle DEN equals the angle EFB", out=ang("D", "E", "H"))
+    a4 = t.step("ax.subst", [a4, x2], "and so equals the angle EFP", out=ang("E", "F", "B"))
     k2 = t.step("I.26", [a3, a4, e2, D, E, N, E, F, Pp],
-                nm("the triangles DE{N}, EF{P} have the angles at D, E equal to the angles at E, F, and the sides DE, EF between them equal: so D{N} equals E{P}"))
-    # the parallelograms DGHL, EHBM
-    q1 = t.step("def.parallelogram_from", [D, G, H, N, pDN, pDE] + s9_extras(t, [pDN, pDE], nm("D{G}{H}{N}")),
-                nm("D{N} is parallel to {G}{H} and D{G} to {N}{H}: D{G}{H}{N} is a parallelogram"))
-    q2 = t.step("def.parallelogram_from", [E, H, B, Pp, pEP, pEH] + s9_extras(t, [pEP, pEH], nm("E{H}B{P}")),
-                nm("E{P} is parallel to {H}B and E{H} to {P}B: E{H}B{P} is a parallelogram"))
-    o1 = t.step("I.34", [q1], nm("the opposite sides of the parallelogram D{G}{H}{N} are equal: D{N} equals {G}{H}"))
-    o2 = t.step("I.34", [q2], nm("the opposite sides of the parallelogram E{H}B{P} are equal: E{P} equals {H}B"))
-    s1 = t.step("ax.trans", [pick(k1, eq([seg("A", nm("{G}"))], [seg("D", nm("{N}"))])), pick(o1, eq([seg("D", nm("{N}"))], [seg(nm("{G}"), nm("{H}"))]))],
-                nm("A{G} and {G}{H} both equal D{N}: so A{G} equals {G}{H}"))
-    s2 = t.step("ax.trans", [pick(k2, eq([seg("D", nm("{N}"))], [seg("E", nm("{P}"))])), pick(o2, eq([seg("E", nm("{P}"))], [seg(nm("{H}"), "B")]))],
-                nm("D{N} equals E{P}, which equals {H}B: so D{N} equals {H}B"))
-    t.step("ax.trans", [pick(o1, eq([seg("D", nm("{N}"))], [seg(nm("{G}"), nm("{H}"))])), s2], nm("{G}{H} and {H}B both equal D{N}: so {G}{H} equals {H}B"))
-    g["goal"] = [eq([seg("A", L["G"])], [seg(L["G"], L["H"])]), eq([seg(L["G"], L["H"])], [seg(L["H"], "B")])]
+                "the triangles DEN, EFP have the angles at D, E equal to the angles at E, F, and the sides DE, EF between them equal: so DN equals EP")
+    # the parallelograms DGHN, EHBP
+    q1 = t.step("def.parallelogram_from", [D, G, H, N, pDN, pDE] + s9_extras(t, [pDN, pDE], "DGHN"),
+                "DN is parallel to GH and DG to NH: DGHN is a parallelogram")
+    q2 = t.step("def.parallelogram_from", [E, H, B, Pp, pEP, pEH] + s9_extras(t, [pEP, pEH], "EHBP"),
+                "EP is parallel to HB and EH to PB: EHBP is a parallelogram")
+    o1 = t.step("I.34", [q1], "the opposite sides of the parallelogram DGHN are equal: DN equals GH")
+    o2 = t.step("I.34", [q2], "the opposite sides of the parallelogram EHBP are equal: EP equals HB")
+    s1 = t.step("ax.trans", [pick(k1, eq([seg("A", "G")], [seg("D", "N")])), pick(o1, eq([seg("D", "N")], [seg("G", "H")]))],
+                "AG and GH both equal DN: so AG equals GH")
+    s2 = t.step("ax.trans", [pick(k2, eq([seg("D", "N")], [seg("E", "P")])), pick(o2, eq([seg("E", "P")], [seg("H", "B")]))],
+                "DN equals EP, which equals HB: so DN equals HB")
+    t.step("ax.trans", [pick(o1, eq([seg("D", "N")], [seg("G", "H")])), s2], "GH and HB both equal DN: so GH equals HB")
+    g["goal"] = [eq([seg("A", "G")], [seg("G", "H")]), eq([seg("G", "H")], [seg("H", "B")])]
     return g, [("parallels", t)]
 
 

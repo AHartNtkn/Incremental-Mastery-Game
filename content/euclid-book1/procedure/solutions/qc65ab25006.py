@@ -1,12 +1,24 @@
 KIND = "relation"
 
 
+PLACES = ["P between the feet of the perpendiculars", "P beyond the foot of one of them"]
+
+
 def solve():
+    g, t1 = _solve(False)
+    g2, t2 = _solve(True)
+    t2.goal = g2["goal"]
+    return g, [("perpendiculars_and_halves", t1), ("perpendiculars_and_halves_beyond_the_foot", t2)]
+
+
+def _solve(beyond):
+    """beyond: P lies in the diameter beyond the foot F of the perpendicular from D (between F and B); else
+    between O and F."""
     o, r, tilt = (0.5, 0.5), 0.36, math.radians(8)
     at = lambda deg, rr=r: (o[0] + rr * math.cos(tilt + math.radians(deg)), o[1] + rr * math.sin(tilt + math.radians(deg)))
     # the circle with centre O, its diameter AB, the point P in AB, and the chord CD parallel to AB
-    g = {"O": pt("O", *o), "A": pt("A", *at(180)), "B": pt("B", *at(0)), "P": pt("P", *at(0, 0.11)),
-         "C": pt("C", *at(132)), "D": pt("D", *at(48))}
+    g = {"O": pt("O", *o), "A": pt("A", *at(180)), "B": pt("B", *at(0)), "P": pt("P", *at(0, 0.25 if beyond else 0.11)),
+         "C": pt("C", *at(115 if beyond else 132)), "D": pt("D", *at(65 if beyond else 48))}
     k = {"circle": ["O", "A"]}
     for n in "BCD":
         g[n] = dict(g[n], on=[k])
@@ -19,6 +31,9 @@ def solve():
     t.step("g.join", [C, E], "join CE")
     F = t.tool("c.I12", [D, A, B], "F", "from D draw DF perpendicular to the diameter AB")
     t.step("g.join", [D, F], "join DF")
+    t.plan(PLACES, PLACES[1 if beyond else 0], "where P lies in the diameter with respect to the feet E and F",
+           "P lies between F and B, beyond the foot F: EF produced is cut at P" if beyond else
+           "P lies between E and F: EF is cut at P")
     for x, y in ((O, C), (O, D), (Pp, C), (Pp, D)):
         t.step("g.join", [x, y], f"join {x.value['pt']}{y.value['pt']}")
     rE, rF = pick(E, E.value["facts"][0]), pick(F, F.value["facts"][0])    # the angles CEA, DFA are right
@@ -36,8 +51,15 @@ def solve():
                  "so the angle DFO is a right angle")
     rEP = t.step("ax.trans", [t.step("fig.same_angle", [B, E, C, Pp], "P is on EB, so the angle CEP is the angle CEB"), rEB],
                  "so the angle CEP is a right angle")
-    rFP = t.step("ax.trans", [t.step("fig.same_angle", [A, F, D, Pp], "P is on FA, so the angle DFP is the angle DFA"), rF],
-                 "so the angle DFP is a right angle")
+    if beyond:
+        s = t.step("I.13", [D, F, A, B], "DF stands on AB: the angles DFA, DFB together equal two right angles")
+        s = t.step("ax.subst", [s, rF], "the angle DFA is a right angle", out=ang("D", "F", "A"))
+        rFB = t.step("ax.cancel", [s], "take a right angle from both: the angle DFB is a right angle")
+        rFP = t.step("ax.trans", [t.step("fig.same_angle", [B, F, D, Pp], "P is on FB, so the angle DFP is the angle DFB"), rFB],
+                     "so the angle DFP is a right angle")
+    else:
+        rFP = t.step("ax.trans", [t.step("fig.same_angle", [A, F, D, Pp], "P is on FA, so the angle DFP is the angle DFA"), rF],
+                     "so the angle DFP is a right angle")
     # CE equals DF: CEFD is a parallelogram
     two = t.step("ax.add", [rEF, rFE], "the angles CEF, EFD together equal two right angles",
                  result=eq([ang("C", "E", "F"), ang("E", "F", "D")], ["R", "R"]))
@@ -67,9 +89,14 @@ def solve():
     s = t.step("ax.add", [c1, c2], "so the squares on PC, PD together equal the squares on PE, EC, PF, FD together",
                result=eq([S("P", "C"), S("P", "D")], [S("P", "E"), S("C", "E"), S("P", "F"), S("D", "F")]))
     s = t.step("ax.subst", [s, sCD], "put the square on CE for the equal square on DF", out=S("D", "F"))
-    hEF = s5_unequal_parts_squares(t, E, F, O, Pp, eOEF,
-                                   "EF is cut equally at O and unequally at P: the squares on PE, PF are double the squares on OE and on OP",
-                                   side=-1)
+    if beyond:
+        hEF = s5_unequal_parts_squares_produced(
+            t, E, F, O, Pp, eOEF,
+            "EF is bisected at O and produced to P: the squares on PE, PF are double the squares on OE and on OP", side=-1)
+    else:
+        hEF = s5_unequal_parts_squares(t, E, F, O, Pp, eOEF,
+                                       "EF is cut equally at O and unequally at P: the squares on PE, PF are double the squares on OE and on OP",
+                                       side=-1)
     s = t.step("ax.subst", [s, hEF], "the squares on PE, PF are double the squares on OE and on OP", out=S("P", "E"))
     d1 = t.step("ax.doubles", [q1], "doubles of equals: twice the square on OC is twice the squares on OE and EC")
     s = t.step("ax.subst", [s, d1], "twice the squares on OE and EC are twice the square on OC", out=S("O", "E"))
@@ -80,4 +107,4 @@ def solve():
                                    "AB is cut equally at O and unequally at P: the squares on PA, PB are double the squares on OA and on OP",
                                    circle=t.g("k"))
     t.step("ax.trans", [s, hAB], "both are double the squares on OA and on OP: the squares on PC, PD together equal the squares on PA, PB")
-    return g, [("perpendiculars_and_halves", t)]
+    return g, t

@@ -148,6 +148,11 @@ def _pc_meets(t, X1, Y1, X2, Y2, name, reason):
         return t.points[old]
     m = t.coords
     at = _pc_meet_at(m[X1], m[Y1], m[X2], m[Y2])
+    # a point of the figure the trace holds on both straight lines is where they meet: it is taken, not marked
+    on = lambda k, X, Y: k in (X, Y) or any({X, Y, k} <= set(L) for L in t.lines)
+    have = next((k for k, v in m.items() if P.dist(v, at) < 1e-9 and on(k, X1, Y1) and on(k, X2, Y2)), None)
+    if have is not None:
+        return t.points[have]
     return _pc_mark(t, X1, Y1, X2, Y2, name, at, reason)
 
 

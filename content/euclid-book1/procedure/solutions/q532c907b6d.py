@@ -18,8 +18,7 @@ def solve():
                  "to the straight line CG apply, in the right angle FCG, the parallelogram CGXY equal to the triangle CDE")
     X, Y = t.points["X"], t.points["Y"]
     for x, y in ((G, X), (X, Y), (Y, C)):
-        if not t.drawn(x.value["pt"], y.value["pt"]):
-            t.step("g.join", [x, y], f"join {x.value['pt']}{y.value['pt']}")
+        t.step("g.join", [x, y], f"join {x.value['pt']}{y.value['pt']}")
     pg = pick(app, ["pg", P.fig_name("pg", "CGXY")])
     area = pick(app, eq([P.quad("C", "G", "X", "Y")], [tri("C", "D", "E")]))
     rX = t.step("ax.trans", [pick(app, eq([ang("C", "G", "X")], [ang("F", "C", "G")])), rF], "so the angle CGX is a right angle")

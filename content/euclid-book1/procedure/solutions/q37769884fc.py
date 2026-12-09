@@ -74,8 +74,7 @@ def solve():
         at T2: twice the angle XVV1, with the angle V1VV2 of the triangle, make two right angles."""
         e1, e2 = radius(X, T1), radius(X, T2)
         r1, r2 = right(X, T1, V, e1), right(X, T2, V, e2)
-        if not t.drawn(X, V):
-            t.step("g.join", [R_[X], R_[V]], f"join {X}{V}")
+        t.step("g.join", [R_[X], R_[V]], f"join {X}{V}")
         e12 = e2 if e1 is None else (e1 if e2 is None else
                                      t.step("ax.trans", [e1, e2], f"{X}{T1} and {X}{T2} are radii of one circle, so they are equal"))
         q1 = t.step("I.47", [r1], f"the triangle {X}{T1}{V} is right-angled at {T1}: the square on {X}{V} equals the squares on {X}{T1} and {T1}{V}")

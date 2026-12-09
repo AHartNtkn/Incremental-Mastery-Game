@@ -19,8 +19,8 @@ squares on XE, EF, that is twice the squares on OX and on GF (I.47), and GF equa
 def s5_unequal_parts_squares(t, X, Y, O, Pt, half, reason, side=1, circle=None):
     x, y, o, p = (r.value["pt"] for r in (X, Y, O, Pt))
     S, A_ = P.sq, ang
-    with t.use("lem:unequal_parts_squares_double_half_and_between", reason):
-        new = lambda: fresh_names(t, 1, avoid="R")[0]
+    with t.use("lem:unequal_parts_squares_double_half_and_between", reason), s5_own_figure(t, [X, Y, O, Pt] + ([circle] if circle else [])):
+        new = lambda: trace_fresh(t, 1)[0]
         nK, nE = new(), None
         m = t.coords
         r = math.dist(m[o], m[x])

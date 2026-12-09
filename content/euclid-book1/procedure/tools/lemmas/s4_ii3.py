@@ -14,7 +14,7 @@ def s4_ii3(t, A, B, C, reason, away=None):
     a, b, c = (x.value["pt"] for x in (A, B, C))
     with t.use("lem:rectangle_whole_and_part", reason):
         m = t.coords
-        e_, f_ = s4_fresh(t, 2)
+        e_, f_ = trace_fresh(t, 2)
         left = P.cross(P.sub(m[c], m[b]), P.sub(m[away.value["pt"]], m[b])) > 0 if away is not None else False
         if not left:
             sq = t.tool("c.I46", [B, C], e_ + f_, f"on {c}{b} describe the square {c}{e_}{f_}{b}")
@@ -23,8 +23,7 @@ def s4_ii3(t, A, B, C, reason, away=None):
         E, F = t.points[e_], t.points[f_]
         R = {a: A, b: B, c: C, e_: E, f_: F}
         for x, y in ((c, e_), (e_, f_), (f_, b)):
-            if not t.drawn(x, y):
-                t.step("g.join", [R[x], R[y]], f"join {x}{y}")
+            t.step("g.join", [R[x], R[y]], f"join {x}{y}")
         sqf = pick(sq, P.facts_of(sq.value)[0])
         nm = sqf.value[1]
         pgS, right, (q1, q2) = square_is_pg(t, sqf, nm, R, pars=True)
@@ -42,10 +41,10 @@ def s4_ii3(t, A, B, C, reason, away=None):
         # through A the parallel to CE, meeting FE produced at K
         m = t.coords
         hit = _line_meet(m[a], P.add_at(m[a], P.sub(m[e_], m[c]), 1.0), m[e_], m[f_])[0]
-        x1 = s4_fresh(t, 1)[0]
+        x1 = trace_fresh(t, 1)[0]
         X1 = free_point(t, "c.I31.line", [A, C, E], x1, f"through {a} draw {a}{x1} parallel to {c}{e_}", avoid=[hit],
                         avoid_lines=[(m[e_], m[f_])])
-        k_ = s4_fresh(t, 1)[0]
+        k_ = trace_fresh(t, 1)[0]
         K = line_meet(t, A, X1, F, E, k_)
         R[k_] = K
         pAK = t.step("fig.par_on_line", [pick(X1, P.par(a + x1, c + e_)), A, X1, K],

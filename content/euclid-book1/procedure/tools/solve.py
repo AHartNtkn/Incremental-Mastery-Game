@@ -633,10 +633,14 @@ def _par_refs(t):
         for f in P.facts_of(v) if (P.is_fact(v) or isinstance(v, (list, dict))) else []:
             if P.is_fact(f) and f[0] == "par":
                 out.append(t.g(k) if P.is_fact(v) else pick(t.g(k), f))
+    # a step inside a proof that has ended belongs to that proof's figure, not to this one, unless the proof
+    # handed its conclusion back to this figure
+    here = t.open[-1] if t.open else None
+    given_back = {r.split("#")[0] for c in t.calls if c["parent"] == here and c["id"] not in t.open
+                  for r in c.get("gives", [])}
     for st in t.steps:
-        # a step inside a proof that has ended belongs to that proof's figure, not to this one
         inn = st.get("in") or []
-        if inn != list(t.open[:len(inn)]):
+        if inn != list(t.open[:len(inn)]) and f"step:{st['id']}" not in given_back:
             continue
         r = st["result"]
         for f in P.facts_of(r) if (P.is_fact(r) or isinstance(r, (list, dict))) else []:
@@ -672,7 +676,7 @@ def post5_meets(t, Pr, K, Cr, Dr, at):
         d = P.dist(m[frm], towards)
         k = min(t.scale, d / 2)
         place = (m[frm][0] + k * (towards[0] - m[frm][0]) / d, m[frm][1] + k * (towards[1] - m[frm][1]) / d)
-        name = [c for c in "ZYXWVUTSRQ" if c not in t.points and c not in m][0]
+        name = trace_fresh(t, 1, avoid=set(m), prefer="ZYXWVUTSQ")[0]
         obj = line_through(t, t.points[X], t.points[Y], place)
         ends = obj.value.get("seg") or obj.value.get("ray")
         t.step("g.point", [obj] + [t.points[c] for c in ends], f"take a point {name} on {X}{Y}", result=pt(name, *place))
@@ -803,7 +807,7 @@ def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=
     m = t.coords
     Pn, An, Bn, Cn, Dn = (x.value["pt"] for x in (Pr, Ar, Br, Cr, Dr))
     if line is None:
-        aux = next(c for c in "KLMNSTUVWXYZ" if c not in m)
+        aux = trace_fresh(t, 1, avoid=set(m) | {Pn, An, Bn, Cn, Dn, name}, prefer="KLMNSTUVWXYZ")[0]
         # the point that names the parallel is taken away from where it will
         # meet CD (note 61 F3)
         k0 = P.WANT["c.I31.line"]([Pr.value, Ar.value, Br.value], aux)[0]

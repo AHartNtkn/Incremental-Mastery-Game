@@ -1,4 +1,4 @@
-# Primitive steps added for the proofs of I.46-I.48 and the lemmas on squares (tools/props_pD.py). Run in
+# Primitive steps added for the proofs of I.45-I.48 and the lemmas on squares (tools/props_pD.py). Run in
 # productions.py's namespace.
 
 
@@ -28,3 +28,26 @@ def _pd_common_square(v):
 
 reg("def.square_on", "infer", arity=3, run=_pd_square_on)
 reg("ax.common_square", "infer", arity=2, run=_pd_common_square)
+
+
+# ---- a figure cut in two, of any number of sides, its cut ends on straight lines a proposition proved
+
+def _pd_area_split_any(v):
+    """The reading fig.area_split makes (a diagonal or a cut splits a rectilineal figure without re-entrant
+    angles into the two figures on either side of it), for a figure of any number of sides; where an end of the
+    cut lies on a side only by a straight line a proposition proved (I.14), that fact cited last, as
+    fig.par_on_line and fig.same_angle_on_line take one (a step reads a proved line only by citing it, note 61
+    F2). Inputs: the figure's corners in order, the cut's two ends, then the proved straight lines, each through
+    three of the points. Used in I.45, where the parallelograms laid side by side are shown to make one (I.14)
+    and the figure is cut into triangles."""
+    k = next((i for i, x in enumerate(v) if not is_point(x)), len(v))
+    pts, lines = v[:k], v[k:]
+    ns = {p["pt"] for p in pts}
+    for x in lines:
+        f = one_fact(x)
+        assert f is not None and f[0] == "line", "not a proved straight line"
+        assert len(set(f[1]) & ns) >= 3, "not a straight line through three of the points"
+    return _area_split_quad(pts)
+
+
+reg("fig.area_split_any", "recognize", arity=None, run=_pd_area_split_any)

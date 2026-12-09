@@ -8,11 +8,11 @@ def s4_mid_parallel(t, A, B, D, K, F, hK, pKF, reason):
     a, b, d, k, f = (x.value["pt"] for x in (A, B, D, K, F))
     with t.use("lem:mid_parallel_bisects", reason):
         m = t.coords
-        x = s4_fresh(t, 1)[0]
+        x = trace_fresh(t, 1)[0]
         hit = _line_meet(m[f], P.add_at(m[f], P.sub(m[b], m[a]), 1.0), m[b], m[d])[0]
         X = free_point(t, "c.I31.line", [F, A, B], x, f"through {f} draw {f}{x} parallel to {a}{b}", avoid=[hit],
                        avoid_lines=[(m[b], m[d])])
-        gname = s4_fresh(t, 1)[0]
+        gname = trace_fresh(t, 1)[0]
         G = line_meet(t, F, X, B, D, gname)
         g = gname
         pFG = t.step("fig.par_on_line", [pick(X, P.par(f + x, a + b)), F, X, G], f"{g} is on the parallel through {f}, so {f}{g} is parallel to {a}{b}")
