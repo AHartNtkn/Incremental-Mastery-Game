@@ -2,6 +2,8 @@
 
 **Documentation.** Documentation should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance.
 
+**Proposing a change to wording.** A change to documentation is put to the project lead one paragraph at a time: the paragraph's current wording quoted in full, then the proposed wording in full. The next paragraph is put only once this one is accepted or dropped.
+
 **Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
 
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
