@@ -82,7 +82,11 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    without), each configuration is its own trace, on its own figure, opening with the step that recognises
    it, since a step left out is a skill that may never be found (P step 2). A trace under another of the
    item's hypotheses (alternatives, a converse, a locus's other direction, each case of a classification) carries its own givens and goal (`t.goal`;
-   `tools/build.py` records them).
+   `tools/build.py` records them). A boundary configuration (a right angle between acute and obtuse, a
+   point falling on a line or circle) is one of these when the item allows it and its steps differ: a figure
+   is read exactly only from stated data, so its trace states the boundary as a given. A configuration the
+   item's data rule out, or one a letter swap of a written trace gives, needs no trace; where the item asks
+   when its construction is possible, the limit is proved, not stated.
 
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
 writes into dag.json (`open_keys`, with `complete` false while any remain): the five picks note 134 C10
