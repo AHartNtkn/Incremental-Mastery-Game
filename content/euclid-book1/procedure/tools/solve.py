@@ -923,6 +923,8 @@ def pick(ref, fact):
     """The conclusion `fact` among a step's several conclusions, read by its place."""
     fs = P.facts_of(ref.value)
     k = fs.index(fact)
+    if ref.parts is not None:
+        return ref.parts[k]
     return Ref(f"{ref.ref}#{k}", fact)
 
 

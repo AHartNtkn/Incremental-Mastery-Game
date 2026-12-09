@@ -10,6 +10,7 @@ written rule but proves nothing on its own.
 """
 import importlib.util
 import math
+import re
 import pathlib
 
 _spec = importlib.util.spec_from_file_location(
@@ -19,15 +20,55 @@ _spec.loader.exec_module(P)
 
 
 class Ref:
-    def __init__(self, ref, value):
-        self.ref, self.value = ref, value
+    """A result a later step can work on. A proposition cited as a whole (PROOFS) hands back its conclusions
+    as `parts`, each the step inside its proof that concluded it, so a later step works on the conclusion it
+    uses; a construction's ref is the step that marked its point."""
+    def __init__(self, ref, value, parts=None):
+        self.ref, self.value, self.parts = ref, value, parts
 
     def __getitem__(self, k):
-        assert "#" not in self.ref, self.ref
+        if self.parts is not None and str(k).isdigit():
+            return self.parts[int(k)]
+        assert self.ref and "#" not in self.ref, self.ref
         return Ref(f"{self.ref}#{k}", self.value[k])
+
+
+# A proposition's proof, by its production's name: fn(t, inputs, result) writes the proof's steps on the
+# trace's figure and returns one ref per fact of `result`, in its order (tools/props.py registers them).
+# A step that cites the proposition is then the proposition used as a whole: one step, its proof written
+# beneath it (P step 2), as a call named by the proposition.
+PROOFS = {}
+
+
+def proof(*rules):
+    def deco(fn):
+        for r in rules:
+            PROOFS[r] = fn
+        return fn
+    return deco
 
     def __repr__(self):
         return f"{self.ref}={self.value}"
+
+
+def book_order(rule):
+    """Where a proposition stands in Book I: I.26.asa and c.I22 by their numbers; the lemmas after I.48."""
+    m = re.match(r"^(?:c\.)?I\.?(\d+)", rule)
+    if m:
+        return int(m.group(1))
+    if rule.startswith("lem."):
+        return 49
+    raise ValueError(f"{rule} is not a proposition")
+
+
+def _ref_of(i, rule):
+    """The ref a step records for an input: a cited proposition's several conclusions are never worked on
+    together, so a step names the one it uses (pick)."""
+    if i.ref is None:
+        if i.parts is not None and len(i.parts) == 1:
+            return i.parts[0].ref
+        raise ValueError(f"{rule}: an input is a proposition's {len(i.parts or [])} conclusions together; pick the one it uses")
+    return i.ref
 
 
 def pt(name, x, y):
@@ -47,6 +88,7 @@ class Trace:
                 # two there is outside the box, by reading (a) (note 65 K1)
                 if P.same_place(self.coords[x], self.coords[y]):
                     raise P.OutsideBox(f"the given points {y} and {x} are at one place")
+        self.calls, self.open = [], []   # every proposition cited as a whole, and those open now (innermost last)
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         # the points the statement puts on one straight line, stated as given
         # facts in the order they lie (note 61 F2; trace review 9 S6)
@@ -100,9 +142,12 @@ class Trace:
         assert P.PRODUCTIONS[sub.steps[-1]["rule"]].get("contradiction"), "a supposition ends in a contradiction"
         sid = f"s{len(self.steps) + 1}"
         result = ["not", supposed]
-        self.steps.append({"id": sid, "rule": "suppose", "kind": "suppose", "inputs": [c.ref for c in carried],
-                           "supposed": supposed, "figure": figure, "expansion": sub.steps,
-                           "result": result, "reason": reason})
+        st = {"id": sid, "rule": "suppose", "kind": "suppose", "inputs": [_ref_of(c, "suppose") for c in carried],
+              "supposed": supposed, "figure": figure, "expansion": sub.steps, "calls": sub.calls,
+              "result": result, "reason": reason}
+        if self.open:
+            st["in"] = list(self.open)
+        self.steps.append(st)
         return Ref(f"step:{sid}", result)
 
     def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None, free=None):
@@ -153,7 +198,51 @@ class Trace:
         near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
         if near:
             raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin" + (f" {[x for x in log if P.within_margin(x[1])][0][2]}" if __import__("os").environ.get("DBG") else ""))
+        if rule in PROOFS and decision is None:
+            return self._cite(rule, inputs, result, reason)
         return self._record(rule, inputs, vals, result, reason, decision, free)
+
+    def _cite(self, rule, inputs, result, reason):
+        """The proposition `rule` used as a whole: a call whose steps are its proof on these inputs. What the
+        proof concludes must be what the proposition states of them, fact by fact. Inside a proof only an
+        earlier proposition is cited, so no proof assumes what it proves (P "No circular solutions")."""
+        if self.open:
+            outer = self.calls[self.open[-1]]["name"]
+            if not book_order(rule) < book_order(outer):
+                raise ValueError(f"the proof of {outer} cites {rule}, which does not come before it")
+        cid = len(self.calls)
+        self.calls.append({"id": cid, "name": rule, "parent": self.open[-1] if self.open else None,
+                           "reason": reason})
+        self.open.append(cid)
+        try:
+            refs = PROOFS[rule](self, list(inputs), result)
+        finally:
+            self.open.pop()
+        facts = P.facts_of(result)
+        if P.is_point(result):
+            # a construction: its point is marked inside the proof, and its facts follow it
+            pref = self.points[result["pt"]]
+            refs = list(refs)
+            assert len(refs) == len(facts), f"{rule}: the proof gives {len(refs)} of the {len(facts)} facts"
+            for r, f in zip(refs, facts):
+                assert r.value == f, f"{rule}: the proof concludes {r.value}, the construction states {f}"
+            return Ref(pref.ref, result, parts=refs)
+        if isinstance(result, dict) and isinstance(result.get("points"), dict):
+            refs = list(refs)
+            assert len(refs) == len(facts), f"{rule}: the proof gives {len(refs)} of the {len(facts)} facts"
+            for r, f in zip(refs, facts):
+                assert r.value == f, f"{rule}: the proof concludes {r.value}, the construction states {f}"
+            return Ref(None, result, parts=refs)
+        refs = list(refs)
+        if not facts:
+            assert len(refs) == 1 and refs[0].value == result, f"{rule}: the proof does not conclude {result}"
+            return refs[0]
+        assert len(refs) == len(facts), f"{rule}: the proof gives {len(refs)} of the {len(facts)} conclusions"
+        for r, f in zip(refs, facts):
+            assert r.value == f, f"{rule}: the proof concludes {r.value} where the proposition states {f}"
+        if len(refs) == 1:
+            return refs[0]
+        return Ref(None, result, parts=refs)
 
     def _run(self, rule, prod, vals, result, out, side):
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
@@ -181,7 +270,9 @@ class Trace:
 
     def _record(self, rule, inputs, vals, result, reason, decision, free):
         sid = f"s{len(self.steps) + 1}"
-        st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
+        st = {"id": sid, "rule": rule, "inputs": [_ref_of(i, rule) for i in inputs], "result": result, "reason": reason}
+        if self.open:
+            st["in"] = list(self.open)
         if free is not None:
             st["free"] = free
         if decision is not None:
@@ -365,6 +456,10 @@ def numeric(f, m):
             # a proved straight line (I.14): its three points on one line
             a, b, c = (m[x] for x in f[1])
             return abs(P.cross(P.sub(b, a), P.sub(c, a))) < 1e-6
+        if f[0] in P.SUP_KINDS:
+            return P.sup_numeric(f, m)
+        if f[0] == "not" and f[1][0] == "falls":
+            return not P.sup_numeric(f[1], m)
         if f[0] in P.CIRCLE_KINDS:
             # the circle statements (productions.py, the circle block)
             return P.circle_numeric(f, m)
@@ -373,3 +468,6 @@ def numeric(f, m):
     except KeyError:
         return True   # a point not yet in the figure: checked when it is
     raise ValueError(f)
+
+
+import props  # noqa: E402,F401  (registers PROOFS: props.py and each tools/props_*.py)

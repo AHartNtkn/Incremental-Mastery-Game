@@ -1505,12 +1505,11 @@ def _point_on_check(v, r):
     return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r)) and r.get("on") == [v[0]]
 
 
-reg("g.join", "execute", arity=2, run=_join, gesture="join",
-    base="drawing the line between two given points; which points to join is a separate step")
-reg("g.circle", "execute", arity=2, run=_circle, gesture="circle",
-    base="drawing the circle with a given centre through a given point; which circle is a separate step")
-reg("g.produce", "execute", arity=3, run=_produce, gesture="produce",
-    base="extending a drawn line; whether and how far to extend it is a separate step")
+# Postulates 1-3 are taught by every Book I source, and the collected base list is empty
+# (domain/collect/base.json), so drawing is a skill like any other (P "Where the graph starts")
+reg("g.join", "execute", arity=2, run=_join, gesture="join")
+reg("g.circle", "execute", arity=2, run=_circle, gesture="circle")
+reg("g.produce", "execute", arity=3, run=_produce, gesture="produce")
 reg("g.mark", "execute", arity=None, check=_mark_check, gesture="mark",
     base="marking where two drawn objects meet; which meeting point is needed is a separate step")
 reg("g.point", "execute", arity=None, check=_point_on_check, gesture="point",
@@ -4954,7 +4953,8 @@ def PURPOSEFUL(rule):
 
 # every taught production is declared (note 57 R2-R3)
 _undeclared = {k for k, p in PRODUCTIONS.items()
-               if k not in BASE and p["role"] in ("infer", "recognize", "execute") and not k.startswith("rec.") and k not in DECL}
+               if k not in BASE and p["role"] in ("infer", "recognize", "execute") and not k.startswith("rec.") and k not in DECL
+               and not p.get("gesture")}   # a gesture's ports are in PORTS
 assert not _undeclared, f"productions without declared ports: {sorted(_undeclared)}"
 
 READERS = set()
@@ -5584,3 +5584,175 @@ def _builder_refusals(givens, steps):
             out += [f"in the supposition at {st['id']}: {f}" for f in _builder_refusals(st["figure"], st.get("expansion") or [])]
     return out
 
+
+
+# ---------------------------------------------------------------- superposition (Common Notion 4; I.4, I.8)
+#
+# Euclid proves I.4 and I.8 by applying one triangle to another. The application is written as facts that
+# name it, "ABC|DEF": the triangle ABC applied to DEF with A on D, the straight line AB along DE, and C on
+# the side of DE where F is. What falls where under it is a fact of its own:
+#   ["applied", "ABC", "DEF"]          the application
+#   ["falls", "ABC|DEF", X, Y]         the point X falls on the point Y
+#   ["along", "ABC|DEF", "XZ", "YW"]   the straight line from X through Z falls along the one from Y through W
+#   ["fits", "ABC|DEF", "XZ", "YW"]    the finite straight line XZ coincides with YW
+# A figure's coordinates check each (trace.numeric): the motion that takes A to D and AB along DE, turned
+# over where C and F would otherwise lie on opposite sides, takes each point where its fact says.
+
+SUP_KINDS = ("applied", "falls", "along", "fits")
+
+
+def sup_motion(app, m):
+    """The motion of an application "ABC|DEF" on the coordinates m: a function taking a place to its image."""
+    (A, B, C), (D, E, F) = app.split("|")[0], app.split("|")[1]
+    a, b, c, d, e, f = (m[x] for x in (A, B, C, D, E, F))
+    u = sub(b, a)
+    w = sub(e, d)
+    lu, lw = math.hypot(*u), math.hypot(*w)
+    cu, su = u[0] / lu, u[1] / lu
+    cw, sw = w[0] / lw, w[1] / lw
+    flip = (cross(u, sub(c, a)) > 0) != (cross(w, sub(f, d)) > 0)
+
+    def img(p):
+        x, y = p[0] - a[0], p[1] - a[1]
+        # into AB's frame, turned over if need be, then out along DE's
+        s, t = x * cu + y * su, -x * su + y * cu
+        if flip:
+            t = -t
+        return (d[0] + s * cw - t * sw, d[1] + s * sw + t * cw)
+    return img
+
+
+def sup_numeric(f, m):
+    k = f[0]
+    if k == "applied":
+        return True
+    img = sup_motion(f[1], m)
+    near = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6
+    if k == "falls":
+        return near(img(m[f[2]]), m[f[3]])
+    if k == "along":
+        (X, Z), (Y, W) = f[2], f[3]
+        if not near(img(m[X]), m[Y]):
+            return False
+        u = sub(img(m[Z]), m[Y])
+        w = sub(m[W], m[Y])
+        return abs(cross(u, w)) < 1e-6 * max(1.0, math.hypot(*u) * math.hypot(*w)) and dot(u, w) > 0
+    if k == "fits":
+        (X, Z), (Y, W) = f[2], f[3]
+        return near(img(m[X]), m[Y]) and near(img(m[Z]), m[W])
+    raise ValueError(f)
+
+
+def _sup_apply(v):
+    """Apply the triangle ABC to DEF, A on D and AB along DE, C towards F. Inputs A, B, C, D, E, F; the
+    application, A falling on D and AB falling along DE."""
+    assert len(v) == 6 and all(is_point(p) for p in v)
+    A, B, C, D, Ee, F = names(v)
+    assert triangle(xy(v[0]), xy(v[1]), xy(v[2])) and triangle(xy(v[3]), xy(v[4]), xy(v[5])), "not two triangles"
+    assert len({A, B, C}) == 3 and {A, B, C} != {D, Ee, F}, "a triangle applied to itself"
+    p = f"{A}{B}{C}|{D}{Ee}{F}"
+    return [["applied", A + B + C, D + Ee + F], ["falls", p, A, D], ["along", p, A + B, D + Ee]]
+
+
+def _sup_point(v):
+    """A straight line falling along another from the point it falls on, and equal to it: its end falls on the
+    other's end. Inputs: XZ along YW, then XZ = YW; the result Z falls on W."""
+    al, e = one_fact(v[0]), one_fact(v[1])
+    assert al[0] == "along", "not a straight line falling along another"
+    (X, Z), (Y, W) = al[2], al[3]
+    assert e[0] == "=" and sorted([e[1], e[2]]) == sorted([[seg(X, Z)], [seg(Y, W)]]), "not those two straight lines equal"
+    return ["falls", al[1], Z, W]
+
+
+def _sup_line(v):
+    """An angle applied to an equal angle, one arm along the other's: the other arms fall along each other.
+    Inputs: XZ along YW, then the angle ZXU equal to the angle WYV, U and V vertices of the applied triangles;
+    the result XU falls along YV."""
+    al, e = one_fact(v[0]), one_fact(v[1])
+    assert al[0] == "along", "not a straight line falling along another"
+    p = al[1]
+    (X, Z), (Y, W) = al[2], al[3]
+    s1, s2 = eq_sides_of(e)
+    s1, s2 = single(s1), single(s2)
+    assert s1 and s2 and s1.startswith("a:") and s2.startswith("a:"), "not two angles equal"
+    for g, h in ((s1, s2), (s2, s1)):
+        a1, x, b1 = letters(g)
+        a2, y, b2 = letters(h)
+        if x != X or y != Y:
+            continue
+        for U, Z1 in ((a1, b1), (b1, a1)):
+            for V, W1 in ((a2, b2), (b2, a2)):
+                if Z1 == Z and W1 == W:
+                    T1, T2 = p.split("|")
+                    assert U in T1 and V in T2, "the other arms are not sides of the applied triangles"
+                    return ["along", p, X + U, Y + V]
+    raise AssertionError("the angles are not at the points that fall on each other, on those arms")
+
+
+def _sup_join(v):
+    """Two points falling on two points: the straight lines joining them coincide, since two straight lines
+    cannot enclose a space. Inputs: X falls on Y, Z falls on W."""
+    f1, f2 = one_fact(v[0]), one_fact(v[1])
+    assert f1[0] == "falls" and f2[0] == "falls" and f1[1] == f2[1], "not two points of one application"
+    X, Y, Z, W = f1[2], f1[3], f2[2], f2[3]
+    assert X != Z and Y != W
+    return ["fits", f1[1], X + Z, Y + W]
+
+
+def _cn4(v):
+    """Common Notion 4: things which coincide with one another are equal to one another. A finite straight
+    line that fits another equals it; an angle or a triangle whose vertices fall on another's equals it.
+    Inputs: the fits fact, or the falls facts of the vertices (the angle's in order round it)."""
+    fs = [one_fact(x) for x in v]
+    assert fs and all(f and f[0] in ("fits", "falls") for f in fs) and len({f[1] for f in fs}) == 1
+    if len(fs) == 1 and fs[0][0] == "fits":
+        (X, Z), (Y, W) = fs[0][2], fs[0][3]
+        return eq([seg(X, Z)], [seg(Y, W)])
+    assert all(f[0] == "falls" for f in fs)
+    src, dst = [f[2] for f in fs], [f[3] for f in fs]
+    if len(fs) == 3:
+        raise AssertionError("three points: write the angle (cn.4.angle) or the triangle (cn.4.triangle)")
+    raise AssertionError("not a coincidence cn.4 reads")
+
+
+def _cn4_angle(v):
+    """The angle whose vertex and arms' points fall on another's equals it. Inputs X, V, Z falling on
+    X', V', Z' (in that order: the angle XVZ)."""
+    fs = [one_fact(x) for x in v]
+    assert len(fs) == 3 and all(f[0] == "falls" for f in fs) and len({f[1] for f in fs}) == 1
+    (X, V, Z), (X2, V2, Z2) = [f[2] for f in fs], [f[3] for f in fs]
+    return eq([ang(X, V, Z)], [ang(X2, V2, Z2)])
+
+
+def _cn4_triangle(v):
+    fs = [one_fact(x) for x in v]
+    assert len(fs) == 3 and all(f[0] == "falls" for f in fs) and len({f[1] for f in fs}) == 1
+    (X, V, Z), (X2, V2, Z2) = [f[2] for f in fs], [f[3] for f in fs]
+    return eq([tri(X, V, Z)], [tri(X2, V2, Z2)])
+
+
+def _sup_only_place(v):
+    """A point that falls on no place but one falls on that one: from "the point X does not fall on G", G
+    any place other than Y (the supposition's), X falls on Y. Inputs: the denial, then the point Y."""
+    f, y = v
+    assert is_fact(f) and f[0] == "not" and f[1][0] == "falls" and is_point(y)
+    return ["falls", f[1][1], f[1][2], y["pt"]]
+
+
+reg("sup.apply", "infer", arity=6, run=_sup_apply)
+reg("sup.point", "infer", arity=2, run=_sup_point)
+reg("sup.line", "infer", arity=2, run=_sup_line)
+reg("sup.join", "infer", arity=2, run=_sup_join)
+reg("sup.only_place", "infer", arity=2, run=_sup_only_place)
+reg("cn.4", "infer", arity=1, run=_cn4)
+reg("cn.4.angle", "infer", arity=3, run=_cn4_angle)
+reg("cn.4.triangle", "infer", arity=3, run=_cn4_triangle)
+
+
+# Productions may also live in productions_<group>.py beside this file: each runs in this module's namespace
+# (reg, the term helpers, the checks), so a group of primitives can be written apart from this file. Each
+# file holds only primitive steps (definitions, postulates, common notions, readings of the figure); every
+# proposition's proof is a call (tools/props.py).
+import pathlib as _pl  # noqa: E402
+for _mod in sorted(_pl.Path(__file__).resolve().parent.glob("productions_*.py")):
+    exec(compile(_mod.read_text(), str(_mod), "exec"), globals())
