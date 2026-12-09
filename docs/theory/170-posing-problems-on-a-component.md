@@ -59,6 +59,12 @@ its class, and a skill whose problems all fall in one class is passed by it ever
 (`needs`) the `Draw` is complete and `posingRate` gives the bound, at the lesson and over every posable problem;
 a skill above MAX_GUESS is listed.
 
+**A problem whose every step is base is not the skill's.** Anything in the base is never taught or checked (P,
+"Where the graph starts"), and a problem exercises what the skill adds to its prerequisites ("Made for this
+skill"). A worked solution all of whose steps are base on its values (product(a, b)#1 on 5 × 80: 5 × 8 and 4 tens)
+adds nothing, and a player with only the base passes it, so the problems stage refuses it, and an occurrence of the
+skill among the collected problems that is all base is no case a problem must show.
+
 **A run's drags are its script's drops.** Every drop is one drag (C3), so the commits note 44 prices on a run are
 the drops of the problem's script, a call's drop included and a base step without a drop excluded. Each worked
 step's reason is still the walk's goal and direction line.
@@ -72,6 +78,3 @@ its `Draw`; and the findings above. `procedure/durations.py` prices each item's 
 
 - The game does not yet run library components. Until it does, a skill's item exists in `items.json` but is not
   posed in the game.
-- A problem whose every step is base on its values (product(a, b)#1 on 5 × 80) has g = 1 here, since g counts only
-  the player's steps and not which pieces a player picks for a base step. Whether such a problem is the skill's at
-  all (P, "Made for this skill"), and what random play passes it at when the choice of pieces is counted, are open.

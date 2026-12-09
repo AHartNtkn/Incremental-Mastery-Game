@@ -28,6 +28,8 @@ graph's own rules (procedure/dag.py Classifier), and checks the problem against 
     is a problem of the form the choice is made for). Its own prerequisites are the skills its worked
     solutions use beyond the skill's own (procedure/prereqs.py needs_of), stored as `needs`; the game poses
     it only once all are learned. A problem one of whose prerequisites contains the skill is refused.
+  - Not all base: a worked solution whose every step is in the base on its values is refused, since the base
+    is never taught or checked and the problem asks nothing the skill adds.
   - It must take the skill to pass: the skill's checker accepts the worked answer and refuses some change of
     it, and no well-known wrong method of the skill listed in wrong.py passes it more often than guessing may
     (MAX_GUESS).
@@ -296,6 +298,13 @@ def checks(nid, givens, rec):
             return bool(chk(g, {}, a))
         except Exception:
             return False
+    # Anything in the base is never taught or checked (P, "Where the graph starts"), and a problem exercises what
+    # the skill adds to its prerequisites ("Made for this skill"): a worked solution whose every step is in the base,
+    # on its values, asks nothing of the skill, and a player who has only the base passes it.
+    for tr in rec["traces"]:
+        if all(st.get("base") or st["rule"] in SKILLS["base"] for st in tr["steps"]):
+            raise Refused(f"every step of method {tr['method']!r} is in the base on these values, so it asks nothing "
+                          "of this skill (P, \"Made for this skill\"; \"Where the graph starts\")")
     for tr in rec["traces"]:
         a = _answer(tr)
         if not passes(a):
@@ -375,7 +384,8 @@ def build_set(nid, nodes):
                 if s.get("kind") == "decision" and s["rule"] in own}
     uncovered = sorted(f"givens written ({', '.join(f'{g}: {w}' for g, w in wr)})" for wr in st["written"].get(nid, set()) - have_written)
     uncovered += sorted(f"own steps {', '.join(o) if o else 'none'}, using {', '.join(us) if us else 'no other skill'}"
-                        for o, us in st["cases"].get(nid, set()) - have_cases)
+                        for o, us in st["cases"].get(nid, set()) - have_cases
+                        if o or us)   # an occurrence with neither is all base, which no problem may be (checks)
     uncovered += sorted(f"{r} → {json.loads(o)}" for r, o in st["outcomes"].get(nid, set()) - have_out)
     posable = PR.floor([e.get("needs") for e in seeds])
     return {"node": nid, "seeds": seeds, "uncovered": uncovered,

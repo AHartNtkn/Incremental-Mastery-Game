@@ -157,77 +157,6 @@
       }
      ],
      "answer": "step:s6"
-    },
-    {
-     "givens": {
-      "a": 5,
-      "b": 80
-     },
-     "steps": [
-      {
-       "id": "s1",
-       "rule": "pv.split",
-       "inputs": [
-        "given:b"
-       ],
-       "result": [
-        0,
-        8
-       ],
-       "reason": "write the second factor, 80, in the place-value chart, one digit per place",
-       "in": [
-        0,
-        1
-       ],
-       "base": "place_value_within_1000"
-      },
-      {
-       "id": "s2",
-       "rule": "mul.fact",
-       "inputs": [
-        "step:s1#1",
-        "given:a"
-       ],
-       "result": 40,
-       "reason": "the tens digit of the second factor times the ones digit of the first factor: 8 × 5 = 40",
-       "in": [
-        0,
-        1,
-        2
-       ],
-       "aux": [
-        {
-         "key": "partial_products:da,db",
-         "op": "mul.fact",
-         "call": {
-          "inputs": [
-           "step:s1#1",
-           "given:a"
-          ],
-          "out": "step:s2",
-          "span": 1
-         }
-        }
-       ],
-       "base": "one_digit_product"
-      },
-      {
-       "id": "s3",
-       "rule": "pv.term",
-       "inputs": [
-        "step:s2",
-        "place:1"
-       ],
-       "result": 400,
-       "reason": "8 tens × 5 = 40 tens, which is 400",
-       "in": [
-        0,
-        1
-       ],
-       "base": "place_value_within_1000"
-      }
-     ],
-     "answer": "step:s3"
     }
    ],
    "scripts": [
@@ -249,43 +178,25 @@
      [
       22
      ]
-    ],
-    [
-     [],
-     [
-      5
-     ],
-     [
-      28
-     ],
-     [
-      12
-     ]
     ]
    ],
    "draw": {
     "classes": [
-     0,
-     1
+     0
     ],
     "accepts": [
      [
       0
-     ],
-     [
-      1
      ]
     ],
     "g": [
-     0.16666666666666666,
-     1
+     0.16666666666666666
     ],
     "sheet": true
    }
   }
  },
  "findings": [
-  "product(a, b)#1: problem 2 {\"a\":5,\"b\":80} has no step of the player's: every step is base on its values",
   "product(a, b)#1: a player without the skill passes a posing 1.00 of the time, above 0.1",
   "amount_a_minus_b(a, b): no problems",
   "amount_difference(x, y)~27bc7b#1: no problems",
@@ -547,7 +458,7 @@
  ],
  "report": {
   "product(a, b)#1": {
-   "problems": 2,
+   "problems": 1,
    "guess": 1,
    "met": false
   }
