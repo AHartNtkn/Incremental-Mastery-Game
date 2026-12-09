@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { pythonRules, type Rules } from "../engine/rules";
-import { allMoves, type ComponentState } from "./framework";
+import { allMoves, begin, call, callResult, drawCall, type ComponentDef, type ComponentState } from "./framework";
 import { LIBRARY } from "./index";
 import { dropped, instructed, judge, observed, scriptDrops, walkOf, type ItemRecord, type SkillItem } from "./item";
 
@@ -68,24 +68,33 @@ describe("a packaged item, as the game plays it (note 170)", () => {
   });
 });
 
+/** A caller made only for this test: it calls product(a, b) on its givens and states the product as its answer. */
+type CallerState = ComponentState & { a: number; b: number };
+const caller: ComponentDef<CallerState> = {
+  skill: "caller(a, b)",
+  start: (g) => begin("caller(a, b)", { a: g.a as number, b: g.b as number }),
+  draggable: (props) => <g id="caller">{drawCall(props, lib("product(a, b)"), "p")}</g>,
+  result: (s) => callResult(s, lib("product(a, b)"), "p"),
+  moves: (s) => (s.calls.p ? [] : [call(s, lib("product(a, b)"), "p", { a: s.a, b: s.b })]),
+  dragged: () => "caller",
+};
+
 describe("a drop inside a contained skill's component (note 169, \"A contained skill is called, not copied\")", () => {
-  const outer = lib("estimate_product_vs(a, b, m)");
-  const est: SkillItem = { node: outer.skill, component: outer.skill, prompt: "", problems: [{ givens: { a: 20, b: 40, m: 900 }, steps: [], answer: "" }], scripts: [[]], draw: { classes: [0], accepts: [[0]], g: [1], sheet: true }, def: outer, lib, checker: "estimate_product_vs" };
+  const outer: SkillItem = { node: caller.skill, component: caller.skill, prompt: "", problems: [{ givens: { a: 20, b: 40 }, steps: [], answer: "" }], scripts: [[]], draw: { classes: [0], accepts: [[0]], g: [1], sheet: true }, def: caller, lib, checker: "product" };
   it("is the contained skill's: the call is the caller's, instructed in its walk; the drop inside is not", () => {
-    const s0 = est.def.start(est.problems[0].givens);
-    const s1 = allMoves(est.def, s0, lib).find((x) => dropped(s0, x)?.record.kind === "call")!;
-    const call = dropped(s0, s1)!;
-    expect(call.chain).toEqual([est.node]);
-    expect(instructed(est, call)).toBe(true);
-    const s2 = allMoves(est.def, s1, lib).find((x) => dropped(s1, x)?.chain.length === 2)!;
+    const s0 = outer.def.start(outer.problems[0].givens);
+    const s1 = allMoves(outer.def, s0, lib).find((x) => dropped(s0, x)?.record.kind === "call")!;
+    const made = dropped(s0, s1)!;
+    expect(made.chain).toEqual([outer.node]);
+    expect(instructed(outer, made)).toBe(true);
+    const s2 = allMoves(outer.def, s1, lib).find((x) => dropped(s1, x)?.chain.length === 2)!;
     const inner = dropped(s1, s2)!;
-    expect(inner.chain).toEqual([est.node, "product(a, b)"]);
-    expect(instructed(est, inner)).toBe(false);
-    // judged by the subject's rules where it was made; a base step there observes nothing
-    const v = judge(est, 0, s2, rules);
-    expect(v.marks.map((m) => m.chain.at(-1))).toEqual([est.node, "product(a, b)"]);
+    expect(inner.chain).toEqual([outer.node, "product(a, b)"]);
+    expect(instructed(outer, inner)).toBe(false);
+    // judged by the subject's rules where it was made; a call observes nothing, and no answer fails the caller
+    const v = judge(outer, 0, s2, rules);
+    expect(v.marks.map((m) => m.chain.at(-1))).toEqual([outer.node, "product(a, b)"]);
     expect(v.ok).toBe(false);
-    expect(observed(est, v)).toEqual({ [est.node]: false });
+    expect(observed(outer, v)[outer.node]).toBe(false);
   });
 });
-
