@@ -35,7 +35,8 @@ is every "what" that every source in sources.json lists. A source that lists not
 empty, and then every step of every solution belongs to a skill.
 
 problems.json: every problem with every place it was found. solve_these.json: the same problems without
-where any came from, as the solution-writing job reads them (procedure/tasks.md, job 2). base.json: the
+where any came from, each marked with whether a source solves it in full, as job 2 reads them
+(procedure/tasks.md). base.json: the
 base, by name, without the evidence for it, which names the sources.
 """
 import hashlib
@@ -144,7 +145,10 @@ def main():
     for p in out:
         d = hashlib.sha256(p["id"].encode()).hexdigest()[:10]
         blind.append({"id": "q" + d, "gives": p["gives"], "asks_kind": p["asks_kind"], "asks": p["asks"],
-                      "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")})})
+                      "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")}),
+                      # whether some source solves it in full (a worked example): the sources' worked solutions
+                      # are the evidence skills are found from (P "Find skills by solving problems")
+                      "solved_in_source": any(w["kind"] == "worked example" for w in p["found"])})
     blind.sort(key=lambda p: p["id"])
     (HERE / "solve_these.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
     sources = json.loads((HERE / "sources.json").read_text())
