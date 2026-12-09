@@ -1,0 +1,44 @@
+{
+  "problem": "qc56a5e1ac2",
+  "solution": "se0c7b5b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "for each side A, B, C, D, E of the given polygon (its vertices the intersections (AB), (BC), (CD), (DE), (EA) of consecutive sides), its pole with respect to the given circle: the points A', B', C', D', E'",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the polygon A'B'C'D'E', formed by joining the poles A', B', C', D', E' in order"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "A'B' the join of the poles of the sides A and B, so the polar of their intersection, the vertex (AB); likewise B'C', C'D', D'E', E'A' the polars of the vertices (BC), (CD), (DE), (EA)",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "A'B'C'D'E' the polygon asked: its vertices A', B', C', D', E' are the poles of the sides A, B, C, D, E of the given polygon, and the vertices (AB), (BC), (CD), (DE), (EA) of the given polygon are the poles of its corresponding sides A'B', B'C', C'D', D'E', E'A'"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

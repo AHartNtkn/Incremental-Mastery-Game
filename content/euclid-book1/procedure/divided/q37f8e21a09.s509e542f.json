@@ -1,0 +1,58 @@
+{
+  "problem": "q37f8e21a09",
+  "solution": "s509e542f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD the base, A the vertex of one triangle: the circle through B, A, D, with the segment BAD on BD",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "suppose F, the vertex of another triangle, falls within or without the circumference; BF, produced if need be, meets the circumference at E; FD and ED joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle BED equal to angle BAD (in the same segment)",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle BED equal to angle BFD (angle BAD equal to angle BFD)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "one of the angles BED, BFD greater than the other (exterior and interior opposite angles of triangle EFD)",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the supposition is absurd: F lies on the circumference, so every vertex lies on the segment BAD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

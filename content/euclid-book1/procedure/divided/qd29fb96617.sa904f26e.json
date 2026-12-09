@@ -1,0 +1,85 @@
+{
+  "problem": "qd29fb96617",
+  "solution": "sa904f26e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X, Y, Z the centres of the three circles; XY, YZ, XZ pass through B, C, A, the points of contact of the circles X and Y, Y and Z, X and Z",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the tangents at A and B meeting at D; CD joined; DX, DY, DZ joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the angles DBY and DAZ right, the tangents being perpendicular to the radii YB and ZA",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square on DY equals the squares on DB and BY; the square on DZ equals the squares on DA and AZ"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DA equals DB, the two tangents from D to the circle with centre X",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s1"
+      ],
+      "produces": "the square on DY less the square on DZ equals the square on YB less the square on ZA, that is the square on YC less the square on CZ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "D and C have the same difference of the squares on their distances from Y and Z, so D lies on the perpendicular to YZ through C: CD at right angles to YZ",
+      "answers": "q677bd1be34"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "DC, at right angles to the radii YC and ZC at their end C, touches the circles with centres Y and Z at C: the tangent at C passes through D, so the three tangents meet at D",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s5"
+      ],
+      "produces": "DC equals DB, the two tangents from D to the circle with centre Y; so DA, DB, DC all equal",
+      "answers": "q22178a3d49"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

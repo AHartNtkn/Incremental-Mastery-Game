@@ -1,0 +1,124 @@
+{
+  "problem": "q543800b1fe",
+  "solution": "s31c5ca03",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of BC; AD joined, a median",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the middle point of CA; BE joined, a median",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the middle point of AB; CF joined, a median",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "squares on AB and AC together equal twice the square on AD with twice the square on BD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "four times the square on BD equal to the square on BC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the squares on AB and AC equal four times the square on AD with the square on BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "squares on BC and BA together equal twice the square on BE with twice the square on CE",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "four times the square on CE equal to the square on CA",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "twice the squares on BC and BA equal four times the square on BE with the square on CA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "squares on CA and CB together equal twice the square on CF with twice the square on AF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "four times the square on AF equal to the square on AB",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "twice the squares on CA and CB equal four times the square on CF with the square on AB"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s9",
+        "s12"
+      ],
+      "produces": "four times the squares on AB, BC, CA together equal four times the squares on AD, BE, CF together with the squares on AB, BC, CA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "three times the squares on AB, BC, CA together equal four times the squares on AD, BE, CF"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

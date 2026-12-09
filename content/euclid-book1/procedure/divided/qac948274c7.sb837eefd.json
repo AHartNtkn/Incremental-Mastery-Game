@@ -1,0 +1,93 @@
+{
+  "problem": "qac948274c7",
+  "solution": "sb837eefd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "D on the circle, AB a diameter: the angle ADB in a semicircle is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the triangle ADB the three angles make two right angles: angles DAB and DBA together equal a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC touching at A, AB through the centre: the angle BAC a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles DAB and DBA together equal BAC, that is DAB with DAC: taking away DAB, angle DBA equal to angle DAC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB equal to AC: in the triangle ABC the angle ABC (DBA) equal to the angle ACB (ACD)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ACD equal to angle DAC: in the triangle ACD, CD equal to AD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in the triangle ABC the three angles make two right angles: angles ACB and ABC together equal the right angle BAC",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "produces": "BAC is DAC with DAB, and DAC equals ACD: angle DAB equal to angle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "in the triangle ADB, AD equal to DB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "CD equal to AD equal to DB: CB bisected at D, and AD equal to CD"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

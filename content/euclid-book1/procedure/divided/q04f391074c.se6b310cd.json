@@ -1,0 +1,56 @@
+{
+  "problem": "q04f391074c",
+  "solution": "se6b310cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angles AXB and AXC together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "when AB is greater than AC: triangles AXB, AXC with AX common, XB equal to XC, base AB greater than base AC: angle AXB greater than angle AXC",
+      "answers": "q0cec9e3766"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AXB the greater of two angles together equal to two right angles: angle AXB obtuse"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "when AC is greater than AB: angle AXC greater than angle AXB",
+      "answers": "q0cec9e3766"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle AXB the less of two angles together equal to two right angles: angle AXB acute"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

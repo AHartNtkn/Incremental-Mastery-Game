@@ -1,0 +1,51 @@
+{
+  "problem": "q49d9d2f47e",
+  "solution": "s16c495ef",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced to E with AE equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EC equal to CD (EA, AC equal to DB, BC and added together)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EB equal to AD (EA, AB equal to DB, BA and added together)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "ED bisected at C and divided unequally at B: the rectangle EB, BD together with the square on CB equals the square on CD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle AD, DB together with the square on CB equals the square on CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

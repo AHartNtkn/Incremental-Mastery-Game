@@ -1,0 +1,96 @@
+{
+  "problem": "qce55c1a8de",
+  "solution": "sfbfc5062",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "AP perpendicular from A to EB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "AQ perpendicular from A to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle EAB equal to angle CAD, each being a right angle together with angle CAB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "triangles EAB and CAD: EA equal to AC, AB equal to AD, and the angles between them equal: EB equal to CD, the triangles equal, angle AEB equal to angle ACD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "equal triangles EAB, CAD on equal bases EB, CD have equal altitudes: AP equal to AQ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s4"
+      ],
+      "produces": "O where EB meets AC: angle AEO equal to angle FCO"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "EB and AC cutting at O: angle EOA equal to angle COF",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AEO and FCO with two angles equal: angle OFC equal to angle OAE, a right angle (an angle of the square CE)",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "produces": "PAQF has right angles at P, Q and F, so at A also, and AP equal to AQ: PAQF is a square"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the diagonal AF of the square PAQF bisects angle PFQ, that is angle EFD",
+      "answers": "q1f5947d6d9"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

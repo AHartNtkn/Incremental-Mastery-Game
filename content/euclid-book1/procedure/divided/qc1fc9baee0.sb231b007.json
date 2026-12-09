@@ -1,0 +1,167 @@
+{
+  "problem": "qc1fc9baee0",
+  "solution": "sb231b007",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB, BC the given segments placed in one straight line ABC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D in BA with BD equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "F the middle point of BE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the semicircle on AD, centre E"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "FG at right angles to AD at F, meeting the semicircle at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BH at right angles to AC at B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "AG, GD joined; AG produced meets BH at H; HC joined: the triangle AHC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "EI at right angles to AD at E, meeting AH at I; DI, DH joined",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "triangles AEI, DEI: AE equals ED, EI common, the right angles at E equal: AI equals ID and the angle IAD equals IDA"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "the exterior angle DIH of the triangle AID equals IAD and IDA together, twice DAH"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s7",
+        "s9"
+      ],
+      "produces": "GF, IE and BH are all at right angles to AD, so parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s12"
+      ],
+      "produces": "the parallels IE, GF, BH cut off equal parts EF, FB of AB, so they cut off equal parts IG, GH of AH",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "G is on the semicircle on AD: the angle AGD is right, so the angles DGI, DGH are right",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "triangles DGI, DGH: IG equals GH, DG common, the right angles at G equal: DI equals DH"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s11",
+        "s15"
+      ],
+      "produces": "DI equals DH, so the angle DHI equals DIH, which is twice DAH"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles HBD, HBC: DB equals BC, HB common, the right angles at B equal: the angle HCB equals HDB"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17"
+      ],
+      "produces": "HDB, the exterior angle of the triangle ADH, equals DHA and DAH together, three times DAH: the angle HCB is three times HAB"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s1",
+        "s7",
+        "s18"
+      ],
+      "produces": "AHC has the angle at C three times the angle at A, and HB, the perpendicular from H to AC, cuts it into AB and BC, the given segments: AHC is the triangle"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

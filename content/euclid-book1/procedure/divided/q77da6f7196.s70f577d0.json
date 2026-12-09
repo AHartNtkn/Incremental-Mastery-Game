@@ -1,0 +1,86 @@
+{
+  "problem": "q77da6f7196",
+  "solution": "s70f577d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "chord BO bisected at C by PQ, produced to meet XY at S and XZ at R; MC through the centre bisects BO: angle MCR and angle MCS right angles",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "MQ, MP radii to the points of contact: angle MQR and angle MPS right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "MR subtends right angles at C and Q, on the same side of it: M, C, Q, R concyclic; likewise MS subtends right angles at C and P: M, C, P, S concyclic",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle CRM equal to angle CQM (same segment on CM); angle CSM equal to angle CPM",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangle MPQ, MP equal to MQ: angle MQP equal to angle MPQ, that is angle CQM equal to angle CPM",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle CSM equal to angle CRM"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles MCS, MCR with angles MCS, MCR right, angles CSM, CRM equal and MC common: CS equal to CR",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:g2"
+      ],
+      "produces": "CB equal to CO, so BS (CS less CB) equal to OR (CR less CO)"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

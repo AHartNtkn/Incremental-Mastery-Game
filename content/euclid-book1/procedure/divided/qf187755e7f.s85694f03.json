@@ -1,0 +1,66 @@
+{
+  "problem": "qf187755e7f",
+  "solution": "s85694f03",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the centre, PX and PZ radii at right angles, ZX joined; Q any point of the arc of the smaller segment XQZ; XP produced to meet the circle at Y, so XY a diameter; QY joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the triangle XPZ right-angled at P: the angles PXZ and PZX together equal a right angle",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PX = PZ, radii: the angle PXZ equals the angle PZX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angle ZXP, i.e. ZXY, is half a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the angles ZXY and ZQY stand in the same segment on ZY: the angle ZQY is half a right angle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle XQY in the semicircle on XY is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "QY lies within the angle XQZ: the angle ZQX equals XQY and YQZ together, a right angle and a half"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

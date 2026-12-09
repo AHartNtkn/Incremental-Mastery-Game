@@ -1,0 +1,109 @@
+{
+  "problem": "qd1301107b6",
+  "solution": "s9d224f57",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB a side of the first square; a straight line at right angles to AB at B",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "BC on it equal to a side of the second square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC joined; a straight line at right angles to AC at C",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "CD on it equal to a side of the third square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AD joined; a straight line at right angles to AD at D",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "DE on it equal to a side of the fourth square; AE joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "square on AC equal to squares on AB and BC (angle ABC right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "square on AD equal to squares on AC and CD (angle ACD right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "square on AE equal to squares on AD and DE (angle ADE right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "square on AE equal to squares on AB, BC, CD, DE"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:g1"
+      ],
+      "produces": "for any number of squares, the same two steps for each further square (a line at right angles to the last join at its end, equal to a side of the next square): the square on the last join equals the sum of all the squares"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the square described on the last join: a square equal to the sum of the given squares",
+      "answers": "q822986e9b0"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

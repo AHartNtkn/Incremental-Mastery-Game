@@ -1,0 +1,49 @@
+{
+  "problem": "q640b2063d9",
+  "solution": "sc5195224",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on the line equal to the squares on the two parts together with twice the rectangle they contain",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the squares on the parts together equal the square on the line less twice their rectangle: the greater the rectangle, the less the squares on the parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the rectangle contained by the parts is greatest when the line is bisected",
+      "answers": "qe2f310bda3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the squares on the parts together are least when the line is bisected"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "when the line is bisected each part is half the line: the least sum is twice the square on half the line"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

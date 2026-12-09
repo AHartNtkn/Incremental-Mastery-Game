@@ -1,0 +1,51 @@
+{
+  "problem": "q3210bc6d37",
+  "solution": "sff27e465",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC with X, Y, Z the middle points of AB, CA, BC: AX, BX, BZ, CZ, CY, AY are all equal, each half of a side"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the angles at A, B, C are equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangles XBZ, YCZ: XB, BZ equal YC, CZ and the angle XBZ equals YCZ, so XZ equals YZ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangles XAY, YCZ: XA, AY equal YC, CZ and the angle XAY equals YCZ, so XY equals YZ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "XY, YZ, ZX all equal: XYZ is equilateral"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

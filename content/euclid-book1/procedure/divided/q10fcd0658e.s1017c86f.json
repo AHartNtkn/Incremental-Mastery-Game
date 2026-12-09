@@ -1,0 +1,53 @@
+{
+  "problem": "q10fcd0658e",
+  "solution": "s1017c86f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OX, OY, OZ joined; the middle points of OX, OY, OZ",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "in the quadrilateral OQXR the angles OQX and ORX are right angles, together two right angles: a circle passes through O, Q, X, R, the circle about QOR; likewise O, R, Y, P lie on the circle about ROP and O, P, Z, Q on the circle about POQ",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g4"
+      ],
+      "produces": "the right angle OQX has its vertex on that circle and its arms meet it at O and X: OX a diameter, and its middle point the centre; so A is the middle point of OX, and likewise B of OY and C of OZ",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangles OXY, OXZ, OYZ: AB parallel to XY and half of it; AC parallel to XZ and half of it; BC parallel to YZ and half of it",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "each angle of ABC has its arms parallel to the arms of the corresponding angle of XYZ: angle BAC equal to angle YXZ, angle ABC to angle XYZ, angle ACB to angle XZY; ABC equiangular to XYZ"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

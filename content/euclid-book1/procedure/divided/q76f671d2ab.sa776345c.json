@@ -1,0 +1,55 @@
+{
+  "problem": "q76f671d2ab",
+  "solution": "sa776345c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE and CH joined; BC = FG, and FG = EH, opposite sides of the parallelogram EFGH: BC = EH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "BC and EH equal and parallel, joined towards the same parts by BE and CH: BE and CH are equal and parallel, so EBCH is a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EBCH and ABCD on the same base BC between the same parallels AH, BG: ABCD equals EBCH",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EBCH and EFGH on the same base EH between the same parallels: EFGH equals EBCH",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "ABCD equals EFGH, both equal to EBCH"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

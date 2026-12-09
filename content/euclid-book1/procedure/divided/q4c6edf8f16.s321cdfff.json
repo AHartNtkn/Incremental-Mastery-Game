@@ -1,0 +1,41 @@
+{
+  "problem": "q4c6edf8f16",
+  "solution": "s321cdfff",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the given quadrilateral; AC joined, dividing it into the triangles ABC and ACD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the triangle EFG with EF equal to AB, FG to BC, GE to CA: AB, BC, CA, sides of the triangle ABC, any two greater than the third",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the triangle EGH on EG, on the side of it away from F, with GH equal to CD and HE to DA: CA, CD, DA, sides of the triangle ACD, any two greater than the third",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "EFGH the quadrilateral asked: EF, FG, GH, HE equal to AB, BC, CD, DA"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

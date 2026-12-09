@@ -1,0 +1,41 @@
+{
+  "problem": "q94fb4c4924",
+  "solution": "s46c546a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral; diagonal DB drawn"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles DAB, ABD, ADB of triangle DAB together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles DCB, CDB, DBC of triangle DCB together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ABC is ABD and DBC together, angle ADC is ADB and CDB together: so the angles at A, B, C, D of the quadrilateral equal the six angles of the two triangles, four right angles"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

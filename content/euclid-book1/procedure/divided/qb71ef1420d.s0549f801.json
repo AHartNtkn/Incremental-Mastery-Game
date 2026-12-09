@@ -1,0 +1,57 @@
+{
+  "problem": "qb71ef1420d",
+  "solution": "s0549f801",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle BAC with AB and AC the two given sides and the angle A right"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre A and radius AC; D any other point on it: triangle BAD has the same two sides, AD being equal to AC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE perpendicular from D to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AD, not the perpendicular, is greater than the perpendicular DE",
+      "answers": "qed56de9a8d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AC, equal to AD, is greater than DE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "triangles ABC and ABD on the common base AB: the height AC of the first is greater than the height DE of the second, so triangle ABC is greater than ABD; the area is greatest when the given sides contain a right angle"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

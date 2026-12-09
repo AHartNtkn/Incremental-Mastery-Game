@@ -1,0 +1,113 @@
+{
+  "problem": "q3c2914a73d",
+  "solution": "s5338fbd3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OP joined; BC, the chord through P at right angles to OP",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DE any other chord through P; OM perpendicular to DE, M on DE",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angle OMP is a right angle, so the angle OPM is less than a right angle",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the triangle OMP, OM, opposite the less angle OPM, is less than OP",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OC joined: the square on OC equals the squares on OP and PC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "OD joined: the square on OD equals the squares on OM and MD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "OC equals OD, radii: the squares on OP and PC together equal the squares on OM and MD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the square on OP is greater than the square on OM, so the square on PC is less than the square on MD: PC is less than MD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OP, through the centre at right angles to BC, bisects it: PC is half BC",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "OM, through the centre at right angles to DE, bisects it: MD is half DE",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "BC is less than DE, any other chord through P: BC is the shortest chord"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s12"
+  ]
+}

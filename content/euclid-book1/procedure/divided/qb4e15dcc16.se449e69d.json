@@ -1,0 +1,102 @@
+{
+  "problem": "qb4e15dcc16",
+  "solution": "se449e69d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XYZS any inscribed rectangle: its angle at Y is right, so its diagonal XZ is a diameter"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the square XLZM inscribed in the circle with XZ as its diagonal (LM the diameter at right angles to XZ)",
+      "answers": "qb5af404127"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "MP through M parallel to XZ",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "XS produced to meet MP at P; ZP joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the triangles XMZ and XPZ on the base XZ between the parallels XZ, MP are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "XPZ is greater than XSZ, which it contains, so XMZ is greater than XSZ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "LQ through L parallel to XZ",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "XY produced to meet LQ at Q; ZQ joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the triangles XLZ and XQZ on the base XZ between the parallels XZ, LQ are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "XQZ is greater than XYZ, which it contains, so XLZ is greater than XYZ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "the square XLZM, made of XMZ and XLZ, is greater than the rectangle XYZS, made of XSZ and XYZ: the greatest inscribed rectangle is the square"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "problem": "qb55b746466",
+  "solution": "s80d14108",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the greater circle, B the centre of the smaller, a and b their radii; P any point of the locus: the tangents from P equal, so the squares on them equal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the radius to the point of contact is at right angles to the tangent",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the square on PA equals the square on P's tangent to the first circle with the square on a; the square on PB equals the square on its tangent to the second with the square on b",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the square on PA exceeds the square on PB by the square on a less the square on b, a known square"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "points whose squares on their distances from A and B differ by a known square lie on a certain straight line at right angles to AB",
+      "answers": "q677bd1be34"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "Q any point of that line outside both circles: the square on QA exceeds that on QB by the square on a less that on b, so the squares on its tangents, QA squared less a squared and QB squared less b squared, are equal: its tangents are equal; the locus is that straight line"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

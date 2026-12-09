@@ -1,0 +1,86 @@
+{
+  "problem": "qfd597783df",
+  "solution": "s6f5a0f69",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the points A, B, C, D; M the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "MC joined and trisected: N on MC with MN half of NC",
+      "answers": "qc1bf516bfa"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "ND joined and divided into four equal parts: O on ND with NO a third of OD; O so found is the centre of mean position",
+      "answers": "q7a21caa1a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in the triangle APB with AB bisected at M: the squares on AP, BP equal the squares on AM, MB with twice the square on MP",
+      "answers": "q181124ca1f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "in the triangle MPC with MN one third of MC: twice the square on MP with the square on CP equals twice the square on MN with the square on NC and three times the square on NP",
+      "answers": "q181124ca1f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g3"
+      ],
+      "produces": "in the triangle NPD with NO one quarter of ND: three times the square on NP with the square on DP equals three times the square on NO with the square on OD and four times the square on OP",
+      "answers": "q181124ca1f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "added, with the terms common to both sides taken away: the squares on AP, BP, CP, DP equal the squares on AM, MB, twice that on MN, that on NC, three times that on NO, that on OD, and four times the square on OP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "with P at O, OP is nothing: the squares on AO, BO, CO, DO equal the squares on AM, MB, twice that on MN, that on NC, three times that on NO and that on OD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the squares on AP, BP, CP, DP exceed the squares on AO, BO, CO, DO by four times the square on OP"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

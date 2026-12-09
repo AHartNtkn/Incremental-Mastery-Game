@@ -1,0 +1,61 @@
+{
+  "problem": "q387db23692",
+  "solution": "s853d15ea",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC, DEF the circles; K the centre of ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "L the centre of DEF",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "BGC, EHF the equal arcs; BC, EF joined; BK, KC, EL, LF joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "angle BKC equal to angle ELF, at the centres on the equal arcs",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BK, KC equal to EL, LF, each to each, radii of equal circles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles BKC and ELF with two sides and the contained angle equal: BC equal to EF",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

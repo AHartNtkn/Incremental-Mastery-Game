@@ -1,0 +1,38 @@
+{
+  "problem": "qbd98f5b661",
+  "solution": "scc18dfc0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD, PQRS with AB equal to PQ, AD equal to PS, angle A equal to angle P; ABCD applied to PQRS with A on P and AB along PQ: AD falls along PS, since angle A equals angle P"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "B falls on Q and D on S, since AB equals PQ and AD equals PS"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BC and QR both pass through Q parallel to PS (BC parallel to AD): BC falls along QR; likewise DC and SR both pass through S parallel to PQ: DC falls along SR",
+      "answers": "qcc97014cdc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "C, where BC meets DC, falls on R, where QR meets SR: the parallelograms coincide, ABCD equal to PQRS in every respect"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

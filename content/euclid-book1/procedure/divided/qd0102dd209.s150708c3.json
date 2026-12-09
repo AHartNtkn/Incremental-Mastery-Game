@@ -1,0 +1,42 @@
+{
+  "problem": "qd0102dd209",
+  "solution": "s150708c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X the centre of the circle; AX, BX, CX, DX and AD joined",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AXC double of angle ADC (both on the arc AC); angle BXD double of angle BAD (both on the arc BD)",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangle AED with DE produced to C: exterior angle AEC equal to angles ADE and DAE together, that is ADC and BAD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles AXC and BXD together double of angles ADC and BAD together, which is double of angle AEC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

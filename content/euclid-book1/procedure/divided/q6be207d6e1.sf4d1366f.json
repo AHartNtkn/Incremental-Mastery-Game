@@ -1,0 +1,144 @@
+{
+  "problem": "q6be207d6e1",
+  "solution": "sf4d1366f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X and Y the circles: whether they have real points of intersection",
+      "decides": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "when they cut: a circle through their two common points and any third point",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the common chord of X and Y is the radical axis of each pair among X, Y and the new circle: the circles so drawn are coaxal with X and Y",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "when they do not cut: P and Q the centres of X and Y; AB the radical axis of X and Y, meeting PQ at O",
+      "answers": "q2a70426de9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "OC drawn from O touching X",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "OD drawn from O touching Y",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "O on the radical axis of X and Y: OC = OD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the circle ODE with centre O and radius OD (= OC)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "E any point of the circle ODE; ER touching that circle at E, meeting PQ at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "Z the circle with centre R and radius RE"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "OE the radius of the circle ODE to the point of contact of ER: the angle OER is a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "OE at right angles to the radius RE of Z at its end E: OE touches Z at E",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s8",
+        "s12"
+      ],
+      "produces": "OD = OE: the tangents from O to Y and to Z are equal"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s9",
+        "s10",
+        "s13"
+      ],
+      "produces": "O has equal tangents to Y and Z, and the centres Q and R lie on PQ: the radical axis of Y and Z is the perpendicular to PQ through O, i.e. OA; X, Y, Z have one radical axis and are coaxal",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8",
+        "s14"
+      ],
+      "produces": "the same construction from every other point of the circle ODE: a circle coaxal with X and Y from each, so a system of such circles on each side of the radical axis"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s15"
+  ]
+}

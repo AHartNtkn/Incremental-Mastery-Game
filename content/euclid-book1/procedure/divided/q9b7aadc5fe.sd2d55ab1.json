@@ -1,0 +1,85 @@
+{
+  "problem": "q9b7aadc5fe",
+  "solution": "sd2d55ab1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the parallelogram BEFG equal to the triangle C, with the angle EBG equal to D, placed so that BE is in one straight line with AB",
+      "answers": "q51fec801a0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "FG produced to H; AH drawn through A parallel to BG or EF, meeting FG produced at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "HB joined; HF falling on the parallels AH, EF: the angles AHF, HFE together equal two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angles BHF, HFE together less than two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "HB and FE produced meet, at K",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "KL drawn through K parallel to EA or FH, meeting HA and GB produced at L and M",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "HLKF a parallelogram with diameter HK, AG and ME the parallelograms about HK, LB and BF its complements: LB equals BF",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "LB equals the triangle C"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "the angle ABM equals the angle GBE, vertically opposite; so the angle ABM equals D"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

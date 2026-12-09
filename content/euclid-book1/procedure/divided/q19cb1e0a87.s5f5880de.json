@@ -1,0 +1,54 @@
+{
+  "problem": "q19cb1e0a87",
+  "solution": "s5f5880de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AF and CH the equal squares, AB and AE sides of AF, CD and CG sides of CH: suppose, if possible, AB greater than CD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AI cut off from AB and AK from AE, each equal to CG, that is to CD; IK joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the triangles IAK and GCD: IA, AK equal to DC, CG and the right angles at A and C equal; so the triangle IAK equals the triangle GCD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonals EB and GD bisect the squares: the triangles EAB and GCD, halves of the equal squares AF and CH, equal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the triangle IAK, a part of EAB, equals the whole EAB, which is absurd: AB is not greater than CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "likewise CD is not greater than AB: the sides AB and CD equal"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

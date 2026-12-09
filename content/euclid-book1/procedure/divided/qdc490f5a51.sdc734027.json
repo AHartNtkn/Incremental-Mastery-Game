@@ -1,0 +1,64 @@
+{
+  "problem": "qdc490f5a51",
+  "solution": "sdc734027",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "A the centre, B the point, BF the touching line with F its point of contact, BC the cutting line meeting the circle at O and C, O nearer B; AF joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AF is perpendicular to BF",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangle BFA, right-angled at F, the square on BF is the difference of the squares on BA and AF, that is of the squares on BA and AO, since AF equals AO",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether BC passes through the centre A",
+      "decides": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BC through A: OC is bisected at A and produced to B, so the rectangle CB, BO is the difference of the squares on BA and AO: it equals the square on BF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BC not through A: with AO and AC joined, the rectangle CB, BO is the difference of the squares on AB and AO: it equals the square on BF"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

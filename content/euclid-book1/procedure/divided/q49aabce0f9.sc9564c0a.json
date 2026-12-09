@@ -1,0 +1,77 @@
+{
+  "problem": "q49aabce0f9",
+  "solution": "sc9564c0a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "half the given angle A",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BD the given sum; at D, the angle BDC equal to half the angle A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BC, from B, equal to the given side, meeting DC at C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "at C, the angle DCA equal to the angle CDA, CA meeting BD at A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the triangle ACD the angles ACD and ADC are equal, so AC equals AD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "BA and AC together equal BA and AD together, that is BD, the given sum"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the angle BAC, exterior to the triangle ACD, equals the angles ACD and ADC together, twice the angle BDC: the given angle A",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "the triangle BAC, with the side BC the given side, the angle BAC opposite it the given angle, and BA, AC together the given sum"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

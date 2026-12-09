@@ -1,0 +1,83 @@
+{
+  "problem": "q1121972528",
+  "solution": "sca474001",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle (obtuse-angled); AD, BF, CE the perpendiculars from A, B, C on BC, CA, AB, meeting at O, outside the triangle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle on BC as diameter; it passes through F and E, the angles BFC, BEC being right"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OT a tangent from O to the circle on BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circle with centre O and radius OT"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "square on OT equals rectangle OB, OF and rectangle OC, OE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles AFB, ADB right: B, F, A, D on one circle; angles ADC, AEC right: D, A, E, C on one circle; so rectangle OB, OF equals rectangle OD, OA equals rectangle OC, OE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "F on OB on the same side of O as B, with rectangle OB, OF equal to the square on the radius, and CA through F at right angles to OB: CA is the polar of B"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "E on OC on the same side of O as C, with rectangle OC, OE equal to the square on the radius, and AB through E at right angles to OC: AB is the polar of C"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "D on OA on the same side of O as A, with rectangle OA, OD equal to the square on the radius, and BC through D at right angles to OA: BC is the polar of A"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8",
+    "s9"
+  ]
+}

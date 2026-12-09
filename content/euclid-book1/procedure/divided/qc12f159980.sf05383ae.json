@@ -1,0 +1,53 @@
+{
+  "problem": "qc12f159980",
+  "solution": "sf05383ae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE joined and produced to F with EF equal to AE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FG through F parallel to AC, meeting AB at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FH through F parallel to AB, meeting AC at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AGFH is a parallelogram, so its diagonals AF and GH bisect each other",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "E, the middle point of AF, is the middle point of GH: GEH is the straight line through E with GH bisected at E"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

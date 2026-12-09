@@ -1,0 +1,82 @@
+{
+  "problem": "qc28b34b07e",
+  "solution": "s979ceb16",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABDC the quadrilateral in its circle; X where AB and CD meet, Y where DB and CA meet; XPOQ the bisector at X and YROS the bisector at Y, P, Q, R, S on the circle, O their meeting point"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AXQ equal to an angle at the centre on half the difference of the arcs AQ and BP",
+      "answers": "qa2da5dfb1a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle QXC equal to an angle at the centre on half the difference of the arcs CQ and DP",
+      "answers": "qa2da5dfb1a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles AXQ and QXC equal: arc AQ less arc BP equals arc CQ less arc DP, so arcs AQ and DP together equal arcs CQ and BP together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AYR equal to an angle at the centre on half the difference of the arcs AR and CS",
+      "answers": "qa2da5dfb1a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle RYB equal to an angle at the centre on half the difference of the arcs BR and DS",
+      "answers": "qa2da5dfb1a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angles AYR and RYB equal: arcs AR and DS together equal arcs CS and BR together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "adding: arcs QAR and PDS together equal arcs QCS and PBR together; the four make the whole circumference, so each pair is half the circumference"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "chords PQ and RS meeting at O: angle QOR equal to an angle at the centre on half of arcs QAR and PDS together, a quarter of the circumference: a right angle, so XPOQ and YROS are at right angles",
+      "answers": "qa078872ede"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

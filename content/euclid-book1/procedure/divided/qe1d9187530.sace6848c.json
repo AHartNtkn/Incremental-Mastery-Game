@@ -1,0 +1,51 @@
+{
+  "problem": "qe1d9187530",
+  "solution": "sace6848c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A'B'C', the triangle ABC turned over: A'B' equal to AB, A'C' equal to AC, the angle B'A'C' equal to BAC, the angle A'C'B' equal to ACB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the triangles ABC and A'C'B': AB equal to A'C' (both equal to AC), AC equal to A'B', the angles BAC and C'A'B' equal, so the angle ABC equals the angle A'C'B'",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the angle ABC equals the angle ACB, both being equal to the angle A'C'B'"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angles ABC and CBD together two right angles; the angles ACB and BCE together two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the angle DBC equals the angle ECB, the remainders when the equal angles ABC and ACB are taken from two right angles"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

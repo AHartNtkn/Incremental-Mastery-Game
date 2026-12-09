@@ -1,0 +1,102 @@
+{
+  "problem": "q9a102894f6",
+  "solution": "s92c0ce84",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a rectangle on AB equal to the given rectangle",
+      "answers": "q45266554d3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AB produced to E with AE equal to the side of that rectangle adjacent to AB: the rectangle AB, AE equals the given rectangle",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F any point on the arc of the segment ACB of the first circle; AF, FB joined: angle AFB an angle in that segment"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "at E, with EB, the angle BED equal to angle AFB, ED meeting the circle ABD at D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "AD joined, meeting the circle ACB at C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "angle ACB equals angle AFB, both in the segment ACB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BC standing on AD: angles ACB and BCD together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle BED equals angle ACB, so angles BCD and BED, opposite angles of the quadrilateral CBED, together equal two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "a circle can be described about CBED",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "A outside that circle, ACD and ABE cutting it: the rectangle AC, AD equals the rectangle AB, AE",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "the rectangle AC, AD equals the given rectangle: ACD is the line required"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

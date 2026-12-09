@@ -1,0 +1,122 @@
+{
+  "problem": "q7fdd74a132",
+  "solution": "s61b371e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AE, BE, EO, AD, DO joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OA equals OE, radii: angle OEA equals angle OAE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle BOE, exterior to triangle AOE, equals angles OAE and OEA together: twice angle OEA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OB equals OE, radii: angle OEB equals angle OBE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle AOE, exterior to triangle BOE, equals angles OBE and OEB together: twice angle OEB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "angles BOE and AOE together equal twice angles OEA and OEB together, that is twice angle AEB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angles BOE and AOE together equal two right angles: angle AEB is a right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "X the middle point of AO, the centre of the smaller semicircle; DX joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "XA equals XD: angle XDA equals angle XAD; angle OXD, exterior to triangle AXD, twice angle XDA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "XO equals XD: angle XDO equals angle XOD; angle AXD, exterior to triangle OXD, twice angle XDO"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angles OXD and AXD together, two right angles, equal twice angle ADO: angle ADO is a right angle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g3",
+        "s7"
+      ],
+      "produces": "in the right-angled triangle AEB with EC perpendicular to the hypotenuse AB: square on AE equals rectangle AB, AC",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g3",
+        "s11"
+      ],
+      "produces": "in the right-angled triangle ADO with DC perpendicular to the hypotenuse AO: square on AD equals rectangle AO, AC",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s12",
+        "s13"
+      ],
+      "produces": "AB equals twice AO: square on AE equals twice rectangle AO, AC, that is twice the square on AD"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

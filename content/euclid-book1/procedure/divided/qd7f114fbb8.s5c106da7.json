@@ -1,0 +1,56 @@
+{
+  "problem": "qd7f114fbb8",
+  "solution": "s5c106da7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B the points, C the radius: a straight line from A equal to C",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre A and radius equal to C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a straight line from B equal to C",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circle with centre B and radius equal to C"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "D where the two circles meet: DA equal to C and DB equal to C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the circle with centre D and radius DA: it passes through A and B and its radius equals C"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

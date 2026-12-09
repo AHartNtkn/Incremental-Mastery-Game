@@ -1,0 +1,51 @@
+{
+  "problem": "q44aa1ed425",
+  "solution": "sa0ac1f31",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A the centre of the larger given circle, B of the smaller; a straight line parallel to the given line, at a distance from it equal to the radius of the smaller circle, on the side of it away from A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the circle with centre A and radius equal to the difference of the radii of the given circles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a circle through B touching the circle with centre A externally and touching the parallel line; P its centre",
+      "answers": "q1cec0ace68"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "the circle with centre P and radius equal to the radius of the circle found less the radius of the smaller given circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the distance of P from the given line equals the radius of this circle, PA equals its radius together with the radius of the larger circle, PB its radius together with the radius of the smaller: it touches the given line and touches both given circles externally"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

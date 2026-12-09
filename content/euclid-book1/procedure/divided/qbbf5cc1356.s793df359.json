@@ -1,0 +1,63 @@
+{
+  "problem": "qbbf5cc1356",
+  "solution": "s793df359",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the centre of the circle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DQ produced to meet the circle at P, so DP is a diameter; PC and AC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle PCD right, in the semicircle on DP"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "PC and AB both at right angles to CD: PC parallel to AB",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle PCA equals the alternate angle CAB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angles PCA and CAB at the circumference equal: arc AP equals arc BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "adding arcs PC and DB to each: arcs AC and BD together equal arc PCBD, which is half the circumference since DP is a diameter"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "q6852130b04",
+  "solution": "s441ad2a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "ABC the triangle, AD the median to the base BC, so BD equals DC; PQ parallel to BC, P on AB, Q on AC, meeting AD at R; PD, QD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the triangles ABD and ADC, on the equal bases BD, DC between the same parallels, equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the triangles PBD and QDC, on the equal bases BD, DC between the parallels PQ, BC, equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "by subtraction, the triangles APD and AQD equal: equal triangles on the same base AD, on opposite sides of it"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "PQ bisected by AD: PR equals RQ",
+      "answers": "q0036eaed27"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "problem": "q595c09b06f",
+  "solution": "s4d8393e1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "RA the radical axis of the circles with centres C and B: a straight line at right angles to CB, meeting it at A",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PV the tangent from P to the circle with centre C",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PU the tangent from P to the circle with centre B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PN perpendicular from P to RA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "PQ perpendicular from P to CB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the middle point of CB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CV perpendicular to PV",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "square on PV together with square on CV equal to square on PC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BU perpendicular to PU",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "square on PU together with square on BU equal to square on PB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "square on PV less square on PU, together with square on CV less square on BU, equal to square on PC less square on PB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "square on PC less square on PB equal to twice rectangle BC, QM (triangle PCB, M the middle of CB, Q the foot of the perpendicular from P)",
+      "answers": "q9f524c3667"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on CV less square on BU equal to square on CA less square on BA (the tangents from A to the two circles equal, A on the radical axis)"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "square on CA less square on BA equal to twice rectangle BC, AM"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "square on PV less square on PU equal to twice rectangle BC, QM less twice rectangle BC, AM, that is twice rectangle BC, QA"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "QA equal to PN (PNAQ a rectangle)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "square on PV less square on PU equal to twice rectangle BC, PN: twice the rectangle under the join of the centres and the distance of P from the radical axis"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

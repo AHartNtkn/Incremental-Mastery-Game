@@ -1,0 +1,77 @@
+{
+  "problem": "q0381f720eb",
+  "solution": "s95dfaec0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XYZR the parallelogram; its centre M, where the diagonals meet, is the middle point of the diagonal YR",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the line CMD through M meeting XR at C and YZ at D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "XR parallel to YZ, cut by YR: alternate angles CRM and DYM equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles CMR and DMY equal, being vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles CMR, DMY: two angles equal and the sides MR, MY between them equal; so triangle CMR equals triangle DMY",
+      "answers": "q2450739466"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the diagonal YR bisects XYZR: triangle XYR equals triangle ZYR",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "taking the equal triangles CMR from XYR and DMY from ZYR: figure XYMC equals figure ZDMR"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "adding DMY to XYMC and the equal CMR to ZDMR: figure XYDC equals figure ZDCR; so CD bisects the parallelogram"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

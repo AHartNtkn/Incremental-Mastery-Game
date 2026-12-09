@@ -1,0 +1,53 @@
+{
+  "problem": "qeb64c4a703",
+  "solution": "sc5b34934",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ZX equals ZY, so the angle ZXY equals the angle ZYX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "SX equals SY, so the angle SXY equals the angle SYX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the case: Z and S on opposite sides of the base XY, or on the same side",
+      "decides": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "opposite sides: the angles ZXY, SXY together equal the angles ZYX, SYX together, so the angle ZXS equals the angle ZYS"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "same side: the angle ZXY less SXY equals the angle ZYX less SYX, so the angle ZXS equals the angle ZYS"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

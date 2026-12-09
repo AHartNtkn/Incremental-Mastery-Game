@@ -1,0 +1,60 @@
+{
+  "problem": "q0945afda66",
+  "solution": "sec13daec",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two triangles placed as ABO and DCO, the equal angles AOB and DOC vertically opposite at O, the non-corresponding sides AO and OC in one straight line"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles AOB and BOC together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles BOC and COD together equal two right angles (COD equal to AOB); so BO and OD are in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "angle ABD equal to angle ACD (the equal angles at B and C of the equiangular triangles), B and C on the same side of AD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "A, B, C, D lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1",
+        "s3"
+      ],
+      "produces": "rectangle AO, OC equal to rectangle BO, OD, the chords AC and BD cutting at O",
+      "answers": "qf995e6b819"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

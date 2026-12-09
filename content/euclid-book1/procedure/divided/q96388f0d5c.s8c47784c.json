@@ -1,0 +1,110 @@
+{
+  "problem": "q96388f0d5c",
+  "solution": "s8c47784c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the base, ACB the isosceles triangle (CA = CB), AXB another on AB with AX + XB = AC + CB; AC produced to D with CD = CA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CE through C parallel to AB, meeting DB at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CA = CB: the angle CAB equals the angle CBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CE parallel to AB, AD meeting both: the angle DCE equals the angle CAB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CE parallel to AB, CB meeting both: the angle ECB equals the angle CBA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the angle DCE equals the angle ECB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "the triangles DCE and BCE: CD = CB, CE common, the angles at C equal: DE = EB and the angles CED, CEB equal, so CE is perpendicular to DB at its middle point E"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DX joined; in the triangle AXD, AX and XD together are greater than AD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s8"
+      ],
+      "produces": "AD = AC + CD = AC + CB = AX + XB, and AD is less than AX + XD: so AX + XB is less than AX + XD, i.e. BX is less than DX"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "X nearer to B than to D: X lies on the same side of CE, the perpendicular bisector of DB, as B and AB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "X between AB and its parallel CE through C: the altitude of AXB on AB is less than that of ACB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "on the same base AB, the less altitude: the triangle AXB is less than ACB, so the isosceles triangle is the greatest"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

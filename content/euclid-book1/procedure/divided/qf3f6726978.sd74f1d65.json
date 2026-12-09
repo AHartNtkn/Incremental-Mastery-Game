@@ -1,0 +1,76 @@
+{
+  "problem": "qf3f6726978",
+  "solution": "sd74f1d65",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "BH through B parallel to ED, meeting AD at H and CF at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD, CF, BE, all perpendicular to DE, are parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "straight lines through the points of division of AB parallel to BH: they divide AH into m + n equal parts and CG into n equal parts",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "each part of CG equals each part of AH (opposite sides of the parallelograms the parallels make between AH and CG)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "n times AH equals m + n times CG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "HDFG and GFEB parallelograms: HD equal to GF and BE equal to GF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "n times HD together with m times BE equals m + n times GF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "adding: n times AD together with m times BE equals m + n times CF"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

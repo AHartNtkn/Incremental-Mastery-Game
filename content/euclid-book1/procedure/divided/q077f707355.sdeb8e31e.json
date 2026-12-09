@@ -1,0 +1,152 @@
+{
+  "problem": "q077f707355",
+  "solution": "sdeb8e31e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O the centre of the given circle; r its radius",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at a point X of the first given line, a straight line at right angles to it",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "XX' on it equal to r, on the side of the first given line remote from O",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "through X' the straight line parallel to the first given line: the first parallel",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at a point Y of the second given line, a straight line at right angles to it",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "YY' on it equal to r, on the side of the second given line remote from O",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s6"
+      ],
+      "produces": "through Y' the straight line parallel to the second given line: the second parallel",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4",
+        "s7"
+      ],
+      "produces": "the circle through O touching both parallels: centre K, radius R",
+      "answers": "q875e385d20"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "the circle with centre K and radius R less r"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the radius of the circle K to its point of contact with the first parallel, at right angles to that parallel",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s4"
+      ],
+      "produces": "that radius crosses the first given line at a distance r from the parallel (parallels equidistant): the perpendicular from K to the first given line equals R less r",
+      "answers": "q1322a0a378"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "the circle with centre K and radius R less r touches the first given line",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the radius of the circle K to its point of contact with the second parallel, at right angles to that parallel",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s7"
+      ],
+      "produces": "that radius crosses the second given line at a distance r from the parallel (parallels equidistant): the perpendicular from K to the second given line equals R less r",
+      "answers": "q1322a0a378"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s9",
+        "s14"
+      ],
+      "produces": "the circle with centre K and radius R less r touches the second given line",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s8",
+        "s9"
+      ],
+      "produces": "KO equal to R, the sum of the radii R less r and r: the circle with centre K and radius R less r touches the given circle externally",
+      "answers": "q4096c37af2"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s12",
+    "s15",
+    "s16"
+  ]
+}

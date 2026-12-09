@@ -1,0 +1,48 @@
+{
+  "problem": "q0d751605d2",
+  "solution": "sbf9e8088",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line, C its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on AB equal to squares on AC, CB together with twice rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "squares on AC and CB together equal twice the square on AC (AC equal to CB)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rectangle AC, CB equal to the square on AC (AC equal to CB)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "square on AB equal to four times the square on AC, the half"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

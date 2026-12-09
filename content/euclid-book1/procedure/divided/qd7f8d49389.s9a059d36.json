@@ -1,0 +1,50 @@
+{
+  "problem": "qd7f8d49389",
+  "solution": "s9a059d36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle AB equal to the first given figure",
+      "answers": "q235cb4b499"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle CD equal to the second given figure",
+      "answers": "q235cb4b499"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "rectangle EF on the side BE of AB, equal to CD",
+      "answers": "q45266554d3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AF one rectangle, made of AB and EF, equal to the sum of the two given figures"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "a square equal to rectangle AF, so equal to the sum of the two given figures",
+      "answers": "q8589d426fd"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "problem": "qcd01428d48",
+  "solution": "s95d063c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A the given point within the circle, O the centre; HK any chord through A; P the meeting point of the tangents at H and K"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OP joined, cutting HK at Q; OP at right angles to HK, so the angle AQP is a right angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the rectangle OP, OQ equals the square on the radius"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B taken in OA produced with the rectangle OA, OB equal to the square on the radius; B fixed, since A is fixed"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle OP, OQ equals the rectangle OA, OB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "A, B, P, Q lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "PB joined; the angles AQP and ABP, opposite angles of the quadrilateral ABPQ in that circle, together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "the angle ABP a right angle: PB at right angles to OA at B"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "PB is the perpendicular to OA through B, the inverse of A: the polar of A; so P lies on the polar of A"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g1"
+      ],
+      "produces": "P any point of the polar BC of A; the two tangents PH, PK from P, and HK their chord of contact",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "HK is the polar of P",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "P lies on the polar of A, so A lies on the polar of P",
+      "answers": "qce44ee1252"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "HK passes through A: P is the meeting point of the tangents at the ends of a chord through A"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s13"
+      ],
+      "produces": "every such meeting point lies on the polar of A and every point of the polar of A is such a meeting point: the locus is the polar of A"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

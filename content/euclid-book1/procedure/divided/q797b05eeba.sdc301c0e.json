@@ -1,0 +1,72 @@
+{
+  "problem": "q797b05eeba",
+  "solution": "sdc301c0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP joined, A the corner opposite BC, P the given point in BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE through D parallel to AP, meeting AC at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PE joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle ADP equals triangle AEP: on the same base AP between the parallels AP, DE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "adding triangle ABP to each: triangle ABD equals the four-sided figure ABPE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle ABD equals triangle ADC, on equal bases BD, DC with the same vertex A: so ABD is half of ABC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "ABPE is half of ABC: the triangle ABC is bisected by PE"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

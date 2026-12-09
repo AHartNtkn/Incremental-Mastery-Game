@@ -1,0 +1,59 @@
+{
+  "problem": "q1164ebfd8f",
+  "solution": "s683ad077",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC with perpendiculars AD on BC and BE on CA meeting at the orthocentre O; AD produced meets the circle at G; BG joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles EOA and DOB are vertically opposite, so equal",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangles OEA, ODB the right angles OEA, ODB are equal and EOA equals DOB, so the remaining angle EAO equals DBO",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles CAG and CBG in the same segment are equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the angle DBO equals the angle DBG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "in the triangles DBO, DBG: DBO equals DBG, the right angles BDO, BDG are equal and BD is common, so DO equals DG",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

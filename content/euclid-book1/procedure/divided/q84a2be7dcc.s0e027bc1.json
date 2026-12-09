@@ -1,0 +1,74 @@
+{
+  "problem": "q84a2be7dcc",
+  "solution": "s0e027bc1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PD perpendicular from P to AB, D on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the square on PB equals the squares on AP and AB less twice the rectangle AB, AD",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on AP taken from both: the excess of the square on PB over the square on AP equals the square on AB less twice the rectangle AB, AD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q any other position of P; QR perpendicular from Q to AB, R on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the square on QB equals the squares on AQ and AB less twice the rectangle AB, AR",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the square on AQ taken from both: the excess of the square on QB over the square on AQ equals the square on AB less twice the rectangle AB, AR"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s6"
+      ],
+      "produces": "each excess is the given constant, so twice the rectangle AB, AD equals twice the rectangle AB, AR: AD equals AR, R falls on D, and QR coincides with PD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "every position of P lies on the fixed straight line drawn through D at right angles to AB"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

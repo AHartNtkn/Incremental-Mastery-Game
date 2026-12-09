@@ -1,0 +1,97 @@
+{
+  "problem": "qc71459dffa",
+  "solution": "s58e74727",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the square, AC a diagonal, K a point in AC; HG through K parallel to AB, H on AD and G on BC; EF through K parallel to AD, E on AB and F on DC; HE and FG the parallelograms about the diagonal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DC and HG parallel and AC cutting them: the angle HKA equals the angle DCA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD equals DC, sides of the square, so the angle DAC equals the angle DCA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angles HAK and HKA equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "HA equals HK, the sides opposite the equal angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "HE a parallelogram: HA equals KE, HK equals AE, and the opposite angles HAE and HKE equal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "HA, HK, KE, AE all equal: HE equilateral"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "HAE a right angle, an angle of the square, so HKE a right angle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "AB and HG parallel and AH cutting them: the angles HAE and AHK together two right angles, so AHK a right angle, and KEA, opposite and equal to it, a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "HE has all its sides equal and all its angles right: a square"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the same way FG a square"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s11"
+  ]
+}

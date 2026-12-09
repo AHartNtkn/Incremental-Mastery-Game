@@ -1,0 +1,85 @@
+{
+  "problem": "q1a228335c0",
+  "solution": "sc5150334",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the parallels cutting PQ at A, B, C, D with AB = BC = CD; RS any other line they cut; through A a line parallel to RS, meeting the parallels at A, b, c, d",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "in the triangle ACc, B the middle point of AC and Bb parallel to Cc: Ab = bc",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "through B a line parallel to Abcd, meeting Cc at x and Dd at y",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "in the triangle BDy, C the middle point of BD and Cx parallel to Dy: Bx = xy",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "Bbcx and xcdy parallelograms: bc = Bx and cd = xy",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "Ab = bc = Bx = xy = cd"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the same process carried on to each later intercept: all the consecutive intercepts on Abcd are equal"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each intercept on RS and the corresponding intercept on Abcd are opposite sides of a parallelogram between two of the parallels: they are equal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the consecutive intercepts on RS are equal"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

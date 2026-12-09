@@ -1,0 +1,50 @@
+{
+  "problem": "q20032d7b8a",
+  "solution": "s11590f83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE, the diameter from A through the centre"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the part ACB lies within the semicircle ABE, so is less than it"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the part ADB contains the semicircle ADE, so is greater than it"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the semicircles ABE and ADE are equal, AE being a diameter; so ACB is less than ADB, and the two parts are unequal"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

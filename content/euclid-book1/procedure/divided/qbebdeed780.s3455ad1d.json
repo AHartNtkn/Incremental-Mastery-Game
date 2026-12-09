@@ -1,0 +1,74 @@
+{
+  "problem": "qbebdeed780",
+  "solution": "s3455ad1d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD, AB, AE perpendiculars from A on PQ (produced), QR, PR; D, B, E on the Simson line of A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PC the diameter through P; PA and AC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles ABR and AER right, both on AR: A, B, E, R lie on one circle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle EBR equals angle EAR, in the same segment on ER",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AER right-angled at E: angle EAR is the complement of angle ARE, that is of angle ARP"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "angle ARP equals angle ACP, in the same segment on AP of the circle about PQR",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle PAC right, in the semicircle on PC: angle APC is the complement of angle ACP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle EBR, between the Simson line and QR, equals the complement of ARP, the complement of ACP, so angle APC, between PA and the diameter PC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

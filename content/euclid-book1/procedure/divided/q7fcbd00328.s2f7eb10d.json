@@ -1,0 +1,81 @@
+{
+  "problem": "q7fcbd00328",
+  "solution": "s2f7eb10d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DE a straight line from D, unlimited towards E; DF cut off equal to A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FG cut off from FE equal to B"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "GH cut off from GE equal to C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle DKL with centre F and radius FD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "circle HLK with centre G and radius GH, cutting the first circle at K"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "KF and KG joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "produces": "FK equals FD, radii, and FD equals A: FK equals A"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "GK equals GH, radii, and GH equals C: GK equals C"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "produces": "FG equals B: the triangle KFG has its sides KF, FG, GK equal to A, B, C"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

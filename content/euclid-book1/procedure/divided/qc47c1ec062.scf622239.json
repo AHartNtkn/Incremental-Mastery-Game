@@ -1,0 +1,91 @@
+{
+  "problem": "qc47c1ec062",
+  "solution": "scf622239",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OA, OB, OC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OZA right-angled at Z: square on OA equals squares on OZ and AZ"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OXB right-angled at X: square on OB equals squares on OX and BX"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OYC right-angled at Y: square on OC equals squares on OY and CY"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "squares on OA, OB, OC together equal squares on OX, OY, OZ together with squares on AZ, BX, CY"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OYA right-angled at Y: square on OA equals squares on OY and AY"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OZB right-angled at Z: square on OB equals squares on OZ and BZ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "OXC right-angled at X: square on OC equals squares on OX and CX"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "squares on OA, OB, OC together equal squares on OX, OY, OZ together with squares on AY, BZ, CX"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "taking the squares on OX, OY, OZ from both: squares on AZ, BX, CY together equal squares on AY, CX, BZ"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

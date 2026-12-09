@@ -1,0 +1,60 @@
+{
+  "problem": "q95bea90c94",
+  "solution": "s6ad3be1c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two lines placed as AD and DB with a common end D, DB laid along DA so that B lies in AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB bisected at C and produced to D: CD equal to half the sum of AD and DB",
+      "answers": "qdeeeabb718"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB is the difference of AD and DB, so AC, half of AB, is half their difference"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB bisected at C and produced to D: the squares on AD, DB together double of the squares on AC, CD",
+      "answers": "qec23a0c9b5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the squares on AD, DB together equal twice the square on half their sum (CD) with twice the square on half their difference (AC)"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

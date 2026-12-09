@@ -1,0 +1,115 @@
+{
+  "problem": "q0b5f9bc2f0",
+  "solution": "s64c71da9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "supposition: the straight line AB falls without the circle, as AEB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "DA and DB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "F any point on the arc AB; DF joined and produced to meet the line AB at E, with F between D and E"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "DA equal to DB, radii of the circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "in triangle DAB, angle DAB equal to angle DBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AE, a side of triangle DAE, produced to B: exterior angle DEB greater than interior opposite angle DAE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle DEB greater than angle DBE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "in triangle DEB, DB greater than DE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s4",
+        "s9"
+      ],
+      "produces": "DF equal to DB, radii, so DF greater than DE; but DF is a part of DE, so this is impossible: AB does not fall without the circle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "supposition: AB falls on the circumference; E any point of AB between A and B, on the circumference, DE joined; DE equal to DB, radii; angle DEB greater than angle DAE (exterior angle of triangle DAE), so greater than angle DBE, so DB greater than DE; impossible: AB does not fall on the circumference"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "the straight line AB falls within the circle"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

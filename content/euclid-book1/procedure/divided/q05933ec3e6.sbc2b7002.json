@@ -1,0 +1,56 @@
+{
+  "problem": "q05933ec3e6",
+  "solution": "sbc2b7002",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "circle BCD with centre A and radius AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "circle ACE with centre B and radius BA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "C a point where the two circles cut; CA and CB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AC equals AB: radii of the circle with centre A"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BC equals BA: radii of the circle with centre B"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "CA and CB each equal AB, so CA equals CB: CA, AB, BC all equal, and ABC is an equilateral triangle on AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

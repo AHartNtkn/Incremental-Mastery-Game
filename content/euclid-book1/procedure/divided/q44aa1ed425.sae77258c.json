@@ -1,0 +1,71 @@
+{
+  "problem": "q44aa1ed425",
+  "solution": "sae77258c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A the centre of the larger circle, radius a; B the centre of the smaller, radius b; a straight line parallel to the given line at distance b from it, on the side remote from A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a circle with centre A and radius a less b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a circle through B touching the circle of s2 externally and touching the parallel line; P its centre, R its radius",
+      "answers": "q1cec0ace68"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle with centre P and radius R less b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "P is at distance R from the parallel, which lies b beyond the given line: P is at distance R less b from the given line, so the circle of s4 touches it"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "PB equals R, that is (R less b) together with b: the circle of s4 touches the smaller circle externally"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "PA equals R together with (a less b), that is (R less b) together with a: the circle of s4 touches the larger circle externally"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s7"
+  ]
+}

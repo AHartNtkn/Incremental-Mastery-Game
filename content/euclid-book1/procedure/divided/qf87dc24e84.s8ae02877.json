@@ -1,0 +1,107 @@
+{
+  "problem": "qf87dc24e84",
+  "solution": "s8ae02877",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at B, with BA, on the side of C, the angle ABX equal to the angle ABD",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BX made equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "CX, AX, EX joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in the triangles ABX, ABD: AB common, BX equal to BD, the angle ABX equal to ABD, so the triangle ABX equals the triangle ABD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "ABX equals ABC, on the same base AB and the same side, so CX is parallel to AB",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in the triangles EBX, EBD: EB common, BX equal to BD, the angle EBX equal to EBD, so the triangle XEB equals the triangle DEB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the triangles CEB and XEB on the base EB between the parallels AB, CX are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the triangle CEB equals the triangle DEB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s8"
+      ],
+      "produces": "if CE is not equal to ED, EF taken on ED, or ED produced, equal to CE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the triangles CEB and FEB on the equal bases CE, EF in one straight line, with the vertex B, are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "FEB would equal DEB, the part the whole, which cannot be: CE equals ED"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

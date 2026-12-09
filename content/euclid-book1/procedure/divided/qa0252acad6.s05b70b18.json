@@ -1,0 +1,78 @@
+{
+  "problem": "qa0252acad6",
+  "solution": "s05b70b18",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "M, N, P the middle points of AB, BC, CA: MP parallel to BC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "MN parallel to AC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "NP parallel to AB",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "MBNP, MNCP and AMNP each have both pairs of opposite sides parallel: three parallelograms"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the diagonal MN bisects the parallelogram MBNP: the triangle MBN equals the triangle NPM",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the diagonal NP bisects the parallelogram MNCP: the triangle PNC equals the triangle MNP",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the diagonal MP bisects the parallelogram AMNP: the triangle AMP equals the triangle NPM",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "AMP, MBN, NCP, MNP all equal, each a quarter of ABC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

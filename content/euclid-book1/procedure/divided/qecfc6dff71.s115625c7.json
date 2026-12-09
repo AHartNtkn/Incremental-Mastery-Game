@@ -1,0 +1,119 @@
+{
+  "problem": "qecfc6dff71",
+  "solution": "s115625c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A and B the common points, AB the common chord; PBQ a line through B with P on the first circle and Q on the second; PA joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "X in AB produced with the angle BXQ equal to the angle APB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AQ subtending the equal angles APQ and AXQ at P and X: A, P, X, Q lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the rectangle PB, BQ equals the rectangle AB, BX, PQ and AX being chords of that circle cutting at B",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle APB is the same for every line through B, being the angle in the segment of the first circle on AB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the angle BXQ is the same for every line, so all positions of XQ are parallel"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "produces": "AB being fixed, the rectangle PB, BQ is greatest when BX is greatest, and BX is greatest when XQ touches the second circle at Q"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "XQ touching the second circle at Q: the angle PQX, between the touching line and the chord QB, equals the angle QAB in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in the circle APXQ: the angle PAB, that is PAX, equals the angle PQX, and the angle QPX equals the angle QAX, that is QAB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the angles PAB, PQX, QAB and QPX are all equal"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "XP, making with the chord PB the angle XPB equal to the angle PAB in the alternate segment, touches the first circle at P",
+      "answers": "q4baa3c49e9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "the angles XPQ and XQP equal, so XP equals XQ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s11",
+        "s12"
+      ],
+      "produces": "the rectangle PB, BQ is greatest for the line PBQ at whose ends the tangents XP and XQ to the two circles are equal"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}
