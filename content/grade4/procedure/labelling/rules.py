@@ -61,6 +61,7 @@ def split(m,pid,d,labs):
         if 'missing ones digit' in txt: return 'difference_add_up'
         if 'sum' in L and not any('renamed' in s['produces'] for s in d['steps']) and re.match(r'^[\d,]+ \+ \d',d['steps'][0]['produces']): return 'difference_count_up'
     if m=='product' and 'factor_regroup' in L: return 'product_by_regrouping'
+    if m=='product' and re.search(r'= \((?:10|100|1,000) × [\d,]+\) − [\d,]+$',d['steps'][0]['produces']): return 'product_compensation'
     if m=='product':
         carry=any(re.match(r'^[\d,]+ (?:ten thousands?|thousands?|hundreds?|tens?) \+ [\d,]+ (?:ten thousands?|thousands?|hundreds?|tens?) = ',s['produces']) for s in d['steps'])
         if carry: return 'product'

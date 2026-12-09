@@ -1,43 +1,170 @@
 {
-"sum": {"takes": "two or more whole numbers whose sum is more than 1,000", "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next"},
-"difference": {"takes": "whole numbers a and b, a more than 1,000 and b at most a", "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small"},
-"difference_add_up": {"takes": "whole numbers a and b, a more than 1,000 and b at most a", "produces": "a − b, found as the number that added to b gives a, digit by digit from the ones with carrying"},
-"difference_count_up": {"takes": "whole numbers a and b, a more than 1,000 and b at most a", "produces": "a − b, found by counting up from b to a in jumps to round numbers and adding the jumps"},
-"product": {"takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten", "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"},
-"product_partial": {"takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten", "produces": "a × b as the sum of partial products: each place-value part of one factor times each place-value part of the other"},
-"product_by_regrouping": {"takes": "whole numbers a and b, one a multiple of 10", "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors"},
-"unit_times_digit": {"takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)", "produces": "k × c of that unit, as a count of the unit and as a number"},
-"unit_times_unit": {"takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)", "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number"},
-"times_ten": {"takes": "a whole number of two or more digits (or given as counts of place-value units) and 10, 100 or 1,000", "produces": "the product, each digit moved to the place 10, 100 or 1,000 times as large"},
-"div_ten": {"takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000", "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small"},
-"div_fact_remainder": {"takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b", "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"},
-"divide": {"takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit", "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit"},
-"divide_by_parts": {"takes": "a whole number a and a one-digit divisor b", "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients"},
-"divide_partial_quotients": {"takes": "a whole number a and a one-digit divisor b", "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used"},
-"divide_nearby_multiple": {"takes": "a whole number a near a round multiple R of a one-digit divisor b, with R − a a multiple of b", "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b"},
-"divide_bracket": {"takes": "a whole number a and a one-digit divisor b, the quotient at least 10", "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between"},
-"dec_difference": {"takes": "two numbers written as decimals, the first at least the second", "produces": "their difference as a decimal"},
-"frac_add_like": {"takes": "two or more fractions with the same denominator", "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)"},
-"frac_sub_like": {"takes": "fractions x ≥ y with the same denominator", "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)"},
-"frac_add_tenths_hundredths": {"takes": "fractions with denominators 10 and 100", "produces": "their sum in hundredths, the tenths first renamed as hundredths"},
-"frac_add_unlike": {"takes": "fractions whose denominators differ, one a multiple of the other", "produces": "their sum, the fractions first renamed with one denominator"},
-"mixed_add": {"takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)", "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole"},
-"mixed_add_make_one": {"takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more", "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another"},
-"mixed_add_improper": {"takes": "mixed numbers with one denominator", "produces": "their sum, each first written as a fraction"},
-"mixed_sub": {"takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction", "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small"},
-"mixed_sub_from_one": {"takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's", "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"},
-"mixed_sub_count_down": {"takes": "a mixed number x and a fraction or mixed number y with one denominator", "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole"},
-"mixed_sub_count_up": {"takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator", "produces": "their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes"},
-"mixed_sub_improper": {"takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator", "produces": "their difference, each first written as a fraction and the numerators subtracted"},
-"mixed_notation": {"takes": "a whole number w and a fraction f less than 1 (or a mixed number)", "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)"},
-"mixed_rename": {"takes": "a mixed number or whole number and a denominator d", "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)"},
-"whole_as_fraction": {"takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)", "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)"},
-"frac_decompose": {"takes": "a fraction or mixed number", "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)"},
-"frac_compare_same_part": {"takes": "two fractions with the same denominator or the same numerator", "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal"},
-"frac_compare_common_denominator": {"takes": "two fractions or mixed numbers with different denominators and different numerators", "produces": "which is greater, by renaming them with a common denominator and comparing numerators"},
-"frac_compare_common_numerator": {"takes": "two fractions with different denominators and different numerators", "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units"},
-"frac_compare_benchmark": {"takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)", "produces": "which is greater, by comparing each with the benchmark"},
-"frac_compare_as_mixed": {"takes": "two fractions or mixed numbers, at least one greater than 1", "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts"},
-"frac_compare_distance_to_one": {"takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)", "produces": "which is greater, by comparing how far each is from 1"},
-"frac_compare_number_line": {"takes": "two fractions or mixed numbers", "produces": "which is greater, by placing both on a number line"}
+ "sum": {
+  "takes": "two or more whole numbers whose sum is more than 1,000",
+  "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next"
+ },
+ "difference": {
+  "takes": "whole numbers a and b, a more than 1,000 and b at most a",
+  "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small"
+ },
+ "difference_add_up": {
+  "takes": "whole numbers a and b, a more than 1,000 and b at most a",
+  "produces": "a − b, found as the number that added to b gives a, digit by digit from the ones with carrying"
+ },
+ "difference_count_up": {
+  "takes": "whole numbers a and b, a more than 1,000 and b at most a",
+  "produces": "a − b, found by counting up from b to a in jumps to round numbers and adding the jumps"
+ },
+ "product": {
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten",
+  "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
+ },
+ "product_partial": {
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten",
+  "produces": "a × b as the sum of partial products: each place-value part of one factor times each place-value part of the other"
+ },
+ "product_by_regrouping": {
+  "takes": "whole numbers a and b, one a multiple of 10",
+  "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors"
+ },
+ "unit_times_digit": {
+  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)",
+  "produces": "k × c of that unit, as a count of the unit and as a number"
+ },
+ "unit_times_unit": {
+  "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)",
+  "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number"
+ },
+ "times_ten": {
+  "takes": "a whole number of two or more digits (or given as counts of place-value units) and 10, 100 or 1,000",
+  "produces": "the product, each digit moved to the place 10, 100 or 1,000 times as large"
+ },
+ "div_ten": {
+  "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000",
+  "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small"
+ },
+ "div_fact_remainder": {
+  "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
+  "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
+ },
+ "divide": {
+  "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit",
+  "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit"
+ },
+ "divide_by_parts": {
+  "takes": "a whole number a and a one-digit divisor b",
+  "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients"
+ },
+ "divide_partial_quotients": {
+  "takes": "a whole number a and a one-digit divisor b",
+  "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used"
+ },
+ "divide_nearby_multiple": {
+  "takes": "a whole number a near a round multiple R of a one-digit divisor b, with R − a a multiple of b",
+  "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b"
+ },
+ "divide_bracket": {
+  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between"
+ },
+ "dec_difference": {
+  "takes": "two numbers written as decimals, the first at least the second",
+  "produces": "their difference as a decimal"
+ },
+ "frac_add_like": {
+  "takes": "two or more fractions with the same denominator",
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)"
+ },
+ "frac_sub_like": {
+  "takes": "fractions x ≥ y with the same denominator",
+  "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)"
+ },
+ "frac_add_tenths_hundredths": {
+  "takes": "fractions with denominators 10 and 100",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths"
+ },
+ "frac_add_unlike": {
+  "takes": "fractions whose denominators differ, one a multiple of the other",
+  "produces": "their sum, the fractions first renamed with one denominator"
+ },
+ "mixed_add": {
+  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)",
+  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole"
+ },
+ "mixed_add_make_one": {
+  "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more",
+  "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another"
+ },
+ "mixed_add_improper": {
+  "takes": "mixed numbers with one denominator",
+  "produces": "their sum, each first written as a fraction"
+ },
+ "mixed_sub": {
+  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
+  "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small"
+ },
+ "mixed_sub_from_one": {
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"
+ },
+ "mixed_sub_count_down": {
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator",
+  "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole"
+ },
+ "mixed_sub_count_up": {
+  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
+  "produces": "their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes"
+ },
+ "mixed_sub_improper": {
+  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
+  "produces": "their difference, each first written as a fraction and the numerators subtracted"
+ },
+ "mixed_notation": {
+  "takes": "a whole number w and a fraction f less than 1 (or a mixed number)",
+  "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)"
+ },
+ "mixed_rename": {
+  "takes": "a mixed number or whole number and a denominator d",
+  "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)"
+ },
+ "whole_as_fraction": {
+  "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)",
+  "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)"
+ },
+ "frac_decompose": {
+  "takes": "a fraction or mixed number",
+  "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)"
+ },
+ "frac_compare_same_part": {
+  "takes": "two fractions with the same denominator or the same numerator",
+  "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal"
+ },
+ "frac_compare_common_denominator": {
+  "takes": "two fractions or mixed numbers with different denominators and different numerators",
+  "produces": "which is greater, by renaming them with a common denominator and comparing numerators"
+ },
+ "frac_compare_common_numerator": {
+  "takes": "two fractions with different denominators and different numerators",
+  "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units"
+ },
+ "frac_compare_benchmark": {
+  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+  "produces": "which is greater, by comparing each with the benchmark"
+ },
+ "frac_compare_as_mixed": {
+  "takes": "two fractions or mixed numbers, at least one greater than 1",
+  "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts"
+ },
+ "frac_compare_distance_to_one": {
+  "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)",
+  "produces": "which is greater, by comparing how far each is from 1"
+ },
+ "frac_compare_number_line": {
+  "takes": "two fractions or mixed numbers",
+  "produces": "which is greater, by placing both on a number line"
+ },
+ "product_compensation": {
+  "takes": "whole numbers a and b, one of them 9, 99 or 999 (one less than a power of ten)",
+  "produces": "a × b, by multiplying the other factor by the power of ten and subtracting the other factor once"
+ }
 }

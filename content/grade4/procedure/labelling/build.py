@@ -33,29 +33,18 @@ for (p,sid),m in sorted(meth.items()):
     for st,l in res[(p,sid)].items():
         labels['steps'][f'{p}.{sid}.{st}']=l
 # method_case_steps: for each skill, the step skills that only some of its problems need because of what they give
-# (chosen by looking at every skill's solutions; other differences between solutions of one skill are recording
-# variants of the same step, or were split off above as separate methods)
-CASES={'product':['unit_times_unit','compose_units','from_unit_counts'],'product_partial':['unit_times_unit','from_unit_counts'],
- 'sum':['compose_units'],
- 'difference':['counts_units_in'],
- 'divide':['counts_units_in','from_unit_counts'],
- 'mixed_add':['equiv_with_denominator','to_mixed'],
- 'mixed_add_make_one':['equiv_with_denominator'],
- 'mixed_sub':['mixed_rename'],
- 'frac_add_like':['to_mixed'],
- 'frac_add_tenths_hundredths':['to_mixed'],
- 'frac_compare_common_denominator':['common_denominator_pair'],
- 'mixed_sum':['convert_to_mixed'],
- 'convert':['equiv_with_denominator'],
- 'whole_times_mixed':['to_mixed'],
- 'unit_times_digit':['from_unit_counts'],
- 'unit_times_unit':['from_unit_counts']}
+# P step 3, "Problems that differ only in what they give": a step only some of a skill's problems need is a case.
+# It counts when the problem decides it: some problem's solutions all use the step and another's all don't.
+# (Where solutions of one problem differ on it, that is how the step was recorded, not the problem.)
 sols=collections.defaultdict(list)
 for k,m in meth.items(): sols[m].append(k)
-for m,cs in CASES.items():
-    ks=sols.get(m,[])
-    have=[sum(1 for k in ks if x in res[k].values()) for x in cs]
-    assert all(0<h<len(ks) for h in have),(m,cs,have,len(ks))
+CASES={}
+for m,ks in sorted(sols.items()):
+    byp=collections.defaultdict(list)
+    for k in ks: byp[k[0]].append(set(res[k].values())-{'base',m})
+    for x in sorted(set().union(*[u for us in byp.values() for u in us])):
+        if any(all(x in u for u in us) for us in byp.values()) and any(all(x not in u for u in us) for us in byp.values()):
+            CASES.setdefault(m,[]).append(x)
 labels['method_case_steps']=CASES
 # forms: job-1 form + notation of each given
 def kind(v):

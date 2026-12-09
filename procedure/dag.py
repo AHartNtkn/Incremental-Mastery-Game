@@ -131,6 +131,7 @@ def build(collected, divided, labels, answers, base):
                 attached.setdefault(next(iter(single)), []).extend(ks)
             continue
         nodes[g] = ks
+    own_sols = dict(nodes)  # a skill's prerequisites come from its own solutions: an attached problem is one use of it
     for t, ks in attached.items():
         if t in nodes:
             nodes[t] = nodes[t] + ks
@@ -140,10 +141,10 @@ def build(collected, divided, labels, answers, base):
 
     prereqs, case_uses, own_rules = {}, {}, {}
     for g, ks in nodes.items():
-        per = [uses_of(k) - {g} for k in ks]
+        per = [uses_of(k) - {g} for k in own_sols[g]]
         common = set.intersection(*per) if per else set()
         prereqs[g] = common
-        case_uses[g] = sorted(set().union(*per) - common)
+        case_uses[g] = sorted(set().union(*per, *[uses_of(k) - {g} for k in ks]) - common)
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
 
     # choosing between methods
