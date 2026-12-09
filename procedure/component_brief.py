@@ -138,7 +138,9 @@ def brief(subject, sid):
 
 def base_verdict(subject, rule, inputs, result):
     """Whether one step on these values is in the subject's base (P, "Where the graph starts"): the base entry it
-    is, or "own". Only the verdict crosses; the entries' bounds stay with the skill side."""
+    is, or "own". Only the verdict crosses; the entries' bounds stay with the skill side. It answers for the step
+    alone: a step inside a whole call that is base (such as a product at most 100) is base too, and such a problem
+    is not posed as the skill's (note 170 §4)."""
     sys.path.insert(0, str(ROOT / "content" / subject / "procedure" / "tools"))
     import base_map
     return base_map.step_base({"rule": rule, "result": result}, inputs) or "own"

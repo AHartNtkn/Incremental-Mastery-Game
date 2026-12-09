@@ -7,18 +7,23 @@
 // the chart and taking a digit's value belong to `digit_value(g, n)`, which has no component yet, so this
 // component offers neither as a drag of a contained skill.
 //
-// Own steps, each one drag, each by pulling a handle out of a piece (what the pull makes is carried out as
-// pulled, right or wrong):
-//   pv.times_pow10   pull the handle of a factor: its digits get that many zeros after them. The player
-//                    supplies the number of zeros; the factor pulled is the number, the other the power.
-//   pv.term          pull the handle of a digit in the chart: a new piece, the digit with that many zeros after
-//                    it; or pull the handle of a product at one of the digits it was made with (each digit's
-//                    handle is coloured as its number): the piece gets that many zeros. The player supplies the
+// Whether an own step is the base's or the player's depends on its values (P, "Where the graph starts"), the
+// way `component_brief.py base` says (`isBase` below). Where a step is base, the player chooses the pieces and
+// the component works out the result: the handle gives the one result the rule gives, and no other is offered.
+// Where it isn't, the player supplies the result by how far the handle is pulled.
+// Own steps, each one drag:
+//   pv.times_pow10   pull the handle of a factor: its digits get that many zeros after them. Never base. The
+//                    player supplies the number of zeros; the factor pulled is the number, the other the power.
+//   pv.term          pull the handle of a digit in the chart: a new piece, the digit with zeros after it; or
+//                    pull the handle of a product at one of the digits it was made with: the piece gets zeros.
+//                    Base while the digit's value (the piece's value and its new value) stays under a
+//                    thousand: the component gives the place's zeros. Otherwise the player supplies the
 //                    number of zeros; the place is the digit's.
 //   pv.place_product pull the handle of a digit product ("4 x 3") whose two terms are made: it gets that many
-//                    zeros. The player supplies the number of zeros; the terms are those of its two digits.
-//   mul.one          pull the copy handle of a digit (or one-digit factor) while a 1 is in the picture: a new
-//                    piece holding that many copies of it, as a number. The player supplies the number of copies.
+//                    zeros. Never base. The player supplies the number of zeros.
+//   mul.one          a digit dropped on a 1 (base: the component gives the digit); or, where the number
+//                    times one is not a single digit, pull the copy handle of the factor: a new piece holding
+//                    that many copies of it. The player supplies the number of copies.
 // Base steps (the player chooses the pieces, the component works out the result):
 //   mul.zero/mul.fact  drag a digit (or a one-digit factor) onto another digit: their product, a new piece
 //   ans.state          drag a piece onto the answer
@@ -53,9 +58,20 @@ const HEAD_Y = 44, HEAD_H = 24;
 const ROW_Y: Record<Row, number> = { a: 76, b: 134 }, ROW_H = 48;
 const WORK_Y = 232;
 const SLOT = { x: 640, y: 250, w: 220, h: 70 }; // the answer
-const MAXZ = 5; // most zeros one pull can give
+const MAXZ = 5; // fewest zeros the longest pull can give
 const MAXC = 5; // most copies one pull can give
 const HW = 22, TH = 14; // handle widths: of a piece, of a digit in the chart
+
+/** Most zeros one pull can give: enough for the places of every digit of both numbers. */
+const maxZ = (s: ProductState) => Math.max(MAXZ, 2 * (s.K - 1));
+
+/** Whether a step on these values is the base's, as `component_brief.py grade4 base` answers: a term is base
+ *  while its inputs and its value are under a thousand; a number times one, while both are single digits. */
+export function isBase(rule: string, inputs: number[], result: number): boolean {
+  if (rule === "pv.term") return [...inputs, result].every((v) => v < 1000);
+  if (rule === "mul.one") return inputs.every((v) => v <= 9);
+  return false;
+}
 
 const val = (c: Chip) => Number(c.digits) * 10 ** c.zeros;
 const digitsOf = (n: number): number[] => String(n).split("").reverse().map(Number); // ones first
@@ -108,8 +124,11 @@ function operands(s: ProductState): Operand[] {
 }
 /** A one-digit factor and its own digit in the chart are one digit, not two. */
 const sameDigit = (x: string, y: string) => (x.startsWith("f-") ? rowOf(x) === (/^d-(.)-/.exec(y)?.[1] ?? "") : y.startsWith("f-") ? rowOf(y) === (/^d-(.)-/.exec(x)?.[1] ?? "") : false);
-/** The operands with a 1 in the picture: the handle for copies is there whenever one exists. */
-const hasOne = (s: ProductState, except: string) => operands(s).some((o) => o.id !== except && o.d === 1 && !sameDigit(except, o.id));
+/** A factor the copy handle belongs to: more than one digit, as written, while the other factor is a 1. */
+const timesOne = (s: ProductState, id: string): boolean => {
+  const c = s.fac.find((x) => x.id === id), o = s.fac.find((x) => x.id !== id);
+  return !!c && !!o && c.digits.length > 1 && c.zeros === 0 && o.digits === "1" && o.zeros === 0;
+};
 
 // ---- what each drop leads to (every target state is built with `own`, so every drop is recorded) ---------
 const withGhost = (s: ProductState, g: Ghost): ProductState => ({ ...s, g });
@@ -140,9 +159,9 @@ export function bodyDrops(s: ProductState, id: string): ProductState[] {
   const push = (n: ProductState, x: number, y: number) => out.push(withGhost(n, { id, x, y }));
   const me = operands(s).find((o) => o.id === id);
   const chip = allChips(s).find((c) => c.id === id);
-  if (me && me.d !== 1)
-    for (const o of operands(s).filter((o) => o.id !== id && o.d !== 1 && !sameDigit(id, o.id))) {
-      const rule = me.d === 0 || o.d === 0 ? "mul.zero" : "mul.fact";
+  if (me)
+    for (const o of operands(s).filter((o) => o.id !== id && !sameDigit(id, o.id))) {
+      const rule = me.d === 0 || o.d === 0 ? "mul.zero" : me.d === 1 || o.d === 1 ? "mul.one" : "mul.fact";
       const c: Chip = { id: nextId(s), kind: "p", digits: String(me.d * o.d), zeros: 0, label: `${me.d} × ${o.d}`, src: [id, o.id], rest: [{ k: me.k, row: me.row }, { k: o.k, row: o.row }] };
       push(own(s, rule, [me.d, o.d], me.d * o.d, added(s, c)), o.cx, o.cy);
     }
@@ -154,23 +173,28 @@ export function bodyDrops(s: ProductState, id: string): ProductState[] {
 // A handle's id says what it belongs to; in a preview of one of its drops it is drawn where that drop puts it.
 const hZero = (id: string) => `hz-${id}`; // zeros: of a factor, a digit, a product's place
 const hTerm = (id: string, i: number) => `ht-${id}@${i}`; // zeros at the i-th digit a product was made from
-const hCopy = (id: string) => `hc-${id}`; // copies of a digit
+const hCopy = (id: string) => `hc-${id}`; // copies of a factor, times one
 
-/** The drops of a handle, n = 1 .. MAXZ zeros (or MAXC copies). */
+/** The drops of a handle: where the step is base, the one the rule gives; else n = 1 .. maxZ zeros (or MAXC copies). */
 export function pullDrops(s: ProductState, hid: string): ProductState[] {
   const out: ProductState[] = [];
   const m = /^h([zct])-([^@]+)(?:@(\d+))?$/.exec(hid);
   if (!m) return out;
   const [, kind, id, ix] = m;
-  for (let n = 1; n <= (kind === "c" ? MAXC : MAXZ); n++) {
+  const tile = kind === "z" && id.startsWith("d-") ? tiles(s).find((x) => x.id === id) : undefined;
+  const part = kind === "t" ? s.work.find((c) => c.id === id)?.rest?.[Number(ix)] : undefined;
+  // the zeros the rule gives, where the step is base on its values
+  const rule = tile ? [tile.d, tile.k] : part ? [val(s.work.find((c) => c.id === id)!), part.k] : undefined;
+  const base = rule && isBase("pv.term", rule, rule[0] * 10 ** rule[1]);
+  const [from, to] = kind === "c" ? [1, MAXC] : base ? [rule![1], rule![1]] : [1, maxZ(s)];
+  for (let n = from; n <= to; n++) {
     if (kind === "z" && id.startsWith("f-")) {
       const me = s.fac.find((c) => c.id === id)!, other = s.fac.find((c) => c.id !== id)!;
       const fac = s.fac.map((c) => (c.id === id ? { ...c, zeros: c.zeros + n, pulled: true } : c));
       out.push(withGhost(own(s, "pv.times_pow10", [val(me), val(other)], val(me) * 10 ** n, { fac }), { id: hid, x: 40 + (me.digits.length + me.zeros + n) * CELL + 4, y: facPos(id).y }));
-    } else if (kind === "z" && id.startsWith("d-")) {
-      const t = tiles(s).find((x) => x.id === id)!;
-      const c: Chip = { id: nextId(s), kind: "term", digits: String(t.d), zeros: n, row: t.row, src: [t.id] };
-      out.push(withGhost(own(s, "pv.term", [t.d, t.k], t.d * 10 ** n, added(s, c)), { id: hid, x: 40 + (1 + n) * CELL + 4, y: newY(s) }));
+    } else if (tile) {
+      const c: Chip = { id: nextId(s), kind: "term", digits: String(tile.d), zeros: n, row: tile.row, src: [tile.id] };
+      out.push(withGhost(own(s, "pv.term", [tile.d, tile.k], tile.d * 10 ** n, added(s, c)), { id: hid, x: 40 + (1 + n) * CELL + 4, y: newY(s) }));
     } else if (kind === "z") {
       const me = s.work.find((c) => c.id === id)!;
       const [ta, tb] = terms(s, me);
@@ -180,10 +204,11 @@ export function pullDrops(s: ProductState, hid: string): ProductState[] {
       const me = s.work.find((c) => c.id === id)!, r = me.rest![Number(ix)];
       const work = s.work.map((c) => (c.id === id ? { ...c, zeros: c.zeros + n, pulled: true, rest: me.rest!.filter((_, j) => j !== Number(ix)) } : c));
       out.push(withGhost(own(s, "pv.term", [val(me), r.k], val(me) * 10 ** n, { work }), { id: hid, x: 40 + width(me) + n * CELL + 4, y: posOf(s, id).y, row: r.row }));
-    } else {
-      const o = operands(s).find((x) => x.id === id)!;
-      const c: Chip = { id: nextId(s), kind: "p", digits: String(o.d * n), zeros: 0, label: `${n} × ${o.d}`, src: [o.id], rest: [{ k: o.k, row: o.row }] };
-      out.push(withGhost(own(s, "mul.one", [o.d, 1], o.d * n, added(s, c)), { id: hid, x: 40 + CELL * 2 + n * 24, y: newY(s) + 6 }));
+    } else if (timesOne(s, id)) {
+      const me = s.fac.find((c) => c.id === id)!, other = s.fac.find((c) => c.id !== id)!;
+      const inputs = id === "f-a" ? [val(me), val(other)] : [val(other), val(me)];
+      const c: Chip = { id: nextId(s), kind: "p", digits: String(val(me) * n), zeros: 0, label: `${n} × ${val(me)}`, src: [id] };
+      out.push(withGhost(own(s, "mul.one", inputs, val(me) * n, added(s, c)), { id: hid, x: 40 + CELL * 2 + n * 24, y: newY(s) + 6 }));
     }
   }
   return out;
@@ -292,17 +317,14 @@ const draggable: Draggable<ProductState> = ({ state: s, d, draggedId }) => {
         <text transform={translate(ghost ? 15 : 16, ghost ? 19 : 21)} textAnchor="middle" fontSize={19} fontFamily="monospace" fill={COL.ink}>{t.d}</text>
       </g>,
     );
-    const hz = hZero(t.id), hc = hCopy(t.id);
+    const hz = hZero(t.id);
     els.push(handleEl(s, hz, pulled(hz), { x: tx + 34, y: ty + 2 }, TH, 26, COL.head, COL.line, "›", z(hz), () => pullDrops(s, hz), spec));
-    if (hasOne(s, t.id) || pulled(hc))
-      els.push(handleEl(s, hc, pulled(hc), { x: tx - 14, y: ty + 2 }, 12, 26, COL.head, COL.line, "×", z(hc), () => pullDrops(s, hc), spec));
   }
 
   // the factors and the pieces made
   for (const c of allChips(s)) {
     const p = posOf(s, c.id);
     const ghost = s.g && s.g.id === c.id ? s.g : undefined;
-    const isOperand = c.kind === "factor" && operands(s).some((o) => o.id === c.id);
     els.push(chipBody(c, p.x, p.y, spec(bodyDrops(s, c.id)), z(c.id), ghost));
     // the handles: while one of them is pulled in a preview, only it is drawn, at the end of the piece
     const hs = chipHandles(s, c);
@@ -315,8 +337,8 @@ const draggable: Draggable<ProductState> = ({ state: s, d, draggedId }) => {
       const col = h.row ? COL[h.row] : { fill: COL.head, line: COL.line };
       els.push(handleEl(s, h.id, pulled(h.id), at, HW, CH, col.fill, col.line, "›", z(h.id), () => pullDrops(s, h.id), spec));
     });
-    // the preview of a drop of a tile's handle draws that handle too (above); a factor's copy handle:
-    if (isOperand && (hasOne(s, c.id) || pulled(hCopy(c.id)))) {
+    // a factor's copy handle, where it is more than a digit and the other factor is a 1:
+    if (c.kind === "factor" && (timesOne(s, c.id) || pulled(hCopy(c.id)))) {
       const hc = hCopy(c.id);
       els.push(handleEl(s, hc, pulled(hc), { x: p.x - 13, y: p.y + 6 }, 11, 26, COL.head, COL.line, "×", z(hc), () => pullDrops(s, hc), spec));
     }
@@ -330,10 +352,10 @@ const draggable: Draggable<ProductState> = ({ state: s, d, draggedId }) => {
 /** Every handle there is now. */
 function allHandles(s: ProductState): string[] {
   const out: string[] = [];
-  for (const t of tiles(s)) { out.push(hZero(t.id)); if (hasOne(s, t.id)) out.push(hCopy(t.id)); }
+  for (const t of tiles(s)) out.push(hZero(t.id));
   for (const c of allChips(s)) {
     out.push(...chipHandles(s, c).map((h) => h.id));
-    if (operands(s).some((o) => o.id === c.id) && hasOne(s, c.id)) out.push(hCopy(c.id));
+    if (c.kind === "factor" && timesOne(s, c.id)) out.push(hCopy(c.id));
   }
   return out;
 }
