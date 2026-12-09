@@ -2,14 +2,41 @@
   "problem": "q6686f1b2b0",
   "solution": "s22275e00",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"],
-     "produces": "BE joined and produced beyond B to G"},
-    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "q0f802d47b2",
-     "produces": "GE meeting the parallels AB and DE: angle GBA equal to angle GED"},
-    {"id": "t3", "works_on": ["given:g1", "t2"],
-     "produces": "the equal angles ABC and DEF added to the equal angles GBA and GED: angle GBC equal to angle GEF"},
-    {"id": "t4", "works_on": ["t1", "t3"], "answers": "qafae95e0b1",
-     "produces": "GE meeting BC and EF with the exterior angle GBC equal to the interior opposite angle GEF: BC parallel to EF"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE joined and produced beyond B to G"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "GE meeting the parallels AB and DE: angle GBA equal to angle GED"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g1",
+        "t2"
+      ],
+      "produces": "the equal angles ABC and DEF added to the equal angles GBA and GED: angle GBC equal to angle GEF"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t1",
+        "t3"
+      ],
+      "answers": "qafae95e0b1",
+      "produces": "GE meeting BC and EF with the exterior angle GBC equal to the interior opposite angle GEF: BC parallel to EF"
+    }
   ],
-  "answer": ["t4"]
+  "answer": [
+    "t4"
+  ]
 }

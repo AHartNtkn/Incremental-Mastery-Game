@@ -2,48 +2,203 @@
   "problem": "qfd41ebfaf8",
   "solution": "s9d5eb5bf",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "q3bb437485e",
-     "produces": "QR on AB equal to the given length"},
-    {"id": "t2", "works_on": ["t1"], "answers": "q05933ec3e6",
-     "produces": "the equilateral triangle PQR on QR"},
-    {"id": "t3", "works_on": ["t2", "given:g1"], "answers": "qb54cd93a38",
-     "produces": "PD through P parallel to AB, cutting AC at D"},
-    {"id": "t4", "works_on": ["t2", "t3"], "answers": "qb54cd93a38",
-     "produces": "DE through D parallel to PQ, meeting AB at E"},
-    {"id": "t5", "works_on": ["t2", "t3"], "answers": "qb54cd93a38",
-     "produces": "DF through D parallel to PR, meeting AB at F"},
-    {"id": "t6", "works_on": ["t2", "t5"], "answers": "q0f802d47b2",
-     "produces": "DF parallel to PR, AB cutting them: angle DFE equal to the interior opposite angle PRQ"},
-    {"id": "t7", "works_on": ["t2", "t4"], "answers": "q0f802d47b2",
-     "produces": "DE parallel to PQ, AB cutting them: angle DEF equal to the interior opposite angle PQR"},
-    {"id": "t8", "works_on": ["t2"], "answers": "qe1d9187530",
-     "produces": "PQ equal to PR: angle PQR equal to angle PRQ"},
-    {"id": "t9", "works_on": ["t2"], "answers": "qe1d9187530",
-     "produces": "QP equal to QR: angle QPR equal to angle QRP"},
-    {"id": "t10", "works_on": ["t2", "t4", "t5", "t6", "t7"], "answers": "q5520a52b9f",
-     "produces": "in triangles DEF and PQR, two angles equal to two: angle EDF equal to angle QPR"},
-    {"id": "t11", "works_on": ["t6", "t7", "t8", "t9", "t10"],
-     "produces": "the three angles of DEF equal to those of PQR, which are equal to one another: DEF equiangular"},
-    {"id": "t12", "works_on": ["t11"], "answers": "q8e47e97ff7",
-     "produces": "DEF equilateral: DE, EF, FD equal"},
-    {"id": "t13", "works_on": ["t2", "t3", "t4"], "answers": "q0b302a528b",
-     "produces": "DEQP a parallelogram (DE parallel to PQ, DP parallel to EQ): DE equal to PQ"},
-    {"id": "t14", "works_on": ["t1", "t2", "t12", "t13"],
-     "produces": "EF equal to DE, equal to PQ, equal to QR, the given length: DEF the triangle required, D on AC and EF on AB"},
-    {"id": "t15", "works_on": ["t14"], "decides": ["t16", "t19", "t20"],
-     "produces": "whether A lies between E and F, or beyond F, or beyond E"},
-    {"id": "t16", "works_on": ["t12", "t15"], "answers": "qd018251ef7",
-     "produces": "A between E and F: in triangle DAF, the exterior angle DAE greater than the interior opposite angle DFA, the angle of an equilateral triangle"},
-    {"id": "t17", "works_on": ["t12", "t15"], "answers": "qd018251ef7",
-     "produces": "A between E and F: in triangle DAE, the exterior angle DAF greater than the interior opposite angle DEA, the angle of an equilateral triangle"},
-    {"id": "t18", "works_on": ["t16", "t17"],
-     "produces": "E and F on opposite sides of A: each of the two angles made by AB and AC greater than the angle of an equilateral triangle"},
-    {"id": "t19", "works_on": ["t12", "t15"], "answers": "qd018251ef7",
-     "produces": "A beyond F: in triangle DFA, the exterior angle DFE greater than the interior opposite angle DAF, so angle DAF less than the angle of an equilateral triangle"},
-    {"id": "t20", "works_on": ["t12", "t15"], "answers": "qd018251ef7",
-     "produces": "A beyond E: in triangle DEA, the exterior angle DEF greater than the interior opposite angle DAE, so angle DAE less than the angle of an equilateral triangle"},
-    {"id": "t21", "works_on": ["t18", "t19", "t20"],
-     "produces": "E and F fall on opposite sides of A exactly when each of the two angles made by AB and AC is greater than the angle of an equilateral triangle; on the same side when one of them is less"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "QR on AB equal to the given length"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "q05933ec3e6",
+      "produces": "the equilateral triangle PQR on QR"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t2",
+        "given:g1"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "PD through P parallel to AB, cutting AC at D"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t2",
+        "t3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "DE through D parallel to PQ, meeting AB at E"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t2",
+        "t3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "DF through D parallel to PR, meeting AB at F"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t2",
+        "t5"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "DF parallel to PR, AB cutting them: angle DFE equal to the interior opposite angle PRQ"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t2",
+        "t4"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "DE parallel to PQ, AB cutting them: angle DEF equal to the interior opposite angle PQR"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t2"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "PQ equal to PR: angle PQR equal to angle PRQ"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t2"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "QP equal to QR: angle QPR equal to angle QRP"
+    },
+    {
+      "id": "t10",
+      "works_on": [
+        "t2",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
+      "answers": "q5520a52b9f",
+      "produces": "in triangles DEF and PQR, two angles equal to two: angle EDF equal to angle QPR"
+    },
+    {
+      "id": "t11",
+      "works_on": [
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10"
+      ],
+      "produces": "the three angles of DEF equal to those of PQR, which are equal to one another: DEF equiangular"
+    },
+    {
+      "id": "t12",
+      "works_on": [
+        "t11"
+      ],
+      "answers": "q8e47e97ff7",
+      "produces": "DEF equilateral: DE, EF, FD equal"
+    },
+    {
+      "id": "t13",
+      "works_on": [
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "DEQP a parallelogram (DE parallel to PQ, DP parallel to EQ): DE equal to PQ"
+    },
+    {
+      "id": "t14",
+      "works_on": [
+        "t1",
+        "t2",
+        "t12",
+        "t13"
+      ],
+      "produces": "EF equal to DE, equal to PQ, equal to QR, the given length: DEF the triangle required, D on AC and EF on AB"
+    },
+    {
+      "id": "t15",
+      "works_on": [
+        "t14"
+      ],
+      "decides": [
+        "t16",
+        "t19",
+        "t20"
+      ],
+      "produces": "whether A lies between E and F, or beyond F, or beyond E"
+    },
+    {
+      "id": "t16",
+      "works_on": [
+        "t12",
+        "t15"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "A between E and F: in triangle DAF, the exterior angle DAE greater than the interior opposite angle DFA, the angle of an equilateral triangle"
+    },
+    {
+      "id": "t17",
+      "works_on": [
+        "t12",
+        "t15"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "A between E and F: in triangle DAE, the exterior angle DAF greater than the interior opposite angle DEA, the angle of an equilateral triangle"
+    },
+    {
+      "id": "t18",
+      "works_on": [
+        "t16",
+        "t17"
+      ],
+      "produces": "E and F on opposite sides of A: each of the two angles made by AB and AC greater than the angle of an equilateral triangle"
+    },
+    {
+      "id": "t19",
+      "works_on": [
+        "t12",
+        "t15"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "A beyond F: in triangle DFA, the exterior angle DFE greater than the interior opposite angle DAF, so angle DAF less than the angle of an equilateral triangle"
+    },
+    {
+      "id": "t20",
+      "works_on": [
+        "t12",
+        "t15"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "A beyond E: in triangle DEA, the exterior angle DEF greater than the interior opposite angle DAE, so angle DAE less than the angle of an equilateral triangle"
+    },
+    {
+      "id": "t21",
+      "works_on": [
+        "t18",
+        "t19",
+        "t20"
+      ],
+      "produces": "E and F fall on opposite sides of A exactly when each of the two angles made by AB and AC is greater than the angle of an equilateral triangle; on the same side when one of them is less"
+    }
   ],
-  "answer": ["t14", "t21"]
+  "answer": [
+    "t14",
+    "t21"
+  ]
 }

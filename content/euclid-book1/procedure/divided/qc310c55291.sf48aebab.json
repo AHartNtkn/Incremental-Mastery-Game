@@ -2,17 +2,103 @@
   "problem": "qc310c55291",
   "solution": "sf48aebab",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1"], "produces": "P the centre of the first circle", "answers": "qcd673df8c5"},
-    {"id": "s2", "works_on": ["given:g1"], "produces": "Q the centre of the second circle", "answers": "qcd673df8c5"},
-    {"id": "s3", "works_on": ["given:g2", "given:g3", "s1", "s2"], "produces": "XY the given line, at right angles to PQ at Y; X any point of it; XO touching the first circle at O, XZ touching the second at Z; PO, PX, QX, QZ joined"},
-    {"id": "s4", "works_on": ["s1", "s3"], "produces": "PO, from the centre to the point of contact, at right angles to XO", "answers": "q61de11c396"},
-    {"id": "s5", "works_on": ["s2", "s3"], "produces": "QZ, from the centre to the point of contact, at right angles to XZ", "answers": "q61de11c396"},
-    {"id": "s6", "works_on": ["s3", "s4"], "produces": "triangle POX right-angled at O: the square on XO equal to the square on PX less the square on PO", "answers": "q15a305bc26"},
-    {"id": "s7", "works_on": ["s3", "s5"], "produces": "triangle QZX right-angled at Z: the square on XZ equal to the square on QX less the square on QZ", "answers": "q15a305bc26"},
-    {"id": "s8", "works_on": ["s6", "s7"], "produces": "the square on XO less the square on XZ equal to the square on PX less the square on QX, together with the square on QZ less the square on PO"},
-    {"id": "s9", "works_on": ["s3"], "produces": "triangle PXQ with XY perpendicular to PQ: the square on PX less the square on QX equal to the square on PY less the square on QY, the same for every X", "answers": "qfa9cb41d57"},
-    {"id": "s10", "works_on": ["s4", "s5"], "produces": "the square on QZ less the square on PO, the difference of the squares on the radii: the same for every X"},
-    {"id": "s11", "works_on": ["s8", "s9", "s10"], "produces": "the square on XO less the square on XZ the same for every X on the given line: constant"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "XY the given line, at right angles to PQ at Y; X any point of it; XO touching the first circle at O, XZ touching the second at Z; PO, PX, QX, QZ joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "PO, from the centre to the point of contact, at right angles to XO",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "QZ, from the centre to the point of contact, at right angles to XZ",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle POX right-angled at O: the square on XO equal to the square on PX less the square on PO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangle QZX right-angled at Z: the square on XZ equal to the square on QX less the square on QZ",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the square on XO less the square on XZ equal to the square on PX less the square on QX, together with the square on QZ less the square on PO"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle PXQ with XY perpendicular to PQ: the square on PX less the square on QX equal to the square on PY less the square on QY, the same for every X",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the square on QZ less the square on PO, the difference of the squares on the radii: the same for every X"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the square on XO less the square on XZ the same for every X on the given line: constant"
+    }
   ],
-  "answer": ["s11"]
+  "answer": [
+    "s11"
+  ]
 }

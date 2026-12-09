@@ -2,20 +2,73 @@
   "problem": "q668216361a",
   "solution": "s6fae592f",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "answers": "qcd673df8c5",
-     "produces": "the centre O of the circle, the middle of the diameter XP"},
-    {"id": "t2", "works_on": ["t1", "given:g2"],
-     "produces": "the radius OZ to the point of contact Z of the third tangent"},
-    {"id": "t3", "works_on": ["t1", "given:g2"],
-     "produces": "the straight lines OY and OQ"},
-    {"id": "t4", "works_on": ["given:g2", "t1", "t2", "t3"], "answers": "qaeb03f0b24",
-     "produces": "QO bisects angle POZ (QP and QZ the tangents from Q)"},
-    {"id": "t5", "works_on": ["given:g2", "t1", "t2", "t3"], "answers": "qaeb03f0b24",
-     "produces": "YO bisects angle XOZ (YX and YZ the tangents from Y)"},
-    {"id": "t6", "works_on": ["given:g2", "t1", "t2"], "answers": "q94e0599ae3",
-     "produces": "OZ standing on the straight line XP at O: angles XOZ and ZOP together equal to two right angles"},
-    {"id": "t7", "works_on": ["t4", "t5", "t6"],
-     "produces": "angle QOY, made of half angle ZOP and half angle XOZ, equal to half of two right angles: a right angle"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qcd673df8c5",
+      "produces": "the centre O of the circle, the middle of the diameter XP"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "t1",
+        "given:g2"
+      ],
+      "produces": "the radius OZ to the point of contact Z of the third tangent"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "given:g2"
+      ],
+      "produces": "the straight lines OY and OQ"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g2",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "answers": "qaeb03f0b24",
+      "produces": "QO bisects angle POZ (QP and QZ the tangents from Q)"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g2",
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "answers": "qaeb03f0b24",
+      "produces": "YO bisects angle XOZ (YX and YZ the tangents from Y)"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "given:g2",
+        "t1",
+        "t2"
+      ],
+      "answers": "q94e0599ae3",
+      "produces": "OZ standing on the straight line XP at O: angles XOZ and ZOP together equal to two right angles"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "produces": "angle QOY, made of half angle ZOP and half angle XOZ, equal to half of two right angles: a right angle"
+    }
   ],
-  "answer": ["t7"]
+  "answer": [
+    "t7"
+  ]
 }

@@ -2,22 +2,76 @@
   "problem": "q3b4748be4a",
   "solution": "sa77ec342",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "q0de26b2019",
-     "produces": "triangle ABC, the bisector AD of angle BAC meeting BC at D and the circle at F: F the middle point of the arc BC, G the middle point of the arc BAC, FG the diameter bisecting BC at H"},
-    {"id": "t2", "works_on": ["t1"], "answers": "qab29da0347",
-     "produces": "the diameter FG, bisecting BC, at right angles to it at H"},
-    {"id": "t3", "works_on": ["t1"], "answers": "qd82f6e9d8a",
-     "produces": "BG joined: angle FBG, in a semicircle, a right angle"},
-    {"id": "t4", "works_on": ["given:g3", "t2", "t3"], "answers": "qa69ee9195b",
-     "produces": "in triangle FBG, right-angled at B, with BH perpendicular to FG: the square on FB equal to the rectangle GF, FH"},
-    {"id": "t5", "works_on": ["t1"], "answers": "qd82f6e9d8a",
-     "produces": "GA joined: angle GAF, in a semicircle, a right angle, so angle GAD a right angle"},
-    {"id": "t6", "works_on": ["t2", "t5"], "answers": "q11bbb6d263",
-     "produces": "the opposite angles GAD and GHD of the quadrilateral GHDA right angles, together two right angles: a circle passes through G, H, D, A"},
-    {"id": "t7", "works_on": ["t6"], "answers": "q9c30ac0e4f",
-     "produces": "from F, outside that circle, FG and FA cutting it: the rectangle GF, FH equal to the rectangle AF, FD"},
-    {"id": "t8", "works_on": ["t4", "t7"],
-     "produces": "the square on FB equal to the rectangle AF, FD, the whole produced bisector and its produced part"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q0de26b2019",
+      "produces": "triangle ABC, the bisector AD of angle BAC meeting BC at D and the circle at F: F the middle point of the arc BC, G the middle point of the arc BAC, FG the diameter bisecting BC at H"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "qab29da0347",
+      "produces": "the diameter FG, bisecting BC, at right angles to it at H"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "qd82f6e9d8a",
+      "produces": "BG joined: angle FBG, in a semicircle, a right angle"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g3",
+        "t2",
+        "t3"
+      ],
+      "answers": "qa69ee9195b",
+      "produces": "in triangle FBG, right-angled at B, with BH perpendicular to FG: the square on FB equal to the rectangle GF, FH"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "qd82f6e9d8a",
+      "produces": "GA joined: angle GAF, in a semicircle, a right angle, so angle GAD a right angle"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t2",
+        "t5"
+      ],
+      "answers": "q11bbb6d263",
+      "produces": "the opposite angles GAD and GHD of the quadrilateral GHDA right angles, together two right angles: a circle passes through G, H, D, A"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t6"
+      ],
+      "answers": "q9c30ac0e4f",
+      "produces": "from F, outside that circle, FG and FA cutting it: the rectangle GF, FH equal to the rectangle AF, FD"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t4",
+        "t7"
+      ],
+      "produces": "the square on FB equal to the rectangle AF, FD, the whole produced bisector and its produced part"
+    }
   ],
-  "answer": ["t8"]
+  "answer": [
+    "t8"
+  ]
 }

@@ -2,12 +2,34 @@
   "problem": "q17ff0b5e7a",
   "solution": "s97e425ee",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"],
-     "produces": "three points A, B, C on the arc of the segment; the contiguous chords AB and BC"},
-    {"id": "t2", "works_on": ["t1"], "answers": "qbeb466fa00",
-     "produces": "the perpendiculars to AB and BC at their middle points meeting at O; the circle with centre O through A, B, C"},
-    {"id": "t3", "works_on": ["given:g1", "t1", "t2"], "answers": "q905a8a30b3",
-     "produces": "the circle of the segment and the circle with centre O having the three points A, B, C in common: they are one circle, the circle of which the segment is a part"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "three points A, B, C on the arc of the segment; the contiguous chords AB and BC"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "qbeb466fa00",
+      "produces": "the perpendiculars to AB and BC at their middle points meeting at O; the circle with centre O through A, B, C"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g1",
+        "t1",
+        "t2"
+      ],
+      "answers": "q905a8a30b3",
+      "produces": "the circle of the segment and the circle with centre O having the three points A, B, C in common: they are one circle, the circle of which the segment is a part"
+    }
   ],
-  "answer": ["t2", "t3"]
+  "answer": [
+    "t2",
+    "t3"
+  ]
 }

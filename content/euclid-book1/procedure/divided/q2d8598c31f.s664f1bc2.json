@@ -2,22 +2,77 @@
   "problem": "q2d8598c31f",
   "solution": "s664f1bc2",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "answers": "qcd673df8c5",
-     "produces": "P, the centre of the circle LMN"},
-    {"id": "t2", "works_on": ["given:g1"], "answers": "qcd673df8c5",
-     "produces": "Q, the centre of the circle LMR"},
-    {"id": "t3", "works_on": ["given:g1", "t1", "t2"],
-     "produces": "the straight lines PQ and LM, meeting at O; the radii PL, PM, QL, QM"},
-    {"id": "t4", "works_on": ["t1", "t3"],
-     "produces": "PL equal to PM, radii of the circle with centre P"},
-    {"id": "t5", "works_on": ["t2", "t3"],
-     "produces": "QL equal to QM, radii of the circle with centre Q"},
-    {"id": "t6", "works_on": ["t3", "t4", "t5"], "answers": "q1b02661305",
-     "produces": "in triangles PLQ and PMQ (PL equal to PM, LQ equal to MQ, PQ common): angle LPQ equal to angle MPQ"},
-    {"id": "t7", "works_on": ["t3", "t4", "t6"], "answers": "q937ccc267d",
-     "produces": "in triangles PLO and PMO (LP equal to MP, PO common, angle LPO equal to angle MPO): LO equal to OM, and angle POL equal to angle POM"},
-    {"id": "t8", "works_on": ["t7"],
-     "produces": "the equal adjacent angles POL and POM right angles: PQ cuts LM at right angles"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qcd673df8c5",
+      "produces": "P, the centre of the circle LMN"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qcd673df8c5",
+      "produces": "Q, the centre of the circle LMR"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g1",
+        "t1",
+        "t2"
+      ],
+      "produces": "the straight lines PQ and LM, meeting at O; the radii PL, PM, QL, QM"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t1",
+        "t3"
+      ],
+      "produces": "PL equal to PM, radii of the circle with centre P"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t2",
+        "t3"
+      ],
+      "produces": "QL equal to QM, radii of the circle with centre Q"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "answers": "q1b02661305",
+      "produces": "in triangles PLQ and PMQ (PL equal to PM, LQ equal to MQ, PQ common): angle LPQ equal to angle MPQ"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t3",
+        "t4",
+        "t6"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "in triangles PLO and PMO (LP equal to MP, PO common, angle LPO equal to angle MPO): LO equal to OM, and angle POL equal to angle POM"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t7"
+      ],
+      "produces": "the equal adjacent angles POL and POM right angles: PQ cuts LM at right angles"
+    }
   ],
-  "answer": ["t7", "t8"]
+  "answer": [
+    "t7",
+    "t8"
+  ]
 }

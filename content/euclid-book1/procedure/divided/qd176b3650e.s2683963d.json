@@ -2,18 +2,59 @@
   "problem": "qd176b3650e",
   "solution": "s2683963d",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "answers": "q03702d0ef3",
-     "produces": "the diagonals AC and BD of the rectangle ABCD cutting at O, each bisected there: OA equal to OC, OB equal to OD"},
-    {"id": "t2", "works_on": ["given:g1"], "answers": "q8ec0bf05fd",
-     "produces": "AC equal to BD"},
-    {"id": "t3", "works_on": ["t1", "t2"],
-     "produces": "OA equal to OB, halves of the equal diagonals"},
-    {"id": "t4", "works_on": ["given:g2", "t1"], "answers": "q1d1ffb77e9",
-     "produces": "P the given point joined to A, C and O: the squares on PA, PC together equal to twice the square on OA with twice the square on PO"},
-    {"id": "t5", "works_on": ["given:g2", "t1"], "answers": "q1d1ffb77e9",
-     "produces": "the squares on PB, PD together equal to twice the square on OB with twice the square on PO"},
-    {"id": "t6", "works_on": ["t3", "t4", "t5"],
-     "produces": "the squares on PA, PC together equal to the squares on PB, PD together"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q03702d0ef3",
+      "produces": "the diagonals AC and BD of the rectangle ABCD cutting at O, each bisected there: OA equal to OC, OB equal to OD"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q8ec0bf05fd",
+      "produces": "AC equal to BD"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "produces": "OA equal to OB, halves of the equal diagonals"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g2",
+        "t1"
+      ],
+      "answers": "q1d1ffb77e9",
+      "produces": "P the given point joined to A, C and O: the squares on PA, PC together equal to twice the square on OA with twice the square on PO"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g2",
+        "t1"
+      ],
+      "answers": "q1d1ffb77e9",
+      "produces": "the squares on PB, PD together equal to twice the square on OB with twice the square on PO"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "produces": "the squares on PA, PC together equal to the squares on PB, PD together"
+    }
   ],
-  "answer": ["t6"]
+  "answer": [
+    "t6"
+  ]
 }

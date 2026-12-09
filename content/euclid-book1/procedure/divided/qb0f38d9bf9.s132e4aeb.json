@@ -2,18 +2,58 @@
   "problem": "qb0f38d9bf9",
   "solution": "s132e4aeb",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "qc6026cae6b",
-     "produces": "D, E, F the middle points of BC, CA, AB; the perpendiculars at D and E meeting at O"},
-    {"id": "t2", "works_on": ["t1"], "answers": "q937ccc267d",
-     "produces": "OB, OC joined; triangles BOD and COD with BD equal to CD, OD common, the right angles at D equal: OB equal to OC"},
-    {"id": "t3", "works_on": ["t1"], "answers": "q937ccc267d",
-     "produces": "OA joined; triangles COE and AOE with CE equal to AE, OE common, the right angles at E equal: OC equal to OA"},
-    {"id": "t4", "works_on": ["t2", "t3"],
-     "produces": "OA, OB, OC equal: O equally distant from the three corners"},
-    {"id": "t5", "works_on": ["t1", "t4"], "answers": "q1b02661305",
-     "produces": "OF joined; triangles AFO and BFO with AO equal to BO, AF equal to BF, FO common: angle AFO equal to angle BFO"},
-    {"id": "t6", "works_on": ["t5"],
-     "produces": "the equal adjacent angles AFO and BFO right angles: OF the perpendicular to AB at its middle point, so the three perpendiculars meet at O"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qc6026cae6b",
+      "produces": "D, E, F the middle points of BC, CA, AB; the perpendiculars at D and E meeting at O"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "OB, OC joined; triangles BOD and COD with BD equal to CD, OD common, the right angles at D equal: OB equal to OC"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "OA joined; triangles COE and AOE with CE equal to AE, OE common, the right angles at E equal: OC equal to OA"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t2",
+        "t3"
+      ],
+      "produces": "OA, OB, OC equal: O equally distant from the three corners"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t1",
+        "t4"
+      ],
+      "answers": "q1b02661305",
+      "produces": "OF joined; triangles AFO and BFO with AO equal to BO, AF equal to BF, FO common: angle AFO equal to angle BFO"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t5"
+      ],
+      "produces": "the equal adjacent angles AFO and BFO right angles: OF the perpendicular to AB at its middle point, so the three perpendiculars meet at O"
+    }
   ],
-  "answer": ["t4", "t6"]
+  "answer": [
+    "t4",
+    "t6"
+  ]
 }

@@ -2,12 +2,34 @@
   "problem": "q2cf572611c",
   "solution": "sebce6456",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "qef2d0b2278",
-     "produces": "EF, perpendicular to AB at G, produced meets CD, at H (were it parallel to CD, two straight lines through G would both be parallel to CD)"},
-    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "q0f802d47b2",
-     "produces": "angle AGH equal to the alternate angle GHD"},
-    {"id": "t3", "works_on": ["given:g2", "t2"],
-     "produces": "angle GHD a right angle: EF perpendicular to CD"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qef2d0b2278",
+      "produces": "EF, perpendicular to AB at G, produced meets CD, at H (were it parallel to CD, two straight lines through G would both be parallel to CD)"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "angle AGH equal to the alternate angle GHD"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g2",
+        "t2"
+      ],
+      "produces": "angle GHD a right angle: EF perpendicular to CD"
+    }
   ],
-  "answer": ["t3"]
+  "answer": [
+    "t3"
+  ]
 }

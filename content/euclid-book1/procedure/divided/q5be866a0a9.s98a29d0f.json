@@ -2,10 +2,42 @@
   "problem": "q5be866a0a9",
   "solution": "s98a29d0f",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1", "given:g2", "given:g3"], "produces": "DE touching circle ABC at C; CA at right angles to DE; supposing F, a point not in CA, the centre: CF joined"},
-    {"id": "s2", "works_on": ["given:g2", "s1"], "produces": "FC, from the centre to the point of contact, perpendicular to DE: angle FCE right", "answers": "q61de11c396"},
-    {"id": "s3", "works_on": ["given:g3", "s2"], "produces": "angle FCE equal to angle ACE, both right, the less to the greater: impossible"},
-    {"id": "s4", "works_on": ["s1", "s3"], "produces": "no point out of CA is the centre: the centre is in CA"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "DE touching circle ABC at C; CA at right angles to DE; supposing F, a point not in CA, the centre: CF joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "FC, from the centre to the point of contact, perpendicular to DE: angle FCE right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "angle FCE equal to angle ACE, both right, the less to the greater: impossible"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "no point out of CA is the centre: the centre is in CA"
+    }
   ],
-  "answer": ["s4"]
+  "answer": [
+    "s4"
+  ]
 }

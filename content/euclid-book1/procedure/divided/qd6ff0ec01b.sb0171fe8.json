@@ -2,14 +2,42 @@
   "problem": "qd6ff0ec01b",
   "solution": "sb0171fe8",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"],
-     "produces": "the isosceles triangles ABC and DBC on the base BC, AB equal to AC and DB equal to DC; AD joined, produced if need be, meeting BC at E"},
-    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "q1b02661305",
-     "produces": "triangles ABD and ACD with AB equal to AC, BD equal to CD, AD common: angle BAD equal to angle CAD"},
-    {"id": "t3", "works_on": ["given:g1", "t1", "t2"], "answers": "q937ccc267d",
-     "produces": "triangles BAE and CAE with AB equal to AC, AE common, angle BAE equal to angle CAE: BE equal to EC; angle AEB equal to angle AEC"},
-    {"id": "t4", "works_on": ["t3"],
-     "produces": "AE standing on BC making the adjacent angles AEB and AEC equal: each a right angle, AE perpendicular to BC"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the isosceles triangles ABC and DBC on the base BC, AB equal to AC and DB equal to DC; AD joined, produced if need be, meeting BC at E"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q1b02661305",
+      "produces": "triangles ABD and ACD with AB equal to AC, BD equal to CD, AD common: angle BAD equal to angle CAD"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g1",
+        "t1",
+        "t2"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "triangles BAE and CAE with AB equal to AC, AE common, angle BAE equal to angle CAE: BE equal to EC; angle AEB equal to angle AEC"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t3"
+      ],
+      "produces": "AE standing on BC making the adjacent angles AEB and AEC equal: each a right angle, AE perpendicular to BC"
+    }
   ],
-  "answer": ["t3", "t4"]
+  "answer": [
+    "t3",
+    "t4"
+  ]
 }

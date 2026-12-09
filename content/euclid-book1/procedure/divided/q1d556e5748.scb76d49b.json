@@ -2,22 +2,85 @@
   "problem": "q1d556e5748",
   "solution": "scb76d49b",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "decides": ["t2", "t3", "t8"],
-     "produces": "which way the three straight lines lie: two of them parallel and the third cutting them; or meeting two and two so as to form a triangle; or all meeting at one point"},
-    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "qe380bf94be",
-     "produces": "for parallels AG, BH cut by AB: two circles touching all three, one on each side of AB, with centres where the bisectors of the interior angles at A and B meet; two circles"},
-    {"id": "t3", "works_on": ["given:g1", "t1"], "answers": "qe8cf0eef32",
-     "produces": "for lines forming triangle ABC: the circle inscribed in ABC, touching all three lines"},
-    {"id": "t4", "works_on": ["given:g1", "t1"], "answers": "q83cb3c194c",
-     "produces": "the circle touching AC and BA, BC produced, its centre D where the bisectors of the external angles at A and C meet"},
-    {"id": "t5", "works_on": ["given:g1", "t1"], "answers": "q83cb3c194c",
-     "produces": "the circle touching AB and CA, CB produced"},
-    {"id": "t6", "works_on": ["given:g1", "t1"], "answers": "q83cb3c194c",
-     "produces": "the circle touching BC and AB, AC produced"},
-    {"id": "t7", "works_on": ["t3", "t4", "t5", "t6"],
-     "produces": "for lines forming a triangle: four circles touching all three"},
-    {"id": "t8", "works_on": ["given:g1", "t1"],
-     "produces": "for three lines meeting at one point: no circle touches all three"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "decides": [
+        "t2",
+        "t3",
+        "t8"
+      ],
+      "produces": "which way the three straight lines lie: two of them parallel and the third cutting them; or meeting two and two so as to form a triangle; or all meeting at one point"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "qe380bf94be",
+      "produces": "for parallels AG, BH cut by AB: two circles touching all three, one on each side of AB, with centres where the bisectors of the interior angles at A and B meet; two circles"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "qe8cf0eef32",
+      "produces": "for lines forming triangle ABC: the circle inscribed in ABC, touching all three lines"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q83cb3c194c",
+      "produces": "the circle touching AC and BA, BC produced, its centre D where the bisectors of the external angles at A and C meet"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q83cb3c194c",
+      "produces": "the circle touching AB and CA, CB produced"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "q83cb3c194c",
+      "produces": "the circle touching BC and AB, AC produced"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t3",
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "produces": "for lines forming a triangle: four circles touching all three"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "produces": "for three lines meeting at one point: no circle touches all three"
+    }
   ],
-  "answer": ["t2", "t7", "t8"]
+  "answer": [
+    "t2",
+    "t7",
+    "t8"
+  ]
 }

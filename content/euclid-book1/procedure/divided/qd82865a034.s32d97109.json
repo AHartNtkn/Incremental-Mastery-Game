@@ -2,28 +2,102 @@
   "problem": "qd82865a034",
   "solution": "s32d97109",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "answers": "q1b4feb2b96",
-     "produces": "AN bisecting the angle LAM"},
-    {"id": "t2", "works_on": ["given:g2", "t1"], "answers": "qac5d1a7d69",
-     "produces": "the straight line through P perpendicular to AN at N, meeting AL at B and AM at C"},
-    {"id": "t3", "works_on": ["t1", "t2"], "answers": "qd2ddb239e0",
-     "produces": "in triangles ANB and ANC (angle BAN equal to angle CAN, the right angles at N equal, AN common): AB equal to AC, and angle ABC equal to angle ACB, so BPC is the line through P making equal angles with the arms"},
-    {"id": "t4", "works_on": ["given:g1", "t2"], "answers": "qf6f6b90241",
-     "produces": "a circle touching AL at B and touching AM"},
-    {"id": "t5", "works_on": ["t4"], "answers": "q22178a3d49",
-     "produces": "the tangent from A to the circle along AM equal to AB"},
-    {"id": "t6", "works_on": ["t3", "t5"],
-     "produces": "that tangent equal to AC, so the circle touches AM at C: a circle through B and C touching AL and AM there"},
-    {"id": "t7", "works_on": ["given:g2", "given:g3", "t6"],
-     "produces": "any other straight line through P, meeting AL at R and AM at S, and cutting the circle at X and Y"},
-    {"id": "t8", "works_on": ["t6", "t7"],
-     "produces": "X between R and P and Y between P and S, the circle lying within the angle and touching its arms: XP less than RP and YP less than SP"},
-    {"id": "t9", "works_on": ["t2", "t6", "t7"], "answers": "qf995e6b819",
-     "produces": "chords BC and XY cutting at P within the circle: the rectangle BP, CP equal to the rectangle XP, YP"},
-    {"id": "t10", "works_on": ["t8"],
-     "produces": "the rectangle XP, YP less than the rectangle RP, SP"},
-    {"id": "t11", "works_on": ["t3", "t9", "t10"],
-     "produces": "the rectangle BP, CP less than the rectangle RP, SP for every other line RS through P: BPC, making equal angles with the arms, has the least rectangle under its segments"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q1b4feb2b96",
+      "produces": "AN bisecting the angle LAM"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g2",
+        "t1"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "the straight line through P perpendicular to AN at N, meeting AL at B and AM at C"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "answers": "qd2ddb239e0",
+      "produces": "in triangles ANB and ANC (angle BAN equal to angle CAN, the right angles at N equal, AN common): AB equal to AC, and angle ABC equal to angle ACB, so BPC is the line through P making equal angles with the arms"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g1",
+        "t2"
+      ],
+      "answers": "qf6f6b90241",
+      "produces": "a circle touching AL at B and touching AM"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t4"
+      ],
+      "answers": "q22178a3d49",
+      "produces": "the tangent from A to the circle along AM equal to AB"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t3",
+        "t5"
+      ],
+      "produces": "that tangent equal to AC, so the circle touches AM at C: a circle through B and C touching AL and AM there"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "t6"
+      ],
+      "produces": "any other straight line through P, meeting AL at R and AM at S, and cutting the circle at X and Y"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t6",
+        "t7"
+      ],
+      "produces": "X between R and P and Y between P and S, the circle lying within the angle and touching its arms: XP less than RP and YP less than SP"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t2",
+        "t6",
+        "t7"
+      ],
+      "answers": "qf995e6b819",
+      "produces": "chords BC and XY cutting at P within the circle: the rectangle BP, CP equal to the rectangle XP, YP"
+    },
+    {
+      "id": "t10",
+      "works_on": [
+        "t8"
+      ],
+      "produces": "the rectangle XP, YP less than the rectangle RP, SP"
+    },
+    {
+      "id": "t11",
+      "works_on": [
+        "t3",
+        "t9",
+        "t10"
+      ],
+      "produces": "the rectangle BP, CP less than the rectangle RP, SP for every other line RS through P: BPC, making equal angles with the arms, has the least rectangle under its segments"
+    }
   ],
-  "answer": ["t11"]
+  "answer": [
+    "t11"
+  ]
 }

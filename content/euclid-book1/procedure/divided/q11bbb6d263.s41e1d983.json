@@ -2,14 +2,81 @@
   "problem": "q11bbb6d263",
   "solution": "s41e1d983",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1"], "produces": "ABCD the quadrilateral, angles ABC and ADC together equal to two right angles; the circle described about triangle ABC", "answers": "qbeb466fa00"},
-    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "supposing D not on that circle: the circle cuts AD, or AD produced, at X other than D; CX joined"},
-    {"id": "s3", "works_on": ["s1", "s2"], "produces": "ABCX inscribed in the circle: angles AXC and ABC together equal to two right angles", "answers": "qef379bfeb9"},
-    {"id": "s4", "works_on": ["given:g1", "s3"], "produces": "angle ADC equal to angle AXC, each the supplement of angle ABC"},
-    {"id": "s5", "works_on": ["s2"], "produces": "X in AD, or X in AD produced", "decides": ["s6", "s7"]},
-    {"id": "s6", "works_on": ["s2", "s4", "s5"], "produces": "X in AD: in triangle XDC, angle AXC, exterior at X, greater than the interior opposite angle XDC, which is angle ADC: angle ADC less than angle AXC, which is impossible", "answers": "qd018251ef7"},
-    {"id": "s7", "works_on": ["s2", "s4", "s5"], "produces": "X in AD produced: in triangle DXC, angle ADC, exterior at D, greater than the interior opposite angle DXC, which is angle AXC: angle ADC greater than angle AXC, which is impossible", "answers": "qd018251ef7"},
-    {"id": "s8", "works_on": ["s1", "s6", "s7"], "produces": "D on the circle through A, B, C: a circle is described about ABCD"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral, angles ABC and ADC together equal to two right angles; the circle described about triangle ABC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing D not on that circle: the circle cuts AD, or AD produced, at X other than D; CX joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABCX inscribed in the circle: angles AXC and ABC together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle ADC equal to angle AXC, each the supplement of angle ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "X in AD, or X in AD produced",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "X in AD: in triangle XDC, angle AXC, exterior at X, greater than the interior opposite angle XDC, which is angle ADC: angle ADC less than angle AXC, which is impossible",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "X in AD produced: in triangle DXC, angle ADC, exterior at D, greater than the interior opposite angle DXC, which is angle AXC: angle ADC greater than angle AXC, which is impossible",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "D on the circle through A, B, C: a circle is described about ABCD"
+    }
   ],
-  "answer": ["s8"]
+  "answer": [
+    "s8"
+  ]
 }

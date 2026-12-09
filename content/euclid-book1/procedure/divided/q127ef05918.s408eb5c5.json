@@ -2,15 +2,88 @@
   "problem": "q127ef05918",
   "solution": "s408eb5c5",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "LM the given line; ON perpendicular from O to LM, N its foot", "answers": "qac5d1a7d69"},
-    {"id": "s2", "works_on": ["s1"], "produces": "R the middle point of ON", "answers": "q56f9d57619"},
-    {"id": "s3", "works_on": ["given:g1", "given:g2"], "produces": "P any point of LM; OP joined; S its middle point", "answers": "q56f9d57619"},
-    {"id": "s4", "works_on": ["s1", "s2", "s3"], "produces": "in triangle ONP, R and S the middle points of ON and OP: RS parallel to NP", "answers": "q2f9b20692b"},
-    {"id": "s5", "works_on": ["s1", "s4"], "produces": "angle ORS equal to angle ONP, a right angle: S on the straight line through R at right angles to ON", "answers": "q0f802d47b2"},
-    {"id": "s6", "works_on": ["s1", "s2"], "produces": "conversely, S any point of the straight line through R at right angles to ON; OS produced meeting LM at P"},
-    {"id": "s7", "works_on": ["s1", "s6"], "produces": "RS and NP both perpendicular to ON: RS parallel to NP", "answers": "qe31ee85f79"},
-    {"id": "s8", "works_on": ["s2", "s6", "s7"], "produces": "in triangle ONP, RS through R, the middle point of ON, parallel to NP: S the middle point of OP", "answers": "qab2ce0ef97"},
-    {"id": "s9", "works_on": ["s5", "s8"], "produces": "the locus: the straight line bisecting ON at right angles"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "LM the given line; ON perpendicular from O to LM, N its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "R the middle point of ON",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P any point of LM; OP joined; S its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle ONP, R and S the middle points of ON and OP: RS parallel to NP",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle ORS equal to angle ONP, a right angle: S on the straight line through R at right angles to ON",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "conversely, S any point of the straight line through R at right angles to ON; OS produced meeting LM at P"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "RS and NP both perpendicular to ON: RS parallel to NP",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "in triangle ONP, RS through R, the middle point of ON, parallel to NP: S the middle point of OP",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the locus: the straight line bisecting ON at right angles"
+    }
   ],
-  "answer": ["s9"]
+  "answer": [
+    "s9"
+  ]
 }

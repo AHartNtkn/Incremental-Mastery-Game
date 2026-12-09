@@ -2,26 +2,89 @@
   "problem": "qe413eb5b64",
   "solution": "sd6ce49d3",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"],
-     "produces": "a point O within ABC with angles OAB, OBC, OCA equal"},
-    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "qbeb466fa00",
-     "produces": "O any such point; the circle about triangle AOC"},
-    {"id": "t3", "works_on": ["t1", "t2"], "answers": "q4baa3c49e9",
-     "produces": "angle OAB equal to angle OCA in the alternate segment: the circle touches AB at A"},
-    {"id": "t4", "works_on": ["given:g1", "t3"],
-     "produces": "the circle through C touching AB at A, one circle fixed by the triangle whatever O is"},
-    {"id": "t5", "works_on": ["t2"],
-     "produces": "BO produced cutting the circle at P; AP joined"},
-    {"id": "t6", "works_on": ["t5"], "answers": "q111a76fea5",
-     "produces": "angle OPA equal to angle OCA, in the same segment"},
-    {"id": "t7", "works_on": ["t1", "t6"],
-     "produces": "angle APB equal to angle PBC, both equal to angle OCA"},
-    {"id": "t8", "works_on": ["t7"], "answers": "q3f29d19275",
-     "produces": "AP parallel to BC"},
-    {"id": "t9", "works_on": ["t4", "t8"],
-     "produces": "P the point where the parallel to BC through A meets the fixed circle again: a fixed point"},
-    {"id": "t10", "works_on": ["t4", "t9"],
-     "produces": "BP a fixed straight line, and O, where BP meets the fixed circle again, a fixed point: there is only one such point"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a point O within ABC with angles OAB, OBC, OCA equal"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "t1"
+      ],
+      "answers": "qbeb466fa00",
+      "produces": "O any such point; the circle about triangle AOC"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "answers": "q3e52425848",
+      "produces": "angle OAB equal to angle OCA in the alternate segment: the circle touches AB at A"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g1",
+        "t3"
+      ],
+      "produces": "the circle through C touching AB at A, one circle fixed by the triangle whatever O is"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t2"
+      ],
+      "produces": "BO produced cutting the circle at P; AP joined"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t5"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "angle OPA equal to angle OCA, in the same segment"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t1",
+        "t6"
+      ],
+      "produces": "angle APB equal to angle PBC, both equal to angle OCA"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t7"
+      ],
+      "answers": "q3f29d19275",
+      "produces": "AP parallel to BC"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t4",
+        "t8"
+      ],
+      "produces": "P the point where the parallel to BC through A meets the fixed circle again: a fixed point"
+    },
+    {
+      "id": "t10",
+      "works_on": [
+        "t4",
+        "t9"
+      ],
+      "produces": "BP a fixed straight line, and O, where BP meets the fixed circle again, a fixed point: there is only one such point"
+    }
   ],
-  "answer": ["t1", "t10"]
+  "answer": [
+    "t1",
+    "t10"
+  ]
 }

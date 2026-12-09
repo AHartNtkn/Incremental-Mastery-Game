@@ -2,15 +2,99 @@
   "problem": "qc849ca1b55",
   "solution": "s6e49e18f",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "ABC the triangle, AB equal to AC; the parallel to BC meets the sides AB, AC, or the sides produced through the vertex A", "decides": ["s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"]},
-    {"id": "s2", "works_on": ["given:g2", "s1"], "produces": "meeting AB, AC at D and L: angle ADL equal to angle ABC, DL being parallel to BC", "answers": "q0f802d47b2"},
-    {"id": "s3", "works_on": ["given:g1", "s1"], "produces": "angle ABC equal to angle ACB", "answers": "qe1d9187530"},
-    {"id": "s4", "works_on": ["given:g2", "s1"], "produces": "angle ACB equal to angle ALD, DL being parallel to BC", "answers": "q0f802d47b2"},
-    {"id": "s5", "works_on": ["s2", "s3", "s4"], "produces": "angle ADL equal to angle ALD: DL makes equal angles with the sides"},
-    {"id": "s6", "works_on": ["given:g2", "s1"], "produces": "meeting BA, CA produced beyond A at D and L: angle ADL equal to the alternate angle ABC, DL being parallel to BC", "answers": "q0f802d47b2"},
-    {"id": "s7", "works_on": ["given:g1", "s1"], "produces": "angle ABC equal to angle ACB", "answers": "qe1d9187530"},
-    {"id": "s8", "works_on": ["given:g2", "s1"], "produces": "angle ACB equal to the alternate angle ALD, DL being parallel to BC", "answers": "q0f802d47b2"},
-    {"id": "s9", "works_on": ["s6", "s7", "s8"], "produces": "angle ADL equal to angle ALD: DL makes equal angles with the sides produced"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, AB equal to AC; the parallel to BC meets the sides AB, AC, or the sides produced through the vertex A",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "meeting AB, AC at D and L: angle ADL equal to angle ABC, DL being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ACB equal to angle ALD, DL being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ADL equal to angle ALD: DL makes equal angles with the sides"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "meeting BA, CA produced beyond A at D and L: angle ADL equal to the alternate angle ABC, DL being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ACB equal to the alternate angle ALD, DL being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle ADL equal to angle ALD: DL makes equal angles with the sides produced"
+    }
   ],
-  "answer": ["s5", "s9"]
+  "answer": [
+    "s5",
+    "s9"
+  ]
 }

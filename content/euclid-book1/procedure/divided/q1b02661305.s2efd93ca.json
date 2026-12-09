@@ -2,16 +2,107 @@
   "problem": "q1b02661305",
   "solution": "s2efd93ca",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1", "given:g4"], "produces": "triangle ABC applied to DEF, B on E, BC along EF, A on the side of EF away from D: C falls on F; A'EF its new position, EA' equal to BA, FA' equal to CA, angle EA'F equal to angle BAC"},
-    {"id": "s2", "works_on": ["given:g2", "given:g3", "s1"], "produces": "EA' equal to ED, FA' equal to FD; DA' joined"},
-    {"id": "s3", "works_on": ["s2"], "produces": "DA' cuts EF; or DA' meets EF produced; or one pair of sides, as DF and FA', in one straight line", "decides": ["s4", "s5", "s6", "s7", "s8", "s9", "s10"]},
-    {"id": "s4", "works_on": ["s2", "s3"], "produces": "DA' cutting EF: ED equal to EA', so angle EDA' equal to angle EA'D", "answers": "qe1d9187530"},
-    {"id": "s5", "works_on": ["s2", "s3"], "produces": "FD equal to FA', so angle FDA' equal to angle FA'D", "answers": "qe1d9187530"},
-    {"id": "s6", "works_on": ["s1", "s4", "s5"], "produces": "angle EDF, the sum of EDA' and FDA', equal to angle EA'F, the sum of EA'D and FA'D: angle EDF equal to angle BAC"},
-    {"id": "s7", "works_on": ["s2", "s3"], "produces": "DA' meeting EF produced beyond F: ED equal to EA', so angle EDA' equal to angle EA'D", "answers": "qe1d9187530"},
-    {"id": "s8", "works_on": ["s2", "s3"], "produces": "FD equal to FA', so angle FDA' equal to angle FA'D", "answers": "qe1d9187530"},
-    {"id": "s9", "works_on": ["s1", "s7", "s8"], "produces": "angle EDF, the difference of EDA' and FDA', equal to angle EA'F, the difference of EA'D and FA'D: angle EDF equal to angle BAC"},
-    {"id": "s10", "works_on": ["s1", "s2", "s3"], "produces": "D, F, A' in one straight line: ED equal to EA', so angle EDA' equal to angle EA'D, that is angle EDF equal to angle EA'F, equal to angle BAC", "answers": "qe1d9187530"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "triangle ABC applied to DEF, B on E, BC along EF, A on the side of EF away from D: C falls on F; A'EF its new position, EA' equal to BA, FA' equal to CA, angle EA'F equal to angle BAC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "EA' equal to ED, FA' equal to FD; DA' joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DA' cuts EF; or DA' meets EF produced; or one pair of sides, as DF and FA', in one straight line",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DA' cutting EF: ED equal to EA', so angle EDA' equal to angle EA'D",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "FD equal to FA', so angle FDA' equal to angle FA'D",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle EDF, the sum of EDA' and FDA', equal to angle EA'F, the sum of EA'D and FA'D: angle EDF equal to angle BAC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DA' meeting EF produced beyond F: ED equal to EA', so angle EDA' equal to angle EA'D",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "FD equal to FA', so angle FDA' equal to angle FA'D",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle EDF, the difference of EDA' and FDA', equal to angle EA'F, the difference of EA'D and FA'D: angle EDF equal to angle BAC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "D, F, A' in one straight line: ED equal to EA', so angle EDA' equal to angle EA'D, that is angle EDF equal to angle EA'F, equal to angle BAC",
+      "answers": "qe1d9187530"
+    }
   ],
-  "answer": ["s6", "s9", "s10"]
+  "answer": [
+    "s6",
+    "s9",
+    "s10"
+  ]
 }

@@ -2,38 +2,149 @@
   "problem": "q13ae31d324",
   "solution": "sefe205c0",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1"], "answers": "qcd673df8c5",
-     "produces": "A, the centre of the circle through X"},
-    {"id": "t2", "works_on": ["given:g1"], "answers": "qcd673df8c5",
-     "produces": "B, the centre of the circle through Y"},
-    {"id": "t3", "works_on": ["t1", "t2"], "answers": "q56f9d57619",
-     "produces": "C the middle point of AB"},
-    {"id": "t4", "works_on": ["t1", "given:g2"], "answers": "qac5d1a7d69",
-     "produces": "AD perpendicular to XY, D in XY"},
-    {"id": "t5", "works_on": ["t3", "given:g2"], "answers": "qac5d1a7d69",
-     "produces": "CF perpendicular to XY, F in XY"},
-    {"id": "t6", "works_on": ["t2", "given:g2"], "answers": "qac5d1a7d69",
-     "produces": "BG perpendicular to XY, G in XY"},
-    {"id": "t7", "works_on": ["t4", "given:g1", "given:g2"], "answers": "qab29da0347",
-     "produces": "D the middle point of the chord XP: DP equal to half XP"},
-    {"id": "t8", "works_on": ["t6", "given:g1", "given:g2"], "answers": "qab29da0347",
-     "produces": "G the middle point of the chord PY: PG equal to half PY"},
-    {"id": "t9", "works_on": ["t7", "t8"],
-     "produces": "DG, made of DP and PG, equal to half XY, so equal to XE and to EY, E being the middle point of XY"},
-    {"id": "t10", "works_on": ["t4", "t5", "t6"], "answers": "qe31ee85f79",
-     "produces": "AD, CF, BG parallel"},
-    {"id": "t11", "works_on": ["t3", "t10"], "answers": "q1a228335c0",
-     "produces": "DF equal to FG, the parallels cutting off the equal parts AC and CB"},
-    {"id": "t12", "works_on": ["t7", "t9"],
-     "produces": "DE, the excess of XE over XD, equal to the excess of DG over DP, that is PG"},
-    {"id": "t13", "works_on": ["t11", "t12"],
-     "produces": "EF, the excess of DF over DE, equal to the excess of FG over PG, that is FP"},
-    {"id": "t14", "works_on": ["t5", "t13"], "answers": "q937ccc267d",
-     "produces": "triangles CFE and CFP with EF equal to FP, CF common, the right angles at F equal: CE equal to CP"},
-    {"id": "t15", "works_on": ["t3", "t14"],
-     "produces": "C and P fixed, so E on the circle with centre C and radius CP"},
-    {"id": "t16", "works_on": ["t15", "given:g1"],
-     "produces": "any point of that circle joined to P by a straight line terminated by the given circles: the middle point of that line is on the circle and on the line, which meets the circle again at that point only; so every point of the circle is such a middle point, and the circle with centre C and radius CP is the locus"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qcd673df8c5",
+      "produces": "A, the centre of the circle through X"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qcd673df8c5",
+      "produces": "B, the centre of the circle through Y"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "C the middle point of AB"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t1",
+        "given:g2"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "AD perpendicular to XY, D in XY"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t3",
+        "given:g2"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "CF perpendicular to XY, F in XY"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t2",
+        "given:g2"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "BG perpendicular to XY, G in XY"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t4",
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qab29da0347",
+      "produces": "D the middle point of the chord XP: DP equal to half XP"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t6",
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qab29da0347",
+      "produces": "G the middle point of the chord PY: PG equal to half PY"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t7",
+        "t8"
+      ],
+      "produces": "DG, made of DP and PG, equal to half XY, so equal to XE and to EY, E being the middle point of XY"
+    },
+    {
+      "id": "t10",
+      "works_on": [
+        "t4",
+        "t5",
+        "t6"
+      ],
+      "answers": "qe31ee85f79",
+      "produces": "AD, CF, BG parallel"
+    },
+    {
+      "id": "t11",
+      "works_on": [
+        "t3",
+        "t10"
+      ],
+      "answers": "q1a228335c0",
+      "produces": "DF equal to FG, the parallels cutting off the equal parts AC and CB"
+    },
+    {
+      "id": "t12",
+      "works_on": [
+        "t7",
+        "t9"
+      ],
+      "produces": "DE, the excess of XE over XD, equal to the excess of DG over DP, that is PG"
+    },
+    {
+      "id": "t13",
+      "works_on": [
+        "t11",
+        "t12"
+      ],
+      "produces": "EF, the excess of DF over DE, equal to the excess of FG over PG, that is FP"
+    },
+    {
+      "id": "t14",
+      "works_on": [
+        "t5",
+        "t13"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "triangles CFE and CFP with EF equal to FP, CF common, the right angles at F equal: CE equal to CP"
+    },
+    {
+      "id": "t15",
+      "works_on": [
+        "t3",
+        "t14"
+      ],
+      "produces": "C and P fixed, so E on the circle with centre C and radius CP"
+    },
+    {
+      "id": "t16",
+      "works_on": [
+        "t15",
+        "given:g1"
+      ],
+      "produces": "any point of that circle joined to P by a straight line terminated by the given circles: the middle point of that line is on the circle and on the line, which meets the circle again at that point only; so every point of the circle is such a middle point, and the circle with centre C and radius CP is the locus"
+    }
   ],
-  "answer": ["t15", "t16"]
+  "answer": [
+    "t15",
+    "t16"
+  ]
 }

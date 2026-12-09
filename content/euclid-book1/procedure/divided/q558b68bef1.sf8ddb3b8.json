@@ -2,14 +2,79 @@
   "problem": "q558b68bef1",
   "solution": "sf8ddb3b8",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1"], "produces": "the square ACDB on AB", "answers": "q822986e9b0"},
-    {"id": "s2", "works_on": ["s1"], "produces": "E the middle point of AC", "answers": "q56f9d57619"},
-    {"id": "s3", "works_on": ["s1", "s2"], "produces": "EB joined; CA produced to F, EF equal to EB", "answers": "q3bb437485e"},
-    {"id": "s4", "works_on": ["s1", "s3"], "produces": "the square AFGH on AF, H in AB; GH produced to meet CD at K", "answers": "q822986e9b0"},
-    {"id": "s5", "works_on": ["s2", "s3"], "produces": "CA bisected at E and produced to F: rectangle CF, FA together with the square on AE equal to the square on EF", "answers": "q49d9d2f47e"},
-    {"id": "s6", "works_on": ["s1", "s2", "s3"], "produces": "angle EAB right: the square on EB equal to the squares on EA and AB", "answers": "q15a305bc26"},
-    {"id": "s7", "works_on": ["s3", "s5", "s6"], "produces": "EF equal to EB: rectangle CF, FA equal to the square on AB"},
-    {"id": "s8", "works_on": ["s1", "s4", "s7"], "produces": "rectangle CF, FA is the figure FK, FG being equal to FA; the square on AB is AD; the common part AK taken from each: the square FH, on AH, equal to HD, the rectangle AB, BH: AB divided at H as required"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ACDB on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EB joined; CA produced to F, EF equal to EB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the square AFGH on AF, H in AB; GH produced to meet CD at K",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "CA bisected at E and produced to F: rectangle CF, FA together with the square on AE equal to the square on EF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle EAB right: the square on EB equal to the squares on EA and AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "EF equal to EB: rectangle CF, FA equal to the square on AB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4",
+        "s7"
+      ],
+      "produces": "rectangle CF, FA is the figure FK, FG being equal to FA; the square on AB is AD; the common part AK taken from each: the square FH, on AH, equal to HD, the rectangle AB, BH: AB divided at H as required"
+    }
   ],
-  "answer": ["s8"]
+  "answer": [
+    "s8"
+  ]
 }

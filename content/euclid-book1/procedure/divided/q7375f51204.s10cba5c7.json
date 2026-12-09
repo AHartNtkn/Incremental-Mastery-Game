@@ -2,10 +2,40 @@
   "problem": "q7375f51204",
   "solution": "s10cba5c7",
   "steps": [
-    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "ABC the triangle with AB equal to AC; AD to D the middle point of BC: triangles ABD and ACD with AB equal to AC, BD equal to CD, AD common"},
-    {"id": "s2", "works_on": ["s1"], "produces": "angle BAD equal to angle CAD: AD bisects the vertical angle", "answers": "q1b02661305"},
-    {"id": "s3", "works_on": ["s1"], "produces": "angle ADB equal to angle ADC", "answers": "q1b02661305"},
-    {"id": "s4", "works_on": ["s3"], "produces": "the adjacent angles ADB and ADC equal: each a right angle, AD perpendicular to BC"}
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle with AB equal to AC; AD to D the middle point of BC: triangles ABD and ACD with AB equal to AC, BD equal to CD, AD common"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAD equal to angle CAD: AD bisects the vertical angle",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle ADB equal to angle ADC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the adjacent angles ADB and ADC equal: each a right angle, AD perpendicular to BC"
+    }
   ],
-  "answer": ["s2", "s4"]
+  "answer": [
+    "s2",
+    "s4"
+  ]
 }

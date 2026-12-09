@@ -1,83 +1,83 @@
 {
- "problem": "q92b3512ec0",
- "solution": "s076ab274",
- "steps": [
-  {
-   "id": "t1",
-   "works_on": [
-    "given:g1",
-    "given:g2"
-   ],
-   "produces": "triangle AGB equal to triangle BGC"
-  },
-  {
-   "id": "t2",
-   "works_on": [
-    "given:g1",
-    "given:g2"
-   ],
-   "answers": "qc7052b119a",
-   "produces": "triangle BGD equal to triangle CGD, on the equal bases BD and DC with the common vertex G"
-  },
-  {
-   "id": "t3",
-   "works_on": [
-    "t2"
-   ],
-   "produces": "triangle BGC, the sum of triangles BGD and CGD, equal to twice triangle BGD"
-  },
-  {
-   "id": "t4",
-   "works_on": [
-    "t1",
-    "t3"
-   ],
-   "produces": "triangle AGB equal to twice triangle BGD"
-  },
-  {
-   "id": "t5",
-   "works_on": [
-    "given:g2"
-   ],
-   "answers": "q56f9d57619",
-   "produces": "K the middle point of AG; AK equal to KG"
-  },
-  {
-   "id": "t6",
-   "works_on": [
-    "given:g1",
-    "t5"
-   ],
-   "answers": "qc7052b119a",
-   "produces": "triangle ABK equal to triangle KBG, on the equal bases AK and KG with the common vertex B"
-  },
-  {
-   "id": "t7",
-   "works_on": [
-    "t4",
-    "t6"
-   ],
-   "produces": "triangle KBG half of triangle AGB, so equal to triangle GBD"
-  },
-  {
-   "id": "t8",
-   "works_on": [
-    "t7",
-    "given:g2"
-   ],
-   "answers": "q116f0cfbaf",
-   "produces": "KG equal to GD, the equal triangles KBG and GBD having the common vertex B and their bases in the straight line AD"
-  },
-  {
-   "id": "t9",
-   "works_on": [
-    "t5",
-    "t8"
-   ],
-   "produces": "AK, KG, GD equal; AG, made of AK and KG, twice GD"
-  }
- ],
- "answer": [
-  "t9"
- ]
+  "problem": "q92b3512ec0",
+  "solution": "s076ab274",
+  "steps": [
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle AGB equal to triangle BGC"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qc7052b119a",
+      "produces": "triangle BGD equal to triangle CGD, on the equal bases BD and DC with the common vertex G"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t2"
+      ],
+      "produces": "triangle BGC, the sum of triangles BGD and CGD, equal to twice triangle BGD"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t1",
+        "t3"
+      ],
+      "produces": "triangle AGB equal to twice triangle BGD"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g2"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "K the middle point of AG; AK equal to KG"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "given:g1",
+        "t5"
+      ],
+      "answers": "qc7052b119a",
+      "produces": "triangle ABK equal to triangle KBG, on the equal bases AK and KG with the common vertex B"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t4",
+        "t6"
+      ],
+      "produces": "triangle KBG half of triangle AGB, so equal to triangle GBD"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t7",
+        "given:g2"
+      ],
+      "answers": "q116f0cfbaf",
+      "produces": "KG equal to GD, the equal triangles KBG and GBD having the common vertex B and their bases in the straight line AD"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t5",
+        "t8"
+      ],
+      "produces": "AK, KG, GD equal; AG, made of AK and KG, twice GD"
+    }
+  ],
+  "answer": [
+    "t9"
+  ]
 }

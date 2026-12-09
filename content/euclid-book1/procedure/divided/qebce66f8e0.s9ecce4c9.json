@@ -2,24 +2,85 @@
   "problem": "qebce66f8e0",
   "solution": "s9ecce4c9",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "q56f9d57619",
-     "produces": "D the point, DA, DB, DC three of the equal straight lines; AB joined and bisected at E"},
-    {"id": "t2", "works_on": ["given:g2", "t1"], "answers": "q56f9d57619",
-     "produces": "BC joined and bisected at F"},
-    {"id": "t3", "works_on": ["given:g2", "t1"], "answers": "q1b02661305",
-     "produces": "DE joined; triangles AED and BED with AE equal to BE, ED common, DA equal to DB: angle AED equal to angle BED"},
-    {"id": "t4", "works_on": ["t3"],
-     "produces": "the equal adjacent angles AED and BED right angles: DE bisects AB at right angles"},
-    {"id": "t5", "works_on": ["given:g1", "t4"], "answers": "qf424e73960",
-     "produces": "the centre in DE"},
-    {"id": "t6", "works_on": ["given:g2", "t1", "t2"], "answers": "q1b02661305",
-     "produces": "DF joined; triangles BFD and CFD with BF equal to CF, FD common, DB equal to DC: angle BFD equal to angle CFD"},
-    {"id": "t7", "works_on": ["t6"],
-     "produces": "the equal adjacent angles BFD and CFD right angles: DF bisects BC at right angles"},
-    {"id": "t8", "works_on": ["given:g1", "t7"], "answers": "qf424e73960",
-     "produces": "the centre in DF"},
-    {"id": "t9", "works_on": ["t5", "t8"],
-     "produces": "DE and DF two straight lines, being perpendicular to AB and BC which meet at B; D the only point common to them: D the centre"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "D the point, DA, DB, DC three of the equal straight lines; AB joined and bisected at E"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g2",
+        "t1"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "BC joined and bisected at F"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "given:g2",
+        "t1"
+      ],
+      "answers": "q1b02661305",
+      "produces": "DE joined; triangles AED and BED with AE equal to BE, ED common, DA equal to DB: angle AED equal to angle BED"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t3"
+      ],
+      "produces": "the equal adjacent angles AED and BED right angles: DE bisects AB at right angles"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g1",
+        "t4"
+      ],
+      "answers": "qf424e73960",
+      "produces": "the centre in DE"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "given:g2",
+        "t1",
+        "t2"
+      ],
+      "answers": "q1b02661305",
+      "produces": "DF joined; triangles BFD and CFD with BF equal to CF, FD common, DB equal to DC: angle BFD equal to angle CFD"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t6"
+      ],
+      "produces": "the equal adjacent angles BFD and CFD right angles: DF bisects BC at right angles"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "given:g1",
+        "t7"
+      ],
+      "answers": "qf424e73960",
+      "produces": "the centre in DF"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t5",
+        "t8"
+      ],
+      "produces": "DE and DF two straight lines, being perpendicular to AB and BC which meet at B; D the only point common to them: D the centre"
+    }
   ],
-  "answer": ["t9"]
+  "answer": [
+    "t9"
+  ]
 }

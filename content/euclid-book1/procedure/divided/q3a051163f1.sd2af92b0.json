@@ -2,24 +2,89 @@
   "problem": "q3a051163f1",
   "solution": "sd2af92b0",
   "steps": [
-    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "qac5d1a7d69",
-     "produces": "AD perpendicular from A to BC"},
-    {"id": "t2", "works_on": ["given:g3", "t1"], "answers": "q937ccc267d",
-     "produces": "for AE and AF with DE equal to DF: in triangles ADE and ADF (AD common, DE equal to DF, the right angles ADE and ADF equal), AE equal to AF"},
-    {"id": "t3", "works_on": ["t1", "t2"], "answers": "q0ec7b6dbcf",
-     "produces": "in triangle ADE, angles ADE and AED together less than two right angles; ADE being right, AED acute"},
-    {"id": "t4", "works_on": ["t3"], "answers": "qcfda1274fa",
-     "produces": "in triangle ADE, angle ADE greater than angle AED: AE greater than AD"},
-    {"id": "t5", "works_on": ["t2", "t4"],
-     "produces": "AF, equal to AE, greater than AD"},
-    {"id": "t6", "works_on": ["given:g3", "t1"], "answers": "qd018251ef7",
-     "produces": "for AG more remote than AE: in triangle ADE with DE produced to G, the exterior angle AEG greater than the interior opposite angle ADE, a right angle: AEG obtuse"},
-    {"id": "t7", "works_on": ["t6"], "answers": "q0ec7b6dbcf",
-     "produces": "in triangle AEG, angles AEG and AGE together less than two right angles; AEG being obtuse, AGE acute"},
-    {"id": "t8", "works_on": ["t6", "t7"], "answers": "qcfda1274fa",
-     "produces": "in triangle AEG, angle AEG greater than angle AGE: AG greater than AE"},
-    {"id": "t9", "works_on": ["t2", "t4", "t8"],
-     "produces": "AG greater than AF, equal to AE, and greater than AD: the perpendicular AD the least, and the more remote AG greater than the nearer AE and AF"}
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "AD perpendicular from A to BC"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g3",
+        "t1"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "for AE and AF with DE equal to DF: in triangles ADE and ADF (AD common, DE equal to DF, the right angles ADE and ADF equal), AE equal to AF"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "answers": "q0ec7b6dbcf",
+      "produces": "in triangle ADE, angles ADE and AED together less than two right angles; ADE being right, AED acute"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "t3"
+      ],
+      "answers": "qcfda1274fa",
+      "produces": "in triangle ADE, angle ADE greater than angle AED: AE greater than AD"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "t2",
+        "t4"
+      ],
+      "produces": "AF, equal to AE, greater than AD"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "given:g3",
+        "t1"
+      ],
+      "answers": "qd018251ef7",
+      "produces": "for AG more remote than AE: in triangle ADE with DE produced to G, the exterior angle AEG greater than the interior opposite angle ADE, a right angle: AEG obtuse"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t6"
+      ],
+      "answers": "q0ec7b6dbcf",
+      "produces": "in triangle AEG, angles AEG and AGE together less than two right angles; AEG being obtuse, AGE acute"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t6",
+        "t7"
+      ],
+      "answers": "qcfda1274fa",
+      "produces": "in triangle AEG, angle AEG greater than angle AGE: AG greater than AE"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t2",
+        "t4",
+        "t8"
+      ],
+      "produces": "AG greater than AF, equal to AE, and greater than AD: the perpendicular AD the least, and the more remote AG greater than the nearer AE and AF"
+    }
   ],
-  "answer": ["t4", "t5", "t8", "t9"]
+  "answer": [
+    "t4",
+    "t5",
+    "t8",
+    "t9"
+  ]
 }
