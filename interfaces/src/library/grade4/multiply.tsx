@@ -1,4 +1,4 @@
-// The component of `product(a, b)` (grade 4): the product of two whole numbers when it takes one fact, one
+// The component of `multiply` (grade 4): the product of two whole numbers when it takes one fact, one
 // shift or one place: a fact, a number times ten / a hundred / a thousand, a digit times a number at a place,
 // and a term times a term. Notes 163 (the tests) and 169 (the framework).
 //
@@ -85,7 +85,7 @@ const rowOf = (id: string): Row => (id === "f-a" ? "a" : "b");
 // ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): ProductState {
   const a = g.a as number, b = g.b as number;
-  return begin("product(a, b)", {
+  return begin("multiply", {
     a, b,
     K: Math.max(4, String(a).length, String(b).length),
     fac: [
@@ -367,7 +367,7 @@ function moves(s: ProductState): ProductState[] {
 }
 
 export const productAB1: ComponentDef<ProductState> = {
-  skill: "product(a, b)",
+  skill: "multiply",
   start,
   draggable,
   moves,

@@ -460,7 +460,16 @@ def build(fams, items, P, subject="?"):
     by_form = collections.defaultdict(list)
     for k in skills:
         by_form[k[0]].append(k)
+    # a form that stands for a call (the call is the whole solution of several forms, and this is the one their
+    # skill is filed under) is named by the call: the method that skill is, as the solution writer names it,
+    # since the form chosen to stand for it may ask something narrower
+    call_of = collections.defaultdict(list)
+    for nm, fs in sorted(by_call.items()):
+        call_of[pick(fs, size)].append(nm)
+
     def base_stem(form):
+        if call_of.get(form):
+            return " or ".join(call_of[form])
         return f"{form[0]}({', '.join(form[1])})"
 
     def kinds(v, out):
