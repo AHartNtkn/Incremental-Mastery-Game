@@ -106,6 +106,8 @@ class Uses(unittest.TestCase):
         self.assertEqual(n["total(a, b, c)"]["problems"], 4)
         # an edge only where doing the skill always involves the other: every case adds, only some double
         self.assertEqual(n["total(a, b, c)"]["prereqs"], ["sum(a, b)"])
+        # but the problems that double need twice's skill, and the skill says so
+        self.assertEqual(n["total(a, b, c)"]["case_uses"], ["twice(a)"])
 
     def test_one_question_with_givens_written_differently_is_one_skill(self):
         # total and total_written ask the same question with a given written differently; the second's problems
