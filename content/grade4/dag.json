@@ -105,15 +105,6 @@
  ],
  "nodes": [
   {
-   "id": "all_claim_test",
-   "prereqs": [],
-   "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range",
-   "produces": "true or false; when false, a whole number for which it fails",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
-  },
-  {
    "id": "all_segments",
    "prereqs": [],
    "takes": "several points with no three on one line",
@@ -332,15 +323,6 @@
    "problems": 4
   },
   {
-   "id": "divide_bracket",
-   "prereqs": [],
-   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
-  },
-  {
    "id": "draw_angle",
    "prereqs": [],
    "takes": "a ray and a number of degrees",
@@ -411,6 +393,15 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 7
+  },
+  {
+   "id": "figure_angle_by_sum",
+   "prereqs": [],
+   "takes": "rays and lines meeting at one point, some angles there measured or marked right",
+   "produces": "the measure of a named angle at that point, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 3
   },
   {
    "id": "figure_claim_true",
@@ -624,15 +615,6 @@
    "prereqs": [],
    "takes": "two whole numbers, the first a multiple of the second",
    "produces": "how many times the second the first is",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
-  },
-  {
-   "id": "rect_scaled_ratio",
-   "prereqs": [],
-   "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area",
-   "produces": "how many times the original measure the stretched one is",
    "own_steps": [],
    "case_uses": [],
    "problems": 1
@@ -871,6 +853,17 @@
    "problems": 3
   },
   {
+   "id": "expr_compare",
+   "prereqs": [
+    "base:compare_same_part"
+   ],
+   "takes": "two expressions built from sums, differences and products of whole numbers and fractions",
+   "produces": "whether they have the same value",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
    "id": "convert_up",
    "prereqs": [
     "unit_ratio"
@@ -891,6 +884,17 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 1
+  },
+  {
+   "id": "divides_test_by_multiples_upto",
+   "prereqs": [
+    "multiples_upto"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second, by a method that also finds all its multiples from itself up to the limit",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
   },
   {
    "id": "greatest_multiple_below",
@@ -1187,6 +1191,17 @@
    "problems": 1
   },
   {
+   "id": "prime_test_by_factor_pairs",
+   "prereqs": [
+    "factor_pairs"
+   ],
+   "takes": "a whole number greater than 1",
+   "produces": "whether it is prime or composite, by a method that also finds all pairs of whole numbers whose product is that number",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 7
+  },
+  {
    "id": "frac_compare_common_numerator",
    "prereqs": [
     "equiv_scale",
@@ -1200,6 +1215,28 @@
     "frac_compare_same_part"
    ],
    "problems": 7
+  },
+  {
+   "id": "common_factor_among",
+   "prereqs": [
+    "divides_test_by_multiples_upto"
+   ],
+   "takes": "several whole numbers and some candidate numbers",
+   "produces": "the candidates that divide every one of the whole numbers",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "factor_pairs_by_divides_test",
+   "prereqs": [
+    "divides_test_by_multiples_upto"
+   ],
+   "takes": "a whole number",
+   "produces": "all pairs of whole numbers whose product is that number, by a method that also finds whether the first is a factor of the second",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 6
   },
   {
    "id": "dec_equal_test",
@@ -1252,6 +1289,28 @@
     "expanded"
    ],
    "problems": 9
+  },
+  {
+   "id": "counts_units_in_by_times_ten",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit",
+   "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "ratio_of_by_times_ten",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "two whole numbers, the first a multiple of the second",
+   "produces": "how many times the second the first is, by a method that also finds their product",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
   },
   {
    "id": "unfolded_perimeter",
@@ -1469,6 +1528,18 @@
    "problems": 24
   },
   {
+   "id": "frac_compare_as_mixed_by_frac_compare_same_part",
+   "prereqs": [
+    "frac_compare_same_part",
+    "to_mixed"
+   ],
+   "takes": "two fractions or mixed numbers, at least one greater than 1",
+   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
+  },
+  {
    "id": "frac_estimate_difference",
    "prereqs": [
     "to_mixed"
@@ -1508,6 +1579,43 @@
    "problems": 18
   },
   {
+   "id": "to_decimal_by_dec_notation",
+   "prereqs": [
+    "dec_notation",
+    "to_mixed"
+   ],
+   "takes": "a fraction over 10 or 100, or a mixed number with one",
+   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+   "own_steps": [],
+   "case_uses": [
+    "mixed_notation",
+    "to_mixed"
+   ],
+   "problems": 7
+  },
+  {
+   "id": "prime_test_by_factors",
+   "prereqs": [
+    "factors"
+   ],
+   "takes": "a whole number greater than 1",
+   "produces": "whether it is prime or composite, by a method that also finds all its factors",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 12
+  },
+  {
+   "id": "primes_among",
+   "prereqs": [
+    "prime_test_by_factor_pairs"
+   ],
+   "takes": "several whole numbers",
+   "produces": "which of them are prime",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
    "id": "choose:frac_compare_common_numerator|frac_compare_same_part",
    "prereqs": [
     "frac_compare_common_numerator"
@@ -1529,6 +1637,17 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 0
+  },
+  {
+   "id": "equiv_reduce_by_common_factor_among",
+   "prereqs": [
+    "common_factor_among"
+   ],
+   "takes": "a fraction and a number that divides both its numerator and denominator",
+   "produces": "the equal fraction with both divided by that number, by a method that also finds the candidates that divide every one of the whole numbers",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
   },
   {
    "id": "digits_number_rounding",
@@ -1598,6 +1717,21 @@
    "problems": 1
   },
   {
+   "id": "pattern_fill_by_more_by",
+   "prereqs": [
+    "less_by",
+    "more_by"
+   ],
+   "takes": "a pattern that changes by a fixed amount each step, with some terms missing",
+   "produces": "the missing terms, by a method that also finds the number that much larger",
+   "own_steps": [],
+   "case_uses": [
+    "counts_units_in",
+    "less_by"
+   ],
+   "problems": 3
+  },
+  {
    "id": "divide",
    "prereqs": [
     "div_fact_remainder"
@@ -1640,6 +1774,126 @@
    "problems": 1
   },
   {
+   "id": "angle_missing_part",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown",
+   "produces": "the measure of one unknown part",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple"
+   ],
+   "problems": 23
+  },
+  {
+   "id": "area_model_divide",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_nearby_multiple"
+   ],
+   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
+   "produces": "the length of each part along the other side, and that whole side",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple"
+   ],
+   "problems": 6
+  },
+  {
+   "id": "count_affordable",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "a sum of money and the price of one item",
+   "produces": "the most items the money pays for",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "divides_test",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple",
+    "times_ten"
+   ],
+   "problems": 17
+  },
+  {
+   "id": "packages_spare",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "how many one package holds and how many are needed",
+   "produces": "how many spaces are left empty in the fewest packages that hold them all",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "rect_side_from_area",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "the area of a rectangle and one side",
+   "produces": "the other side",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple",
+    "times_ten"
+   ],
+   "problems": 14
+  },
+  {
+   "id": "rect_side_from_perimeter_by_divide",
+   "prereqs": [
+    "divide_nearby_multiple"
+   ],
+   "takes": "the perimeter of a rectangle and its length",
+   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
+  },
+  {
+   "id": "share_equally",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_nearby_multiple"
+   ],
+   "takes": "a total and a number of equal groups",
+   "produces": "the size of each group and what is left over",
+   "own_steps": [],
+   "case_uses": [
+    "div_fact_remainder",
+    "divide_nearby_multiple"
+   ],
+   "problems": 14
+  },
+  {
+   "id": "side_from_perimeter_attributes",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_nearby_multiple"
+   ],
+   "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry",
+   "produces": "the lengths of the sides not given",
+   "own_steps": [],
+   "case_uses": [
+    "div_fact_remainder",
+    "divide_nearby_multiple"
+   ],
+   "problems": 3
+  },
+  {
    "id": "angle_turn_fraction",
    "prereqs": [
     "product"
@@ -1673,6 +1927,39 @@
    "problems": 1
   },
   {
+   "id": "containers_needed",
+   "prereqs": [
+    "divide_nearby_multiple",
+    "product"
+   ],
+   "takes": "a number of items given as a product, and how many one container holds",
+   "produces": "the least number of containers that holds every item",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "convert",
+   "prereqs": [
+    "div_fact_remainder",
+    "product",
+    "unit_ratio"
+   ],
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit",
+   "own_steps": [],
+   "case_uses": [
+    "div_fact_remainder",
+    "product",
+    "times_ten",
+    "unit_ratio",
+    "unit_times_digit"
+   ],
+   "problems": 49
+  },
+  {
    "id": "divide_partial_quotients",
    "prereqs": [
     "product"
@@ -1686,6 +1973,20 @@
     "unit_times_digit"
    ],
    "problems": 4
+  },
+  {
+   "id": "divides_test_by_difference",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "own_steps": [],
+   "case_uses": [
+    "product",
+    "unit_times_digit"
+   ],
+   "problems": 3
   },
   {
    "id": "factor_regroup",
@@ -1702,6 +2003,20 @@
    "problems": 10
   },
   {
+   "id": "groups_rescale",
+   "prereqs": [
+    "divide_nearby_multiple",
+    "product"
+   ],
+   "takes": "the total of some number of equal groups, and another number of groups",
+   "produces": "the total of that many groups",
+   "own_steps": [],
+   "case_uses": [
+    "divide_nearby_multiple"
+   ],
+   "problems": 4
+  },
+  {
    "id": "part_plus_times",
    "prereqs": [
     "product"
@@ -1712,6 +2027,17 @@
    "case_uses": [
     "product"
    ],
+   "problems": 2
+  },
+  {
+   "id": "part_plus_times_by_product",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "own_steps": [],
+   "case_uses": [],
    "problems": 2
   },
   {
@@ -1735,10 +2061,37 @@
    "takes": "a rectangle and smaller rectangles inside it that do not overlap",
    "produces": "the area not covered by them",
    "own_steps": [],
-   "case_uses": [
+   "case_uses": [],
+   "problems": 2
+  },
+  {
+   "id": "rect_area_lw",
+   "prereqs": [
     "product"
    ],
-   "problems": 2
+   "takes": "the length and width of a rectangle, perhaps in different units",
+   "produces": "its area",
+   "own_steps": [],
+   "case_uses": [
+    "product",
+    "times_ten",
+    "unit_times_digit"
+   ],
+   "problems": 20
+  },
+  {
+   "id": "rect_areas_sum",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "the lengths and widths of several rectangles",
+   "produces": "their combined area",
+   "own_steps": [],
+   "case_uses": [
+    "product",
+    "unit_times_digit"
+   ],
+   "problems": 3
   },
   {
    "id": "times_as_many_less",
@@ -1767,63 +2120,10 @@
    "problems": 2
   },
   {
-   "id": "convert",
-   "prereqs": [
-    "div_fact_remainder",
-    "product",
-    "product_partial",
-    "unit_ratio"
-   ],
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
-   "produces": "the amount in the smaller unit",
-   "own_steps": [],
-   "case_uses": [
-    "div_fact_remainder",
-    "product",
-    "product_partial",
-    "times_ten",
-    "unit_ratio",
-    "unit_times_digit"
-   ],
-   "problems": 49
-  },
-  {
-   "id": "rect_area_lw",
-   "prereqs": [
-    "product",
-    "product_partial"
-   ],
-   "takes": "the length and width of a rectangle, perhaps in different units",
-   "produces": "its area",
-   "own_steps": [],
-   "case_uses": [
-    "product",
-    "product_partial",
-    "times_ten",
-    "unit_times_digit"
-   ],
-   "problems": 20
-  },
-  {
-   "id": "rect_areas_sum",
-   "prereqs": [
-    "product_partial"
-   ],
-   "takes": "the lengths and widths of several rectangles",
-   "produces": "their combined area",
-   "own_steps": [],
-   "case_uses": [
-    "product_partial",
-    "unit_times_digit"
-   ],
-   "problems": 3
-  },
-  {
    "id": "whole_times_frac",
    "prereqs": [
     "mixed_notation",
-    "product",
-    "product_partial"
+    "product"
    ],
    "takes": "a whole number and a fraction",
    "produces": "their product as a fraction",
@@ -1832,8 +2132,7 @@
    ],
    "case_uses": [
     "mixed_notation",
-    "product",
-    "product_partial"
+    "product"
    ],
    "problems": 22
   },
@@ -1891,6 +2190,28 @@
    "problems": 4
   },
   {
+   "id": "frac_decompose_by_frac_add_like",
+   "prereqs": [
+    "frac_add_like"
+   ],
+   "takes": "a fraction or mixed number",
+   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "frac_missing_addend_by_frac_add_like",
+   "prereqs": [
+    "frac_add_like"
+   ],
+   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
+   "produces": "the unknown addend, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
    "id": "frac_run_sum",
    "prereqs": [
     "equiv_reduce",
@@ -1905,6 +2226,17 @@
     "mixed_notation"
    ],
    "problems": 8
+  },
+  {
+   "id": "groups_total_by_frac_add_like",
+   "prereqs": [
+    "frac_add_like"
+   ],
+   "takes": "a number of equal groups and the size of one (whole or fraction)",
+   "produces": "the total, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
   },
   {
    "id": "mixed_add",
@@ -1939,6 +2271,29 @@
    "problems": 24
   },
   {
+   "id": "choose:frac_compare_as_mixed_by_frac_compare_same_part|frac_compare_common_numerator",
+   "prereqs": [
+    "frac_compare_as_mixed_by_frac_compare_same_part",
+    "frac_compare_common_numerator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "compare_difference_by_frac_sub_like",
+   "prereqs": [
+    "frac_sub_like"
+   ],
+   "takes": "two amounts",
+   "produces": "how much the larger exceeds the smaller, by a method that also finds x − y as a fraction with that denominator (taking away counts of the unit fraction)",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
    "id": "frac_compare_distance_to_one",
    "prereqs": [
     "frac_sub_like"
@@ -1967,6 +2322,21 @@
    "problems": 12
   },
   {
+   "id": "mixed_sub_by_frac_compare_same_part",
+   "prereqs": [
+    "base:compare_same_part",
+    "frac_sub_like"
+   ],
+   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
+   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "own_steps": [],
+   "case_uses": [
+    "frac_sub_like",
+    "mixed_notation"
+   ],
+   "problems": 9
+  },
+  {
    "id": "mixed_sub_by_frac_sub_like+whole_as_fraction",
    "prereqs": [
     "frac_sub_like"
@@ -1978,6 +2348,18 @@
    ],
    "case_uses": [],
    "problems": 3
+  },
+  {
+   "id": "choose:prime_test_by_factor_pairs|prime_test_by_factors",
+   "prereqs": [
+    "prime_test_by_factor_pairs",
+    "prime_test_by_factors"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "round_among",
@@ -2005,113 +2387,6 @@
    "problems": 6
   },
   {
-   "id": "angle_missing_part",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown",
-   "produces": "the measure of one unknown part",
-   "own_steps": [],
-   "case_uses": [
-    "divide"
-   ],
-   "problems": 23
-  },
-  {
-   "id": "area_model_divide",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
-   "produces": "the length of each part along the other side, and that whole side",
-   "own_steps": [],
-   "case_uses": [
-    "divide"
-   ],
-   "problems": 6
-  },
-  {
-   "id": "containers_needed",
-   "prereqs": [
-    "divide",
-    "product"
-   ],
-   "takes": "a number of items given as a product, and how many one container holds",
-   "produces": "the least number of containers that holds every item",
-   "own_steps": [],
-   "case_uses": [
-    "divide",
-    "product"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "count_affordable",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "a sum of money and the price of one item",
-   "produces": "the most items the money pays for",
-   "own_steps": [],
-   "case_uses": [
-    "divide"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "groups_rescale",
-   "prereqs": [
-    "divide",
-    "product"
-   ],
-   "takes": "the total of some number of equal groups, and another number of groups",
-   "produces": "the total of that many groups",
-   "own_steps": [],
-   "case_uses": [
-    "divide"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "packages_spare",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "how many one package holds and how many are needed",
-   "produces": "how many spaces are left empty in the fewest packages that hold them all",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
-  },
-  {
-   "id": "share_equally",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "a total and a number of equal groups",
-   "produces": "the size of each group and what is left over",
-   "own_steps": [],
-   "case_uses": [
-    "div_fact_remainder",
-    "divide"
-   ],
-   "problems": 14
-  },
-  {
-   "id": "side_from_perimeter_attributes",
-   "prereqs": [
-    "divide"
-   ],
-   "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry",
-   "produces": "the lengths of the sides not given",
-   "own_steps": [],
-   "case_uses": [
-    "div_fact_remainder",
-    "divide"
-   ],
-   "problems": 3
-  },
-  {
    "id": "choose:divide|divide_nearby_multiple",
    "prereqs": [
     "divide",
@@ -2124,38 +2399,6 @@
    "problems": 0
   },
   {
-   "id": "divides_test",
-   "prereqs": [
-    "divide",
-    "divide_by_parts"
-   ],
-   "takes": "two whole numbers",
-   "produces": "whether the first is a factor of the second",
-   "own_steps": [],
-   "case_uses": [
-    "divide",
-    "divide_by_parts",
-    "times_ten"
-   ],
-   "problems": 17
-  },
-  {
-   "id": "rect_side_from_area",
-   "prereqs": [
-    "divide",
-    "divide_by_parts"
-   ],
-   "takes": "the area of a rectangle and one side",
-   "produces": "the other side",
-   "own_steps": [],
-   "case_uses": [
-    "divide",
-    "divide_by_parts",
-    "times_ten"
-   ],
-   "problems": 14
-  },
-  {
    "id": "choose:divide_by_parts|divide_nearby_multiple",
    "prereqs": [
     "divide_by_parts",
@@ -2166,6 +2409,19 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 0
+  },
+  {
+   "id": "corner_by_fitting",
+   "prereqs": [
+    "angle_missing_part"
+   ],
+   "takes": "a shape, copies of one of whose corners fill the space around a point",
+   "produces": "the measure of that corner",
+   "own_steps": [],
+   "case_uses": [
+    "angle_missing_part"
+   ],
+   "problems": 6
   },
   {
    "id": "money_as_dollars",
@@ -2205,27 +2461,15 @@
    "problems": 1
   },
   {
-   "id": "choose:divide_nearby_multiple|divide_partial_quotients",
+   "id": "money_sum_by_difference",
    "prereqs": [
-    "divide_nearby_multiple",
-    "divide_partial_quotients"
+    "coins_value_cents"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "two sums of money, each as dollars and coins",
+   "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "own_steps": [],
    "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "primes_among",
-   "prereqs": [
-    "prime_test"
-   ],
-   "takes": "several whole numbers",
-   "produces": "which of them are prime",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
+   "problems": 2
   },
   {
    "id": "conversion_table",
@@ -2237,7 +2481,6 @@
    "own_steps": [],
    "case_uses": [
     "product",
-    "product_partial",
     "unit_ratio"
    ],
    "problems": 15
@@ -2266,6 +2509,19 @@
     "unit_ratio"
    ],
    "problems": 13
+  },
+  {
+   "id": "convert_compound_by_product",
+   "prereqs": [
+    "convert"
+   ],
+   "takes": "an amount written in two units of one kind",
+   "produces": "the amount in the smaller unit alone, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "own_steps": [],
+   "case_uses": [
+    "convert"
+   ],
+   "problems": 2
   },
   {
    "id": "convert_to_mixed",
@@ -2317,16 +2573,12 @@
    "id": "how_many_fit",
    "prereqs": [
     "convert",
-    "divide",
     "divide_nearby_multiple"
    ],
    "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
    "produces": "how many pieces make the total",
    "own_steps": [],
-   "case_uses": [
-    "divide",
-    "divide_nearby_multiple"
-   ],
+   "case_uses": [],
    "problems": 2
   },
   {
@@ -2352,17 +2604,6 @@
     "convert"
    ],
    "problems": 2
-  },
-  {
-   "id": "packages_for_amount",
-   "prereqs": [
-    "convert"
-   ],
-   "takes": "how much one package holds and how much is needed, perhaps in different units",
-   "produces": "the fewest packages that hold at least that much",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
   },
   {
    "id": "square_side_from_perimeter",
@@ -2397,6 +2638,80 @@
    "problems": 8
   },
   {
+   "id": "choose:divide_nearby_multiple|divide_partial_quotients",
+   "prereqs": [
+    "divide_nearby_multiple",
+    "divide_partial_quotients"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "divides_test_by_factor_regroup",
+   "prereqs": [
+    "factor_regroup"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "unit_times_digit_by_factor_regroup",
+   "prereqs": [
+    "factor_regroup"
+   ],
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)",
+   "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+   "own_steps": [],
+   "case_uses": [
+    "from_unit_counts"
+   ],
+   "problems": 9
+  },
+  {
+   "id": "choose:prime_test|prime_test_by_factors",
+   "prereqs": [
+    "prime_test",
+    "prime_test_by_factors"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "area_rows_equiv_by_frac_add_like_whole_times_frac",
+   "prereqs": [
+    "equiv_scale",
+    "frac_add_like",
+    "whole_times_frac"
+   ],
+   "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into",
+   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
+  },
+  {
+   "id": "collections_compare",
+   "prereqs": [
+    "base:compare_same_part",
+    "to_mixed",
+    "whole_times_frac"
+   ],
+   "takes": "two collections, each given as how many items of each size",
+   "produces": "which collection has the greater total size",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
    "id": "collections_total_vs",
    "prereqs": [
     "to_mixed",
@@ -2407,6 +2722,20 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 1
+  },
+  {
+   "id": "frac_add_like_by_whole_times_frac",
+   "prereqs": [
+    "to_mixed",
+    "whole_times_frac"
+   ],
+   "takes": "two or more fractions with the same denominator",
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction",
+   "own_steps": [],
+   "case_uses": [
+    "to_mixed"
+   ],
+   "problems": 4
   },
   {
    "id": "frac_as_whole_times_by_whole_times_frac",
@@ -2432,7 +2761,6 @@
    "case_uses": [
     "mixed_notation",
     "product",
-    "product_partial",
     "to_mixed",
     "whole_times_frac"
    ],
@@ -2464,7 +2792,7 @@
   {
    "id": "whole_times_frac_mixed",
    "prereqs": [
-    "divide",
+    "divide_nearby_multiple",
     "to_mixed",
     "whole_times_frac"
    ],
@@ -2472,8 +2800,8 @@
    "produces": "their product as a whole or mixed number",
    "own_steps": [],
    "case_uses": [
-    "divide",
-    "product_partial",
+    "divide_nearby_multiple",
+    "product",
     "to_mixed",
     "whole_times_frac"
    ],
@@ -2490,7 +2818,7 @@
    "own_steps": [],
    "case_uses": [
     "mixed_notation",
-    "product_partial",
+    "product",
     "to_mixed",
     "unit_times_digit",
     "whole_times_frac"
@@ -2498,10 +2826,101 @@
    "problems": 20
   },
   {
+   "id": "as_whole_times_unit_by_frac_decompose",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a fraction",
+   "produces": "the fraction as its numerator times the unit fraction of its denominator, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 1
+  },
+  {
+   "id": "frac_add_like_by_frac_decompose",
+   "prereqs": [
+    "equiv_reduce",
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "two or more fractions with the same denominator",
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_reduce",
+    "mixed_notation"
+   ],
+   "problems": 7
+  },
+  {
+   "id": "tape_as_whole_times_unit",
+   "prereqs": [
+    "as_whole_times_unit",
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a strip of equal parts, a known number of them making 1, some shaded",
+   "produces": "the shaded part as a sum of unit fractions and as a whole number times a unit fraction",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 5
+  },
+  {
+   "id": "tape_products",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed",
+   "produces": "the total as a sum, each bracket written as a whole number times the unit fraction",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
+  },
+  {
+   "id": "tape_sentence_by_frac_decompose",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed",
+   "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [],
+   "case_uses": [
+    "to_mixed"
+   ],
+   "problems": 4
+  },
+  {
+   "id": "to_mixed_by_frac_decompose",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a fraction greater than 1",
+   "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [
+    "whole_as_fraction"
+   ],
+   "case_uses": [],
+   "problems": 11
+  },
+  {
+   "id": "missing_part_by_frac_missing_addend",
+   "prereqs": [
+    "frac_missing_addend_by_frac_add_like",
+    "to_decimal"
+   ],
+   "takes": "a whole and one of its two parts",
+   "produces": "the other part, by a method that also finds the unknown addend",
+   "own_steps": [],
+   "case_uses": [
+    "mixed_notation",
+    "to_decimal",
+    "to_mixed"
+   ],
+   "problems": 8
+  },
+  {
    "id": "border_area",
    "prereqs": [
     "mixed_add",
-    "times_ten"
+    "product"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
    "produces": "the area of the border left showing",
@@ -2524,10 +2943,26 @@
    "problems": 2
   },
   {
+   "id": "dec_sum_as_fractions",
+   "prereqs": [
+    "decimal_to_fraction",
+    "mixed_add",
+    "to_decimal"
+   ],
+   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
+   "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
+   "own_steps": [],
+   "case_uses": [
+    "frac_add_like",
+    "mixed_add",
+    "to_decimal"
+   ],
+   "problems": 16
+  },
+  {
    "id": "frac_estimate_sum_by_mixed_add",
    "prereqs": [
     "equiv_reduce",
-    "frac_estimate_sum",
     "mixed_add"
    ],
    "takes": "two fractions or mixed numbers",
@@ -2556,6 +2991,34 @@
     "mixed_add"
    ],
    "problems": 7
+  },
+  {
+   "id": "part_plus_times_by_product_whole_times_frac",
+   "prereqs": [
+    "equiv_reduce",
+    "mixed_add",
+    "whole_times_frac"
+   ],
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_reduce"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "sum_vs",
+   "prereqs": [
+    "mixed_add"
+   ],
+   "takes": "two or more amounts and a limit",
+   "produces": "whether their total is below, at or above the limit",
+   "own_steps": [],
+   "case_uses": [
+    "mixed_add"
+   ],
+   "problems": 2
   },
   {
    "id": "frac_decompose",
@@ -2644,15 +3107,40 @@
    "problems": 3
   },
   {
-   "id": "frac_order_by_mixed_sub",
+   "id": "frac_compare_common_numerator_by_mixed_sub",
+   "prereqs": [
+    "frac_compare_same_part",
+    "mixed_sub"
+   ],
+   "takes": "two fractions with different denominators and different numerators",
+   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "own_steps": [],
+   "case_uses": [
+    "frac_compare_same_part"
+   ],
+   "problems": 4
+  },
+  {
+   "id": "frac_estimate_difference_by_mixed_sub",
    "prereqs": [
     "mixed_sub"
    ],
-   "takes": "several fractions",
-   "produces": "the fractions from least to greatest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "takes": "two fractions or mixed numbers, the first not less than the second",
+   "produces": "an estimate of their difference, from each rounded to the nearest whole or half, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "own_steps": [],
    "case_uses": [],
-   "problems": 1
+   "problems": 2
+  },
+  {
+   "id": "frac_estimate_difference_by_mixed_sub_count_up",
+   "prereqs": [
+    "mixed_sub"
+   ],
+   "takes": "two fractions or mixed numbers, the first not less than the second",
+   "produces": "an estimate of their difference, from each rounded to the nearest whole or half, by a method that also finds their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
   },
   {
    "id": "missing_part_by_mixed_sub+mixed_rename",
@@ -2687,28 +3175,54 @@
    "problems": 18
   },
   {
-   "id": "corner_by_fitting",
+   "id": "mixed_sub_count_down",
    "prereqs": [
-    "angle_missing_part"
+    "frac_decompose_by_frac_add_like",
+    "mixed_sub"
    ],
-   "takes": "a shape, copies of one of whose corners fill the space around a point",
-   "produces": "the measure of that corner",
-   "own_steps": [],
-   "case_uses": [
-    "angle_missing_part"
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator",
+   "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole",
+   "own_steps": [
+    "mixed_rename"
    ],
-   "problems": 6
+   "case_uses": [],
+   "problems": 13
   },
   {
-   "id": "common_factor_among",
+   "id": "mixed_sub_from_one_by_frac_add_like",
    "prereqs": [
-    "divides_test"
+    "mixed_sub"
    ],
-   "takes": "several whole numbers and some candidate numbers",
-   "produces": "the candidates that divide every one of the whole numbers",
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "case_uses": [],
    "problems": 1
+  },
+  {
+   "id": "mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like",
+    "mixed_add",
+    "mixed_sub"
+   ],
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction); and their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 4
+  },
+  {
+   "id": "choose:mixed_sub|mixed_sub_by_frac_compare_same_part",
+   "prereqs": [
+    "mixed_sub",
+    "mixed_sub_by_frac_compare_same_part"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "mixed_difference",
@@ -2724,6 +3238,18 @@
     "unit_ratio"
    ],
    "problems": 51
+  },
+  {
+   "id": "choose:convert_compound|convert_compound_by_product",
+   "prereqs": [
+    "convert_compound",
+    "convert_compound_by_product"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "full_groups_of_total",
@@ -2754,7 +3280,8 @@
    "id": "measure_order",
    "prereqs": [
     "convert_compound",
-    "convert_to_mixed"
+    "convert_to_mixed",
+    "expanded"
    ],
    "takes": "amounts of one kind in various units, and whether to go up or down",
    "produces": "the amounts in that order",
@@ -2880,6 +3407,21 @@
    "problems": 5
   },
   {
+   "id": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
+   "prereqs": [
+    "equiv_with_denominator",
+    "frac_decompose_by_frac_add_like",
+    "to_decimal"
+   ],
+   "takes": "fractions with denominators 10 and 100",
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [],
+   "case_uses": [
+    "mixed_notation"
+   ],
+   "problems": 6
+  },
+  {
    "id": "frac_compare_as_mixed",
    "prereqs": [
     "equiv_with_denominator",
@@ -2914,7 +3456,7 @@
     "frac_compare_same_part",
     "mixed_notation"
    ],
-   "problems": 21
+   "problems": 18
   },
   {
    "id": "frac_compare_common_denominator",
@@ -2933,7 +3475,23 @@
     "frac_compare_same_part",
     "mixed_to_fraction"
    ],
-   "problems": 49
+   "problems": 47
+  },
+  {
+   "id": "frac_compare_distance_to_one_by_frac_compare_same_part",
+   "prereqs": [
+    "equiv_with_denominator",
+    "frac_compare_same_part",
+    "frac_sub_like"
+   ],
+   "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)",
+   "produces": "which is greater, by comparing how far each is from 1, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_with_denominator",
+    "to_mixed"
+   ],
+   "problems": 3
   },
   {
    "id": "frac_greatest",
@@ -2947,6 +3505,24 @@
     "equiv_with_denominator"
    ],
    "problems": 12
+  },
+  {
+   "id": "frac_vs_benchmark",
+   "prereqs": [
+    "base:compare_same_part",
+    "equiv_with_denominator",
+    "whole_times_frac"
+   ],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "case_uses": [
+    "base:compare_same_part",
+    "equiv_reduce",
+    "equiv_with_denominator",
+    "whole_times_frac"
+   ],
+   "problems": 4
   },
   {
    "id": "line_plot_make",
@@ -2977,37 +3553,10 @@
    "problems": 5
   },
   {
-   "id": "nl_plot_benchmarks",
-   "prereqs": [
-    "equiv_with_denominator"
-   ],
-   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between",
-   "produces": "each fraction placed on the line",
-   "own_steps": [],
-   "case_uses": [
-    "equiv_with_denominator"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "times_as_many_more_than",
-   "prereqs": [
-    "whole_times_mixed"
-   ],
-   "takes": "an amount and a whole number",
-   "produces": "how much more than the amount that many times it is",
-   "own_steps": [],
-   "case_uses": [
-    "product_partial",
-    "whole_times_mixed"
-   ],
-   "problems": 2
-  },
-  {
    "id": "mixed_add_make_one",
    "prereqs": [
     "equiv_with_denominator",
-    "frac_decompose",
+    "frac_decompose_by_frac_add_like",
     "mixed_add"
    ],
    "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more",
@@ -3023,82 +3572,221 @@
    "problems": 22
   },
   {
-   "id": "mixed_sub_count_down",
+   "id": "nl_plot_benchmarks",
+   "prereqs": [
+    "equiv_with_denominator"
+   ],
+   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between",
+   "produces": "each fraction placed on the line",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_with_denominator"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "choose:unit_times_digit|unit_times_digit_by_factor_regroup",
+   "prereqs": [
+    "unit_times_digit_by_factor_regroup"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "times_as_many",
+   "prereqs": [
+    "mixed_add",
+    "whole_times_frac_mixed"
+   ],
+   "takes": "an amount and a whole number",
+   "produces": "the amount that many times as large",
+   "own_steps": [],
+   "case_uses": [
+    "mixed_add",
+    "product",
+    "times_ten",
+    "unit_times_digit",
+    "whole_times_frac_mixed"
+   ],
+   "problems": 22
+  },
+  {
+   "id": "times_as_many_more_than",
+   "prereqs": [
+    "whole_times_mixed"
+   ],
+   "takes": "an amount and a whole number",
+   "produces": "how much more than the amount that many times it is",
+   "own_steps": [],
+   "case_uses": [
+    "product",
+    "whole_times_mixed"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "choose:frac_add_like|frac_add_like_by_frac_decompose",
+   "prereqs": [
+    "frac_add_like_by_frac_decompose"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:to_mixed|to_mixed_by_frac_decompose",
+   "prereqs": [
+    "to_mixed_by_frac_decompose"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "money_sum",
+   "prereqs": [
+    "coins_value_cents",
+    "convert_to_mixed",
+    "dec_sum",
+    "equiv_scale"
+   ],
+   "takes": "two sums of money, each as dollars and coins",
+   "produces": "their total in dollars, as a decimal or a fraction",
+   "own_steps": [],
+   "case_uses": [
+    "coins_value_cents",
+    "convert_to_mixed",
+    "dec_sum",
+    "equiv_scale",
+    "to_mixed"
+   ],
+   "problems": 8
+  },
+  {
+   "id": "choose:frac_decompose|frac_decompose_by_frac_add_like",
    "prereqs": [
     "frac_decompose",
-    "mixed_sub"
+    "frac_decompose_by_frac_add_like"
    ],
-   "takes": "a mixed number x and a fraction or mixed number y with one denominator",
-   "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole",
-   "own_steps": [
-    "mixed_rename"
-   ],
-   "case_uses": [],
-   "problems": 13
-  },
-  {
-   "id": "tape_as_whole_times_unit",
-   "prereqs": [
-    "frac_decompose"
-   ],
-   "takes": "a strip of equal parts, a known number of them making 1, some shaded",
-   "produces": "the shaded part as a sum of unit fractions and as a whole number times a unit fraction",
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
    "own_steps": [],
    "case_uses": [],
-   "problems": 5
+   "problems": 0
   },
   {
-   "id": "tape_products",
+   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_count_up",
    "prereqs": [
-    "frac_decompose"
-   ],
-   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed",
-   "produces": "the total as a sum, each bracket written as a whole number times the unit fraction",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 2
-  },
-  {
-   "id": "tape_sentence_by_frac_decompose",
-   "prereqs": [
-    "frac_decompose"
-   ],
-   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed",
-   "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "own_steps": [],
-   "case_uses": [
-    "to_mixed"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "to_mixed_by_frac_decompose",
-   "prereqs": [
-    "frac_decompose"
-   ],
-   "takes": "a fraction greater than 1",
-   "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "own_steps": [
-    "whole_as_fraction"
-   ],
-   "case_uses": [
-    "to_mixed"
-   ],
-   "problems": 11
-  },
-  {
-   "id": "frac_estimate_difference_by_mixed_sub_count_up",
-   "prereqs": [
-    "frac_estimate_difference",
+    "mixed_sub_by_frac_compare_same_part",
     "mixed_sub_count_up"
    ],
-   "takes": "two fractions or mixed numbers, the first not less than the second",
-   "produces": "an estimate of their difference, from each rounded to the nearest whole or half, by a method that also finds their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
-   "own_steps": [
-    "frac_estimate_difference"
-   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
    "case_uses": [],
-   "problems": 2
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_common_numerator|frac_compare_common_numerator_by_mixed_sub",
+   "prereqs": [
+    "frac_compare_common_numerator",
+    "frac_compare_common_numerator_by_mixed_sub"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_common_numerator_by_mixed_sub|frac_compare_distance_to_one",
+   "prereqs": [
+    "frac_compare_common_numerator_by_mixed_sub",
+    "frac_compare_distance_to_one"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_estimate_difference|frac_estimate_difference_by_mixed_sub",
+   "prereqs": [
+    "frac_estimate_difference",
+    "frac_estimate_difference_by_mixed_sub"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_count_down",
+   "prereqs": [
+    "mixed_sub_by_frac_compare_same_part",
+    "mixed_sub_count_down"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "prereqs": [
+    "mixed_sub_by_frac_compare_same_part",
+    "mixed_sub_from_one_by_frac_decompose_mixed_add"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:mixed_sub|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "prereqs": [
+    "mixed_sub_from_one_by_frac_decompose_mixed_add"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:mixed_sub_count_down|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "prereqs": [
+    "mixed_sub_count_down",
+    "mixed_sub_from_one_by_frac_decompose_mixed_add"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:mixed_sub_count_up|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "prereqs": [
+    "mixed_sub_count_up",
+    "mixed_sub_from_one_by_frac_decompose_mixed_add"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "time_before",
@@ -3265,6 +3953,30 @@
    "problems": 0
   },
   {
+   "id": "choose:frac_compare_as_mixed|frac_compare_common_numerator_by_mixed_sub",
+   "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_common_numerator_by_mixed_sub"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed|frac_compare_as_mixed_by_frac_compare_same_part",
+   "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_as_mixed_by_frac_compare_same_part"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
    "id": "choose:base:compare_same_part|frac_compare_as_mixed",
    "prereqs": [
     "base:compare_same_part",
@@ -3275,19 +3987,6 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 0
-  },
-  {
-   "id": "collections_compare",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "to_mixed",
-    "whole_times_frac"
-   ],
-   "takes": "two collections, each given as how many items of each size",
-   "produces": "which collection has the greater total size",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 1
   },
   {
    "id": "choose:frac_compare_benchmark|frac_compare_common_numerator",
@@ -3349,33 +4048,16 @@
    "problems": 0
   },
   {
-   "id": "expr_compare",
+   "id": "choose:frac_compare_benchmark|frac_compare_common_numerator_by_mixed_sub",
    "prereqs": [
-    "frac_compare_common_denominator"
+    "frac_compare_benchmark",
+    "frac_compare_common_numerator_by_mixed_sub"
    ],
-   "takes": "two expressions built from sums, differences and products of whole numbers and fractions",
-   "produces": "whether they have the same value",
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
    "own_steps": [],
    "case_uses": [],
-   "problems": 1
-  },
-  {
-   "id": "frac_vs_benchmark",
-   "prereqs": [
-    "frac_compare_common_denominator",
-    "whole_times_frac"
-   ],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "case_uses": [
-    "equiv_reduce",
-    "equiv_with_denominator",
-    "frac_compare_common_denominator",
-    "frac_compare_same_part",
-    "whole_times_frac"
-   ],
-   "problems": 4
+   "problems": 0
   },
   {
    "id": "choose:frac_compare_benchmark|frac_compare_common_denominator",
@@ -3425,6 +4107,18 @@
    "problems": 0
   },
   {
+   "id": "choose:frac_compare_common_denominator|frac_compare_common_numerator_by_mixed_sub",
+   "prereqs": [
+    "frac_compare_common_denominator",
+    "frac_compare_common_numerator_by_mixed_sub"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
    "id": "choose:base:compare_same_part|frac_compare_common_denominator",
    "prereqs": [
     "base:compare_same_part",
@@ -3437,54 +4131,108 @@
    "problems": 0
   },
   {
-   "id": "dec_sum_as_fractions",
+   "id": "choose:frac_compare_as_mixed_by_frac_compare_same_part|frac_compare_common_denominator",
    "prereqs": [
-    "decimal_to_fraction",
-    "mixed_add_make_one",
-    "to_decimal"
+    "frac_compare_as_mixed_by_frac_compare_same_part",
+    "frac_compare_common_denominator"
    ],
-   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
-   "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
    "own_steps": [],
-   "case_uses": [
-    "frac_add_like",
-    "mixed_add",
-    "mixed_add_make_one",
-    "to_decimal"
-   ],
-   "problems": 16
+   "case_uses": [],
+   "problems": 0
   },
   {
-   "id": "sum_vs",
+   "id": "choose:frac_compare_as_mixed|frac_compare_distance_to_one_by_frac_compare_same_part",
    "prereqs": [
-    "mixed_add_make_one"
+    "frac_compare_as_mixed",
+    "frac_compare_distance_to_one_by_frac_compare_same_part"
    ],
-   "takes": "two or more amounts and a limit",
-   "produces": "whether their total is below, at or above the limit",
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_common_denominator|frac_compare_distance_to_one_by_frac_compare_same_part",
+   "prereqs": [
+    "frac_compare_common_denominator",
+    "frac_compare_distance_to_one_by_frac_compare_same_part"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_common_numerator|frac_compare_distance_to_one_by_frac_compare_same_part",
+   "prereqs": [
+    "frac_compare_common_numerator",
+    "frac_compare_distance_to_one_by_frac_compare_same_part"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "benchmark_nearest",
+   "prereqs": [
+    "frac_vs_benchmark",
+    "mixed_sub"
+   ],
+   "takes": "a fraction between 0 and 1",
+   "produces": "which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
    "own_steps": [],
    "case_uses": [
-    "mixed_add_make_one"
+    "mixed_sub"
    ],
    "problems": 2
   },
   {
-   "id": "times_as_many",
+   "id": "frac_compare_as_mixed_by_frac_vs_benchmark",
    "prereqs": [
-    "mixed_add_make_one",
-    "whole_times_frac_mixed"
+    "frac_vs_benchmark",
+    "to_mixed"
    ],
-   "takes": "an amount and a whole number",
-   "produces": "the amount that many times as large",
+   "takes": "two fractions or mixed numbers, at least one greater than 1",
+   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to or greater than it",
    "own_steps": [],
    "case_uses": [
-    "mixed_add_make_one",
-    "product",
-    "product_partial",
-    "times_ten",
-    "unit_times_digit",
-    "whole_times_frac_mixed"
+    "equiv_reduce",
+    "equiv_scale"
    ],
-   "problems": 22
+   "problems": 7
+  },
+  {
+   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_compare_same_part",
+    "frac_vs_benchmark"
+   ],
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_reduce",
+    "frac_compare_same_part"
+   ],
+   "problems": 25
+  },
+  {
+   "id": "nl_plot_benchmarks_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_vs_benchmark",
+    "to_mixed"
+   ],
+   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between",
+   "produces": "each fraction placed on the line, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 2
   },
   {
    "id": "choose:mixed_add|mixed_add_make_one",
@@ -3498,15 +4246,24 @@
    "problems": 0
   },
   {
-   "id": "choose:to_mixed|to_mixed_by_frac_decompose",
+   "id": "convert_by_sum",
    "prereqs": [
-    "to_mixed_by_frac_decompose"
+    "equiv_with_denominator",
+    "times_as_many"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "own_steps": [],
-   "case_uses": [],
-   "problems": 0
+   "case_uses": [
+    "div_fact_remainder",
+    "equiv_with_denominator",
+    "product",
+    "times_as_many",
+    "times_ten",
+    "unit_ratio",
+    "unit_times_digit"
+   ],
+   "problems": 24
   },
   {
    "id": "perimeters_compare",
@@ -3610,44 +4367,200 @@
    "problems": 6
   },
   {
-   "id": "benchmark_nearest",
+   "id": "frac_compare_benchmark_by_benchmark_nearest",
    "prereqs": [
-    "frac_vs_benchmark",
-    "mixed_sub"
+    "benchmark_nearest"
    ],
-   "takes": "a fraction between 0 and 1",
-   "produces": "which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
    "own_steps": [],
-   "case_uses": [
-    "mixed_sub"
-   ],
-   "problems": 2
+   "case_uses": [],
+   "problems": 3
   },
   {
-   "id": "money_sum",
+   "id": "choose:frac_compare_as_mixed|frac_compare_as_mixed_by_frac_vs_benchmark",
    "prereqs": [
-    "coins_value_cents",
-    "convert_to_mixed",
-    "dec_sum_as_fractions"
+    "frac_compare_as_mixed",
+    "frac_compare_as_mixed_by_frac_vs_benchmark"
    ],
-   "takes": "two sums of money, each as dollars and coins",
-   "produces": "their total in dollars, as a decimal or a fraction",
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
    "own_steps": [],
-   "case_uses": [
-    "coins_value_cents",
-    "convert_to_mixed",
-    "dec_sum_as_fractions",
-    "equiv_scale",
-    "to_mixed"
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_benchmark",
+   "prereqs": [
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark"
    ],
-   "problems": 8
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_common_denominator",
+   "prereqs": [
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_common_denominator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_common_numerator",
+   "prereqs": [
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_common_numerator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark|frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_compare_benchmark",
+    "frac_compare_benchmark_by_frac_vs_benchmark"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_common_denominator",
+   "prereqs": [
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_denominator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_common_numerator",
+   "prereqs": [
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_numerator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_distance_to_one",
+   "prereqs": [
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_distance_to_one"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed|frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_benchmark_by_frac_vs_benchmark"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark_by_frac_vs_benchmark"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:convert|convert_by_sum",
+   "prereqs": [
+    "convert_by_sum"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark|frac_compare_benchmark_by_benchmark_nearest",
+   "prereqs": [
+    "frac_compare_benchmark",
+    "frac_compare_benchmark_by_benchmark_nearest"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_common_denominator",
+   "prereqs": [
+    "frac_compare_benchmark_by_benchmark_nearest",
+    "frac_compare_common_denominator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_common_numerator",
+   "prereqs": [
+    "frac_compare_benchmark_by_benchmark_nearest",
+    "frac_compare_common_numerator"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_distance_to_one",
+   "prereqs": [
+    "frac_compare_benchmark_by_benchmark_nearest",
+    "frac_compare_distance_to_one"
+   ],
+   "takes": "a problem both methods solve",
+   "produces": "the method to use",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   }
  ],
  "notes": [
-  "141 one-problem skills not taught in their own right, left out",
-  "180 methods with no step of their own, practice of the skills they use",
-  "9 cases taught separately, skills of their own",
-  "1 skills with no worked solution of their own, so step 1 writes one of ours: dec_notation"
+  "146 one-problem skills not taught in their own right, left out",
+  "101 methods with no step of their own, practice of the skills they use",
+  "9 cases taught separately, skills of their own"
  ],
  "subject": "grade4"
 }
