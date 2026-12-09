@@ -9,15 +9,14 @@ steps on the same figure, and returns one ref per fact of the result, in its ord
 propositions before its own in Book I, so no proof assumes what it proves (P "No circular solutions").
 Points a proof constructs are named by `fresh`, apart from every name in the figure.
 """
+import trace
 from trace import P, Ref, proof  # noqa: F401
 
 eq, gt, seg, ang, tri = P.eq, P.gt, P.seg, P.ang, P.tri
 
 
 def fresh(t, k=1):
-    used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens)
-    out = [c for c in "GHKLMNPQRSTUVWXYZEF" if c not in used][:k]
-    assert len(out) == k, "no letters left"
+    out = trace.fresh(t, k, prefer="GHKLMNPQSTUVWXYZEF")
     return out if k > 1 else out[0]
 
 

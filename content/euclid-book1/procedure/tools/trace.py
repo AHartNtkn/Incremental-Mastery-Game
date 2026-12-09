@@ -81,6 +81,23 @@ def _ref_of(i, rule):
     return i.ref
 
 
+# The names a new point may take: the capitals (not R, the right angle), then the small letters, then the Greek
+# small letters. Every tool that names a point it constructs takes names from here through `fresh`.
+NAMES = [c for c in "ABCDEFGHIJKLMNOPQSTUVWXYZ"] + [c for c in "abcdefghijklmnopqrstuvwxyz"] + \
+    [c for c in "αβγδεζηθικλμνξοπρστυφχψω"]
+
+
+def fresh(t, k=1, avoid=(), prefer=""):
+    """k names no point of the trace, no name a cited proof reserved, and nothing in `avoid` uses, the names in
+    `prefer` first, as a list."""
+    used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(avoid) | \
+        set(getattr(t, "givens", ()) or ())
+    order = list(prefer) + [c for c in NAMES if c not in prefer]
+    out = [c for c in order if c not in used][:k]
+    assert len(out) == k, "no names left"
+    return out
+
+
 def pt(name, x, y):
     return {"pt": name, "at": [round(x, 9), round(y, 9)]}
 

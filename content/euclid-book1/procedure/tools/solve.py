@@ -45,7 +45,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from trace import P, Ref, Trace, pt  # noqa: E402
+import trace  # noqa: E402
+from trace import P, Ref, Trace, pt, fresh as trace_fresh  # noqa: E402
 import purposes  # noqa: E402
 
 E, eq, gt, seg, ang, tri = P.E, P.eq, P.gt, P.seg, P.ang, P.tri
@@ -935,10 +936,7 @@ def pick(ref, fact):
 
 def fresh_names(t, k, avoid=""):
     """k letters no point of the trace (or `avoid`) is named by, in order."""
-    used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(avoid)
-    out = [c for c in "EFGHKLMNPQRSTUVWXYZ" if c not in used][:k]
-    assert len(out) == k, "no letters left"
-    return out
+    return trace_fresh(t, k, avoid=avoid, prefer="EFGHKLMNPQSTUVWXYZ")
 
 
 def greater_square(t, fact, at=None):

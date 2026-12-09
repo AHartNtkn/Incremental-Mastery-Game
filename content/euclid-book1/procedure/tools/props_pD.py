@@ -5,6 +5,7 @@ import math as _d_math
 
 _d_quad = P.quad
 _d_par = P.par
+import trace
 from trace import pt as _d_pt, PROOFS as _d_PROOFS
 
 
@@ -13,8 +14,7 @@ def _d_fresh(t, k=1, avoid=""):
     used = set(t.points) | set(t.coords) | set(t.givens) | set(avoid) | set(t.__dict__.get("reserved", ())) | {"R"}
     # the capitals first (props.fresh's order); a proof that constructs more points than they hold (I.47 inside a
     # rider, the lemmas on squares inside a supposition) goes on to small letters
-    out = [c for c in "GHKLMNPQRSTUVWXYZEF" + "abcdefghkmnpqrstuvwxyz" + "αβγδεζηθκλμνξπρστυφχψω" if c not in used][:k]
-    assert len(out) == k, "no letters left"
+    out = trace.fresh(t, k, avoid=used, prefer="GHKLMNPQSTUVWXYZEF")
     return out if k > 1 else out[0]
 
 

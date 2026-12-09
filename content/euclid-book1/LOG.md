@@ -66,6 +66,24 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
     step that takes a place from a continuum (`FREE`) or the traces open suppositions, which the search
     does not.
 
+11. **What job 2 solves, and how far** (settled 12-09 from DOMAIN's trace test and P step 2). (a) Every item
+   in `procedure/domain/collect/solve_these.json` is in D: the trace test admitted it, and for an item whose
+   known solutions cite later books the model test (note 141) shows a solution from Book I alone exists. So
+   every item gets one, from Book I alone. A result of a later book that it needs is proved inside it from
+   Book I, as a lemma in `procedure/tools/lemmas/` written once and used as one step with its own solution
+   beneath (P step 2). Length is no reason to leave an item unwritten. An item for which no Book I route is
+   found is written up as a precise problem (CLAUDE.md, "State the problem first"), never skipped. (b) An
+   item whose statement itself asserts a ratio, a proportion or similarity, asks to compute a number, or
+   asks only to define or state something is out of D (DOMAIN, "An item is out"). Its presence is a
+   collection error: job 2 lists its id and the DOMAIN clause in `procedure/solutions/to_collection.json`
+   and writes no solution for it. (c) A solution reaches
+   everything the item asks, under every hypothesis it states and in every configuration its figure can
+   take: where the steps differ with the configuration (an angle acute, right or obtuse, a point within or
+   without), each configuration is its own trace, on its own figure, opening with the step that recognises
+   it, since a step left out is a skill that may never be found (P step 2). A trace under another of the
+   item's hypotheses (alternatives, a converse, a locus's other direction, each case of a classification) carries its own givens and goal (`t.goal`;
+   `tools/build.py` records them).
+
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage
 writes into dag.json (`open_keys`, with `complete` false while any remain): the five picks note 134 C10
 discusses; `ax.not_not`'s pick, open until a trace concludes through a double denial a kind with a rival;

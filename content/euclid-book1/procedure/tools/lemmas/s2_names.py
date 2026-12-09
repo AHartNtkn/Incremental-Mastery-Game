@@ -4,9 +4,7 @@ def s2_names(t, k, avoid=""):
     the step marks its result, and those take letters from the start (props.fresh, solve.fresh_names), so a
     letter chosen from the start before the call can be taken during it."""
     used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens) | set(avoid)
-    out = [c for c in "ZYXWVUTSRQPNMLKHGFE" if c not in used][:k]
-    assert len(out) == k, "no letters left"
-    return out
+    return trace.fresh(t, k, avoid=used, prefer="ZYXWVUTSQPNMLKHGFE" + "zyxwvutsqpnmlkhgfe")
 
 
 def s2_join(t, A, B, reason, at=None):

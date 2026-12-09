@@ -35,7 +35,7 @@ def s6_median_bisects_parallel(t, O, X, Y, Z, x, y, z, eXY, p_low, p_OB, p_Ox, r
         figure = {k: pt(k, *m[k]) for k in {nO, nY, nx, ny, nz} | set(lO + lx + lB)}
         # its name: one the problem's own points do not have, so the argument names no point of the problem
         # but its own (the trace's other letters name points of earlier arguments, out of this figure)
-        nw = next(c for c in "EFGHKLMNPQSTUVWXYZ" if c not in figure and c not in t.givens)
+        nw = next(c for c in "EFGHKLMNPQSTUVWXYZ" + "".join(trace.NAMES) if c != "R" and c not in figure and c not in t.givens)
 
         def supposed(longer):
             f = dict(figure)

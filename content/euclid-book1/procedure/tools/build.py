@@ -28,6 +28,7 @@ no solution is listed and left out of the bank, so the dag stage refuses until e
 import collections
 import itertools
 import json
+import os
 import pathlib
 import re
 import sys
@@ -122,6 +123,13 @@ def statement(g):
     return pts, objs, facts, goal
 
 
+def _write(path, text):
+    """Write a file whole: builds run side by side, and one must never read another's half-written file."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def canonical(kind, g):
     """The form of a problem: its statement under the lettering that writes it least, so two problems that
     differ only in their letters get one form. Letters are tried in the classes their uses tell apart."""
@@ -201,10 +209,10 @@ def check_solution(q, kind, g, traces):
         errs.append(f"KIND {kind!r} is not the problem's asks_kind {q['asks_kind']!r}")
     if not traces:
         errs.append("no trace")
-    goal = P.facts_of(g.get("goal")) if g.get("goal") is not None else []
-    if not goal:
+    if g.get("goal") is None or not P.facts_of(g["goal"]):
         errs.append("no goal: g['goal'] states what the problem asks for")
     for m, t in traces:
+        goal = _goal(g, t)
         have = set(concluded(t.steps))
         miss = [f for f in goal if json.dumps(f) not in have]
         if miss:
@@ -217,6 +225,20 @@ def check_solution(q, kind, g, traces):
         if kind == "relation" and goal and json.dumps(goal[-1]) not in concluded(tail):
             errs.append(f"{m}: the last step does not conclude the goal {goal[-1]}")
     return errs
+
+
+def _goal(g, t):
+    """What a trace must conclude: the problem's goal, or, where the problem states several hypotheses (a
+    converse, alternatives, cases it asks to classify), the goal of the one this trace is given (`t.goal`)."""
+    goal = getattr(t, "goal", None)
+    return P.facts_of(goal if goal is not None else g.get("goal")) if (goal is not None or g.get("goal")) else []
+
+
+def _own_givens(g, t):
+    """A trace's givens where they are not the problem's first hypotheses, else None."""
+    mine = {k: v for k, v in t.givens.items() if k != "goal"}
+    first = {k: v for k, v in g.items() if k != "goal"}
+    return None if json.dumps(mine, sort_keys=True) == json.dumps(first, sort_keys=True) else mine
 
 
 def write(qid, q, ns):
@@ -238,7 +260,9 @@ def write(qid, q, ns):
     form_text, mp = canonical(kind, g)
     givens = {k: v for k, v in g.items() if k != "goal"}
     bank = {"id": qid, "family": None, "givens": givens, "goal": P.facts_of(g["goal"]),
-            "traces": [{"method": m, "steps": t.steps, "calls": t.calls, "taken": []} for m, t in traces]}
+            "traces": [{"method": m, "steps": t.steps, "calls": t.calls, "taken": []} |
+                       ({"givens": _own_givens(g, t), "goal": _goal(g, t)} if _own_givens(g, t) is not None else {})
+                       for m, t in traces]}
     return form_text, mp, bank
 
 
@@ -270,7 +294,7 @@ def main(ids=None):
                         "notation": None, "goal": form[3]}
         bank["family"] = fid
         bank["lettering"] = mp
-        (out / f"{qid}.json").write_text(json.dumps(bank, ensure_ascii=False) + "\n")
+        _write(out / f"{qid}.json", json.dumps(bank, ensure_ascii=False) + "\n")
     if not ids:
         # the bank holds exactly the solved collected problems
         keep = {f"{i}.json" for i in todo if i not in failed}
@@ -283,7 +307,7 @@ def main(ids=None):
         f = json.loads(p.read_text()).get("form")
         if f:
             fams[f["id"]] = f
-    fam_path.write_text(json.dumps(sorted(fams.values(), key=lambda f: f["id"]), indent=1, ensure_ascii=False) + "\n")
+    _write(fam_path, json.dumps(sorted(fams.values(), key=lambda f: f["id"]), indent=1, ensure_ascii=False) + "\n")
     solved = len(todo) - len(failed)
     print(f"build: {solved} solved, {len(failed)} refused, {len(qs) - len(have)} of {len(qs)} collected problems have no solution yet")
     for qid, e in sorted(failed.items()):

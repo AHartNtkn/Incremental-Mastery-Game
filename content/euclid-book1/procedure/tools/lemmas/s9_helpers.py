@@ -9,9 +9,7 @@ def s9_letters(t, k, avoid=""):
     """k letters no point of the trace (or `avoid`) is named by: fresh_names' order, then the capitals it leaves
     out, never R (the right angle's term)."""
     used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens) | set(avoid)
-    out = [c for c in "EFGHKLMNPQSTUVWXYZOIJABCD" if c not in used][:k]
-    assert len(out) == k, "no letters left"
-    return out
+    return trace.fresh(t, k, avoid=used, prefer="EFGHKLMNPQSTUVWXYZOIJABCD")
 
 
 def s9_extras(t, facts, named):

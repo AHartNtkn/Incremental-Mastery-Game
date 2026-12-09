@@ -4,6 +4,7 @@
 import math as _m
 
 _par = P.par
+import trace  # noqa: E402
 from trace import pt  # noqa: E402
 
 
@@ -25,10 +26,7 @@ def _pc_fresh(t, avoid=()):
             return c
     except AssertionError:
         pass
-    for c in "GHKLMNPQRSTUVWXYZEF" + "ABCDIJO":
-        if c not in used:
-            return c
-    raise AssertionError("no letters left")
+    return trace.fresh(t, 1, avoid=used, prefer="GHKLMNPQSTUVWXYZEFABCDIJO")[0]
 
 
 def _pc_between(t, a, b, c):

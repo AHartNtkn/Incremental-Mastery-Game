@@ -2,6 +2,7 @@
 # one (tools/props.py). This file runs in props.py's namespace: proof, P, Ref, fresh, byfact, pick, pt_of and
 # the term helpers eq, gt, seg, ang, tri.
 import math as _pa_m
+import trace as _pa_trace
 from trace import pt as _pa_pt
 
 
@@ -11,8 +12,7 @@ def _pa_names_of(t, k, avoid=()):
     """k letters that name no point of the trace, nor any in `avoid`, nor the point of any construction
     whose proof is being written (named by the step that cites it, it is not in the figure yet)."""
     used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens) | set(avoid) | {n for n, _ in t.__dict__.get("_pending", [])}
-    out = [c for c in "WZTVUNSLMYXQKHPGFEOJDCBA" if c not in used][:k]
-    assert len(out) == k, "no letters left"
+    out = _pa_trace.fresh(t, k, avoid=used, prefer="WZTVUNSLMYXQKHPGFEOJDCBA")
     return out if k > 1 else out[0]
 
 

@@ -22,7 +22,7 @@ def s5_tangent_right(t, k, O, P, T, U, W, touch, reason, radius=None):
         if tt != p and radius is None:
             radius = t.step("def.circle", [k, O, P, T], f"{tt} is on the circle with centre {o} through {p}, so {o}{tt} equals {o}{p}")
         used = set(t.coords) | set(t.points)
-        f = next(c for c in "FGHKLMNPQSVXYZ" if c not in used and c not in (o, p, tt, u, w))
+        f = trace.fresh(t, 1, avoid=used | {o, p, tt, u, w}, prefer="FGHKLMNPQSVXYZ")[0]
 
         def figure(obtuse):
             fg = {o: pt(o, 0.2, 0.2), tt: pt(tt, 0.45, 0.25) if obtuse else pt(tt, 0.6, 0.2)}

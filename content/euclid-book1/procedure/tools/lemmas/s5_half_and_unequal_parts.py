@@ -21,7 +21,7 @@ def s5_half_and_unequal_parts(t, A, Q, M, B, half, reason):
         new = lambda: fresh_names(t, 1, avoid="R")[0]
         R = {a: A, q: Q, mm: M, b: B}
         nE = new()
-        nF = next(c for c in "EFGHKLMNPQSTUVWXYZ" if c not in set(t.points) | set(t.coords) | {nE, "R"})
+        nF = trace.fresh(t, 1, avoid={nE}, prefer="EFGHKLMNPQSTUVWXYZ")[0]
         sq = t.tool("c.I46", [M, Q], nE + nF, f"on {mm}{q} describe the square {mm}{q}{nE}{nF}")
         E, F = t.points[nE], t.points[nF]
         R.update({nE: E, nF: F})
