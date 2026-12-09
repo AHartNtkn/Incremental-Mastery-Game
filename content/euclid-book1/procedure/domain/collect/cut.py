@@ -16,12 +16,18 @@ cut_fixes.json then records what reading each cut found:
   "bare"   places whose cut holds only the problem as stated, with no solution: not solved;
   "end"    places whose solution goes on past where the rules above stop it: its last line.
 
-Where the source prints its solutions apart from the problems (a part whose "solutions" has another "where"),
-cut_fixes.json "apart" gives, for each place it solves, the first and last line of its solution; a place of such
-a part that "apart" does not name is not solved there.
+  "lines"  places whose solution does not start at the place's line (several places on one line, or a solution
+           printed further on): its first and last line.
 
-Running heads (a page's title line, which can name the book) are left out of the text, since job 2 must not see
-where a problem came from (procedure/tasks.md).
+Where the source prints its solutions apart from the problems (a part whose "solutions" has another "where"),
+cut_fixes.json "lines" gives, for each place it solves, the first and last line of its solution; a place of such
+a part that "lines" does not name is not solved there.
+
+Job 2 must not see where a problem came from (procedure/tasks.md), so the text leaves out what can say so: a page's
+running head, a title line in capitals, a page number alone, a scanner's watermark, a footnote sending the reader
+to a book or journal, and a citation of the examination that set the problem, such as "(Cam. Ex. Pap. 1861)". Each
+of cut_fixes.json's "names", the authors and examining bodies that reading the cuts found named in them, is
+replaced by a dash.
 
 A place is named by its number, or by <number>@<line> where a transcript uses one number for two places.
 
@@ -33,9 +39,9 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-HEAD = re.compile(r'^\s*(P[RE]O[PF](OSITION)?\b|PROBLEM\b|THEOREM\b|COR(OLLARY)?\b|Cor\.\s|SCHOLIUM|Sch(olium)?\.|NOTE\b|'
+HEAD = re.compile(r'^\s*(P[RBEK][O0][PF](OSITION)?\b|P[bk]op\.|PROBLEM\b|THEOREM\b|COR(OLLARY)?\b|Cor\.\s|SCHOLIUM|Sch(olium)?\.|NOTE\b|'
                   r'Note\b|EXERCISES?\b|Exercises\b|EXAMPLES?\b|DEFINITIONS?|APPENDIX|SECTION\b|LECTURE|Ex\.\s*\d+|'
-                  r'Example\s+\d+|Proposition\s+[IVXLC\d]+|Prop\.\s*[IVXLC\d]+)')
+                  r'Example\s+\d+|Proposition\s+[IVXLC\d]+|Prop\.\s*[IVXLC\d]+|1[89]\d\d\s*\.?\s*$)')
 END = re.compile(r'(Q\s*[.,]\s*E\s*[.,]\s*[DF]\b|[Ww]hich was to be (proved|done|shewn|shown|demonstrated))')
 GOON = re.compile(r'^\s*(Case|CASE|Again|Or\b|Similarly|Second|Secondly|Next|\(\d\)|\d\.|If\b|Otherwise|Also|'
                   r'In (the|like)|Hence|But)')
@@ -48,6 +54,25 @@ def running_head(line):
     words = [w for w in re.findall(r"[A-Za-z][A-Za-z']{3,}", t) if re.search(r'[AEIOUaeiou]', w)]
     return len(letters) >= 6 and sum(c.islower() for c in letters) <= len(letters) * 0.3 and \
         any(sum(c.isupper() for c in w) >= 3 for w in words)
+
+
+# a page's title on a line of its own, in capitals; words a solution itself puts in capitals are kept
+KEEP = re.compile(r"^\W*(CONSTRUCTION|CONST|PROOF|DEM|OTHERWISE|DEMONSTRATION|ANALYSIS|SYNTHESIS|ALGEBRAICAL|"
+                  r"CORRESPONDING|NOTE|CASE|COR|SCHOLIUM|CONVERSE|DISCUSSION|HENCE|THEREFORE|GIVEN|REQUIRED|TO PROVE)")
+
+
+def title_line(line):
+    t = line.strip()
+    if re.search(r'[a-z=+<>]|\.-\.', t) or KEEP.match(t):
+        return False
+    words = [w for w in re.findall(r"[A-Z][A-Z']{3,}", t) if re.search(r'[AEIOU]', w) and not re.fullmatch(r'[A-H]+', w)]
+    return bool(words) and len(re.sub(r'[^A-Z]', '', t)) >= 7
+
+
+def page_mark(line):
+    """A page number alone, or a scanner's watermark."""
+    t = line.strip()
+    return bool(re.fullmatch(r'[\[(\]I|]?\s*\d{2,3}\s*[\])\]J|]?\.?', t)) or bool(re.search(r'Digiti[sz]ed by|y Google$', t))
 
 
 def question_number(number, in_place_exam):
@@ -79,21 +104,39 @@ def cut(lines, a, hard, n):
         if HEAD.match(t) or (nxt and nxt.match(t) and
                              sum(c.islower() for c in t) >= sum(c.isupper() for c in t)):
             return i - 1
-        if END.search(t):
-            j = i
+        last = i if END.search(t) else i + 1 if i < hard - 1 and END.search(t + " " + lines[i]) else None
+        if last:   # the words may break across two lines
+            j = last
             while j < hard - 1 and not lines[j].strip():
                 j += 1
             if j >= hard - 1 or not GOON.match(lines[j]):
-                return i
+                return last
     return hard - 1
 
 
-def text(lines, a, b):
-    body = [t.rstrip() for t in lines[a - 1:b] if not running_head(t)]
-    return re.sub(r'\n{3,}', '\n\n', "\n".join(body)).strip()
+# where a problem was set, cited in brackets after it, e.g. "(Cam. Ex. Pap. 1861)"
+CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\bPaper\b|Exam|\bUniv|Senate|Tripos|Matric)"
+                   r"[^(){}\[\]]{0,200}?([)}\]]|$)")
+# a footnote sending the reader to a book or journal
+FOOTNOTE = re.compile(r"^\s*[*\u2020\u2021\u2666\u2022\u00bb'\"]+\s*.*\b(See|see|Vide|vide|Journal|Proc|Transactions|"
+                      r"Magazine|edition|Sequel|p\.|pp\.|vol\.|Vol\.)")
 
 
-def main(dirs):
+# the same, where the scan lost the opening bracket: "... Ex Pap 1866 )"
+CITED_OPEN = re.compile(r"(\S+[ \t]+){0,2}\S*\bPaps?\b[ \t,.]*[\w'\"^]{0,6}[ \t,]*(q[ \t.]*\d+)?[ \t]*[)\]}^]")
+
+
+def text(lines, a, b, names=()):
+    body = [t.rstrip() for t in lines[a - 1:b]
+            if not (running_head(t) or title_line(t) or page_mark(t) or FOOTNOTE.match(t))]
+    out = CITED_OPEN.sub("", CITED.sub("", "\n".join(body)))
+    for n in names:
+        out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b", "—", out)
+    return re.sub(r'\n{3,}', '\n\n', out).strip()
+
+
+def cuts(dirs):
+    """({part: {place: {lines, text, hard}}}, faults); hard is the last line the place's cut could reach."""
     sources = {s["id"]: s for s in json.loads((HERE / "sources.json").read_text())}
     fixes = json.loads((HERE / "cut_fixes.json").read_text())
     copies, placed = {}, {}
@@ -108,7 +151,7 @@ def main(dirs):
         q = {p["part"]: p for p in sources[source]["parts"]}[part]
         sol = q.get("solutions") or {}
         in_place = q["kind"] == "worked example" or sol.get("where") == "after each question"
-        apart = fixes["apart"].get(key, {})
+        apart = fixes["lines"].get(key, {})
         if not in_place and not apart:
             continue
         head, rs = rows(f)
@@ -127,23 +170,29 @@ def main(dirs):
             for n in set(fixes[kind].get(key, {})) - numbers:
                 errs.append(f"cut_fixes.json {kind} {key}: {n} is no place")
         for n in set(apart) - numbers:
-            errs.append(f"cut_fixes.json apart {key}: {n} is no place")
+            errs.append(f"cut_fixes.json lines {key}: {n} is no place")
         bounds = sorted(placed[doc] | {q["lines"][1] + 1})
         got = {}
         for n, (_, at) in zip(keys, rs):
-            if in_place:
+            if n in apart:
+                a, b = apart[n]
+                got[n] = {"lines": [a, b], "text": text(lines, a, b, fixes["names"]), "hard": b, "doc": doc}
+            elif in_place:
                 if n in fixes["bare"].get(key, []):
                     continue
                 hard = min([b for b in bounds if b > at] or [at + 1])
                 b = fixes["end"].get(key, {}).get(n) or cut(lines, at, hard, question_number(n, q["kind"] != "worked example"))
-                got[n] = {"lines": [at, b], "text": text(lines, at, b)}
-            elif n in apart:
-                a, b = apart[n]
-                got[n] = {"lines": [a, b], "text": text(lines, a, b)}
+                got[n] = {"lines": [at, b], "text": text(lines, at, b, fixes["names"]), "hard": hard - 1, "doc": doc}
         out[key] = got
+    return out, errs
+
+
+def main(dirs):
+    out, errs = cuts(dirs)
     if errs:
         print("\n".join(errs))
         sys.exit(1)
+    out = {k: {n: {"lines": o["lines"], "text": o["text"]} for n, o in v.items()} for k, v in out.items()}
     (HERE / "solutions.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"{sum(len(v) for v in out.values())} places solved, in {len(out)} parts")
 
