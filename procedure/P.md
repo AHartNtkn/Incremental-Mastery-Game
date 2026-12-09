@@ -46,13 +46,12 @@
 
 **A skill isn't one problem's quirk.** A step that only one collected problem needs, because of something unusual about that problem, is not a skill of the subject unless the subject's material teaches it in its own right. Steps like that are left out, and the problem's other steps still count for the skills they use.
 
-**Naming the skill each step uses.** Step 3 groups steps by the skill each one uses, so everyone writing solutions has to name a step's skill the same way. The subject publishes a list of the skills its solutions use, each with what it takes in and what it produces, and every step names one skill from that list:
+**Naming the skill each step uses.** Step 3 groups steps by the skill each one uses, so everyone labelling steps has to name a step's skill the same way. Step 3 keeps a list of the subject's skills, each with what it takes in and what it produces, and labels every step with one skill from that list:
 
 1. A skill is identified by what it takes in and produces, never by a caption or a description.
 2. A fact that applies in different situations, each with its own conditions, is one skill per situation, because a learner can know one and not another. "A year is a leap year if it's divisible by 4 but not by 100, or if it's divisible by 400" is two skills.
 3. A step that only decides which step comes next, or what a step works on, is named by what it decides, not by the option picked. It's a step only where at least two options could actually be used at that point and the learner has to pick one.
-4. Several skills used together as one move are named by the full sequence they stand for.
-5. Reading something already shown on the screen isn't a step.
+4. Reading something already shown on the screen isn't a step.
 
 **Every skill can be done with pieces.** What a skill takes in and what it produces can each be shown as pieces on the screen, and doing the skill is a move on them that the interfaces' rules allow. The skill graph isn't finished while any skill fails this. When one does, a solution copied the source's presentation, and the fix is in the solutions, not in a special component.
 
