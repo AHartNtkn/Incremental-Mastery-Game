@@ -15,7 +15,8 @@ result of an earlier part); it belongs to the place, not to the problem.
 
 Each place has a kind: "worked" (the source's teaching text works it), "solved" (the source sets it and prints a
 full solution or sample student work showing one), "ours" (we wrote it and its solution), "exercise" or "review"
-(set with no full solution printed). Worked, solved and ours places carry the solution's lines.
+(set with no full solution printed). Worked, solved and ours places carry their solutions: each method the place
+shows is a solution of its own (P step 1 stores the source's solution; a second method is a second solution).
 
 problems.json   every problem with every place it was found, solved or not: the collecting job's record, which
                 also answers job 3's yes/no questions (procedure/lookup.py).
@@ -72,10 +73,11 @@ def build():
             errs.append(f"{here}: kind {p['kind']!r}")
         if (p["kind"] in WITH_SOLUTION) != bool(sol):
             errs.append(f"{here}: kind {p['kind']} {'needs' if p['kind'] in WITH_SOLUTION else 'has no'} solution")
-        if sol is not None and not (isinstance(sol, list) and all(isinstance(x, str) and x.strip() for x in sol)):
-            errs.append(f"{here}: a solution is a list of its lines")
-        if sol:
-            where["solution"] = sol
+        methods = sol if sol and isinstance(sol[0], list) else [sol] if sol else []
+        if not all(isinstance(m, list) and m and all(isinstance(x, str) and x.strip() for x in m) for m in methods):
+            errs.append(f"{here}: a solution is a list of its lines (or a list of methods, each such a list)")
+        if methods:
+            where["solutions"] = methods
         if not givens:
             errs.append(f"{here}: no givens")
         if (p["source"], p["ref"]) in seen_refs:
@@ -106,13 +108,13 @@ def blind(out):
     for p in out:
         sols, texts = [], set()
         for w in p["found"]:
-            if "solution" not in w:
-                continue
-            text = "\n".join(w["solution"])
-            if text in texts:
-                continue
-            texts.add(text)
-            sols.append({"id": "s" + digest(w["source"], w["ref"])[:8], "ours": w["kind"] == "ours", "text": text})
+            for i, m in enumerate(w.get("solutions", [])):
+                text = "\n".join(m)
+                if text in texts:
+                    continue
+                texts.add(text)
+                key = (w["source"], w["ref"]) if i == 0 else (w["source"], w["ref"], i)
+                sols.append({"id": "s" + digest(*key)[:8], "ours": w["kind"] == "ours", "text": text})
         if sols:
             sols.sort(key=lambda s: s["id"])
             res.append({"id": "q" + digest(p["id"])[:10], "form": p["form"], "gives_what": p["gives"],

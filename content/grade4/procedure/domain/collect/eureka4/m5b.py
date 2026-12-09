@@ -351,12 +351,15 @@ W("M5 L27 CD P1 2 2/6 vs 2 3/12", "frac_compare", x="2 2/6", y="2 3/12", solutio
     "2/6 = 4/12",
     "2 2/6 > 2 3/12"])
 W("M5 L27 CD P2 4 3/4 vs 23/5", "frac_compare", x="4 3/4", y="23/5", solution=[
-    "23/5 = 4 3/5",
-    "both have 4 ones and the numerators are the same; fourths are bigger than fifths, so 3/4 > 3/5",
-    "area models: a square cut into fourths by vertical lines, fifths drawn across it horizontally; a square cut into fifths, fourths drawn across it: twentieths",
-    "3/4 = 15/20 and 3/5 = 12/20",
-    "15/20 > 12/20",
-    "4 3/4 > 4 3/5 = 23/5"])
+    ["23/5 = 4 3/5",
+     "both have 4 ones and the numerators are the same; fourths are bigger than fifths, so 3/4 > 3/5",
+     "4 3/4 > 4 3/5 = 23/5"],
+    ["23/5 = 4 3/5",
+     "area models: a square cut into fourths by vertical lines, fifths drawn across it horizontally; a square cut into fifths, fourths drawn across it: twentieths",
+     "3/4 = 15/20 and 3/5 = 12/20",
+     "15/20 > 12/20",
+     "4 3/4 > 4 3/5 = 23/5"],
+])
 W("M5 L27 CD P2 2 2/3 vs 2 3/5", "frac_compare", x="2 2/3", y="2 3/5", solution=[
     "area models: thirds crossed with fifths make fifteenths",
     "2/3 = 10/15",
@@ -469,10 +472,11 @@ W("M5 L29 CD P2", "frac_estimate_sum", x="8 9/10", y="2 4/8", solution=[
     "9 + 2 1/2 = 11 + 1/2 = 11 1/2",
     "8 9/10 was rounded up by 1/10, so the actual sum is 1/10 less than the estimate"])
 W("M5 L29 CD P3", "frac_estimate_difference", x="15/4", y="22/7", solution=[
-    "15/4 = (3 × 4/4) + 3/4 = 3 3/4; 22/7 = (3 × 7/7) + 1/7 = 3 1/7",
-    "to the nearest one: 3 1/7 rounds to 3 and 3 3/4 to 4; 4 − 3 = 1",
-    "more precisely: 3 3/4 rounds to 3 1/2 and 3 1/7 to 3; the estimated difference is 1/2",
-    "number lines: 1/2 is closer, since a little was taken from each number"])
+    ["15/4 = (3 × 4/4) + 3/4 = 3 3/4; 22/7 = (3 × 7/7) + 1/7 = 3 1/7",
+     "to the nearest one: 3 1/7 rounds to 3 and 3 3/4 to 4; 4 − 3 = 1"],
+    ["15/4 = (3 × 4/4) + 3/4 = 3 3/4; 22/7 = (3 × 7/7) + 1/7 = 3 1/7",
+     "to the nearest half: 3 3/4 rounds to 3 1/2 and 3 1/7 to 3; the estimated difference is 1/2"],
+])
 W("M5 L29 CD P4 sum", "frac_estimate_sum", x="18 7/12", y="17 3/8", solution=[
     "18 7/12 is close to 18 1/2; 17 3/8 is close to 17 1/2",
     "18 1/2 + 17 1/2 = 35 + (1/2 + 1/2) = 36"])
@@ -1196,11 +1200,13 @@ W("M5 L41 AP", "part_plus_times", kind="solved", a="2 75/100", k=5, solution=[
     "= 16 50/100",
     "= 16 1/2"])
 W("M5 L41 CD P1 sixths", "frac_run_sum", n=6, solution=[
-    "the fractions in order: 0/6, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6",
-    "0/6 + 1/6 + 2/6 + 3/6 + 4/6 + 5/6 + 6/6 = 21/6; number bond: 21/6 split into 18/6 and 3/6",
-    "= 3 3/6",
-    "again, in pairs that make 1: 0/6 with 6/6, 1/6 with 5/6, 2/6 with 4/6, and 3/6 left",
-    "3 × 6/6 + 3/6 = 3 1/2"])
+    ["the fractions in order: 0/6, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6",
+     "0/6 + 1/6 + 2/6 + 3/6 + 4/6 + 5/6 + 6/6 = 21/6; number bond: 21/6 split into 18/6 and 3/6",
+     "= 3 3/6"],
+    ["the fractions in order: 0/6, 1/6, 2/6, 3/6, 4/6, 5/6, 6/6",
+     "in pairs that make 1: 0/6 with 6/6, 1/6 with 5/6, 2/6 with 4/6, and 3/6 left",
+     "3 × 6/6 + 3/6 = 3 1/2"],
+])
 W("M5 L41 CD P1 fourths", "frac_run_sum", n=4, solution=[
     "(0/4 + 4/4) + (1/4 + 3/4) + 2/4 = 2 2/4"])
 W("M5 L41 CD P1 fifths", "frac_run_sum", n=5, solution=[

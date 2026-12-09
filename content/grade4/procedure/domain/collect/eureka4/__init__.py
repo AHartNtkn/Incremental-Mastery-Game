@@ -8,7 +8,8 @@ ref       "M<k> L<n> <part>": CD P<j> for the Concept Development's Problem j (a
           student Problem Set the lesson prints, and so on, with enough to find the place again.
 kind      "worked" where the teaching text works the problem (Concept Development); "solved" where the edition
           prints a solution or sample student work for a problem it sets (Application Problem, sample Problem Set).
-solution  the solution as the edition shows it, one entry per line it writes, over the things themselves: the
+solution  the solution as the edition shows it (where it shows more than one method, a list of them, each a
+          complete solution, in the order the edition shows them), one entry per line it writes, over the things themselves: the
           values, figures and relations it works on, with the story's people and objects left out (P "A source's
           story is presentation") and in our own words where the edition's are not needed. Nothing is added
           that the edition does not show, and nothing it shows is left out.
@@ -24,7 +25,9 @@ def make(module):
     def W(ref, form, solution, kind="worked", **givens):
         assert ref.startswith(f"M{module} "), ref
         assert kind in ("worked", "solved"), kind
-        assert solution and all(isinstance(x, str) and x for x in solution), ref
+        methods = solution if solution and isinstance(solution[0], list) else [solution]
+        assert all(m and all(isinstance(x, str) and x for x in m) for m in methods), ref
+        solution = [list(m) for m in methods] if len(methods) > 1 else list(solution)
         PROBLEMS.append({"source": "EM4", "ref": ref, "form": form, "kind": kind, "givens": givens,
-                         "solution": list(solution)})
+                         "solution": solution})
     return W

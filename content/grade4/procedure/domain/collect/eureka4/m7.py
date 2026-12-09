@@ -53,9 +53,13 @@ W("M7 L1 CD P1 15 lb 3 × 5", "convert", q=15, unit="lb", to="oz", solution=[
     "ounces in 5 lb, from the table, multiplied by 3",
     "15 lb = 240 oz"])
 W("M7 L1 CD P1 12 lb 10 oz", "convert_compound", q="12 lb 10 oz", to="oz", solution=[
-    "convert the pounds to ounces, then add 10 oz",
-    "12 × 16 oz = 192 oz (or the table's ounces in 10 lb and in 2 lb added)",
-    "192 oz + 10 oz = 202 oz"])
+    ["convert the pounds to ounces, then add 10 oz",
+     "12 × 16 oz = 192 oz",
+     "192 oz + 10 oz = 202 oz"],
+    ["convert the pounds to ounces, then add 10 oz",
+     "from the table: 10 lb = 160 oz and 2 lb = 32 oz; 160 oz + 32 oz = 192 oz",
+     "192 oz + 10 oz = 202 oz"],
+])
 W("M7 L1 CD P2 1 yd", "unit_ratio", a="yd", b="ft", solution=[
     "a yardstick is 36 in, a foot ruler 12 in",
     "3 foot rulers equal 1 yardstick: 1 yd = 3 ft"])

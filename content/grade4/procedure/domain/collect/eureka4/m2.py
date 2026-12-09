@@ -53,10 +53,11 @@ W("M2 L1 CD P2 2,500 m", "convert_to_mixed", q=2500, unit="m", to="km", solution
     "two groups of 1,000 m make 2 km, and 500 m are left",
     "2,500 m = 2 km 500 m"])
 W("M2 L1 CD P3 5 km + 2,500 m", "mixed_sum", unit="any", xs=["5 km", "2,500 m"], solution=[
-    "the units must be the same to add",
-    "2,500 m = 2 km 500 m; 5 km + 2 km 500 m = 7 km 500 m",
-    "5 km = 5,000 m; 5,000 m + 2,500 m = 7,500 m = 7 km 500 m",
-    "7,500 m and 7 km 500 m are equal: 7 km = 7,000 m and 7,000 m + 500 m = 7,500 m"])
+    ["the units must be the same to add",
+     "2,500 m = 2 km 500 m; 5 km + 2 km 500 m = 7 km 500 m"],
+    ["the units must be the same to add",
+     "5 km = 5,000 m; 5,000 m + 2,500 m = 7,500 m = 7 km 500 m"],
+])
 W("M2 L1 CD P3 A", "mixed_sum", unit="any", xs=["1 km 734 m", "4 km 396 m"], solution=[
     "added in columns, km under km and m under m: 1 km + 4 km = 5 km, 734 m + 396 m = 1,130 m",
     "5 km 1,130 m; 1,130 m split as 1 km and 130 m",
@@ -171,9 +172,11 @@ W("M2 L2 CD P1 2,500 g", "convert_to_mixed", q=2500, unit="g", to="kg", solution
     "two groups of 1,000 g make 2 kg, and 500 g are left",
     "2,500 g = 2 kg 500 g"])
 W("M2 L2 CD P2 8 kg + 8,200 g", "mixed_sum", unit="any", xs=["8 kg", "8,200 g"], solution=[
-    "the units must be the same to add",
-    "8,200 g = 8 kg 200 g; 8 kg + 8 kg 200 g = 16 kg 200 g",
-    "8 kg = 8,000 g; 8,000 g + 8,200 g = 16,200 g = 16 kg 200 g"])
+    ["the units must be the same to add",
+     "8,200 g = 8 kg 200 g; 8 kg + 8 kg 200 g = 16 kg 200 g"],
+    ["the units must be the same to add",
+     "8 kg = 8,000 g; 8,000 g + 8,200 g = 16,200 g = 16 kg 200 g"],
+])
 W("M2 L2 CD P2 A", "mixed_sum", unit="any", xs=["25 kg 537 g", "5 kg 723 g"], solution=[
     "added in columns, kg under kg and g under g: 30 kg 1,260 g",
     "1,260 g split as 1 kg and 260 g",

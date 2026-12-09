@@ -1013,10 +1013,11 @@ W("M6 EMA 6c", "compare_with_more", kind="solved", a="32.04 m", d="3.8 m", solut
     "32 4/100 + 3 80/100 = 35 84/100 = 35.84",
     "32.04 m < 35.84 m"])
 W("M6 EMA 6e", "money_sum", kind="solved", a={"penny": 89}, b={"dime": 5}, solution=[
-    "89/100 + 50/100 = 139/100, with 139/100 decomposed as 100/100 and 39/100",
-    "= 1 39/100",
-    "0.89 + 0.50 = 1.39",
-    "$0.89 + $0.50 = $1.39"])
+    ["89/100 + 50/100 = 139/100, with 139/100 decomposed as 100/100 and 39/100",
+     "= 1 39/100"],
+    ["0.89 + 0.50 = 1.39",
+     "$0.89 + $0.50 = $1.39"],
+])
 W("M6 EMA 6f", "same_decimal_more", kind="solved", x="0.7", solution=[
     "the two wholes may not be the same size",
     "if the first whole is larger than the second, each tenth of it is larger than a tenth of the second, so 0.7 of "

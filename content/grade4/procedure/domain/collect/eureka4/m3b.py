@@ -216,14 +216,15 @@ W("M3 L20 PS 5", "quotient", kind="solved", a=72, b=6, solution=[
 
 # ------------------------------------------------------------------ Lesson 21 (TE pp. 293-310)
 W("M3 L21 AP", "rect_side_from_area", kind="solved", area=36, side=2, solution=[
-    "method 1: a rectangle of area 36 with side 2, the other side ?",
-    "the same rectangle split into areas 20 and 16, lengths 10 and 8",
-    "number bond: 36 is 20 and 16",
-    "(20 ÷ 2) + (16 ÷ 2) = 10 + 8 = 18",
-    "method 2: side 2, length 1 ten and 8 ones, areas 20 square units and 16 square units",
-    "(20 ÷ 2) + (16 ÷ 2) = 10 + 8 = 18",
-    "long division: 2 into 36; 1 written, 2 subtracted; 16; 8 written, 16 subtracted, 0 left; quotient 18",
-    "the unknown side is 18"])
+    ["a rectangle of area 36 with side 2, the other side ?",
+     "the same rectangle split into areas 20 and 16, lengths 10 and 8",
+     "number bond: 36 is 20 and 16",
+     "(20 ÷ 2) + (16 ÷ 2) = 10 + 8 = 18",
+     "the unknown side is 18"],
+    ["a rectangle of area 36 with side 2, the other side ?",
+     "long division: 2 into 36; 1 written, 2 subtracted; 16; 8 written, 16 subtracted, 0 left; quotient 18",
+     "the unknown side is 18"],
+])
 W("M3 L21 CD P1", "quotient_remainder", a=37, b=2, solution=[
     "on grid paper: side 2 and length 18 make 36 square units; side 2 and length 19 make 38 square units",
     "so no rectangle of side 2 has area 37; build up as close to 37 as possible, place by place",
@@ -463,9 +464,11 @@ W("M3 L23 CD P1 3 of 54", "divides_test", k=3, n=54, solution=[
     "54 ÷ 3 in long division: 1 written, 3 subtracted; 24; 8 written, 24 subtracted, 0 left; 18",
     "no remainder: 54 = 3 × 18, so 3 is a factor of 54"])
 W("M3 L23 CD P1 2 of 54", "divides_test", k=2, n=54, solution=[
-    "54 ÷ 2 in long division: 2 written, 4 subtracted; 14; 7 written, 14 subtracted, 0 left; 27",
-    "or: 2 is a factor of every even number, and 54 is even",
-    "2 is a factor of 54"])
+    ["54 ÷ 2 in long division: 2 written, 4 subtracted; 14; 7 written, 14 subtracted, 0 left; 27",
+     "2 is a factor of 54"],
+    ["2 is a factor of every even number, and 54 is even",
+     "2 is a factor of 54"],
+])
 W("M3 L23 CD P2 5 of 54", "divides_test", k=5, n=54, solution=[
     "counting by fives, every number ends in 5 or 0",
     "54 does not end in 0 or 5, so 5 is not a factor of 54"])
@@ -484,11 +487,13 @@ W("M3 L23 CD P2 42", "factor_regroup", n=42, a=6, q=7, d=3, solution=[
     "= 2 × 21",
     "= 42"])
 W("M3 L23 CD P3", "factor_regroup", n=72, a=6, q=12, d=3, solution=[
-    "6 × 12 = 72",
-    "72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72",
-    "or: 72 is even, so 2 is a factor; long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 "
-    "subtracted, 0 left; 24; check 24 × 3 = 72; so 3 is a factor",
-    "2 and 3 are factors of 72 because 6 is"])
+    ["6 × 12 = 72",
+     "72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72",
+     "2 and 3 are factors of 72 because 6 is"],
+    ["72 is even, so 2 is a factor",
+     "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72; so 3 is a factor",
+     "2 and 3 are both factors of 72"],
+])
 W("M3 L23 PS 1a", "divides_test", kind="solved", k=2, n=84, solution=[
     "84 is even, and 2 is a factor of every even number: yes"])
 W("M3 L23 PS 1b", "divides_test", kind="solved", k=2, n=83, solution=[
@@ -576,10 +581,13 @@ W("M3 L24 CD P2 24 of 5", "divides_test", k=5, n=24, solution=[
 W("M3 L24 CD P2 24 of 8", "divides_test", k=8, n=24, solution=[
     "8 × 3 = 24: 8 is a factor of 24, so 24 is a multiple of 8"])
 W("M3 L24 CD P2 96 of 3", "divides_test", k=3, n=96, solution=[
-    "long division 96 ÷ 3: 3 written, 9 subtracted; 6; 2 written, 6 subtracted, 0 left; 32",
-    "or: 96 = 12 × 8 = (3 × 4) × 8 = 3 × (4 × 8) = 3 × 32 = 96",
-    "or: 96 = 24 × 4 = (3 × 8) × 4 = 3 × (8 × 4) = 3 × 32 = 96",
-    "no remainder: 3 is a factor of 96, so 96 is a multiple of 3 (and of 32, its partner)"])
+    ["long division 96 ÷ 3: 3 written, 9 subtracted; 6; 2 written, 6 subtracted, 0 left; 32",
+     "no remainder: 3 is a factor of 96, so 96 is a multiple of 3 (and of 32, its partner)"],
+    ["96 = 12 × 8 = (3 × 4) × 8 = 3 × (4 × 8) = 3 × 32 = 96",
+     "3 is a factor of 96, so 96 is a multiple of 3 (and of 32, its partner)"],
+    ["96 = 24 × 4 = (3 × 8) × 4 = 3 × (8 × 4) = 3 × 32 = 96",
+     "3 is a factor of 96, so 96 is a multiple of 3 (and of 32, its partner)"],
+])
 W("M3 L24 CD P3", "factor_regroup", n=60, a=6, q=10, d=3, solution=[
     "60 = 10 × 6",
     "= 10 × (2 × 3)",
@@ -917,11 +925,15 @@ W("M3 L32 AP", "groups_count", kind="solved", t=4194, x=3, solution=[
     ld(4194, 3),
     "1,398 groups of 3"])
 W("M3 L32 CD P1", "groups_count", t=259, x=7, solution=[
-    "tape diagram: 259 as units of 7, how many ?",
-    "25 tens ÷ 7 = 3 tens, 4 tens left (or: 10 sevens = 70, 20 sevens = 140, 30 sevens = 210, 40 sevens too big; "
-    "30 sevens, 49 left)",
-    ld(259, 7),
-    "37 groups of 7"])
+    ["tape diagram: 259 as units of 7, how many ?",
+     "25 tens ÷ 7 = 3 tens, 4 tens left",
+     "long division 259 ÷ 7: 25 tens: 3 written, 21 subtracted, 4 left; 49 ones: 7 written, 49 subtracted, 0 left; quotient 37",
+     "37 groups of 7"],
+    ["tape diagram: 259 as units of 7, how many ?",
+     "10 sevens = 70, 20 sevens = 140, 30 sevens = 210, 40 sevens too big: 30 sevens, 49 left",
+     "long division 259 ÷ 7: 25 tens: 3 written, 21 subtracted, 4 left; 49 ones: 7 written, 49 subtracted, 0 left; quotient 37",
+     "37 groups of 7"],
+])
 W("M3 L32 CD P2", "share_equally", t=249, k=8, solution=[
     "tape diagram: 249 in 8 equal units, one unit ?",
     ld(249, 8),
@@ -1037,11 +1049,14 @@ W("M3 L34 CD P2 at once", "product", a=40, b=22, solution=[
     "22 drawn as disks: 2 tens, 2 ones; × 40, arrows from 2 tens to 8 hundreds and from 2 ones to 8 tens",
     "880"])
 W("M3 L34 CD P3", "product", a=50, b=31, solution=[
-    "50 = 5 × 10: 50 × 31 = 5 × (10 × 31)",
-    "31 drawn as disks: 3 tens, 1 one; 10 times as many: 3 hundreds, 1 ten",
-    "5 times as many: 4 more groups of 3 hundreds 1 ten: 15 hundreds, 5 tens",
-    "10 hundreds changed for 1 thousand: 1 thousand, 5 hundreds, 5 tens = 1,550",
-    "also shown as 10 × (5 × 31), and as 50 × 31 at once (3 tens to 15 hundreds, 1 one to 5 tens)"])
+    ["50 = 5 × 10: 50 × 31 = 5 × (10 × 31)",
+     "31 drawn as disks: 3 tens, 1 one; 10 times as many: 3 hundreds, 1 ten",
+     "5 times as many: 4 more groups of 3 hundreds 1 ten: 15 hundreds, 5 tens",
+     "10 hundreds changed for 1 thousand: 1 thousand, 5 hundreds, 5 tens = 1,550"],
+    ["50 × 31 = 10 × (5 × 31) = 1,550"],
+    ["50 × 31 at once: 3 tens to 15 hundreds, 1 one to 5 tens",
+     "15 hundreds 5 tens = 1,550"],
+])
 W("M3 L34 CD P4", "product", a=50, b=31, solution=[
     "50 × 31 = 50 × (30 + 1) = 50 × 30 + 50 × 1",
     "5 tens × 3 tens = 15 hundreds",
@@ -1186,18 +1201,17 @@ W("M3 L37 CD P3", "product", a=24, b=36, solution=[
 W("M3 L37 CD P4", "product", a=37, b=49, solution=[
     "area model pictured in the mind: side 7 + 30, other side 49"] + two_vertical(37, 49))
 W("M3 L37 PS 1", "product", kind="solved", a=14, b=12, solution=[
-    "area model: side 4 + 10, other side 10 + 2; parts 4 ones × 1 ten, 4 ones × 2 ones, 1 ten × 1 ten, "
-    "1 ten × 2 ones",
-    four_vertical(14, 12),
-    "area model: side 4 + 10, other side 12; parts 4 × 12 and 10 × 12",
-    "vertically: 12 × 14; partial products 48 (4 ones × 12 ones) and 120 (1 ten × 12 ones); sum 168"])
+    ["area model: side 4 + 10, other side 10 + 2; parts 4 ones × 1 ten, 4 ones × 2 ones, 1 ten × 1 ten, 1 ten × 2 ones",
+     "vertically: 12 × 14; partial products 8, 40, 20, 100; sum 168"],
+    ["area model: side 4 + 10, other side 12; parts 4 × 12 and 10 × 12",
+     "vertically: 12 × 14; partial products 48 (4 ones × 12 ones) and 120 (1 ten × 12 ones); sum 168"],
+])
 W("M3 L37 PS 2", "product", kind="solved", a=32, b=43, solution=[
-    "area model: side 2 + 30, other side 40 + 3; parts 2 ones × 4 tens, 2 ones × 3 ones, 3 tens × 4 tens, "
-    "3 tens × 3 ones",
-    four_vertical(32, 43),
-    "area model: side 2 + 30, other side 43; parts 2 × 43 and 30 × 43",
-    "vertically: 43 × 32; partial products 86 (2 ones × 43 ones) and 1,290 (3 tens × 43 ones; worked aside: "
-    "43 × 30, partial products 90 and 1,200); sum 1,376"])
+    ["area model: side 2 + 30, other side 40 + 3; parts 2 ones × 4 tens, 2 ones × 3 ones, 3 tens × 4 tens, 3 tens × 3 ones",
+     "vertically: 43 × 32; partial products 6, 80, 90, 1,200; sum 1,376"],
+    ["area model: side 2 + 30, other side 43; parts 2 × 43 and 30 × 43",
+     "vertically: 43 × 32; partial products 86 (2 ones × 43 ones) and 1,290 (3 tens × 43 ones; worked aside: 43 × 30, partial products 90 and 1,200); sum 1,376"],
+])
 W("M3 L37 PS 3", "product", kind="solved", a=57, b=15, solution=[
     "area model: side 7 + 50, other side 15; parts 7 × 15 and 50 × 15, joined by arrows to the partial products"]
   + two_vertical(57, 15))

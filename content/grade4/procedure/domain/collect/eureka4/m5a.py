@@ -232,9 +232,10 @@ W("M5 L4 CD P3", "equiv_show", x="2/6", y="4/12", solution=[
     "2/6 = (2 × 1/12) + (2 × 1/12) = 4/12",
     "2/6 = 4 × 1/12 = 4/12"])
 W("M5 L4 CD P3 2/3", "equiv_with_denominator", x="2/3", d=12, solution=[
-    "1/3 = 2/6 and 1/6 = 2/12, so 1/3 = 4/12",
-    "2/3 is double 1/3: 2/3 = 8/12",
-    "or: 2/3 = 4/6, and each sixth is 2 twelfths: 4 × 2 = 8, so 2/3 = 8/12"])
+    ["1/3 = 2/6 and 1/6 = 2/12, so 1/3 = 4/12",
+     "2/3 is double 1/3: 2/3 = 8/12"],
+    ["2/3 = 4/6, and each sixth is 2 twelfths: 4 × 2 = 8, so 2/3 = 8/12"],
+])
 W("M5 L4 PS 1b", "smaller_unit_sums", kind="solved", x="1/3", m=2, solution=['each shaded part of the 3-part tape cut into 2 with dashed lines: 1/3 = 1/6 + 1/6', 'each shaded part of the 3-part tape cut into 4 with dashed lines: 1/3 = 1/12 + 1/12 + 1/12 + 1/12'])
 W("M5 L4 PS 1c", "smaller_unit_sums", kind="solved", x="1/4", m=2, solution=['each shaded part of the 4-part tape cut into 2 with dashed lines: 1/4 = 1/8 + 1/8', 'each shaded part of the 4-part tape cut into 3 with dashed lines: 1/4 = 1/12 + 1/12 + 1/12'])
 W("M5 L4 PS 1d", "smaller_unit_sums", kind="solved", x="1/5", m=2, solution=['each shaded part of the 5-part tape cut into 2 with dashed lines: 1/5 = 1/10 + 1/10', 'each shaded part of the 5-part tape cut into 3 with dashed lines: 1/5 = 1/15 + 1/15 + 1/15'])
@@ -379,10 +380,13 @@ W("M5 L6 PS 2b", "equiv_show", kind="solved", x="3/4", y="6/8", solution=[
 
 # ------------------------------------------------------------------ Lesson 7 (TE pp. 93-105)
 W("M5 L7 AP", "equiv_any", kind="solved", x="4/7", solution=[
-    "area model in 7 columns, 4 shaded and bracketed as 4/7",
-    "one dashed line across: 14 parts, 8 shaded, bracketed as 8/14",
-    "4/7 = 8/14",
-    "or: two lines across make 21 parts, 12 shaded: 4/7 = 12/21"])
+    ["area model in 7 columns, 4 shaded and bracketed as 4/7",
+     "one dashed line across: 14 parts, 8 shaded, bracketed as 8/14",
+     "4/7 = 8/14"],
+    ["area model in 7 columns, 4 shaded and bracketed as 4/7",
+     "two dashed lines across: 21 parts, 12 shaded, bracketed as 12/21",
+     "4/7 = 12/21"],
+])
 W("M5 L7 CD P1 1/3", "equiv_scale", x="1/3", k=2, solution=[
     "area model in thirds, 1/3 shaded; one line across",
     "the units become half the size; the number of units in the whole doubles from 3 to 6",
@@ -521,11 +525,15 @@ W("M5 L9 CD P2", "same_unit_fraction", x="2/8", y="3/12", solution=[
     "3/12 = (3 ÷ 3)/(12 ÷ 3) = 1/4",
     "both equal 1/4"])
 W("M5 L9 CD P3", "same_unit_fraction", x="2/6", y="4/12", solution=[
-    "area models of 2/6 and 4/12",
-    "2/6: groups of 2 (groups of 3 would not make equal groups of shaded and unshaded units): 2/6 = (2 ÷ 2)/(6 ÷ 2) = 1/3",
-    "4/12: 4 is a factor of both 4 and 12, so groups of 4: 4/12 = (4 ÷ 4)/(12 ÷ 4) = 1/3",
-    "or groups of 2 and then 2 again: dividing by 2 twice is dividing by 4",
-    "1/3 = 4/12 = 2/6"])
+    ["area models of 2/6 and 4/12",
+     "2/6: groups of 2 (groups of 3 would not make equal groups of shaded and unshaded units): 2/6 = (2 ÷ 2)/(6 ÷ 2) = 1/3",
+     "4/12: 4 is a factor of both 4 and 12, so groups of 4: 4/12 = (4 ÷ 4)/(12 ÷ 4) = 1/3",
+     "1/3 = 4/12 = 2/6"],
+    ["area models of 2/6 and 4/12",
+     "2/6: groups of 2: 2/6 = (2 ÷ 2)/(6 ÷ 2) = 1/3",
+     "4/12: groups of 2 and then 2 again: (4 ÷ 2)/(12 ÷ 2) = 2/6, (2 ÷ 2)/(6 ÷ 2) = 1/3",
+     "1/3 = 4/12 = 2/6"],
+])
 W("M5 L9 PS 1b", "equiv_larger_unit", kind="solved", x="3/6", solution=[
     "area model of 3/6: the units circled in groups of 3",
     "3/6 = (3 ÷ 3)/(6 ÷ 3) = 1/2"])
@@ -672,10 +680,12 @@ W("M5 L12 CD P1 2/6", "frac_vs_benchmark", x="2/6", b="1/2", solution=[
     "number line in sixths, 2/6 labelled before 1/2",
     "2/6 < 1/2"])
 W("M5 L12 CD P1 2/3", "frac_vs_benchmark", x="2/3", b="1/2", solution=[
-    "no number of thirds equals 1/2: 1/2 is between 1/3 and 2/3, so 2/3 is greater",
-    "or: 2/3 = 4/6 and 1/2 = 3/6, which lies between 1/3 and 2/3",
-    "number line with 2/3 plotted after 1/2",
-    "2/3 > 1/2"])
+    ["no number of thirds equals 1/2: 1/2 is between 1/3 and 2/3, so 2/3 is greater",
+     "number line with 2/3 plotted after 1/2",
+     "2/3 > 1/2"],
+    ["2/3 = 4/6 and 1/2 = 3/6, which lies between 1/3 and 2/3",
+     "2/3 > 1/2"],
+])
 W("M5 L12 CD P1 2/5", "frac_vs_benchmark", x="2/5", b="1/2", solution=[
     "5 is odd, so halfway between 0 fifths and 5 fifths is between 2 fifths and 3 fifths: 1/2 is between 2/5 and 3/5",
     "on the number line the fifths cut in half make tenths: 2/5 = (2 × 2)/(5 × 2) = 4/10, and 5/10 = 1/2",
@@ -692,10 +702,12 @@ W("M5 L12 CD P2 7/8 vs 5/12", "frac_compare", x="7/8", y="5/12", solution=[
     "number line: 5/12 plotted just before 1/2, 7/8 near 1",
     "7/8 > 5/12"])
 W("M5 L12 CD P2 2/6 vs 5/12", "frac_compare", x="2/6", y="5/12", solution=[
-    "2/6 is less than 1/2: it is 1/6 away from 1/2, and 5/12 is 1/12 away from 1/2",
-    "sixths are larger units than twelfths, so 2/6 is farther from 1/2 than 5/12 is",
-    "or: 2/6 = 4/12, so 5/12 is greater",
-    "number line: 2/6, then 5/12, then 1/2"])
+    ["2/6 is less than 1/2: it is 1/6 away from 1/2, and 5/12 is 1/12 away from 1/2",
+     "sixths are larger units than twelfths, so 2/6 is farther from 1/2 than 5/12 is",
+     "number line: 2/6, then 5/12, then 1/2"],
+    ["2/6 = 4/12, so 5/12 is greater",
+     "2/6 < 5/12"],
+])
 W("M5 L12 CD P3 5/8 vs 4/5", "frac_compare", x="5/8", y="4/5", solution=[
     "1/2 = 4/8, so 5/8 is 1/8 more than 1/2 and 3/8 from 1",
     "4/5 is greater than 1/2 and only 1/5 from 1",
@@ -736,10 +748,12 @@ W("M5 L12 PS 3j", "frac_compare", kind="solved", x="7/16", y="51/100", solution=
 
 # ------------------------------------------------------------------ Lesson 13 (TE pp. 170-183)
 W("M5 L13 AP", "frac_compare", kind="solved", x="6/10", y="2/5", solution=[
-    "number line from 0 to 1 in tenths with 1/2 marked; 2/5 plotted before 1/2 and 6/10 after it",
-    "2/5 is less than 1/2 and 6/10 is greater than 1/2",
-    "6/10 = 3/5, so 3/5 > 2/5",
-    "6/10 > 2/5"])
+    ["number line from 0 to 1 in tenths with 1/2 marked; 2/5 plotted before 1/2 and 6/10 after it",
+     "2/5 is less than 1/2 and 6/10 is greater than 1/2",
+     "6/10 > 2/5"],
+    ["6/10 = 3/5, so 3/5 > 2/5",
+     "6/10 > 2/5"],
+])
 W("M5 L13 CD P1 7/8 vs 6/4", "frac_compare", x="7/8", y="6/4", solution=[
     "7/8 is less than 1; 1 = 4/4, so 6/4 is greater than 1",
     "number bond: 6/4 with parts 4/4 and 2/4",
@@ -754,9 +768,11 @@ W("M5 L13 CD P1 5/3 vs 9/5", "frac_compare", x="5/3", y="9/5", solution=[
     "number line from 0 to 2: 5/3, then 9/5, just before 2",
     "5/3 < 9/5; 1 2/3 < 1 4/5"])
 W("M5 L13 CD P2 11/8", "frac_vs_benchmark", x="11/8", b="1 1/2", solution=[
-    "number bond: 11/8 = 8/8 + 3/8; 8/8 = 1, so 11/8 is greater than 1",
-    "1 1/2 = 8/8 + 4/8; 3/8 is less than 4/8, so 11/8 is less than 1 1/2",
-    "or: 1 1/2 = 12/8 and 11/8 < 12/8"])
+    ["number bond: 11/8 = 8/8 + 3/8; 8/8 = 1, so 11/8 is greater than 1",
+     "1 1/2 = 8/8 + 4/8; 3/8 is less than 4/8, so 11/8 is less than 1 1/2"],
+    ["number bond: 11/8 = 8/8 + 3/8; 8/8 = 1, so 11/8 is greater than 1",
+     "1 1/2 = 12/8 and 11/8 < 12/8"],
+])
 W("M5 L13 CD P2 11/8 vs 5/4", "frac_compare", x="11/8", y="5/4", solution=[
     "both are between 1 and 2; number line with 1, 1 1/2 and 2",
     "5/4 = 1 1/4, halfway between 1 and 1 1/2",
@@ -764,11 +780,14 @@ W("M5 L13 CD P2 11/8 vs 5/4", "frac_compare", x="11/8", y="5/4", solution=[
     "eighths are smaller than fourths, so 11/8 is closer to 1 1/2",
     "11/8 > 5/4; 1 3/8 > 1 1/4"])
 W("M5 L13 CD P2 11/8 vs 10/6", "frac_compare", x="11/8", y="10/6", solution=[
-    "both are greater than 1 and less than 2",
-    "12/8 = 1 1/2, so 11/8 is one unit less than 1 1/2",
-    "9/6 = 1 1/2, so 10/6 is one unit more than 1 1/2",
-    "or: number bonds 11/8 = 8/8 + 3/8 and 10/6 = 6/6 + 4/6; compare the parts with 1/2: 4/6 is more than 1/2, so 1 4/6 > 1 3/8",
-    "11/8 < 10/6"])
+    ["both are greater than 1 and less than 2",
+     "12/8 = 1 1/2, so 11/8 is one unit less than 1 1/2",
+     "9/6 = 1 1/2, so 10/6 is one unit more than 1 1/2",
+     "11/8 < 10/6"],
+    ["number bonds 11/8 = 8/8 + 3/8 and 10/6 = 6/6 + 4/6",
+     "compare the parts with 1/2: 3/8 is less than 1/2 and 4/6 is more than 1/2, so 1 4/6 > 1 3/8",
+     "11/8 < 10/6"],
+])
 W("M5 L13 CD P3 14/10 vs 7/5", "frac_compare", x="14/10", y="7/5", solution=[
     "number bonds: 14/10 = 10/10 + 4/10; 7/5 = 5/5 + 2/5; both have 1 whole, so compare the parts",
     "4/10 and 2/5 are both less than 1/2; 4/10 is 1 unit from 1/2, but no fifths equal 1/2",
@@ -835,10 +854,12 @@ W("M5 L14 CD P2 2/8 vs 4/10", "frac_compare", x="2/8", y="4/10", solution=[
     "the numerators are now the same: 4/16 < 4/10",
     "2/8 < 4/10"])
 W("M5 L14 CD P2 9/10 vs 3/4", "frac_compare", x="9/10", y="3/4", solution=[
-    "make a common numerator of 9: 3/4 = (3 × 3)/(4 × 3) = 9/12",
-    "tenths are larger than twelfths: 9/10 > 9/12",
-    "or: 9/10 + 1/10 = 1 and 3/4 + 1/4 = 1; 1/10 is less than 1/4, so 9/10 is greater",
-    "9/10 > 3/4"])
+    ["make a common numerator of 9: 3/4 = (3 × 3)/(4 × 3) = 9/12",
+     "tenths are larger than twelfths: 9/10 > 9/12",
+     "9/10 > 3/4"],
+    ["9/10 + 1/10 = 1 and 3/4 + 1/4 = 1; 1/10 is less than 1/4, so 9/10 is greater",
+     "9/10 > 3/4"],
+])
 W("M5 L14 CD P3", "frac_compare", x="7/10", y="3/5", solution=[
     "3 cannot be multiplied by a whole number to make 7, so a common numerator does not work easily",
     "cut each fifth in half to make tenths: 3/5 = (3 × 2)/(5 × 2) = 6/10",
@@ -846,24 +867,33 @@ W("M5 L14 CD P3", "frac_compare", x="7/10", y="3/5", solution=[
     "number line from 0 to 1 in tenths: 3/5 at 6/10, before 7/10",
     "3/5 < 7/10"])
 W("M5 L14 CD P4 4/5 vs 4/7", "frac_compare", x="4/5", y="4/7", solution=[
-    "the numerators are the same; fifths are greater than sevenths",
-    "or: 4/5 is a lot more than 1/2, 4/7 a little more than 1/2",
-    "4/5 > 4/7"])
+    ["the numerators are the same; fifths are greater than sevenths",
+     "4/5 > 4/7"],
+    ["4/5 is a lot more than 1/2, 4/7 a little more than 1/2",
+     "4/5 > 4/7"],
+])
 W("M5 L14 CD P4 8/10 vs 4/6", "frac_compare", x="8/10", y="4/6", solution=[
-    "8 is a multiple of 4: 4/6 = (4 × 2)/(6 × 2) = 8/12",
-    "twelfths are smaller than tenths: 8/12 < 8/10",
-    "or: 8/10 + 2/10 = 1 and 4/6 + 2/6 = 1; 2/10 is less than 2/6, so 8/10 is greater",
-    "8/10 > 4/6"])
+    ["8 is a multiple of 4: 4/6 = (4 × 2)/(6 × 2) = 8/12",
+     "twelfths are smaller than tenths: 8/12 < 8/10",
+     "8/10 > 4/6"],
+    ["8/10 + 2/10 = 1 and 4/6 + 2/6 = 1; 2/10 is less than 2/6, so 8/10 is greater",
+     "8/10 > 4/6"],
+])
 W("M5 L14 CD P4 5/12 vs 2/3", "frac_compare", x="5/12", y="2/3", solution=[
-    "decompose thirds into twelfths: 2/3 = (2 × 4)/(3 × 4) = 8/12",
-    "8/12 is more than 5/12",
-    "or: 5/12 is less than a half and 2/3 is more than a half",
-    "5/12 < 2/3"])
+    ["decompose thirds into twelfths: 2/3 = (2 × 4)/(3 × 4) = 8/12",
+     "8/12 is more than 5/12",
+     "5/12 < 2/3"],
+    ["5/12 is less than a half and 2/3 is more than a half",
+     "5/12 < 2/3"],
+])
 W("M5 L14 CD P4 1 2/5 vs 1 6/8", "frac_compare", x="1 2/5", y="1 6/8", solution=[
-    "the whole numbers are the same, so compare 2/5 and 6/8",
-    "6 is a multiple of 2: 2/5 = 6/15, which is smaller than 6/8",
-    "or: 2/5 is less than a half and 6/8 is greater than a half",
-    "1 2/5 < 1 6/8"])
+    ["the whole numbers are the same, so compare 2/5 and 6/8",
+     "6 is a multiple of 2: 2/5 = 6/15, which is smaller than 6/8",
+     "1 2/5 < 1 6/8"],
+    ["the whole numbers are the same, so compare 2/5 and 6/8",
+     "2/5 is less than a half and 6/8 is greater than a half",
+     "1 2/5 < 1 6/8"],
+])
 W("M5 L14 PS 2a", "frac_compare", kind="solved", x="3/5", y="3/4", solution=[
     "1 fifth < 1 fourth",
     "so 3/5 < 3/4: fourths are larger units than fifths"])

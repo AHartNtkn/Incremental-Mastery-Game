@@ -112,31 +112,41 @@ W("M3 L1 CD P1 perimeter", "rect_perimeter", l=7, w=4, solution=[
     "count the unit lengths while tracing around the outside: 22",
     "perimeter: 22 units"])
 W("M3 L1 CD P2 3 by 9", "rect_perimeter", l=9, w=3, solution=[
-    "3 + 9 + 3 + 9 = 24 (or 3 + 3 + 9 + 9 = 24; the order of adding does not matter)",
-    "one width and one length together: 3 + 9 = 12, half the way around",
-    "P = 2 × (l + w): 12 × 2 = 24",
-    "perimeter: 24 units"])
+    ["3 + 9 + 3 + 9 = 24 (or 3 + 3 + 9 + 9 = 24; the order of adding does not matter)",
+     "perimeter: 24 units"],
+    ["one width and one length together: 3 + 9 = 12, half the way around",
+     "P = 2 × (l + w): 12 × 2 = 24",
+     "perimeter: 24 units"],
+])
 W("M3 L1 CD P2 2 by 4", "rect_perimeter", l=4, w=2, solution=[
     "2 + 4 = 6",
     "6 × 2 = 12",
     "check by another formula: double 2 is 4, double 4 is 8, 4 + 8 = 12",
     "perimeter: 12 units"])
 W("M3 L1 CD P2 unknown length", "rect_side_from_perimeter", P=26, l=5, solution=[
-    "sketch: width labelled 5, length labelled x",
-    "the opposite side is also 5: 26 − 10 = 16 for the two lengths",
-    "the two lengths are equal: 8 + 8 = 16, so x = 8",
-    "or: length + width is half the perimeter: 26 ÷ 2 = 13",
-    "x + 5 = 13, or 13 − 5 = x, so x = 8"])
+    ["sketch: width labelled 5, length labelled x",
+     "the opposite side is also 5: 26 − 10 = 16 for the two lengths",
+     "the two lengths are equal: 8 + 8 = 16, so x = 8"],
+    ["sketch: width labelled 5, length labelled x",
+     "length + width is half the perimeter: 26 ÷ 2 = 13",
+     "x + 5 = 13, or 13 − 5 = x, so x = 8"],
+])
 W("M3 L1 CD P3 area", "rect_area_lw", l=9, w=3, solution=[
-    "3 by 9 rectangle on grid paper: count every square, 1 to 27, so 27 square units",
-    "or skip-count the rows of 3: 3, 6, 9, ..., 27, so 27 square units",
-    "or multiply: 9 rows of 3 is an array, 9 × 3 = 27",
-    "area: 27 square units"])
+    ["3 by 9 rectangle on grid paper: count every square, 1 to 27",
+     "area: 27 square units"],
+    ["3 by 9 rectangle on grid paper: skip-count the rows of 3: 3, 6, 9, ..., 27",
+     "area: 27 square units"],
+    ["3 by 9 rectangle on grid paper: 9 rows of 3 is an array, 9 × 3 = 27",
+     "area: 27 square units"],
+])
 W("M3 L1 CD P3 width", "rect_side_from_area", A=50, side=10, solution=[
-    "sketch: area labelled 50 sq cm, length 10 cm, width w",
-    "A = l × w: 50 = 10 × w",
-    "10 × 5 = 50, so the width is 5 cm",
-    "or divide: 50 ÷ 10 = 5, so w = 5 cm"])
+    ["sketch: area labelled 50 sq cm, length 10 cm, width w",
+     "A = l × w: 50 = 10 × w",
+     "10 × 5 = 50, so the width is 5 cm"],
+    ["sketch: area labelled 50 sq cm, length 10 cm, width w",
+     "A = l × w: 50 = 10 × w",
+     "divide: 50 ÷ 10 = 5, so w = 5 cm"],
+])
 W("M3 L1 CD P4 3 by 8", "rect_perimeter", l=8, w=3, solution=[
     "sketch: 3 by 8 rectangle",
     "P = 2 × (3 + 8)",
@@ -463,10 +473,12 @@ W("M3 L4 CD P1 3 x 100", "product", a=3, b=100, solution=[
     "10 × 10 is 100: 3 × (10 × 10) = 3 × 100",
     "one arrow labelled × 100 from the ones to the hundreds: 3 × 100 = 300"])
 W("M3 L4 CD P1 3 x 1000", "product", a=3, b=1000, solution=[
-    "3 ones × 10 = 3 tens; × 10 again, 3 hundreds; × 10 again, 3 thousands",
-    "3 ones × 10 × 10 × 10 = 3 thousands, drawn as three arrows labelled × 10",
-    "or one arrow labelled × 1,000 from the ones to the thousands",
-    "3 × 1,000 = 3,000"])
+    ["3 ones × 10 = 3 tens; × 10 again, 3 hundreds; × 10 again, 3 thousands",
+     "3 ones × 10 × 10 × 10 = 3 thousands, drawn as three arrows labelled × 10",
+     "3 × 1,000 = 3,000"],
+    ["one arrow labelled × 1,000 from the ones to the thousands: 3 ones become 3 thousands",
+     "3 × 1,000 = 3,000"],
+])
 W("M3 L4 CD P2 15 x 10", "product", a=15, b=10, solution=[
     "15 drawn as 1 ten and 5 ones",
     "an arrow labelled × 10 from each unit to the next column",
@@ -474,10 +486,13 @@ W("M3 L4 CD P2 15 x 10", "product", a=15, b=10, solution=[
     "5 ones × 10 = 5 tens",
     "15 × 10 = 150"])
 W("M3 L4 CD P2 22 x 100", "product", a=22, b=100, solution=[
-    "22 drawn as 2 tens and 2 ones",
-    "× 10, then × 10 again: 22 × 10 × 10; the 2 tens move to the thousands and the 2 ones to the hundreds",
-    "or one arrow labelled × 100 from each unit, two places to the left: 22 × 100",
-    "22 × 100 = 2,200"])
+    ["22 drawn as 2 tens and 2 ones",
+     "× 10, then × 10 again: 22 × 10 × 10; the 2 tens move to the thousands and the 2 ones to the hundreds",
+     "22 × 100 = 2,200"],
+    ["22 drawn as 2 tens and 2 ones",
+     "one arrow labelled × 100 from each unit, two places to the left: the 2 tens move to the thousands and the 2 ones to the hundreds",
+     "22 × 100 = 2,200"],
+])
 W("M3 L4 CD P3 4 x 20", "product", a=4, b=20, solution=[
     "4 × 20 = 4 × 2 tens = 4 × 2 × 10 = 8 × 10",
     "4 × 2 = 8",
@@ -553,9 +568,11 @@ W("M3 L5 CD P2 8 x 2", "product", a=8, b=2, solution=[
 W("M3 L5 CD P2 8 x 20", "product", a=8, b=20, solution=[
     "8 × 2 tens = 16 tens"])
 W("M3 L5 CD P2 8 x 200", "product", a=8, b=200, solution=[
-    "8 × 2 hundreds = 16 hundreds",
-    "chart: 8 groups of 2 hundred-disks",
-    "or 8 hundreds × 2, chart: 2 groups of 8 hundred-disks; 8 × (2 × 100) and (8 × 100) × 2 are equal"])
+    ["8 × 2 hundreds = 16 hundreds",
+     "chart: 8 groups of 2 hundred-disks"],
+    ["8 hundreds × 2: chart, 2 groups of 8 hundred-disks",
+     "8 × (2 × 100) and (8 × 100) × 2 are equal: 16 hundreds"],
+])
 W("M3 L5 CD P2 8 x 2000", "product", a=8, b=2000, solution=[
     "8 × 2 thousands = 16 thousands"])
 W("M3 L5 CD P3 part 1", "product", a=7, b=60, solution=[
@@ -573,11 +590,13 @@ W("M3 L5 CD P3 part 2", "product", a=7, b=200, solution=[
 W("M3 L5 CD P3 part 3", "sum", a=1400, b=420, note="the products of parts 1 and 2", solution=[
     "1,400 + 420 = 1,820, added in columns"])
 W("M3 L5 CD P4", "times_as_many_find_small", b=5000, k=1000, solution=[
-    "5,000 = p × 1,000",
-    "chart: 5 one-disks, arrows × 10, × 10, × 10 to 5 thousand-disks",
-    "so p × 1,000 = 5,000 when p = 5",
-    "or divide: chart, 5 thousand-disks moved by ÷ 1,000 to 5 one-disks",
-    "5,000 ÷ 1,000 = 5"])
+    ["5,000 = p × 1,000",
+     "chart: 5 one-disks, arrows × 10, × 10, × 10 to 5 thousand-disks",
+     "so p × 1,000 = 5,000 when p = 5"],
+    ["5,000 = p × 1,000",
+     "chart: 5 thousand-disks moved by ÷ 1,000 to 5 one-disks",
+     "5,000 ÷ 1,000 = 5"],
+])
 for _i, (_a, _b, _u, _c) in enumerate([(2, 3, "ones", 6), (2, 30, "tens", 6), (2, 300, "hundreds", 6),
                                          (2, 3000, "thousands", 6)], 1):
     W(f"M3 L5 PS {_i}", "product", kind="solved", a=_a, b=_b, solution=[
@@ -625,12 +644,13 @@ W("M3 L6 CD P1", "product", a=30, b=20, solution=[
     "10 × 20 × 3 = 600",
     "charts for 10 × 30 × 2, 2 × 30 × 10 and 3 × 20 × 10: each gives 6 hundreds"])
 W("M3 L6 CD P2", "product", a=40, b=20, solution=[
-    "40 × 20 = 4 tens × 20 = 80 tens = 800",
-    "20 = 2 tens; 4 tens × 2 tens = 4 × 2 × 10 tens",
-    "area model: a 40 by 20 rectangle, one side cut into 4 tens and the other into 2 tens",
-    "each square is 10 × 10 = 100",
-    "4 × 2 = 8 squares",
-    "4 tens × 2 tens = 8 hundreds"])
+    ["40 × 20 = 4 tens × 20 = 80 tens = 800"],
+    ["20 = 2 tens; 4 tens × 2 tens = 4 × 2 × 10 tens",
+     "area model: a 40 by 20 rectangle, one side cut into 4 tens and the other into 2 tens",
+     "each square is 10 × 10 = 100",
+     "4 × 2 = 8 squares",
+     "4 tens × 2 tens = 8 hundreds"],
+])
 W("M3 L6 CD P3", "product", a=50, b=40, solution=[
     "50 × 40 = 5 tens × 4 tens",
     "area model: one side 5 tens, the other 4 tens; 5 tens × 4 tens = 20 hundreds",
@@ -714,11 +734,14 @@ W("M3 L7 PS 2c", "product", kind="solved", a=4, b=84, solution=[
 
 # ------------------------------------------------------------------ Lesson 8 (TE pp. 115-130)
 W("M3 L8 AP", "part_plus_times", kind="solved", a=46, k=5, solution=[
-    "tape diagram: 1 unit of 46; below it 5 units; both braced C",
-    "46 × 5 in columns: 30 + 200 = 230",
-    "230 + 46 = 276",
-    "C = 276",
-    "or: 1 unit = 46, 6 units = 276; 46 × 6 in columns: 36 + 240 = 276"])
+    ["tape diagram: 1 unit of 46; below it 5 units; both braced C",
+     "46 × 5 in columns: 30 + 200 = 230",
+     "230 + 46 = 276",
+     "C = 276"],
+    ["tape diagram: 1 unit of 46; below it 5 units; both braced C",
+     "1 unit = 46, 6 units = 276; 46 × 6 in columns: 36 + 240 = 276",
+     "C = 276"],
+])
 W("M3 L8 CD P1", "product", a=2, b=324, solution=[
     "chart: 2 rows of 3 hundreds 2 tens 4 ones as disks",
     "ones: 2 × 4 ones = 8 ones = 8",
@@ -792,12 +815,12 @@ W("M3 L9 CD P1", "product", a=6, b=162, solution=[
     "6 × 1 hundred = 6 hundreds, + the 3 hundreds = 9 hundreds, written in the hundreds place; the 3 crossed out",
     "972"])
 W("M3 L9 CD P2", "product", a=5, b=237, solution=[
-    "partial products: 237 × 5; 35; 150; + 1,000; 1,185",
-    "standard algorithm: 5 × 7 ones = 35 ones: 3 tens on the line under the tens, 5 in the ones place",
-    "5 × 3 tens = 15 tens, + 3 tens = 18 tens = 1 hundred 8 tens: 1 on the line under the hundreds, 8 in the tens "
-    "place; the 3 crossed out",
-    "5 × 2 hundreds = 10 hundreds, + 1 hundred = 11 hundreds, written in the product; the 1 crossed out",
-    "1,185, the same as the partial products give"])
+    ["partial products: 237 × 5; 35; 150; + 1,000; 1,185"],
+    ["standard algorithm: 5 × 7 ones = 35 ones: 3 tens on the line under the tens, 5 in the ones place",
+     "5 × 3 tens = 15 tens, + 3 tens = 18 tens = 1 hundred 8 tens: 1 on the line under the hundreds, 8 in the tens place; the 3 crossed out",
+     "5 × 2 hundreds = 10 hundreds, + 1 hundred = 11 hundreds, written in the product; the 1 crossed out",
+     "1,185"],
+])
 W("M3 L9 CD P3", "part_plus_times", a=457, k=3, solution=[
     "tape diagram: 1 unit of 457; below it 3 units of 457; both braced ?",
     "4 units: 4 × 457",
@@ -806,11 +829,13 @@ W("M3 L9 CD P3", "part_plus_times", a=457, k=3, solution=[
     "4 × 4 hundreds = 16 hundreds, + 2 hundreds = 18 hundreds, written in the product; the 2 crossed out",
     "1,828"])
 W("M3 L9 PS 1a", "product", kind="solved", a=4, b=34, solution=[
-    "partial products: 34 × 4; 16; + 120; 136",
-    _std(34, 4)])
+    ["partial products: 34 × 4; 16; + 120; 136"],
+    ["standard algorithm: 34 × 4; the regrouped 1 ten written on the line, crossed out once added; 136"],
+])
 W("M3 L9 PS 1b", "product", kind="solved", a=3, b=224, solution=[
-    "partial products: 224 × 3; 12; 60; + 600; 672",
-    _std(224, 3)])
+    ["partial products: 224 × 3; 12; 60; + 600; 672"],
+    ["standard algorithm: 224 × 3; the regrouped 1 ten written on the line, crossed out once added; 672"],
+])
 for _p, _n, _d in (("a", 251, 3), ("b", 135, 6), ("c", 304, 9), ("d", 405, 4), ("e", 316, 5), ("f", 392, 6)):
     W(f"M3 L9 PS 2{_p}", "product", kind="solved", a=_d, b=_n, solution=[_std(_n, _d)])
 W("M3 L9 PS 3", "product", kind="solved", a=7, b=86, solution=[_std(86, 7)])
@@ -834,16 +859,15 @@ W("M3 L10 AP", "product", kind="solved", a=8, b=859, solution=[
     "8 units = 859 × 8",
     _std(859, 8)])
 W("M3 L10 CD P1", "product", a=5, b=2374, solution=[
-    "partial products: 2,374 × 5; 20; 350; 1,500; + 10,000; 11,870",
-    "chart, one row per partial product: 2 tens; 3 hundreds 5 tens; 1 thousand 5 hundreds; 1 ten thousand",
-    "10,000 + 1,000 + 800 + 70 + 0 = 11,870",
-    "standard algorithm: 4 ones × 5 = 20 ones = 2 tens: 2 on the line under the tens, 0 in the ones",
-    "7 tens × 5 = 35 tens, + 2 tens = 37 tens = 3 hundreds 7 tens: 3 on the line under the hundreds, 7 in the "
-    "tens; the 2 crossed out",
-    "3 hundreds × 5 = 15 hundreds, + 3 hundreds = 18 hundreds: 1 on the line under the thousands, 8 in the "
-    "hundreds; the 3 crossed out",
-    "2 thousands × 5 = 10 thousands, + 1 thousand = 11 thousands",
-    "11,870, the same as the partial products give"])
+    ["partial products: 2,374 × 5; 20; 350; 1,500; + 10,000; 11,870",
+     "chart, one row per partial product: 2 tens; 3 hundreds 5 tens; 1 thousand 5 hundreds; 1 ten thousand",
+     "10,000 + 1,000 + 800 + 70 + 0 = 11,870"],
+    ["standard algorithm: 4 ones × 5 = 20 ones = 2 tens: 2 on the line under the tens, 0 in the ones",
+     "7 tens × 5 = 35 tens, + 2 tens = 37 tens = 3 hundreds 7 tens: 3 on the line under the hundreds, 7 in the tens; the 2 crossed out",
+     "3 hundreds × 5 = 15 hundreds, + 3 hundreds = 18 hundreds: 1 on the line under the thousands, 8 in the hundreds; the 3 crossed out",
+     "2 thousands × 5 = 10 thousands, + 1 thousand = 11 thousands",
+     "11,870"],
+])
 W("M3 L10 CD P2", "product", a=6, b=3817, solution=[_std(3817, 6)])
 W("M3 L10 CD P3", "product", a=4, b=5280, solution=[
     "5,280 × 4 = 21,120"])
@@ -882,28 +906,29 @@ W("M3 L11 CD P1", "product", a=8, b=234, solution=[
     "partial products: 234 × 8; 1,600; 240; + 32; 1,872",
     "or beginning with the ones: 32; 240; + 1,600; 1,872: the order of the addends does not matter"])
 W("M3 L11 CD P2", "product", a=4, b=316, solution=[
-    "316 = 3 hundreds 1 ten 6 ones; area model: length 3 hundreds, 1 ten, 6 ones; width 4",
-    "4 × (300 + 10 + 6) = (4 × 300) + (4 × 10) + (4 × 6)",
-    "4 × 3 hundreds = 12 hundreds; 4 × 1 ten = 4 tens; 4 × 6 ones = 24 ones",
-    "parts 1,200, 40, 24",
-    "partial products: 316 × 4; 1,200; 40; + 24; 1,264",
-    _std(316, 4),
-    "in the area model, 20 of the 24 ones regrouped as 2 tens: the parts become 1,200, 60, 4"])
+    ["316 = 3 hundreds 1 ten 6 ones; area model: length 3 hundreds, 1 ten, 6 ones; width 4",
+     "4 × (300 + 10 + 6) = (4 × 300) + (4 × 10) + (4 × 6)",
+     "4 × 3 hundreds = 12 hundreds; 4 × 1 ten = 4 tens; 4 × 6 ones = 24 ones",
+     "parts 1,200, 40, 24"],
+    ["partial products: 316 × 4; 1,200; 40; + 24; 1,264"],
+    ["standard algorithm: 316 × 4; the regrouped 2 tens written on the line, crossed out once added; 1,264"],
+])
 W("M3 L11 CD P3", "product", a=5, b=4408, solution=[
-    "area model: length 4 thousands, 4 hundreds, 8 ones; width 5; parts 20,000, 2,000, 40",
-    "5 × (4,000 + 400 + 8) = (5 × 4,000) + (5 × 400) + (5 × 8)",
-    "partial products: 4,408 × 5; 40; 2,000; + 20,000; 22,040",
-    _std(4408, 5)])
+    ["area model: length 4 thousands, 4 hundreds, 8 ones; width 5; parts 20,000, 2,000, 40",
+     "5 × (4,000 + 400 + 8) = (5 × 4,000) + (5 × 400) + (5 × 8)",
+     "partial products: 4,408 × 5; 40; 2,000; + 20,000; 22,040"],
+    ["standard algorithm: 4,408 × 5; the regrouped 4 tens and 2 thousands written on the line, each crossed out once added; 22,040"],
+])
 for _p, _n, _d in (("a", 425, 4), ("b", 534, 7), ("c", 209, 8)):
     _parts = [int(g) * 10 ** i for i, g in enumerate(reversed(str(_n))) if g != "0"][::-1]
     _pp = [_d * x for x in _parts]
-    _two = ["partial products: " + f"{_n} × {_d}; " + "; ".join(f"{x:,}" for x in _pp[::-1]) + f"; {_n * _d:,}",
-            _std(_n, _d)]
-    W(f"M3 L11 PS 1{_p}", "product", kind="solved", a=_d, b=_n, solution=(_two if _p != "c" else _two[::-1]) + [
+    _two = [["partial products: " + f"{_n} × {_d}; " + "; ".join(f"{x:,}" for x in _pp[::-1]) + f"; {_n * _d:,}"],
+            [_std(_n, _d)]]
+    W(f"M3 L11 PS 1{_p}", "product", kind="solved", a=_d, b=_n, solution=(_two if _p != "c" else _two[::-1]) + [[
         "area model: length " + ", ".join(str(x) for x in _parts) + f"; width {_d}; parts "
         + ", ".join(f"{x:,}" for x in _pp),
         f"{_d} × (" + " + ".join(str(x) for x in _parts) + ") = "
-        + " + ".join(f"({_d} × {x})" for x in _parts)])
+        + " + ".join(f"({_d} × {x})" for x in _parts)]])
 W("M3 L11 PS 2", "times_as_many", kind="solved", a=258, k=3, solution=[
     "tape diagrams: 1 unit of 258; 3 units, braced ?",
     "partial products: 258 × 3; 24; 150; + 600; 774"])
@@ -983,12 +1008,17 @@ W("M3 L13 CD P2", "times_plus_then_part_plus_times", a=8, k1=3, d=12, k2=5, solu
     "36 × 6, standard algorithm, 3 tens regrouped: 216",
     "W = 216"])
 W("M3 L13 CD P3", "missing_part_groups", t=2000, k=3, x=128, other=[254], solution=[
-    "tape diagrams: 3 units of 128; 254; A; all braced 2,000",
-    _std(128, 3),
-    "384 + 254 = 638",
-    "2,000 − 638 = 1,362, in columns, renaming across the zeros",
-    "or count up: 638 + 62 = 700, 700 + 1,300 = 2,000; 1,300 + 62 = 1,362",
-    "A = 1,362"])
+    ["tape diagrams: 3 units of 128; 254; A; all braced 2,000",
+     "standard algorithm: 128 × 3; the regrouped 2 tens written on the line, crossed out once added; 384",
+     "384 + 254 = 638",
+     "2,000 − 638 = 1,362, in columns, renaming across the zeros",
+     "A = 1,362"],
+    ["tape diagrams: 3 units of 128; 254; A; all braced 2,000",
+     "standard algorithm: 128 × 3; the regrouped 2 tens written on the line, crossed out once added; 384",
+     "384 + 254 = 638",
+     "count up from 638 to 2,000: 638 + 62 = 700, 700 + 1,300 = 2,000; 1,300 + 62 = 1,362",
+     "A = 1,362"],
+])
 W("M3 L13 CD P4 A", "times_as_many_then_less_total", a=814, k=4, d=143, solution=[
     "tape diagrams: 1 unit of 814; 4 units; 4 units less 143; all braced P",
     _std(814, 4),
