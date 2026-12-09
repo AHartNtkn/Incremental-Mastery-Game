@@ -75,24 +75,3 @@ O("IM4 U7 L14: the angle between a clock's hands", "clock_angle", t="4:00", solu
     "at 4:00 the minute hand points to 12 and the hour hand to 4",
     "from 12 to 4 is 4 spaces: 4 × 30° = 120°",
     "the other way round is 360° − 120° = 240°, so the smaller angle is 120°"])
-
-# Three skills the sources teach and job 3 found used by no outside worked solution of their own (2026-12-09).
-O("Eureka M6 / IM4 U4: a whole number and a decimal less than 1 written as one decimal", "dec_sum",
-  xs=["6", "0.42"], solution=[
-      "6 is 6 ones; 0.42 is 0 ones, 4 tenths and 2 hundredths",
-      "together: 6 ones, 4 tenths, 2 hundredths",
-      "the ones digit 6, then the decimal point, then the tenths digit 4 and the hundredths digit 2",
-      "6 + 0.42 = 6.42"])
-O("Eureka M3 / IM4 U6: roughly how many times one whole number fits into another", "estimate_quotient",
-  a=243, b=6, solution=[
-      "243 is close to 240, a multiple of 6",
-      "24 tens ÷ 6 = 4 tens: 240 ÷ 6 = 40",
-      "6 fits into 243 about 40 times"])
-O("Eureka M5 L33-34: subtracting mixed numbers by taking the fraction from one whole", "frac_difference",
-  x="5 1/6", y="2 4/6", solution=[
-      "1/6 is less than 4/6, so take 4/6 from one whole of 5 1/6",
-      "5 1/6 = 4 + 1 + 1/6",
-      "1 − 4/6 = 2/6",
-      "4 + 2/6 + 1/6 = 4 3/6",
-      "4 3/6 − 2 = 2 3/6",
-      "5 1/6 − 2 4/6 = 2 3/6"])

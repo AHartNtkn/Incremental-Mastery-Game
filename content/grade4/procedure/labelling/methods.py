@@ -7,12 +7,16 @@ whether B's solutions without X would still reach the answer on this problem. De
 - X rewrites a number or amount into another form (place-value units, mixed numbers, equal fractions, other
   measurement units). Such a step is needed exactly when the givens or the size of the answer call for that form,
   and solutions without it work on problems already in the right form. A case.
-- Otherwise X does an operation: add, subtract, multiply, divide or compare (any other skill is its own
-  operation). If B's solutions without X do that operation in some step (a base step or a step of B itself by the
-  sign it uses, another skill's step by that skill's operation), X is that operation at a size or on a kind of number
-  their problems don't have: run as written on this problem, that step would need X. A case.
-- If not, the solutions without X never do X's operation, so they reach the answer without it: a different
-  method. The solution's skill is B_by_<X...>, naming every such X.
+- Otherwise X does an operation (add, subtract, multiply, divide or compare) on a kind of number (whole numbers,
+  decimals, fractions or mixed numbers); any other skill is an operation of its own. B's solutions without X
+  that work on givens of the same kinds (a solution for other kinds of givens doesn't apply as written) are
+  applied as written to this problem: each of their steps does one operation on one kind of number, and on this
+  problem it does that same operation on this problem's numbers. If one of those steps does X's operation on X's
+  kind of number, then on this problem that step is X: here it is X's operation at a size the other problems
+  don't have, so the solutions without X need X on this problem. A case. So is X where no solution without X
+  works on givens of these kinds: no solution shows the problem done without it.
+- If none does, the solutions without X reach the answer without ever doing X's operation on that kind of
+  number: X isn't needed, so the solutions using it are a different method, B_by_<X...>, naming every such X.
 
 verdicts(...) returns the new method of each solution and the verdict on every (B, X) with its reason, which
 build.py writes to verdicts.json.
@@ -43,8 +47,19 @@ for s in ('whole_compare', 'dec_compare', 'frac_compare_same_part'):
 TEXT = {'unit_add_sub'}  # adds or subtracts: read from the sign it writes
 
 
+def kind(text):
+    """The kind of number a step works with: mixed numbers, fractions, decimals or whole numbers (counts of
+    place-value units of one or more are whole)."""
+    if re.search(r'\d \d+/\d', text): return 'mixed'
+    if re.search(r'\d/\d', text): return 'fraction'
+    if re.search(r'\d\.\d', text) or re.search(r'\b(tenths?|hundredths?)\b', text): return 'decimal'
+    return 'whole'
+
+
 def signs(text):
-    return {('<' if g == '>' else g) for g in ('×', '÷', '+', '−', '<', '>') if f' {g} ' in text}
+    text = text.split(': ')[0].split(' = ')[0]  # the operation a step does is the one on what it starts from
+    k = kind(text)
+    return {(('<' if g == '>' else g), k) for g in ('×', '÷', '+', '−', '<', '>') if f' {g} ' in text}
 
 
 def op_of(label, text):
@@ -52,11 +67,14 @@ def op_of(label, text):
     solution's own skill by the signs it writes."""
     if label in TEXT or label == 'base' or label in REWRITE:
         return signs(text)
-    return {OP.get(label, label)}
+    if label in OP:
+        return {(OP[label], kind(text))}
+    return {(label,)}
 
 
-def verdicts(meth, res, steps_text):
-    """meth {key: skill}, res {key: {step: label}}, steps_text {key: {step: produces}}."""
+def verdicts(meth, res, steps_text, gsig):
+    """meth {key: skill}, res {key: {step: label}}, steps_text {key: {step: produces}}, gsig {problem: the kinds
+    of what it gives}."""
     def ops(k, b):
         out = set()
         for st, l in res[k].items():
@@ -76,17 +94,20 @@ def verdicts(meth, res, steps_text):
                 if any(all(x in uses[k] for k in kk) for kk in byp.values())
                 and any(all(x not in uses[k] for k in kk) for kk in byp.values())]
         for x in cand:
-            free = set().union(*[ops(k, b) for k in ks if x not in uses[k]])
 
             for k in ks:
                 if x not in uses[k]:
                     continue
+                same = [k0 for k0 in ks if x not in uses[k0] and gsig[k0[0]] == gsig[k[0]]]
+                free = set().union(*[ops(k0, b) for k0 in same])
                 if x in REWRITE:
                     v, why = 'case', 'rewrites into the form the givens or the answer call for'
+                elif not same:
+                    v, why = 'case', 'no solution without it works on givens of these kinds'
                 elif (xop := set().union(*[op_of(x, steps_text[k][st]) for st, l in res[k].items() if l == x])) & free:
-                    v, why = 'case', f'solutions without it do its operation ({" ".join(sorted(xop & free))}) themselves'
+                    v, why = 'case', 'solutions without it, applied here, do ' + ', '.join(' on '.join(o) for o in sorted(xop & free)) + ', which is this step at this size'
                 else:
-                    v, why = 'method', f'solutions without it never do its operation ({" ".join(sorted(xop))})'
+                    v, why = 'method', 'solutions without it reach the answer without doing ' + ', '.join(' on '.join(o) for o in sorted(xop))
                 out.setdefault(b, {}).setdefault(x, {}).setdefault(v, {'reason': why, 'solutions': []})['solutions'].append('.'.join(k))
         for k in ks:
             by = sorted(x for x, vs in out.get(b, {}).items() if '.'.join(k) in vs.get('method', {}).get('solutions', []))

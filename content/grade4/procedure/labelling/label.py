@@ -33,6 +33,11 @@ def restates(t,pid):
     vs=gvals(pid)
     return bool(vs) and all(re.search(r'(?<![\d/,.])'+re.escape(v)+r'(?![\d/,.])',t) for v in vs)
 def generic(t,pid=None):
+    if '; ' in t.split(': ')[0]:  # several moves written in one step: the step is the most advanced of them
+        parts=[generic(p,pid) for p in t.split(': ')[0].split('; ')]
+        nb=[x for x in parts if x and x!='base']
+        if nb: return max(nb,key=lambda x:(frac.RANK.index(x) if x in frac.RANK else len(frac.RANK)))
+        if parts and all(x=='base' for x in parts): return 'base'
     if ': ' not in t: return generic1(t)
     head=t.split(': ')[0]; tail=t.split(': ')[-1]
     a=generic1(head)

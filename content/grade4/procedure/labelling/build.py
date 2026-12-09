@@ -12,10 +12,20 @@ from view import c,D,P
 meth,res=label.run()
 
 # P step 3: each step only some of a skill's problems use is a case or a different method (methods.py).
+def kind(v):
+    if isinstance(v,bool): return 'b'
+    if isinstance(v,(int,float)): return 'w'
+    if isinstance(v,str):
+        t=frac.term(v)
+        return t[0] if t else 's'
+    if isinstance(v,list): return '['+','.join(sorted({kind(x) for x in v}))+']'
+    if isinstance(v,dict): return '{'+','.join(f'{k}:{kind(x)}' for k,x in sorted(v.items()))+'}'
+    return type(v).__name__
 import methods
 D_by={(d['problem'],d['solution']):d for ds in D.values() for d in ds}
 _text={k:{x['id']:x['produces'] for x in D_by[k]['steps']} for k in meth}
-_new,VERDICTS=methods.verdicts(meth,res,_text)
+_gsig={pid:','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items())) for pid,p in c.items()}
+_new,VERDICTS=methods.verdicts(meth,res,_text,_gsig)
 VIA={}
 for k,m in _new.items():
     if m!=meth[k]: VIA[m]=(meth[k],sorted(x for x,vs in VERDICTS[meth[k]].items() if '.'.join(k) in vs.get('method',{}).get('solutions',[])))
@@ -77,15 +87,22 @@ for m,ks in sorted(sols.items()):
             CASES.setdefault(m,[]).append(x)
 labels['method_case_steps']=CASES
 # forms: job-1 form + notation of each given
-def kind(v):
-    if isinstance(v,bool): return 'b'
-    if isinstance(v,(int,float)): return 'w'
-    if isinstance(v,str):
-        t=frac.term(v)
-        return t[0] if t else 's'
-    if isinstance(v,list): return '['+','.join(sorted({kind(x) for x in v}))+']'
-    if isinstance(v,dict): return '{'+','.join(f'{k}:{kind(x)}' for k,x in sorted(v.items()))+'}'
-    return type(v).__name__
+# method_of: the question each method skill answers. A method split off as B_by_X, or as B worked in the other
+# notation, answers B's question; the methods rules.split() tells apart answer the question of the skill they
+# were split from.
+SPLIT_FROM={'divide_by_parts':'divide','divide_partial_quotients':'divide','divide_nearby_multiple':'divide','divide_bracket':'divide',
+ 'difference_add_up':'difference','difference_count_up':'difference',
+ 'product_partial':'product','product_by_regrouping':'product','product_compensation':'product',
+ 'mixed_add_make_one':'mixed_add','mixed_add_improper':'mixed_add',
+ 'mixed_sub_count_up':'mixed_sub','mixed_sub_count_down':'mixed_sub','mixed_sub_from_one':'mixed_sub','mixed_sub_improper':'mixed_sub',
+ 'base:compare_same_part':'frac_compare'}
+def question(m):
+    if m in VIA: return question(VIA[m][0])
+    for suf,_ in (('_as_decimals',0),('_as_fractions',0)):
+        if m.endswith(suf): return question(m[:-len(suf)])
+    if m.startswith('frac_compare_'): return 'frac_compare'
+    return SPLIT_FROM.get(m,m)
+labels['method_of']={m:question(m) for m in sorted(set(meth.values()))}
 for pid,p in c.items():
     labels['forms'][pid]=p['form']+'|'+','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items()))
 # solvable: every method skill that can solve the problem

@@ -101,7 +101,8 @@ def chain(t):
     best=None
     for seg in [t.split(': ')[0], t.split(': ')[-1]] if ': ' in t else [t]:
         seg=re.sub(r' \(.*?\)$','',seg.strip())
-        es=seg.split(' = ')
+        seg=re.sub(r'\((\d+) × (\d+)\)/(\d+)',lambda m:f'{int(m.group(1))*int(m.group(2))}/{m.group(3)}',seg)  # (k × n)/d is the fraction kn/d
+        es=[e for i,e in enumerate(seg.split(' = ')) if i==0 or e!=seg.split(' = ')[i-1]]
         if len(es)<2: continue
         ps=[expr(e) for e in es]
         if None in ps: continue
