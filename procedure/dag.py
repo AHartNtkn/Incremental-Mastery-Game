@@ -122,12 +122,15 @@ def mapping(fams, items, P):
             own = [s for s in tr["steps"] if s["rule"] not in base and not s.get("base")]
             if not own:
                 continue
+            # a solution whose own steps all sit in one call is that call, however many steps it has (the problem
+            # asks for what the call does); a rule is a form's whole solution only where its one own step is made
+            # outside every call
             tops = {(s.get("in") or [None])[0] for s in own}
-            if len(tops) == 1 and None not in tops and len(own) > 1:
+            if len(tops) == 1 and None not in tops:
                 top = tops.pop()
                 c = next(c for c in tr.get("calls") or [] if c["id"] == top)
                 by_call[c["name"]].add(form)
-            if len(own) == 1:
+            elif len(own) == 1:
                 by_rule[own[0]["rule"]].add(form)
     return by_call, by_rule
 
@@ -538,6 +541,9 @@ def build(fams, items, P, subject="?"):
     choices = {cid: spliced(xs) for cid, xs in choices.items()}
     pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
     pred_any = {v: spliced(p) - {v} for v, p in pred_any.items() if v not in dropped}
+    # a skill that uses itself, directly or through the choice among its own methods, uses nothing new there
+    pred_any = {v: {u for u in p if not (u in choices and v in choices[u])} for v, p in pred_any.items()}
+    pred = {v: {u for u in p if not (u in choices and v in choices[u])} for v, p in pred.items()}
     together = {v: vs for v, vs in together.items() if v not in dropped}
 
     try:
