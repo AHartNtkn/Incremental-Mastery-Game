@@ -295,7 +295,8 @@ def build(collected, divided, labels, answers, base):
     for g in order:
         base_skill = case_skills.get(g, (g, None))[0]
         info = skills.get(base_skill, {}) if not g.startswith("choose:") else {
-            "takes": "a problem both methods solve", "produces": "the method to use"}
+            "takes": f"a problem of form {g[len('choose:'):]} that more than one of the methods before this skill solves",
+            "produces": "which of those methods to use on it"}
         out_nodes.append({"id": g, "prereqs": reduced[g], "takes": info.get("takes"), "produces": info.get("produces"),
                           "own_steps": own_rules[g], "case_uses": case_uses[g],
                           "problems": len({k.split(".")[0] for k in nodes[g]})})

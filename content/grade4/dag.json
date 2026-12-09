@@ -168,24 +168,6 @@
    "problems": 10
   },
   {
-   "id": "base:compare_same_part",
-   "prereqs": [],
-   "takes": "two fractions with the same numerator or the same denominator, denominators 2, 3, 4, 6, 8",
-   "produces": "which is greater, or that they are equal",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 2
-  },
-  {
-   "id": "base:one_digit_product",
-   "prereqs": [],
-   "takes": "whole numbers a and b, each 0 to 9",
-   "produces": "a × b",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 4
-  },
-  {
    "id": "claim_true",
    "prereqs": [],
    "takes": "a general claim about a kind of shape",
@@ -193,6 +175,15 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 5
+  },
+  {
+   "id": "frac_compare_same_part",
+   "prereqs": [],
+   "takes": "two fractions with the same denominator or the same numerator",
+   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 8
   },
   {
    "id": "complete_symmetric",
@@ -257,7 +248,7 @@
     "whole_as_fraction"
    ],
    "case_uses": [],
-   "problems": 13
+   "problems": 12
   },
   {
    "id": "greatest_least",
@@ -411,15 +402,6 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 3
-  },
-  {
-   "id": "frac_compare_same_part",
-   "prereqs": [],
-   "takes": "two fractions with the same denominator or the same numerator",
-   "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 8
   },
   {
    "id": "frac_model_make",
@@ -855,13 +837,28 @@
   {
    "id": "expr_compare",
    "prereqs": [
-    "base:compare_same_part"
+    "frac_compare_same_part"
    ],
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions",
    "produces": "whether they have the same value",
    "own_steps": [],
    "case_uses": [],
    "problems": 1
+  },
+  {
+   "id": "frac_compare_common_numerator",
+   "prereqs": [
+    "equiv_scale",
+    "frac_compare_same_part"
+   ],
+   "takes": "two fractions with different denominators and different numerators",
+   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
+   "own_steps": [],
+   "case_uses": [
+    "equiv_scale",
+    "frac_compare_same_part"
+   ],
+   "problems": 7
   },
   {
    "id": "convert_up",
@@ -1202,21 +1199,6 @@
    "problems": 7
   },
   {
-   "id": "frac_compare_common_numerator",
-   "prereqs": [
-    "equiv_scale",
-    "frac_compare_same_part"
-   ],
-   "takes": "two fractions with different denominators and different numerators",
-   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
-   "own_steps": [],
-   "case_uses": [
-    "equiv_scale",
-    "frac_compare_same_part"
-   ],
-   "problems": 7
-  },
-  {
    "id": "common_factor_among",
    "prereqs": [
     "divides_test_by_multiples_upto"
@@ -1430,7 +1412,6 @@
   {
    "id": "divide_nearby_multiple",
    "prereqs": [
-    "counts_units_in",
     "times_ten",
     "unit_times_digit"
    ],
@@ -1616,29 +1597,6 @@
    "problems": 1
   },
   {
-   "id": "choose:frac_compare_common_numerator|frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:base:compare_same_part|frac_compare_common_numerator",
-   "prereqs": [
-    "base:compare_same_part",
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
    "id": "equiv_reduce_by_common_factor_among",
    "prereqs": [
     "common_factor_among"
@@ -1648,6 +1606,18 @@
    "own_steps": [],
    "case_uses": [],
    "problems": 1
+  },
+  {
+   "id": "choose:digit_value_ratio|a:w,b:w,g:w",
+   "prereqs": [
+    "digit_value_ratio",
+    "times_ten"
+   ],
+   "takes": "a problem of form digit_value_ratio|a:w,b:w,g:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "digits_number_rounding",
@@ -2271,18 +2241,6 @@
    "problems": 24
   },
   {
-   "id": "choose:frac_compare_as_mixed_by_frac_compare_same_part|frac_compare_common_numerator",
-   "prereqs": [
-    "frac_compare_as_mixed_by_frac_compare_same_part",
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
    "id": "compare_difference_by_frac_sub_like",
    "prereqs": [
     "frac_sub_like"
@@ -2324,7 +2282,7 @@
   {
    "id": "mixed_sub_by_frac_compare_same_part",
    "prereqs": [
-    "base:compare_same_part",
+    "frac_compare_same_part",
     "frac_sub_like"
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
@@ -2350,13 +2308,13 @@
    "problems": 3
   },
   {
-   "id": "choose:prime_test_by_factor_pairs|prime_test_by_factors",
+   "id": "choose:prime_test|n:w",
    "prereqs": [
     "prime_test_by_factor_pairs",
     "prime_test_by_factors"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form prime_test|n:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -2387,30 +2345,6 @@
    "problems": 6
   },
   {
-   "id": "choose:divide|divide_nearby_multiple",
-   "prereqs": [
-    "divide",
-    "divide_nearby_multiple"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:divide_by_parts|divide_nearby_multiple",
-   "prereqs": [
-    "divide_by_parts",
-    "divide_nearby_multiple"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
    "id": "corner_by_fitting",
    "prereqs": [
     "angle_missing_part"
@@ -2422,6 +2356,17 @@
     "angle_missing_part"
    ],
    "problems": 6
+  },
+  {
+   "id": "choose:rect_side_from_perimeter|P:w,l:w",
+   "prereqs": [
+    "rect_side_from_perimeter_by_divide"
+   ],
+   "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "money_as_dollars",
@@ -2638,13 +2583,14 @@
    "problems": 8
   },
   {
-   "id": "choose:divide_nearby_multiple|divide_partial_quotients",
+   "id": "choose:quotient|a:w,b:w",
    "prereqs": [
+    "divide_by_parts",
     "divide_nearby_multiple",
     "divide_partial_quotients"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form quotient|a:w,b:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -2674,18 +2620,6 @@
    "problems": 9
   },
   {
-   "id": "choose:prime_test|prime_test_by_factors",
-   "prereqs": [
-    "prime_test",
-    "prime_test_by_factors"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
    "id": "area_rows_equiv_by_frac_add_like_whole_times_frac",
    "prereqs": [
     "equiv_scale",
@@ -2701,7 +2635,7 @@
   {
    "id": "collections_compare",
    "prereqs": [
-    "base:compare_same_part",
+    "frac_compare_same_part",
     "to_mixed",
     "whole_times_frac"
    ],
@@ -2901,6 +2835,17 @@
    "problems": 11
   },
   {
+   "id": "choose:frac_as_sums|d:w,m:w,x:frac",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a problem of form frac_as_sums|d:w,m:w,x:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
    "id": "missing_part_by_frac_missing_addend",
    "prereqs": [
     "frac_missing_addend_by_frac_add_like",
@@ -3069,30 +3014,6 @@
    "problems": 1
   },
   {
-   "id": "choose:frac_compare_common_numerator|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_common_numerator",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_distance_to_one|frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_distance_to_one",
-    "frac_compare_same_part"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
    "id": "data_range",
    "prereqs": [
     "greatest_least",
@@ -3213,13 +3134,13 @@
    "problems": 4
   },
   {
-   "id": "choose:mixed_sub|mixed_sub_by_frac_compare_same_part",
+   "id": "choose:take_away_many|x:whole,ys:[frac]",
    "prereqs": [
-    "mixed_sub",
-    "mixed_sub_by_frac_compare_same_part"
+    "frac_missing_addend_by_frac_add_like",
+    "mixed_sub"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -3240,13 +3161,13 @@
    "problems": 51
   },
   {
-   "id": "choose:convert_compound|convert_compound_by_product",
+   "id": "choose:convert_compound|q:s,to:s",
    "prereqs": [
     "convert_compound",
     "convert_compound_by_product"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form convert_compound|q:s,to:s that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -3509,17 +3430,17 @@
   {
    "id": "frac_vs_benchmark",
    "prereqs": [
-    "base:compare_same_part",
     "equiv_with_denominator",
+    "frac_compare_same_part",
     "whole_times_frac"
    ],
    "takes": "a fraction and either 1/2 or 1",
    "produces": "whether the fraction is less than, equal to or greater than it",
    "own_steps": [],
    "case_uses": [
-    "base:compare_same_part",
     "equiv_reduce",
     "equiv_with_denominator",
+    "frac_compare_same_part",
     "whole_times_frac"
    ],
    "problems": 4
@@ -3585,12 +3506,24 @@
    "problems": 2
   },
   {
-   "id": "choose:unit_times_digit|unit_times_digit_by_factor_regroup",
+   "id": "choose:equiv_with_denominator|d:w,x:frac",
    "prereqs": [
+    "equiv_with_denominator"
+   ],
+   "takes": "a problem of form equiv_with_denominator|d:w,x:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:product|a:w,b:w",
+   "prereqs": [
+    "product_partial",
     "unit_times_digit_by_factor_regroup"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form product|a:w,b:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -3628,23 +3561,36 @@
    "problems": 2
   },
   {
-   "id": "choose:frac_add_like|frac_add_like_by_frac_decompose",
+   "id": "choose:to_mixed|x:frac",
    "prereqs": [
-    "frac_add_like_by_frac_decompose"
+    "to_mixed_by_frac_decompose"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form to_mixed|x:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:to_mixed|to_mixed_by_frac_decompose",
+   "id": "choose:missing_part|part:frac,whole:whole",
    "prereqs": [
-    "to_mixed_by_frac_decompose"
+    "missing_part_by_frac_missing_addend",
+    "mixed_sub"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form missing_part|part:frac,whole:whole that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:missing_part|part:mixed,whole:w",
+   "prereqs": [
+    "missing_part_by_frac_missing_addend",
+    "mixed_sub"
+   ],
+   "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -3670,120 +3616,51 @@
    "problems": 8
   },
   {
-   "id": "choose:frac_decompose|frac_decompose_by_frac_add_like",
-   "prereqs": [
-    "frac_decompose",
-    "frac_decompose_by_frac_add_like"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_count_up",
-   "prereqs": [
-    "mixed_sub_by_frac_compare_same_part",
-    "mixed_sub_count_up"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_numerator|frac_compare_common_numerator_by_mixed_sub",
-   "prereqs": [
-    "frac_compare_common_numerator",
-    "frac_compare_common_numerator_by_mixed_sub"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_numerator_by_mixed_sub|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_common_numerator_by_mixed_sub",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_estimate_difference|frac_estimate_difference_by_mixed_sub",
+   "id": "choose:frac_estimate_difference|x:frac,y:frac",
    "prereqs": [
     "frac_estimate_difference",
     "frac_estimate_difference_by_mixed_sub"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_estimate_difference|x:frac,y:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_count_down",
-   "prereqs": [
-    "mixed_sub_by_frac_compare_same_part",
-    "mixed_sub_count_down"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:mixed_sub_by_frac_compare_same_part|mixed_sub_from_one_by_frac_decompose_mixed_add",
-   "prereqs": [
-    "mixed_sub_by_frac_compare_same_part",
-    "mixed_sub_from_one_by_frac_decompose_mixed_add"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:mixed_sub|mixed_sub_from_one_by_frac_decompose_mixed_add",
-   "prereqs": [
-    "mixed_sub_from_one_by_frac_decompose_mixed_add"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:mixed_sub_count_down|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "id": "choose:frac_difference|x:frac,y:whole",
    "prereqs": [
     "mixed_sub_count_down",
-    "mixed_sub_from_one_by_frac_decompose_mixed_add"
+    "mixed_sub_count_up"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_difference|x:frac,y:whole that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:mixed_sub_count_up|mixed_sub_from_one_by_frac_decompose_mixed_add",
+   "id": "choose:frac_difference|x:mixed,y:frac",
    "prereqs": [
+    "mixed_sub_count_down",
+    "mixed_sub_count_up"
+   ],
+   "takes": "a problem of form frac_difference|x:mixed,y:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_difference|x:mixed,y:mixed",
+   "prereqs": [
+    "mixed_sub_by_frac_compare_same_part",
+    "mixed_sub_count_down",
     "mixed_sub_count_up",
     "mixed_sub_from_one_by_frac_decompose_mixed_add"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_difference|x:mixed,y:mixed that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -3930,250 +3807,13 @@
    "problems": 6
   },
   {
-   "id": "choose:frac_compare_as_mixed|frac_compare_common_numerator",
+   "id": "choose:frac_sum|xs:[frac]",
    "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_common_numerator"
+    "frac_add_like_by_frac_decompose",
+    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_as_mixed"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_common_numerator_by_mixed_sub",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_common_numerator_by_mixed_sub"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_as_mixed_by_frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_as_mixed_by_frac_compare_same_part"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:base:compare_same_part|frac_compare_as_mixed",
-   "prereqs": [
-    "base:compare_same_part",
-    "frac_compare_as_mixed"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_common_numerator",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_benchmark",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:base:compare_same_part|frac_compare_benchmark",
-   "prereqs": [
-    "base:compare_same_part",
-    "frac_compare_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_common_numerator_by_mixed_sub",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "frac_compare_common_numerator_by_mixed_sub"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_common_denominator",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_denominator|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_common_denominator",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_common_denominator",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_denominator|frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_denominator|frac_compare_common_numerator_by_mixed_sub",
-   "prereqs": [
-    "frac_compare_common_denominator",
-    "frac_compare_common_numerator_by_mixed_sub"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:base:compare_same_part|frac_compare_common_denominator",
-   "prereqs": [
-    "base:compare_same_part",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed_by_frac_compare_same_part|frac_compare_common_denominator",
-   "prereqs": [
-    "frac_compare_as_mixed_by_frac_compare_same_part",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_distance_to_one_by_frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_distance_to_one_by_frac_compare_same_part"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_denominator|frac_compare_distance_to_one_by_frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_common_denominator",
-    "frac_compare_distance_to_one_by_frac_compare_same_part"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_numerator|frac_compare_distance_to_one_by_frac_compare_same_part",
-   "prereqs": [
-    "frac_compare_common_numerator",
-    "frac_compare_distance_to_one_by_frac_compare_same_part"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_sum|xs:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -4210,7 +3850,6 @@
   {
    "id": "frac_compare_benchmark_by_frac_vs_benchmark",
    "prereqs": [
-    "frac_compare_same_part",
     "frac_vs_benchmark"
    ],
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
@@ -4235,12 +3874,34 @@
    "problems": 2
   },
   {
-   "id": "choose:mixed_add|mixed_add_make_one",
+   "id": "choose:frac_vs_benchmark|b:frac,x:frac",
+   "prereqs": [
+    "frac_vs_benchmark"
+   ],
+   "takes": "a problem of form frac_vs_benchmark|b:frac,x:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_sum|xs:[frac,mixed]",
    "prereqs": [
     "mixed_add_make_one"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_sum|xs:[frac,mixed] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:frac_sum|xs:[mixed]",
+   "prereqs": [
+    "mixed_add_make_one"
+   ],
+   "takes": "a problem of form frac_sum|xs:[mixed] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -4264,6 +3925,18 @@
     "unit_times_digit"
    ],
    "problems": 24
+  },
+  {
+   "id": "choose:times_as_many|a:mixed,k:w",
+   "prereqs": [
+    "times_as_many",
+    "whole_times_mixed"
+   ],
+   "takes": "a problem of form times_as_many|a:mixed,k:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
   },
   {
    "id": "perimeters_compare",
@@ -4300,49 +3973,12 @@
    "problems": 2
   },
   {
-   "id": "choose:frac_compare_as_mixed|frac_compare_number_line",
+   "id": "choose:take_away_many|x:frac,ys:[frac]",
    "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_number_line"
+    "take_away_many"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_number_line",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "frac_compare_number_line"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_denominator|frac_compare_number_line",
-   "prereqs": [
-    "frac_compare_common_denominator",
-    "frac_compare_number_line"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_common_numerator|frac_compare_number_line",
-   "prereqs": [
-    "frac_compare_common_numerator",
-    "frac_compare_number_line"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -4378,180 +4014,81 @@
    "problems": 3
   },
   {
-   "id": "choose:frac_compare_as_mixed|frac_compare_as_mixed_by_frac_vs_benchmark",
+   "id": "choose:frac_compare|x:frac,y:mixed",
    "prereqs": [
     "frac_compare_as_mixed",
-    "frac_compare_as_mixed_by_frac_vs_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_benchmark",
-   "prereqs": [
+    "frac_compare_as_mixed_by_frac_compare_same_part",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_common_denominator",
-   "prereqs": [
-    "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_common_numerator",
-   "prereqs": [
-    "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark|frac_compare_benchmark_by_frac_vs_benchmark",
-   "prereqs": [
     "frac_compare_benchmark",
-    "frac_compare_benchmark_by_frac_vs_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_common_denominator",
-   "prereqs": [
-    "frac_compare_benchmark_by_frac_vs_benchmark",
-    "frac_compare_common_denominator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_common_numerator",
-   "prereqs": [
-    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_denominator",
     "frac_compare_common_numerator"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_compare|x:frac,y:mixed that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:frac_compare_benchmark_by_frac_vs_benchmark|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_benchmark_by_frac_vs_benchmark",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed|frac_compare_benchmark_by_frac_vs_benchmark",
+   "id": "choose:frac_compare|x:mixed,y:frac",
    "prereqs": [
     "frac_compare_as_mixed",
-    "frac_compare_benchmark_by_frac_vs_benchmark"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_as_mixed_by_frac_vs_benchmark|frac_compare_benchmark_by_frac_vs_benchmark",
-   "prereqs": [
+    "frac_compare_as_mixed_by_frac_compare_same_part",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark_by_frac_vs_benchmark"
+    "frac_compare_benchmark",
+    "frac_compare_common_denominator",
+    "frac_compare_common_numerator",
+    "frac_compare_number_line"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_compare|x:mixed,y:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:convert|convert_by_sum",
+   "id": "choose:frac_compare|x:mixed,y:mixed",
+   "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_benchmark",
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_denominator",
+    "frac_compare_common_numerator",
+    "frac_compare_common_numerator_by_mixed_sub"
+   ],
+   "takes": "a problem of form frac_compare|x:mixed,y:mixed that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "case_uses": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:convert|q:w,to:s,unit:s",
    "prereqs": [
     "convert_by_sum"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form convert|q:w,to:s,unit:s that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
   },
   {
-   "id": "choose:frac_compare_benchmark|frac_compare_benchmark_by_benchmark_nearest",
+   "id": "choose:frac_compare|x:frac,y:frac",
    "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
     "frac_compare_benchmark",
-    "frac_compare_benchmark_by_benchmark_nearest"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_common_denominator",
-   "prereqs": [
     "frac_compare_benchmark_by_benchmark_nearest",
-    "frac_compare_common_denominator"
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_denominator",
+    "frac_compare_common_numerator",
+    "frac_compare_common_numerator_by_mixed_sub",
+    "frac_compare_distance_to_one",
+    "frac_compare_distance_to_one_by_frac_compare_same_part"
    ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_common_numerator",
-   "prereqs": [
-    "frac_compare_benchmark_by_benchmark_nearest",
-    "frac_compare_common_numerator"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
-   "own_steps": [],
-   "case_uses": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare_benchmark_by_benchmark_nearest|frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_compare_benchmark_by_benchmark_nearest",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem both methods solve",
-   "produces": "the method to use",
+   "takes": "a problem of form frac_compare|x:frac,y:frac that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
    "case_uses": [],
    "problems": 0
@@ -4559,7 +4096,7 @@
  ],
  "notes": [
   "146 one-problem skills not taught in their own right, left out",
-  "101 methods with no step of their own, practice of the skills they use",
+  "99 methods with no step of their own, practice of the skills they use",
   "9 cases taught separately, skills of their own"
  ],
  "subject": "grade4"
