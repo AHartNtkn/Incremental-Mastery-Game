@@ -163,6 +163,8 @@ class Trace:
         `carried` the outside facts the argument uses; `argue(sub, sup, args)`
         writes the argument in the sub-trace and must end in a contradiction."""
         sub = Trace(figure, scope=True)
+        # an argument inside a proof is part of that proof: it cites only what comes before it, one step each
+        sub.within = self._proof_within()
         sup = Ref("arg:0", supposed)
         args = [Ref(f"arg:{k + 1}", c.value) for k, c in enumerate(carried)]
         argue(sub, sup, args)
@@ -225,7 +227,7 @@ class Trace:
         near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
         if near:
             raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin" + (f" {[x for x in log if P.within_margin(x[1])][0][2]}" if __import__("os").environ.get("DBG") else ""))
-        if rule.startswith("case.") and not any(self.calls[c]["name"] in PROOFS for c in self.open):
+        if rule.startswith("case.") and self._proof_within() is None:
             raise ValueError(f"{rule}: which case the figure is in is read only inside a proposition's proof")
         if rule in PROOFS and (decision is None or rule.startswith("case.")):
             ref = self._cite(rule, inputs, result, reason)
@@ -257,11 +259,16 @@ class Trace:
             if saved is not None:
                 self._leave_figure(saved, None, ok)
 
+    def _proof_within(self):
+        """The proposition whose proof is being written here, if any."""
+        return next((self.calls[c]["name"] for c in reversed(self.open) if self.calls[c]["name"] in PROOFS),
+                    getattr(self, "within", None))
+
     def _cite(self, rule, inputs, result, reason):
         """The proposition `rule` used as a whole: a call whose steps are its proof on these inputs. What the
         proof concludes must be what the proposition states of them, fact by fact. Inside a proof only an
         earlier proposition is cited, so no proof assumes what it proves (P "No circular solutions")."""
-        outer = next((self.calls[c]["name"] for c in reversed(self.open) if self.calls[c]["name"] in PROOFS), None)
+        outer = self._proof_within()
         if outer is not None:
             if not book_order(rule) < book_order(outer):
                 raise ValueError(f"the proof of {outer} cites {rule}, which does not come before it")
