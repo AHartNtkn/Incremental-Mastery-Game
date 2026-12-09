@@ -12,8 +12,6 @@
 
 **Methods don't assume what a skill looks like.** Skills come in many forms: a single operation, a choice between moves, several steps done together, and so on. Finding skills, writing their problems, grading answers and checking the results each use one method for every form of skill, with no special cases. If a method fails for some form, the method is fixed rather than given an exception.
 
-**Find skills by solving problems.** Skills are found from the worked solutions collected in step 1, divided into their steps in step 2.
-
 ## Step 1: collecting
 
 **Step 1: collect worked solutions.** Gather every problem that the material written about the subject solves in full: the worked examples in textbooks and similar material, and any exercise or exam question whose full solution a source prints. Each problem is stored with where it came from, what it gives, what it asks for, and the source's solution. The source's answer format, such as multiple-choice options or a blank to fill in, isn't kept, because it's how the publisher marks the problem, not part of it. Each source's chapters and sections are used to check that no worked solution is missed. They are also used to find any part of the subject that the material teaches but solves no problem for. There, we write a problem and its worked solution ourselves, as a careful teacher would show it, and mark them as ours. Chapters and sections decide no skill.
