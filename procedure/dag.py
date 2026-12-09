@@ -521,8 +521,8 @@ def build(fams, items, P, subject="?"):
         for u in us:
             out |= spliced(pred[u], seen + (u,)) if u in dropped and u not in seen else ({u} if u not in dropped else set())
         return out
-    pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
     choices = {cid: spliced(xs) for cid, xs in choices.items()}
+    pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
     together = {v: vs for v, vs in together.items() if v not in dropped}
 
     try:

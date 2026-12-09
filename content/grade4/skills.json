@@ -481,24 +481,6 @@
     "expr"
    ]
   },
-  "budget_left(budget, count, price)": {
-   "contains": [
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "test.at_least"
-   ],
-   "produces": "budget_left",
-   "sampled": [
-    "18472b5d656917c9f0803612f44666bca4e778677aa8852ed9596821a5d06a61"
-   ],
-   "takes": [
-    "budget",
-    "count",
-    "price"
-   ]
-  },
   "choose:amount_difference(x, y)~3c9abd": {
    "contains": [
     "amount_difference(x, y)~3c9abd#1",
@@ -542,10 +524,10 @@
   },
   "choose:expr_equal_test(left, right)~830812": {
    "contains": [
+    "amount_sum(xs)~eab550",
     "expr_equal_test(left, right)~830812#1",
     "expr_equal_test(left, right)~830812#2",
-    "expr_equal_test(left, right)~830812#3",
-    "expr_equal_test(left, right)~830812#4"
+    "k_times_x(k, x)~5f116d"
    ]
   },
   "choose:expr_equal_test(left, right)~ddc5bb": {
@@ -580,8 +562,8 @@
   },
   "choose:model_of_dec(x)": {
    "contains": [
-    "model_of_dec(x)#1",
-    "model_of_dec(x)#2"
+    "amount_difference(x, y)~27bc7b#1",
+    "model_of_dec(x)#1"
    ]
   },
   "choose:perimeter_from_attributes(shape)~067feb": {
@@ -592,7 +574,6 @@
   },
   "clock_angle(t)": {
    "contains": [
-    "crossing_angles(d)",
     "measure_relation(a, b)#1"
    ],
    "own_steps": [
@@ -616,7 +597,6 @@
   },
   "clock_angle_compare(t1, t2)#1": {
    "contains": [
-    "crossing_angles(d)",
     "measure_relation(a, b)#1",
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -642,7 +622,6 @@
   "clock_angle_compare(t1, t2)#2": {
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
-    "crossing_angles(d)",
     "measure_relation(a, b)#1",
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -662,44 +641,6 @@
    "takes": [
     "t1",
     "t2"
-   ]
-  },
-  "clock_read(clock, period)": {
-   "contains": [
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "clock.write"
-   ],
-   "produces": "clock_read",
-   "sampled": [
-    "d48cc641449923f4457247ffa06be2518e5323954a4af06e6ef5d1872a726be6"
-   ],
-   "takes": [
-    "clock",
-    "period"
-   ]
-  },
-  "clue_puzzle(among, names, order, relations, unit)": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "sel.choose"
-   ],
-   "produces": "clue_puzzle",
-   "sampled": [
-    "0538f3542d1011ca509640fe799ec001df955dc369c77f2bbc7e16ae3afa7b43"
-   ],
-   "takes": [
-    "among",
-    "names",
-    "order",
-    "relations",
-    "unit"
    ]
   },
   "clue_puzzle(among, names, relations, unit)~34a73d": {
@@ -921,19 +862,6 @@
     "shape"
    ]
   },
-  "crossing_angles(d)": {
-   "contains": [],
-   "own_steps": [
-    "ang.straight_is"
-   ],
-   "produces": "crossing_angles",
-   "sampled": [
-    "b75f581996bc2ec2534d405c5b72b5150f27addc12d40a2500616bdb67943b5c"
-   ],
-   "takes": [
-    "d"
-   ]
-  },
   "data_count_at(data, v)": {
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
@@ -984,19 +912,6 @@
     "data"
    ]
   },
-  "data_precision(data)": {
-   "contains": [],
-   "own_steps": [
-    "data.unit"
-   ],
-   "produces": "data_precision",
-   "sampled": [
-    "abb6e6e439a7983c45bcbb0715f9cf9e8ec35301d76561d351bac410ca62bd0b"
-   ],
-   "takes": [
-    "data"
-   ]
-  },
   "data_range(plot)#1": {
    "contains": [
     "amount_difference(x, y)~6cebb9#1"
@@ -1029,25 +944,6 @@
    ],
    "takes": [
     "plot"
-   ]
-  },
-  "data_trim_range(data, k, r)#1": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "choose:frac_xy_relation(x, y)",
-    "frac_greatest(xs)"
-   ],
-   "own_steps": [
-    "cnt.listed"
-   ],
-   "produces": "data_trim_range",
-   "sampled": [
-    "3af3abaf6051a3f33e1b71024b4e1fa4df8f5bf0ba91bbd5670d0571349ac0bc"
-   ],
-   "takes": [
-    "data",
-    "k",
-    "r"
    ]
   },
   "dec_equal_among(x, xs)~20b0dc": {
@@ -1310,28 +1206,6 @@
     "n"
    ]
   },
-  "digits_number_rounding(choose, digits, t, u, which)": {
-   "contains": [
-    "digit_value(g, n)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~47758e#1"
-   ],
-   "own_steps": [
-    "cnt.prev",
-    "sel.choose"
-   ],
-   "produces": "digits_number_rounding",
-   "sampled": [
-    "522820907c5f81985f9d25339b5a0e735d99a9d6d5c21576f8830a2f57cb492c"
-   ],
-   "takes": [
-    "choose",
-    "digits",
-    "t",
-    "u",
-    "which"
-   ]
-  },
   "digits_number_rounding(digits, t, u, which)": {
    "contains": [
     "digit_value(g, n)",
@@ -1568,23 +1442,6 @@
     "deb713e37f1aa7a7375f499c26dd2d3513df00bf1cad41b919347d849c770eb1",
     "ea605644d8615758ea30c65be6c15e95a9d65834a44705c479a031012a724183",
     "f571b5ffa40ab527d2d8c37f2cfe47e604b108b89d044d96dc29b7ba6e6265db"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
-  "equal_test_xy(x, y)~ab24c3": {
-   "contains": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "own_steps": [
-    "frac.whole_as"
-   ],
-   "produces": "equal_test_xy",
-   "sampled": [
-    "e7689fe310387a78be832b18ac923071508dacb8329bfd9a7c0bc9fb0b3810e6"
    ],
    "takes": [
     "x",
@@ -1893,47 +1750,6 @@
     "right"
    ]
   },
-  "expr_equal_test(left, right)~830812#3": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "frac.whole_as",
-    "test.rel_equal"
-   ],
-   "produces": "expr_equal_test",
-   "sampled": [
-    "38e307d9d4433579f3647ff37a766a3c84ac40856b9cec81a5ad579884c0e973"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ]
-  },
-  "expr_equal_test(left, right)~830812#4": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "test.rel_equal"
-   ],
-   "produces": "expr_equal_test",
-   "sampled": [
-    "a8a66d2211847db58a7ff8d044f09560a0bf92a16ab1202e5536157166659cda"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ]
-  },
   "expr_equal_test(left, right)~ddc5bb#1": {
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
@@ -2111,22 +1927,6 @@
     "n"
    ]
   },
-  "first_differing_place(a, b)": {
-   "contains": [
-    "digit_value(g, n)"
-   ],
-   "own_steps": [
-    "dec.read"
-   ],
-   "produces": "first_differing_place",
-   "sampled": [
-    "4f624ef516c86f35eba3ef35d7743ffa214233a846e8e675a6ece6dd3c645b06"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ]
-  },
   "forms_match_among(pairs)": {
    "contains": [
     "from_expanded(terms)",
@@ -2219,22 +2019,6 @@
     "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
     "bd13ab42ab05b3e0f8e41bbfaf42e01f34073d6780fd4bb59636d59daeebbdf1",
     "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f"
-   ],
-   "takes": [
-    "xs"
-   ]
-  },
-  "frac_ascending_xs(xs)#3": {
-   "contains": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "own_steps": [
-    "ins.decide_here",
-    "ord.place"
-   ],
-   "produces": "frac_ascending_xs",
-   "sampled": [
-    "6c9fca3194ea6f18eba190fc219b8fc875f8e8e6dbe3e9e89ba9aaaeda2d34be"
    ],
    "takes": [
     "xs"
@@ -2962,20 +2746,6 @@
     "words"
    ]
   },
-  "full_groups_of_total(size, xs)": {
-   "contains": [],
-   "own_steps": [
-    "div.qdigit"
-   ],
-   "produces": "full_groups_of_total",
-   "sampled": [
-    "d08ecf23a9d399d208584befa8cbb05784b7066b07104cd75ec996fbc03aadd4"
-   ],
-   "takes": [
-    "size",
-    "xs"
-   ]
-  },
   "groups_model_of(k, x)": {
    "contains": [],
    "own_steps": [
@@ -3045,25 +2815,6 @@
    ],
    "takes": [
     "shape"
-   ]
-  },
-  "hour_turn(end, start)": {
-   "contains": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "ang.full_turn",
-    "clock.hours_in_turn",
-    "clock.read"
-   ],
-   "produces": "hour_turn",
-   "sampled": [
-    "e59c0aaf3210e393f1f2f5fdc8327082a2bc0ac6a9e301185d13a21bafffd9fa"
-   ],
-   "takes": [
-    "end",
-    "start"
    ]
   },
   "in_unit(q, to)~fea7e9": {
@@ -3170,26 +2921,6 @@
     "f73757765c652800b579f2958a01a96f30236fb634abb228f708bbcc62b2970d",
     "f7f4dc92d1b4165fd1346a6232f04159a37ca602573cdac1984a7f5e02cbd24a",
     "faedb545dc56902c2e2fb4ec3138d4ae573a3a74174f85cf9377fce69ee90816"
-   ],
-   "takes": [
-    "q",
-    "to",
-    "unit"
-   ]
-  },
-  "in_unit(q, to, unit)~f0cb00": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "in_unit(q, to, unit)~c7a2d3",
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "dec.read"
-   ],
-   "produces": "in_unit",
-   "sampled": [
-    "a467921ead10ba0d9fb28270ab0ae5627e844ec6ce8d1b1d2b3b1b96dac33423"
    ],
    "takes": [
     "q",
@@ -3465,29 +3196,6 @@
     "x"
    ]
   },
-  "line_mark(line, x)~abadc1#2": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "line_value(line)~aeb231",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "dec.read",
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "line_mark",
-   "sampled": [
-    "1eacba98b88d7d002f9fc0cc7591f6e99bccac948295842b839497a67e4b2503"
-   ],
-   "takes": [
-    "line",
-    "x"
-   ]
-  },
   "line_plot_make(data)~2c0004": {
    "contains": [],
    "own_steps": [
@@ -3661,28 +3369,6 @@
     "lo"
    ]
   },
-  "make_with_units(all_used, units, x)": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "divides_test(k, n)",
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "frac.whole_as"
-   ],
-   "produces": "make_with_units",
-   "sampled": [
-    "8736dc4ea7d4735f60c01d06643f3976c1da30f4682ec2e9e274b86902fc0df1"
-   ],
-   "takes": [
-    "all_used",
-    "units",
-    "x"
-   ]
-  },
   "make_with_units(units, x)~0b5e49": {
    "contains": [
     "choose:frac_xy_relation(x, y)"
@@ -3705,43 +3391,6 @@
    "takes": [
     "units",
     "x"
-   ]
-  },
-  "measure_between(a, b, unit)": {
-   "contains": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "cnt.next"
-   ],
-   "produces": "measure_between",
-   "sampled": [
-    "58fa2a2b1424342c8cf20dd542b31db489189b502c9c0ce385b038b4c7617752"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "unit"
-   ]
-  },
-  "measure_greatest(xs)": {
-   "contains": [
-    "frac_greatest(xs)",
-    "in_unit(q, to, unit)~c7a2d3",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "unit.smaller"
-   ],
-   "produces": "measure_greatest",
-   "sampled": [
-    "c0ee0503ee92c9616321afd7962863b236c27e7d3f96efa83e01b7045419dbe2"
-   ],
-   "takes": [
-    "xs"
    ]
   },
   "measure_ordered(order, xs)": {
@@ -4424,24 +4073,6 @@
     "unit"
    ]
   },
-  "minute_turn(amount, unit)~f07a6c": {
-   "contains": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "ang.full_turn",
-    "dec.read"
-   ],
-   "produces": "minute_turn",
-   "sampled": [
-    "457ce667f6091c41edc580d357125088e28d8a857656159b4eabceb7eca1b7ad"
-   ],
-   "takes": [
-    "amount",
-    "unit"
-   ]
-  },
   "minutes_for_turn_d(d)": {
    "contains": [
     "quotient_ab(a, b)#3"
@@ -4604,38 +4235,6 @@
     "b"
    ]
   },
-  "missing_digits_fill(digits, statements)": {
-   "contains": [],
-   "own_steps": [
-    "cmp.blank_cases",
-    "cmp.blank_values",
-    "cmp.cases_join",
-    "cmp.decide_next_place",
-    "pv.split_blank"
-   ],
-   "produces": "missing_digits_fill",
-   "sampled": [
-    "a9a11f38cb8c7924c2c8e0561e2e8d0c7e55fac783a6582564d125825026126b"
-   ],
-   "takes": [
-    "digits",
-    "statements"
-   ]
-  },
-  "missing_tenths_numerator(a, s)": {
-   "contains": [],
-   "own_steps": [
-    "pv.hundredths_as_tenths"
-   ],
-   "produces": "missing_tenths_numerator",
-   "sampled": [
-    "98de4b423bca05f2abe853ff74fd2862ac438c6d50d98c86e864d6676f1b80f5"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ]
-  },
   "mixed_order(order, xs)~bd713e": {
    "contains": [
     "frac_ascending_xs(xs)#1",
@@ -4653,26 +4252,6 @@
    "takes": [
     "order",
     "xs"
-   ]
-  },
-  "model_comparisons_correct(pairs, x, y)": {
-   "contains": [
-    "choose:frac_xy_relation(x, y)",
-    "times_as_many_test(a, b, k)"
-   ],
-   "own_steps": [
-    "cnt.parts",
-    "cnt.shaded",
-    "test.same"
-   ],
-   "produces": "model_comparisons_correct",
-   "sampled": [
-    "6d26a55b65a3d71b56695884aae48c5aa62c0d8de2fdcbe5e944f8707690e6a5"
-   ],
-   "takes": [
-    "pairs",
-    "x",
-    "y"
    ]
   },
   "model_decimal_among(model, xs)": {
@@ -4758,23 +4337,6 @@
     "2f41210abf12379a8e9b21e495d8b90ff46e261ce4ffbc4e697366079f43ac9b",
     "9dc65f30a1f4067b2c04427eb8c8967b713227c6067f215d72d28a6649e7267a",
     "c908ae42279e96c60e0d22552a773fb5a76da49ff3b4cb140b9faf8c8b3c9742"
-   ],
-   "takes": [
-    "x"
-   ]
-  },
-  "model_of_dec(x)#2": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "model_of(d, n)"
-   ],
-   "own_steps": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "model_of_dec",
-   "sampled": [
-    "9dc65f30a1f4067b2c04427eb8c8967b713227c6067f215d72d28a6649e7267a"
    ],
    "takes": [
     "x"
@@ -4929,26 +4491,6 @@
     "n"
    ]
   },
-  "nearest_among(x, xs)": {
-   "contains": [
-    "frac_greatest(xs)",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "nearest_among",
-   "sampled": [
-    "5b9f81d4a770d9d8ff1627d41604055fa6c08a297323048d05965e11f19db9e3"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ]
-  },
   "number_words(n)": {
    "contains": [
     "units_in(n, u)"
@@ -4991,22 +4533,6 @@
    ],
    "takes": [
     "c",
-    "n"
-   ]
-  },
-  "odd_factor_count_upto(n)": {
-   "contains": [
-    "factor_of(n)",
-    "pattern_term_parity(n, terms)"
-   ],
-   "own_steps": [
-    "cnt.listed"
-   ],
-   "produces": "odd_factor_count_upto",
-   "sampled": [
-    "457300c7a6d158b73658924c6dec01884b955be4184b390cfebdaffbeebfe237"
-   ],
-   "takes": [
     "n"
    ]
   },
@@ -5054,9 +4580,7 @@
    ]
   },
   "pattern_has_parity(parity, start, step)": {
-   "contains": [
-    "pattern_term_parity(n, terms)"
-   ],
+   "contains": [],
    "own_steps": [
     "pat.has_parity"
    ],
@@ -5069,20 +4593,6 @@
     "parity",
     "start",
     "step"
-   ]
-  },
-  "pattern_term_parity(n, terms)": {
-   "contains": [],
-   "own_steps": [
-    "test.even"
-   ],
-   "produces": "pattern_term_parity",
-   "sampled": [
-    "9b2609787f5203513c371f5c56d539d3211cef9f9566e31ba3c0b5fbec9addf0"
-   ],
-   "takes": [
-    "n",
-    "terms"
    ]
   },
   "per_each_total(each, n)": {
@@ -5099,22 +4609,6 @@
    "takes": [
     "each",
     "n"
-   ]
-  },
-  "perimeter_expr_match(exprs, shapes)": {
-   "contains": [
-    "side_from_perimeter_attributes(P, shape)~7b75be"
-   ],
-   "own_steps": [
-    "geo.opposite_equal"
-   ],
-   "produces": "perimeter_expr_match",
-   "sampled": [
-    "e0cb965662369de63150a8c9c4ac01ded67016ebfa799cfa417c6df073809fdf"
-   ],
-   "takes": [
-    "exprs",
-    "shapes"
    ]
   },
   "perimeter_from_attributes(shape)~067feb#1": {
@@ -6237,9 +5731,7 @@
    ]
   },
   "quotient_ab(a, b)#1": {
-   "contains": [
-    "full_groups_of_total(size, xs)"
-   ],
+   "contains": [],
    "own_steps": [
     "div.decide_divide"
    ],
@@ -7200,25 +6692,6 @@
     "unit"
    ]
   },
-  "repeat_pattern_meet(a, after, b)": {
-   "contains": [
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "cnt.items",
-    "seq.item_at",
-    "test.same"
-   ],
-   "produces": "repeat_pattern_meet",
-   "sampled": [
-    "ba5a40123e8a1f35097577e3142f4803873d1ffda0bcbbab94fa7a12ae5cc249"
-   ],
-   "takes": [
-    "a",
-    "after",
-    "b"
-   ]
-  },
   "repeat_positions(item, k, unit)": {
    "contains": [],
    "own_steps": [
@@ -7622,53 +7095,6 @@
     "u"
    ]
   },
-  "rule_pattern_terms(k, rule, terms)": {
-   "contains": [
-    "quotient_ab(a, b)#3"
-   ],
-   "own_steps": [
-    "cnt.items"
-   ],
-   "produces": "rule_pattern_terms",
-   "sampled": [
-    "62262fade61b46bf4eaf3f686ec37e5306f684eeb8f5bc660f995b42ec9adb85"
-   ],
-   "takes": [
-    "k",
-    "rule",
-    "terms"
-   ]
-  },
-  "same_fraction_different_wholes(wholes, x)": {
-   "contains": [],
-   "own_steps": [
-    "frac.same_amount_of"
-   ],
-   "produces": "same_fraction_different_wholes",
-   "sampled": [
-    "22021bf25ca794dad01f2d681d499791b099fc3c41aaf223861931490e5f69cd"
-   ],
-   "takes": [
-    "wholes",
-    "x"
-   ]
-  },
-  "scale_read_level(labels, level, marks_every, unit)": {
-   "contains": [],
-   "own_steps": [
-    "scale.read"
-   ],
-   "produces": "scale_read_level",
-   "sampled": [
-    "c0075c7b5601dc08b969d874f3e017714d55b1b57e30a475763b3d287269bef0"
-   ],
-   "takes": [
-    "labels",
-    "level",
-    "marks_every",
-    "unit"
-   ]
-  },
   "shape_angle_classify(shape)": {
    "contains": [],
    "own_steps": [
@@ -7678,22 +7104,6 @@
    "sampled": [
     "32a1c6e7c6e8249544ce40d0ca25d5147f0d61e6d71a3df7afd7fc9d48a78816",
     "abf654078e8dbdb98002e7a47bfc7e3f2d15659344c35c118777415eb170a882"
-   ],
-   "takes": [
-    "shape"
-   ]
-  },
-  "shape_cut_kind(shape)": {
-   "contains": [
-    "count_corners(shape)~a0271b"
-   ],
-   "own_steps": [
-    "ang.is_right",
-    "cnt.listed"
-   ],
-   "produces": "shape_cut_kind",
-   "sampled": [
-    "8a704130749881e58b1ec27ec7706e067f5c8a4f789541e3d14ded11f9c4d3d8"
    ],
    "takes": [
     "shape"
@@ -8055,29 +7465,6 @@
     "xs"
    ]
   },
-  "sum_vs(limit, xs)~4bb9fb": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "own_steps": [
-    "dec.read",
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "sum_vs",
-   "sampled": [
-    "5993a84fc48ae8ce14449a12b50685cefc38ea6c422ba41c8a92ba83da789db1"
-   ],
-   "takes": [
-    "limit",
-    "xs"
-   ]
-  },
   "sum_vs(limit, xs)~7e7572": {
    "contains": [
     "choose:frac_xy_relation(x, y)"
@@ -8097,69 +7484,6 @@
    "takes": [
     "limit",
     "xs"
-   ]
-  },
-  "sums_compare(xs, ys)#1": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "own_steps": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "sums_compare",
-   "sampled": [
-    "fc8820fceaad7517835bbd9f31472e4a37cf2e30bf323ab74b9a4804d1da22e8"
-   ],
-   "takes": [
-    "xs",
-    "ys"
-   ]
-  },
-  "symmetric_outline_enough(half, have, unit)#1": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "measure_relation(a, b)#1"
-   ],
-   "own_steps": [
-    "test.at_least"
-   ],
-   "produces": "symmetric_outline_enough",
-   "sampled": [
-    "62f48bb63be2533263483998da033cf93bfbef1630df1e396b1663f5cec0d170"
-   ],
-   "takes": [
-    "half",
-    "have",
-    "unit"
-   ]
-  },
-  "symmetric_outline_enough(half, have, unit)#2": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "own_steps": [
-    "test.at_least"
-   ],
-   "produces": "symmetric_outline_enough",
-   "sampled": [
-    "62f48bb63be2533263483998da033cf93bfbef1630df1e396b1663f5cec0d170"
-   ],
-   "takes": [
-    "half",
-    "have",
-    "unit"
    ]
   },
   "symmetry_line_test(figure, line)": {
@@ -8307,24 +7631,6 @@
    "takes": [
     "a",
     "b"
-   ]
-  },
-  "times_larger(a, k)~843313": {
-   "contains": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "times_larger(a, k)~9867d2"
-   ],
-   "own_steps": [
-    "dec.read"
-   ],
-   "produces": "times_larger",
-   "sampled": [
-    "2cdb1e00b553723385c6d909032573b3b18429a07b3cc57dc5f8f8435f6be10b"
-   ],
-   "takes": [
-    "a",
-    "k"
    ]
   },
   "times_larger(a, k)~9867d2": {
@@ -8540,22 +7846,6 @@
    "takes": [
     "n",
     "sizes"
-   ]
-  },
-  "whole_between(a, b)": {
-   "contains": [
-    "measure_relation(a, b)#1"
-   ],
-   "own_steps": [
-    "cnt.next"
-   ],
-   "produces": "whole_between",
-   "sampled": [
-    "8cc006900d6c68d0e6f044ad4d18bf8423128a7553a09790373a33cc4b972a0e"
-   ],
-   "takes": [
-    "a",
-    "b"
    ]
   },
   "whole_times_unit(x)": {
