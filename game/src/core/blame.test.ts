@@ -1,45 +1,31 @@
 import { describe, expect, it } from "vitest";
-import type { LogEntry } from "../../../interfaces/src/engine/types";
+import type { Mark, SkillItem, Verdict } from "../../../interfaces/src/library/item";
 import { outcomeOf } from "./blame";
-import type { Node } from "../content/schema";
 
-const node = { id: "n", unit: "col.add", components: ["col.add", "add.fact", "pv.ones", "pv.tens"] } as unknown as Node;
-const entry = (unit: string, ok: boolean, unscored = false) =>
-  ({ accepted: true, unit, step: unit, verdict: { ok }, right: ok, unscored } as unknown as LogEntry);
-const undo = { accepted: true, unit: "glue", step: "undo", move: { kind: "undo", args: [] }, verdict: { ok: true } } as unknown as LogEntry;
+// item "n" contains skill "c"; each record is marked as the subject's rules judged it
+const item = { node: "n" } as unknown as SkillItem;
+const mark = (chain: string[], verdict: Mark["verdict"]): Mark => ({ chain, record: { kind: "own", rule: "r", inputs: [], result: 0 }, verdict });
+const v = (ok: boolean, ...marks: Mark[]): Verdict => ({ ok, answer: ok, marks });
+const unitOf = (s: string) => ({ n: "n", c: "c" } as Record<string, string>)[s];
 
-describe("blame follows the end state (design.md: blame and credit go to the right skill)", () => {
-  it("fails the units the end state names and credits standing right acts", () => {
-    const out = outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", true)], undefined, { faulty: ["add.fact"], missing: ["pv.tens"] });
-    expect(out.units).toEqual({ "add.fact": false, "pv.ones": true, "pv.tens": false });
+describe("blame and credit go to the skill each record was made in (design.md)", () => {
+  it("fails the skill whose record is wrong and credits the others' right records", () => {
+    expect(outcomeOf(item, v(false, mark(["n"], "right"), mark(["n", "c"], "wrong")), unitOf).units).toEqual({ n: true, c: false });
   });
-  it("docks nothing for a wrong act the answer was not made from", () => {
-    const out = outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", true)], undefined, { faulty: [], missing: ["pv.tens"] });
-    expect(out.units).toEqual({ "pv.ones": true, "pv.tens": false });
+  it("counts a record outside its rule's inputs as wrong", () => {
+    expect(outcomeOf(item, v(false, mark(["n"], "out")), unitOf).units).toEqual({ n: false });
   });
-  it("docks nothing for a wrong act that was undone", () => {
-    const out = outcomeOf(node, false, [entry("add.fact", false), undo, entry("pv.ones", true)]);
-    expect(out.units).toEqual({ "pv.ones": true, "col.add": false });
+  it("fails the item's own skill when the answer is wrong and no record is", () => {
+    expect(outcomeOf(item, v(false, mark(["n", "c"], "right")), unitOf).units).toEqual({ n: false, c: true });
   });
-  it("observes nothing from an unscored act", () => {
-    const out = outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", false, true)]);
-    expect(out.units).toEqual({ "add.fact": false });
+  it("credits the item's skill on a pass, and observes nothing from base records", () => {
+    expect(outcomeOf(item, v(true, mark(["n", "c"], "base")), unitOf).units).toEqual({ n: true });
   });
-  it("falls back to the node's own unit when nothing is named", () => {
-    expect(outcomeOf(node, false, [entry("pv.ones", true)], undefined, { faulty: [], missing: [] }).units).toEqual({ "pv.ones": true, "col.add": false });
+  it("records each skill under its unit, and leaves out a skill that is no node", () => {
+    expect(outcomeOf(item, v(true, mark(["n", "x"], "right")), unitOf).units).toEqual({ n: true });
   });
-  it("keeps a failed item's paces, so its right steps are graded by their own time", () => {
-    const pace = { "pv.ones": { minutes: 9, par: 0.1 } };
-    expect(outcomeOf(node, false, [entry("add.fact", false), entry("pv.ones", true)], pace, { faulty: ["add.fact"], missing: [] }).pace).toBe(pace);
-  });
-  it("credits the node's unit and the units a pass executed, nothing it skipped", () => {
-    expect(outcomeOf(node, true, [entry("add.fact", true), entry("pv.ones", true)]).units).toEqual({ "col.add": true, "add.fact": true, "pv.ones": true });
-  });
-  it("credits a composite's own unit on a pass", () => {
-    const comp = { id: "c", unit: "c", components: ["add.fact", "pv.ones"] } as unknown as Node;
-    expect(outcomeOf(comp, true, [entry("add.fact", true)]).units).toEqual({ c: true, "add.fact": true });
-  });
-  it("credits every component on a pass with no standing commits", () => {
-    expect(outcomeOf(node, true, []).units).toEqual({ "col.add": true, "add.fact": true, "pv.ones": true, "pv.tens": true });
+  it("keeps a failed attempt's paces, by unit", () => {
+    const pace = { c: { minutes: 1, par: 0.5 }, n: { minutes: 2, par: 1 } };
+    expect(outcomeOf(item, v(false, mark(["n", "c"], "wrong")), unitOf, pace).pace).toEqual(pace);
   });
 });

@@ -5,7 +5,7 @@ import { PX_PER_UNIT, spriteOf } from "./art";
 import { pngSize } from "../../vite-png-sprite";
 import { readFileSync } from "node:fs";
 import { assemble } from "./package";
-import { STUB_MODULE } from "./stub";
+import { AREA, STUB_PARTS } from "./stub";
 import { STUB } from "./stub-package";
 import { noSchedule } from "../core/coin-schedule";
 
@@ -84,24 +84,24 @@ describe("the town is read from the town file (design.md, the player's screen: t
 describe("a subject's package is assembled from data alone", () => {
   it("takes a schedule only when it is this subject's", () => {
     const other = { ...noSchedule(), subject: "elsewhere" };
-    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, file(), other);
+    const { pkg, notes } = assemble("stub", STUB.dag, STUB_PARTS, file(), other);
     expect(pkg.schedule).toBeUndefined();
     expect(notes.join(" ")).toMatch(/No coin prices/);
   });
   it("says how many buildings are still placeholders", () => {
-    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, { ...file(), art: { [`buildings/${nodes[0].id}/building`]: spriteOf(png("x")) } });
+    const { notes } = assemble("stub", STUB.dag, STUB_PARTS, { ...file(), art: { [`buildings/${nodes[0].id}/building`]: spriteOf(png("x")) } });
     expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings are still placeholders`);
   });
   it("refuses a subject whose town places no skill", () => {
-    expect(() => assemble("stub", STUB.dag, STUB_MODULE, undefined)).toThrow(/no plot/);
+    expect(() => assemble("stub", STUB.dag, STUB_PARTS, undefined)).toThrow(/no plot/);
   });
 });
 
 describe("a town file's monuments are checked when the package is assembled", () => {
-  it("refuses a monument whose puzzle the subject lacks, or whose puzzle names a move the subject lacks", () => {
+  it("refuses a monument whose puzzle the subject lacks, or whose puzzle uses a component of no skill of the subject", () => {
     const bad = file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "nope" }] });
-    expect(() => assemble("stub", STUB.dag, STUB_MODULE, bad)).toThrow(/not among the subject's puzzles/);
-    const wrong = { ...STUB_MODULE, PUZZLES: { field: { ...STUB_MODULE.PUZZLES!.field, moves: ["nope"] } } };
-    expect(() => assemble("stub", STUB.dag, wrong, file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "field" }] }))).toThrow(/not in the subject's catalog/);
+    expect(() => assemble("stub", STUB.dag, STUB_PARTS, bad)).toThrow(/not among the subject's puzzles/);
+    const wrong = { ...STUB_PARTS, puzzles: { field: { ...STUB_PARTS.puzzles!.field, uses: [{ ...AREA, skill: "nope" }] } } };
+    expect(() => assemble("stub", STUB.dag, wrong, file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "field" }] }))).toThrow(/no skill of the DAG/);
   });
 });

@@ -30,7 +30,9 @@ The game names no subject, so adding these files adds one:
 | Path | What it holds |
 |---|---|
 | `content/<subject>/dag.json` | the skill graph |
-| `interfaces/src/<subject>/` | the problems, how they're shown, and the puzzles |
+| `interfaces/src/library/<subject>/` | each skill's component (listed in `interfaces/src/library/index.ts`) |
+| `interfaces/src/<subject>/` | each skill's problems posed on its component (`items.json`, the interfaces stage), and the puzzles |
+| `content/<subject>/procedure/` | the rules every attempt is judged by (`productions.py`, `checkers.py`) and each problem's par (`durations.out.json`) |
 | `game/content/<subject>/town/` | the town (see [TOWN.md](TOWN.md)) |
 
 ## Code layout

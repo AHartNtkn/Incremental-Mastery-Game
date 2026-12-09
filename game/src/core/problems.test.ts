@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pickSeed } from "./problems";
 import { expose, recall, W, type UnitMem } from "./memory";
 import { atLesson, posable, posingRate, type Draw } from "../../../interfaces/src/engine/skillfree";
+import type { SkillItem } from "../../../interfaces/src/library/item";
 
 const all = () => true;
 
@@ -76,13 +77,14 @@ describe("a lesson opens once one of its problems can be posed (design.md A5)", 
     const plain = normalize(STUB);
     const id = (k: string) => plain.findIndex((n) => n.id === k);
     // multf has no prerequisites; each of its problems needs add, or both sub and area
-    const item = plain[id("multf")].lessonItems[0];
+    expect(plain[id("multf")].item).toBeUndefined();
     const draw: Draw = { classes: [0, 1, 2], accepts: [[0], [1], [2]], g: [0.01, 0.01, 0.01], sheet: false, needs: { 0: ["add"], 1: ["sub", "area"], 2: ["add", "sub"] } };
-    const pkg = { ...STUB, items: { ...STUB.items, [item]: { ...STUB.items[item], draw } } };
-    const nodes = normalize(pkg), model = new Model(nodes);
+    const withDraw = (d: Draw) => ({ ...STUB, items: { ...STUB.items, multf: { node: "multf", draw: d } as unknown as SkillItem } });
+    const nodes = normalize(withDraw(draw)), model = new Model(nodes);
+    expect(nodes[id("multf")].item).toBe("multf");
     expect(nodes[id("multf")].opens).toEqual([["add"], ["area", "sub"]]);
     // one problem that needs nothing more and the lesson opens with the prerequisites
-    const open = normalize({ ...STUB, items: { ...STUB.items, [item]: { ...STUB.items[item], draw: { ...draw, needs: { 0: ["add"] } } } } });
+    const open = normalize(withDraw({ ...draw, needs: { 0: ["add"] } }));
     expect(open[id("multf")].opens).toBeUndefined();
     const learned = (...ks: string[]) => {
       const st = SimState.from(model, {}, 0);

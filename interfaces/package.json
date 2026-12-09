@@ -7,9 +7,7 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
     "test": "vitest run",
-    "package": "node --max-old-space-size=8000 --import tsx scripts/package_items.ts",
-    "package-library": "node --import tsx scripts/package_library.ts",
-    "preview": "node --import tsx scripts/preview.ts"
+    "package-library": "node --import tsx scripts/package_library.ts"
   },
   "dependencies": {
     "dragology": "0.2.0",

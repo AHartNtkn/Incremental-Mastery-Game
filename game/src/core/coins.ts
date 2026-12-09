@@ -45,7 +45,7 @@ export type Coins = {
 export const newCoins = (t: number): Coins => ({ m: 0, t, start: Math.floor(t), levels: {}, looks: {}, bought: 0, monuments: [], fronts: {} });
 
 /** What the coins need of a puzzle: its monument, its metrics' worst and ideal values, the gap of its curated
- *  solutions g_best and its ε (interfaces/src/engine/puzzle.ts). */
+ *  solutions g_best and its ε (interfaces/src/library/puzzle.ts). */
 export type PuzzleTerms = { monument: string; bounds: MetricBounds; gBest: number; epsilon: number };
 
 let puzzles: Record<string, PuzzleTerms> = {};

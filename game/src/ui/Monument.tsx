@@ -1,18 +1,16 @@
 // Monuments on the screen (note 88 §4c; note 76 Props. 8 and 9). A monument opens on the town when its
-// puzzle's units are learned; it is bought once with coins, for the price fixed at its opening (Rule M″), and
-// buying it opens its one puzzle. The puzzle is a drag workspace with the puzzle's moves only, run in the
-// session's play mode: nothing is graded and nothing is study (Prop. 8 condition 2). Each solution's scores
+// puzzle's skills are learned; it is bought once with coins, for the price fixed at its opening (Rule M″), and
+// buying it opens its one puzzle. The puzzle is its own workspace built from library components, played freely:
+// nothing is judged and nothing is study (Prop. 8 condition 2). Each solution's scores
 // join the player's best, and the panel states what the puzzle adds to coin income now, up front (principle 13).
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { ContentPackage } from "../content/schema";
-import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
-import { puzzleItem, scoresOf } from "../../../interfaces/src/engine/puzzle";
-import { puzzleUnits } from "../content/monuments";
+import { scoresOf, type Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { GameState } from "../core/game";
 import { canBuyMonument, monumentPrice, puzzleGain, currentSchedule } from "../core/coins";
 import type { Node } from "../content/schema";
-import { ItemRunner } from "./ItemRunner";
+import { Workspace } from "./Workspace";
 import { coins } from "./CoinShop";
 import { scaled } from "../core/puzzles";
 
@@ -89,14 +87,14 @@ export function MonumentPanel(props: {
 }
 
 /** The puzzle slot: the puzzle's workspace in play mode. Done with a solution hands its scores on. */
-export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; dev: boolean; onSolved: (scores: number[]) => void; onClose: () => void }) {
-  const { pkg, puzzle } = props;
-  const item = useMemo(() => puzzleItem(puzzle, puzzleUnits(puzzle, pkg.catalog)), [puzzle, pkg]);
+export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; onSolved: (scores: number[]) => void; onClose: () => void }) {
+  const { puzzle } = props;
+  const lib = (skill: string) => puzzle.uses.find((d) => d.skill === skill);
   const [last, setLast] = useState<number[] | null>(null);
   const [round, setRound] = useState(0);
   return (
     <div className="veil" onClick={props.onClose}>
-      <section className="card" role="dialog" aria-label="Puzzle" onClick={(e) => e.stopPropagation()}>
+      <section className="card wide" role="dialog" aria-label="Puzzle" onClick={(e) => e.stopPropagation()}>
         <header className="cardhead">
           <h2>Puzzle</h2>
           <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>
@@ -110,14 +108,15 @@ export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; de
             </div>
           </>
         ) : (
-          <ItemRunner key={round} catalog={pkg.catalog} item={item} mode="play" seed={0} instrument={pkg.instrument} dev={props.dev}
-            show={(s) => pkg.show?.(item.id, s) ?? ""}
-            onDone={(r) => {
-              if (!r.verdict.ok) return;
-              const scores = scoresOf(puzzle, r.state, r.moves ?? []);
-              setLast(scores);
-              props.onSolved(scores);
-            }} />
+          <>
+            <p className="prompt">{puzzle.prompt}</p>
+            <Workspace key={round} def={puzzle.def} lib={lib} start={puzzle.def.start(puzzle.givens)} mode="play" solved={puzzle.solved}
+              onDone={(r) => {
+                const scores = scoresOf(puzzle, r.end);
+                setLast(scores);
+                props.onSolved(scores);
+              }} />
+          </>
         )}
       </section>
     </div>

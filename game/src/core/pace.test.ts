@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LogEntry } from "../../../interfaces/src/engine/types";
-import { gradeOf, pacesOf, sumPaces, type ItemPar } from "./pace";
+import { gradeOf, pacesOf as pacesOfItem, sumPaces, type ItemPar, type TimedDrop } from "./pace";
 import { D_LESSON, firstStability, observe, sSameDay, sSuccess, S0, type Memory } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { mergeOutcomes } from "./lesson";
@@ -9,15 +8,15 @@ import type { Node } from "../content/schema";
 
 // a drag's KLM par 3.75 s, the prompt's reading 2 s (seconds / 60 = minutes); Easy up to 1.498 x par, Good to 2.202 x
 const m = (s: number) => s / 60;
-const par: ItemPar = { read: m(2), commit: { a: m(3.75), b: m(3.75) } };
-const commit = (unit: string, onset: number, release: number, accepted = true) =>
-  ({ unit, step: unit, accepted, onset, release, verdict: { ok: true } } as unknown as LogEntry);
-const glue = (step: string, at: number) => ({ unit: "glue", step, accepted: true, onset: at, release: at, verdict: { ok: true } } as unknown as LogEntry);
+const par: ItemPar = { read: m(2), drop: m(3.75) };
+// a problem of item "a" whose worked example makes one drop in a's component and one in b's
+const pacesOf = (drops: TimedDrop[], p: ItemPar | undefined) => pacesOfItem(drops, p, { a: 1, b: 1 }, "a");
+const commit = (skill: string, onset: number, release: number): TimedDrop => ({ skill, ms: release - onset });
 
 describe("grading each skill by its own time against its par (design.md 'How speed is rated', 'Where Good ends')", () => {
-  it("gives each kept commit the time since the one before, the prompt to the first, and grades per unit", () => {
-    // a: read and commit in 8 s against 5.75 s: Easy; b: 7 s against 3.75 s: Good
-    const p = pacesOf([commit("a", 0, 8_000), commit("b", 8_000, 15_000), glue("submit", 18_000)], par)!;
+  it("gives each drop the time since the one before, the prompt to the item's own skill, and grades per skill", () => {
+    // a: read and drop in 8 s against 5.75 s: Easy; b: 7 s against 3.75 s: Good
+    const p = pacesOf([commit("a", 0, 8_000), commit("b", 8_000, 15_000)], par)!;
     expect(gradeOf(p.a)).toBe("easy");
     expect(gradeOf(p.b)).toBe("good");
   });
@@ -30,9 +29,9 @@ describe("grading each skill by its own time against its par (design.md 'How spe
     expect(gradeOf(p.a)).toBe("easy");
     expect(gradeOf(p.b)).toBe("hard");
   });
-  it("takes no time back on an undo: the undone commit's time stays and its par goes", () => {
-    // b committed in 4 s, undone, redone in 4 s: 8 s against one commit's 3.75 s: Good
-    const p = pacesOf([commit("a", 0, 3_000), commit("b", 3_000, 7_000), glue("undo", 7_500), commit("b", 7_000, 11_000)], par)!;
+  it("takes no time back on an undo: the undone drop's time stays, and par is the worked example's", () => {
+    // b dropped in 4 s, undone, redone in 4 s: 8 s against the worked example's one drop, 3.75 s: Good
+    const p = pacesOf([commit("a", 0, 3_000), commit("b", 3_000, 7_000), commit("b", 7_000, 11_000)], par)!;
     expect(p.b.minutes).toBeCloseTo(m(8));
     expect(p.b.par).toBeCloseTo(m(3.75));
     expect(gradeOf(p.b)).toBe("good");
@@ -76,7 +75,7 @@ describe("grading each skill by its own time against its par (design.md 'How spe
     expect(fast.mem.b.s).toBeLessThan(1); // a taught skill comes back the next day
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };
-    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 10_000)], par) }, [node]).g;
+    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 7_000)], par) }, [node]).g;
     const hard = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf([commit("b", 0, 900_000)], par) }, [node]).g;
     expect(hard.mem.b.s).toBeLessThan(good.mem.b.s);
   });

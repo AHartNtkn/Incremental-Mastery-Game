@@ -173,11 +173,10 @@
   },
   {
    "id": "interfaces",
-   "governs": "note 56 §4; interfaces/src/engine/compile.ts",
-   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/euclid-book1/) is a chosen input written by the kit thread.",
+   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5; docs/theory/169 (how components fit inside each other); docs/theory/170 (how a skill's problems are posed on its component)",
+   "note": "One item per skill (scripts/package_library.ts): the skill's problems (solved/) posed on its component in the library (interfaces/src/library/euclid-book1/, made one per skill by procedure/tasks.md job 4). Each problem's first worked solution is replayed on the component, one drop per step, and the replay is the worked example's script. A problem the component can't replay, an own step the component works out itself (note 163 test 2), and a skill whose posing a player without it passes more than MAX_GUESS of the time (engine/skillfree.ts) are listed in items.json findings.",
    "outputs": [
-    "/interfaces/src/euclid-book1/items.json",
-    "/interfaces/src/euclid-book1/index.ts"
+    "/interfaces/src/euclid-book1/items.json"
    ],
    "run": [
     [
@@ -186,7 +185,7 @@
      "../../../interfaces",
      "run",
      "-s",
-     "package",
+     "package-library",
      "--",
      "euclid-book1"
     ]
