@@ -371,5 +371,6 @@ export const productAB1: ComponentDef<ProductState> = {
   start,
   draggable,
   moves,
+  dragged: (to: ProductState) => to.g!.id,
   result: (s) => s.answer,
 };

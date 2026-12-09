@@ -114,10 +114,12 @@ In `interfaces/src/library/framework.ts`:
   order.
 - `StepRecord`: either `{kind: "own", rule, inputs, result}` or `{kind: "call", skill, at, givens}`. `at`
   is where in the state the contained component's state is held.
-- `ComponentDef<S>`: `{skill, start(givens): S, draggable: Draggable<S>, moves(state): S[], result(state): value | undefined, size?}`.
+- `ComponentDef<S>`: `{skill, start(givens): S, draggable: Draggable<S>, moves(state): S[], dragged(to): string, result(state): value | undefined, size?}`.
   `moves` is every state one drop in this component's own drawing leads to, the same target states its drag
   specs offer; `allMoves(def, state, lib)` adds each held call's moves lifted into the caller's state. The
   interfaces stage replays worked solutions and measures guessing on them (note 170).
+  `dragged(to)` names the drawn piece whose drop leads to `to`, and `draggedPiece(def, from, to, lib)` gives that
+  id with the chain of call places down to the component the drop is made in, so a walk can point at the piece.
 - `own(state, rule, inputs, result, next)`: the state a drop leads to, with the own-step record
   appended. A component's drag specs build their target states with it, so a drop can't change the state
   without recording the step.

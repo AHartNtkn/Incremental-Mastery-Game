@@ -44,6 +44,9 @@ export interface ComponentDef<S extends ComponentState = ComponentState> {
    *  the target states of all its drag specs there. Drops inside a contained component are that component's
    *  (`allMoves` adds them). The build replays worked solutions and measures guessing on these (note 170). */
   moves(state: S): S[];
+  /** The id of the drawn piece whose drop leads to `to`, one of `moves(state)`: what the walk points at when it
+   *  spells out that drop. */
+  dragged(to: S): string;
   /** The canvas it is drawn on in its own interface, in pixels (900 by 600 if not given). A caller places and
    *  scales a contained component itself, with a `<g transform>` around `drawCall`. */
   size?: { w: number; h: number };
@@ -113,4 +116,18 @@ export function allMoves(def: AnyDef, state: ComponentState, lib: (skill: string
     for (const c of allMoves(cdef, child, lib)) out.push({ ...state, calls: { ...state.calls, [at]: c } });
   }
   return out;
+}
+
+/** The piece a drop drags: the id `dragged` names in the component the drop is made in, and the chain of call
+ *  places (`at`) from `def` down to that component. `to` is one of `allMoves(def, from, lib)`. */
+export function draggedPiece(def: AnyDef, from: ComponentState, to: ComponentState, lib: (skill: string) => AnyDef | undefined): { at: string[]; id: string } | undefined {
+  for (const [at, child] of Object.entries(to.calls)) {
+    const before = from.calls[at];
+    if (before && before !== child) {
+      const cdef = lib(child.skill);
+      const inner = cdef && draggedPiece(cdef, before, child, lib);
+      return inner && { at: [at, ...inner.at], id: inner.id };
+    }
+  }
+  return { at: [], id: def.dragged(to) };
 }

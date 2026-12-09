@@ -314,5 +314,6 @@ export const estimateProductVs: ComponentDef<EstimateState> = {
   start,
   draggable,
   moves,
+  dragged: (to: EstimateState) => to.g!.id,
   result: (s) => s.answer,
 };

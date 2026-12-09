@@ -27,6 +27,7 @@ export const AREA: ComponentDef<RectState> = {
     </g>
   ),
   moves: sizes,
+  dragged: () => "corner",
   result: (s) => s.w * s.h,
   size: { w: 300, h: 300 },
 };
