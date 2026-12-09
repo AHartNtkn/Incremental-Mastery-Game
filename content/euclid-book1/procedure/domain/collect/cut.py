@@ -20,6 +20,8 @@ cut_fixes.json then records what reading each cut found:
   "shared" groups of places one text solves each of, such as one proof written for two propositions: only these
            may have the same cut;
   "illegible"  places whose solution the copy read has lost to its OCR, so the steps cannot be followed: not solved;
+  "outside"  places whose solution rests on a result outside the domain (DOMAIN.md), such as ratio or similar
+           figures: not a Book I solution, so not solved;
   "end"    places whose solution goes on past where the rules above stop it: its last line.
 
   "lines"  places whose solution does not start at the place's line (several places on one line, or a solution
@@ -34,12 +36,14 @@ Job 2 must not see where a problem came from (procedure/tasks.md), so the text l
 running head, a title line in capitals, a page number alone, a scanner's watermark, a footnote sending the reader
 to a book or journal, and a citation of the examination that set the problem, such as "(Cam. Ex. Pap. 1861)". Each
 of cut_fixes.json's "names", the authors and examining bodies that reading the cuts found named in them, is
-replaced by a dash.
+replaced by a dash, and a line that is one of its "heads", the titles that reading the cuts found printed at the
+top of a page, is left out.
 
 A place is named by its number, or by <number>@<line> where a transcript uses one number for two places.
 
 solutions.json: {"<source>.<part>": {"<place>": {"lines": [first, last], "text": solution as printed}}}
 """
+import difflib
 import json
 import pathlib
 import re
@@ -95,7 +99,7 @@ KEEP = re.compile(r"^\W*(CONSTRUCTION|CONST|PROOF|DEM|OTHERWISE|DEMONSTRATION|AN
 
 def title_line(line):
     t = line.strip()
-    if re.search(r'[a-z=+<>]|\.-\.', t) or KEEP.match(t):
+    if re.search(r'[a-z=+<>^]|\.-\.', t) or KEEP.match(t):
         return False
     words = [w for w in re.findall(r"[A-Z][A-Z']{3,}", t) if re.search(r'[AEIOU]', w) and not re.fullmatch(r'[A-H]+', w)]
     return bool(words) and len(re.sub(r'[^A-Z]', '', t)) >= 7
@@ -167,7 +171,7 @@ def mid_page(lines, i):
     return not re.search(r'[.?!:]\W{0,3}$', said) and (prose or bool(re.match(r'[a-z]', goes)))
 
 
-def cut(lines, a, hard, n):
+def cut(lines, a, hard, n, heads=()):
     if isinstance(n, Remark):
         nums = [r for r, i in ROMAN.items() if n < i <= n + 3] if n.roman else [str(n + j) for j in (1, 2, 3)]
         nxt = re.compile(r'^\s*(%s)\.\s*\S' % "|".join(nums))
@@ -175,7 +179,7 @@ def cut(lines, a, hard, n):
         nxt = re.compile(r'^\s*\(?(%s)\)?\s*[.,]?\s+\S' % "|".join(str(n + j) for j in (1, 2, 3))) if n else None
     for i in range(a + 2, hard):
         t = lines[i - 1]
-        if HEAD.match(t) and not (NAMES_BOOK.search(t) or CITE_CLOSE.match(t) or PAGE_HEAD.match(t) or mid_page(lines, i)) or (nxt and nxt.match(t) and
+        if HEAD.match(t) and not (NAMES_BOOK.search(t) or CITE_CLOSE.match(t) or PAGE_HEAD.match(t) or mid_page(lines, i) or work_title(t, heads)) or (nxt and nxt.match(t) and
                              sum(c.islower() for c in t) >= sum(c.isupper() for c in t)):
             return i - 1
         last = i if END.search(t) else i + 1 if i < hard - 1 and END.search(t + " " + lines[i]) else None
@@ -191,6 +195,8 @@ def cut(lines, a, hard, n):
 # where a problem was set, cited in brackets after it, e.g. "(Cam. Ex. Pap. 1861)"
 CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\bPop\b|\b[Pp]aper\b|Exam|\bCam\.?\s+Ex\b|\bUniv|Senate|Tripos|Matric)"
                    r"[^(){}\[\]]{0,200}?([)}\]]|$)")
+# a line of a footnote citing a journal or book by volume and page
+CITATION = re.compile(r"\b[Vv]ol\.\s*[ivxlcIVXLC\d]+\b.*\bpp?\.\s*\d+")
 # a footnote sending the reader to a book or journal
 FOOTNOTE = re.compile(r"^\s*[*\u2020\u2021\u2666\u2022\u00bb'\"]+\s*.*\b(See|see|Vide|vide|Journal|Proc|Transactions|"
                       r"Magazine|edition|Sequel|p\.|pp\.|vol\.|Vol\.)")
@@ -200,10 +206,20 @@ FOOTNOTE = re.compile(r"^\s*[*\u2020\u2021\u2666\u2022\u00bb'\"]+\s*.*\b(See|see
 CITED_OPEN = re.compile(r"(\S+[ \t]+){0,2}\S*\bPaps?\b[ \t,.]*[\w'\"^]{0,6}[ \t,]*(q[ \t.]*\d+)?[ \t]*[)\]}^]")
 
 
-def text(lines, a, b, names=()):
+def work_title(line, heads):
+    """The line is a page's head giving a work's or chapter's title (cut_fixes.json "heads"), read through OCR damage."""
+    t = line.strip()
+    if not t or len(t) > 70:
+        return False
+    words = re.sub(r'[^a-z ]', '', re.sub(r'\b[\dIlOoi]{1,3}\b|\[?§\s*\d+\.?', ' ', t).lower()).split()
+    got = " ".join(w for w in words if len(w) > 1 or w in "a")
+    return any(difflib.SequenceMatcher(None, got, h.lower()).ratio() >= 0.8 for h in heads)
+
+
+def text(lines, a, b, names=(), heads=()):
     body = [t.rstrip() for i, t in enumerate(lines[a - 1:b], a)
             if not (running_head(t) or book_head(t) or PAGE_HEAD.match(t.strip()) or title_line(t) or page_mark(t) or FOOTNOTE.match(t)
-                    or HEAD.match(t) and mid_page(lines, i))]
+                    or HEAD.match(t) and mid_page(lines, i) or work_title(t, heads) or CITATION.search(t))]
     out = CITED_OPEN.sub("", CITED.sub("", "\n".join(body)))
     for n in names:
         out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b", "—", out)
@@ -242,7 +258,7 @@ def cuts(dirs):
         seen = [n for n, _ in rs]
         keys = [n if seen.count(n) == 1 else f"{n}@{at}" for n, at in rs]   # a number used twice: number@line
         numbers = set(keys)
-        for kind in ("bare", "illegible", "end"):
+        for kind in ("bare", "illegible", "outside", "end"):
             for n in set(fixes[kind].get(key, {})) - numbers:
                 errs.append(f"cut_fixes.json {kind} {key}: {n} is no place")
         for n in set(apart) - numbers:
@@ -250,18 +266,19 @@ def cuts(dirs):
         bounds = sorted(placed[doc] | {q["lines"][1] + 1})
         got = {}
         for n, (_, at) in zip(keys, rs):
-            if n in fixes["illegible"].get(key, []):
+            if n in fixes["illegible"].get(key, []) or n in fixes["outside"].get(key, []):
                 continue
             if n in apart:
                 spans = apart[n] if isinstance(apart[n][0], list) else [apart[n]]
-                got[n] = {"lines": apart[n], "text": "\n".join(text(lines, a, b, fixes["names"]) for a, b in spans),
+                got[n] = {"lines": apart[n], "text": "\n".join(text(lines, a, b, fixes["names"], fixes["heads"]) for a, b in spans),
                           "hard": spans[-1][1], "doc": doc}
             elif in_place:
                 if n in fixes["bare"].get(key, []):
                     continue
                 hard = min([b for b in bounds if b > at] or [at + 1])
-                b = fixes["end"].get(key, {}).get(n) or cut(lines, at, hard, question_number(n, q["kind"] != "worked example"))
-                got[n] = {"lines": [at, b], "text": text(lines, at, b, fixes["names"]), "hard": hard - 1, "doc": doc}
+                b = fixes["end"].get(key, {}).get(n) or cut(lines, at, hard, question_number(n, q["kind"] != "worked example"),
+                                                                fixes["heads"])
+                got[n] = {"lines": [at, b], "text": text(lines, at, b, fixes["names"], fixes["heads"]), "hard": hard - 1, "doc": doc}
         shared = [set(g) for g in fixes.get("shared", {}).get(key, [])]
         by_span = {}
         for n, o in got.items():
