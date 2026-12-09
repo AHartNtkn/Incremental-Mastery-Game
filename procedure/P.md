@@ -2,9 +2,9 @@
 
 ## What the procedure is for
 
-**The procedure.** This is how a subject's skills are found, so that the game can be built on them: the skill graph, and each skill's lessons and problems. Whoever builds a subject's content follows it. Its goal is the one in "What the search must produce": every skill a learner needs for the subject, with nothing left out. Each step's output is what the next step works from.
+**The procedure.** This is how a subject's skills are found, so that the game can be built on them: the skill graph, and each skill's lessons and problems. Whoever builds a subject's content follows it. Its goal is every skill a learner needs for the subject, with nothing left out. Each step's output is what the next step works from.
 
-**What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces; "Which steps are skills" says which steps use a skill of their own, and "Problems that differ only in what they give" and "Different methods and different questions" say when problems share one. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
+**What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
 **What a DAG covers.** A DAG is built to cover a subject, such as fourth-grade math or Book I of Euclid. What belongs to a subject isn't sharply defined, and no rule settles it. The best guide is material described as being about that subject, especially problems for it shown with their full solutions. Most of the skills those solutions use should be fairly clear. Whoever builds the DAG has to make an honest effort to be thorough, including every skill the subject really involves and leaving out what isn't relevant to it.
 
@@ -18,7 +18,7 @@
 
 **Step 1: collect worked solutions.** Gather every problem that the material written about the subject solves in full: the worked examples in textbooks and similar material, and any exercise or exam question whose full solution a source prints. Each problem is stored with where it came from, what it gives, what it asks for, and the source's solution. The source's answer format, such as multiple-choice options or a blank to fill in, isn't kept, because it's how the publisher marks the problem, not part of it. Each source's chapters and sections are used to check that no worked solution is missed. They are also used to find any part of the subject that the material teaches but solves no problem for. There, we write a problem and its worked solution ourselves, as a careful teacher would show it, and mark them as ours. Chapters and sections decide no skill.
 
-**Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Neither is any problem collected to find skills, including ones we wrote ourselves. Many skills have no common name in any source. So skills are never read off a source's headings or names; they come from the solutions, by the rules in "Which steps are skills", "Problems that differ only in what they give" and "Different methods and different questions".
+**Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Neither is any problem collected to find skills, including ones we wrote ourselves. Many skills have no common name in any source. So skills are never read off a source's headings or names; they come from the solutions, by the rules of step 3.
 
 **A source's story is presentation.** A source often poses its problem as a story or a question in words. Like its answer format, that is how the publisher poses the problem, not part of it. Step 1 stores what the problem gives and asks as the things themselves: the numbers, shapes, groups and relations the story describes. So no skill takes in a sentence, and none consists of reading one.
 
@@ -28,7 +28,7 @@
 
 ## Step 2: dividing
 
-**Step 2: divide each worked solution into its steps.** Each worked solution collected in step 1, ours included, is divided into the steps a student takes, by "One step, however it is written". Where a source does several steps in one line, or skips a step, each is written as a step of its own. The exception is a group of steps that together answer another collected problem: that group is one step, and its steps aren't written out again. Each step records what it works on (what the problem gives, or what earlier steps produced) and what it produces, written as the values, figures and relations involved, not in the source's words.
+**Step 2: divide each worked solution into its steps.** Each worked solution collected in step 1, ours included, is divided into the steps a student takes, by the rule below. Where a source does several steps in one line, or skips a step, each is written as a step of its own. The exception is a group of steps that together answer another collected problem: that group is one step, and its steps aren't written out again. Each step records what it works on (what the problem gives, or what earlier steps produced) and what it produces, written as the values, figures and relations involved, not in the source's words.
 
 **One step, however it is written.** A solution may write one step on several lines, such as deciding to do something and then doing it. Those lines are one step. Lines are separate steps only where a learner could do one without the other.
 
@@ -36,7 +36,7 @@
 
 ## Step 3: sorting
 
-**Step 3: sort the steps into skills.** Label every step of every solution with the skill it belongs to, or with the base, by the rules in "Which steps are skills", "Problems that differ only in what they give", "Different methods and different questions" and "Where the graph starts". Skills the subject assumes every student already has are its starting point, not skills it teaches.
+**Step 3: sort the steps into skills.** Label every step of every solution with the skill it belongs to, or with the base, by the rules below and the base written down in step 1. Skills the subject assumes every student already has are its starting point, not skills it teaches.
 
 **Which steps are skills.** A step whose result no later step works on, and which only decides which step comes next or what a step works on, is never a skill of its own. Nor is a step whose result no outside source asks for as the whole answer of a problem, whether or not that source solves the problem. Both belong to the skill whose solution directly contains them. Every other step uses a skill of its own, unless it is in the base.
 
@@ -64,7 +64,7 @@
 
 **Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
 
-**The graph.** A skill is identified by what it takes in and what it produces, and found by the rules in "Which steps are skills", "Problems that differ only in what they give" and "Different methods and different questions". Where one problem can be solved with different sets of skills, choosing between them is a skill of its own only where other problems of the same form can be solved with just one of them. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
+**The graph.** A skill is identified by what it takes in and what it produces, and found by the rules of step 3. Where one problem can be solved with different sets of skills, choosing between them is a skill of its own only where other problems of the same form can be solved with just one of them. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
 
 - *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
 
