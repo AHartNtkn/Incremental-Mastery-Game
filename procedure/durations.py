@@ -1,168 +1,110 @@
-"""Standard task durations from the compiled items (note 44 resolution; note 67 §4).
+"""Each skill's lesson and review minutes, as the typical player spends them (note 166; note 170).
 
-Subject-free. Note 44 publishes three numbers per task at a declared cost box:
+Subject-free. The economy plans every price for the typical player, in expectation (note 166, the project lead
+2026-12-08: "what the median looks like. What happens in expectation"), and its only use of time is each skill's
+lesson and review minutes (game/src/core/economy.ts, `minutes` on each DAG node). So those minutes are the
+expected time the typical player spends on the skill's lesson and on one review of it: never a slowest or a
+careful run, and never a failed one counted as if every one failed.
 
-  L  = σ- · the shortest payable execution at a-   (shortest payable time)
-  τ  = U = σ+ · the careful correct run at a+       (the harvest award)
-  H  = U plus the walk a miss adds                  (day-budget charge)
+The `durations` stage (run from content/<subject>/procedure):
+    python3 ../../../procedure/durations.py ../../<subject>
+reads the compiled items (interfaces/src/<subject>/items.json, schema skill-items/2: per skill its problems,
+their worked solutions and each one's replay on the skill's component, one entry of drops per worked step;
+note 170) and the subject's standard times (procedure/durations.json `klm`), writes procedure/durations.out.json
+(per item the expected minutes of each part of a run, and its par), and sets each node of dag.json its
+`minutes`, {lesson, review}. A node with no item gets none. Run it again after the dag stage.
 
-Note 44 set U at the longest payable execution; with no cap on moves there
-is none, and U is the careful correct run (decision 2026-12-01 "Lessons are
-priced at a careful correct run, not the worst case"). The scheduler charges
-H on every attempt, failed lessons included (Q3). The award is fixed per
-task, never by the player's record (Q4).
+A run, as the game runs it (game/src/ui/Card.tsx; design.md A5):
+  problem   one of the skill's problems, any of them equally (design.md A5, "Which problem comes up"), so
+            the mean over the problems: each drop of its replay, Done, and the prompt read once
+  walk      the guided walk of the worked example: its drops, Done, the prompt, and each worked step's reason
+            read once, as the line that directs that step
+  lesson    the walk, one practice problem and two scored problems (design.md A5: a third only when the two
+            split, and lesson failures are not modelled, note 166 §4)
+  review    one scored problem; a review comes due when recall has fallen to 90% (design.md A5, "When a review
+            is due"), so the walk "Show me how" adds after a miss is counted 1 − 0.9 = 0.1 of the time
 
-This file has two parts, one per rule:
-
-1. The `durations` stage (run from content/<subject>/procedure):
-       python3 ../../../procedure/durations.py ../../<subject>
-   reads the compiled items (interfaces/src/<subject>/items.json, schema
-   skill-items/2, written by the interfaces stage: one item per skill, its
-   problems, their worked solutions, and each worked solution's replay on the
-   skill's component, one drop per entry; note 170) and the declared box
-   (procedure/durations.json), counts note 44's features on what each item
-   displays and accepts, and writes procedure/durations.out.json: per item,
-   unscaled minutes of its shortest and typical runs in each mode the game
-   runs it in. An item's par is `item_par` (below). It then writes each node
-   of the subject's dag.json its `minutes`, {lesson, review}: τ of each, from
-   `node_minutes` over the node's pool (its listed gate items, or else the
-   item compiled under its own id, as game/src/content/schema.ts serves it).
-   A node with no item gets none, and the game prices a course that has such
-   a node by its floor rule (game/src/core/economy.ts). Run it again after
-   the dag stage, which writes dag.json without minutes.
-2. `node_minutes(pool, table)`: the lesson and review protocols of note 42
-   composed over a node's item pool.
-
-Features (note 44 item 2; note 67 §4), all counted, none declared:
-  commit:drag        one per drop of a problem's replay on its component
-                     (every step is one drag; note 169)
-  sentences          lines displayed: the item's prompt, and each worked
-                     step's reason, shown as the guided walk's goal and
-                     direction lines
-  done               one per Done (Next, Close) a run ends with
-
-No mode refuses a wrong move, and nothing caps kept moves or undo (decision
-2026-12-01 "Items are playgrounds, not replays of one stored method"), so a
-run has no longest time. Each item is priced, in each mode the game runs it
-in (game/src/ui/Card.tsx), at two runs:
-  shortest  the fastest correct run (every feature at its fast cost, the
-            skill's cheapest problem): `walk` the guided walk of the worked
-            example ("Show me how" after a miss), `lesson` one practice
-            problem, `test` a scored problem, and `test_any` the shortest
-            submission (Done before any commit);
-  typical   the careful correct run the game plans by (every feature at its
-            slow cost, the cheapest problem; decision 2026-12-01 "Lessons are
-            priced at a careful correct run, not the worst case").
-An item is refused when one of its problems' worked solutions takes no
-commit.
-
-durations.json, the chosen inputs (note 44 item 3; this tool supplies no
-default numbers):
-  {"box": {"<feature>": [a-, a+], ...}, "speed": [σ-, σ+]}   # minutes
+Standard times (durations.json `klm`, minutes; each with its source in `sources`):
+  drag      one drop (every step is one drag, note 169)
+  done      one Done
+  wpm       words read per minute; a line's time is its words over wpm
 """
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+RECALL_AT_DUE = 0.9          # design.md A5, "When a review is due"
+SCORED_IN_LESSON = 2         # design.md "What it is": two scored problems pass the lesson
 
 
 class DurationsError(Exception):
     pass
 
 
-def _lines(text):
-    return sum(1 for ln in str(text or "").splitlines() if ln.strip())
+def _words(text):
+    return len(str(text or "").split())
 
 
 def _drops(iid, script):
-    """A problem's replay on its component (one entry per worked step, each the drops it takes: a call's,
-    then the step's, none for a base step the component carries out without one; and a last entry for the
-    drop that states the answer, where no step does) as its number of drops."""
+    """A problem's replay on its component (one entry per worked step, each the drops it takes; a last entry
+    for the drop that states the answer where no step does) as its number of drops."""
     n = sum(len(entry) for entry in script)
     if not n:
         raise DurationsError(f"{iid}: a problem whose worked solution takes no drop")
     return n
 
 
-def item_row(iid, it, box):
-    """Unscaled minutes for one skill's item: its `shortest` run in each mode the game runs it in (walk,
-    lesson, test, test_any), and its `typical` run in each."""
-    for f in ("commit:drag", "sentences", "done"):
-        if f not in box:
-            raise DurationsError(f"durations.json: the box declares no cost range for {f!r}")
-    sl, sh = box["sentences"]
-    dl, dh = box["done"]
-    prompt = _lines(it.get("prompt"))
-    cost = lambda drops, end: drops * box["commit:drag"][end]
+def _klm(decl):
+    klm = decl.get("klm") or {}
+    for f in ("drag", "done", "wpm"):
+        if not (isinstance(klm.get(f), (int, float)) and klm[f] > 0):
+            raise DurationsError(f"durations.json: klm declares no positive standard value for {f!r}")
+    return klm
+
+
+def item_row(iid, it, klm):
+    """Expected minutes of one skill's item, for the typical player: a problem, the walk, a lesson and a review."""
     if len(it["scripts"]) != len(it["problems"]):
         raise DurationsError(f"{iid}: {len(it['problems'])} problems but {len(it['scripts'])} replays")
-    runs = [_drops(iid, sc) for sc in it["scripts"]]
-    # a scored problem is any of the skill's problems: priced at its cheapest correct run
-    fast, slow = min(cost(a, 0) for a in runs), min(cost(a, 1) for a in runs)
-    # the guided walk of the worked example: its drops, and each step's goal and direction line
-    walk = runs[0]
-    lines = prompt + 2 * sum(_lines(st.get("reason")) for st in it["problems"][0]["steps"])
-    shortest = {"walk": cost(walk, 0) + dl + sl * lines, "lesson": fast + dl + sl * prompt, "test": fast + dl + sl * prompt,
-                "test_any": dl + sl * prompt}
-    typical = {"walk": cost(walk, 1) + dh + sh * lines, "lesson": slow + dh + sh * prompt, "test": slow + dh + sh * prompt}
-    return {"shortest": shortest, "typical": typical}
+    read = lambda words: words / klm["wpm"]
+    prompt = read(_words(it.get("prompt")))
+    drops = [_drops(iid, sc) for sc in it["scripts"]]
+    problem = sum(d * klm["drag"] for d in drops) / len(drops) + klm["done"] + prompt
+    reasons = sum(_words(st.get("reason")) for st in it["problems"][0]["steps"])
+    walk = drops[0] * klm["drag"] + klm["done"] + prompt + read(reasons)
+    return {"problem": problem, "walk": walk,
+            "lesson": walk + (1 + SCORED_IN_LESSON) * problem,
+            "review": problem + (1 - RECALL_AT_DUE) * walk,
+            "par": item_par(it, klm)}
+
+
+def item_par(it, klm):
+    """A scored item's par in minutes (note 155 §2; game/src/core/pace.ts): the KLM prediction of the intended
+    solution. `drop`: one standard drop, which the game counts for each drop of the posed problem's replay, by
+    the skill the drop is made in; `read`: the prompt's reading, which it adds to the item's own skill."""
+    return {"read": _words(it.get("prompt")) / klm["wpm"], "drop": klm["drag"]}
 
 
 def table(items_record, decl):
-    box, speed = decl.get("box") or {}, decl.get("speed")
-    if not (isinstance(speed, list) and len(speed) == 2 and 0 < speed[0] <= speed[1]):
-        raise DurationsError("durations.json: speed must be [σ-, σ+] with 0 < σ- <= σ+ (note 44 item 3)")
-    for f, ab in box.items():
-        if not (isinstance(ab, list) and len(ab) == 2 and 0 <= ab[0] <= ab[1]):
-            raise DurationsError(f"durations.json: box[{f!r}] must be [a-, a+] with 0 <= a- <= a+")
+    klm = _klm(decl)
     rows, errs = {}, []
     for iid, it in sorted(items_record["items"].items()):
         try:
-            rows[iid] = item_row(iid, it, box)
+            rows[iid] = item_row(iid, it, klm)
         except DurationsError as e:
             errs.append(str(e) if str(e).startswith(iid + ":") else f"{iid}: {e}")
     if errs:
         raise DurationsError("; ".join(errs))
-    return {"schema": "item-minutes/1", "box": box, "speed": speed, "items": rows}
-
-
-def item_par(it, klm):
-    """A scored item's par in minutes (note 155 §2; game/src/core/pace.ts): the Keystroke-Level Model's own
-    prediction, one standard time per feature (`klm`, the subject's durations.json, minutes), never a range.
-    `commit`: one drop of each unit's step (every step is one drag; note 169); `read`: the prompt's sentences,
-    which the game adds to the first commit's unit."""
-    for f in ("commit:drag", "sentences"):
-        if f not in klm:
-            raise DurationsError(f"durations.json: klm declares no standard time for {f!r}")
-    # a step's entry in its problem's replay is the drops it takes; a step with none is no commit
-    rules = sorted({st["rule"] for p, sc in zip(it["problems"], it["scripts"]) for st, e in zip(p["steps"], sc) if e})
-    return {"read": klm["sentences"] * _lines(it.get("prompt")), "commit": {r: klm["commit:drag"] for r in rules}}
+    return {"schema": "item-minutes/2", "klm": klm, "items": rows}
 
 
 def node_minutes(pool, tab):
-    """Lesson and review minutes for a node whose items are `pool` (note 42 Q2-Q3; note 44), as the game runs
-    them (game/src/ui/Card.tsx): a lesson is the worked example's guided walk, one practice instance (a wrong
-    one is followed by its correction walk and a fresh instance, up to LESSON_WRONG_ANSWERS; theory/127; the
-    typical run answers the first right), two scored items and a third on disagreement, and on a miss "Show me how", a guided walk of the scored item; a review
-    is one scored item, and on a miss the same walk. The game charges a review its cap times this (game README
-    choice 12)."""
+    """Lesson and review minutes for a node whose items are `pool`: the mean over the pool, since the game poses
+    any of them (game/src/content/schema.ts)."""
     rows = [tab["items"][i] for i in pool if i in tab["items"]]
     if not pool or len(rows) != len(pool):
         return None
-    s_lo, s_hi = tab["speed"]
-    lo = lambda k: min(r["shortest"][k] for r in rows)
-    L = s_lo * (lo("walk") + lo("lesson") + 2 * lo("test"))
-    # planned at the typical run (item_row "typical"), the most typical of the pool's items being its largest:
-    # a careful learner's correct lesson, and a missed one adds the walk (decision 2026-12-01 "Lessons are
-    # priced at a careful correct run, not the worst case")
-    typ = lambda k: max(r["typical"][k] for r in rows)
-    U = s_hi * (typ("walk") + typ("lesson") + 2 * typ("test"))
-    H = U + s_hi * typ("walk")
-    rL = s_lo * lo("test_any")
-    rU = s_hi * (typ("test") + typ("walk"))                           # a review, and its walk on a miss
-    for a, b in ((L, U), (rL, rU)):
-        if not 0 < a <= b < float("inf"):
-            raise DurationsError(f"payable times must be positive and finite (note 44: 0 < L <= U); pool {pool[:3]}")
-    return {"lesson": {"L": L, "tau": U, "H": H}, "review": {"L": rL, "tau": rU, "H": rU}}
+    mean = lambda k: sum(r[k] for r in rows) / len(rows)
+    return {"lesson": mean("lesson"), "review": mean("review")}
 
 
 def pool_of(node, items):
@@ -174,8 +116,8 @@ def pool_of(node, items):
 
 
 def write_minutes(dag, tab):
-    """Set each node's `minutes` to τ of its lesson and its review (node_minutes); drop it from a node whose
-    pool has no priced item. Returns the ids of the nodes left without minutes."""
+    """Set each node's `minutes` (node_minutes); drop it from a node whose pool has no item. Returns the ids of
+    the nodes left without minutes."""
     missing = []
     for n in dag["nodes"]:
         m = node_minutes(pool_of(n, tab["items"]), tab)
@@ -183,7 +125,7 @@ def write_minutes(dag, tab):
             n.pop("minutes", None)
             missing.append(n["id"])
         else:
-            n["minutes"] = {"lesson": m["lesson"]["tau"], "review": m["review"]["tau"]}
+            n["minutes"] = m
     return missing
 
 
@@ -192,22 +134,18 @@ def run(subject, items_path=None):
     proc = subject / "procedure"
     items_path = pathlib.Path(items_path) if items_path else ROOT / "interfaces" / "src" / subject.resolve().name / "items.json"
     if not items_path.exists():
-        raise DurationsError(f"{items_path} does not exist: run the interfaces stage first (note 67 §5)")
+        raise DurationsError(f"{items_path} does not exist: run the interfaces stage first")
     rec = json.loads(items_path.read_text())
     if rec.get("schema") != "skill-items/2":
         raise DurationsError(f"{items_path}: schema {rec.get('schema')!r}, expected 'skill-items/2'")
-    decl = json.loads((proc / "durations.json").read_text())
-    if "tasks" in decl:
-        raise DurationsError("durations.json lists tasks by hand; the pools are the DAG's gates (note 67 §1 item 2). "
-                             "Declare only box and speed.")
-    out = table(rec, decl)
+    out = table(rec, json.loads((proc / "durations.json").read_text()))
     (proc / "durations.out.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     dag_path = subject / "dag.json"
     dag = json.loads(dag_path.read_text())
     missing = write_minutes(dag, out)
     dag_path.write_text(json.dumps(dag, indent=1) + "\n")
-    print(f"durations: {len(out['items'])} items priced; minutes on {len(dag['nodes']) - len(missing)} of "
-          f"{len(dag['nodes'])} skills" + (f"; none for {', '.join(missing)} (no item)" if missing else ""))
+    print(f"durations: {len(out['items'])} items timed; minutes on {len(dag['nodes']) - len(missing)} of "
+          f"{len(dag['nodes'])} skills")
     return out
 
 
