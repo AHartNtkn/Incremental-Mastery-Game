@@ -2,7 +2,7 @@
 
 ## How skills are found
 
-**What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces; "Find skills by solving problems" says which steps use a skill of their own and when problems share one. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
+**What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces; "Which steps are skills" says which steps use a skill of their own, and "Problems that differ only in what they give" and "Different methods and different questions" say when problems share one. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
 **Find skills by solving problems.** Skills are found from the worked solutions collected in step 1, divided into their steps in step 2.
 
