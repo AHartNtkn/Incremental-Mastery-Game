@@ -1,0 +1,58 @@
+{
+  "problem": "q24f34de7a8",
+  "solution": "s58bfbc7f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs",
+        "given:ys"
+      ],
+      "produces": "1 lb and 2 lb 14 oz are in both lists: left out of both totals, leaving 5 lb 12 oz, 11 oz, 11 oz, 3 lb 8 oz, 3 lb 8 oz against 2 lb 5 oz",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 × 3 lb 8 oz = 3 lb 8 oz + 3 lb 8 oz = 6 lb 16 oz = 7 lb",
+      "answers": "q0d5b520585"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 × 11 oz = 22 oz",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s2",
+        "s3"
+      ],
+      "produces": "5 lb 12 oz + 7 lb + 22 oz = 12 lb 34 oz = 14 lb 2 oz",
+      "answers": "q8c96bb670f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:ys"
+      ],
+      "produces": "14 lb 2 oz − 2 lb 5 oz = 13 lb 18 oz − 2 lb 5 oz = 11 lb 13 oz: the second list's total is less, by 11 lb 13 oz",
+      "answers": "q10d80aa251"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

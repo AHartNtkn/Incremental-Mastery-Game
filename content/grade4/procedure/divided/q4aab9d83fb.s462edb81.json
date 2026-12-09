@@ -1,0 +1,54 @@
+{
+  "problem": "q4aab9d83fb",
+  "solution": "s462edb81",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:terms"
+      ],
+      "produces": "4 − 1 = 3 and 7 − 4 = 3: add 3 each step"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 steps of 3: 2 × 3 = 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:terms",
+        "s2"
+      ],
+      "produces": "7 + 6 = 13, the 5th term"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 more steps of 3: 5 × 3 = 15"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "13 + 15 = 28, the 10th term",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "28 is even (its ones digit 8 is even)"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "problem": "qd34dfd7063",
+  "solution": "s9cbfecd8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "512 = 500 + 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "5 hundreds × 3 = 15 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "15 hundreds = 1,500"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 × 3 = 6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 ten × 3 = 3 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "3 tens 6 ones = 36: 12 × 3 = 36"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "1,500 + 36 = 1,536: 512 × 3 = 1,536"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

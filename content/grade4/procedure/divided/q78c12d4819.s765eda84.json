@@ -1,0 +1,51 @@
+{
+  "problem": "q78c12d4819",
+  "solution": "s765eda84",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 30 = 180 ≤ 197 < 240 = 6 × 40: 30 in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "197 − 180 = 17",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "6 × 2 = 12 ≤ 17 < 18 = 6 × 3: 2 in the quotient"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "17 − 12 = 5 left: remainder 5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "30 + 2 = 32: quotient 32"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s4"
+  ]
+}

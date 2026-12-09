@@ -1,0 +1,74 @@
+{
+  "problem": "q5593b60055",
+  "solution": "s5d1d55ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred renamed as 9 tens, 10 ones: 3 hundreds 0 tens 6 ones = 2 hundreds 9 tens 16 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred thousand renamed as 10 ten thousands: 1 hundred thousand 2 ten thousands = 0 hundred thousands 12 ten thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 ones − 7 ones = 9 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 tens − 1 ten = 8 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 hundreds − 1 hundred = 1 hundred"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 thousands − 1 thousand = 3 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "12 ten thousands − 3 ten thousands = 9 ten thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "9 ten thousands 3 thousands 1 hundred 8 tens 9 ones = 93,189"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

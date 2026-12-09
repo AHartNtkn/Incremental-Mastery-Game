@@ -1,0 +1,50 @@
+{
+  "problem": "qd29600bb09",
+  "solution": "s6ef05609",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "20 × 7 = 140",
+      "answers": "qc64c76f5cf"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "1 × 7 = 7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "140 + 7 = 147: (20 × 7) + (1 × 7) = 21 × 7 = 147",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:n"
+      ],
+      "produces": "150 − 147 = 3: 150 = 21 × 7 + 3",
+      "answers": "q268bc81dd7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:k"
+      ],
+      "produces": "remainder 3, less than 7: 150 is not a multiple of 7"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

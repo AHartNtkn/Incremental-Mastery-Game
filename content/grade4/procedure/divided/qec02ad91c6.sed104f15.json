@@ -1,0 +1,34 @@
+{
+  "problem": "qec02ad91c6",
+  "solution": "sed104f15",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "8 ÷ 2 = 4: 3/2 = (3 × 4)/(2 × 4) = 12/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "8 ÷ 4 = 2: 6/4 = (6 × 2)/(4 × 2) = 12/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s1",
+        "s2"
+      ],
+      "produces": "3/2 = 12/8 = 6/4; 8/4 ≠ 6/4 (8 fourths ≠ 6 fourths): 8/4 is the odd one out"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

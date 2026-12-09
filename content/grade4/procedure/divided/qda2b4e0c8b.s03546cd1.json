@@ -1,0 +1,46 @@
+{
+  "problem": "qda2b4e0c8b",
+  "solution": "s03546cd1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "4 × 9 3/4 = (4 × 9) + (4 × 3/4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 9 = 36"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 3/4 = 4 × 3 fourths = 12 fourths = 12/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "12/4 = 12 ÷ 4 = 3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "36 + 3 = 39",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

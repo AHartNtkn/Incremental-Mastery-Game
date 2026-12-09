@@ -1,0 +1,47 @@
+{
+  "problem": "q6dd584420d",
+  "solution": "s1d851dbc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3 3/4 = 3 + 3/4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 = 3 × 4/4 (1 = 4/4)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 4/4 = 12/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "12 + 3: 2 + 3 = 5 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "1 ten 5 ones = 15: 12/4 + 3/4 = 15/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

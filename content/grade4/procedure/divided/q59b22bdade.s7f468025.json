@@ -1,0 +1,64 @@
+{
+  "problem": "q59b22bdade",
+  "solution": "s7f468025",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "316 = 300 + 10 + 6: 4 × 316 = (4 × 300) + (4 × 10) + (4 × 6)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "4 × 3 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "12 hundreds = 1,200"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "4 × 1 ten = 4 tens = 40"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "4 × 6 ones = 24 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "4 tens + 2 tens = 6 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6",
+        "s5"
+      ],
+      "produces": "1,200 + 40 + 24 = 1 thousand 2 hundreds 6 tens 4 ones = 1,264: 4 × 316 = 1,264"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

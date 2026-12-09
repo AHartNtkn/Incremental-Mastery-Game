@@ -1,0 +1,67 @@
+{
+  "problem": "q764e7a91ce",
+  "solution": "s448737b6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "5 3/4 lb = 5 lb + 3/4 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/4 = 12/16",
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "12/16 lb = 12 of the 16 ounces in 1 lb = 12 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 lb = 5 × 16 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "5 × 16 oz = 80 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4",
+        "s2"
+      ],
+      "produces": "5 3/4 lb = 80 oz + 12 oz = 92 oz",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

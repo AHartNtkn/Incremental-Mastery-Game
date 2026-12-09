@@ -1,0 +1,47 @@
+{
+  "problem": "q9fe6716545",
+  "solution": "s6bfcf34e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "70 + 87: 7 + 8 = 15 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "70 + 87: 15 tens = 1 hundred 5 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:xs"
+      ],
+      "produces": "1 hundred 5 tens 7 ones = 157: 2 m 70 cm + 87 cm = 2 m + 157 cm"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "157 cm = 1 m 57 cm",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s4"
+      ],
+      "produces": "2 m + 1 m 57 cm = 3 m 57 cm"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

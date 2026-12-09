@@ -1,0 +1,40 @@
+{
+  "problem": "q45c04325ae",
+  "solution": "sba1b8b86",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11/10 = 6/10 + 5/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "4/10 + 6/10 = 10/10 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "5/10 + 5/10 = 10/10 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "1 + 1 = 2"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

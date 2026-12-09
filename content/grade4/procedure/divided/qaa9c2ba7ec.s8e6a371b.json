@@ -1,0 +1,73 @@
+{
+  "problem": "qaa9c2ba7ec",
+  "solution": "s8e6a371b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 1 = 6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 1 ten = 6 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 tens = 60"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens × 1 = 4 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "4 tens = 40"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens × 1 ten = 4 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "4 hundreds = 400"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "6 + 60 + 40 + 400 = 506: 46 × 11 = 506",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

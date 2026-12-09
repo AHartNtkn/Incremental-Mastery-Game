@@ -1,0 +1,33 @@
+{
+  "problem": "qd7a20558b4",
+  "solution": "s1d6dd839",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "14,345 = 14 thousands 3 hundreds 45 ones: between 14 thousands = 14,000 and 15 thousands = 15,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway: 14 thousands 5 hundreds = 14,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "14,345 < 14,500: nearer 14,000; 14,345 rounded to the nearest thousand is 14,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

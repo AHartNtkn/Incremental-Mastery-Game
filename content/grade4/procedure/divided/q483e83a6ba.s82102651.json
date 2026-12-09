@@ -1,0 +1,81 @@
+{
+  "problem": "q483e83a6ba",
+  "solution": "s82102651",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 0 ones = 0 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 8 tens = 32 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "32 tens = 3 hundreds 2 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 2 hundreds = 8 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "8 hundreds + 3 hundreds = 11 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "11 hundreds = 1 thousand 1 hundred"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 5 thousands = 20 thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6"
+      ],
+      "produces": "20 thousands + 1 thousand = 21 thousands"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s6",
+        "s3",
+        "s1"
+      ],
+      "produces": "21 thousands 1 hundred 2 tens 0 ones = 21,120: 4 × 5,280 = 21,120"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

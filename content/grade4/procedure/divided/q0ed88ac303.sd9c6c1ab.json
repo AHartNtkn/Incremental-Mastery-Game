@@ -1,0 +1,35 @@
+{
+  "problem": "q0ed88ac303",
+  "solution": "sd9c6c1ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "4/5 = (4 × 4)/(5 × 4) = 16/20",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y",
+        "given:x"
+      ],
+      "produces": "3/4 = (3 × 5)/(4 × 5) = 15/20",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "16/20 > 15/20: 4/5 > 3/4"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

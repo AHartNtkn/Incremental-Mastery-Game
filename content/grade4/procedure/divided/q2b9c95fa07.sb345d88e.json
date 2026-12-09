@@ -1,0 +1,41 @@
+{
+  "problem": "q2b9c95fa07",
+  "solution": "sb345d88e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:left"
+      ],
+      "produces": "4 × 6 = 24: 3/4 = (3 × 6)/(4 × 6) = 18/24, 1/6 = (1 × 4)/(6 × 4) = 4/24",
+      "answers": "q915ef7f177"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 + 4 = 12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten + 1 ten = 2 tens: 18 + 4 = 22: 18/24 + 4/24 = 22/24"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:right",
+        "s3"
+      ],
+      "produces": "22/24 > 4/10: 3/4 + 1/6 ≠ 4/10: not equal",
+      "answers": "q078d41e3f3"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

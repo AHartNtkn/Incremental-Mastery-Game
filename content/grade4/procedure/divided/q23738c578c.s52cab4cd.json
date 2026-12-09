@@ -1,0 +1,50 @@
+{
+  "problem": "q23738c578c",
+  "solution": "s52cab4cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "8 ÷ 2 = 4: 8 = 4 × 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "56 = 8 × 7 = (4 × 2) × 7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(4 × 2) × 7 = 4 × (2 × 7)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 × 7 = 14"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "56 = 4 × 14, and 14 = 2 × 7: 4 and 2 are factors of 56"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

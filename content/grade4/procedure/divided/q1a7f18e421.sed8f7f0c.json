@@ -1,0 +1,197 @@
+{
+  "problem": "q1a7f18e421",
+  "solution": "sed8f7f0c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "1 has only one factor: not prime"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "s1"
+      ],
+      "produces": "2, the first number after 1: prime"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:n"
+      ],
+      "produces": "multiples of 2 crossed off: 4, 6, 8, ..., 100",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3, the next number not crossed off: prime"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:n"
+      ],
+      "produces": "multiples of 3 crossed off: 6, 9, 12, ..., 99",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "4 is crossed off; 5, the next number not crossed off: prime"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:n"
+      ],
+      "produces": "multiples of 5 crossed off: 10, 15, 20, ..., 100",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "6 is crossed off; 7, the next number not crossed off: prime"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:n"
+      ],
+      "produces": "multiples of 7 crossed off: 14, 21, 28, ..., 98",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "8, 9 and 10 are crossed off; 11, the next number not crossed off: prime"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:n"
+      ],
+      "produces": "multiples of 11 up to 100: 22, 33, ..., 99, that is 2 × 11 up to 9 × 11",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s3",
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "2 × 11 up to 9 × 11 each have a factor from 2 to 9, so are multiples of 2, 3, 5 or 7: already crossed off"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "12 is crossed off; 13, the next number not crossed off: prime"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "given:n"
+      ],
+      "produces": "7 × 13 = 91 is the greatest multiple of 13 below 100",
+      "answers": "q6930089af4"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s3",
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "2 × 13 up to 7 × 13 each have a factor from 2 to 7 (91 = 7 × 13 a multiple of 7): already crossed off"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "14, 15 and 16 are crossed off; 17, the next number not crossed off: prime"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "given:n"
+      ],
+      "produces": "5 × 17 = 85 is the greatest multiple of 17 up to 100",
+      "answers": "q6930089af4"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "2 × 17 up to 5 × 17 each have a factor from 2 to 5: already crossed off"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "for every number p > 17 not crossed off, 6 × p > 100 (6 × 19 = 114), so its multiples up to 100 are 2 × p up to at most 5 × p, each with a factor from 2 to 5: already crossed off"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6",
+        "s8",
+        "s10",
+        "s12",
+        "s13",
+        "s15",
+        "s16",
+        "s18",
+        "s19"
+      ],
+      "produces": "every number up to 100 is now prime or crossed off: primes up to 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97"
+    }
+  ],
+  "answer": [
+    "s20"
+  ]
+}

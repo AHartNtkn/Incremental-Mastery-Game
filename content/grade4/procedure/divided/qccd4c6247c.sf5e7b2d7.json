@@ -1,0 +1,47 @@
+{
+  "problem": "qccd4c6247c",
+  "solution": "sf5e7b2d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "4 1/4 = 4 + 1/4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 = 4 × 4/4 (1 = 4/4)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 4/4 = 16/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "16 + 1: 6 + 1 = 7 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "1 ten 7 ones = 17: 16/4 + 1/4 = 17/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

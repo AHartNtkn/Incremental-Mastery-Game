@@ -1,0 +1,50 @@
+{
+  "problem": "q738f9c7914",
+  "solution": "s05e5a8e4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0 < 7/8 < 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/2 = 4/8; 7/8 > 4/8: 7/8 > 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s2"
+      ],
+      "produces": "7/8 − 4/8 = 3/8: 7/8 is 3/8 more than 1/2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1 − 7/8 = 1/8: 7/8 is 1/8 less than 1",
+      "answers": "q41b33e9ab6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "1/8 < 3/8: 7/8 is nearest 1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s5"
+  ]
+}

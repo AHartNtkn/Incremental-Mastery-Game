@@ -1,0 +1,58 @@
+{
+  "problem": "qf10ecb4165",
+  "solution": "s3fb29f26",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "18 7/12 ≈ 19 (nearest one)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "17 3/8 ≈ 17 (nearest one)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "18 7/12 rounded up and 17 3/8 rounded down: the difference grows; round to halves instead",
+      "decides": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "18 7/12 ≈ 18 1/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "17 3/8 ≈ 17 1/2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "18 1/2 − 17 1/2 = 1 (17 1/2 + 1/2 = 18, 18 + 1/2 = 18 1/2, 1/2 + 1/2 = 1)",
+      "answers": "q48e0db8b5d"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

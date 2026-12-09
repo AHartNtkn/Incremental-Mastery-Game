@@ -1,0 +1,31 @@
+{
+  "problem": "qf28a735f31",
+  "solution": "s2053d25a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "3 × 9 = 27"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:n"
+      ],
+      "produces": "27 + 1 = 28: 28 = 3 × 9 + 1, 9 in each of 3 groups and 1 left over"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "28 ÷ 3 leaves 1: 3 is not a factor of 28"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

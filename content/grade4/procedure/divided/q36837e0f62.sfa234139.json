@@ -1,0 +1,49 @@
+{
+  "problem": "q36837e0f62",
+  "solution": "sfa234139",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "10 tens − 8 tens = 2 tens = 20: 80 cm + 20 cm = 100 cm = 1 m"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "87 − 20: 8 − 2 = 6 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:xs",
+        "s1"
+      ],
+      "produces": "6 tens 7 ones = 67: 3 m 87 cm = 20 cm + 3 m 67 cm"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2 m 80 cm + 20 cm = 2 m + 1 m = 3 m"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "3 m + 3 m 67 cm = 6 m 67 cm"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

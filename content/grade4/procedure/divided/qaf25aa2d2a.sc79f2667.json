@@ -1,0 +1,79 @@
+{
+  "problem": "qaf25aa2d2a",
+  "solution": "sc79f2667",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:w",
+        "given:width"
+      ],
+      "produces": "the border cut into two 3 1/2 ft by 12 ft rectangles and two 3 1/2 ft by (3 1/2 + 12 + 3 1/2) ft rectangles"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:l",
+        "given:width",
+        "s1"
+      ],
+      "produces": "3 1/2 + 12 + 3 1/2 = 19: the long pieces are 19 ft",
+      "answers": "q0daeb10a99"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "A = 2 × (3 1/2 × 12) + 2 × (3 1/2 × 19)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 1/2 × 12 = 36 + 12/2 = 36 + 6 = 42",
+      "answers": "q471afb7704"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 1/2 × 19 = 57 + 19/2 = 57 + 9 1/2 = 66 1/2",
+      "answers": "q0f9e18a606"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "2 × 42 = 84",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "2 × 66 1/2 = 132 + 2/2 = 133",
+      "answers": "q471afb7704"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "84 + 133 = 217: A = 217 ft²",
+      "answers": "q4a756be4b2"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

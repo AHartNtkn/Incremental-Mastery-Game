@@ -1,0 +1,31 @@
+{
+  "problem": "q4de8e83320",
+  "solution": "s14b13c73",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "1 cut into 10 columns, each column cut into 10: 100 equal parts, each 1/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "10 hundredths in each column: 2 columns = 2 × 10 = 20 hundredths shaded"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:n"
+      ],
+      "produces": "20 + 5 = 25: 5 more hundredths shaded in the third column; model of 1 in hundredths with 25 shaded"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

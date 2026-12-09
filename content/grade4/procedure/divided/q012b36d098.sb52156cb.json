@@ -1,0 +1,57 @@
+{
+  "problem": "q012b36d098",
+  "solution": "sb52156cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t"
+      ],
+      "produces": "12 × 3 = 36",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:t",
+        "s1"
+      ],
+      "produces": "the 12 numbers cut 360° into 12 equal parts: 360° ÷ 12 = 36 tens ÷ 12 = 3 tens = 30°"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:t"
+      ],
+      "produces": "at 4:00 the minute hand points to 12 and the hour hand to 4: 4 spaces apart"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "4 × 30° = 120°",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the other way round: 360° − 120° = 240°",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "120° < 240°: the smaller angle is 120°"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

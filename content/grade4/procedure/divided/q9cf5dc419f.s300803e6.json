@@ -1,0 +1,50 @@
+{
+  "problem": "q9cf5dc419f",
+  "solution": "s300803e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 hundreds shared into 3 groups: 1 hundred in each group, 1 hundred left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "1 hundred and 8 tens = 18 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "18 tens shared into 3 groups: 6 tens in each group, 0 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 ones shared into 3 groups: 1 one in each group, 0 ones left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "each group: 1 hundred 6 tens 1 one = 161"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

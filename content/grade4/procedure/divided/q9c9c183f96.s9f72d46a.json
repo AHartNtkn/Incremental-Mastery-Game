@@ -1,0 +1,51 @@
+{
+  "problem": "q9c9c183f96",
+  "solution": "s9f72d46a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1 − 7/8 = 8/8 − 7/8 = 1/8",
+      "answers": "q41b33e9ab6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1 − 9/10 = 10/10 − 9/10 = 1/10",
+      "answers": "q41b33e9ab6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 10 tenths and is 8 eighths; 10 parts > 8 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/10 < 1/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:x",
+        "given:y",
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "same whole 5; 9/10 is 1/10 less than 1 and 7/8 is 1/8 less than 1; 1/10 < 1/8, so 7/8 < 9/10: 5 7/8 < 5 9/10"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

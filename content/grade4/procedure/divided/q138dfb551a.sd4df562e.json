@@ -1,0 +1,54 @@
+{
+  "problem": "q138dfb551a",
+  "solution": "sd4df562e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 ones + 3 ones = 11 ones = 1 ten 1 one"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "7 tens + 6 tens + 1 ten = 14 tens = 1 hundred 4 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s2"
+      ],
+      "produces": "3 hundreds + 4 hundreds + 1 hundred = 8 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 thousands + 5 thousands = 7 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "given:a"
+      ],
+      "produces": "1 ten thousand 7 thousands 8 hundreds 4 tens 1 one = 17,841"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

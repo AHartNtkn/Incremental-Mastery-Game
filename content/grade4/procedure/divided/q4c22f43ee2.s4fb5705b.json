@@ -1,0 +1,66 @@
+{
+  "problem": "q4c22f43ee2",
+  "solution": "s4fb5705b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 day = 24 h"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "14 days = 10 days + 4 days"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "10 days = 10 × 24 h"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 × 24 h = 240 h",
+      "answers": "q3536c012b3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4 days = 4 × 24 h"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4 × 24 h = 96 h",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "14 days = 240 h + 96 h = 336 h",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "problem": "qd5b97599ae",
+  "solution": "sb83e5ce1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3 3/6 = 3 + 3/6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 = 18/6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "18 + 3: 8 + 3 = 11 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18 + 3: 11 ones = 1 ten 1 one"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "18 + 3: 1 + 1 = 2 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "2 tens 1 one = 21: 18/6 + 3/6 = 21/6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

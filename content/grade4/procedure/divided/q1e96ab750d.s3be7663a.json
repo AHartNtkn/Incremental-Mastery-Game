@@ -1,0 +1,33 @@
+{
+  "problem": "q1e96ab750d",
+  "solution": "s3be7663a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr",
+        "given:estimates"
+      ],
+      "produces": "7 = 9 − 2: 8 5/8 rounded up to 9, 2 1/3 rounded down to 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:expr",
+        "given:estimates"
+      ],
+      "produces": "8 5/8 is close to 8 1/2: 6 1/2 = 8 1/2 − 2: 8 5/8 rounded down to 8 1/2, 2 1/3 rounded down to 2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "for 7 the first number went up and the second down, so the difference grew by both changes; for 6 1/2 both went down a little, so the changes partly cancel: 6 1/2 is closer"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

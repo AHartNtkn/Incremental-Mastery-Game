@@ -1,0 +1,55 @@
+{
+  "problem": "q1444fe4e1e",
+  "solution": "see7da10c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "34 = 30 + 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "6 tens × 3 tens = 18 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "18 hundreds = 1,800"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "6 tens × 4 = 24 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "24 tens = 240"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "240 + 1,800 = 2,040: 60 × 34 = 2,040",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

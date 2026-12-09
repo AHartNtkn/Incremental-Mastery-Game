@@ -1,0 +1,40 @@
+{
+  "problem": "qf1d8d7425a",
+  "solution": "s59eebad9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "9 7/12 + 5/12 = 10 (7/12 + 5/12 = 12/12 = 1)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "11/12 = 5/12 + 6/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "9 7/12 + 11/12 = (9 7/12 + 5/12) + 6/12 = 10 + 6/12 = 10 6/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 6/12 = 10 1/2",
+      "answers": "q61ee8b279f"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

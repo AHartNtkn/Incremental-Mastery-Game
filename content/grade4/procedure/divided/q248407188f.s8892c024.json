@@ -1,0 +1,115 @@
+{
+  "problem": "q248407188f",
+  "solution": "s8892c024",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 thousand < 4: 1 thousand and 5 hundreds = 15 hundreds"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "15 hundreds ÷ 4: 3 hundreds in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "3 hundreds × 4 = 12 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "15 hundreds − 12 hundreds = 3 hundreds left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:a"
+      ],
+      "produces": "3 hundreds and 7 tens = 37 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "37 tens ÷ 4: 9 tens in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "9 tens × 4 = 36 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "37 tens − 36 tens = 1 ten left"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:a"
+      ],
+      "produces": "1 ten and 8 ones = 18 ones"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:b"
+      ],
+      "produces": "18 ones ÷ 4: 4 ones in the quotient"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:b"
+      ],
+      "produces": "4 ones × 4 = 16 ones"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "18 ones − 16 ones = 2 ones left: remainder 2"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s6",
+        "s10",
+        "s12"
+      ],
+      "produces": "quotient 3 hundreds 9 tens 4 ones = 394, remainder 2"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

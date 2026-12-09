@@ -1,0 +1,50 @@
+{
+  "problem": "q87f512156a",
+  "solution": "sa45774a3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "67 km + 11 km = 78 km",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "230 m + 879 m = 1,109 m",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1,109 m = 1 km 109 m",
+      "answers": "qf51efd329c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "78 + 1: 8 + 1 = 9 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "7 tens 9 ones = 79: 78 km 1,109 m = 78 km + 1 km 109 m = 79 km 109 m"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

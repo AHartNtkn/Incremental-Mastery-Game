@@ -1,0 +1,54 @@
+{
+  "problem": "qecc0450b31",
+  "solution": "sea5b6bea",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "60 × 25 = (60 × 20) + (60 × 5)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 tens × 2 tens = 12 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "12 hundreds = 1,200"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 tens × 5 = 30 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "30 tens = 300"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "1,200 + 300 = 1,500: 60 × 25 = 1,500",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

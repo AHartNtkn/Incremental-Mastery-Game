@@ -1,0 +1,47 @@
+{
+  "problem": "q86e8c30007",
+  "solution": "sf0d33bcb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "500,000 + 80,000 + 9,000 + 100 = 589,100",
+      "answers": "qb07bad7fa5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "five hundred eight thousand = 508 thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "nine hundred one = 901"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "508 thousands and 901 = 508,901"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "589,100 > 508,901 (same hundred thousands; 8 ten thousands > 0 ten thousands): 500,000 + 80,000 + 9,000 + 100 > five hundred eight thousand, nine hundred one"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

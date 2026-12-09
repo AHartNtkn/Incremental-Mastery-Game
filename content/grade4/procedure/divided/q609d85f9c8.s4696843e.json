@@ -1,0 +1,75 @@
+{
+  "problem": "q609d85f9c8",
+  "solution": "s4696843e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 dollars + 2 dollars = 9 dollars"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "32 cents + 4 cents = 36 cents",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "9 dollars 36 cents = 900 cents + 36 cents = 936 cents",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "936 cents ÷ 2 = 468 cents",
+      "answers": "q1921188561"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "468 cents = 4 dollars 68 cents = $4.68"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:b",
+        "s5"
+      ],
+      "produces": "68 cents − 4 cents = 64 cents: 2 dollars 4 cents + 64¢ = 2 dollars 68 cents",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "2 dollars 68 cents + 2 dollars = 4 dollars 68 cents"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "64¢ + $2 = $2.64"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

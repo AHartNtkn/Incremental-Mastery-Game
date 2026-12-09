@@ -1,0 +1,74 @@
+{
+  "problem": "qb5803eedb1",
+  "solution": "sab1952fa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 tens ÷ 3: 2 tens in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 tens × 3 = 6 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "7 tens − 6 tens = 1 ten left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "1 ten and 9 ones = 19 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "19 ones ÷ 3: 6 ones in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "6 ones × 3 = 18 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "19 ones − 18 ones = 1 one left: remainder 1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "quotient 2 tens 6 ones = 26, remainder 1"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

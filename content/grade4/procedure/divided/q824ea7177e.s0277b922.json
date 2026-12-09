@@ -1,0 +1,80 @@
+{
+  "problem": "q824ea7177e",
+  "solution": "s0277b922",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:part"
+      ],
+      "produces": "4 dimes 14 pennies = 40¢ + 14¢ = 54¢: the part is 3 dollars 54 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:whole"
+      ],
+      "produces": "1 dollar renamed as 100 cents: 7 dollars 13 cents = 6 dollars 113 cents"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "113 − 54: 1 ten 3 ones renamed as 0 tens 13 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "113 − 54: 13 − 4 = 9 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1",
+        "s3"
+      ],
+      "produces": "113 − 54: 1 hundred 0 tens renamed as 0 hundreds 10 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "113 − 54: 10 − 5 = 5 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s4"
+      ],
+      "produces": "0 hundreds 5 tens 9 ones = 59: 113 cents − 54 cents = 59 cents"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "6 dollars − 3 dollars = 3 dollars"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s7"
+      ],
+      "produces": "3 dollars 59 cents = $3.59"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "problem": "q11b8d77ddd",
+  "solution": "s1df6efa7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "12 = 4 × 3 = 6 × 2: common denominator 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3/4 = 9/12",
+      "answers": "q85e311d690"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y",
+        "s1"
+      ],
+      "produces": "4/6 = 8/12",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "9/12 > 8/12: 3/4 > 4/6"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

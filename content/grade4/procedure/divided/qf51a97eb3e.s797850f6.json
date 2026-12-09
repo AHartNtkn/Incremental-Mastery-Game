@@ -1,0 +1,40 @@
+{
+  "problem": "qf51a97eb3e",
+  "solution": "s797850f6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3 4/5 = 3 + 4/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 = 15/5 (counting by 5/5: 5/5, 10/5, 15/5)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "15 + 4: 5 + 4 = 9 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten 9 ones = 19: 15/5 + 4/5 = 19/5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

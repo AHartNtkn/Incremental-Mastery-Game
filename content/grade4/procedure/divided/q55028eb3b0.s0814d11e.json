@@ -1,0 +1,46 @@
+{
+  "problem": "q55028eb3b0",
+  "solution": "s0814d11e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 m = 100 cm"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/10 m = 100 cm ÷ 10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "100 cm ÷ 10 = 1 hundred cm ÷ 10 = 1 ten cm = 10 cm"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:q",
+        "s3"
+      ],
+      "produces": "8/10 m = 8 × 10 cm"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "8 × 10 cm = 8 tens cm = 80 cm"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

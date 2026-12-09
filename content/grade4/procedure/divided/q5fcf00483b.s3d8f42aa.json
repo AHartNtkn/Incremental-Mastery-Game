@@ -1,0 +1,81 @@
+{
+  "problem": "q5fcf00483b",
+  "solution": "s3d8f42aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "3 kg 420 g = 3,420 g",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:d"
+      ],
+      "produces": "3,420 = 2,320 + 1,100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:d"
+      ],
+      "produces": "1,100 − 1,050 = 50",
+      "answers": "q268bc81dd7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2,320 + 50 = 2,370: 3,420 − 1,050 = 2,370, the second amount 2,370 g"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "2,370 = 2,000 + 370 and 3,420 = 3,000 + 420"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "2,000 + 3,000 = 5,000"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "370 + 420 = 790",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "5,000 + 790 = 5,790: 2,370 g + 3,420 g = 5,790 g"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "5,790 g = 5 kg 790 g",
+      "answers": "qe2b3cd02ae"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

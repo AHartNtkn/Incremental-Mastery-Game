@@ -1,0 +1,41 @@
+{
+  "problem": "q1cea22715b",
+  "solution": "se242d613",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:left"
+      ],
+      "produces": "12 × 1/12 = 12/12 = 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:right",
+        "given:left"
+      ],
+      "produces": "10 × 12 = 120",
+      "answers": "qf23dadcc12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "10 = 10 × (12 × 1/12) = 120 × 1/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:left",
+        "s3"
+      ],
+      "produces": "60 ≠ 120: 60 × 1/12 ≠ 120 × 1/12 = 10: not equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

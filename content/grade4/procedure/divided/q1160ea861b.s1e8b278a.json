@@ -1,0 +1,70 @@
+{
+  "problem": "q1160ea861b",
+  "solution": "s1e8b278a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "0/8 + 1/8 + ... + 8/8 = (0/8 + 8/8) + (1/8 + 7/8) + (2/8 + 6/8) + (3/8 + 5/8) + 4/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "0/8 + 8/8 = 8/8 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/8 + 7/8 = 8/8 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2/8 + 6/8 = 8/8 = 1"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3/8 + 5/8 = 8/8 = 1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "4 pairs, each 1: 4 × 1 = 4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/8 = 1/2",
+      "answers": "qe2869d0270"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "4 + 1/2 = 4 1/2"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

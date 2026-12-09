@@ -1,0 +1,94 @@
+{
+  "problem": "qc685f03511",
+  "solution": "s8ffad040",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:w"
+      ],
+      "produces": "T = 15 cm × 26 cm"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "15 × 26 = 390: T = 390 cm²",
+      "answers": "q0e4753b388"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "A = 9 cm × 6 cm"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "9 × 6 = 54: 54 cm²"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "A = 4 cm × 2 cm"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4 × 2 = 8: 8 cm²"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "A = 7 cm × 2 cm"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "7 × 2 = 14: 14 cm²"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "produces": "A = 390 cm² − (54 cm² + 8 cm² + 14 cm²)"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "54 + 8 + 14 = 76",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "390 − 76 = 314: A = 314 cm²",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

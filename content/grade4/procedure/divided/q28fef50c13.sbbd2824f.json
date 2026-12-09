@@ -1,0 +1,41 @@
+{
+  "problem": "q28fef50c13",
+  "solution": "sbbd2824f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:ys"
+      ],
+      "produces": "2/5 = 1/5 + 1/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "1 1/5 − 1/5 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:ys"
+      ],
+      "produces": "1/5 + 3/5 = 4/5 still to take away"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "1 − 4/5 = 5/5 − 4/5 = 1/5",
+      "answers": "q41b33e9ab6"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

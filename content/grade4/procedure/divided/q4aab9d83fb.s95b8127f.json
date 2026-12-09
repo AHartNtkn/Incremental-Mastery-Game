@@ -1,0 +1,39 @@
+{
+  "problem": "q4aab9d83fb",
+  "solution": "s95b8127f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:terms"
+      ],
+      "produces": "the 2nd term, 4, is even"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:terms"
+      ],
+      "produces": "the 4th term is 4 + 6 = 10, even"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "every second term adds 3 + 3 = 6, which is even, and even + even is even: every even-numbered term is even"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:n"
+      ],
+      "produces": "10 is even: the 10th term is even"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

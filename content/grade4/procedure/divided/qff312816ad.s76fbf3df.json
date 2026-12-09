@@ -1,0 +1,41 @@
+{
+  "problem": "qff312816ad",
+  "solution": "s76fbf3df",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 lb 9 oz − 2 lb = 3 lb 9 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 lb 9 oz = 2 lb 9 oz + 16 oz (1 lb = 16 oz)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "16 oz − 14 oz = 2 oz",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 lb 9 oz + 2 oz = 2 lb 11 oz (9 + 2 = 11)"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

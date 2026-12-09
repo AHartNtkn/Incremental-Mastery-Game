@@ -1,0 +1,40 @@
+{
+  "problem": "q54e847615a",
+  "solution": "s65046f27",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "5 2/6 − 3 5/6 = (5 2/6 − 3) − 5/6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 2/6 − 3 = 2 2/6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2/6 < 5/6: 2 2/6 = 1 8/6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 8/6 − 5/6 = 1 3/6"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

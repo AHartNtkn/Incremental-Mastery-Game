@@ -1,0 +1,46 @@
+{
+  "problem": "q2e8db12d88",
+  "solution": "sf7002b73",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "59/10 rounded to the nearest whole: 60/10 (59/10 is 1/10 less than 60/10)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "60/10 = 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "26/10 = 10/10 + 10/10 + 6/10 = 2 6/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 6/10 rounded to the nearest half: 2 1/2 (6/10 is near 5/10 = 1/2)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "6 + 2 1/2 = 8 1/2"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

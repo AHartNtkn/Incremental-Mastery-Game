@@ -1,0 +1,73 @@
+{
+  "problem": "q3b11a2b1fd",
+  "solution": "sd27f183f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "9 dimes = 90¢: 9 dollars 90 cents"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "3 quarters 16 pennies = 75¢ + 16¢ = 91¢: 4 dollars 91 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "10 tens − 9 tens = 1 ten = 10: 90 cents + 10 cents = 100 cents = 1 dollar"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "91 − 10: 9 − 1 = 8 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "8 tens 1 one = 81: 91 cents = 10 cents + 81 cents"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "9 dollars 90 cents + 10 cents = 9 dollars + 1 dollar = 10 dollars"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "10 + 4 = 14: 10 dollars + 4 dollars 81 cents = 14 dollars 81 cents"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "14 dollars 81 cents = $14.81"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

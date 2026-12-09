@@ -1,0 +1,57 @@
+{
+  "problem": "q21f4cd8ffa",
+  "solution": "s44876d4f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:given",
+        "given:relations"
+      ],
+      "produces": "A = B + 17 in, so B = 7 1/6 ft − 17 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/6 = 2/12: 7 1/6 ft = 7 2/12 ft",
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "17 in = 12 in + 5 in = 1 ft 5 in",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 in = 5/12 ft: 1 ft 5 in = 1 5/12 ft"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "7 2/12 − 1 5/12 = 6 2/12 − 5/12; 6 2/12 as 5 2/12 and 1: 5 2/12 + 7/12 = 5 9/12; B = 5 9/12 ft",
+      "answers": "q063b81d1e8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "5 9/12 ft = (5 × 12 in) + 9 in = 60 in + 9 in = 69 in",
+      "answers": "q164757f20a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

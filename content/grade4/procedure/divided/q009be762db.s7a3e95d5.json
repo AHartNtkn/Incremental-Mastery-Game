@@ -1,0 +1,74 @@
+{
+  "problem": "q009be762db",
+  "solution": "s7a3e95d5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 tens ÷ 3: 3 tens in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "3 tens × 3 = 9 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "9 tens − 9 tens = 0 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "0 tens and 6 ones = 6 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "6 ones ÷ 3: 2 ones in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "2 ones × 3 = 6 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "6 ones − 6 ones = 0 ones left"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "quotient 3 tens 2 ones = 32, remainder 0"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

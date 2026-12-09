@@ -1,0 +1,35 @@
+{
+  "problem": "qc455959140",
+  "solution": "s0a8368c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "18/7 = 14/7 + 4/7 = 2 4/7",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3/5 = (3 × 7)/(5 × 7) = 21/35 and 4/7 = (4 × 5)/(7 × 5) = 20/35",
+      "answers": "q915ef7f177"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s2"
+      ],
+      "produces": "same whole 2; 21/35 > 20/35, so 2 3/5 > 2 4/7 = 18/7"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

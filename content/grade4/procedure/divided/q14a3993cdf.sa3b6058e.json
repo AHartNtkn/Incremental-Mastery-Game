@@ -1,0 +1,63 @@
+{
+  "problem": "q14a3993cdf",
+  "solution": "sa3b6058e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "713 = 700 + 13: 3 × 713 = (3 × 700) + (3 × 13)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "3 × 7 hundreds = 21 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "21 hundreds = 2,100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "3 × 3 = 9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "3 × 1 ten = 3 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "3 tens 9 ones = 39: 3 × 13 = 39"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "2,100 + 39 = 2 thousands 1 hundred 3 tens 9 ones = 2,139: 3 × 713 = 2,139"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

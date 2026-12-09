@@ -1,0 +1,64 @@
+{
+  "problem": "q4fe4c3a9b1",
+  "solution": "s00a93fcf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 gal = 4 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "4 1/2 gal = 4 gal + 1/2 gal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4 gal = 4 × 4 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "4 × 4 qt = 16 qt"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/2 gal = 4 qt ÷ 2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4 qt ÷ 2 = 2 qt"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "4 1/2 gal = 16 qt + 2 qt = 18 qt",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

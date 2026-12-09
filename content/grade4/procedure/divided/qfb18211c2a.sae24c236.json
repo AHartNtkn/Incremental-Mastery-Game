@@ -1,0 +1,63 @@
+{
+  "problem": "qfb18211c2a",
+  "solution": "sae24c236",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "6/10 = 60/100",
+      "answers": "q56273609b3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "60/100 = 10/100 + 50/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "57/100 = 50/100 + 7/100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "50/100 + 50/100 = 100/100 = 1"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "10/100 + 7/100 = 17/100"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "60/100 + 57/100 = 1 + 17/100 = 1 17/100"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "1 17/100 = 1.17",
+      "answers": "q54f8707f7d"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

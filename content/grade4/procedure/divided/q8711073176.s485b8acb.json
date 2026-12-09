@@ -1,0 +1,33 @@
+{
+  "problem": "q8711073176",
+  "solution": "s485b8acb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "749,085 has 7 hundred thousands; 1 more is 8 hundred thousands: between 700,000 and 800,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway: 7 hundred thousands 5 ten thousands = 750,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "749,085 = 7 hundred thousands 4 ten thousands 9 thousands 85 ones < 7 hundred thousands 5 ten thousands = 750,000: nearer 700,000; 749,085 rounded to the nearest hundred thousand is 700,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

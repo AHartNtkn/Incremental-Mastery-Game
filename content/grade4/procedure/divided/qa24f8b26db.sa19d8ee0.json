@@ -1,0 +1,39 @@
+{
+  "problem": "qa24f8b26db",
+  "solution": "sa19d8ee0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "100 = 10 × 10: 3 × 100 = 3 × 10 × 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 ones × 10 = 3 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3 tens × 10 = 3 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 hundreds = 300"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

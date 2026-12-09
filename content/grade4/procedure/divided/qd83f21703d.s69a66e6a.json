@@ -1,0 +1,78 @@
+{
+  "problem": "qd83f21703d",
+  "solution": "s69a66e6a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 × 20 = 160",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "274 − 160 = 114",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "8 × 10 = 80",
+      "answers": "q13e0e44287"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "114 − 80 = 34",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "8 × 4 = 32"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "34 − 32 = 2 left: remainder 2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "20 + 10 = 30"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "30 + 4 = 34: quotient 34"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s6"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "problem": "q084725e3c5",
+  "solution": "scb606d48",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:k"
+      ],
+      "produces": "8 ones shared into 2 groups: 4 ones in each"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:t",
+        "given:k"
+      ],
+      "produces": "9 tens shared into 2 groups: 4 tens in each, 1 ten left"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 ten left = 2 fives"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:k"
+      ],
+      "produces": "2 fives shared into 2 groups: 1 five in each"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "4 ones + 1 five = 9 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "each group: 4 tens 9 ones = 49; none left over"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

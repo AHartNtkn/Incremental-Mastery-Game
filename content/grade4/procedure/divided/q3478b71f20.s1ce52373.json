@@ -1,0 +1,46 @@
+{
+  "problem": "q3478b71f20",
+  "solution": "s1ce52373",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "3 1/5 = 3 + 1/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:expr",
+        "s1"
+      ],
+      "produces": "2 × 3 1/5 = (3 + 1/5) + (3 + 1/5) = (3 + 3) + (1/5 + 1/5) = (2 × 3) + (2 × 1/5)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 3 = 6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 1/5 = 2 fifths = 2/5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "6 + 2/5 = 6 2/5"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

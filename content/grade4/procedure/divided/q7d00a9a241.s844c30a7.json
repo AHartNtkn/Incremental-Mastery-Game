@@ -1,0 +1,42 @@
+{
+  "problem": "q7d00a9a241",
+  "solution": "s844c30a7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "10 km − 3 km = 7 km"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 km = 6 km 1,000 m (1 km = 1,000 m)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "1,000 m − 100 m = 900 m"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:b",
+        "s2"
+      ],
+      "produces": "900 m − 40 m = 860 m: 7 km − 140 m = 6 km 860 m",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

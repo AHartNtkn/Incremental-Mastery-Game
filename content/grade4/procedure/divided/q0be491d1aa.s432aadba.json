@@ -1,0 +1,40 @@
+{
+  "problem": "q0be491d1aa",
+  "solution": "s432aadba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 3 ones = 9 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 4 tens = 12 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "12 tens = 1 hundred 2 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 hundred 2 tens 9 ones = 129: 3 × 43 = 129"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

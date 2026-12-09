@@ -1,0 +1,49 @@
+{
+  "problem": "q85b7cc3608",
+  "solution": "sd22d13b6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "5/4 = 4/4 + 1/4 = 1 1/4",
+      "answers": "q4aa795c7e8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 1/2 = 1 2/4: 1 1/4 is 1/4 less than 1 1/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1 1/2 = 12/8: 11/8 is 1/8 less than 1 1/2",
+      "answers": "q29a4926c0a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "one whole is 4 fourths and 8 eighths: 1/8 < 1/4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "below 1 1/2, 11/8 is closer to it than 5/4 is: 11/8 > 5/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

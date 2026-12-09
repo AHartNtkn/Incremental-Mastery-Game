@@ -1,0 +1,57 @@
+{
+  "problem": "q8ffcb5f350",
+  "solution": "s3b58f889",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 5 = 35"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 3 hundreds = 21 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "21 hundreds = 2,100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1 thousand = 7 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "7 thousands = 7,000"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "35 + 2,100 + 7,000 = 9,135: 7 × 1,305 = 9,135",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

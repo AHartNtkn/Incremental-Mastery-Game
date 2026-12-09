@@ -1,0 +1,44 @@
+{
+  "problem": "q70302dc226",
+  "solution": "sedf7935f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 ones + 8 ones = 16 ones = 1 ten 6 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "9 tens + 4 tens + 1 ten = 14 tens = 1 hundred 4 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 thousands + 6 thousands = 8 thousands"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "given:a"
+      ],
+      "produces": "5 ten thousands 8 thousands 1 hundred 4 tens 6 ones = 58,146"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

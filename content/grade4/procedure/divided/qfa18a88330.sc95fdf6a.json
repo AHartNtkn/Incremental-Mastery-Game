@@ -1,0 +1,33 @@
+{
+  "problem": "qfa18a88330",
+  "solution": "sc95fdf6a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "39,545 is between 39,000 and 40,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 39,000 and 40,000 is 39,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "39,545 > 39,500: nearer 40,000; 39,545 rounded to the nearest thousand is 40,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

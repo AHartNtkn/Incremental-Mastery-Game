@@ -1,0 +1,70 @@
+{
+  "problem": "qc7df3627e2",
+  "solution": "se09ef2ef",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:n"
+      ],
+      "produces": "10 × 8 = 80, less than 267"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:k",
+        "given:n"
+      ],
+      "produces": "20 × 8 = 160, still less than 267",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:k",
+        "given:n"
+      ],
+      "produces": "30 × 8 = 240, still less than 267",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "3 × 8 = 24"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "240 + 24 = 264: 33 × 8 = 264",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:n"
+      ],
+      "produces": "267 − 264 = 3",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:k"
+      ],
+      "produces": "3 left, not enough for another 8: 267 is not a multiple of 8"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

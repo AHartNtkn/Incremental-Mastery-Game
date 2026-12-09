@@ -1,0 +1,58 @@
+{
+  "problem": "q69842c0972",
+  "solution": "sb4708db7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens shared into 3 groups: 1 ten in each, 1 ten left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "1 ten left and 1 one = 11 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "11 ones − 3 ones = 8 ones: 1 one dealt to each group"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "8 ones − 3 ones = 5 ones: 1 more one dealt to each group"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:b"
+      ],
+      "produces": "5 ones − 3 ones = 2 ones, fewer than 3: 3 ones in each group, 2 ones left: remainder 2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "each group: 1 ten 3 ones = 13: quotient 13, remainder 2"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

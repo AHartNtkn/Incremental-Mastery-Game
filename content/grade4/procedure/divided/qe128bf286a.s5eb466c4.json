@@ -1,0 +1,104 @@
+{
+  "problem": "qe128bf286a",
+  "solution": "s5eb466c4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "2 dimes 7 pennies = 20¢ + 7¢ = 27¢: 1 dollar 27 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "3 quarters 9 pennies = 75¢ + 9¢ = 84¢: 2 dollars 84 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "100 − 84: 1 hundred 0 tens 0 ones renamed as 0 hundreds 9 tens 10 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "100 − 84: 10 − 4 = 6 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "100 − 84: 9 − 8 = 1 ten"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5",
+        "s4"
+      ],
+      "produces": "0 hundreds 1 ten 6 ones = 16: 84 cents + 16 cents = 100 cents"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "27 − 16: 7 − 6 = 1 one"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "27 − 16: 2 − 1 = 1 ten"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s7"
+      ],
+      "produces": "1 ten 1 one = 11: 27 cents = 11 cents + 16 cents"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s6",
+        "s9"
+      ],
+      "produces": "2 dollars 84 cents + 16 cents = 2 dollars 100 cents = 3 dollars"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "1 dollar 11 cents + 3 dollars = 4 dollars 11 cents"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "4 dollars 11 cents = $4.11"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

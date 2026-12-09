@@ -1,0 +1,63 @@
+{
+  "problem": "qc4295ba3cc",
+  "solution": "s555f3b72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "960 = 800 + 160"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "8 hundreds ÷ 4 = 2 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 hundreds = 200"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "160: 1 hundred, fewer than 4: 1 hundred and 6 tens = 16 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "16 tens ÷ 4 = 4 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4 tens = 40"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "200 + 40 = 240"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

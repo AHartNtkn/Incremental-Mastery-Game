@@ -1,0 +1,33 @@
+{
+  "problem": "q6925a4620a",
+  "solution": "sea1ede37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 8 = 56"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "1 ten × 1 ten = 1 hundred: 7 tens × 8 tens = 56 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "56 hundreds = 5,600: 70 × 80 = 5,600"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

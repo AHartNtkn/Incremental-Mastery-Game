@@ -1,0 +1,71 @@
+{
+  "problem": "qe43f4d4a29",
+  "solution": "sf0bf5707",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "1 unit + 5 units = 6 units of 2 75/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "6 × 2 75/100 = (6 × 2) + (6 × 75/100)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 × 2 = 12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 × 75/100 = (6 × 75)/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "6 × 75 = 450",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "450/100 = 400/100 + 50/100 = 4 50/100",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "12 + 4 50/100 = 16 50/100"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "50/100 = 1/2: 16 50/100 = 16 1/2",
+      "answers": "q23319d8da4"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

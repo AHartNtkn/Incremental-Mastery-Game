@@ -1,0 +1,47 @@
+{
+  "problem": "qf86760374a",
+  "solution": "s129227bc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11 + 15: 1 + 5 = 6 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11 + 15: 1 + 1 = 2 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2 tens 6 ones = 26: 4 lb 11 oz + 15 oz = 4 lb 26 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "26 oz = 1 lb 10 oz",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s4"
+      ],
+      "produces": "4 lb + 1 lb 10 oz = 5 lb 10 oz"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

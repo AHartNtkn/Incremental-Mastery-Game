@@ -1,0 +1,37 @@
+{
+  "problem": "q14b9e52eb7",
+  "solution": "s63ad5a47",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "ones: 1.64, 1 6/10 and 1.06 have 1 one, 94/100 has 0 ones: 94/100 is less than each of them",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "tenths of 1.64, 1 6/10 and 1.06: 6, 6, 0: 1.06 is less than 1.64 and 1 6/10",
+      "decides": [
+        "s3"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "given:which"
+      ],
+      "produces": "hundredths of 1.64 and 1 6/10: 4 > 0: 1.64 > 1 6/10; the greatest is 1.64"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

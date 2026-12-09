@@ -1,0 +1,74 @@
+{
+  "problem": "qb9612b928c",
+  "solution": "sda1099e7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 2 ones = 12 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12 ones = 1 ten 2 ones: 2 ones written, 1 ten regrouped"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 9 tens = 54 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "54 tens + 1 tens = 55 tens",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "55 tens = 5 hundreds 5 tens: 5 tens written, 5 hundreds regrouped"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 3 hundreds = 18 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "18 hundreds + 5 hundreds = 23 hundreds",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5",
+        "s2"
+      ],
+      "produces": "23 hundreds 5 tens 2 ones = 2,352"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

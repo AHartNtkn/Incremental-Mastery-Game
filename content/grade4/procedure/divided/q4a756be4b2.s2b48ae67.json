@@ -1,0 +1,52 @@
+{
+  "problem": "q4a756be4b2",
+  "solution": "s2b48ae67",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 ones + 9 ones = 15 ones = 1 ten 5 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b",
+        "s1"
+      ],
+      "produces": "7 tens + 1 ten = 8 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 hundreds + 6 hundreds = 14 hundreds = 1 thousand 4 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s3"
+      ],
+      "produces": "2 thousands + 1 thousand + 1 thousand = 4 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "4 thousands 4 hundreds 8 tens 5 ones = 4,485"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

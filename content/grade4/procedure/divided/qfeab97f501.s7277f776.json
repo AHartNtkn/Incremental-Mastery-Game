@@ -1,0 +1,72 @@
+{
+  "problem": "qfeab97f501",
+  "solution": "s7277f776",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:ys"
+      ],
+      "produces": "3,206 = 3,000 + 206"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ys"
+      ],
+      "produces": "2,094 = 2,000 + 94"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "3,000 + 2,000 = 5,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "206 + 94 = 300",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "5,000 + 300 = 5,300: 3,206 m + 2,094 m = 5,300 m"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "10,000 = 4,000 + 6,000"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "6,000 − 5,300 = 700",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "4,000 + 700 = 4,700: 4,700 m left"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

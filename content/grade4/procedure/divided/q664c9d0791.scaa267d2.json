@@ -1,0 +1,55 @@
+{
+  "problem": "q664c9d0791",
+  "solution": "scaa267d2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "54 = 50 + 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "7 tens × 5 tens = 35 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "35 hundreds = 3,500"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "7 tens × 4 = 28 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "28 tens = 280"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "280 + 3,500 = 3,780: 70 × 54 = 3,780",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

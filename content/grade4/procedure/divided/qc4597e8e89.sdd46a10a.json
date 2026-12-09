@@ -1,0 +1,57 @@
+{
+  "problem": "qc4597e8e89",
+  "solution": "sdd46a10a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:p"
+      ],
+      "produces": "a square's 4 sides are equal: 0.48 m = 4 × s"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:p"
+      ],
+      "produces": "0.48 = 4/10 + 8/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4/10 = 1/10 + 1/10 + 1/10 + 1/10: one of 4 equal parts is 1/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "8/100 = 2/100 + 2/100 + 2/100 + 2/100: one of 4 equal parts is 2/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "s = 1/10 + 2/100 = 10/100 + 2/100 = 12/100 m",
+      "answers": "q05276269b5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:to"
+      ],
+      "produces": "12/100 m = 12 cm",
+      "answers": "q55028eb3b0"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "problem": "q8a4ad8d9dc",
+  "solution": "s59c5a01d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:d"
+      ],
+      "produces": "9 thousands + 1 thousand = 10 thousands = 1 ten thousand 0 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "s1"
+      ],
+      "produces": "9 ten thousands + 1 ten thousand = 10 ten thousands = 1 hundred thousand 0 ten thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s2"
+      ],
+      "produces": "1 hundred thousand + 1 hundred thousand = 2 hundred thousands"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "2 hundred thousands 0 ten thousands 0 thousands 4 hundreds 6 tens 5 ones = 200,465"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "problem": "q5d015f8251",
+  "solution": "se1e4c641",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "2,518 = 2,000 + 500 + 10 + 8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 8 = 48"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 1 ten = 6 tens = 60"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 5 hundreds = 30 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "30 hundreds = 3,000"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 2 thousands = 12 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "12 thousands = 12,000"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "48 + 60 + 3,000 + 12,000 = 15,108: 2,518 × 6 = 15,108",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

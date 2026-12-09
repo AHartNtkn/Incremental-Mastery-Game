@@ -1,0 +1,41 @@
+{
+  "problem": "q571c10f749",
+  "solution": "s3686b575",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:start"
+      ],
+      "produces": "(1 + 2 + ... + 100) + (100 + 99 + ... + 1) = (1 + 100) + (2 + 99) + ... + (100 + 1): 100 pairs"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 + 100 = 101"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 × (1 + 2 + ... + 100) = 100 × 101 = 10,100",
+      "answers": "q14f2af786c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "1 + 2 + ... + 100 = 10,100 ÷ 2 = 5,050",
+      "answers": "q7d12d75ddf"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

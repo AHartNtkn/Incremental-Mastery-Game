@@ -1,0 +1,48 @@
+{
+  "problem": "q3385d1e609",
+  "solution": "s22d5ac60",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "48 = 20 + 20 + 8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "20 ÷ 4 = 5, for each 20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "8 ÷ 4 = 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 + 5 = 10"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "10 + 2 = 12"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

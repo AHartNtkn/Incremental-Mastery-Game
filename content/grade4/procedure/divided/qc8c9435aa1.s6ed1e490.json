@@ -1,0 +1,53 @@
+{
+  "problem": "qc8c9435aa1",
+  "solution": "s6ed1e490",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 ones + 4 ones = 9 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 tens + 2 tens = 9 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 thousands + 4 thousands = 11 thousands = 1 ten thousand 1 thousand"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s3"
+      ],
+      "produces": "1 ten thousand + 1 ten thousand + 1 ten thousand = 3 ten thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:a",
+        "s3",
+        "s4"
+      ],
+      "produces": "3 ten thousands 1 thousand 3 hundreds 9 tens 9 ones = 31,399"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

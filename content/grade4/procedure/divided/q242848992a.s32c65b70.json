@@ -1,0 +1,39 @@
+{
+  "problem": "q242848992a",
+  "solution": "s32c65b70",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2.7 = 2.70"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "2.70 = 2 70/100; 3.09 = 3 9/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 70/100 + 3 9/100: 2 + 3 = 5; 70/100 + 9/100 = 79/100: 5 79/100",
+      "answers": "q43d270b9f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 79/100 = 5.79"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

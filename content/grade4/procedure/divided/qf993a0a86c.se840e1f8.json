@@ -1,0 +1,41 @@
+{
+  "problem": "qf993a0a86c",
+  "solution": "se840e1f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:limit"
+      ],
+      "produces": "1 − 0.3 = 0.7 (10 tenths − 3 tenths = 7 tenths): 0.3 + 0.7 = 1, so at most 0.7 more fits"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "0.8 > 0.7: 0.3 + 0.8 goes over 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "0.63 < 0.70 (6 tenths < 7 tenths): 0.3 + 0.63 stays under 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the amounts that fit: 0.63"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "problem": "q568835f495",
+  "solution": "s6c4de52a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "46 = 40 + 6: 46 × 54 = (6 × 54) + (40 × 54)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 4 ones = 24 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "24 ones = 2 tens 4 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 × 5 tens = 30 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "30 tens + 2 tens = 32 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "32 tens 4 ones = 324: 6 × 54 = 324"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 tens × 4 = 16 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "16 tens = 160"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 tens × 5 tens = 20 hundreds"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "20 hundreds = 2,000"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "160 + 2,000 = 2 thousands 1 hundred 6 tens = 2,160: 40 × 54 = 2,160"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "324 + 2,160 = 2,484: 46 × 54 = 2,484",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

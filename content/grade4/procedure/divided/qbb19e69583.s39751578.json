@@ -1,0 +1,47 @@
+{
+  "problem": "qbb19e69583",
+  "solution": "s39751578",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "2 30/100 = 2 + 30/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 = 1 + 1 = 10/10 + 10/10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10/10 + 10/10 = 20/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:u"
+      ],
+      "produces": "30/100 = (30 ÷ 10)/(100 ÷ 10) = 3/10",
+      "answers": "q0154417bcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "20/10 + 3/10 = 23/10: 23 tenths"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

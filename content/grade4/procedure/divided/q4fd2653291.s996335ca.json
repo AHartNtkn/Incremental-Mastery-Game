@@ -1,0 +1,42 @@
+{
+  "problem": "q4fd2653291",
+  "solution": "s996335ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "409,004 = 4 hundred thousands 0 ten thousands 9 thousands 4 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "440,002 = 4 hundred thousands 4 ten thousands 0 thousands 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "hundred thousands: 4 = 4: the ten thousands are compared",
+      "decides": [
+        "s4"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ten thousands: 0 < 4: 409,004 < 440,002"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

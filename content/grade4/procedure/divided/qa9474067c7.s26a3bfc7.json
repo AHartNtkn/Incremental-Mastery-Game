@@ -1,0 +1,69 @@
+{
+  "problem": "qa9474067c7",
+  "solution": "s26a3bfc7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "269 = 200 + 60 + 9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "3 × 269 = (3 × 200) + (3 × 60) + (3 × 9)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 2 hundreds = 6 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "6 hundreds = 600"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 6 tens = 18 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "18 tens = 180"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 9 = 27"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6",
+        "s4"
+      ],
+      "produces": "27 + 180 + 600 = 807: 3 × 269 = 807",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

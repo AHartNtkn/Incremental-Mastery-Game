@@ -1,0 +1,33 @@
+{
+  "problem": "q947951712f",
+  "solution": "sf67811c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "191,530 is between 191,000 and 192,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 191,000 and 192,000 is 191,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "191,530 = 191,500 + 30 > 191,500: nearer 192,000; the nearest multiple of 1,000 is 192,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

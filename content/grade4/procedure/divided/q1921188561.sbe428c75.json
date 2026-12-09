@@ -1,0 +1,72 @@
+{
+  "problem": "q1921188561",
+  "solution": "sbe428c75",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "774 = 600 + 150 + 24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 hundreds ÷ 3 = 2 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 hundreds = 200"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "150: 1 hundred, fewer than 3: 1 hundred and 5 tens = 15 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "15 tens ÷ 3 = 5 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "5 tens = 50"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "24 ÷ 3 = 8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "200 + 50 + 8 = 258"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

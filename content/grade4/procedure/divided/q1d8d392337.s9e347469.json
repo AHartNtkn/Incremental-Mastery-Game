@@ -1,0 +1,62 @@
+{
+  "problem": "q1d8d392337",
+  "solution": "s9e347469",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:big",
+        "given:small"
+      ],
+      "produces": "1 gal = 4 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rule: number of qt = number of gal × 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "3 gal = 3 × 4 qt = 12 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "5 gal = 5 × 4 qt = 20 qt"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "10 gal = 10 × 4 qt = 40 qt"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "13 gal = 13 × 4 qt = 52 qt",
+      "answers": "q0be491d1aa"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "problem": "qf26c93fc89",
+  "solution": "s63c73f43",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 2 = 8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 4 tens = 16 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "16 tens = 160"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 3 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "12 hundreds = 1,200"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 5 thousands = 20 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "20 thousands = 20,000"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "8 + 160 + 1,200 + 20,000 = 21,368: 4 × 5,342 = 21,368",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

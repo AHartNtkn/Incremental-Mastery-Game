@@ -1,0 +1,41 @@
+{
+  "problem": "q3edcc69c15",
+  "solution": "s12c9cda6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:size"
+      ],
+      "produces": "2 1/2 lb = 16 oz + 16 oz + 8 oz = 40 oz",
+      "answers": "q4200edb19a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:amount"
+      ],
+      "produces": "40 oz × 2 = 80 oz < 90 oz: 2 packages are too few"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:amount"
+      ],
+      "produces": "40 oz × 3 = 120 oz ≥ 90 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "3 packages"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

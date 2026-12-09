@@ -1,0 +1,42 @@
+{
+  "problem": "q8382d44f46",
+  "solution": "sfc894f96",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:q",
+        "given:unit"
+      ],
+      "produces": "1 year = 365 days"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:to"
+      ],
+      "produces": "1 week = 7 days"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "365 ÷ 7 = 52 R 1",
+      "answers": "q2ac08e836c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "1 year = 52 × 7 days + 1 day = 52 weeks 1 day"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

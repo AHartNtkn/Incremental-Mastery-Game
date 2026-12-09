@@ -1,0 +1,71 @@
+{
+  "problem": "q3dd2e751d8",
+  "solution": "sdb1d7a1f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "7 7/10 = 7 70/100 (7/10 = 70/100)",
+      "answers": "q56273609b3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "6 37/100 = 6 + 37/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 70/100 = 7 + 70/100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "37/100 = 30/100 + 7/100 (70/100 needs 30/100 to make 1)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "70/100 + 30/100 = 100/100 = 1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "6 + 7 = 13"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "13 + 1 = 14"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s4"
+      ],
+      "produces": "14 + 7/100 = 14 7/100"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

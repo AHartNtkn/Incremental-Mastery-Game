@@ -1,0 +1,55 @@
+{
+  "problem": "qf86760374a",
+  "solution": "sda560690",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "16 − 11: 6 − 1 = 5 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "16 − 11: 1 − 1 = 0 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "0 tens 5 ones = 5: 11 oz + 5 oz = 16 oz = 1 lb"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s3"
+      ],
+      "produces": "15 − 5 = 10: 15 oz = 5 oz + 10 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s3"
+      ],
+      "produces": "4 lb 11 oz + 5 oz = 4 lb + 1 lb = 5 lb"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "5 lb + 10 oz = 5 lb 10 oz"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "problem": "q79d4c24e2f",
+  "solution": "s5d78da6f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "56 = 40 + 16"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 tens ÷ 4 = 1 ten"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 ten = 10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 ÷ 4 = 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "10 + 4 = 14"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

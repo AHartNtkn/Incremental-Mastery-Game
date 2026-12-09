@@ -1,0 +1,76 @@
+{
+  "problem": "q314215f53f",
+  "solution": "s50b1ca85",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred thousand renamed as 9 ten thousands, 9 thousands, 9 hundreds, 9 tens, 10 ones: 6 hundred thousands 0 ten thousands 0 thousands 0 hundreds 0 tens 0 ones = 5 hundred thousands 9 ten thousands 9 thousands 9 hundreds 9 tens 10 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "10 ones − 9 ones = 1 one"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 tens − 6 tens = 3 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 hundreds − 5 hundreds = 4 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 thousands − 2 thousands = 7 thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 ten thousands − 9 ten thousands = 0 ten thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "5 hundred thousands − 5 hundred thousands = 0 hundred thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "7 thousands 4 hundreds 3 tens 1 one = 7,431"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

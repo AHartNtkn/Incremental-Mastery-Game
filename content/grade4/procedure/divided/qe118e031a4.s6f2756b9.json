@@ -1,0 +1,40 @@
+{
+  "problem": "qe118e031a4",
+  "solution": "s6f2756b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 × 9 = (8 × 10) − (8 × 1)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 × 10 = 80"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 × 1 = 8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "80 − 8 = 72",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

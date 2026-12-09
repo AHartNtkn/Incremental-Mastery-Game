@@ -1,0 +1,54 @@
+{
+  "problem": "q330c6ade1e",
+  "solution": "s96586e89",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "7 3/4 = 7 + 3/4: 3 × 7 3/4 = 3 × (7 + 3/4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × (7 + 3/4) = (3 × 7) + (3 × 3/4)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 7 = 21"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 3/4 = 3 × 3 fourths = 9 fourths = 9/4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "9/4 = 2 1/4",
+      "answers": "q4aa795c7e8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "21 + 2 1/4 = (21 + 2) + 1/4 = 23 1/4",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

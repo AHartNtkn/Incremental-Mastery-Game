@@ -1,0 +1,64 @@
+{
+  "problem": "q15bd375ccb",
+  "solution": "sed14c102",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:big",
+        "given:small"
+      ],
+      "produces": "1 ft = 12 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rule: number of in = number of ft × 12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "2 ft = 2 × 12 in = 24 in",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "5 ft = 5 × 12 in = 60 in",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "10 ft = 10 × 12 in = 120 in"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "15 ft = 15 × 12 in = 180 in",
+      "answers": "q01bc589874"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

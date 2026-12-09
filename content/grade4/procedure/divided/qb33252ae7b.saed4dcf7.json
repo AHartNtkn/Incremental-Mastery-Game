@@ -1,0 +1,66 @@
+{
+  "problem": "qb33252ae7b",
+  "solution": "saed4dcf7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 h = 60 min"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "2 1/4 h = 2 h + 1/4 h"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2 h = 2 × 60 min"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 × 60 min = 2 × 6 tens min = 12 tens min = 120 min",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/4 h = 60 min ÷ 4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "60 min ÷ 4 = 15 min",
+      "answers": "qf697f8b5ca"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "2 1/4 h = 120 min + 15 min = 135 min",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

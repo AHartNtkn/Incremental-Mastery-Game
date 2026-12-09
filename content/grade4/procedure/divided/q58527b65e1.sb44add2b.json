@@ -1,0 +1,59 @@
+{
+  "problem": "q58527b65e1",
+  "solution": "sb44add2b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 2 thousands = 6 thousands: 3 × 2,000 = 6,000, near 5,970"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "6,000 − 5,970 = 30",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "30 = 3 tens = 3 × 1 ten = 3 × 10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "5,970 = 6,000 − 30 = 3 × 2,000 − 3 × 10 = 3 × (2,000 − 10)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2,000 − 10 = 1,990",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "5,970 = 3 × 1,990: 5,970 ÷ 3 = 1,990"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

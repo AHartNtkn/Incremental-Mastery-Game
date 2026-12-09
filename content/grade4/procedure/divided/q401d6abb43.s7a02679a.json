@@ -1,0 +1,40 @@
+{
+  "problem": "q401d6abb43",
+  "solution": "s7a02679a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:g"
+      ],
+      "produces": "the 5 in 3,451 is in the tens place: 5 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b",
+        "given:g"
+      ],
+      "produces": "the 5 in 3,526 is in the hundreds place: 5 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 hundred = 10 tens, so 5 hundreds = 50 tens: 500 = 50 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "50 tens = 10 × 5 tens: 500 = 10 × 50"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

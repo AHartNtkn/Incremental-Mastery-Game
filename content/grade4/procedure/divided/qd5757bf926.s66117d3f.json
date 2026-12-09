@@ -1,0 +1,42 @@
+{
+  "problem": "qd5757bf926",
+  "solution": "s66117d3f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0 < 5/12 < 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/2 = 6/12; 5/12 < 6/12: 5/12 < 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s2"
+      ],
+      "produces": "6/12 − 5/12 = 1/12: 5/12 is 1/12 less than 1/2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x",
+        "s3"
+      ],
+      "produces": "5/12 is 5/12 more than 0; 1/12 < 5/12: 5/12 is nearest 1/2"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s4"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "problem": "q2b4fca637d",
+  "solution": "s4f5b071b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 hundreds shared into 3 groups: 2 hundreds in each group, 2 hundreds left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "2 hundreds and 6 tens = 26 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "26 tens shared into 3 groups: 8 tens in each group, 2 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "2 tens and 1 one = 21 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "21 ones shared into 3 groups: 7 ones in each group, 0 ones left"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "each group: 2 hundreds 8 tens 7 ones = 287"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "problem": "q9de6740fb9",
+  "solution": "sb1bfd50f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "1 unit + 5 units = 6 units of 35 2/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "6 × 35 2/10 = (6 × 35) + (6 × 2/10)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 × 35 = 210",
+      "answers": "q77dad13937"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 × 2/10 = 12/10"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "12/10 = 10/10 + 2/10 = 1 2/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "210 + 1 2/10 = 211 2/10"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

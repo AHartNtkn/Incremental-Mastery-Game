@@ -1,0 +1,33 @@
+{
+  "problem": "q164fc88ff5",
+  "solution": "s1b08c812",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "92,542 is between 92,000 and 93,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 92,000 and 93,000 is 92,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "92,542 > 92,500: nearer 93,000; 92,542 rounded to the nearest thousand is 93,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

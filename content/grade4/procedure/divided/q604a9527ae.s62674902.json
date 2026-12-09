@@ -1,0 +1,78 @@
+{
+  "problem": "q604a9527ae",
+  "solution": "s62674902",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "4 dimes = 4/10 dollar"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 penny = 1/100 dollar"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "77 pennies = 77/100 dollar"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/10 = 40/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "40 + 1 + 77: 1 + 7 = 8 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "40 + 1 + 77: 4 + 7 = 11 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "40 + 1 + 77: 11 tens = 1 hundred 1 ten"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "1 hundred 1 ten 8 ones = 118: 40/100 + 1/100 + 77/100 = 118/100 dollars"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "118/100 = 1 18/100 dollars",
+      "answers": "q086694866d"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

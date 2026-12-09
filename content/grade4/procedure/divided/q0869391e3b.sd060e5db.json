@@ -1,0 +1,33 @@
+{
+  "problem": "q0869391e3b",
+  "solution": "sd060e5db",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 c = 1 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "16 + 1: 6 + 1 = 7 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:xs",
+        "s1"
+      ],
+      "produces": "1 ten 7 ones = 17: 16 qt + 1 qt = 17 qt, so 16 qt 2 c + 4 c = 17 qt 2 c"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

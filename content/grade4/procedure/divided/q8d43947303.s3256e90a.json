@@ -1,0 +1,33 @@
+{
+  "problem": "q8d43947303",
+  "solution": "s3256e90a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "one whole is 16 sixteenths and is 10 tenths; 16 parts > 10 parts"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/16 < 1/10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "given:y",
+        "s2"
+      ],
+      "produces": "4 sixteenths < 4 tenths: 4/16 < 4/10"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

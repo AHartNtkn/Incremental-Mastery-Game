@@ -1,0 +1,74 @@
+{
+  "problem": "q1c35778244",
+  "solution": "s58e79082",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens ÷ 4: 1 ten in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 ten × 4 = 4 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "4 tens − 4 tens = 0 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "0 tens and 5 ones = 5 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "5 ones ÷ 4: 1 one in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "1 one × 4 = 4 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "5 ones − 4 ones = 1 one left: remainder 1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "quotient 1 ten 1 one = 11, remainder 1"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

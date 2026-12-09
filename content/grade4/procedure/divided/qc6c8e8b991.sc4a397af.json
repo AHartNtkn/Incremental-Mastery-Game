@@ -1,0 +1,39 @@
+{
+  "problem": "qc6c8e8b991",
+  "solution": "sc4a397af",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:coins"
+      ],
+      "produces": "4 quarters make 1 dollar: 1 quarter = 1/4 dollar"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:coins"
+      ],
+      "produces": "1 quarter = 25¢"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "25¢ = 25/100 dollar"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "25/100 dollar = $0.25"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3",
+    "s4"
+  ]
+}

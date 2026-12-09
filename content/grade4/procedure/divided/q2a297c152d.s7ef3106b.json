@@ -1,0 +1,56 @@
+{
+  "problem": "q2a297c152d",
+  "solution": "s7ef3106b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "7 × 4 3/4 = (7 × 4) + (7 × 3/4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 × 4 = 28"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 × 3/4 = 21/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "21/4 = 5 1/4",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "28 + 5 = 33",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "33 + 1/4 = 33 1/4"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

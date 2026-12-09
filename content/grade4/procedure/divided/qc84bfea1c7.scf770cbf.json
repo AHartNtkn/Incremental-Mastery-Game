@@ -1,0 +1,56 @@
+{
+  "problem": "qc84bfea1c7",
+  "solution": "scf770cbf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 4/10 = 2 40/100",
+      "answers": "qf7b9c8f502"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 + 8 = 10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "90/100 + 10/100 = 100/100 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "40/100 = 10/100 + 30/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "2 40/100 + 8 90/100 = 10 + (10/100 + 90/100) + 30/100 = 10 + 1 + 30/100 = 11 30/100"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "11 30/100 = 11 3/10",
+      "answers": "q0154417bcf"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

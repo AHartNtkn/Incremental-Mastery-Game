@@ -1,0 +1,57 @@
+{
+  "problem": "q30049be497",
+  "solution": "s9e74d2fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 gal = 4 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "7 3/4 gal = 7 gal + 3/4 gal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "7 gal = 7 × 4 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "7 × 4 qt = 28 qt"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/4 gal = 3 of the 4 qt in 1 gal = 3 qt"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s2"
+      ],
+      "produces": "7 3/4 gal = 28 qt + 3 qt = 31 qt",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

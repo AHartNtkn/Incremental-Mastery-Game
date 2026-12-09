@@ -1,0 +1,47 @@
+{
+  "problem": "q3952b71ab7",
+  "solution": "sb8b47069",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "41 = 40 + 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "5 tens × 4 tens = 20 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "20 hundreds = 2,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "5 tens × 1 = 5 tens = 50"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "2,000 + 50 = 2 thousands 5 tens = 2,050: 50 × 41 = 2,050"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

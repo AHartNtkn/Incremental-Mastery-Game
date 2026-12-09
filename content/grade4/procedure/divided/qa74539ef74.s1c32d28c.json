@@ -1,0 +1,64 @@
+{
+  "problem": "qa74539ef74",
+  "solution": "s1c32d28c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:big",
+        "given:small"
+      ],
+      "produces": "1 day = 24 h"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rule: number of h = number of days × 24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "2 days = 2 × 24 h = 48 h",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "5 days = 5 × 24 h = 120 h",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "7 days = 7 × 24 h = 168 h",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "10 days = 10 × 24 h = 240 h"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "problem": "q6fde21e60a",
+  "solution": "s5d9abe22",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "greatest 6 5/8, least 5 6/8: the line runs from 5 to 7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "the smallest unit in the data is 1/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a number line from 5 to 7 with a mark every 1/8, 5, 6 and 7 labelled; key: X = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "1/4 = 2/8: 6 1/4 = 6 2/8",
+      "answers": "q4091a87a06"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "1/2 = 4/8: 6 1/2 = 6 4/8",
+      "answers": "q4091a87a06"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:data",
+        "s4",
+        "s5"
+      ],
+      "produces": "an X above each amount: one at 5 6/8, two at 5 7/8, two at 6 1/8, three at 6 2/8, one at 6 4/8, one at 6 5/8"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

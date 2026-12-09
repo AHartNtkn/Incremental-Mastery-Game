@@ -1,0 +1,64 @@
+{
+  "problem": "q9a222e59a4",
+  "solution": "s5d4e2f0c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "5 1/2 lb = 5 lb + 1/2 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 lb = 5 × 16 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 × 16 oz = 80 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/2 lb = 16 oz ÷ 2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "16 oz ÷ 2 = 8 oz"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "5 1/2 lb = 80 oz + 8 oz = 8 tens 8 ones oz = 88 oz"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

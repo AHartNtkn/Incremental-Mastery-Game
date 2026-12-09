@@ -1,0 +1,50 @@
+{
+  "problem": "qa84de5fe2b",
+  "solution": "s9ed5bf36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "5/3 = 3/3 + 2/3 = 1 2/3",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "7/4 = 4/4 + 3/4 = 1 3/4",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2/3 = (2 × 4)/(3 × 4) = 8/12 and 3/4 = (3 × 3)/(4 × 3) = 9/12",
+      "answers": "q915ef7f177"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8/12 < 9/12, so 2/3 < 3/4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "same whole 1; 2/3 < 3/4, so 1 2/3 < 1 3/4: 5/3 < 7/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

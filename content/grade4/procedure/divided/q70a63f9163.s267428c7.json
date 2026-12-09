@@ -1,0 +1,33 @@
+{
+  "problem": "q70a63f9163",
+  "solution": "s267428c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:points"
+      ],
+      "produces": "point D marked, not on the segment or the line already drawn"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:points",
+        "given:figure"
+      ],
+      "produces": "a ray from endpoint B through D and on past it, arrow at the end past D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "named ray BD (one-way arrow over BD), B first since the ray starts at B"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

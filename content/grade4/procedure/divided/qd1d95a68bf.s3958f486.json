@@ -1,0 +1,50 @@
+{
+  "problem": "qd1d95a68bf",
+  "solution": "s3958f486",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "23/5 = 4 3/5",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "one whole is 4 fourths and is 5 fifths; 5 parts > 4 parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/5 < 1/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s3"
+      ],
+      "produces": "3 fourths > 3 fifths: 3/4 > 3/5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s4"
+      ],
+      "produces": "same whole 4; 3/4 > 3/5, so 4 3/4 > 4 3/5 = 23/5"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "problem": "q6fb04895a0",
+  "solution": "s712e7325",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 ten thousands + 7 ten thousands = 11 ten thousands = 1 hundred thousand 1 ten thousand"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b",
+        "s1"
+      ],
+      "produces": "4 hundred thousands + 1 hundred thousand = 5 hundred thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s1",
+        "s2"
+      ],
+      "produces": "5 hundred thousands 1 ten thousand 1 thousand = 511,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

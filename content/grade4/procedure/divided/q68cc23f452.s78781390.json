@@ -1,0 +1,50 @@
+{
+  "problem": "q68cc23f452",
+  "solution": "s78781390",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "the line of symmetry matches the longer unlabelled side with the side of 14: it is 14"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "the line of symmetry matches the two shorter unlabelled sides with each other: they are equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:shape",
+        "s1"
+      ],
+      "produces": "8 + 14 + 14 = 36",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:P",
+        "s3"
+      ],
+      "produces": "48 − 36 = 12: the two shorter sides together",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "12 ÷ 2 = 6: each shorter side is 6"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s5"
+  ]
+}

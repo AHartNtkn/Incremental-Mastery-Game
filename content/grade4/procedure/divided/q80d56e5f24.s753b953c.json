@@ -1,0 +1,47 @@
+{
+  "problem": "q80d56e5f24",
+  "solution": "s753b953c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:coins"
+      ],
+      "produces": "7 pennies = 7¢"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:coins"
+      ],
+      "produces": "2 dimes = 2 × 10¢ = 20¢"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:coins"
+      ],
+      "produces": "2 quarters = 2 × 25¢ = 50¢",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "20 + 50 = 70"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "70 + 7 = 77: 77 cents"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

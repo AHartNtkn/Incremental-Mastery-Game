@@ -1,0 +1,88 @@
+{
+  "problem": "q45d7d21808",
+  "solution": "sbb02e376",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "(3 × 10¢) + 17¢ = 47¢: 5 dollars 47 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "(3 × 25¢) + 20¢ = 95¢: 4 dollars 95 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "5 dollars + 4 dollars = 9 dollars"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "47 + 95: 7 + 5 = 12 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "47 + 95: 12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "47 + 95: 4 + 9 + 1 = 14 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "47 + 95: 14 tens = 1 hundred 4 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "1 hundred 4 tens 2 ones = 142: 47 cents + 95 cents = 142 cents"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "142 cents = 1 dollar 42 cents",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "9 dollars + 1 dollar 42 cents = 10 dollars 42 cents = $10.42"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

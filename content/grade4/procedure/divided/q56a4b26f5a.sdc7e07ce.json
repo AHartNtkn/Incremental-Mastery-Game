@@ -1,0 +1,58 @@
+{
+  "problem": "q56a4b26f5a",
+  "solution": "sdc7e07ce",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "43/8 = 40/8 + 3/8 = 5 3/8",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "35/6 = 30/6 + 5/6 = 5 5/6",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/2 = 4/8 and 3/8 < 4/8: 3/8 < 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1/2 = 3/6 and 5/6 > 3/6: 5/6 > 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "3/8 < 1/2 < 5/6: 3/8 < 5/6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "both have 5 ones and 3/8 < 5/6: 5 3/8 < 5 5/6, so 43/8 < 35/6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

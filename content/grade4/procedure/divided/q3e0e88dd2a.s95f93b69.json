@@ -1,0 +1,41 @@
+{
+  "problem": "q3e0e88dd2a",
+  "solution": "s95f93b69",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit"
+      ],
+      "produces": "the repeating unit has 5 items: square, circle, circle, triangle, star"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each repeat ends at a multiple of 5: positions 5, 10, 15, ..."
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "37 ÷ 5 = 7 R2: 7 full repeats fill positions 1 to 35",
+      "answers": "q31d716b87c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:unit"
+      ],
+      "produces": "position 37 is the 2nd item of the next repeat: a circle"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

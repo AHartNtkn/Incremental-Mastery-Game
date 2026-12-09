@@ -1,0 +1,33 @@
+{
+  "problem": "q181ba4f6e2",
+  "solution": "s73f24e70",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "449,019 is between 400,000 and 500,000, the multiples of 100,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 400,000 and 500,000 is 450,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "449,019 < 450,000: nearer 400,000; 449,019 rounded to the nearest hundred thousand is 400,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

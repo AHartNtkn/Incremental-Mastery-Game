@@ -1,0 +1,51 @@
+{
+  "problem": "qe58b3ce4e9",
+  "solution": "s27963b20",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:terms"
+      ],
+      "produces": "744,369 − 743,369 = 1,000: the numbers decrease by 1,000 each step"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:terms",
+        "s1"
+      ],
+      "produces": "the 3rd term: 743,369 − 1,000 = 742,369",
+      "answers": "q2a9b407cae"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:terms",
+        "s1"
+      ],
+      "produces": "the 5th term: 741,369 − 1,000 = 740,369",
+      "answers": "q2a9b407cae"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "740,369: 4 ten thousands 0 thousands = 3 ten thousands 10 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "the 6th term: 10 thousands − 1 thousand = 9 thousands: 739,369"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s5"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "problem": "qe3229d138a",
+  "solution": "sfbb68803",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "2/50 < 43/50: 14 2/50 = 13 52/50"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "13 − 6 = 7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "numerators 52 − 43: 2 ones < 3 ones: 5 tens 2 ones = 4 tens 12 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:y"
+      ],
+      "produces": "12 ones − 3 ones = 9 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:y"
+      ],
+      "produces": "4 tens − 4 tens = 0 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "0 tens 9 ones = 9: 52/50 − 43/50 = 9/50"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "7 + 9/50 = 7 9/50"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

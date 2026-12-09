@@ -1,0 +1,57 @@
+{
+  "problem": "q15b3d5d21c",
+  "solution": "s15dbf2f7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:w"
+      ],
+      "produces": "first area: 4 m × 2 m = 8 sq m"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:l",
+        "given:k"
+      ],
+      "produces": "second length: 2 × 4 m = 8 m"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:w",
+        "given:k"
+      ],
+      "produces": "second width: 2 × 2 m = 4 m"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "second area: 8 m × 4 m = 32 sq m"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "length and width each doubled: 2 × 2 = 4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "8 sq m × 4 = 32 sq m: the second area is 4 times the first"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

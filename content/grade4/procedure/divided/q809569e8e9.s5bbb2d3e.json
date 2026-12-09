@@ -1,0 +1,57 @@
+{
+  "problem": "q809569e8e9",
+  "solution": "s5bbb2d3e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:sides"
+      ],
+      "produces": "the whole 20 ft by 15 ft rectangle, less a 12 ft gap cut into it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:sides",
+        "s1"
+      ],
+      "produces": "the gap: 15 ft − 5 ft − 5 ft = 5 ft tall, so 12 ft by 5 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "A = (15 × 20) − (5 × 12)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "15 × 20 = 300",
+      "answers": "q0747bd1732"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 × 12 = 60",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "300 − 60 = 240: A = 240 ft²"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

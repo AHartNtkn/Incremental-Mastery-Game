@@ -1,0 +1,33 @@
+{
+  "problem": "q9dc98f327a",
+  "solution": "sa807ce0b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "18,753 is between 18,000 and 19,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 18,000 and 19,000 is 18,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "18,753 > 18,500: nearer 19,000; 18,753 rounded to the nearest thousand is 19,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

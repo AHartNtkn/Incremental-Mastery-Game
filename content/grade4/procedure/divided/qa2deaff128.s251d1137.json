@@ -1,0 +1,33 @@
+{
+  "problem": "qa2deaff128",
+  "solution": "s251d1137",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "676,000 is between 600,000 and 700,000, the multiples of 100,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 600,000 and 700,000 is 650,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "676,000 > 650,000: nearer 700,000; 676,000 rounded to the nearest hundred thousand is 700,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

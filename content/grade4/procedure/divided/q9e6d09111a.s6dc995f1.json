@@ -1,0 +1,41 @@
+{
+  "problem": "q9e6d09111a",
+  "solution": "s6dc995f1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "2/8 = (2 × 2)/(8 × 2) = 4/16",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "one whole is 16 sixteenths and is 10 tenths; 16 parts > 10 parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/16 < 1/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:y",
+        "s3"
+      ],
+      "produces": "4 sixteenths < 4 tenths: 4/16 < 4/10, so 2/8 < 4/10"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

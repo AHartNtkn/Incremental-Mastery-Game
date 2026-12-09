@@ -1,0 +1,32 @@
+{
+  "problem": "qec2166636c",
+  "solution": "sa4ef7038",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 L = 1,000 mL"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "1,200 mL = 1 thousand mL + 2 hundreds mL = 1,000 mL + 200 mL"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1,000 mL = 1 L: 1,200 mL = 1 L 200 mL"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

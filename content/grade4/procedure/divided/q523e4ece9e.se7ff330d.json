@@ -1,0 +1,58 @@
+{
+  "problem": "q523e4ece9e",
+  "solution": "se7ff330d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:p",
+        "given:k"
+      ],
+      "produces": "8 lb × 3 = 24 lb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:p",
+        "given:k"
+      ],
+      "produces": "4 oz × 3 = 12 oz"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:s"
+      ],
+      "produces": "1 lb = 16 oz = 4 × 4 oz: 4 pieces in 1 lb",
+      "answers": "q2b83745c27"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:s"
+      ],
+      "produces": "12 oz = 3 × 4 oz: 3 pieces in 12 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "24 × 4 = 96 pieces in 24 lb",
+      "answers": "q655f5ecae4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "96 + 3 = 99 pieces"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

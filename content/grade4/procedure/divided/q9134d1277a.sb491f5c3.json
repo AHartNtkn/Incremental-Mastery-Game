@@ -1,0 +1,40 @@
+{
+  "problem": "q9134d1277a",
+  "solution": "sb491f5c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "9 3/5 − 2 4/5 = (9 3/5 − 2) − 4/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "9 3/5 − 2 = 7 3/5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/5 < 4/5: 7 3/5 = 6 8/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "6 8/5 − 4/5 = 6 4/5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

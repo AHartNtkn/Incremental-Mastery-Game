@@ -1,0 +1,107 @@
+{
+  "problem": "q5ebff4c6bf",
+  "solution": "saf63336d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 hundreds ÷ 2: 2 hundreds in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 hundreds × 2 = 4 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "5 hundreds − 4 hundreds = 1 hundred left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "1 hundred and 7 tens = 17 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "17 tens ÷ 2: 8 tens in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "8 tens × 2 = 16 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "17 tens − 16 tens = 1 ten left"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:a"
+      ],
+      "produces": "1 ten and 4 ones = 14 ones"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:b"
+      ],
+      "produces": "14 ones ÷ 2: 7 ones in the quotient"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:b"
+      ],
+      "produces": "7 ones × 2 = 14 ones"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "14 ones − 14 ones = 0 ones left"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s5",
+        "s9",
+        "s11"
+      ],
+      "produces": "quotient 2 hundreds 8 tens 7 ones = 287, remainder 0"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

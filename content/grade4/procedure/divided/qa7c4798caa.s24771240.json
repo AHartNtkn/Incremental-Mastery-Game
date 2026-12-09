@@ -1,0 +1,41 @@
+{
+  "problem": "qa7c4798caa",
+  "solution": "s24771240",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "4/6 = (4 × 2)/(6 × 2) = 8/12",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:x"
+      ],
+      "produces": "one whole is 12 twelfths and is 10 tenths; 12 parts > 10 parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/12 < 1/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:x",
+        "s3"
+      ],
+      "produces": "8 twelfths < 8 tenths: 8/12 < 8/10, so 8/10 > 4/6"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

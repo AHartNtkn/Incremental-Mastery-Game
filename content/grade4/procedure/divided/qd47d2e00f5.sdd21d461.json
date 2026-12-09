@@ -1,0 +1,66 @@
+{
+  "problem": "qd47d2e00f5",
+  "solution": "sdd21d461",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred renamed as 10 tens: 4 hundreds 6 tens = 3 hundreds 16 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "1 thousand renamed as 10 hundreds: 2 thousands 3 hundreds = 1 thousand 13 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "0 ones − 0 ones = 0 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 tens − 7 tens = 9 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "13 hundreds − 4 hundreds = 9 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "1 thousand − 1 thousand = 0 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "9 hundreds 9 tens 0 ones = 990"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

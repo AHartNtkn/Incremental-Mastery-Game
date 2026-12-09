@@ -1,0 +1,54 @@
+{
+  "problem": "qa23f7c8ad3",
+  "solution": "s8a228a68",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:paper",
+        "given:shape"
+      ],
+      "produces": "segment AB along a grid line"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:paper"
+      ],
+      "produces": "segment DC along a grid line parallel to AB, the same length as AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:shape"
+      ],
+      "produces": "segment BC joining an end of AB to an end of DC, slanted across the grid"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "segment AD joining the other ends, parallel to BC: quadrilateral ABCD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "given:shape"
+      ],
+      "produces": "2 pairs of parallel sides, no right angles: a parallelogram"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

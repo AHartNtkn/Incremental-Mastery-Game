@@ -1,0 +1,47 @@
+{
+  "problem": "q52cd9cdca3",
+  "solution": "s3839400b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "4 × 7/7 = 28/7: 29/7 = 28/7 + 1/7 = 4 1/7",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3 × 8/8 = 24/8: 31/8 = 24/8 + 7/8 = 3 7/8",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 1/7 > 4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 7/8 < 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "3 7/8 < 4 < 4 1/7: 29/7 > 31/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

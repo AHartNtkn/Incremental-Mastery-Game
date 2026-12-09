@@ -1,0 +1,74 @@
+{
+  "problem": "qc8c9435aa1",
+  "solution": "s38ac1b42",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "17,375 = 10,000 + 7,000 + 300 + 70 + 5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "14,024 = 10,000 + 4,000 + 0 + 20 + 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "10,000 + 10,000 = 20,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "7,000 + 4,000 = 11,000"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "70 + 20 = 90"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "5 + 4 = 9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "2 ten thousands + 1 ten thousand = 3 ten thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s4",
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "30,000 + 1,000 + 300 + 90 + 9 = 31,399"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

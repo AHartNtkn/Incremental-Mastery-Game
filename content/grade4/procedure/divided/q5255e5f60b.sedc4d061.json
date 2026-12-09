@@ -1,0 +1,97 @@
+{
+  "problem": "q5255e5f60b",
+  "solution": "sedc4d061",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "side lengths: bottom 24 cm, height 7 cm, notch 8 cm wide and 3 1/2 cm deep, top pieces 8 cm and 8 cm; 8 cm + 8 cm + 8 cm = 24 cm, the bottom"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:figure",
+        "s1"
+      ],
+      "produces": "cut across at the notch floor: two 8 cm by 3 1/2 cm rectangles above (7 − 3 1/2 = 3 1/2), a 24 cm by 3 1/2 cm rectangle below"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "A = (8 × 3 1/2) + (8 × 3 1/2) + (24 × 3 1/2)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8 × 3 1/2 = 24 + 8/2 = 28",
+      "answers": "q05ae377d36"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8 × 3 1/2 = 24 + 8/2 = 28",
+      "answers": "q05ae377d36"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "24 × 3 1/2 = (24 × 3) + (24 × 1/2)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "24 × 3 = 72",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "24 × 1/2 = 24/2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "24/2 = 24 ÷ 2 = 12",
+      "answers": "q009be762db"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "72 + 12 = 84",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s5",
+        "s10"
+      ],
+      "produces": "28 + 28 + 84 = 140: A = 140 cm²",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s11"
+  ]
+}

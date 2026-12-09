@@ -1,0 +1,33 @@
+{
+  "problem": "qfa999afadb",
+  "solution": "s38985a9d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "70,500 is between 70,000 and 71,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 70,000 and 71,000 is 70,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "70,500 = 70,500: exactly halfway, 500 from each; no single nearest multiple of 1,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "problem": "q1fb13a0840",
+  "solution": "sc286620c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "14,990 is between 14,000 and 15,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 14,000 and 15,000 is 14,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "14,990 > 14,500: nearer 15,000; 14,990 rounded to the nearest thousand is 15,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

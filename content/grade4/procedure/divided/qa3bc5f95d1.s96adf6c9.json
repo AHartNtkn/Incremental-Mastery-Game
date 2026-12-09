@@ -1,0 +1,33 @@
+{
+  "problem": "qa3bc5f95d1",
+  "solution": "s96adf6c9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:places"
+      ],
+      "produces": "the digit in the tens place of 378.73: 7 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:places"
+      ],
+      "produces": "the digit in the tenths place of 378.73: 7 tenths"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten = 10 > 1 tenth = 0.1, so 7 tens > 7 tenths: the tens place"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

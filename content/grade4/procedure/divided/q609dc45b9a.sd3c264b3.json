@@ -1,0 +1,33 @@
+{
+  "problem": "q609dc45b9a",
+  "solution": "sd3c264b3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "6,700 is between 6,000 and 7,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 6,000 and 7,000 is 6,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "6,700 > 6,500: nearer 7,000; 6,700 rounded to the nearest thousand is 7,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

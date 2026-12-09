@@ -1,0 +1,41 @@
+{
+  "problem": "qc3ea7089af",
+  "solution": "s2a79127f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 hundreds are too few for 4 groups: 2 hundreds and 0 tens = 20 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "20 tens shared into 4 groups: 5 tens in each group, 0 tens left"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 ones shared into 4 groups: 1 one in each group, 0 ones left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "each group: 5 tens 1 one = 51"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

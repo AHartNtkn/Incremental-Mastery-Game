@@ -1,0 +1,40 @@
+{
+  "problem": "qc29cd703e9",
+  "solution": "sd9524400",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "7 9/10 + 1/10 = 8 (9/10 + 1/10 = 10/10 = 1)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "7/10 = 1/10 + 6/10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "7/10 + 7 9/10 = (7 9/10 + 1/10) + 6/10 = 8 + 6/10 = 8 6/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8 6/10 = 8 3/5",
+      "answers": "qa66b540351"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

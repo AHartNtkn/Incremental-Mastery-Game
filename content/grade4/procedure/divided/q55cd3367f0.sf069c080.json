@@ -1,0 +1,80 @@
+{
+  "problem": "q55cd3367f0",
+  "solution": "sf069c080",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1,344 = 1,200 + 120 + 24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1,200: 1 thousand, fewer than 6: 1 thousand and 2 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "12 hundreds ÷ 6 = 2 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 hundreds = 200"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "120: 1 hundred, fewer than 6: 1 hundred and 2 tens = 12 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "12 tens ÷ 6 = 2 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "2 tens = 20"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "24 ÷ 6 = 4"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "200 + 20 + 4 = 224"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

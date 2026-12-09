@@ -1,0 +1,41 @@
+{
+  "problem": "qf10bda94f4",
+  "solution": "s99abe673",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens shared into 3 groups: 1 ten in each group, 1 ten left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "1 ten and 5 ones = 15 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "15 ones shared into 3 groups: 5 ones in each group, 0 ones left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "each group: 1 ten 5 ones = 15"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

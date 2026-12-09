@@ -1,0 +1,66 @@
+{
+  "problem": "qedf179d3e4",
+  "solution": "sd890cb59",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1 one = 7 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 3 tens = 21 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "21 tens = 2 hundreds 1 ten: 1 ten written, 2 hundreds regrouped"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1 hundred = 7 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "7 hundreds + 2 hundreds = 9 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 5 thousands = 35 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5",
+        "s3",
+        "s1"
+      ],
+      "produces": "35 thousands 9 hundreds 1 ten 7 ones = 35,917"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

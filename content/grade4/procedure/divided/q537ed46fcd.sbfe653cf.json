@@ -1,0 +1,47 @@
+{
+  "problem": "q537ed46fcd",
+  "solution": "sbfe653cf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:r1"
+      ],
+      "produces": "R1: P = 2 × (5 + 7) = 2 × 12 = 24",
+      "answers": "q19e79711af"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:r2"
+      ],
+      "produces": "R2: A = 8 × 4 = 32"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "an 11 by 1 rectangle: P = 11 + 1 + 11 + 1 = 24, R1's perimeter"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "11 by 1 rectangle: A = 11 × 1 = 11"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "11 < 32: the 11 by 1 rectangle has less area than R2"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

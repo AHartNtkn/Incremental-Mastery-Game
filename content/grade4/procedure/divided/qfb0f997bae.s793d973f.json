@@ -1,0 +1,51 @@
+{
+  "problem": "qfb0f997bae",
+  "solution": "s793d973f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "12/8 = 8/8 + 4/8 = 1 4/8",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/8 = 1/2",
+      "answers": "qe2869d0270"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "11/6 = 6/6 + 5/6 = 1 5/6",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5/6 > 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "same whole 1; 1/2 < 5/6, so 1 1/2 < 1 5/6: 12/8 < 11/6"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

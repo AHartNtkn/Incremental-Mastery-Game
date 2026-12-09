@@ -1,0 +1,56 @@
+{
+  "problem": "qbb24c50819",
+  "solution": "see957314",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "9 × 3 7/10 = (9 × 3) + (9 × 7/10)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "9 × 3 = 27"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "9 × 7/10 = 63/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "63/10 = 6 + 3/10",
+      "answers": "q5bed4ca0de"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "27 + 6 = 33",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "33 + 3/10 = 33 3/10"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

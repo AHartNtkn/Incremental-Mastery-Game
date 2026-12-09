@@ -1,0 +1,78 @@
+{
+  "problem": "q2f7f3d99cf",
+  "solution": "s8827345b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 3/8 = 3 + 3/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "6 5/8 = 6 + 5/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1 7/8 = 1 + 7/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "3 + 6 = 9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "9 + 1 = 10"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "3/8 + 5/8 = 8/8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "8/8 + 7/8 = 15/8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "15/8 = 8/8 + 7/8 = 1 7/8",
+      "answers": "q31e0c62575"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "10 + 1 7/8 = 11 7/8"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

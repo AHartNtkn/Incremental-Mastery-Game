@@ -1,0 +1,50 @@
+{
+  "problem": "q3db8316072",
+  "solution": "s262d7f4a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "denominators 3, 4 and 12: 12 is a multiple of 3 and of 4, so twelfths are a common unit"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2/4 = (2 × 3)/(4 × 3) = 6/12",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2/3 = (2 × 4)/(3 × 4) = 8/12",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:xs"
+      ],
+      "produces": "8/12 > 7/12 > 6/12 (8 > 7 > 6 twelfths)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2/3 = 8/12 is the greatest"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

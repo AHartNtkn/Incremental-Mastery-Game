@@ -1,0 +1,45 @@
+{
+  "problem": "qf9090d7e1c",
+  "solution": "s23579bf3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "8/3 = 8 × 1/3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 = 4 × 2: 8 × 1/3 = 4 × 2 × 1/3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 1/3 = 2/3: 8/3 = 4 × 2/3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 = 2 × 4: 8 × 1/3 = 2 × 4 × 1/3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "4 × 1/3 = 4/3: 8/3 = 2 × 4/3"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

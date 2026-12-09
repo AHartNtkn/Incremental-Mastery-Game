@@ -1,0 +1,62 @@
+{
+  "problem": "q397814b131",
+  "solution": "s34d880ed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:big",
+        "given:small"
+      ],
+      "produces": "1 h = 60 min"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rule: number of min = number of h × 60"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "3 h = 3 × 60 min = 180 min"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "6 h = 6 × 60 min = 360 min"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "10 h = 10 × 60 min = 600 min"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "15 h = 15 × 60 min = 900 min",
+      "answers": "q0747bd1732"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

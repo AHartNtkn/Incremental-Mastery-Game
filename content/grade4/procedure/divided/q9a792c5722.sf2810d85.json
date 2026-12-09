@@ -1,0 +1,42 @@
+{
+  "problem": "q9a792c5722",
+  "solution": "sf2810d85",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "4,699 = 4,000 + 600 + 90 + 9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "4,780 = 4,000 + 700 + 80 + 0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4,000 = 4,000: the hundreds are compared",
+      "decides": [
+        "s4"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "600 < 700: 4,699 < 4,780"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "problem": "q8b2a15c855",
+  "solution": "s32e43c89",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "27 × 1/8 = 27/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "15 × 1/4 = 15/4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "27/8 = (3 × 8)/8 + 3/8 = 3 3/8",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "15/4 = (3 × 4)/4 + 3/4 = 3 3/4",
+      "answers": "q4d08d0b5b4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "3/8 < 1/2 and 3/4 > 1/2: 3/8 < 3/4",
+      "answers": "q07c96e9872"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "3 3/8 < 3 3/4: 27/8 < 15/4: the second collection is greater"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

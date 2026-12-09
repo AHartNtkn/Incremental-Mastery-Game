@@ -1,0 +1,51 @@
+{
+  "problem": "q15361b5cd0",
+  "solution": "se7b0a966",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "13 qt = 10 qt + 3 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:to"
+      ],
+      "produces": "10 qt = 20 pt",
+      "answers": "q0072591da2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:to"
+      ],
+      "produces": "3 qt = 6 pt",
+      "answers": "qa57a72efef"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "13 qt = 20 pt + 6 pt = 2 tens 6 ones pt = 26 pt"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:q"
+      ],
+      "produces": "13 qt 1 pt = 26 pt + 1 pt = 27 pt",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

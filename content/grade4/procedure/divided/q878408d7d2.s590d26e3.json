@@ -1,0 +1,55 @@
+{
+  "problem": "q878408d7d2",
+  "solution": "s590d26e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "18/8 = 8/8 + 8/8 + 2/8 = 2 2/8",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "50 5/8 = 50 + 5/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 2/8 = 2 + 2/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "50 + 2 = 52"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5/8 + 2/8 = 7/8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "52 + 7/8 = 52 7/8"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

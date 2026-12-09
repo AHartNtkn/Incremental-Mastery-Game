@@ -1,0 +1,83 @@
+{
+  "problem": "qabf6e2d2f3",
+  "solution": "s66bee2c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred renamed as 10 tens: 6 hundreds 6 tens = 5 hundreds 16 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "1 thousand renamed as 10 hundreds: 1 thousand 5 hundreds = 0 thousands 15 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "1 hundred thousand renamed as 9 ten thousands, 10 thousands: 1 hundred thousand 0 ten thousands 0 thousands = 0 hundred thousands 9 ten thousands 10 thousands"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "0 ones − 0 ones = 0 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 tens − 8 tens = 8 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "15 hundreds − 6 hundreds = 9 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "10 thousands − 1 thousand = 9 thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "9 ten thousands − 9 ten thousands = 0 ten thousands"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "9 thousands 9 hundreds 8 tens 0 ones = 9,980"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

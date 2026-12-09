@@ -1,0 +1,60 @@
+{
+  "problem": "qd65eba76df",
+  "solution": "s2f438377",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:A"
+      ],
+      "produces": "A = l × w = 24: the whole-number pairs 1 and 24, 2 and 12, 3 and 8, 4 and 6",
+      "answers": "q60f1c59d68"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 and 24: P = 2 × (24 + 1) = 2 × 25 = 50",
+      "answers": "q11c937c481"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 and 12: P = 2 × (12 + 2) = 2 × 14 = 28",
+      "answers": "q11c937c481"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 and 8: P = 2 × (8 + 3) = 2 × 11 = 22",
+      "answers": "q5a41dc011b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 and 6: P = 2 × (6 + 4) = 2 × 10 = 20",
+      "answers": "q01790eb5fc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "given:P"
+      ],
+      "produces": "the pair with P = 28 is 2 and 12: l = 2, w = 12"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

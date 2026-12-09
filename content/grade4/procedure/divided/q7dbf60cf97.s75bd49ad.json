@@ -1,0 +1,48 @@
+{
+  "problem": "q7dbf60cf97",
+  "solution": "s75bd49ad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11 min = 10 min + 1 min"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "1 min + 49 min = 50 min",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "50 min + 10 min = 60 min"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "60 min = 1 h"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s4"
+      ],
+      "produces": "1 h + 1 h = 2 h"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

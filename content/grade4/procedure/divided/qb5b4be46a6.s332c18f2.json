@@ -1,0 +1,44 @@
+{
+  "problem": "qb5b4be46a6",
+  "solution": "s332c18f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:k"
+      ],
+      "produces": "5 yd × 3 = 15 yd"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "15 yd = 3 × 5 yd, so the inches in 15 yd = 3 × the inches in 5 yd: yes"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:to"
+      ],
+      "produces": "1 yd = 36 in; 5 yd = 5 × 36 in = 180 in",
+      "answers": "q264991454b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:k",
+        "s2"
+      ],
+      "produces": "180 in × 3 = 540 in: 15 yd = 540 in",
+      "answers": "q132e5421a0"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

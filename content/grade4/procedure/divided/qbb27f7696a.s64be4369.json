@@ -1,0 +1,80 @@
+{
+  "problem": "qbb27f7696a",
+  "solution": "s64be4369",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1,000 = 10 × 10 × 10: 25 × 1,000 = 25 × 10 × 10 × 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "25 = 2 tens 5 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2 tens × 10 = 2 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 ones × 10 = 5 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "2 hundreds × 10 = 2 thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "5 tens × 10 = 5 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "2 thousands × 10 = 2 ten thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "5 hundreds × 10 = 5 thousands"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "2 ten thousands 5 thousands = 25,000"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

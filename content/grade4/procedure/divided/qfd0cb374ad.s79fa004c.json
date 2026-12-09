@@ -1,0 +1,59 @@
+{
+  "problem": "qfd0cb374ad",
+  "solution": "s79fa004c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "22 min + 12 min = 34 min",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "60 min − 57 min = 3 min: 57 min is 3 min short of 1 h",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "34 min − 3 min = 31 min",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1 h + 2 h + 1 h = 4 h",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "t = 4 h + (57 min + 3 min) + 31 min = 4 h + 1 h + 31 min = 5 h 31 min"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:limit"
+      ],
+      "produces": "5 h 31 min > 5 h: the total is more than the limit"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

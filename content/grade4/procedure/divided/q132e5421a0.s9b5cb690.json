@@ -1,0 +1,72 @@
+{
+  "problem": "q132e5421a0",
+  "solution": "s9b5cb690",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 6 ones = 18 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 3 tens = 9 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 2 hundreds = 6 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "18 ones = 1 ten 8 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "9 tens + 1 ten = 10 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "10 tens = 1 hundred 0 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "6 hundreds + 1 hundred = 7 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6",
+        "s4"
+      ],
+      "produces": "7 hundreds 0 tens 8 ones = 708: 3 × 236 = 708"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

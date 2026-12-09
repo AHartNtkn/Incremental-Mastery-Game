@@ -1,0 +1,54 @@
+{
+  "problem": "qa50587d1db",
+  "solution": "s0aab5b65",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "32 thousands = 3 ten thousands 2 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "10 × 3 ten thousands = 3 hundred thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "10 × 2 thousands = 2 ten thousands"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "10 × 1 hundred = 1 thousand"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "10 × 4 ones = 4 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "3 hundred thousands 2 ten thousands 1 thousand 4 tens = 321,040"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

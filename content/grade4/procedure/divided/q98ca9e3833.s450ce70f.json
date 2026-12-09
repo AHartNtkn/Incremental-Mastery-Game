@@ -1,0 +1,38 @@
+{
+  "problem": "q98ca9e3833",
+  "solution": "s450ce70f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "24 oz = 16 oz + 8 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "16 oz = 1 lb: 24 oz = 1 lb 8 oz"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "8 oz = 1/2 lb: 1 lb 8 oz = 1 1/2 lb"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "2 × 1 1/2 lb = 3 lb: 3 lb is 2 times as much as 24 oz"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

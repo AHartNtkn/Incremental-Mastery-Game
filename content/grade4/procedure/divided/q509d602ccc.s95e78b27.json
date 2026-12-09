@@ -1,0 +1,64 @@
+{
+  "problem": "q509d602ccc",
+  "solution": "s95e78b27",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "40 × 34 = (4 × 10) × 34 = 4 × (10 × 34)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "10 × 34 = 10 × (3 tens 4 ones) = 3 hundreds 4 tens = 340"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 × 4 tens = 16 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "16 tens = 1 hundred 6 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 × 3 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "12 hundreds + 1 hundred = 13 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4"
+      ],
+      "produces": "13 hundreds 6 tens = 1,360: 40 × 34 = 1,360"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

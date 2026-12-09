@@ -1,0 +1,53 @@
+{
+  "problem": "q4aac05c59e",
+  "solution": "s78adf0ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:paper",
+        "given:shape"
+      ],
+      "produces": "segment AB along a grid line"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:paper"
+      ],
+      "produces": "segment DC along a grid line parallel to AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "segment BC joining an end of AB to an end of DC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "given:shape"
+      ],
+      "produces": "segment AD joining the other ends, not parallel to BC: quadrilateral ABCD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4",
+        "given:shape"
+      ],
+      "produces": "4 sides, only 1 pair of parallel sides: a trapezoid"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

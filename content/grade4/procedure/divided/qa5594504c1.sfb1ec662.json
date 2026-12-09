@@ -1,0 +1,66 @@
+{
+  "problem": "qa5594504c1",
+  "solution": "sfb1ec662",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 min = 60 s"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "16 min = 10 min + 6 min"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "10 min = 10 × 60 s"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 × 60 s = 600 s",
+      "answers": "qe8a17bbed5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "6 min = 6 × 60 s"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "6 × 60 s = 6 × 6 tens s = 36 tens s = 360 s",
+      "answers": "q69c2287fb0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "16 min = 600 s + 360 s = 960 s",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

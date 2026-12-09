@@ -1,0 +1,68 @@
+{
+  "problem": "q4b9ea26a53",
+  "solution": "s42fb7b4c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "29/8 = 24/8 + 5/8 = 3 5/8",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "11/3 = 9/3 + 2/3 = 3 2/3",
+      "answers": "q67616b6a4b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "8 × 3 = 24: eighths crossed with thirds make twenty-fourths"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "5/8 = (5 × 3)/(8 × 3) = 15/24",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2/3 = (2 × 8)/(3 × 8) = 16/24",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "15/24 < 16/24: 5/8 < 2/3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "both have 3 ones and 5/8 < 2/3: 3 5/8 < 3 2/3, so 29/8 < 11/3"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

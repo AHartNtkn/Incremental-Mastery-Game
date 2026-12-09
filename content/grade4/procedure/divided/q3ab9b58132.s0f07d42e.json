@@ -1,0 +1,58 @@
+{
+  "problem": "q3ab9b58132",
+  "solution": "s0f07d42e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 × 2 = 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 ten × 2 = 2 tens = 20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 × 4 tens = 4 tens = 40"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 ten × 4 tens = 4 hundreds = 400"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 tens + 4 tens = 6 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s1"
+      ],
+      "produces": "2 + 20 + 40 + 400 = 4 hundreds 6 tens 2 ones = 462: 42 × 11 = 462"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

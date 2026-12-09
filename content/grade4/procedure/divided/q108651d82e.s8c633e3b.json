@@ -1,0 +1,32 @@
+{
+  "problem": "q108651d82e",
+  "solution": "s8c633e3b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "the tenths first: 0.3 has 3 tenths, more than 0.29 (2), 0.15 (1) and 0.09 (0): 0.3 is greatest"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 tenths > 1 tenth > 0 tenths: 0.29 > 0.15 > 0.09"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:order"
+      ],
+      "produces": "least to greatest: 0.09, 0.15, 0.29, 0.3"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

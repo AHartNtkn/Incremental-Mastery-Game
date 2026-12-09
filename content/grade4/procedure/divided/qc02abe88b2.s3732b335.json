@@ -1,0 +1,39 @@
+{
+  "problem": "qc02abe88b2",
+  "solution": "s3732b335",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:tape"
+      ],
+      "produces": "1 is cut into 8 equal parts: the unit is 1/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:tape"
+      ],
+      "produces": "10 units of 1/8 shaded: 10/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10/8 = 1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10/8 = 10 × 1/8"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

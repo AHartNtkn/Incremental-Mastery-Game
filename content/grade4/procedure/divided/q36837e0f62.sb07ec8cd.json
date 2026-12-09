@@ -1,0 +1,54 @@
+{
+  "problem": "q36837e0f62",
+  "solution": "sb07ec8cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 m + 3 m = 5 m"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "80 + 87: 8 + 8 = 16 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "80 + 87: 16 tens = 1 hundred 6 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:xs"
+      ],
+      "produces": "1 hundred 6 tens 7 ones = 167: 80 cm + 87 cm = 167 cm"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "167 cm = 1 m 67 cm",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "5 m + 1 m 67 cm = 6 m 67 cm"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

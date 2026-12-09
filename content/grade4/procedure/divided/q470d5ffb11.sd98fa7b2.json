@@ -1,0 +1,32 @@
+{
+  "problem": "q470d5ffb11",
+  "solution": "sd98fa7b2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "30 × 20 = 3 tens × 2 tens = 10 × 20 × 3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 tens × 10 = 2 hundreds: 10 × 20 = 200"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3 × 2 hundreds = 6 hundreds = 600: 30 × 20 = 600"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

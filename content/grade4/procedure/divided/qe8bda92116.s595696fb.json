@@ -1,0 +1,44 @@
+{
+  "problem": "qe8bda92116",
+  "solution": "s595696fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "other side = (40 ÷ 4) + (32 ÷ 4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "40 ÷ 4 = 10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "32 ÷ 4 = 8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "10 + 8 = 18"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s4"
+  ]
+}

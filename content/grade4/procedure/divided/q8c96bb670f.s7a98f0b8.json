@@ -1,0 +1,38 @@
+{
+  "problem": "q8c96bb670f",
+  "solution": "s7a98f0b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1 gal + 1 gal = 2 gal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 qt + 3 qt + 3 qt = 8 qt"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "8 qt = 4 qt + 4 qt = 2 gal (4 qt = 1 gal)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "P = 2 gal + 2 gal = 4 gal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

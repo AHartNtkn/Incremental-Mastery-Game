@@ -1,0 +1,61 @@
+{
+  "problem": "q6e3644c967",
+  "solution": "s06353f50",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "12 = 3 × 4 = 4 × 3: a numerator both 3 and 4 can be made"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3/5 = (3 × 4)/(5 × 4) = 12/20: 7 3/5 = 7 12/20",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y",
+        "s1"
+      ],
+      "produces": "4/6 = (4 × 3)/(6 × 3) = 12/18: 7 4/6 = 7 12/18",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "one whole is 18 eighteenths and 20 twentieths: 1/18 > 1/20"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "12 × 1/20 < 12 × 1/18: 12/20 < 12/18"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "both have 7 ones and 12/20 < 12/18: 7 12/20 < 7 12/18, so 7 3/5 < 7 4/6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "q55287d4535",
+  "solution": "s91299e68",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/5 = 2/5 + 2/5 (3 3/5 needs 2/5 to make 4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "3 3/5 + 2/5 = 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4 + 2/5 = 4 2/5"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

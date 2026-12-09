@@ -1,0 +1,55 @@
+{
+  "problem": "q0d5b520585",
+  "solution": "sd981ed13",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "30 + 9 = 39: 30 lb + 9 lb = 39 lb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "9 oz + 9 oz = 18 oz"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "18 oz = 1 lb 2 oz",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "39 + 1: 9 + 1 = 10 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "39 + 1: 10 ones = 1 ten 0 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "39 + 1: 3 + 1 = 4 tens = 40: 39 lb + 1 lb 2 oz = 40 lb 2 oz"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

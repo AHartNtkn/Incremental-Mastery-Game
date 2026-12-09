@@ -1,0 +1,66 @@
+{
+  "problem": "qdaa93962ec",
+  "solution": "sd44dbf52",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 6 ones = 18 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "18 ones = 1 ten 8 ones: 8 ones written, 1 ten regrouped"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 0 tens = 0 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "0 tens + 1 ten = 1 ten"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 1 hundred = 3 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 3 thousands = 9 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5",
+        "s4",
+        "s2"
+      ],
+      "produces": "9 thousands 3 hundreds 1 ten 8 ones = 9,318"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

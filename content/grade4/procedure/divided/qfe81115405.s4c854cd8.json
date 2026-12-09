@@ -1,0 +1,54 @@
+{
+  "problem": "qfe81115405",
+  "solution": "s4c854cd8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "11 1/5 − 2 3/5 = (11 1/5 − 2) − 3/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "11 1/5 − 2 = 9 1/5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3/5 = 1/5 + 2/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "9 1/5 − 1/5 = 9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "9 = 8 5/5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "8 5/5 − 2/5 = 8 3/5"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

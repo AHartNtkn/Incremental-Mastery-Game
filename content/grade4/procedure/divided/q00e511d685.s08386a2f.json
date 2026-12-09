@@ -1,0 +1,50 @@
+{
+  "problem": "q00e511d685",
+  "solution": "s08386a2f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 hundreds shared into 3 groups: 1 hundred in each group, 2 hundreds left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "2 hundreds and 4 tens = 24 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "24 tens shared into 3 groups: 8 tens in each group, 0 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 ones shared into 3 groups: 3 ones in each group, 0 ones left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "each group: 1 hundred 8 tens 3 ones = 183"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

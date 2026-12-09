@@ -1,0 +1,47 @@
+{
+  "problem": "qf86760374a",
+  "solution": "s1c9266fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "16 − 15: 6 − 5 = 1 one"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "16 − 15: 1 − 1 = 0 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "0 tens 1 one = 1: 15 oz + 1 oz = 16 oz = 1 lb, so 15 oz = 1 lb − 1 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s3"
+      ],
+      "produces": "4 lb + 1 lb = 5 lb: 4 lb 11 oz + 1 lb = 5 lb 11 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "11 − 1 = 10: 5 lb 11 oz − 1 oz = 5 lb 10 oz"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

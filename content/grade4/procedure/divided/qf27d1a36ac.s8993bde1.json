@@ -1,0 +1,69 @@
+{
+  "problem": "qf27d1a36ac",
+  "solution": "s8993bde1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "43 = 4 tens 3 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "4 × 43 = 4 × 4 tens + 4 × 3 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 4 tens = 16 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 3 ones = 12 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "16 tens = 1 hundred 6 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "6 tens + 1 ten = 7 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7",
+        "s6"
+      ],
+      "produces": "1 hundred 7 tens 2 ones = 172"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

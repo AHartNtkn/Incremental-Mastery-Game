@@ -1,0 +1,41 @@
+{
+  "problem": "q0201720476",
+  "solution": "sc0fbee11",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "11 × 12 as an array: 11 rows of 12 squares"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the squares counted: 11 × 12 = 132"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:k"
+      ],
+      "produces": "multiples of 9 up to the first at least 132: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117, 126, 135",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "14 × 9 = 126 < 132 ≤ 135 = 15 × 9: 14 containers are not enough, 15 containers"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

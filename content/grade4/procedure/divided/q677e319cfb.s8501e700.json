@@ -1,0 +1,65 @@
+{
+  "problem": "q677e319cfb",
+  "solution": "s8501e700",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 4 = 28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 2 tens = 14 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "14 tens = 140"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1 hundred = 7 hundreds = 700"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "2 tens + 4 tens = 6 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "1 hundred + 7 hundreds = 8 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5",
+        "s1"
+      ],
+      "produces": "28 + 140 + 700 = 8 hundreds 6 tens 8 ones = 868: 7 × 124 = 868"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

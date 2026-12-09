@@ -1,0 +1,47 @@
+{
+  "problem": "q62004fec69",
+  "solution": "s0ea59b4d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/8 = 2/8 + 2/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1/8 + 5/8 = 6/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "6/8 + 2/8 = 8/8 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 + 2/8 = 1 2/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1 2/8 = 1 1/4 (2/8 = 1/4)",
+      "answers": "q233624eb42"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

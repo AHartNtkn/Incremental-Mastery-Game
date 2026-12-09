@@ -1,0 +1,41 @@
+{
+  "problem": "qf616bf76d2",
+  "solution": "sf0dca1a7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "a full turn = 360°"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:d",
+        "s1"
+      ],
+      "produces": "120° = 120/360 of a full turn"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:d",
+        "s1"
+      ],
+      "produces": "120 × 3 = 360",
+      "answers": "q286dc7af2c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "three 120° angles make a full turn: 120° = 1/3 of a full turn"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

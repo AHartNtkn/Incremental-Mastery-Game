@@ -1,0 +1,85 @@
+{
+  "problem": "q3548d8f9f3",
+  "solution": "sb84bf739",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 ones < 9 ones: 1 ten renamed as 10 ones; 8 tens 7 ones = 7 tens 17 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "17 ones − 9 ones = 8 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "7 tens − 4 tens = 3 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 hundreds < 7 hundreds: 1 thousand renamed as 10 hundreds; 2 thousands 5 hundreds = 1 thousand 15 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "15 hundreds − 7 hundreds = 8 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 thousand < 8 thousands: 1 ten thousand renamed as 10 thousands; 3 ten thousands 1 thousand = 2 ten thousands 11 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "11 thousands − 8 thousands = 3 thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "2 ten thousands − 1 ten thousand = 1 ten thousand"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "produces": "difference: 1 ten thousand 3 thousands 8 hundreds 3 tens 8 ones = 13,838: 32,587 is 13,838 more than 18,749"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

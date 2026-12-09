@@ -1,0 +1,48 @@
+{
+  "problem": "q2b26916533",
+  "solution": "s598446c8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "92 = 80 + 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "8 tens ÷ 4 = 2 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 tens = 20"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "12 ÷ 4 = 3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "20 + 3 = 23"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "problem": "qc2599ddac0",
+  "solution": "s87603763",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "4 1/5 − 2 4/5 = (4 1/5 − 2) − 4/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 1/5 − 2 = 2 1/5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/5 = 1/5 + 3/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 1/5 − 1/5 = 2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 = 1 5/5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "1 5/5 − 3/5 = 1 2/5"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

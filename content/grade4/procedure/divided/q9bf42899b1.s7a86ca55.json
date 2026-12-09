@@ -1,0 +1,34 @@
+{
+  "problem": "q9bf42899b1",
+  "solution": "s7a86ca55",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:r",
+        "given:b",
+        "given:q"
+      ],
+      "produces": "remainder 4 > divisor 3: the division can go on, so 30 R4 is wrong"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 − 3 = 1: 1 more group of 3 from the 4 left, 1 left over"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:q"
+      ],
+      "produces": "30 + 1 = 31 groups: 94 ÷ 3 = 31 R1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

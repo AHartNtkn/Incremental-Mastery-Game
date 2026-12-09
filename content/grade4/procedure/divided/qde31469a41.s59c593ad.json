@@ -1,0 +1,33 @@
+{
+  "problem": "qde31469a41",
+  "solution": "s59c593ad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "4,333 is between 4,000 and 5,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 4,000 and 5,000 is 4,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "4,333 < 4,500: nearer 4,000; 4,333 rounded to the nearest thousand is 4,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

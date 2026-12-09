@@ -1,0 +1,33 @@
+{
+  "problem": "qe948c81954",
+  "solution": "sa16adaab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "72 has 7 tens; 1 more is 8 tens: between 70 and 80"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway: 7 tens 5 ones = 75"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "72 = 7 tens 2 ones < 7 tens 5 ones = 75: nearer 70; 72 rounded to the nearest ten is 70"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

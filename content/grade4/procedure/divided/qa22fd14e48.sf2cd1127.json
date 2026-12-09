@@ -1,0 +1,41 @@
+{
+  "problem": "qa22fd14e48",
+  "solution": "sf2cd1127",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:ns"
+      ],
+      "produces": "7 ones + 5 ones + 2 ones = 14 ones = 1 ten 4 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ns",
+        "s1"
+      ],
+      "produces": "2 tens + 7 tens + 5 tens + 1 ten = 15 tens = 1 hundred 5 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:ns",
+        "s2"
+      ],
+      "produces": "5 hundreds + 2 hundreds + 7 hundreds + 1 hundred = 15 hundreds = 1 thousand 5 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "1 thousand 5 hundreds 5 tens 4 ones = 1,554"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "problem": "qfaf1d85a3a",
+  "solution": "sb870b831",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:w",
+        "given:k"
+      ],
+      "produces": "l = 2 × 5 ft = 10 ft"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:w"
+      ],
+      "produces": "A = 10 ft × 5 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10 × 5 = 50: A = 50 square ft",
+      "answers": "q13e0e44287"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:inner"
+      ],
+      "produces": "A = 6 ft × 3 ft"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "6 × 3 = 18: A = 18 square ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "50 − 18 = 32: 32 square ft not covered",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

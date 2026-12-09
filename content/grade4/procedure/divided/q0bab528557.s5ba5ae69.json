@@ -1,0 +1,51 @@
+{
+  "problem": "q0bab528557",
+  "solution": "s5ba5ae69",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11/8 = 1 3/8, and 3/8 < 4/8 = 1/2: 1 3/8 is between 1 and 1 1/2",
+      "answers": "q29a4926c0a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "7/4 = 1 3/4",
+      "answers": "qb53eed5823"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "15/12 = 1 3/12",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3/4 > 2/4 = 1/2: 1 3/4 is between 1 1/2 and 2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "3/12 < 3/8 (twelfths are smaller than eighths): 1 3/12 is before 1 3/8, nearer 1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s4",
+    "s5"
+  ]
+}

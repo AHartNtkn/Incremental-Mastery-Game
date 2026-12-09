@@ -1,0 +1,74 @@
+{
+  "problem": "q51b08d5f33",
+  "solution": "s7008a4f0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 tens ÷ 4: 1 ten in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 ten × 4 = 4 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "6 tens − 4 tens = 2 tens left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "2 tens and 4 ones = 24 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "24 ones ÷ 4: 6 ones in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "6 ones × 4 = 24 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "24 ones − 24 ones = 0 ones left"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "quotient 1 ten 6 ones = 16, remainder 0"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

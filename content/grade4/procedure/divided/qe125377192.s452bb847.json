@@ -1,0 +1,64 @@
+{
+  "problem": "qe125377192",
+  "solution": "s452bb847",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:big",
+        "given:small"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rule: number of oz = number of lb × 16"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "3 lb = 3 × 16 oz = 48 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "7 lb = 7 × 16 oz = 112 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "10 lb = 10 × 16 oz = 160 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:counts"
+      ],
+      "produces": "17 lb = 17 × 16 oz = 272 oz",
+      "answers": "q01bc589874"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

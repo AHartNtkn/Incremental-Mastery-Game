@@ -1,0 +1,64 @@
+{
+  "problem": "q765df3b270",
+  "solution": "sa873fc9e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "20 × 27 = (2 × 10) × 27 = 2 × (10 × 27)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "10 × 27 = 10 × (2 tens 7 ones) = 2 hundreds 7 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 × 7 tens = 14 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 × 2 hundreds = 4 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "14 tens = 1 hundred 4 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "4 hundreds + 1 hundred = 5 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "5 hundreds 4 tens = 540: 20 × 27 = 540"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "problem": "qfb4446d818",
+  "solution": "s50988ed6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:sides",
+        "given:fold"
+      ],
+      "produces": "unfolded along the side of 8: a shape with sides 6, 10, 6, 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "P = (2 × 6) + (2 × 10)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 6 = 12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 10 = 20"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "12 + 20 = 32",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

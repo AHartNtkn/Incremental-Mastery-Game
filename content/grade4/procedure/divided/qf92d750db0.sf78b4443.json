@@ -1,0 +1,41 @@
+{
+  "problem": "qf92d750db0",
+  "solution": "sf78b4443",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 + 16 = 20",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "20 7/12 + 5/12 = 21 (7/12 + 5/12 = 12/12 = 1)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s2"
+      ],
+      "produces": "9/12 = 5/12 + 4/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "20 7/12 + 9/12 = (20 7/12 + 5/12) + 4/12 = 21 + 4/12 = 21 4/12"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

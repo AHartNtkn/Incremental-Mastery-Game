@@ -1,0 +1,82 @@
+{
+  "problem": "qd950eca106",
+  "solution": "s04600517",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 hundreds < 7: 6 hundreds and 1 ten = 61 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "61 tens ÷ 7: 8 tens in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "8 tens × 7 = 56 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "61 tens − 56 tens = 5 tens left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:a"
+      ],
+      "produces": "5 tens and 4 ones = 54 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "54 ones ÷ 7: 7 ones in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "7 ones × 7 = 49 ones"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "54 ones − 49 ones = 5 ones left: remainder 5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8"
+      ],
+      "produces": "quotient 8 tens 7 ones = 87, remainder 5"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

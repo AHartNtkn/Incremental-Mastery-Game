@@ -1,0 +1,64 @@
+{
+  "problem": "qe8b68e2d3f",
+  "solution": "s67a0b8ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "100 = 10 × 10: 18 × 100 = 18 × 10 × 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "18 = 1 ten 8 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1 ten × 10 = 1 hundred"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "8 ones × 10 = 8 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 hundred × 10 = 1 thousand"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "8 tens × 10 = 8 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "1 thousand 8 hundreds = 1,800"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

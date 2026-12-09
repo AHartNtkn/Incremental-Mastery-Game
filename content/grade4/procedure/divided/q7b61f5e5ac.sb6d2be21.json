@@ -1,0 +1,50 @@
+{
+  "problem": "q7b61f5e5ac",
+  "solution": "sb6d2be21",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "12 ÷ 3 = 4: 12 = 4 × 3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "24 = 12 × 2 = (4 × 3) × 2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(4 × 3) × 2 = 4 × (3 × 2)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 × 2 = 6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "24 = 4 × 6, and 6 = 3 × 2: 4 and 3 are factors of 24"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

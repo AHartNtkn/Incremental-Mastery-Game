@@ -1,0 +1,32 @@
+{
+  "problem": "q64f5ff550a",
+  "solution": "sc91b442d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:tape"
+      ],
+      "produces": "the tape, 1, is cut into 5 equal parts: the unit is 1/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:tape"
+      ],
+      "produces": "each bracket holds 1 part: 1/5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 units of 1/5: 2/5 = 1/5 + 1/5"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

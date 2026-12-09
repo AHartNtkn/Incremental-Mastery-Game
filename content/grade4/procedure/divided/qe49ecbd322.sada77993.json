@@ -1,0 +1,53 @@
+{
+  "problem": "qe49ecbd322",
+  "solution": "sada77993",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "2 5/8 = 2 + 5/8: 3 × 2 5/8 = 3 × (2 + 5/8)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × (2 + 5/8) = (3 × 2) + (3 × 5/8)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 2 = 6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 5/8 = 3 × 5 eighths = 15 eighths = 15/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "15/8 = 1 7/8",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "6 + 1 7/8 = (6 + 1) + 7/8 = 7 7/8"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

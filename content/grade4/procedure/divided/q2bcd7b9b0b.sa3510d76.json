@@ -1,0 +1,56 @@
+{
+  "problem": "q2bcd7b9b0b",
+  "solution": "sa3510d76",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "2 is a common factor of 8 and 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "8/12 = (8 ÷ 2)/(12 ÷ 2) = 4/6",
+      "answers": "q38f4f05e47"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 and 6 are both even: 2 is a common factor of 4 and 6, so 4/6 is not in the largest units"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "2 × 2 = 4: 4 is a common factor of 8 and 12"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:x",
+        "s4"
+      ],
+      "produces": "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3",
+      "answers": "q7f16287caa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the only common factor of 2 and 3 is 1: 2/3 is in the largest units, and 4 is the greatest common factor of 8 and 12"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

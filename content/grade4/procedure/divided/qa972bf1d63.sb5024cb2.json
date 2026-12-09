@@ -1,0 +1,58 @@
+{
+  "problem": "qa972bf1d63",
+  "solution": "sb5024cb2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 + 10 = 13: 3 ft 9 in + 10 ft = 13 ft 9 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 in − 9 in = 3 in: 9 in + 3 in = 12 in = 1 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s2"
+      ],
+      "produces": "4 in = 3 in + 1 in"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "13 + 1: 3 + 1 = 4 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "1 ten 4 ones = 14: 13 ft 9 in + 3 in = 13 ft + 1 ft = 14 ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "14 ft + 1 in = 14 ft 1 in"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

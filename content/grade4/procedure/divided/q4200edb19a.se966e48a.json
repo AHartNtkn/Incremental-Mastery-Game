@@ -1,0 +1,49 @@
+{
+  "problem": "q4200edb19a",
+  "solution": "se966e48a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "2 1/2 lb = 1 lb + 1 lb + 1/2 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/2 lb = 16 oz ÷ 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "16 oz ÷ 2 = 8 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4",
+        "s2"
+      ],
+      "produces": "2 1/2 lb = 16 oz + 16 oz + 8 oz = 40 oz",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "problem": "q1a0a75fc0e",
+  "solution": "s4255be26",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "5 gal + 4 gal = 9 gal: 5 gal 2 qt + 4 gal = 9 gal 2 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 qt − 2 qt = 2 qt: 2 qt more makes 4 qt = 1 gal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s2"
+      ],
+      "produces": "3 qt = 2 qt + 1 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "9 gal 2 qt + 2 qt = 9 gal + 1 gal = 10 gal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "10 gal + 1 qt = 10 gal 1 qt"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

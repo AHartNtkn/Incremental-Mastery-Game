@@ -1,0 +1,66 @@
+{
+  "problem": "qcdfe249681",
+  "solution": "s8b6e6c6d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 7 ones = 21 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "21 ones = 2 tens 1 one = 21"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 0 tens = 0 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 4 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "12 hundreds = 1 thousand 2 hundreds = 1,200"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 1 thousand = 3 thousands = 3,000"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "21 + 0 + 1,200 + 3,000 = 4,221: 4 thousands 2 hundreds 2 tens 1 one",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

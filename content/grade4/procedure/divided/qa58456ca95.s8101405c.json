@@ -1,0 +1,45 @@
+{
+  "problem": "qa58456ca95",
+  "solution": "s8101405c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "5 2/10 = 5 + 2/10: 4 × 5 2/10 = 4 × (5 + 2/10)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × (5 + 2/10) = (4 × 5) + (4 × 2/10)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 5 = 20"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 2/10 = 4 × 2 tenths = 8 tenths = 8/10"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "20 + 8/10 = 20 8/10"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

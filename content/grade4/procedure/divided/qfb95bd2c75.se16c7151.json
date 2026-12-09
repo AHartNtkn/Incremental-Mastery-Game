@@ -1,0 +1,52 @@
+{
+  "problem": "qfb95bd2c75",
+  "solution": "se16c7151",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:w"
+      ],
+      "produces": "first perimeter: P = 2 × (4 m + 2 m) = 2 × 6 m = 12 m",
+      "answers": "q794d6e1d85"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:l",
+        "given:k"
+      ],
+      "produces": "second length: 2 × 4 m = 8 m"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:w",
+        "given:k"
+      ],
+      "produces": "second width: 2 × 2 m = 4 m"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "second perimeter: P = 2 × (8 m + 4 m) = 2 × 12 m = 24 m",
+      "answers": "q19e79711af"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4",
+        "given:k"
+      ],
+      "produces": "length and width doubled, so the perimeter doubled: 12 m × 2 = 24 m; the second perimeter is 2 times the first"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

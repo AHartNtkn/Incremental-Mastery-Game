@@ -1,0 +1,57 @@
+{
+  "problem": "q158837047b",
+  "solution": "sed359b12",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:start",
+        "given:step"
+      ],
+      "produces": "99 + 99 = 198",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:step"
+      ],
+      "produces": "198 + 99 = 297",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:step"
+      ],
+      "produces": "297 + 99 = 396",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:step"
+      ],
+      "produces": "396 + 99 = 495",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:start",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "given:k"
+      ],
+      "produces": "the first 5 terms: 99, 198, 297, 396, 495"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

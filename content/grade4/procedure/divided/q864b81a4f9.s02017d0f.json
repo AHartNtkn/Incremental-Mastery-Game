@@ -1,0 +1,73 @@
+{
+  "problem": "q864b81a4f9",
+  "solution": "s02017d0f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "8 dimes = 80¢: 3 dollars 80 cents"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "2 quarters 5 pennies = 50¢ + 5¢ = 55¢: 1 dollar 55 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "10 tens − 8 tens = 2 tens = 20: 80 cents + 20 cents = 100 cents = 1 dollar"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "55 − 20: 5 − 2 = 3 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "3 tens 5 ones = 35: 55 cents = 20 cents + 35 cents"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "3 dollars 80 cents + 20 cents = 3 dollars + 1 dollar = 4 dollars"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2",
+        "s5"
+      ],
+      "produces": "4 dollars + 1 dollar 35 cents = 5 dollars 35 cents"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "5 dollars 35 cents = $5.35"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "q2008f29ca7",
+  "solution": "sbb4dccc8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "2 quarters = 25¢ + 25¢ = 50¢: 4 dollars 50 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "2 dollars + 4 dollars = 6 dollars"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "17 + 50: 1 + 5 = 6 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a",
+        "s1"
+      ],
+      "produces": "6 tens 7 ones = 67: 17 cents + 50 cents = 67 cents"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "6 dollars 67 cents = $6.67"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

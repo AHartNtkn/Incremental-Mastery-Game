@@ -1,0 +1,58 @@
+{
+  "problem": "q34ba6f1b30",
+  "solution": "s72a620ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 hundreds shared into 2 groups: 1 hundred in each group, 1 hundred left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "1 hundred and 5 tens = 15 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "15 tens shared into 2 groups: 7 tens in each group, 1 ten left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "1 ten and 4 ones = 14 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "14 ones shared into 2 groups: 7 ones in each group, 0 ones left"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "each group: 1 hundred 7 tens 7 ones = 177"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

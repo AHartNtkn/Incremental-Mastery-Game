@@ -1,0 +1,50 @@
+{
+  "problem": "q3c8902ee15",
+  "solution": "se9a16bc3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:given",
+        "given:relations"
+      ],
+      "produces": "B = 4 × 4 lb = 16 lb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "30 oz = 1 lb 14 oz",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:given",
+        "given:relations"
+      ],
+      "produces": "2 × 4 lb = 8 lb"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "C = 8 lb + 1 lb 14 oz = 9 lb 14 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:given",
+        "s1",
+        "s4"
+      ],
+      "produces": "A + B + C = 4 lb + 16 lb + 9 lb 14 oz = 29 lb 14 oz"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

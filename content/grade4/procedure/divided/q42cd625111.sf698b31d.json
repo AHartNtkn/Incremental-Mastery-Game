@@ -1,0 +1,57 @@
+{
+  "problem": "q42cd625111",
+  "solution": "sf698b31d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 − 11: 2 − 1 = 1 one"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 − 11: 1 − 1 = 0 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "0 tens 1 one = 1: 11 in + 1 in = 12 in = 1 ft"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s3"
+      ],
+      "produces": "4 in = 1 in + 3 in"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s3",
+        "s4"
+      ],
+      "produces": "3 ft 11 in + 1 in = 3 ft + 1 ft = 4 ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:xs",
+        "s4"
+      ],
+      "produces": "4 ft + 4 ft 3 in = 8 ft 3 in"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

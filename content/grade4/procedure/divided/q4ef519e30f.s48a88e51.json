@@ -1,0 +1,82 @@
+{
+  "problem": "q4ef519e30f",
+  "solution": "s48a88e51",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 hundreds < 3: 2 hundreds and 7 tens = 27 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "27 tens ÷ 3: 9 tens in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "9 tens × 3 = 27 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "27 tens − 27 tens = 0 tens left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:a"
+      ],
+      "produces": "0 tens and 5 ones = 5 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "5 ones ÷ 3: 1 one in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "1 one × 3 = 3 ones"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "5 ones − 3 ones = 2 ones left: remainder 2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8"
+      ],
+      "produces": "quotient 9 tens 1 one = 91, remainder 2"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

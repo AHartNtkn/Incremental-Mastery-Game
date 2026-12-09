@@ -1,0 +1,55 @@
+{
+  "problem": "q852bca0fbe",
+  "solution": "s3d3de4cc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 6/8 = 2 + 6/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 7/8 = 3 + 7/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 + 3 = 5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "6/8 + 7/8 = 13/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "13/8 = 8/8 + 5/8 = 1 5/8",
+      "answers": "q31e0c62575"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "5 + 1 5/8 = 6 5/8"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

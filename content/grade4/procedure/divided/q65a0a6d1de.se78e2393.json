@@ -1,0 +1,40 @@
+{
+  "problem": "q65a0a6d1de",
+  "solution": "se78e2393",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "multiples of 4: 0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, ..., 96, 100, 104, ..., 140",
+      "answers": "q5a236e2e36"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "their ones digits: 0, 4, 8, 2, 6, over and over, all even"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "4 × 25 = 100",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "each multiple is 4 more than the last and 100 is a multiple of 4, so the cycle 0, 4, 8, 2, 6 repeats in every hundred: the ones digits are 0, 2, 4, 6, 8"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

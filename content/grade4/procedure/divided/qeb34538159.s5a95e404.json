@@ -1,0 +1,38 @@
+{
+  "problem": "qeb34538159",
+  "solution": "s5a95e404",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1 + 3 = 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3/4 + 3/4 = 6/4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6/4 = 4/4 + 2/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "4 + 4/4 = 4 + 1 = 5: 4 + 6/4 = 5 + 2/4 = 5 2/4"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

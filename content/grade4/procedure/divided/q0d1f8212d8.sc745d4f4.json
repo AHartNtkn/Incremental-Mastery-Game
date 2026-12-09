@@ -1,0 +1,40 @@
+{
+  "problem": "q0d1f8212d8",
+  "solution": "sc745d4f4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "each fifth cut into 2: 3/5 = (3 × 2)/(5 × 2) = 6/10",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6/10 = 1/10 + 1/10 + 1/10 + 1/10 + 1/10 + 1/10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "each fifth cut into 3: 3/5 = (3 × 3)/(5 × 3) = 9/15",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "9/15 = 1/15 + 1/15 + 1/15 + 1/15 + 1/15 + 1/15 + 1/15 + 1/15 + 1/15"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

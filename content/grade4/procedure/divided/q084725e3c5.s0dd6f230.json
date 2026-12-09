@@ -1,0 +1,56 @@
+{
+  "problem": "q084725e3c5",
+  "solution": "s0dd6f230",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:k"
+      ],
+      "produces": "8 ones shared into 2 groups: 4 ones in each"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:t",
+        "given:k"
+      ],
+      "produces": "9 tens shared into 2 groups: 4 tens in each, 1 ten left"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 ten left = 10 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:k"
+      ],
+      "produces": "10 ones shared into 2 groups: 5 ones in each"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "4 ones + 5 ones = 9 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "each group: 4 tens 9 ones = 49; none left over"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

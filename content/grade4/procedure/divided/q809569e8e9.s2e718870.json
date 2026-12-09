@@ -1,0 +1,64 @@
+{
+  "problem": "q809569e8e9",
+  "solution": "s2e718870",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:sides"
+      ],
+      "produces": "cut across into three rectangles: 20 ft by 5 ft at the top, 20 ft by 5 ft at the bottom, and a middle piece between them"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:sides",
+        "s1"
+      ],
+      "produces": "middle piece: 20 ft − 12 ft = 8 ft wide"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:sides",
+        "s1"
+      ],
+      "produces": "middle piece: 15 ft − 5 ft − 5 ft = 5 ft tall"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "A = (5 × 20) + (5 × 20) + (5 × 8)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "5 × 20 = 100"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "5 × 8 = 40"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "100 + 100 + 40 = 240: A = 240 ft²"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

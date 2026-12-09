@@ -1,0 +1,34 @@
+{
+  "problem": "q879e519a97",
+  "solution": "s078be4c0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 ones ÷ 2: 1 one in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 one × 2 = 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "3 ones − 2 ones = 1 one left: remainder 1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

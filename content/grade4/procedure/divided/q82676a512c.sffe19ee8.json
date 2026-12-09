@@ -1,0 +1,40 @@
+{
+  "problem": "q82676a512c",
+  "solution": "sffe19ee8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "4 3/8 = 4 + 3/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 = 32/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "32 + 3: 2 + 3 = 5 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "3 tens 5 ones = 35: 32/8 + 3/8 = 35/8"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "problem": "q7f6c372e82",
+  "solution": "sd4ce2a9f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "15/4 = (3 × 4/4) + 3/4 = 3 + 3/4 = 3 3/4",
+      "answers": "q4d08d0b5b4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "22/7 = (3 × 7/7) + 1/7 = 3 + 1/7 = 3 1/7",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 1/7 ≈ 3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 3/4 ≈ 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "4 − 3 = 1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 3/4 ≈ 3 1/2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "3 1/2 − 3 = 1/2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "rounded to halves, 3 3/4 and 3 1/7 each move down a little (1/4 and 1/7); rounded to ones, 3 3/4 moves up 1/4 and 3 1/7 down 1/7: the estimate 1/2 is closer than 1"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

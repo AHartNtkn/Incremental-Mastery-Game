@@ -1,0 +1,38 @@
+{
+  "problem": "qae39341e56",
+  "solution": "s37c4716a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "5/3 = 3/3 + 2/3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3/3 = 3 × 1/3 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2/3 = 2 × 1/3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5/3 = (3 × 1/3) + (2 × 1/3)"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "q6b713b2320",
+  "solution": "sfe4b4f61",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 3 = 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 2 tens = 8 tens = 80"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 2 hundreds = 8 hundreds = 800"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten + 8 tens = 9 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "s1"
+      ],
+      "produces": "12 + 80 + 800 = 8 hundreds 9 tens 2 ones = 892: 4 × 223 = 892"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

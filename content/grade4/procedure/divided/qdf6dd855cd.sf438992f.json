@@ -1,0 +1,50 @@
+{
+  "problem": "qdf6dd855cd",
+  "solution": "sf438992f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "22/5 = 20/5 + 2/5 = 4 2/5",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "one whole is 5 fifths and is 7 sevenths; 7 parts > 5 parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/7 < 1/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:y",
+        "s3"
+      ],
+      "produces": "2 fifths > 2 sevenths: 2/5 > 2/7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:y",
+        "s4"
+      ],
+      "produces": "same whole 4; 2/5 > 2/7, so 4 2/5 > 4 2/7: 22/5 > 4 2/7"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

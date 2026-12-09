@@ -1,0 +1,46 @@
+{
+  "problem": "qe1599a5893",
+  "solution": "s4e2672a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:u"
+      ],
+      "produces": "24 thousands = 20 thousands + 4 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "20 thousands = 2 ten thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 ten thousands = 20,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 thousands = 4,000"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "20,000 + 4,000 = 24,000"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

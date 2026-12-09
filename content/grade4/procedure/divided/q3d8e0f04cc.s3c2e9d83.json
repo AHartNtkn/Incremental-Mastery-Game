@@ -1,0 +1,39 @@
+{
+  "problem": "q3d8e0f04cc",
+  "solution": "s3c2e9d83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/6 = 3/6 + 1/6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1/6 + 2/6 = 3/6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/6 + 3/6 = 6/6 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 + 1/6 = 1 1/6"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

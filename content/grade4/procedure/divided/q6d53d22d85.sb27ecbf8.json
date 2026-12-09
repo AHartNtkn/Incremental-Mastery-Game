@@ -1,0 +1,52 @@
+{
+  "problem": "q6d53d22d85",
+  "solution": "sb27ecbf8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "3 × 5 = 15: thirds crossed with fifths make fifteenths"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "2/3 = (2 × 5)/(3 × 5) = 10/15",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y",
+        "s1"
+      ],
+      "produces": "3/5 = (3 × 3)/(5 × 3) = 9/15",
+      "answers": "q1471077a93"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "10/15 > 9/15: 2/3 > 3/5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:x",
+        "given:y"
+      ],
+      "produces": "both have 2 ones and 2/3 > 3/5: 2 2/3 > 2 3/5"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

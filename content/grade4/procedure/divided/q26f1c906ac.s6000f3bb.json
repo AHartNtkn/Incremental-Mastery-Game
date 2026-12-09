@@ -1,0 +1,41 @@
+{
+  "problem": "q26f1c906ac",
+  "solution": "s6000f3bb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "11 thousands = 1 ten thousand 1 thousand",
+      "answers": "q0305fb1a30"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:counts",
+        "s1"
+      ],
+      "produces": "24 ten thousands + 1 ten thousand = 25 ten thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "25 ten thousands = 2 hundred thousands 5 ten thousands",
+      "answers": "q0305fb1a30"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "2 hundred thousands 5 ten thousands 1 thousand = 251,000"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

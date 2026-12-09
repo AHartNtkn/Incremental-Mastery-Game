@@ -1,0 +1,32 @@
+{
+  "problem": "q14f2af786c",
+  "solution": "sc8dc2cb5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "22 × 100 = 22 × 10 × 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "2 tens 2 ones × 10 = 2 hundreds 2 tens = 220"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2 hundreds 2 tens × 10 = 2 thousands 2 hundreds = 2,200: 22 × 100 = 2,200"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

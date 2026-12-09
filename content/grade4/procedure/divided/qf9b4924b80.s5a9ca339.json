@@ -1,0 +1,27 @@
+{
+  "problem": "qf9b4924b80",
+  "solution": "s5a9ca339",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "all have 2 ones; tenths: 2.08 has 0, 2.25 has 2, 2.8 has 8: 2.08 is less than 2.25 and 2.8",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "given:which"
+      ],
+      "produces": "8 tenths > 2 tenths: 2.8 > 2.25; the greatest is 2.8"
+    }
+  ],
+  "answer": [
+    "s2"
+  ]
+}

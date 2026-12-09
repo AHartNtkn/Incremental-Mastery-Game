@@ -1,0 +1,50 @@
+{
+  "problem": "qd62f798293",
+  "solution": "s441ae0ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "5 1/8 − 2 7/8 = ? ⇔ 2 7/8 + ? = 5 1/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 7/8 + 1/8 = 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:x"
+      ],
+      "produces": "3 + 2 = 5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x"
+      ],
+      "produces": "5 + 1/8 = 5 1/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "1/8 + 2 + 1/8 = 2 2/8: 5 1/8 − 2 7/8 = 2 2/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

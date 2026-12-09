@@ -1,0 +1,107 @@
+{
+  "problem": "q3088608916",
+  "solution": "se0b4cc6c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 ten renamed as 10 ones: 6 tens 1 one = 5 tens 11 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "1 hundred renamed as 10 tens: 5 hundreds 5 tens = 4 hundreds 15 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "1 thousand renamed as 10 hundreds: 2 thousands 4 hundreds = 1 thousand 14 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s3"
+      ],
+      "produces": "1 ten thousand renamed as 10 thousands: 4 ten thousands 1 thousand = 3 ten thousands 11 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "s4"
+      ],
+      "produces": "1 hundred thousand renamed as 10 ten thousands: 2 hundred thousands 3 ten thousands = 1 hundred thousand 13 ten thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "11 ones − 7 ones = 4 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "15 tens − 8 tens = 7 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "14 hundreds − 9 hundreds = 5 hundreds"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "11 thousands − 4 thousands = 7 thousands"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "13 ten thousands − 7 ten thousands = 6 ten thousands"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "1 hundred thousand − 0 hundred thousands = 1 hundred thousand"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "1 hundred thousand 6 ten thousands 7 thousands 5 hundreds 7 tens 4 ones = 167,574"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

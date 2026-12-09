@@ -1,0 +1,32 @@
+{
+  "problem": "q7593946161",
+  "solution": "s80701cc1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "87/100 = 30/100 + 57/100 (2 70/100 needs 30/100 to make 3)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2 70/100 + 30/100 = 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3 + 57/100 = 3 57/100"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

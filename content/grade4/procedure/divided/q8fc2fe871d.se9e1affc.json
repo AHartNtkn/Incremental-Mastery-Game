@@ -1,0 +1,61 @@
+{
+  "problem": "q8fc2fe871d",
+  "solution": "se9e1affc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d1",
+        "given:d2"
+      ],
+      "produces": "total = 3 × 29.2 + (1.89 + 1.89 + 0.9)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "3 × 29 2/10 = (3 × 29) + (3 × 2/10) = 87 6/10",
+      "answers": "q3478b71f20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:d1"
+      ],
+      "produces": "1.89 + 1.89 = 1 89/100 + 1 89/100 = 2 178/100 = 3 78/100",
+      "answers": "qc1f4f9f359"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:d2"
+      ],
+      "produces": "3 78/100 + 0.9 = 3 68/100 + 10/100 + 90/100 = 4 68/100",
+      "answers": "q2f55f0c69b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "87 6/10 + 4 68/100 = 87 6/10 + 4 + 4/10 + 28/100 = 92 28/100",
+      "answers": "q2f55f0c69b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "92 28/100 = 92.28"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

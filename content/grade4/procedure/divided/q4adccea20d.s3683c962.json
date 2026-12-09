@@ -1,0 +1,56 @@
+{
+  "problem": "q4adccea20d",
+  "solution": "s3683c962",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "1 × 29 = 29: 1 and 29 are a factor pair"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "29 ÷ 2 = 14 r 1: 2 is not a factor of 29",
+      "answers": "qd71fc5badf"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "29 ÷ 3 = 9 r 2: 3 is not a factor of 29"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "29 ÷ 4 = 7 r 1: 4 is not a factor of 29"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "29 ÷ 5 = 5 r 4: 5 is not a factor of 29"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "6 × 6 = 36 > 29: any factor from 6 up would pair with one less than 6, all tried: the only factor pair of 29 is 1 × 29"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

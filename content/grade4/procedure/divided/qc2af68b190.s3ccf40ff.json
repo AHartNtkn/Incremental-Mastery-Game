@@ -1,0 +1,51 @@
+{
+  "problem": "qc2af68b190",
+  "solution": "s3ccf40ff",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:u"
+      ],
+      "produces": "86,456 ≈ 86,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ys",
+        "given:u"
+      ],
+      "produces": "24,901 ≈ 25,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:ys",
+        "given:u"
+      ],
+      "produces": "7,997 ≈ 8,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "25,000 + 8,000 = 33,000",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "86,000 − 33,000 = 53,000: about 53,000 left",
+      "answers": "qd78f219998"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

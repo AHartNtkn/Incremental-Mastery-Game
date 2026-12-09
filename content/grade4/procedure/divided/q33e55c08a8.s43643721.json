@@ -1,0 +1,96 @@
+{
+  "problem": "q33e55c08a8",
+  "solution": "s43643721",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1,000 − 420: 1 thousand 0 hundreds 0 tens renamed as 0 thousands 9 hundreds 10 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1,000 − 420: 10 − 2 = 8 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1,000 − 420: 9 − 4 = 5 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3",
+        "s2"
+      ],
+      "produces": "0 thousands 5 hundreds 8 tens 0 ones = 580: 420 mL + 580 mL = 1,000 mL = 1 L"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s4"
+      ],
+      "produces": "585 mL = 580 mL + 5 mL"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:xs",
+        "s4"
+      ],
+      "produces": "32 + 1: 2 + 1 = 3 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:xs",
+        "s4"
+      ],
+      "produces": "3 tens 3 ones = 33: 32 L 420 mL + 580 mL = 32 L + 1 L = 33 L"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:xs"
+      ],
+      "produces": "33 + 13: 3 + 3 = 6 ones"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "given:xs"
+      ],
+      "produces": "33 + 13: 3 + 1 = 4 tens"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s8"
+      ],
+      "produces": "4 tens 6 ones = 46: 33 L + 13 L = 46 L"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s5"
+      ],
+      "produces": "46 L + 5 mL = 46 L 5 mL"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

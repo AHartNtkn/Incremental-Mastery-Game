@@ -1,0 +1,42 @@
+{
+  "problem": "q1291e59896",
+  "solution": "s83324ad5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "∠QRS is more than a straight angle",
+      "decides": [
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "∠QRS + the other angle at R = 360° (a full turn)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "the other angle at R measures 130°"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "360° − 130° by counting up: 130 + 200 = 330, 330 + 30 = 360; 200 + 30 = 230: ∠QRS = 230°",
+      "answers": "q64bd10751a"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

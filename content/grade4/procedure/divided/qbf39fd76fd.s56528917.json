@@ -1,0 +1,59 @@
+{
+  "problem": "qbf39fd76fd",
+  "solution": "s56528917",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "5 m 20 cm = 4 m 120 cm"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:ds"
+      ],
+      "produces": "120 cm − 77 cm = 43 cm",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:ds",
+        "s2"
+      ],
+      "produces": "4 m − 1 m = 3 m: 4 m 120 cm − 1 m 77 cm = 3 m 43 cm"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 m 43 cm = 2 m 143 cm"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:ds"
+      ],
+      "produces": "143 cm − 58 cm = 85 cm",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "given:ds",
+        "s5"
+      ],
+      "produces": "2 m − 1 m = 1 m: 2 m 143 cm − 1 m 58 cm = 1 m 85 cm"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

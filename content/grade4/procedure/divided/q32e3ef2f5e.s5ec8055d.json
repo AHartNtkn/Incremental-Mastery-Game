@@ -1,0 +1,74 @@
+{
+  "problem": "q32e3ef2f5e",
+  "solution": "s5ec8055d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 tens ÷ 8: 1 ten in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 ten × 8 = 8 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "9 tens − 8 tens = 1 ten left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "1 ten and 5 ones = 15 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "15 ones ÷ 8: 1 one in the quotient"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "1 one × 8 = 8 ones"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "15 ones − 8 ones = 7 ones left: remainder 7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s7"
+      ],
+      "produces": "quotient 1 ten 1 one = 11, remainder 7"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

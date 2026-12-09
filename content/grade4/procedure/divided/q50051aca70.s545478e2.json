@@ -1,0 +1,40 @@
+{
+  "problem": "q50051aca70",
+  "solution": "s545478e2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:P",
+        "given:l"
+      ],
+      "produces": "P = 2l + 2w with the given side 250 m as w: 1,000 = 2l + (2 × 250)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 × 250 = 250 + 250 = 500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2l = 1,000 − 500 = 500"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "l = 500 ÷ 2 = 250: x = 250 m",
+      "answers": "q00e511d685"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

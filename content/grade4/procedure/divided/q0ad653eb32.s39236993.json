@@ -1,0 +1,47 @@
+{
+  "problem": "q0ad653eb32",
+  "solution": "s39236993",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3 = 15/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "17/5 > 15/5: 17/5 > 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3 = 21/7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x"
+      ],
+      "produces": "18/7 < 21/7: 18/7 < 3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "18/7 < 3 < 17/5: 18/7 < 17/5"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

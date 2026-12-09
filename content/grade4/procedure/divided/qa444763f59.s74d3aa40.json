@@ -1,0 +1,144 @@
+{
+  "problem": "qa444763f59",
+  "solution": "s74d3aa40",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "13 hundredths is the least and 4 tenths the greatest: a number line from 0.1 to 0.4 marked in hundredths"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 tenths = 30 hundredths"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "0.2 = 20 hundredths"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/10 = 40/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "0.17 = 17 hundredths"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "13 hundredths at the 3rd mark after 0.1"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "17 hundredths at the 7th mark after 0.1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "20 hundredths at 0.2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "30 hundredths at 0.3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "34 hundredths at the 4th mark after 0.3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "40 hundredths at 0.4"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "given:order"
+      ],
+      "produces": "from left to right: 13 hundredths, 0.17, 0.2, 3 tenths, 34/100, 4/10"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "13 hundredths = 0.13"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 tenths = 0.3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "34/100 = 0.34"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/10 = 0.4"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "0.13, 0.17, 0.2, 0.3, 0.34, 0.4"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

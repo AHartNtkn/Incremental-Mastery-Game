@@ -1,0 +1,42 @@
+{
+  "problem": "q5f00158ab0",
+  "solution": "s9aff70e4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "8 L 600 mL + 400 mL = 9 L (600 mL + 400 mL = 1,000 mL = 1 L)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "9 L + 3 L = 12 L"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:a"
+      ],
+      "produces": "12 L + 215 mL = 12 L 215 mL"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "400 mL + 215 mL = 615 mL; with the 3 L: 3 L 615 mL = 3,615 mL",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

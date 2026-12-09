@@ -1,0 +1,38 @@
+{
+  "problem": "qd62d7e33ac",
+  "solution": "sdedb28d2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "12 × 3/4 = (12 × 3)/4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12 ÷ 4 = 3 and 4 ÷ 4 = 1: (12 × 3)/4 = (3 × 3)/1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 3 = 9: (3 × 3)/1 = 9/1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "9/1 = 9"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

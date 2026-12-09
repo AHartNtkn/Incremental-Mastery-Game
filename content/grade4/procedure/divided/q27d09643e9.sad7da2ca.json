@@ -1,0 +1,33 @@
+{
+  "problem": "q27d09643e9",
+  "solution": "sad7da2ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "240,000 is between 200,000 and 300,000, the multiples of 100,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 200,000 and 300,000 is 250,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "240,000 < 250,000: nearer 200,000; 240,000 rounded to the nearest hundred thousand is 200,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

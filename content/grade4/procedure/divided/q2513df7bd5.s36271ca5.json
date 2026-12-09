@@ -1,0 +1,59 @@
+{
+  "problem": "q2513df7bd5",
+  "solution": "s36271ca5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:q",
+        "given:to"
+      ],
+      "produces": "3 days = 72 h",
+      "answers": "q074af05e71"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "1 week = 7 days"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:to"
+      ],
+      "produces": "7 days = 168 h: 1 week = 168 h",
+      "answers": "q074af05e71"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:q",
+        "s3"
+      ],
+      "produces": "4 weeks = 4 × 168 h"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "4 × 168 h = 672 h",
+      "answers": "q132e5421a0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "4 weeks 3 days = 672 h + 72 h = 744 h",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

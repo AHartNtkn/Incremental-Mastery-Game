@@ -1,0 +1,44 @@
+{
+  "problem": "qbf516cd8aa",
+  "solution": "s2f5565ea",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:k",
+        "given:d"
+      ],
+      "produces": "a + b + c = 1 unit of 814 + 4 units + (4 units − 143) = (1 + 4 + 4) units − 143"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 + 4 + 4 = 9: 9 units of 814, less 143",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:a"
+      ],
+      "produces": "814 × 9 = 7,326",
+      "answers": "q0f47081263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:d"
+      ],
+      "produces": "7,326 − 143 = 7,183",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

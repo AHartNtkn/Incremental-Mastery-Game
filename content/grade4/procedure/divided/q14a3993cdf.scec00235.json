@@ -1,0 +1,49 @@
+{
+  "problem": "q14a3993cdf",
+  "solution": "scec00235",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 3 = 9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 1 ten = 3 tens = 30"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 7 hundreds = 21 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "21 hundreds = 2,100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "9 + 30 + 2,100 = 2 thousands 1 hundred 3 tens 9 ones = 2,139: 3 × 713 = 2,139"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

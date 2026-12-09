@@ -1,0 +1,72 @@
+{
+  "problem": "qd3392db741",
+  "solution": "s09b8072e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 one + 5 ones = 6 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1 ten + 4 tens = 5 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 hundreds + 4 hundreds = 12 hundreds = 1 thousand 2 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s3"
+      ],
+      "produces": "4 thousands + 6 thousands + 1 thousand = 11 thousands = 1 ten thousand 1 thousand"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s4"
+      ],
+      "produces": "4 ten thousands + 5 ten thousands + 1 ten thousand = 10 ten thousands = 1 hundred thousand"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s5"
+      ],
+      "produces": "5 hundred thousands + 3 hundred thousands + 1 hundred thousand = 9 hundred thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "9 hundred thousands 1 thousand 2 hundreds 5 tens 6 ones = 901,256"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

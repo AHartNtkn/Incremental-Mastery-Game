@@ -1,0 +1,31 @@
+{
+  "problem": "q9068c7158f",
+  "solution": "s501deb1f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:claim"
+      ],
+      "produces": "isosceles triangle: at least two sides the same length"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:claim"
+      ],
+      "produces": "equilateral triangle: three sides the same length"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "three equal sides include two equal sides: every equilateral triangle is isosceles: true"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

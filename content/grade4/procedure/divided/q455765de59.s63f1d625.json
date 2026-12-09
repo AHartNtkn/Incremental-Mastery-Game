@@ -1,0 +1,34 @@
+{
+  "problem": "q455765de59",
+  "solution": "s63f1d625",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 ones ÷ 2: 3 ones in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "3 ones × 2 = 6 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "7 ones − 6 ones = 1 one left: remainder 1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

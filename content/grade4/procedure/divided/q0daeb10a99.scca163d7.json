@@ -1,0 +1,78 @@
+{
+  "problem": "q0daeb10a99",
+  "solution": "scca163d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 2/3 = 4 + 2/3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 1/3 = 3 + 1/3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "5 2/3 = 5 + 2/3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 + 3 = 7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "7 + 5 = 12"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2/3 + 1/3 = 3/3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "3/3 + 2/3 = 5/3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "5/3 = 3/3 + 2/3 = 1 2/3",
+      "answers": "q31e0c62575"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "12 + 1 2/3 = 13 2/3"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

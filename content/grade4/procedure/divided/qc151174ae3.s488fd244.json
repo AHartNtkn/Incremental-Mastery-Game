@@ -1,0 +1,33 @@
+{
+  "problem": "qc151174ae3",
+  "solution": "s488fd244",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "4,896 is between 0 and 100,000, the multiples of 100,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 0 and 100,000 is 50,000: 50,000 away from each"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "4,896 < 50,000: 4,896 is more than 50,000 away from 100,000, closer to 0; the nearest multiple of 100,000 is 0"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

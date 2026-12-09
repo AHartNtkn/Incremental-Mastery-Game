@@ -1,0 +1,49 @@
+{
+  "problem": "qfc33f239ac",
+  "solution": "s6142bd32",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "31/10 = 3 1/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "25/8 = 3 1/8",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 10 tenths and is 8 eighths; 10 parts > 8 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/10 < 1/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "same whole 3; 1/10 < 1/8, so 3 1/10 < 3 1/8: 31/10 < 25/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

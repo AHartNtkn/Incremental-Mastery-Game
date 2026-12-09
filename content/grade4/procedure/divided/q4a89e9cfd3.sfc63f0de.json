@@ -1,0 +1,60 @@
+{
+  "problem": "q4a89e9cfd3",
+  "solution": "sfc63f0de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "57,481 g = 57 kg 481 g",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "5 kg + 57 kg = 62 kg",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "658 g + 481 g = 1,139 g",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "1,139 g = 1 kg 139 g",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "62 + 1: 2 + 1 = 3 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2",
+        "s4"
+      ],
+      "produces": "6 tens 3 ones = 63: 62 kg + 1 kg 139 g = 63 kg 139 g"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

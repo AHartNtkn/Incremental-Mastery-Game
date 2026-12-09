@@ -1,0 +1,41 @@
+{
+  "problem": "qc183f060f6",
+  "solution": "sc5dc8adb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:places"
+      ],
+      "produces": "the digit in the hundreds place of 378.73: 3 hundreds"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:places"
+      ],
+      "produces": "the digit in the hundredths place of 378.73: 3 hundredths"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:places"
+      ],
+      "produces": "1 = 100 hundredths and 1 hundred = 100 ones: 1 hundred = 100 × 100 hundredths = 10,000 hundredths"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "1 hundred = 10,000 hundredths > 1 hundredth, so 3 hundreds > 3 hundredths: the hundreds place"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

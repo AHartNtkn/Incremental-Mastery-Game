@@ -1,0 +1,48 @@
+{
+  "problem": "qf34a5a16a1",
+  "solution": "sd35ec2a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "8 3/12 − 3 8/12 = (8 3/12 − 3) − 8/12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 3/12 − 3 = 5 3/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 3/12 = 4 3/12 + 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "1 − 8/12 = 12/12 − 8/12 = 4/12",
+      "answers": "q76e559b943"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "4 3/12 + 4/12 = 4 7/12"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

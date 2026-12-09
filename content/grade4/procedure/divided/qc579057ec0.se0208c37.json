@@ -1,0 +1,51 @@
+{
+  "problem": "qc579057ec0",
+  "solution": "se0208c37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "8 ÷ 2 = 4: 8 = 4 × 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "96 = 8 × 12 = (4 × 2) × 12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(4 × 2) × 12 = 4 × (2 × 12)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 × 12 = 24",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "96 = 4 × 24, and 24 = 2 × 12: 4 and 2 are factors of 96"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

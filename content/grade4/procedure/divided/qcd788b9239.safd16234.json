@@ -1,0 +1,57 @@
+{
+  "problem": "qcd788b9239",
+  "solution": "safd16234",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 1 = 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 7 tens = 28 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "28 tens = 280"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 3 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "12 hundreds = 1,200"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "4 + 280 + 1,200 = 1,484: 4 × 371 = 1,484",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

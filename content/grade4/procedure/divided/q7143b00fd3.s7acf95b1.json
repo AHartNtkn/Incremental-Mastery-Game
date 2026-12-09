@@ -1,0 +1,34 @@
+{
+  "problem": "q7143b00fd3",
+  "solution": "s7acf95b1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 ones ÷ 4: 2 ones in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 ones × 4 = 8 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "9 ones − 8 ones = 1 one left: remainder 1"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

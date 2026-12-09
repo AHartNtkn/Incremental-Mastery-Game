@@ -1,0 +1,39 @@
+{
+  "problem": "qfa2bcc940d",
+  "solution": "sa144f29a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "12/6 = 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "2 = 24/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y",
+        "s2"
+      ],
+      "produces": "25/12 > 24/12, so 25/12 > 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "12/6 = 2 < 25/12, so 12/6 < 25/12"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "problem": "q51d2889005",
+  "solution": "sd00e7c87",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "2/3 = (2 × 5)/(3 × 5) = 10/15",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "10/15 > 9/15: 2/3 > 9/15"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:x",
+        "given:y"
+      ],
+      "produces": "both have 5 ones and 2/3 > 9/15: 5 2/3 > 5 9/15"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

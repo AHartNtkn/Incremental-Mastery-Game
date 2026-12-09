@@ -1,0 +1,51 @@
+{
+  "problem": "q8befadf07e",
+  "solution": "s78e2103f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:paper",
+        "given:shape"
+      ],
+      "produces": "a horizontal segment, line 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "segment line 2, parallel to line 1 (drawn with the right angle template and ruler)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "segment line 3, crossing lines 1 and 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "segment line 4, crossing lines 1 and 2, parallel to line 3: a quadrilateral with sides on lines 1 to 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4",
+        "given:shape"
+      ],
+      "produces": "2 pairs of parallel sides: a parallelogram"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

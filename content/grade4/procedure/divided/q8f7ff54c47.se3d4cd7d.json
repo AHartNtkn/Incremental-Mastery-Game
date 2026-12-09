@@ -1,0 +1,54 @@
+{
+  "problem": "q8f7ff54c47",
+  "solution": "se3d4cd7d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "5 3/7 − 3 6/7 = (5 3/7 − 3) − 6/7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 3/7 − 3 = 2 3/7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6/7 = 3/7 + 3/7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 3/7 − 3/7 = 2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 = 1 7/7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "1 7/7 − 3/7 = 1 4/7"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

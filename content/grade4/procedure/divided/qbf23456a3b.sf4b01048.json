@@ -1,0 +1,34 @@
+{
+  "problem": "qbf23456a3b",
+  "solution": "sf4b01048",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:d"
+      ],
+      "produces": "9 thousands + 1 thousand = 10 thousands = 1 ten thousand 0 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "s1"
+      ],
+      "produces": "6 ten thousands + 1 ten thousand = 7 ten thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "1 hundred thousand 7 ten thousands 0 thousands 2 hundreds 0 tens 1 one = 170,201"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

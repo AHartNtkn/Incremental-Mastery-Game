@@ -1,0 +1,47 @@
+{
+  "problem": "qfb57777a5a",
+  "solution": "sb227e771",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 tens × 5 = 40 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "40 tens = 400"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 tens × 5 tens = 40 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "40 hundreds = 4,000"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "400 + 4,000 = 4,400: 80 × 55 = 4,400"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

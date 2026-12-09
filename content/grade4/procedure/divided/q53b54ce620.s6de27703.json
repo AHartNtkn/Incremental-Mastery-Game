@@ -1,0 +1,48 @@
+{
+  "problem": "q53b54ce620",
+  "solution": "s6de27703",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 tens × 8 = 24 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "24 tens = 240"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 tens × 6 tens = 18 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18 hundreds = 1,800"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "240 + 1,800 = 2,040: 30 × 68 = 2,040",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

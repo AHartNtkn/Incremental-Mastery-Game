@@ -1,0 +1,55 @@
+{
+  "problem": "qb59b0b0abb",
+  "solution": "s6eebc7fc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:ns",
+        "given:candidates"
+      ],
+      "produces": "153 ÷ 6 = 25 R3: 6 is not a factor of 153",
+      "answers": "qac816f09af"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ns",
+        "given:candidates"
+      ],
+      "produces": "153 ÷ 8 = 19 R1: 8 is not a factor of 153",
+      "answers": "qac816f09af"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:ns",
+        "given:candidates"
+      ],
+      "produces": "153 ÷ 9 = 17 R0: 9 is a factor of 153",
+      "answers": "q3bafdb8609"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:ns",
+        "given:candidates"
+      ],
+      "produces": "126 ÷ 9 = 14 R0: 9 is a factor of 126",
+      "answers": "q3bafdb8609"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the candidate that is a factor of both 126 and 153: 9"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

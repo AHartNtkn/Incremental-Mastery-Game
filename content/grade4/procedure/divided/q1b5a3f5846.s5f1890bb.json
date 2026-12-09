@@ -1,0 +1,66 @@
+{
+  "problem": "q1b5a3f5846",
+  "solution": "s5f1890bb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 ft = 12 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "5 3/4 ft = 5 ft + 3/4 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 ft = 5 × 12 in"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 × 12 in = 60 in",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/4 = 9/12",
+      "answers": "q85e311d690"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "9/12 ft = 9 of the 12 inches in 1 ft = 9 in"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "5 3/4 ft = 60 in + 9 in = 6 tens 9 ones in = 69 in"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

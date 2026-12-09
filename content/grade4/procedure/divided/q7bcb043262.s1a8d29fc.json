@@ -1,0 +1,46 @@
+{
+  "problem": "q7bcb043262",
+  "solution": "s1a8d29fc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "0/4 + 1/4 + 2/4 + 3/4 + 4/4 = (0/4 + 4/4) + (1/4 + 3/4) + 2/4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "0/4 + 4/4 = 4/4 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/4 + 3/4 = 4/4 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "1 + 1 = 2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "2 + 2/4 = 2 2/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

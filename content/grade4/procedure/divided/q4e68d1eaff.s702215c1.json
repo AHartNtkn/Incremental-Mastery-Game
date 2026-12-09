@@ -1,0 +1,51 @@
+{
+  "problem": "q4e68d1eaff",
+  "solution": "s702215c1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:terms"
+      ],
+      "produces": "88,910 − 78,910 = 10,000: the numbers decrease by 10,000 each step"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:terms",
+        "s1"
+      ],
+      "produces": "the 1st term: 118,910 + 10,000 = 128,910",
+      "answers": "q0f37c33b70"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:terms",
+        "s1"
+      ],
+      "produces": "the 3rd term: 118,910 − 10,000 = 108,910",
+      "answers": "q2a9b407cae"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "108,910: 1 hundred thousand 0 ten thousands = 10 ten thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "the 4th term: 10 ten thousands − 1 ten thousand = 9 ten thousands: 98,910"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s5"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "problem": "qc60349c94c",
+  "solution": "sfda632a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "a ray drawn from endpoint A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the protractor's center over A, the ray along its 0° line"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:d"
+      ],
+      "produces": "a point marked at the 80° tick of the protractor"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "a ray drawn from A through the point: an 80° angle with the first ray"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

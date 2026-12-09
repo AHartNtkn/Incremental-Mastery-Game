@@ -1,0 +1,39 @@
+{
+  "problem": "qd3d144adbb",
+  "solution": "se8c0fe2c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "1/4 < 2/4 = 1/2: 1/4 lies before 1/2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "5/8 = 4/8 + 1/8: 5/8 lies 1/8 past 1/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4/5 = 5/5 − 1/5: 4/5 lies 1/5 before 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "points in order on the line from 0 to 1: 1/4 < 5/8 < 4/5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

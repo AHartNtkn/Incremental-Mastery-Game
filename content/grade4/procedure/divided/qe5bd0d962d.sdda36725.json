@@ -1,0 +1,56 @@
+{
+  "problem": "qe5bd0d962d",
+  "solution": "sdda36725",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "6 × 3 3/4 = (6 × 3) + (6 × 3/4)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 × 3 = 18"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 × 3/4 = 18/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18/4 = 16/4 + 2/4 = 4 2/4",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "18 + 4 = 22",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "22 + 2/4 = 22 2/4"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

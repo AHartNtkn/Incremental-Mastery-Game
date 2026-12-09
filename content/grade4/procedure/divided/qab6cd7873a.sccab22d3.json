@@ -1,0 +1,38 @@
+{
+  "problem": "qab6cd7873a",
+  "solution": "sccab22d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0.24 = 24/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "20/100 < 24/100 < 30/100: 0.24 lies between 0.2 and 0.3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "0.08 = 8/100 lies between 0 and 0.1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "0.24 lies right of 0.08: 0.24 > 0.08"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

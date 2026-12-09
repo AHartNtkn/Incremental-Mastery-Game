@@ -1,0 +1,77 @@
+{
+  "problem": "q67dbd25fb7",
+  "solution": "s950d2c34",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 ones − 0 ones = 7 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 tens − 0 tens = 6 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 hundreds − 5 hundreds = 3 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 thousands < 8 thousands: 1 hundred thousand renamed as 9 ten thousands 10 thousands; 9 hundred thousands 0 ten thousands 5 thousands = 8 hundred thousands 9 ten thousands 15 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "15 thousands − 8 thousands = 7 thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "9 ten thousands − 7 ten thousands = 2 ten thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "8 hundred thousands − 6 hundred thousands = 2 hundred thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "difference: 2 hundred thousands 2 ten thousands 7 thousands 3 hundreds 6 tens 7 ones = 227,367: 905,867 is 227,367 more than 678,500"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

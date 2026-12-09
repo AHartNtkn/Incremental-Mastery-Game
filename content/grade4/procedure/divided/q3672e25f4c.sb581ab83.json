@@ -1,0 +1,40 @@
+{
+  "problem": "q3672e25f4c",
+  "solution": "sb581ab83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "234 thousands = 234,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "7 ten thousands = 70,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "234,000 + 70,000 = 304,000",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "304,000 > 241,000 (3 hundred thousands > 2 hundred thousands): 234 thousands + 7 ten thousands > 241,000"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

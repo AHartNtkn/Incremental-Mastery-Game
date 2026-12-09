@@ -1,0 +1,62 @@
+{
+  "problem": "qab7b6f2a8b",
+  "solution": "s781934fe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "24 = 20 + 4 and 56 = 50 + 6: the partial products are 4 × 6, 4 × 50, 20 × 6 and 20 × 50"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:parts"
+      ],
+      "produces": "4 × 6 = 24: written right"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:parts"
+      ],
+      "produces": "4 × 50 = 4 × 5 tens = 20 tens = 200: written right"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:parts"
+      ],
+      "produces": "20 × 6 = 2 tens × 6 = 12 tens = 120, but written as 12: wrong"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:parts"
+      ],
+      "produces": "20 × 50 = 2 tens × 5 tens = 10 hundreds = 1,000, but written as 100: wrong"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "given:total"
+      ],
+      "produces": "2 partial products are wrong: 336 is not correct"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

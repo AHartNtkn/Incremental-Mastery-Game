@@ -1,0 +1,33 @@
+{
+  "problem": "qe7175b50ff",
+  "solution": "s2f68b635",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "840,007 is between 840,000 and 841,000, the multiples of 1,000 next to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 840,000 and 841,000 is 840,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "840,007 < 840,500: nearer 840,000; 840,007 rounded to the nearest thousand is 840,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

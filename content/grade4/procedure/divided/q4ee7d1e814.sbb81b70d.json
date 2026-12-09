@@ -1,0 +1,47 @@
+{
+  "problem": "q4ee7d1e814",
+  "solution": "sbb81b70d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "709 thousands = 709,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred thousand = 100,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "709,000 − 100,000 = 609,000",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "708 thousands = 708,000"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "609,000 < 708,000 (6 hundred thousands < 7 hundred thousands): 709 thousands − 1 hundred thousand < 708 thousands"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

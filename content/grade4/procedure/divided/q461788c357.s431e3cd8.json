@@ -1,0 +1,40 @@
+{
+  "problem": "q461788c357",
+  "solution": "s431e3cd8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3.6 = 3 ones 6 tenths"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:u"
+      ],
+      "produces": "1 one = 100 hundredths: 3 ones = 300 hundredths"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:u"
+      ],
+      "produces": "1 tenth = 10 hundredths: 6 tenths = 60 hundredths"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "300 hundredths + 60 hundredths = 360 hundredths = 360/100"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

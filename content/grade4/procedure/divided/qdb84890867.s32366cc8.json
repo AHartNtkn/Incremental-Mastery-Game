@@ -1,0 +1,62 @@
+{
+  "problem": "qdb84890867",
+  "solution": "s32366cc8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "5 lb + 1 lb = 6 lb: 5 lb 12 oz + 1 lb = 6 lb 12 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "6 lb + 2 lb = 8 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 + 14: 2 + 4 = 6 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 + 14: 1 + 1 = 2 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "2 tens 6 ones = 26: 12 oz + 14 oz = 26 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "26 oz = 1 lb 10 oz",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "B = 8 lb + 1 lb 10 oz = 9 lb 10 oz"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

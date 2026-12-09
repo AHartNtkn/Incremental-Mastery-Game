@@ -1,0 +1,47 @@
+{
+  "problem": "q05ae377d36",
+  "solution": "s47766d4c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "5 × 3 1/2 = (5 × 3) + (5 × 1/2)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 × 3 = 15"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 × 1/2 = 2/2 + 2/2 + 1/2 = 1 + 1 + 1/2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "15 + 1 + 1 = 17"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "17 + 1/2 = 17 1/2"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

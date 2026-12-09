@@ -1,0 +1,80 @@
+{
+  "problem": "qf61571499d",
+  "solution": "s9e119434",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1,584 = 1,400 + 180 + 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1,400: 1 thousand, fewer than 2: 1 thousand and 4 hundreds = 14 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "14 hundreds ÷ 2 = 7 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "7 hundreds = 700"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "180: 1 hundred, fewer than 2: 1 hundred and 8 tens = 18 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "18 tens ÷ 2 = 9 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "9 tens = 90"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 ÷ 2 = 2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "700 + 90 + 2 = 792"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

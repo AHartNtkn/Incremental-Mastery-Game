@@ -1,0 +1,76 @@
+{
+  "problem": "q62917895f8",
+  "solution": "s45b121b1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 ten thousand renamed as 10 thousands: 3 ten thousands 1 thousand = 2 ten thousands 11 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 ones − 5 ones = 0 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 tens − 1 ten = 1 ten"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 hundreds − 8 hundreds = 1 hundred"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "11 thousands − 4 thousands = 7 thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 ten thousands − 0 ten thousands = 2 ten thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 hundred thousands − 2 hundred thousands = 2 hundred thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "2 hundred thousands 2 ten thousands 7 thousands 1 hundred 1 ten 0 ones = 227,110"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

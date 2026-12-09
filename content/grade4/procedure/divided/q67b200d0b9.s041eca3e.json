@@ -1,0 +1,42 @@
+{
+  "problem": "q67b200d0b9",
+  "solution": "s041eca3e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:given",
+        "given:relations"
+      ],
+      "produces": "B = 3 ft × 2 = 6 ft"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:relations",
+        "s1"
+      ],
+      "produces": "B + C = 6 ft + (6 ft − 5 in)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "C = 6 ft − 5 in: 6 ft as 5 ft 12 in, 5 ft 12 in − 5 in = 5 ft 7 in",
+      "answers": "q10d80aa251"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1",
+        "s3"
+      ],
+      "produces": "B + C = 6 ft + 5 ft 7 in = 11 ft 7 in"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

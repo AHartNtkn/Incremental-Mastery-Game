@@ -1,0 +1,34 @@
+{
+  "problem": "q0a05c0fd62",
+  "solution": "sbfa039e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 tens shared into 3 groups: 3 tens in each, 0 tens left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "4 ones shared into 3 groups: 1 one in each, 1 one left: remainder 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "each group: 3 tens 1 one = 31: quotient 31, remainder 1"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

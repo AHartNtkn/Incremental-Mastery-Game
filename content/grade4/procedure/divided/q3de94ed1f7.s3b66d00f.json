@@ -1,0 +1,71 @@
+{
+  "problem": "q3de94ed1f7",
+  "solution": "s3b66d00f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 40 = 280",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "389 − 280 = 109",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "7 × 7 = 49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "109 − 49 = 60",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "7 × 8 = 56"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "60 − 56 = 4 left: remainder 4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "40 + 7 + 8 = 55: quotient 55",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s6"
+  ]
+}

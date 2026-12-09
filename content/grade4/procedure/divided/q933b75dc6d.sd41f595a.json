@@ -1,0 +1,63 @@
+{
+  "problem": "q933b75dc6d",
+  "solution": "sd41f595a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:a"
+      ],
+      "produces": "4 × 1 5/8 = (4 × 1) + (4 × 5/8)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 1 = 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 5/8 = 20/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "20/8 = 2 4/8",
+      "answers": "q5f06f39c86"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "4 + 2 4/8 = 6 4/8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4/8 = 1/2: 6 4/8 = 6 1/2",
+      "answers": "qe2869d0270"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:table"
+      ],
+      "produces": "C = 6 1/2: C"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

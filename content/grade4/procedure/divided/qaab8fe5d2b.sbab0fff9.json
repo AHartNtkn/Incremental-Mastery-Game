@@ -1,0 +1,89 @@
+{
+  "problem": "qaab8fe5d2b",
+  "solution": "sbab0fff9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "75,940 = 70,000 + 5,000 + 900 + 40 + 0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "12,786 = 10,000 + 2,000 + 700 + 80 + 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "40 + 0 = 30 + 10 (1 ten renamed as 10 ones)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "900 + 30 = 800 + 130 (1 hundred renamed as 10 tens)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "10 − 6 = 4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "130 − 80 = 50"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "800 − 700 = 100"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "5,000 − 2,000 = 3,000"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "70,000 − 10,000 = 60,000"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "60,000 + 3,000 + 100 + 50 + 4 = 63,154"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

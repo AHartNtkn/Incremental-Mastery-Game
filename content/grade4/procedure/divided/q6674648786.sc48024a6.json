@@ -1,0 +1,48 @@
+{
+  "problem": "q6674648786",
+  "solution": "sc48024a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "$2.29 = 229 cents"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:k"
+      ],
+      "produces": "the second amount: 229 cents × 3 = 687 cents",
+      "answers": "q0f47081263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "687 cents = 6 dollars 87 cents"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "6 dollars 87 cents + 2 dollars 29 cents = 8 dollars 116 cents; 116 cents = 1 dollar 16 cents: 9 dollars 16 cents",
+      "answers": "q36837e0f62"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "9 dollars 16 cents = $9.16"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

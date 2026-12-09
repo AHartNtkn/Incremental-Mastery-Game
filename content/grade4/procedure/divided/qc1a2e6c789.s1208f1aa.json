@@ -1,0 +1,33 @@
+{
+  "problem": "qc1a2e6c789",
+  "solution": "s1208f1aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:half"
+      ],
+      "produces": "V(0,0) reflected across SU: V′ = (4,4), 4 units right of S and 4 units up from U"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:half"
+      ],
+      "produces": "side SV reflected across SU: S(0,4)–V′(4,4)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:half"
+      ],
+      "produces": "side VU reflected across SU: V′(4,4)–U(4,0)"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "problem": "qf8d0755ee1",
+  "solution": "s3cc9d437",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0.24 = 24/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "20/100 < 24/100 < 30/100: 0.24 lies between 0.2 and 0.3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "0.61 = 61/100 lies between 0.6 and 0.7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "0.24 lies left of 0.61: 0.24 < 0.61"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

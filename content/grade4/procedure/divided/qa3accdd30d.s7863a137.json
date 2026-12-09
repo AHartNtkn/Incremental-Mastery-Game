@@ -1,0 +1,42 @@
+{
+  "problem": "qa3accdd30d",
+  "solution": "s7863a137",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:u"
+      ],
+      "produces": "the multiples of 1,000 next to 43,000: 42,000 and 44,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:t"
+      ],
+      "produces": "halfway between 42,000 and 43,000 is 42,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:t"
+      ],
+      "produces": "halfway between 43,000 and 44,000 is 43,500"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:which"
+      ],
+      "produces": "the whole numbers that round to 43,000 at the nearest thousand run from 42,500 (halfway, rounds up) to 43,499 (43,500 rounds up to 44,000): the greatest is 43,499"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

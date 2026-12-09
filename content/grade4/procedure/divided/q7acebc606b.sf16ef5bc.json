@@ -1,0 +1,39 @@
+{
+  "problem": "q7acebc606b",
+  "solution": "sf16ef5bc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "the line through the midpoints of the two left and right sides (top folded to bottom): the halves match, two smaller rectangles: a line of symmetry"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "the line through the midpoints of the top and bottom sides (left folded to right): the halves match, two smaller rectangles: a line of symmetry"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "a diagonal (corner folded to corner): two sides are longer than the other two, so the halves don't match: not a line of symmetry"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "2 lines of symmetry"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

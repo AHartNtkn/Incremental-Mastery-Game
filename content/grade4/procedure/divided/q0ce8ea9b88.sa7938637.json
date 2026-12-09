@@ -1,0 +1,41 @@
+{
+  "problem": "q0ce8ea9b88",
+  "solution": "sa7938637",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:model",
+        "given:r"
+      ],
+      "produces": "the 5 columns cut by 1 line across into 2 rows: 10 equal parts, 2 of them shaded"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:model",
+        "s1"
+      ],
+      "produces": "1/5 = 2/10"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/5 = 1/10 + 1/10 = 2/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/5 = 2 × 1/10 = 2/10"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s4"
+  ]
+}

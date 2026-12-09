@@ -1,0 +1,55 @@
+{
+  "problem": "qa050bde23d",
+  "solution": "sccfa1fe7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "angle at U = 90°: YU ⊥ UV"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "angle at V > 90°: not a right angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "angle at W = 90°: VW ⊥ WX"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "angle at X = 90°: WX ⊥ XY"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:figure"
+      ],
+      "produces": "angle at Y > 90°: not a right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "right angles at U, W and X only: YU ⊥ UV, VW ⊥ WX, WX ⊥ XY"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

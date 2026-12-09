@@ -1,0 +1,47 @@
+{
+  "problem": "qe3cd44e4b7",
+  "solution": "s980f084f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "7 × 8 2/5 = (7 × 8) + (7 × 2/5)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 × 8 = 56"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 × 2/5 = 7 × 2 fifths = 14 fifths = 14/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "14/5 = 2 4/5",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "56 + 2 4/5 = (56 + 2) + 4/5 = 58 4/5",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

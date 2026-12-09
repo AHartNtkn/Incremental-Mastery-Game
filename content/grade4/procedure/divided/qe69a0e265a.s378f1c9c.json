@@ -1,0 +1,53 @@
+{
+  "problem": "qe69a0e265a",
+  "solution": "s378f1c9c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "4 7/10 = 4 + 7/10: 2 × 4 7/10 = 2 × (4 + 7/10)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 × (4 + 7/10) = (2 × 4) + (2 × 7/10)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 4 = 8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 7/10 = 2 × 7 tenths = 14 tenths = 14/10"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "14/10 = 1 4/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "8 + 1 4/10 = (8 + 1) + 4/10 = 9 4/10"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

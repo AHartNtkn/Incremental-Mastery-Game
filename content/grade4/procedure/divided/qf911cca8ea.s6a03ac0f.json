@@ -1,0 +1,64 @@
+{
+  "problem": "qf911cca8ea",
+  "solution": "s6a03ac0f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:end",
+        "given:losses"
+      ],
+      "produces": "the start was more than the end by what was lost: start = 61 kg 760 g + 2 kg 530 g + 1 kg 855 g + 1 kg 855 g"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:losses",
+        "given:unit"
+      ],
+      "produces": "2 kg 530 g = 2,530 g",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:losses",
+        "given:unit"
+      ],
+      "produces": "1 kg 855 g = 1,855 g",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:end",
+        "given:unit"
+      ],
+      "produces": "61 kg 760 g = 61,760 g",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "2,530 g + 1,855 g + 1,855 g = 6,240 g",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "61,760 g + 6,240 g = 68,000 g",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

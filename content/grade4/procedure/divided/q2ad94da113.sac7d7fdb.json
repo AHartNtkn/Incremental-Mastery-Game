@@ -1,0 +1,41 @@
+{
+  "problem": "q2ad94da113",
+  "solution": "sac7d7fdb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 tens shared into 3 groups: 2 tens in each group, 1 ten left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "1 ten and 2 ones = 12 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "12 ones shared into 3 groups: 4 ones in each group, 0 ones left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "each group: 2 tens 4 ones = 24"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

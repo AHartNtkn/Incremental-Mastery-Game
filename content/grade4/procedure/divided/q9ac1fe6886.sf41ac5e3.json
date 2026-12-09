@@ -1,0 +1,56 @@
+{
+  "problem": "q9ac1fe6886",
+  "solution": "sf41ac5e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "15 lb = 3 × 5 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 lb = 5 × 16 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "5 × 16 oz = 80 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "15 lb = 3 × 80 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "3 × 80 oz = 3 × 8 tens oz = 24 tens oz = 240 oz",
+      "answers": "q23f4495d68"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

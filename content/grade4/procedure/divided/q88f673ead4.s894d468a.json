@@ -1,0 +1,43 @@
+{
+  "problem": "q88f673ead4",
+  "solution": "s894d468a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:given"
+      ],
+      "produces": "A = 6 gal = 6 × 4 qt = 24 qt",
+      "answers": "q0072591da2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:relations"
+      ],
+      "produces": "B = 3 × 24 qt = 72 qt",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:relations"
+      ],
+      "produces": "C = 24 qt + 2 qt = 26 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "A + B + C = 24 qt + 72 qt + 26 qt = 122 qt"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

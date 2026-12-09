@@ -1,0 +1,32 @@
+{
+  "problem": "q444697292d",
+  "solution": "s8eaf1c6b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 hundreds, fewer than 6: 3 hundreds and 0 tens = 30 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "30 tens ÷ 6 = 5 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 tens = 50"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

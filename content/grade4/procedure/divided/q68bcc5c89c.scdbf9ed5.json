@@ -1,0 +1,27 @@
+{
+  "problem": "q68bcc5c89c",
+  "solution": "scdbf9ed5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "ten thousands: 3, 3, 3; thousands: 2, 2, 2: all equal, so the hundreds are compared",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "given:which"
+      ],
+      "produces": "hundreds: 6 > 5 > 4: 32,644 > 32,534 > 32,434; the greatest is 32,644"
+    }
+  ],
+  "answer": [
+    "s2"
+  ]
+}

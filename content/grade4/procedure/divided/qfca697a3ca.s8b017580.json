@@ -1,0 +1,51 @@
+{
+  "problem": "qfca697a3ca",
+  "solution": "s8b017580",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:amount"
+      ],
+      "produces": "16 gal = 16 × 4 qt = 64 qt",
+      "answers": "q074af05e71"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "64 qt = 64 × 4 c = 256 c",
+      "answers": "q074af05e71"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:amount"
+      ],
+      "produces": "3 × 256 c = 768 c",
+      "answers": "q132e5421a0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:each"
+      ],
+      "produces": "768 c ÷ 2 c = 384 portions",
+      "answers": "q00e511d685"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:n"
+      ],
+      "produces": "384 > 350: enough"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

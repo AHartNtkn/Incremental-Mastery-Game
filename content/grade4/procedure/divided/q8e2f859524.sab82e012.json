@@ -1,0 +1,48 @@
+{
+  "problem": "q8e2f859524",
+  "solution": "sab82e012",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 8 ones = 40 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "40 ones = 4 tens 0 ones: 0 ones written, 4 tens regrouped"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 1 ten = 5 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "5 tens + 4 tens = 9 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "9 tens 0 ones = 90"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

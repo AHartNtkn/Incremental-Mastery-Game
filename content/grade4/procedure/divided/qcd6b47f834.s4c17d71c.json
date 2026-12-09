@@ -1,0 +1,33 @@
+{
+  "problem": "qcd6b47f834",
+  "solution": "s4c17d71c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "72,744 has 7 ten thousands; 1 more is 8 ten thousands: between 70,000 and 80,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway: 7 ten thousands 5 thousands = 75,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "72,744 = 7 ten thousands 2 thousands 744 ones < 7 ten thousands 5 thousands = 75,000: nearer 70,000; 72,744 rounded to the nearest ten thousand is 70,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

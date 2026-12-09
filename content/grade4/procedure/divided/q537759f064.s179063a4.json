@@ -1,0 +1,46 @@
+{
+  "problem": "q537759f064",
+  "solution": "s179063a4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:start",
+        "given:step"
+      ],
+      "produces": "5 + 5 = 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:step"
+      ],
+      "produces": "10 + 5 = 15",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:step"
+      ],
+      "produces": "15 + 5 = 20",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:start",
+        "s1",
+        "s2",
+        "s3",
+        "given:k"
+      ],
+      "produces": "the first 4 terms: 5, 10, 15, 20"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

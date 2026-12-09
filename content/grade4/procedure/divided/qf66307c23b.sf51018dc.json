@@ -1,0 +1,58 @@
+{
+  "problem": "qf66307c23b",
+  "solution": "sf51018dc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 hundred renamed as 10 tens: 2 hundreds 5 tens = 1 hundred 15 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "9 ones − 1 one = 8 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "15 tens − 7 tens = 8 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "1 hundred − 1 hundred = 0 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 thousands − 2 thousands = 2 thousands"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "2 thousands 0 hundreds 8 tens 8 ones = 2,088"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

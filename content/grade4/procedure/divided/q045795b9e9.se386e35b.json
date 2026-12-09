@@ -1,0 +1,50 @@
+{
+  "problem": "q045795b9e9",
+  "solution": "se386e35b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "6 ÷ 3 = 2: 6 = 2 × 3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "42 = 6 × 7 = (2 × 3) × 7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(2 × 3) × 7 = 2 × (3 × 7)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 × 7 = 21"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "42 = 2 × 21, and 21 = 3 × 7: 2 and 3 are factors of 42"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

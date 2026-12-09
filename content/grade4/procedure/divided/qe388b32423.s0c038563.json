@@ -1,0 +1,67 @@
+{
+  "problem": "qe388b32423",
+  "solution": "s0c038563",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "3 3/8 lb = 3 lb + 3/8 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/8 = 6/16",
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "6/16 lb = 6 of the 16 ounces in 1 lb = 6 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3 lb = 3 × 16 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "3 × 16 oz = 48 oz",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4",
+        "s2"
+      ],
+      "produces": "3 3/8 lb = 48 oz + 6 oz = 54 oz",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

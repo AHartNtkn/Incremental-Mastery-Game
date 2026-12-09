@@ -1,0 +1,49 @@
+{
+  "problem": "q9b4c762d28",
+  "solution": "se3665a1c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1 − 7/8 = 8/8 − 7/8 = 1/8",
+      "answers": "q41b33e9ab6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1 − 5/6 = 6/6 − 5/6 = 1/6",
+      "answers": "q41b33e9ab6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 8 eighths and is 6 sixths; 8 parts > 6 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/8 < 1/6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "7/8 is 1/8 less than 1 and 5/6 is 1/6 less than 1; 1/8 < 1/6, so 7/8 > 5/6"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

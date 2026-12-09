@@ -1,0 +1,42 @@
+{
+  "problem": "qfca697a3ca",
+  "solution": "s2f7939f3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:amount"
+      ],
+      "produces": "3 × 16 gal = 48 gal",
+      "answers": "q655f5ecae4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 gal = 16 c: 48 gal = 48 × 16 c = 768 c (288 + 480)",
+      "answers": "q4c22f43ee2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "given:each"
+      ],
+      "produces": "needed: 350 × 2 c = 700 c",
+      "answers": "q2d7a5c8dbb"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "700 c < 768 c: enough"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

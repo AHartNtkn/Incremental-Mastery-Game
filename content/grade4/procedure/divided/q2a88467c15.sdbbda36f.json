@@ -1,0 +1,48 @@
+{
+  "problem": "q2a88467c15",
+  "solution": "sdbbda36f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "725,900 = 7,259 hundreds"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "100 cm = 1 m: 7,259 hundred cm = 7,259 m, so 725,900 cm = 7,259 m"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "7,256 m = 7 km 256 m",
+      "answers": "qf51efd329c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "7,259 m = 7 km 259 m",
+      "answers": "qf51efd329c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s3",
+        "s4"
+      ],
+      "produces": "all are 7 km and some m: 246 < 256 < 259, so 7 km 246 m < 7,256 m < 725,900 cm"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

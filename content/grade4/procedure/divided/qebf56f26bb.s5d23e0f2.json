@@ -1,0 +1,86 @@
+{
+  "problem": "qebf56f26bb",
+  "solution": "s5d23e0f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:width"
+      ],
+      "produces": "5 + 15 + 5 = 25",
+      "answers": "qa22fd14e48"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:w",
+        "given:width"
+      ],
+      "produces": "5 + 10 + 5 = 20",
+      "answers": "qa22fd14e48"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:l",
+        "given:w",
+        "given:cuts"
+      ],
+      "produces": "F = (3 × 5) + (10 × 15)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 × 5 = 15"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 × 15 = 150",
+      "answers": "qe8a17bbed5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "15 + 150 = 165: the inner and small rectangles cover 165 cm²",
+      "answers": "q384539a241"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "A = (25 × 20) − 165"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "25 × 20 = 500",
+      "answers": "q0747bd1732"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "500 − 165 = 335: A = 335 cm²",
+      "answers": "qcc9af931c2"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

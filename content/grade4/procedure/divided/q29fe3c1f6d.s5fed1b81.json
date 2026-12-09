@@ -1,0 +1,56 @@
+{
+  "problem": "q29fe3c1f6d",
+  "solution": "s5fed1b81",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 4 = 20"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 4 tens = 20 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "20 tens = 200"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 1 hundred = 5 hundreds = 500"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "2 hundreds + 5 hundreds = 7 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "20 + 200 + 500 = 7 hundreds 2 tens = 720: 5 × 144 = 720"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "problem": "q6ed0292401",
+  "solution": "s6fd423b5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "4 6/8 = 4 + 6/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 = 4 × 8/8 (1 = 8/8)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 8/8 = 32/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "32 + 6: 2 + 6 = 8 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "3 tens 8 ones = 38: 32/8 + 6/8 = 38/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

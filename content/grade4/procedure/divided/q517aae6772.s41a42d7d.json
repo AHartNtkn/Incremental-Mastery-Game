@@ -1,0 +1,56 @@
+{
+  "problem": "q517aae6772",
+  "solution": "s41a42d7d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:q"
+      ],
+      "produces": "36 ÷ 4 = 9: 36 = 9 × 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:d"
+      ],
+      "produces": "9 ÷ 3 = 3: 9 = 3 × 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "36 = 9 × 4 = (3 × 3) × 4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "(3 × 3) × 4 = 3 × (3 × 4)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "3 × 4 = 12"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "36 = 3 × 12, and 12 = 3 × 4: 3 is a factor of 36"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

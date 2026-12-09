@@ -1,0 +1,48 @@
+{
+  "problem": "q9a32687733",
+  "solution": "sd159076f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "A + B = A + (2 × A) = 3 × A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:given"
+      ],
+      "produces": "7 gal 3 qt + 1 qt = 8 gal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "8 gal × 3 = 24 gal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "1 qt taken back for each of the 3 units: 3 × A = 24 gal − 3 qt"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "24 gal − 3 qt: 24 gal as 23 gal 4 qt, 23 gal 4 qt − 3 qt = 23 gal 1 qt",
+      "answers": "q10d80aa251"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

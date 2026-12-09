@@ -1,0 +1,47 @@
+{
+  "problem": "q512b50c769",
+  "solution": "s14f71165",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "3 × 2 5/10 = (3 × 2) + (3 × 5/10)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 2 = 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 5/10 = 15/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "15/10 = 1 5/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "6 + 1 5/10 = 7 5/10"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

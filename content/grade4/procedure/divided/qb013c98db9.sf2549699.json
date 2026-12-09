@@ -1,0 +1,48 @@
+{
+  "problem": "qb013c98db9",
+  "solution": "sf2549699",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "3 × 8 11/12 = (3 × 8) + (3 × 11/12)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 8 = 24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 11/12 = 33/12",
+      "answers": "q3ce471496d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "33/12 = 2 9/12",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "24 + 2 9/12 = (24 + 2) + 9/12 = 26 9/12",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

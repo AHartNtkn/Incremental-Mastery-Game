@@ -1,0 +1,39 @@
+{
+  "problem": "qad082705bf",
+  "solution": "se54b1a90",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:rect"
+      ],
+      "produces": "both diagonals cut the rectangle into 4 triangles meeting at its centre: 2 alike on the long sides, 2 alike on the short sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a long-side triangle cut in half along the line through the centre parallel to the short sides: 2 right triangles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the 2 halves put side by side make a triangle that exactly covers a short-side triangle: a long-side triangle and a short-side triangle have equal area"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "all 4 triangles have equal area: each is 1/4 of the rectangle; yes, they are fourths"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

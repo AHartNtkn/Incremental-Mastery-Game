@@ -1,0 +1,93 @@
+{
+  "problem": "qebf56f26bb",
+  "solution": "s3fa349c2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:w",
+        "given:width"
+      ],
+      "produces": "5 + 10 + 5 = 20",
+      "answers": "qa22fd14e48"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:l",
+        "given:width",
+        "s1"
+      ],
+      "produces": "the border cut into two 20 cm by 5 cm rectangles and two 5 cm by 15 cm rectangles: C = 2 × (20 × 5) + 2 × (5 × 15)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "20 × 5 = 100",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 × 15 = 75",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 × 100 = 200"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "2 × 75 = 150",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "200 + 150 = 350: C = 350 cm²",
+      "answers": "q384539a241"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:cuts"
+      ],
+      "produces": "A = 350 − (3 × 5)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "3 × 5 = 15"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "350 − 15 = 335: A = 335 cm²",
+      "answers": "q8d88cb0c74"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

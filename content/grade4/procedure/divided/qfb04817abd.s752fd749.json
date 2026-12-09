@@ -1,0 +1,33 @@
+{
+  "problem": "qfb04817abd",
+  "solution": "s752fd749",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "one whole is 5 fifths and is 4 fourths; 5 parts > 4 parts"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/5 < 1/4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "given:y",
+        "s2"
+      ],
+      "produces": "3 fifths < 3 fourths: 3/5 < 3/4"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

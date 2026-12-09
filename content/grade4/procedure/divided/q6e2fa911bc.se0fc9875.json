@@ -1,0 +1,52 @@
+{
+  "problem": "q6e2fa911bc",
+  "solution": "se0fc9875",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "4 × 7 = 28: fourths crossed with sevenths make twenty-eighths"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3/4 = (3 × 7)/(4 × 7) = 21/28",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y",
+        "s1"
+      ],
+      "produces": "4/7 = (4 × 4)/(7 × 4) = 16/28",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "21/28 > 16/28: 3/4 > 4/7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:x",
+        "given:y"
+      ],
+      "produces": "both have 3 ones and 3/4 > 4/7: 3 3/4 > 3 4/7"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

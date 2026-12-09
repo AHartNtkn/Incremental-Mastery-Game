@@ -1,0 +1,51 @@
+{
+  "problem": "q11e6395428",
+  "solution": "s8025272f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "6 = 2 × 3: numerator 2 times 3 is numerator 6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "2/5 = (2 × 3)/(5 × 3) = 6/15",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:y"
+      ],
+      "produces": "one whole is 15 fifteenths and 8 eighths: 1/15 < 1/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "6 × 1/15 < 6 × 1/8: 6/15 < 6/8, so 2/5 < 6/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:x",
+        "given:y"
+      ],
+      "produces": "both have 1 one and 2/5 < 6/8: 1 2/5 < 1 6/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

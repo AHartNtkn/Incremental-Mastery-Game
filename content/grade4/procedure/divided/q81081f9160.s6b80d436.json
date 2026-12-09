@@ -1,0 +1,46 @@
+{
+  "problem": "q81081f9160",
+  "solution": "s6b80d436",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "0.30 = 30/100; 0.5 = 5/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 tenths = 50 hundredths: 5/10 = 50/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "30/100 + 50/100 = 80/100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "80 hundredths = 8 tenths: 80/100 = 8/10"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "80/100 = 0.80; 8/10 = 0.8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "problem": "qa6a5cde003",
+  "solution": "se94aa449",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "one whole is 4 fourths and is 6 sixths; 6 parts > 4 parts"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/6 < 1/4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "given:y",
+        "s2"
+      ],
+      "produces": "2 fourths > 2 sixths: 2/4 > 2/6"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

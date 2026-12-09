@@ -1,0 +1,41 @@
+{
+  "problem": "q176a7e4c17",
+  "solution": "sa27a7001",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 ones ÷ 3: 2 ones in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 ones × 3 = 6 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "6 ones − 6 ones = 0 ones left"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "quotient 2 ones = 2, remainder 0"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

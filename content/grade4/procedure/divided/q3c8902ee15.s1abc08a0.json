@@ -1,0 +1,41 @@
+{
+  "problem": "q3c8902ee15",
+  "solution": "s1abc08a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "A + B + C = A + (4 × A) + (2 × A) + 30 oz = (7 × A) + 30 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:given",
+        "s1"
+      ],
+      "produces": "7 × 4 lb = 28 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "30 oz = 16 oz + 14 oz = 1 lb 14 oz",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "A + B + C = 28 lb + 1 lb 14 oz = 29 lb 14 oz"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

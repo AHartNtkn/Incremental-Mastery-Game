@@ -1,0 +1,32 @@
+{
+  "problem": "q346d176882",
+  "solution": "sa629d60b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2/4 = 1/4 + 1/4 (2 3/4 needs 1/4 to make 3)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2 3/4 + 1/4 = 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3 + 1/4 = 3 1/4"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

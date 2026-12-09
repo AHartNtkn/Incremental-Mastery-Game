@@ -1,0 +1,82 @@
+{
+  "problem": "q462eb713cb",
+  "solution": "sde9a8591",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 hundreds < 4: 2 hundreds and 2 tens = 22 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "22 tens ÷ 4: 5 tens in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "5 tens × 4 = 20 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "22 tens − 20 tens = 2 tens left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:a"
+      ],
+      "produces": "2 tens and 5 ones = 25 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "25 ones ÷ 4: 6 ones in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "6 ones × 4 = 24 ones"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "25 ones − 24 ones = 1 one left: remainder 1"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8"
+      ],
+      "produces": "quotient 5 tens 6 ones = 56, remainder 1"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

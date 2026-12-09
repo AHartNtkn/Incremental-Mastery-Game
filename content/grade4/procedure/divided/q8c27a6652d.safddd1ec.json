@@ -1,0 +1,71 @@
+{
+  "problem": "q8c27a6652d",
+  "solution": "safddd1ec",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "40 × 31 = (4 × 10) × 31"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "(4 × 10) × 31 = 4 × (10 × 31)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "31 = 3 tens 1 one"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "3 tens × 10 = 3 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "1 one × 10 = 1 ten"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "4 × 3 hundreds = 12 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "4 × 1 ten = 4 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "12 hundreds 4 tens = 1,240"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

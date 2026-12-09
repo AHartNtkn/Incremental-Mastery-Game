@@ -1,0 +1,39 @@
+{
+  "problem": "q781ff01a3b",
+  "solution": "sf8139d91",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "10/8 = 8/8 + 2/8 = 1 2/8",
+      "answers": "q31e0c62575"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 1/2 = 1 4/8: 1 2/8 is halfway between 1 and 1 1/2, so 1 2/8 < 1 1/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "8/4 = 8 ÷ 4 = 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "10/8 = 1 2/8 < 1 1/2 < 2 = 8/4: 10/8 < 8/4"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

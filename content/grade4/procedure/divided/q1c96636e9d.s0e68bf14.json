@@ -1,0 +1,40 @@
+{
+  "problem": "q1c96636e9d",
+  "solution": "s0e68bf14",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "5 × 1,000 = 5 × 10 × 10 × 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "5 ones × 10 = 5 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "5 tens × 10 = 5 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "5 hundreds × 10 = 5 thousands = 5,000: 5 × 1,000 = 5,000"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

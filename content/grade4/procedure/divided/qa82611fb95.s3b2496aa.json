@@ -1,0 +1,47 @@
+{
+  "problem": "qa82611fb95",
+  "solution": "s3b2496aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1 = 6/6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "8/6 > 6/6, so 8/6 > 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1 = 12/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y",
+        "s3"
+      ],
+      "produces": "11/12 < 12/12, so 11/12 < 1"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "11/12 < 1 < 8/6, so 8/6 > 11/12"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

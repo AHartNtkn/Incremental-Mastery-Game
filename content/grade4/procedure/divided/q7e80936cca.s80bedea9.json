@@ -1,0 +1,40 @@
+{
+  "problem": "q7e80936cca",
+  "solution": "s80bedea9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:line"
+      ],
+      "produces": "each whole from 3 to 6 cut into 10 equal parts: each mark 1/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "46/100 = 4/10 + 6/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s2"
+      ],
+      "produces": "from 3, 4 tenths: the mark 3.4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "6 hundredths is 1 hundredth more than 5 hundredths, half a tenth: just past halfway from 3.4 to 3.5, the point 3.46"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

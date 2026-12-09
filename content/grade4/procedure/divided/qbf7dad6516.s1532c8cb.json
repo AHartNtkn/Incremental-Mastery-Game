@@ -1,0 +1,40 @@
+{
+  "problem": "qbf7dad6516",
+  "solution": "s1532c8cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "A + B = A + (6 × A) = 7 × A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:given",
+        "s1"
+      ],
+      "produces": "7 × 1/2 h = 7/2 h"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "7/2 = 6/2 + 1/2 = 3 + 1/2 = 3 1/2: 3 1/2 h",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3 1/2 h = (3 × 60 min) + 30 min = 180 min + 30 min = 210 min",
+      "answers": "qb92c53ca4f"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

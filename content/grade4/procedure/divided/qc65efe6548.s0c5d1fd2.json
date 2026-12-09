@@ -1,0 +1,32 @@
+{
+  "problem": "qc65efe6548",
+  "solution": "s0c5d1fd2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:d"
+      ],
+      "produces": "a full turn = 4 quarter turns"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:d",
+        "s1"
+      ],
+      "produces": "a quarter turn = 90°: the given angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 angles of 90° fill a full turn"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

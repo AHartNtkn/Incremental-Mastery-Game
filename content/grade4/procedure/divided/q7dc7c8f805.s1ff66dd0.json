@@ -1,0 +1,58 @@
+{
+  "problem": "q7dc7c8f805",
+  "solution": "s1ff66dd0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "5 1/100 − 2 97/100 = ? ⇔ 2 97/100 + ? = 5 1/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 hundredths + 3 hundredths = 10 hundredths = 1 tenth"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "9 tenths + 1 tenth = 10 tenths = 1: 2 97/100 + 3/100 = 3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x"
+      ],
+      "produces": "3 + 2 = 5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:x"
+      ],
+      "produces": "5 + 1/100 = 5 1/100"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "3/100 + 2 + 1/100 = 2 4/100: 5 1/100 − 2 97/100 = 2 4/100"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

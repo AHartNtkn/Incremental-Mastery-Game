@@ -1,0 +1,82 @@
+{
+  "problem": "qc9540f46fb",
+  "solution": "s9fbb19c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 hundreds < 5: 4 hundreds and 5 tens = 45 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "45 tens ÷ 5: 9 tens in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "9 tens × 5 = 45 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "45 tens − 45 tens = 0 tens left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:a"
+      ],
+      "produces": "0 tens and 9 ones = 9 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "9 ones ÷ 5: 1 one in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "1 one × 5 = 5 ones"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "9 ones − 5 ones = 4 ones left: remainder 4"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8"
+      ],
+      "produces": "quotient 9 tens 1 one = 91, remainder 4"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

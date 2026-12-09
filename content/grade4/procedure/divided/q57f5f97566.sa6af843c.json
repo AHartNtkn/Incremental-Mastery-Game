@@ -1,0 +1,50 @@
+{
+  "problem": "q57f5f97566",
+  "solution": "sa6af843c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:figure",
+        "given:known"
+      ],
+      "produces": "Q, R, S lie on a line: ∠QRV + ∠VRT + ∠TRS = 180°: 48° + 74° + ∠TRS = 180°"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "48 + 74 = 122",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "180 − 122 = 58: ∠TRS = 58°",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:figure",
+        "s3"
+      ],
+      "produces": "P, R, T lie on a line: ∠TRS + ∠PRS = 180°: 58° + ∠PRS = 180°"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "180 − 58 = 122: ∠PRS = 122°",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

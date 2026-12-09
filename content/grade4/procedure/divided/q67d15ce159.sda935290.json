@@ -1,0 +1,47 @@
+{
+  "problem": "q67d15ce159",
+  "solution": "sda935290",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "6/8 = 6 × 1/8: 3 × 6/8 = 3 × (6 × 1/8) = (3 × 6) × 1/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 6 = 18"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "3 × 6/8 = 18 × 1/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18 × 1/8 = 18/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "18/8 = 8/8 + 8/8 + 2/8 = 1 + 1 + 2/8 = 2 2/8",
+      "answers": "q31e0c62575"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "problem": "qfce4cf70ce",
+  "solution": "s218bd3e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 ones ÷ 3: 2 ones in the quotient"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "2 ones × 3 = 6 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s2"
+      ],
+      "produces": "8 ones − 6 ones = 2 ones left: remainder 2"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3"
+  ]
+}

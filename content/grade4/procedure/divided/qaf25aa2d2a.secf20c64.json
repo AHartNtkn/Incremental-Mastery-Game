@@ -1,0 +1,51 @@
+{
+  "problem": "qaf25aa2d2a",
+  "solution": "secf20c64",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l",
+        "given:width"
+      ],
+      "produces": "the border and the 12 ft square make a larger square of side 3 1/2 + 12 + 3 1/2 = 19: 19 ft",
+      "answers": "q0daeb10a99"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:l",
+        "s1"
+      ],
+      "produces": "A = (19 × 19) − (12 × 12)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "19 × 19 = 361",
+      "answers": "q01bc589874"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "12 × 12 = 144",
+      "answers": "q01bc589874"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "361 − 144 = 217: A = 217 ft²",
+      "answers": "q8d88cb0c74"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

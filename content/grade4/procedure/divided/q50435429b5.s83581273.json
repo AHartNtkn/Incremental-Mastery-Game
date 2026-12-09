@@ -1,0 +1,41 @@
+{
+  "problem": "q50435429b5",
+  "solution": "s83581273",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "2/5 < 3/5: 5 2/5 = 4 7/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "4 − 1 = 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "7/5 − 3/5 = 4/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "3 + 4/5 = 3 4/5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

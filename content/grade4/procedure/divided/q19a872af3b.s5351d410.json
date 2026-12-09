@@ -1,0 +1,48 @@
+{
+  "problem": "q19a872af3b",
+  "solution": "s5351d410",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "9/10 = 90/100",
+      "answers": "q56273609b3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "42/100 = 10/100 + 32/100 (90/100 needs 10/100 to make 1)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "90/100 + 10/100 = 100/100 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "1 + 32/100 = 1 32/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1 32/100 = 1.32"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "problem": "qb8513b010a",
+  "solution": "s4f77ed24",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 hundreds shared into 4 groups: 1 hundred in each group, 3 hundreds left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "3 hundreds and 1 ten = 30 tens + 1 ten = 31 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "31 tens = 28 tens + 3 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:a"
+      ],
+      "produces": "3 tens and 2 ones = 30 ones + 2 ones = 32 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "28 tens ÷ 4 = 7 tens in each group"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "given:b"
+      ],
+      "produces": "32 ones ÷ 4 = 8 ones in each group"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "each group: 1 hundred 7 tens 8 ones = 178"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

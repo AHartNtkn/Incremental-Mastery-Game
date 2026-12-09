@@ -1,0 +1,88 @@
+{
+  "problem": "q381b40193e",
+  "solution": "s56535ea5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 4 = 20"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 7 tens = 35 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "35 tens = 350"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 3 hundreds = 15 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "15 hundreds = 1,500"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 2 thousands = 10 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "10 thousands = 10,000"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "2 tens + 5 tens = 7 tens"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "3 hundreds + 5 hundreds = 8 hundreds"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s5",
+        "s9",
+        "s8"
+      ],
+      "produces": "20 + 350 + 1,500 + 10,000 = 1 ten thousand 1 thousand 8 hundreds 7 tens = 11,870: 5 × 2,374 = 11,870"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

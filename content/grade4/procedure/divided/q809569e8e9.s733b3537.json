@@ -1,0 +1,57 @@
+{
+  "problem": "q809569e8e9",
+  "solution": "s733b3537",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:sides"
+      ],
+      "produces": "cut down into three rectangles: a middle piece 15 ft tall, and two 12 ft by 5 ft arms"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:sides",
+        "s1"
+      ],
+      "produces": "middle piece: 20 ft − 12 ft = 8 ft wide, so 8 ft by 15 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "A = (8 × 15) + (12 × 5) + (12 × 5)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8 × 15 = 120",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "12 × 5 = 60",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "120 + 60 + 60 = 240: A = 240 ft²"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

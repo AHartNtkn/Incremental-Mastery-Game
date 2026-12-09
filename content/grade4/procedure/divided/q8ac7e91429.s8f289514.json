@@ -1,0 +1,53 @@
+{
+  "problem": "q8ac7e91429",
+  "solution": "s8f289514",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:start",
+        "given:gain"
+      ],
+      "produces": "6 L 775 mL + 1 L 118 mL = 7 L 893 mL",
+      "answers": "q9b9e61a8d2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:loss"
+      ],
+      "produces": "893 mL − 125 mL = 768 mL",
+      "answers": "q268bc81dd7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:loss"
+      ],
+      "produces": "7 L − 2 L = 5 L"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5 L 768 mL = 5,768 mL",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:end"
+      ],
+      "produces": "5,768 mL − 1,769 mL = 3,999 mL",
+      "answers": "q05a340fd0a"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

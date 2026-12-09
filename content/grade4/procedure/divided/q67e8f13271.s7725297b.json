@@ -1,0 +1,49 @@
+{
+  "problem": "q67e8f13271",
+  "solution": "s7725297b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/7 < 1/2",
+      "answers": "q225cfc3786"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "both have 6 ones and 3/7 < 1/2: 6 3/7 < 6 1/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "2/3 > 1/2",
+      "answers": "q225cfc3786"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x"
+      ],
+      "produces": "both have 6 ones and 2/3 > 1/2: 6 2/3 > 6 1/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "6 3/7 < 6 1/2 < 6 2/3: 6 2/3 > 6 3/7"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

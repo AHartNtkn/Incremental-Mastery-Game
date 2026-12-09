@@ -1,0 +1,82 @@
+{
+  "problem": "qf07921b8e5",
+  "solution": "s1d5eb5db",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "301 = 1 + 300"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "469 + 1: 9 + 1 = 10 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "469 + 1: 10 ones = 1 ten 0 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s1",
+        "s3"
+      ],
+      "produces": "469 + 1: 6 + 1 = 7 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3",
+        "given:xs",
+        "s1"
+      ],
+      "produces": "4 hundreds 7 tens 0 ones = 470: 469 m + 1 m = 470 m"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "470 + 300: 4 + 3 = 7 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5",
+        "s1"
+      ],
+      "produces": "7 hundreds 7 tens 0 ones = 770: 469 m + 301 m = 470 m + 300 m = 770 m"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 km + 4 km = 7 km"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s7"
+      ],
+      "produces": "7 km + 770 m = 7 km 770 m"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

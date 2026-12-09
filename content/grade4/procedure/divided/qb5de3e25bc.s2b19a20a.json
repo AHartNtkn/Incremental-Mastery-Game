@@ -1,0 +1,51 @@
+{
+  "problem": "qb5de3e25bc",
+  "solution": "s2b19a20a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "1 1/8 lb = 1 lb + 1/8 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/8 = 2/16",
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "2/16 lb = 2 of the 16 ounces in 1 lb = 2 oz"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4",
+        "s2"
+      ],
+      "produces": "1 1/8 lb = 16 oz + 2 oz = 18 oz",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

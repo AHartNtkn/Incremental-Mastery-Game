@@ -1,0 +1,55 @@
+{
+  "problem": "qf7d7d49031",
+  "solution": "se87383a8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "96 = 40 + 40 + 16"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 tens ÷ 4 = 1 ten, for each 40"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 ten = 10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 ÷ 4 = 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 + 10 = 20: 1 ten + 1 ten = 2 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "20 + 4 = 24"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

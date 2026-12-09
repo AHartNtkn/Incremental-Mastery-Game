@@ -1,0 +1,54 @@
+{
+  "problem": "qff6cf9039b",
+  "solution": "s3816923d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "0/7 + 1/7 + ... + 7/7 = (0/7 + 7/7) + (1/7 + 6/7) + (2/7 + 5/7) + (3/7 + 4/7)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "0/7 + 7/7 = 7/7 = 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/7 + 6/7 = 7/7 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2/7 + 5/7 = 7/7 = 1"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3/7 + 4/7 = 7/7 = 1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "4 pairs, each 1: 4 × 1 = 4"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

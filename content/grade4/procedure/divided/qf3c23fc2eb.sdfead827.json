@@ -1,0 +1,78 @@
+{
+  "problem": "qf3c23fc2eb",
+  "solution": "sdfead827",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k"
+      ],
+      "produces": "w = 1 unit, l = 4 units"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "P = 2 × (4 units + 1 unit)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 units + 1 unit = 5 units"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "P = 2 × 5 units = 10 units"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:P"
+      ],
+      "produces": "10 units = 30 ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "1 unit = 30 ft ÷ 10 = 3 ft: w = 3 ft",
+      "answers": "q0c6c515f91"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "l = 4 × 3 ft = 12 ft"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "A = 12 ft × 3 ft"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "12 × 3 = 36: A = 36 square ft",
+      "answers": "qbb84c71324"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "problem": "q655f5ecae4",
+  "solution": "s0126a916",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 × 6 ones = 12 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "2 × 3 tens = 6 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "6 tens + 1 ten = 7 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "7 tens 2 ones = 72: 2 × 36 = 72"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

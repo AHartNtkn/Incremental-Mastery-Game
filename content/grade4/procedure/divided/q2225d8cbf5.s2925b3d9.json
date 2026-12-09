@@ -1,0 +1,34 @@
+{
+  "problem": "q2225d8cbf5",
+  "solution": "s2925b3d9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "3/4 gal = 3 qt: 1 3/4 gal = 1 gal 3 qt",
+      "answers": "qe1ed177e88"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:given",
+        "given:relations",
+        "s1"
+      ],
+      "produces": "A + B = A + (A + 1 3/4 gal) = 4 gal 2 qt + 4 gal 2 qt + 1 gal 3 qt"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 gal 2 qt + 4 gal 2 qt + 1 gal 3 qt = 9 gal 7 qt; 2 qt + 2 qt = 1 gal: 10 gal 3 qt",
+      "answers": "q8c96bb670f"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

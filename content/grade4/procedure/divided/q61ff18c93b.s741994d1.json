@@ -1,0 +1,48 @@
+{
+  "problem": "q61ff18c93b",
+  "solution": "s741994d1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "8/10 = 80/100",
+      "answers": "qb266a3623a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "68/100 = 20/100 + 48/100 (80/100 needs 20/100 to make 1)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "80/100 + 20/100 = 100/100 = 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "1 + 48/100 = 1 48/100"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1 48/100 = 1.48"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

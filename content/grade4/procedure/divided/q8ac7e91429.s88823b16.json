@@ -1,0 +1,84 @@
+{
+  "problem": "q8ac7e91429",
+  "solution": "s88823b16",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:start"
+      ],
+      "produces": "6 L 775 mL = 6,775 mL",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:loss"
+      ],
+      "produces": "2 L 125 mL = 2,125 mL",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:gain"
+      ],
+      "produces": "1 L 118 mL = 1,118 mL",
+      "answers": "qdbbbc19629"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "6,775 mL − 2,125 mL = 4,650 mL",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "4,650 mL + 1,118 mL = 5,768 mL",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "5,768 = 3,768 + 2,000"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:end"
+      ],
+      "produces": "2,000 − 1,769 = 231",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "5,768 − 1,769 = 3,768 + 231 = 3,999",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "3,999 mL = 3 L 999 mL",
+      "answers": "qe2b3cd02ae"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

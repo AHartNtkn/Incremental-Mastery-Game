@@ -1,0 +1,89 @@
+{
+  "problem": "q8187400535",
+  "solution": "s82fc723d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:k",
+        "given:x"
+      ],
+      "produces": "6 × 1 h 17 min = (6 × 1 h) + (6 × 17 min)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 × 1 h = 6 h"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6 × 17 min = 102 min",
+      "answers": "q0be491d1aa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "102 min = 60 min + 42 min"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "60 min = 1 h"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5",
+        "s4"
+      ],
+      "produces": "6 h + 1 h + 42 min = 7 h 42 min"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:s"
+      ],
+      "produces": "1 h = 60 min = 20 × 3 min: 20 pieces in 1 h"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "7 × 20 = 140: 140 pieces in 7 h",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "given:s"
+      ],
+      "produces": "42 min ÷ 3 min = 14 pieces",
+      "answers": "qcb1ee1e4fd"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "140 + 14 = 154",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

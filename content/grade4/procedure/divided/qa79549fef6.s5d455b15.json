@@ -1,0 +1,39 @@
+{
+  "problem": "qa79549fef6",
+  "solution": "s5d455b15",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "25 4/100 × 4 = (4 × 25) + (4 × 4/100)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 25 = 100",
+      "answers": "q2130dd6c2a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 4/100 = 4 × 4 hundredths = 16 hundredths = 16/100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "100 + 16/100 = 100 16/100"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "problem": "q15036bc8a8",
+  "solution": "s0e655f9e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 yd = 3 ft"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "1 2/3 yd = 2 yd − 1/3 yd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2 yd = 2 × 3 ft"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 × 3 ft = 6 ft"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/3 yd = 1 of the 3 ft in 1 yd = 1 ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "1 2/3 yd = 6 ft − 1 ft = 5 ft"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

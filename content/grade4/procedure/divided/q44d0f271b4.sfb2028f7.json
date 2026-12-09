@@ -1,0 +1,48 @@
+{
+  "problem": "q44d0f271b4",
+  "solution": "sfb2028f7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 yd + 2 yd = 5 yd: 3 yd 2 ft + 2 yd = 5 yd 2 ft"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 ft − 2 ft = 1 ft: 1 ft more makes 3 ft = 1 yd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s2"
+      ],
+      "produces": "2 ft = 1 ft + 1 ft"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "5 yd 2 ft + 1 ft = 5 yd + 1 yd = 6 yd"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "6 yd + 1 ft = 6 yd 1 ft"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

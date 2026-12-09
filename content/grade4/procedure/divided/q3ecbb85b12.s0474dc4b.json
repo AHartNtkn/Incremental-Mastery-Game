@@ -1,0 +1,48 @@
+{
+  "problem": "q3ecbb85b12",
+  "solution": "s0474dc4b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 min = 60 s"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "1 1/2 min = 1 min + 1/2 min"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/2 min = 60 s ÷ 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "60 s ÷ 2 = 6 tens s ÷ 2 = 3 tens s = 30 s"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4",
+        "s2"
+      ],
+      "produces": "1 1/2 min = 60 s + 30 s = 6 tens s + 3 tens s = 9 tens s = 90 s"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

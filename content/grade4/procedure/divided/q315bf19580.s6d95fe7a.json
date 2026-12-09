@@ -1,0 +1,57 @@
+{
+  "problem": "q315bf19580",
+  "solution": "s6d95fe7a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 yd = 3 ft"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "7 2/3 yd = 7 yd + 2/3 yd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "7 yd = 7 × 3 ft"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "7 × 3 ft = 21 ft"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "2/3 yd = 2 of the 3 ft in 1 yd = 2 ft"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s2"
+      ],
+      "produces": "7 2/3 yd = 21 ft + 2 ft = 23 ft",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

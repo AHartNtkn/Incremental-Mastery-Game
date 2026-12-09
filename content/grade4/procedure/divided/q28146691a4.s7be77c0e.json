@@ -1,0 +1,41 @@
+{
+  "problem": "q28146691a4",
+  "solution": "s7be77c0e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "1/8 < 3/8: 6 1/8 = 5 9/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "9/8 − 3/8 = 6/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:y"
+      ],
+      "produces": "5 − 2 = 3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "3 + 6/8 = 3 6/8"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

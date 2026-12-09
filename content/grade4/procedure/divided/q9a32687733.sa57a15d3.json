@@ -1,0 +1,48 @@
+{
+  "problem": "q9a32687733",
+  "solution": "sa57a15d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:relations"
+      ],
+      "produces": "A + B = A + (2 × A) = 3 × A = 3 × (7 gal 3 qt)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:given",
+        "s1"
+      ],
+      "produces": "3 × 7 gal = 21 gal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:given",
+        "s1"
+      ],
+      "produces": "3 × 3 qt = 9 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "9 qt = 4 qt + 4 qt + 1 qt = 2 gal 1 qt",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "21 gal + 2 gal 1 qt = 23 gal 1 qt"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

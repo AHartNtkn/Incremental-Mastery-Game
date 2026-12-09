@@ -1,0 +1,54 @@
+{
+  "problem": "qd96c378710",
+  "solution": "s0b3de918",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "213 = 2 hundreds 1 ten 3 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "2 × 213 = 2 × 2 hundreds + 2 × 1 ten + 2 × 3 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 2 hundreds = 4 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 1 ten = 2 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2 × 3 ones = 6 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "4 hundreds 2 tens 6 ones = 426"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

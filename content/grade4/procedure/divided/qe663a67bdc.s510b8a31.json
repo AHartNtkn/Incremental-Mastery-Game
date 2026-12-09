@@ -1,0 +1,38 @@
+{
+  "problem": "qe663a67bdc",
+  "solution": "s510b8a31",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "30 tens = 30 ÷ 10 hundreds = 3 hundreds (10 tens = 1 hundred)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 hundreds = 3 × 100 = 300"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "4 thousands = 4,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "4,000 + 300 = 4,300"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

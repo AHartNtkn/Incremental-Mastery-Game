@@ -1,0 +1,56 @@
+{
+  "problem": "q7d60ab9836",
+  "solution": "s664a9653",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:start",
+        "given:step"
+      ],
+      "produces": "9 + 9 = 18"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:step"
+      ],
+      "produces": "18 + 9 = 27",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:step"
+      ],
+      "produces": "27 + 9 = 36",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:step"
+      ],
+      "produces": "36 + 9 = 45",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:start",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "given:k"
+      ],
+      "produces": "the first 5 terms: 9, 18, 27, 36, 45"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

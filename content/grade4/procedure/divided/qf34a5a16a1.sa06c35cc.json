@@ -1,0 +1,40 @@
+{
+  "problem": "qf34a5a16a1",
+  "solution": "sa06c35cc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "8 3/12 − 3 8/12 = (8 3/12 − 3) − 8/12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8 3/12 − 3 = 5 3/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "3/12 < 8/12: 5 3/12 = 4 15/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "4 15/12 − 8/12 = 4 7/12"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

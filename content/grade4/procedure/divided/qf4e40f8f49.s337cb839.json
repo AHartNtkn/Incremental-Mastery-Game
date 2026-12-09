@@ -1,0 +1,66 @@
+{
+  "problem": "qf4e40f8f49",
+  "solution": "s337cb839",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:eq"
+      ],
+      "produces": "3 3/4 = 15/4",
+      "answers": "q00418c653d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:eq"
+      ],
+      "produces": "5 × 15/4 = (5 × 15) × 1/4 = 75 × 1/4 = 75/4",
+      "answers": "q3ce471496d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "75 ÷ 4 = 18 R3",
+      "answers": "q0437c6a846"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "75/4 = (18 × 4/4) + 3/4 = 18 3/4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:eq"
+      ],
+      "produces": "15 + 3/4 = 15 3/4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "18 3/4 ≠ 15 3/4: false"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:eq"
+      ],
+      "produces": "a right side that makes it true: 5 × 3 3/4 = 5 × (3 + 3/4)"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

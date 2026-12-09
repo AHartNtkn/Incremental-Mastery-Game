@@ -1,0 +1,72 @@
+{
+  "problem": "q17bb56cebb",
+  "solution": "s10452c9d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 dime 7 pennies = 10¢ + 7¢ = 17¢: 6 dollars 17 cents",
+      "answers": "q80d56e5f24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "1 quarter = 25¢: 8 dollars 25 cents"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "6 dollars + 8 dollars = 14 dollars"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "17 + 25: 7 + 5 = 12 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "17 + 25: 12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "17 + 25: 1 + 2 + 1 = 4 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "4 tens 2 ones = 42: 17 cents + 25 cents = 42 cents"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "14 dollars 42 cents = $14.42"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

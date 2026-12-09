@@ -1,0 +1,53 @@
+{
+  "problem": "q206092313d",
+  "solution": "s6ec8e63d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit"
+      ],
+      "produces": "1 gal = 4 qt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q",
+        "s1"
+      ],
+      "produces": "5 gal = 5 × 4 qt"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 × 4 qt = 20 qt"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:to"
+      ],
+      "produces": "1 qt = 4 c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "20 qt = 20 × 4 c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "20 × 4 c = 2 tens × 4 c = 8 tens c = 80 c"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "qa9169439ca",
+  "solution": "sbc0565ad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "4 3/8 − 2 5/8 = ? ⇔ 2 5/8 + ? = 4 3/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 5/8 + 3/8 = 3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:x"
+      ],
+      "produces": "3 + 1 = 4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x"
+      ],
+      "produces": "4 + 3/8 = 4 3/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "3/8 + 1 + 3/8 = 1 6/8: 4 3/8 − 2 5/8 = 1 6/8"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

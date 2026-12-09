@@ -1,0 +1,39 @@
+{
+  "problem": "qa03cfeb68e",
+  "solution": "s4961bde7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "0/25 to 25/25: 25 + 1 = 26 fractions"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "k/25 + (25 − k)/25 = 25/25 = 1: each fraction pairs with another to make 1 (25 is odd, so none is its own partner)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "26 ÷ 2 = 13 pairs",
+      "answers": "q009be762db"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "13 pairs, each 1: 13 × 1 = 13"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

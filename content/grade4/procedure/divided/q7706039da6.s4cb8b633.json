@@ -1,0 +1,79 @@
+{
+  "problem": "q7706039da6",
+  "solution": "s4cb8b633",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "50 × 43 = (5 × 10) × 43"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "(5 × 10) × 43 = 5 × (10 × 43)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10 × 43 = 430"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5 × 0 ones = 0 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5 × 3 tens = 15 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5 × 4 hundreds = 20 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6"
+      ],
+      "produces": "20 hundreds + 1 hundred = 21 hundreds"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s6",
+        "s4"
+      ],
+      "produces": "21 hundreds 5 tens 0 ones = 2,150"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

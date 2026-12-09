@@ -1,0 +1,41 @@
+{
+  "problem": "qc4ccab6deb",
+  "solution": "s41a83ac3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/4 = (3 × 3)/(4 × 3) = 9/12",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "one whole is 10 tenths and is 12 twelfths; 12 parts > 10 parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/12 < 1/10"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s3"
+      ],
+      "produces": "9 tenths > 9 twelfths: 9/10 > 9/12, so 9/10 > 3/4"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

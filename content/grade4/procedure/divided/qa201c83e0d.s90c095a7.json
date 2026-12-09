@@ -1,0 +1,33 @@
+{
+  "problem": "qa201c83e0d",
+  "solution": "s90c095a7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "14,500 has 14 thousands; 1 more is 15 thousands: between 14,000 and 15,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway between 14,000 and 15,000 is 14,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "14,500 = 14,500: exactly halfway, nearer neither; a number halfway rounds up: 14,500 rounded to the nearest thousand is 15,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

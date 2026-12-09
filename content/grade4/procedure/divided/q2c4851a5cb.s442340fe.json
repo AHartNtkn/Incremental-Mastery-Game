@@ -1,0 +1,62 @@
+{
+  "problem": "q2c4851a5cb",
+  "solution": "s442340fe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:shape",
+        "given:facts"
+      ],
+      "produces": "each of the 4 sides is a side of an equilateral triangle: all 4 sides are equal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:shape",
+        "given:facts"
+      ],
+      "produces": "each of the 2 acute angles is an angle of an equilateral triangle: the 2 acute angles are equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:shape",
+        "given:facts"
+      ],
+      "produces": "each of the 2 obtuse angles is 2 of those angles together: the 2 obtuse angles are equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "4 straight sides: a quadrilateral"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:shape",
+        "s4"
+      ],
+      "produces": "2 pairs of parallel sides: a parallelogram, and so a trapezoid"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "a parallelogram with 4 equal sides and no right angles: a rhombus"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s3",
+    "s5",
+    "s6"
+  ]
+}

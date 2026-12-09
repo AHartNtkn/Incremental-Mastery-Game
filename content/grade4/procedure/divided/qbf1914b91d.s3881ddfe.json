@@ -1,0 +1,39 @@
+{
+  "problem": "qbf1914b91d",
+  "solution": "s3881ddfe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0.6 = 6/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "6/10 = (6 × 10)/(10 × 10) = 60/100",
+      "answers": "qc44cc19389"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "0.60 = 60/100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "both are 60/100: 0.6 = 0.60, equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

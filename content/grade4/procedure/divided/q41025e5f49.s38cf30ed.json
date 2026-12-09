@@ -1,0 +1,59 @@
+{
+  "problem": "q41025e5f49",
+  "solution": "s38cf30ed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1 thousand = 7 thousands: 7 × 1,000 = 7,000, near 6,986"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "7,000 − 6,986 = 14",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "14 = 7 × 2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "6,986 = 7,000 − 14 = 7 × 1,000 − 7 × 2 = 7 × (1,000 − 2)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1,000 − 2 = 998",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "6,986 = 7 × 998: 6,986 ÷ 7 = 998"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

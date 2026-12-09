@@ -1,0 +1,32 @@
+{
+  "problem": "qebd42790e3",
+  "solution": "sc7d33b80",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 200 = 7 × (2 × 100) = (7 × 2) × 100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7 × 2 = 14"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "14 × 100 = 1,400"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

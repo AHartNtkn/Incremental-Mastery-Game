@@ -1,0 +1,43 @@
+{
+  "problem": "qf1561eb8f9",
+  "solution": "s8b655d8a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:p",
+        "given:n"
+      ],
+      "produces": "cost of the first count: 9 × 4 = 36"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:k",
+        "given:n"
+      ],
+      "produces": "second count: 5 × 4 = 20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:p",
+        "s2"
+      ],
+      "produces": "cost of the second count: 9 × 20 = 180",
+      "answers": "q23f4495d68"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "180 + 36 = 216",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

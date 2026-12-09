@@ -1,0 +1,71 @@
+{
+  "problem": "qcc6fa7f8a6",
+  "solution": "sb1bee83b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "40 × 22 = (4 × 10) × 22"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "(4 × 10) × 22 = 4 × (10 × 22)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "22 = 2 tens 2 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 tens × 10 = 2 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "2 ones × 10 = 2 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "4 × 2 hundreds = 8 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "4 × 2 tens = 8 tens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "8 hundreds 8 tens = 880"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

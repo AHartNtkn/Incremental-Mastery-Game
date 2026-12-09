@@ -1,0 +1,66 @@
+{
+  "problem": "q2d83efabb3",
+  "solution": "se79833f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:rects"
+      ],
+      "produces": "the 4 ft × 5 ft rectangle placed below the 11 ft × 12 ft rectangle: a (12 ft + 4 ft) × 11 ft rectangle less a 4 ft × (11 ft − 5 ft) gap"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:rects"
+      ],
+      "produces": "12 ft + 4 ft = 16 ft",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:rects"
+      ],
+      "produces": "11 ft − 5 ft = 6 ft"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "A = (16 ft × 11 ft) − (4 ft × 6 ft)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "16 × 11 = 176",
+      "answers": "q0ebf94f873"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "4 × 6 = 24"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "176 − 24 = 152: A = 152 ft²",
+      "answers": "qd78f219998"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

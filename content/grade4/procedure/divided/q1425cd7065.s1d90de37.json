@@ -1,0 +1,72 @@
+{
+  "problem": "q1425cd7065",
+  "solution": "s1d90de37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 2 ones = 12 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 6 tens = 36 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "36 tens + 1 ten = 37 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "37 tens = 3 hundreds 7 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 1 hundred = 6 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "6 hundreds + 3 hundreds = 9 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5",
+        "s2"
+      ],
+      "produces": "9 hundreds 7 tens 2 ones = 972: 6 × 162 = 972"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

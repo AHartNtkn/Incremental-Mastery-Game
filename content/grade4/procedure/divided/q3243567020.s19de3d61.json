@@ -1,0 +1,65 @@
+{
+  "problem": "q3243567020",
+  "solution": "s19de3d61",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 ten renamed as 10 ones: 5 tens 0 ones = 4 tens 10 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 thousand renamed as 10 hundreds: 2 thousands 0 hundreds = 1 thousand 10 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "10 ones − 6 ones = 4 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "4 tens − 3 tens = 1 ten"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "10 hundreds − 4 hundreds = 6 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "1 thousand − 1 thousand = 0 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "6 hundreds 1 ten 4 ones = 614"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

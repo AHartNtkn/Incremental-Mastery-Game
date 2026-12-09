@@ -1,0 +1,77 @@
+{
+  "problem": "q8fc2fe871d",
+  "solution": "s46628292",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d1"
+      ],
+      "produces": "the second: 29.2 + 1.89 = 29 20/100 + 1 89/100 = 30 109/100 = 31 9/100",
+      "answers": "q4c90246f69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:d2"
+      ],
+      "produces": "the third: 31 9/100 + 0.9 = 31 9/100 + 90/100 = 31 99/100",
+      "answers": "q242848992a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s1",
+        "s2"
+      ],
+      "produces": "29 + 31 + 31 = 91",
+      "answers": "qa22fd14e48"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "9/100 + 99/100 = 108/100",
+      "answers": "q4a756be4b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "2/10 = 20/100"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "20/100 + 108/100 = 128/100"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "128/100 = 100/100 + 28/100 = 1 28/100",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "91 + 1 28/100 = 92 28/100: the total"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

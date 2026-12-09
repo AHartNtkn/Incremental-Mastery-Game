@@ -1,0 +1,31 @@
+{
+  "problem": "qace47ad83a",
+  "solution": "s537ca636",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "0.7 of a whole is 7 tenths of that whole; the two wholes need not be the same size: take the first whole larger than the second"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "first whole > second whole: 1 tenth of the first > 1 tenth of the second"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:x"
+      ],
+      "produces": "7 tenths of the first > 7 tenths of the second: 0.7 of the first whole is more than 0.7 of the second because the first whole is larger"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

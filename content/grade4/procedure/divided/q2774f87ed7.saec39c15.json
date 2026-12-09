@@ -1,0 +1,59 @@
+{
+  "problem": "q2774f87ed7",
+  "solution": "saec39c15",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:b"
+      ],
+      "produces": "the thousands, hundreds and tens of 3,131: 313 tens ÷ 3 = 104 tens, 1 ten left",
+      "answers": "qccffe678d4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:place"
+      ],
+      "produces": "1 ten left and the ones digit d: 1 ten d ones = 10 + d ones, from 10 to 19"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "ones digit 2: 12 ÷ 3 = 4, no remainder"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "ones digit 5: 15 ÷ 3 = 5, no remainder"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "ones digit 8: 18 ÷ 3 = 6, no remainder"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the ones digit can be 2, 5 or 8"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

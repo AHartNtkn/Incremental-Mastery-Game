@@ -1,0 +1,48 @@
+{
+  "problem": "qc745e82dce",
+  "solution": "s120ea8be",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 qt − 3 qt = 1 qt: 3 qt + 1 qt = 4 qt = 1 gal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "2 qt = 1 qt + 1 qt"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 gal + 5 gal = 9 gal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "9 gal 3 qt + 1 qt = 9 gal + 1 gal = 10 gal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "10 gal + 1 qt = 10 gal 1 qt"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

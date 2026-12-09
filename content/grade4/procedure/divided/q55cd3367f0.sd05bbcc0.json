@@ -1,0 +1,78 @@
+{
+  "problem": "q55cd3367f0",
+  "solution": "sd05bbcc0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "1,344 = 600 + 600 + 60 + 60 + 24"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 hundreds ÷ 6 = 1 hundred, for each 600"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 hundred = 100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 tens ÷ 6 = 1 ten, for each 60"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1 ten = 10"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "24 ÷ 6 = 4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "100 + 100 = 200: 1 hundred + 1 hundred = 2 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "10 + 10 = 20: 1 ten + 1 ten = 2 tens"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s6"
+      ],
+      "produces": "200 + 20 + 4 = 224"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "problem": "qa1af2c9abb",
+  "solution": "s2efdae59",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "1 thousand renamed as 10 hundreds: 7 thousands 6 hundreds = 6 thousands 16 hundreds"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "1 ten thousand renamed as 10 thousands: 9 ten thousands 6 thousands = 8 ten thousands 16 thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 ones − 0 ones = 4 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "8 tens − 0 tens = 8 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "16 hundreds − 7 hundreds = 9 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "16 thousands − 9 thousands = 7 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "8 ten thousands − 4 ten thousands = 4 ten thousands"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "4 ten thousands 7 thousands 9 hundreds 8 tens 4 ones = 47,984"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

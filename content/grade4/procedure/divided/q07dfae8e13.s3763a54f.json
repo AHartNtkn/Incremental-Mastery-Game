@@ -1,0 +1,56 @@
+{
+  "problem": "q07dfae8e13",
+  "solution": "s3763a54f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "6 × 2 = 2 + 2 + 2 + 2 + 2 + 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2 + 2 = 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4 + 2 = 6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "6 + 2 = 8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "8 + 2 = 10"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "10 + 2 = 12: 6 × 2 = 12"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

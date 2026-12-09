@@ -1,0 +1,75 @@
+{
+  "problem": "q5567081236",
+  "solution": "sa21351f9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b",
+        "given:d1",
+        "given:d2"
+      ],
+      "produces": "(b − 2 kg 180 g) + b + (b + 1,888 g) = 3 units of 12 kg 240 g − (2 kg 180 g − 1,888 g)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3 × 12 kg 240 g = (3 × 12 kg) + (3 × 240 g)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 12 kg = 36 kg",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3 × 240 g = 720 g",
+      "answers": "q2d7a5c8dbb"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "36 kg + 720 g = 36 kg 720 g"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:d2"
+      ],
+      "produces": "1,888 g = 1 kg 888 g",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "2 kg 180 g − 1 kg 888 g: 2 kg 180 g = 1 kg 180 g + 1,000 g; 1,000 g − 888 g = 112 g; 112 g + 180 g = 292 g",
+      "answers": "qc47297568a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "36 kg 720 g − 292 g: 720 g = 420 g + 300 g; 300 g − 292 g = 8 g; 420 g + 8 g = 428 g: 36 kg 428 g",
+      "answers": "qc47297568a"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

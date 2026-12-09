@@ -1,0 +1,52 @@
+{
+  "problem": "q826ea4e6c7",
+  "solution": "sf020a585",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:to"
+      ],
+      "produces": "1 day = 24 h"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:q"
+      ],
+      "produces": "24 h − 14 h = 10 h",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:q",
+        "s2",
+        "s1"
+      ],
+      "produces": "12 days 14 h + 10 h = 12 days 24 h = 13 days"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:to"
+      ],
+      "produces": "13 days = 13 × 24 h = 312 h",
+      "answers": "q4c22f43ee2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "12 days 14 h = 312 h − 10 h = 302 h",
+      "answers": "qd78f219998"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

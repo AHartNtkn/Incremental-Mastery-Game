@@ -1,0 +1,35 @@
+{
+  "problem": "q078d41e3f3",
+  "solution": "sed3c1be5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "2/6 = (2 × 8)/(6 × 8) = 16/48",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y",
+        "given:x"
+      ],
+      "produces": "3/8 = (3 × 6)/(8 × 6) = 18/48",
+      "answers": "q0081cfbcb1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "16/48 < 18/48: 2/6 < 3/8"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "problem": "q3ded7e5ab0",
+  "solution": "s92dc86aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "k/50 + (50 − k)/50 = 50/50 = 1: the fractions 0/50 to 50/50 pair to make 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "25/50 is its own partner (25 + 25 = 50): it has no pair"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the pairs are k = 0, 1, ..., 24: 25 pairs"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "25 × 1 + 25/50 = 25 25/50"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

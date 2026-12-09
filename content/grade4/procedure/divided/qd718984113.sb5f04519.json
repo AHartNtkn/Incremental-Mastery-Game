@@ -1,0 +1,32 @@
+{
+  "problem": "qd718984113",
+  "solution": "sb5f04519",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 × 4,000 = 4 × (4 × 1,000) = (4 × 4) × 1,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 4 = 16"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "16 × 1,000 = 16,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

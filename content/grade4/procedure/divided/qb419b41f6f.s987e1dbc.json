@@ -1,0 +1,33 @@
+{
+  "problem": "qb419b41f6f",
+  "solution": "s987e1dbc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:u"
+      ],
+      "produces": "4,100 has 4 thousands; 1 more is 5 thousands: between 4,000 and 5,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "halfway: 4 thousands 5 hundreds = 4,500"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:n",
+        "s1",
+        "s2"
+      ],
+      "produces": "4,100 = 4 thousands 1 hundred < 4 thousands 5 hundreds = 4,500: nearer 4,000; 4,100 rounded to the nearest thousand is 4,000"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "problem": "q440e4dba22",
+  "solution": "s90340045",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:y",
+        "given:x"
+      ],
+      "produces": "3/5 = 1/5 + 2/5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "4 1/5 − 1/5 = 4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 = 3 5/5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "3 5/5 − 2/5 = 3 3/5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

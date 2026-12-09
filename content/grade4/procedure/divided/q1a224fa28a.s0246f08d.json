@@ -1,0 +1,71 @@
+{
+  "problem": "q1a224fa28a",
+  "solution": "s0246f08d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "672 = 300 + 300 + 60 + 12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "3 hundreds ÷ 3 = 1 hundred, for each 300"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1 hundred = 100"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "6 tens ÷ 3 = 2 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 tens = 20"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "12 ÷ 3 = 4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "100 + 100 = 200: 1 hundred + 1 hundred = 2 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5",
+        "s6"
+      ],
+      "produces": "200 + 20 + 4 = 224"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

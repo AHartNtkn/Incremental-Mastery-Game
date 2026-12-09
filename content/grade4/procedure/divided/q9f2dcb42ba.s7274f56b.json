@@ -1,0 +1,35 @@
+{
+  "problem": "q9f2dcb42ba",
+  "solution": "s7274f56b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 hundreds shared into 2 groups: 2 hundreds in each, 0 hundreds left"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "7 ones shared into 2 groups: 3 ones in each, 1 one left: remainder 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:a"
+      ],
+      "produces": "each group: 2 hundreds 0 tens 3 ones = 203: quotient 203, remainder 1"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

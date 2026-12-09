@@ -1,0 +1,40 @@
+{
+  "problem": "qff5207b377",
+  "solution": "s83c8d1a5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:points"
+      ],
+      "produces": "point C marked, not on segment AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:points"
+      ],
+      "produces": "segment AC drawn"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:figure"
+      ],
+      "produces": "segment AC extended past A and past C, an arrow at each end: line AC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "named line AC or CA (two-headed arrow over the letters)"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

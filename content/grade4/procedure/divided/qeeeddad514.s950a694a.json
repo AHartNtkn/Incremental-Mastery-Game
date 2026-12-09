@@ -1,0 +1,40 @@
+{
+  "problem": "qeeeddad514",
+  "solution": "s950a694a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:names"
+      ],
+      "produces": "4,400 = 4 thousands 4 hundreds: four thousand, four hundred is correct"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "4 thousands = 40 hundreds"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:n"
+      ],
+      "produces": "40 hundreds + 4 hundreds = 44 hundreds: 44 hundred is correct"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "both names are correct"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

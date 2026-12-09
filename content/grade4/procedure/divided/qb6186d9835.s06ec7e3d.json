@@ -1,0 +1,60 @@
+{
+  "problem": "qb6186d9835",
+  "solution": "s06ec7e3d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:paper",
+        "given:shape"
+      ],
+      "produces": "a horizontal segment, line 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "segment line 2, parallel to line 1 (drawn with the right angle template and ruler)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "segment line 3, perpendicular to line 1, meeting lines 1 and 2 at A and D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "AD measured; B on line 1 and C on line 2 marked at that length from A and D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "segment line 4 through B and C, perpendicular to line 1: quadrilateral ABCD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "given:shape"
+      ],
+      "produces": "4 right angles, 4 equal sides: a square"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

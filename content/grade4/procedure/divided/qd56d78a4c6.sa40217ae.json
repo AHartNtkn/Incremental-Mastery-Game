@@ -1,0 +1,76 @@
+{
+  "problem": "qd56d78a4c6",
+  "solution": "sa40217ae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "6 ÷ 3 = 2: 6 = 2 × 3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "60 = 10 × 6 = 10 × (2 × 3)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10 × (2 × 3) = (10 × 2) × 3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "10 × 2 = 20",
+      "answers": "q2ff7a1390a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "60 = 20 × 3: 3 is a factor of 60 (60 is a multiple of 3)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "10 × (2 × 3) = (10 × 3) × 2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "10 × 3 = 30",
+      "answers": "q2ff7a1390a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "60 = 30 × 2: 2 is a factor of 60 (60 is a multiple of 2)"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s6",
+    "s8"
+  ]
+}

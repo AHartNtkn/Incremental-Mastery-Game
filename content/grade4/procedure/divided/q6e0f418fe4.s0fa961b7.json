@@ -1,0 +1,66 @@
+{
+  "problem": "q6e0f418fe4",
+  "solution": "s0fa961b7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "14 = 10 + 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "22 = 20 + 2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 × 2 tens = 8 tens = 80"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 × 2 = 8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten × 2 tens = 2 hundreds = 200"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1 ten × 2 = 2 tens = 20"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s3",
+        "s6",
+        "s5"
+      ],
+      "produces": "8 + 80 + 20 + 200 = 308: 14 × 22 = 308",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

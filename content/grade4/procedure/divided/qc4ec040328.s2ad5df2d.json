@@ -1,0 +1,55 @@
+{
+  "problem": "qc4ec040328",
+  "solution": "s2ad5df2d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "25 = 20 + 5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "3 tens × 5 = 15 tens"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "15 tens = 150"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "3 tens × 2 tens = 6 hundreds"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "6 hundreds = 600"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "600 + 150 = 750: 30 × 25 = 750",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

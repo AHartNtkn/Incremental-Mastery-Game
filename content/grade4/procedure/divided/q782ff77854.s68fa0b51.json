@@ -1,0 +1,65 @@
+{
+  "problem": "q782ff77854",
+  "solution": "s68fa0b51",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 ft = 12 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "4 1/2 ft = 4 ft + 1/2 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "4 ft = 4 × 12 in"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "4 × 12 in = 48 in",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/2 ft = 12 in ÷ 2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "12 in ÷ 2 = 6 in"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6",
+        "s2"
+      ],
+      "produces": "4 1/2 ft = 48 in + 6 in = 54 in",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

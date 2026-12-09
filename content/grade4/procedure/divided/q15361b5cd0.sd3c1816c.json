@@ -1,0 +1,42 @@
+{
+  "problem": "q15361b5cd0",
+  "solution": "sd3c1816c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:q",
+        "given:to"
+      ],
+      "produces": "1 qt = 2 pt"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q",
+        "s1"
+      ],
+      "produces": "13 qt = 13 × 2 pt"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "13 × 2 pt = 26 pt",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:q"
+      ],
+      "produces": "13 qt 1 pt = 26 pt + 1 pt = 27 pt",
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

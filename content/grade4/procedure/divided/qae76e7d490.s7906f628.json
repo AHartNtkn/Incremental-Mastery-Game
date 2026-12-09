@@ -1,0 +1,65 @@
+{
+  "problem": "qae76e7d490",
+  "solution": "s7906f628",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/2 = 3/6",
+      "answers": "q4091a87a06"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3/6 − 2/6 = 1/6: 2/6 is 1/6 less than 1/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1/2 = 6/12",
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y",
+        "s3"
+      ],
+      "produces": "6/12 − 5/12 = 1/12: 5/12 is 1/12 less than 1/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "one whole is 6 sixths and is 12 twelfths; 12 parts > 6 parts"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/12 < 1/6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "2/6 is farther below 1/2 than 5/12 is: 2/6 < 5/12"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

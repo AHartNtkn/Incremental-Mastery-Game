@@ -1,0 +1,42 @@
+{
+  "problem": "qf5590d3df6",
+  "solution": "sbe7fa92d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:claim"
+      ],
+      "produces": "28 ÷ 2 = 14, 0 left: 2 is a factor of 28",
+      "answers": "q977d2a09aa"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:claim"
+      ],
+      "produces": "28 ÷ 4 = 7, 0 left: 4 is a factor of 28"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:claim"
+      ],
+      "produces": "28 ÷ 8 = 3 R4: 8 × 3 = 24, 28 − 24 = 4 left: 8 is not a factor of 28",
+      "answers": "qf28a735f31"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:claim",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "28 has factors 2 and 4 but not 8: the claim is false; 28 shows it false"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

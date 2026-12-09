@@ -1,0 +1,42 @@
+{
+  "problem": "q043adc2917",
+  "solution": "s6d74e7f4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "43,021 = 4 ten thousands 3 thousands 0 hundreds 2 tens 1 one"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "45,302 = 4 ten thousands 5 thousands 3 hundreds 0 tens 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ten thousands: 4 = 4: the thousands are compared",
+      "decides": [
+        "s4"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "thousands: 3 < 5: 43,021 < 45,302 (45,302 > 43,021)"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

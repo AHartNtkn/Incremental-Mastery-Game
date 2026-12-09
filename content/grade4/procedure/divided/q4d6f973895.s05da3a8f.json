@@ -1,0 +1,63 @@
+{
+  "problem": "q4d6f973895",
+  "solution": "s05da3a8f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": "6 2/3 = 18/3 + 2/3 = 20/3",
+      "answers": "q60e6dff700"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:expr",
+        "s1"
+      ],
+      "produces": "4 × 6 2/3 = 4 × 20/3 = (4 × 20)/3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 × 2 tens = 8 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "8 tens = 80"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "(4 × 20)/3 = 80/3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "80/3 = 80 × 1/3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "80/3 = 26 2/3",
+      "answers": "q1f626bf2bb"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

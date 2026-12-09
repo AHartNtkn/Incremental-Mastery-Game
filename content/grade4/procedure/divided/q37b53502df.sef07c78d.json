@@ -1,0 +1,47 @@
+{
+  "problem": "q37b53502df",
+  "solution": "sef07c78d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "2 3/4 = 2 + 3/4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3 1/4 = 3 + 1/4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 + 3 = 5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "3/4 + 1/4 = 4/4 = 1"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "5 + 1 = 6"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

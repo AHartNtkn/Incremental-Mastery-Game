@@ -1,0 +1,32 @@
+{
+  "problem": "q763637ffcb",
+  "solution": "sfed70c69",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "24 − 20 = 4: 9 days 20 h + 4 h = 9 days 24 h = 10 days, so 9 days 20 h = 10 days − 4 h"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "3 + 10 = 13: 3 days 12 h + 10 days = 13 days 12 h"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "12 h − 4 h = 8 h: 13 days 12 h − 4 h = 13 days 8 h"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

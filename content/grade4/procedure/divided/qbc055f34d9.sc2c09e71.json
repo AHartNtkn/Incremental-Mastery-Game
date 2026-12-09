@@ -1,0 +1,50 @@
+{
+  "problem": "qbc055f34d9",
+  "solution": "sc2c09e71",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3,500 mL = 3 L 500 mL",
+      "answers": "qec2166636c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "3 L + 3 L + 1 L = 7 L"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "500 mL + 95 mL + 600 mL = 1,195 mL",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "1,195 mL = 1 L 195 mL",
+      "answers": "qec2166636c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "7 L + 1 L 195 mL = 8 L 195 mL"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

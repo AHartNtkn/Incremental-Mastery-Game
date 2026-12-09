@@ -1,0 +1,47 @@
+{
+  "problem": "q8c322f0a0a",
+  "solution": "sa0a9277e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens × 5 ones = 20 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "20 tens = 200"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "4 tens × 5 tens = 20 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "20 hundreds = 2,000"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "200 + 2,000 = 2,200: 40 × 55 = 2,200"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

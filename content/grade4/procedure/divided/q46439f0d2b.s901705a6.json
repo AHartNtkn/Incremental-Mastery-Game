@@ -1,0 +1,41 @@
+{
+  "problem": "q46439f0d2b",
+  "solution": "s901705a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:amounts"
+      ],
+      "produces": "5 hundreds 6 tens = 500 + 60 = 560"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:amounts"
+      ],
+      "produces": "58 tens = 58 × 10 = 580"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:amounts"
+      ],
+      "produces": "560 + 580 + 556 = 1,696",
+      "answers": "qa22fd14e48"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:units"
+      ],
+      "produces": "1,696 = 16 hundreds 9 tens 6 ones"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

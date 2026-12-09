@@ -1,0 +1,32 @@
+{
+  "problem": "q1210fbde12",
+  "solution": "s3301cced",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "equilateral triangle: its three angles all have the same measure, and each is acute"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:shape",
+        "given:condition"
+      ],
+      "produces": "opening one angle wider than 90° makes the side across from it longer than the other two: the sides are no longer all equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "no: an equilateral triangle cannot have an obtuse angle"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

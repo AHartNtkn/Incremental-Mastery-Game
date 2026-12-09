@@ -1,0 +1,58 @@
+{
+  "problem": "qe69162ceae",
+  "solution": "s178f5233",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "8/5 = 5/5 + 3/5 = 1 3/5",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "9/6 = 6/6 + 3/6 = 1 3/6",
+      "answers": "q2c299ae70c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 5 fifths and is 6 sixths; 6 parts > 5 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/6 < 1/5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "3 fifths > 3 sixths: 3/5 > 3/6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "same whole 1; 3/5 > 3/6, so 1 3/5 > 1 3/6: 8/5 > 9/6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}
