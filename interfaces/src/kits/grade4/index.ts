@@ -43,7 +43,6 @@ const PRODUCT: Record<string, string> = {
   "decimal-field": "decimal-card",
   "count-unit-field": "decimal-card",
   "pair-field": "number-card",
-  "relation-field": "phrase-card",
   "equation-field": "phrase-card",
   "answer-field": "answer-slot",
   "take": "number-card",                                          // a value taken as it is: a card holding it

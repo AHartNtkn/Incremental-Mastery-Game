@@ -56,6 +56,20 @@ inside a contained component is that component's own step, recorded by it in the
 record of a whole attempt is a tree: each record sits under the chain of skills it was made in. Blame
 and credit go to the skill whose rule a wrong record names.
 
+**A base step is carried out by the component (P, "Where the graph starts"; C8 test 2).** The base is
+what every player can already do, and "anything in the base is never taught or checked". So a base step
+is no skill, and R1 of note 163 ("no interface ever performs a step that is a skill") doesn't reach it.
+In a base step, the player still chooses which pieces it works on, because that choice belongs to the
+skill whose method contains the step (P). The component then works out the result by the base rule. No
+place, line or set of options is offered for a base result, since there is nothing in it for the
+learner to get wrong (note 163 test 2). The drop is recorded like any other, with the base rule's name,
+so its time is counted. It is never judged and never blamed.
+
+**One step is one drag (C8 test 4; P, "One step, however it is written").** Choosing what a step works on
+and doing the step are one step. So the drag that picks a step's pieces also does the step, for example
+dropping one piece on another, or a tool on the pieces. Filling slots first and applying a tool after
+takes several drags for one step, and fails test 4.
+
 **A contained skill is called, not copied (C1).** The calling component holds the contained component's
 whole state at a place in its own state, and draws it there with that component's own drawing.
 Dragology's `embed(draggable, path)` does exactly this: the contained component's drags and state

@@ -94,8 +94,9 @@ def brief(subject, sid):
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
-            + ", and every step the taught method's worked steps tag with `base`. A base step is still done by the player "
-            "on the pieces (note 163 test 1), but it is never one of the skill's own steps.", "",
+            + ", and every step the taught method's worked steps tag with `base`. In a base step the player chooses the "
+            "pieces it works on, and the component works out its result by the base rule. No place, line or set of options "
+            "is offered for that result (note 169 §2).", "",
             "## What you hand back", "",
             f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
@@ -106,7 +107,10 @@ def brief(subject, sid):
             f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files).",
             f"- Look at it, and drag it: `node --import tsx interfaces/scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
             "writes a screenshot before and after each drag and prints each drop's records. Look at every screenshot.",
-            "- If no component can pass note 163 tests 1 and 2 for this skill, build nothing and report the skill and why.", ""]
+            "- In your report, for each own step: the one drag that does it, what the player supplies in it, and why that is not "
+            "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "
+            "columns to drop on for a step whose result is a place is such a set.",
+            "- If no component can pass note 163 tests 1 and 2 for some own step, build nothing and report the step and why.", ""]
     return "\n".join(out)
 
 
