@@ -1,49 +1,55 @@
 {
-  "problem": "qe3462efb61",
-  "solution": "sfe8b4c89",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 4 ones = 16 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "16 ones = 1 ten 6 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 tens = 12 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "12 tens + 1 ten = 13 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "13 tens 6 ones = 136: 4 × 34 = 136"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qe3462efb61",
+ "solution": "sfe8b4c89",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 34 = 4 × 4 ones + 4 × 3 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 4 ones = 16 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "16 ones = 1 ten 6 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 tens = 12 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "12 tens + 1 ten = 13 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "13 tens 6 ones = 136: 4 × 34 = 136"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

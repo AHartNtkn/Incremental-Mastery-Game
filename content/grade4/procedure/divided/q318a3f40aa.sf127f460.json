@@ -1,40 +1,46 @@
 {
-  "problem": "q318a3f40aa",
-  "solution": "sf127f460",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "22 = 20 + 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "2 tens × 2 tens = 4 hundreds = 400"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "2 tens × 2 = 4 tens = 40"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "400 + 40 = 4 hundreds 4 tens = 440: 20 × 22 = 440"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q318a3f40aa",
+ "solution": "sf127f460",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "22 = 20 + 2"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": "20 × 22 = 2 tens × 2 tens + 2 tens × 2"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 2 tens = 4 hundreds = 400"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 2 = 4 tens = 40"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "400 + 40 = 4 hundreds 4 tens = 440: 20 × 22 = 440"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

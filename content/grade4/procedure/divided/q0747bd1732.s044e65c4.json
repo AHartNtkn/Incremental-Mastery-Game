@@ -1,55 +1,61 @@
 {
-  "problem": "q0747bd1732",
-  "solution": "s044e65c4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "73 = 70 + 3"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "6 tens × 7 tens = 42 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "42 hundreds = 4,200"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "6 tens × 3 = 18 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "18 tens = 180"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3",
-        "s5"
-      ],
-      "produces": "4,200 + 180 = 4,380: 60 × 73 = 4,380",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q0747bd1732",
+ "solution": "s044e65c4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "73 = 70 + 3"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": "60 × 73 = 6 tens × 7 tens + 6 tens × 3"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "6 tens × 7 tens = 42 hundreds"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "42 hundreds = 4,200"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "6 tens × 3 = 18 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "18 tens = 180"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3",
+    "s5"
+   ],
+   "produces": "4,200 + 180 = 4,380: 60 × 73 = 4,380",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

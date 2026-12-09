@@ -1,82 +1,86 @@
 {
-  "problem": "q28deac56c0",
-  "solution": "sa6af1892",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 ones × 2 ones = 18 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "18 ones = 1 ten 8 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 ones × 6 tens = 54 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "54 tens + 1 ten = 55 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "55 tens 8 ones = 558: 9 × 62 = 558"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 2 ones = 4 tens = 40"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 6 tens = 12 hundreds"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6"
-      ],
-      "produces": "12 hundreds 4 tens = 1,240: 20 × 62 = 1,240"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s5",
-        "s8"
-      ],
-      "produces": "558 + 1,240 = 1,798: 29 × 62 = 1,798",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "q28deac56c0",
+ "solution": "sa6af1892",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "29 × 62 = 9 ones × 2 ones + 9 ones × 6 tens + 2 tens × 2 ones + 2 tens × 6 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 ones × 2 ones = 18 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "18 ones = 1 ten 8 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 ones × 6 tens = 54 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "54 tens + 1 ten = 55 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "55 tens 8 ones = 558: 9 × 62 = 558"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 2 ones = 4 tens = 40"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 6 tens = 12 hundreds"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s6"
+   ],
+   "produces": "12 hundreds 4 tens = 1,240: 20 × 62 = 1,240"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s5",
+    "s8"
+   ],
+   "produces": "558 + 1,240 = 1,798: 29 × 62 = 1,798",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

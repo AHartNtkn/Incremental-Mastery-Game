@@ -1,57 +1,62 @@
 {
-  "problem": "q3a74117462",
-  "solution": "sa08fa5a8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 × 4 ones = 36 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "36 ones = 3 tens 6 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 × 0 tens = 0 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "0 tens + 3 tens = 3 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 × 3 hundreds = 27 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4",
-        "s2"
-      ],
-      "produces": "27 hundreds 3 tens 6 ones = 2,736: 9 × 304 = 2,736"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q3a74117462",
+ "solution": "sa08fa5a8",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "9 × 304 = 9 × 4 ones + 9 × 0 tens + 9 × 3 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 × 4 ones = 36 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "36 ones = 3 tens 6 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 × 0 tens = 0 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "0 tens + 3 tens = 3 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 × 3 hundreds = 27 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4",
+    "s2"
+   ],
+   "produces": "27 hundreds 3 tens 6 ones = 2,736: 9 × 304 = 2,736"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

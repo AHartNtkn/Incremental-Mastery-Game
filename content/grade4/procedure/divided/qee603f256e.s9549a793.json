@@ -1,51 +1,55 @@
 {
-  "problem": "qee603f256e",
-  "solution": "s9549a793",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 ones = 6 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 1 ten = 3 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 hundreds = 6 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 6 thousands = 18 thousands"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s3",
-        "s2",
-        "s1"
-      ],
-      "produces": "18 thousands 6 hundreds 3 tens 6 ones = 18,636"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qee603f256e",
+ "solution": "s9549a793",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 6,212 = 3 × 2 ones + 3 × 1 ten + 3 × 2 hundreds + 3 × 6 thousands"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 ones = 6 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 1 ten = 3 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 hundreds = 6 hundreds"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 6 thousands = 18 thousands"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s3",
+    "s2",
+    "s1"
+   ],
+   "produces": "18 thousands 6 hundreds 3 tens 6 ones = 18,636"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -1,40 +1,46 @@
 {
-  "problem": "q5b84432b2e",
-  "solution": "s9bf38545",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 1 one = 3 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 6 tens = 18 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "18 tens = 1 hundred 8 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "1 hundred 8 tens 3 ones = 183: 3 × 61 = 183"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q5b84432b2e",
+ "solution": "s9bf38545",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 61 = 3 × 1 one + 3 × 6 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 1 one = 3 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 6 tens = 18 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "18 tens = 1 hundred 8 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": "1 hundred 8 tens 3 ones = 183: 3 × 61 = 183"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

@@ -1,50 +1,55 @@
 {
-  "problem": "q677e319cfb",
-  "solution": "s8501e700",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 4 = 28"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 2 tens = 14 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "14 tens = 140"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 1 hundred = 7 hundreds = 700"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4"
-      ],
-      "produces": "28 + 140 + 700 = 868: 7 × 124 = 868",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q677e319cfb",
+ "solution": "s8501e700",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "7 × 124 = 7 × 4 + 7 × 2 tens + 7 × 1 hundred"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 4 = 28"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 2 tens = 14 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "14 tens = 140"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 1 hundred = 7 hundreds = 700"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4"
+   ],
+   "produces": "28 + 140 + 700 = 868: 7 × 124 = 868",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

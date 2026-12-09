@@ -10,6 +10,61 @@ import label, rules, frac
 from fractions import Fraction as Fr
 from view import c,D,P
 meth,res=label.run()
+
+# P step 3, "Different methods and different questions": a solution of B that goes through A, where A's own
+# solutions need B, is a different method from B's others, so a skill of its own, B_via_A. Found by code: while the
+# skills' uses (a superset of dag.py's edges) hold a cycle, the solutions behind the cycle's least-used edge are
+# split off, never all of a skill's solutions. Splitting stops at the first acyclic graph.
+sys.path.insert(0,P+'../../../procedure'); import lookup as _lookup
+_ans=json.load(open(P+'lookup/answers.json')) if __import__('os').path.exists(P+'lookup/answers.json') else {}
+def _asked():
+    out={m for (p,sid),m in meth.items() if not any(x.get('ours') and x['id']==sid for x in c[p].get('solutions') or [])}
+    return out|{sk for sk in set(meth.values())|{l for r in res.values() for l in r.values()} if _ans.get(_lookup.qid('asked',sk))}
+def _uses(k):
+    d={x['id']:x for x in D_by[k]['steps']}
+    read={w for x in d.values() for w in x.get('works_on') or []}
+    out=set()
+    for st,l in res[k].items():
+        if l=='base' or l==meth[k] or l not in ASKED: continue
+        if d.get(st,{}).get('decides') and st not in read: continue
+        out.add(l)
+    return out
+D_by={(d['problem'],d['solution']):d for ds in D.values() for d in ds}
+def _scc(nodes,adj):
+    idx,low,st,on,out=[0],{},[],set(),[]
+    num={}
+    sys.setrecursionlimit(10000)
+    def go(v):
+        num[v]=low[v]=idx[0]; idx[0]+=1; st.append(v); on.add(v)
+        for w in adj.get(v,()):
+            if w not in num: go(w); low[v]=min(low[v],low[w])
+            elif w in on: low[v]=min(low[v],num[w])
+        if low[v]==num[v]:
+            comp=[]
+            while True:
+                w=st.pop(); on.discard(w); comp.append(w)
+                if w==v: break
+            out.append(comp)
+    for v in nodes:
+        if v not in num: go(v)
+    return out
+VIA={}
+while True:
+    ASKED=_asked()
+    support=collections.defaultdict(list)
+    for k in meth:
+        for a in _uses(k): support[(a,meth[k])].append(k)
+    adj=collections.defaultdict(set)
+    for a,b in support: adj[a].add(b)
+    comps=[set(x) for x in _scc(sorted(set(adj)|{b for v in adj.values() for b in v}),adj) if len(x)>1]
+    if not comps: break
+    total=collections.Counter(meth.values())
+    for comp in comps:
+        cands=sorted(((len(ks),a,b) for (a,b),ks in support.items() if a in comp and b in comp and len(ks)<total[b]))
+        if not cands: raise SystemExit(f'cycle with no edge to split: {sorted(comp)}')
+        n,a,b=cands[0]
+        for k in support[(a,b)]: meth[k]=f'{b}_via_{a}'
+        VIA[f'{b}_via_{a}']=(b,a)
 BASE={b['id']:b for b in json.load(open(P+'domain/collect/base.json'))}
 DEFS=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json'))) if __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json')) else {}
 def strip(t): return re.sub(r'\s*\((?:such as|e\.g\.)[^)]*\)','',t).strip()
@@ -17,8 +72,13 @@ labels={'skills':{},'solutions':{},'steps':{},'method_case_steps':{},'forms':{},
 used=set(meth.values())|{l for r in res.values() for l in r.values() if l!='base'}
 byform=collections.defaultdict(list)
 for p in c.values(): byform[p['form']].append(p)
+def _def(s):
+    if s in VIA:
+        b,a=VIA[s]; db,da=_def(b),_def(a)
+        return {'takes':db['takes'],'produces':db['produces']+', found by way of '+da['produces']}
+    return DEFS.get(s)
 for s in sorted(used):
-    if s in DEFS: labels['skills'][s]=DEFS[s]; continue
+    if _def(s): labels['skills'][s]=_def(s); continue
     if s.startswith('base:'):
         b=BASE[s[5:]]; labels['skills'][s]={'takes':b['takes'],'produces':b['gives']}; continue
     if s in byform:
@@ -91,5 +151,5 @@ for pid,p in c.items():
 if __name__=='__main__':
     out=sys.argv[1]
     json.dump(labels,open(out,'w'),indent=1,ensure_ascii=False,sort_keys=True)
-    print(len(labels['skills']),'skills','from job 1 wording,' ,sum(1 for k in labels['skills'] if k not in DEFS),';',
+    print(len(labels['skills']),'skills','from job 1 wording,' ,sum(1 for k in labels['skills'] if not _def(k)),'; methods split off:',len(VIA),';',
           sum(len(v) for v in labels['method_case_steps'].values()),'case steps')

@@ -1,80 +1,84 @@
 {
-  "problem": "qd7a144e947",
-  "solution": "s2959fe57",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 9 ones = 36 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "36 ones = 3 tens 6 ones = 36"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 7 tens = 28 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "28 tens = 2 hundreds 8 tens = 280"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 hundreds = 12 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "12 hundreds = 1 thousand 2 hundreds = 1,200"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 6 thousands = 24 thousands"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7"
-      ],
-      "produces": "24 thousands = 2 ten thousands 4 thousands = 24,000"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s2",
-        "s4",
-        "s6",
-        "s8"
-      ],
-      "produces": "36 + 280 + 1,200 + 24,000 = 25,516: 4 × 6,379 = 25,516",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "qd7a144e947",
+ "solution": "s2959fe57",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 6,379 = 4 × 9 ones + 4 × 7 tens + 4 × 3 hundreds + 4 × 6 thousands"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 9 ones = 36 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "36 ones = 3 tens 6 ones = 36"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 7 tens = 28 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": "28 tens = 2 hundreds 8 tens = 280"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 hundreds = 12 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": "12 hundreds = 1 thousand 2 hundreds = 1,200"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 6 thousands = 24 thousands"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7"
+   ],
+   "produces": "24 thousands = 2 ten thousands 4 thousands = 24,000"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s2",
+    "s4",
+    "s6",
+    "s8"
+   ],
+   "produces": "36 + 280 + 1,200 + 24,000 = 25,516: 4 × 6,379 = 25,516",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

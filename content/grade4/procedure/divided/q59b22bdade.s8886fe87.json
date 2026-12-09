@@ -1,50 +1,55 @@
 {
-  "problem": "q59b22bdade",
-  "solution": "s8886fe87",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 hundreds = 12 hundreds"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 hundreds = 1,200"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 1 ten = 4 tens = 40"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 6 = 24"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "1,200 + 40 + 24 = 1,264: 4 × 316 = 1,264",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q59b22bdade",
+ "solution": "s8886fe87",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 316 = 4 × 3 hundreds + 4 × 1 ten + 4 × 6"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 hundreds = 12 hundreds"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12 hundreds = 1,200"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 1 ten = 4 tens = 40"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 6 = 24"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": "1,200 + 40 + 24 = 1,264: 4 × 316 = 1,264",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

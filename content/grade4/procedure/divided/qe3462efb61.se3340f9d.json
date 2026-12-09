@@ -1,41 +1,47 @@
 {
-  "problem": "qe3462efb61",
-  "solution": "se3340f9d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 4 = 16"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 tens = 12 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "12 tens = 120"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "16 + 120 = 136: 4 × 34 = 136",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qe3462efb61",
+ "solution": "se3340f9d",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 34 = 4 × 4 + 4 × 3 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 4 = 16"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 tens = 12 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "12 tens = 120"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "16 + 120 = 136: 4 × 34 = 136",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

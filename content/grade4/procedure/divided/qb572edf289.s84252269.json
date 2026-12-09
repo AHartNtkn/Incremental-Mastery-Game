@@ -1,57 +1,62 @@
 {
-  "problem": "qb572edf289",
-  "solution": "s84252269",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 × 4 = 20"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 × 3 tens = 15 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "15 tens = 150"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 × 6 thousands = 30 thousands"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "30 thousands = 30,000"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5"
-      ],
-      "produces": "20 + 150 + 30,000 = 30,170: 5 × 6,034 = 30,170",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "qb572edf289",
+ "solution": "s84252269",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "5 × 6,034 = 5 × 4 + 5 × 3 tens + 5 × 6 thousands"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 × 4 = 20"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 × 3 tens = 15 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "15 tens = 150"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 × 6 thousands = 30 thousands"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "30 thousands = 30,000"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5"
+   ],
+   "produces": "20 + 150 + 30,000 = 30,170: 5 × 6,034 = 30,170",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

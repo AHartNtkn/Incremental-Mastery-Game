@@ -1,42 +1,47 @@
 {
-  "problem": "q286dc7af2c",
-  "solution": "s3ea8926e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 × 4 ones = 8 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 × 2 tens = 4 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 × 3 hundreds = 6 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2",
-        "s1"
-      ],
-      "produces": "6 hundreds 4 tens 8 ones = 648: 2 × 324 = 648"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q286dc7af2c",
+ "solution": "s3ea8926e",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "2 × 324 = 2 × 4 ones + 2 × 2 tens + 2 × 3 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 4 ones = 8 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 2 tens = 4 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 3 hundreds = 6 hundreds"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2",
+    "s1"
+   ],
+   "produces": "6 hundreds 4 tens 8 ones = 648: 2 × 324 = 648"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

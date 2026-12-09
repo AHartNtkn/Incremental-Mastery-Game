@@ -1,55 +1,61 @@
 {
-  "problem": "qe8f2890e12",
-  "solution": "s36e49b43",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "35 = 30 + 5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "3 tens × 3 tens = 9 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "9 hundreds = 900"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "3 tens × 5 = 15 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "15 tens = 150"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s3"
-      ],
-      "produces": "150 + 900 = 1,050: 30 × 35 = 1,050",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "qe8f2890e12",
+ "solution": "s36e49b43",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "35 = 30 + 5"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": "30 × 35 = 3 tens × 3 tens + 3 tens × 5"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 3 tens = 9 hundreds"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "9 hundreds = 900"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 5 = 15 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "15 tens = 150"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s3"
+   ],
+   "produces": "150 + 900 = 1,050: 30 × 35 = 1,050",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

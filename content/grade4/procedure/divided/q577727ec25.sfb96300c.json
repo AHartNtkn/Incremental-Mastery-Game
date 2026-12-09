@@ -1,57 +1,62 @@
 {
-  "problem": "q577727ec25",
-  "solution": "sfb96300c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 4 = 28"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 3 tens = 21 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "21 tens = 210"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 5 hundreds = 35 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "35 hundreds = 3,500"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5"
-      ],
-      "produces": "28 + 210 + 3,500 = 3,738: 7 × 534 = 3,738",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q577727ec25",
+ "solution": "sfb96300c",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "7 × 534 = 7 × 4 + 7 × 3 tens + 7 × 5 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 4 = 28"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 3 tens = 21 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "21 tens = 210"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 5 hundreds = 35 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "35 hundreds = 3,500"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5"
+   ],
+   "produces": "28 + 210 + 3,500 = 3,738: 7 × 534 = 3,738",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

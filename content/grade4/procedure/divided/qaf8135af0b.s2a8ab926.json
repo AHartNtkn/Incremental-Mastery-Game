@@ -1,73 +1,77 @@
 {
-  "problem": "qaf8135af0b",
-  "solution": "s2a8ab926",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "22 = 20 + 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 × 2 ones = 4 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 × 4 tens = 8 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "8 tens 4 ones = 84: 2 × 42 = 84"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 tens × 2 = 4 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 tens × 4 tens = 8 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "8 hundreds 4 tens = 840: 20 × 42 = 840"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s4",
-        "s7"
-      ],
-      "produces": "84 + 840 = 924: 22 × 42 = 924",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qaf8135af0b",
+ "solution": "s2a8ab926",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "22 = 20 + 2"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": "22 × 42 = 2 × 2 ones + 2 × 4 tens + 2 tens × 2 + 2 tens × 4 tens"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 2 ones = 4 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 4 tens = 8 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "8 tens 4 ones = 84: 2 × 42 = 84"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 2 = 4 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 4 tens = 8 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": "8 hundreds 4 tens = 840: 20 × 42 = 840"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s4",
+    "s7"
+   ],
+   "produces": "84 + 840 = 924: 22 × 42 = 924",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

@@ -1,73 +1,77 @@
 {
-  "problem": "qdd57d61816",
-  "solution": "sc4be465d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 1 = 4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 tens × 1 = 3 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "3 tens = 30"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 tens = 8 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "8 tens = 80"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 tens × 2 tens = 6 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "6 hundreds = 600"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5",
-        "s7"
-      ],
-      "produces": "4 + 30 + 80 + 600 = 714: 34 × 21 = 714",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qdd57d61816",
+ "solution": "sc4be465d",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "34 × 21 = 4 × 1 + 3 tens × 1 + 4 × 2 tens + 3 tens × 2 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 1 = 4"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 1 = 3 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "3 tens = 30"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 tens = 8 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "8 tens = 80"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 2 tens = 6 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "6 hundreds = 600"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5",
+    "s7"
+   ],
+   "produces": "4 + 30 + 80 + 600 = 714: 34 × 21 = 714",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

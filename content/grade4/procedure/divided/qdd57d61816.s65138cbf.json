@@ -1,66 +1,70 @@
 {
-  "problem": "qdd57d61816",
-  "solution": "s65138cbf",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 ones × 1 = 4 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 tens × 1 = 3 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "3 tens 4 ones = 34: 34 × 1 = 34"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 tens = 8 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 tens × 2 tens = 6 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4"
-      ],
-      "produces": "6 hundreds 8 tens = 680: 34 × 20 = 680"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s3",
-        "s6"
-      ],
-      "produces": "34 + 680 = 714: 34 × 21 = 714",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "qdd57d61816",
+ "solution": "s65138cbf",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "34 × 21 = 4 ones × 1 + 3 tens × 1 + 4 × 2 tens + 3 tens × 2 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 ones × 1 = 4 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 1 = 3 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": "3 tens 4 ones = 34: 34 × 1 = 34"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 tens = 8 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 2 tens = 6 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4"
+   ],
+   "produces": "6 hundreds 8 tens = 680: 34 × 20 = 680"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s3",
+    "s6"
+   ],
+   "produces": "34 + 680 = 714: 34 × 21 = 714",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

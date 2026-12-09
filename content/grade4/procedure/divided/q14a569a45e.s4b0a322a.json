@@ -1,66 +1,70 @@
 {
-  "problem": "q14a569a45e",
-  "solution": "s4b0a322a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 6 = 18"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 4 tens = 12 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "12 tens = 120"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 5 hundreds = 15 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "15 hundreds = 1,500"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 thousands = 6 thousands = 6,000"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5",
-        "s6"
-      ],
-      "produces": "18 + 120 + 1,500 + 6,000 = 7,638: 3 × 2,546 = 7,638",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "q14a569a45e",
+ "solution": "s4b0a322a",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 2,546 = 3 × 6 + 3 × 4 tens + 3 × 5 hundreds + 3 × 2 thousands"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 6 = 18"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 4 tens = 12 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "12 tens = 120"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 5 hundreds = 15 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "15 hundreds = 1,500"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 thousands = 6 thousands = 6,000"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5",
+    "s6"
+   ],
+   "produces": "18 + 120 + 1,500 + 6,000 = 7,638: 3 × 2,546 = 7,638",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

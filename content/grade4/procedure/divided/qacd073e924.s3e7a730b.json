@@ -1,49 +1,54 @@
 {
-  "problem": "qacd073e924",
-  "solution": "s3e7a730b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 1 one = 3 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 3 tens = 9 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 4 hundreds = 12 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "12 hundreds = 1 thousand 2 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2",
-        "s1"
-      ],
-      "produces": "1 thousand 2 hundreds 9 tens 3 ones = 1,293"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qacd073e924",
+ "solution": "s3e7a730b",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 431 = 3 × 1 one + 3 × 3 tens + 3 × 4 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 1 one = 3 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 3 tens = 9 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 4 hundreds = 12 hundreds"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": "12 hundreds = 1 thousand 2 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2",
+    "s1"
+   ],
+   "produces": "1 thousand 2 hundreds 9 tens 3 ones = 1,293"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

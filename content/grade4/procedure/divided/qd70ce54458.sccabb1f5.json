@@ -1,103 +1,107 @@
 {
-  "problem": "qd70ce54458",
-  "solution": "sccabb1f5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "57 = 50 + 7"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "7 × 5 ones = 35 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "35 ones = 3 tens 5 ones: 5 ones written, 3 tens regrouped"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "7 × 1 ten = 7 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s3"
-      ],
-      "produces": "7 tens + 3 tens = 10 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s3"
-      ],
-      "produces": "10 tens 5 ones = 105: 7 × 15 = 105"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "5 tens × 5 = 25 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7"
-      ],
-      "produces": "25 tens = 250"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "5 tens × 1 ten = 5 hundreds"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9"
-      ],
-      "produces": "5 hundreds = 500"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s8",
-        "s10"
-      ],
-      "produces": "250 + 500 = 750: 50 × 15 = 750",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s6",
-        "s11"
-      ],
-      "produces": "105 + 750 = 855: 57 × 15 = 855",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s12"
-  ]
+ "problem": "qd70ce54458",
+ "solution": "sccabb1f5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "57 = 50 + 7"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": "57 × 15 = 7 × 5 ones + 7 × 1 ten + 5 tens × 5 + 5 tens × 1 ten"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 5 ones = 35 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "35 ones = 3 tens 5 ones: 5 ones written, 3 tens regrouped"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 1 ten = 7 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s3"
+   ],
+   "produces": "7 tens + 3 tens = 10 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s3"
+   ],
+   "produces": "10 tens 5 ones = 105: 7 × 15 = 105"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 tens × 5 = 25 tens"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7"
+   ],
+   "produces": "25 tens = 250"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 tens × 1 ten = 5 hundreds"
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9"
+   ],
+   "produces": "5 hundreds = 500"
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s8",
+    "s10"
+   ],
+   "produces": "250 + 500 = 750: 50 × 15 = 750",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s6",
+    "s11"
+   ],
+   "produces": "105 + 750 = 855: 57 × 15 = 855",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s12"
+ ]
 }

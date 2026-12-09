@@ -1,98 +1,102 @@
 {
-  "problem": "q12c0e9edac",
-  "solution": "s611697d9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 ones × 3 ones = 12 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 ones = 1 ten 2 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 ones × 7 tens = 28 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "28 tens + 1 ten = 29 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "29 tens 2 ones = 292: 4 × 73 = 292"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 tens × 3 ones = 24 tens"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "24 tens = 2 hundreds 4 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 tens × 7 tens = 56 hundreds"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "s7"
-      ],
-      "produces": "56 hundreds + 2 hundreds = 58 hundreds",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "s7"
-      ],
-      "produces": "58 hundreds 4 tens = 5,840: 80 × 73 = 5,840"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s5",
-        "s10"
-      ],
-      "produces": "292 + 5,840 = 6,132: 84 × 73 = 6,132",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s11"
-  ]
+ "problem": "q12c0e9edac",
+ "solution": "s611697d9",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "84 × 73 = 4 ones × 3 ones + 4 ones × 7 tens + 8 tens × 3 ones + 8 tens × 7 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 ones × 3 ones = 12 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12 ones = 1 ten 2 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 ones × 7 tens = 28 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "28 tens + 1 ten = 29 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "29 tens 2 ones = 292: 4 × 73 = 292"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 tens × 3 ones = 24 tens"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "24 tens = 2 hundreds 4 tens"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 tens × 7 tens = 56 hundreds"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "s7"
+   ],
+   "produces": "56 hundreds + 2 hundreds = 58 hundreds",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "s7"
+   ],
+   "produces": "58 hundreds 4 tens = 5,840: 80 × 73 = 5,840"
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s5",
+    "s10"
+   ],
+   "produces": "292 + 5,840 = 6,132: 84 × 73 = 6,132",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s11"
+ ]
 }

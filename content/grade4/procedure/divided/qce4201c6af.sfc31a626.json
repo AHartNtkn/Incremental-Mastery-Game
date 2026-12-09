@@ -1,73 +1,78 @@
 {
-  "problem": "qce4201c6af",
-  "solution": "sfc31a626",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 5 ones = 20 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "20 ones = 2 tens 0 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 tens = 8 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "8 tens + 2 tens = 10 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "10 tens = 1 hundred 0 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 4 hundreds = 16 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "16 hundreds + 1 hundred = 17 hundreds",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s5",
-        "s2"
-      ],
-      "produces": "17 hundreds 0 tens 0 ones = 1,700: 4 × 425 = 1,700"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qce4201c6af",
+ "solution": "sfc31a626",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 425 = 4 × 5 ones + 4 × 2 tens + 4 × 4 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 5 ones = 20 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "20 ones = 2 tens 0 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 tens = 8 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "8 tens + 2 tens = 10 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "10 tens = 1 hundred 0 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 4 hundreds = 16 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": "16 hundreds + 1 hundred = 17 hundreds",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s5",
+    "s2"
+   ],
+   "produces": "17 hundreds 0 tens 0 ones = 1,700: 4 × 425 = 1,700"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

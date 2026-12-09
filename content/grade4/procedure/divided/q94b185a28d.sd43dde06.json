@@ -1,64 +1,69 @@
 {
-  "problem": "q94b185a28d",
-  "solution": "sd43dde06",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "14 = 10 + 4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "4 × 2 ones = 8 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "4 × 1 ten = 4 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "4 tens 8 ones = 48: 4 × 12 = 48"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "1 ten × 12 = 12 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "12 tens = 120: 10 × 12 = 120"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s6"
-      ],
-      "produces": "48 + 120 = 168: 14 × 12 = 168",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "q94b185a28d",
+ "solution": "sd43dde06",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "14 = 10 + 4"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": "14 × 12 = 4 × 2 ones + 4 × 1 ten + 1 ten × 12"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 ones = 8 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 1 ten = 4 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "4 tens 8 ones = 48: 4 × 12 = 48"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "1 ten × 12 = 12 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": "12 tens = 120: 10 × 12 = 120"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s6"
+   ],
+   "produces": "48 + 120 = 168: 14 × 12 = 168",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

@@ -1,73 +1,77 @@
 {
-  "problem": "qa13fc0c6d0",
-  "solution": "sb63dc0ca",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 9 = 72"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 1 ten = 8 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 tens = 80"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 4 hundreds = 32 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "32 hundreds = 3,200"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 3 thousands = 24 thousands"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "24 thousands = 24,000"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5",
-        "s7"
-      ],
-      "produces": "72 + 80 + 3,200 + 24,000 = 27,352: 8 × 3,419 = 27,352",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qa13fc0c6d0",
+ "solution": "sb63dc0ca",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "8 × 3,419 = 8 × 9 + 8 × 1 ten + 8 × 4 hundreds + 8 × 3 thousands"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 9 = 72"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 1 ten = 8 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "8 tens = 80"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 4 hundreds = 32 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "32 hundreds = 3,200"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 3 thousands = 24 thousands"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "24 thousands = 24,000"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5",
+    "s7"
+   ],
+   "produces": "72 + 80 + 3,200 + 24,000 = 27,352: 8 × 3,419 = 27,352",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

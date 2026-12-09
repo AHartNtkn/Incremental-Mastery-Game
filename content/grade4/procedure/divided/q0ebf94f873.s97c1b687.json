@@ -1,52 +1,56 @@
 {
-  "problem": "q0ebf94f873",
-  "solution": "s97c1b687",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 × 3 = 6"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 × 3 tens = 6 tens = 60"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "1 ten × 3 = 3 tens = 30"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "1 ten × 3 tens = 3 hundreds = 300"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "6 + 60 + 30 + 300 = 396: 33 × 12 = 396",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q0ebf94f873",
+ "solution": "s97c1b687",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "33 × 12 = 2 × 3 + 2 × 3 tens + 1 ten × 3 + 1 ten × 3 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 3 = 6"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 3 tens = 6 tens = 60"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "1 ten × 3 = 3 tens = 30"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "1 ten × 3 tens = 3 hundreds = 300"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": "6 + 60 + 30 + 300 = 396: 33 × 12 = 396",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

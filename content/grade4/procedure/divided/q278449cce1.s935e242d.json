@@ -1,73 +1,77 @@
 {
-  "problem": "q278449cce1",
-  "solution": "s935e242d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "31 = 30 + 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "15 = 10 + 5"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5 × 1 = 5"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5 × 3 tens = 15 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "15 tens = 150"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "1 ten × 1 = 1 ten = 10"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "1 ten × 3 tens = 3 hundreds = 300"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s3",
-        "s5",
-        "s6",
-        "s7"
-      ],
-      "produces": "5 + 150 + 10 + 300 = 465: 31 × 15 = 465",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q278449cce1",
+ "solution": "s935e242d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "31 = 30 + 1"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "15 = 10 + 5"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "31 × 15 = 5 × 1 + 5 × 3 tens + 1 ten × 1 + 1 ten × 3 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 × 1 = 5"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 × 3 tens = 15 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "15 tens = 150"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "1 ten × 1 = 1 ten = 10"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "split"
+   ],
+   "produces": "1 ten × 3 tens = 3 hundreds = 300"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s3",
+    "s5",
+    "s6",
+    "s7"
+   ],
+   "produces": "5 + 150 + 10 + 300 = 465: 31 × 15 = 465",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

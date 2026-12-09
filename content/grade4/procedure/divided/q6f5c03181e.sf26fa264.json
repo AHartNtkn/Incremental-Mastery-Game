@@ -1,73 +1,78 @@
 {
-  "problem": "q6f5c03181e",
-  "solution": "sf26fa264",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 9 ones = 72 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "72 ones = 7 tens 2 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 5 tens = 40 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "40 tens + 7 tens = 47 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "47 tens = 4 hundreds 7 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 8 hundreds = 64 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "64 hundreds + 4 hundreds = 68 hundreds",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s5",
-        "s2"
-      ],
-      "produces": "68 hundreds 7 tens 2 ones = 6,872: 8 × 859 = 6,872"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q6f5c03181e",
+ "solution": "sf26fa264",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "8 × 859 = 8 × 9 ones + 8 × 5 tens + 8 × 8 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 9 ones = 72 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "72 ones = 7 tens 2 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 5 tens = 40 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "40 tens + 7 tens = 47 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "47 tens = 4 hundreds 7 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 × 8 hundreds = 64 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": "64 hundreds + 4 hundreds = 68 hundreds",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s5",
+    "s2"
+   ],
+   "produces": "68 hundreds 7 tens 2 ones = 6,872: 8 × 859 = 6,872"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

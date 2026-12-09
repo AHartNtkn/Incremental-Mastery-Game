@@ -1,57 +1,62 @@
 {
-  "problem": "q6b713b2320",
-  "solution": "sb726fc4c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 ones = 12 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 ones = 1 ten 2 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 tens = 8 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "8 tens + 1 ten = 9 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 hundreds = 8 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4",
-        "s2"
-      ],
-      "produces": "8 hundreds 9 tens 2 ones = 892: 4 × 223 = 892"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q6b713b2320",
+ "solution": "sb726fc4c",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 223 = 4 × 3 ones + 4 × 2 tens + 4 × 2 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 ones = 12 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12 ones = 1 ten 2 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 tens = 8 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "8 tens + 1 ten = 9 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 hundreds = 8 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4",
+    "s2"
+   ],
+   "produces": "8 hundreds 9 tens 2 ones = 892: 4 × 223 = 892"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

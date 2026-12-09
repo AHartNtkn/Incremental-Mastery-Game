@@ -1,47 +1,53 @@
 {
-  "problem": "q2c9b5dc31b",
-  "solution": "s4407fb55",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 4 ones = 16 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 5 tens = 20 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "16 ones = 1 ten 6 ones"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "20 tens = 2 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s3"
-      ],
-      "produces": "2 hundreds 1 ten 6 ones = 216: 4 × 54 = 216"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q2c9b5dc31b",
+ "solution": "s4407fb55",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 54 = 4 × 4 ones + 4 × 5 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 4 ones = 16 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 5 tens = 20 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "16 ones = 1 ten 6 ones"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "20 tens = 2 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s3"
+   ],
+   "produces": "2 hundreds 1 ten 6 ones = 216: 4 × 54 = 216"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

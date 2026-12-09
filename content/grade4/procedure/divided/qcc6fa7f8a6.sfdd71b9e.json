@@ -1,40 +1,46 @@
 {
-  "problem": "qcc6fa7f8a6",
-  "solution": "sfdd71b9e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "22 = 2 tens 2 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "2 tens × 4 tens = 8 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "2 ones × 4 tens = 8 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "8 hundreds 8 tens = 880"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qcc6fa7f8a6",
+ "solution": "sfdd71b9e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "22 = 2 tens 2 ones"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": "40 × 22 = 2 tens × 4 tens + 2 ones × 4 tens"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 4 tens = 8 hundreds"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 ones × 4 tens = 8 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "8 hundreds 8 tens = 880"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

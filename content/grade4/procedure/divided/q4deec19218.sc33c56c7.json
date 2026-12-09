@@ -1,33 +1,39 @@
 {
-  "problem": "q4deec19218",
-  "solution": "sc33c56c7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 ones = 6 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 4 tens = 12 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "12 tens 6 ones = 126: 3 × 42 = 126"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q4deec19218",
+ "solution": "sc33c56c7",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 42 = 3 × 2 ones + 3 × 4 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 ones = 6 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 4 tens = 12 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": "12 tens 6 ones = 126: 3 × 42 = 126"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

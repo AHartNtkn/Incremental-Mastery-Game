@@ -1,73 +1,78 @@
 {
-  "problem": "q6c1ddb8d17",
-  "solution": "sf067500c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 5 ones = 15 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "15 ones = 1 ten 5 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 6 tens = 18 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "18 tens + 1 ten = 19 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "19 tens = 1 hundred 9 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 3 hundreds = 9 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "9 hundreds + 1 hundred = 10 hundreds"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s5",
-        "s2"
-      ],
-      "produces": "10 hundreds 9 tens 5 ones = 1,095: 3 × 365 = 1,095"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q6c1ddb8d17",
+ "solution": "sf067500c",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 365 = 3 × 5 ones + 3 × 6 tens + 3 × 3 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 5 ones = 15 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "15 ones = 1 ten 5 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 6 tens = 18 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "18 tens + 1 ten = 19 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "19 tens = 1 hundred 9 tens"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 3 hundreds = 9 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": "9 hundreds + 1 hundred = 10 hundreds"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s5",
+    "s2"
+   ],
+   "produces": "10 hundreds 9 tens 5 ones = 1,095: 3 × 365 = 1,095"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

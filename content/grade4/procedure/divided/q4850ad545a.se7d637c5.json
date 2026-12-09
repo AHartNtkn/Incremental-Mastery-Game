@@ -1,82 +1,86 @@
 {
-  "problem": "q4850ad545a",
-  "solution": "se7d637c5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 4 ones = 12 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 5 tens = 15 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 hundreds = 6 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 1 thousand = 3 thousands"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 ones = 1 ten 2 ones"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s5"
-      ],
-      "produces": "15 tens + 1 ten = 16 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "16 tens = 1 hundred 6 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s3",
-        "s7"
-      ],
-      "produces": "6 hundreds + 1 hundred = 7 hundreds"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s4",
-        "s8",
-        "s7",
-        "s5"
-      ],
-      "produces": "3 thousands 7 hundreds 6 tens 2 ones = 3,762: 3 × 1,254 = 3,762"
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "q4850ad545a",
+ "solution": "se7d637c5",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 1,254 = 3 × 4 ones + 3 × 5 tens + 3 × 2 hundreds + 3 × 1 thousand"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 4 ones = 12 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 5 tens = 15 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 hundreds = 6 hundreds"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 1 thousand = 3 thousands"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12 ones = 1 ten 2 ones"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s5"
+   ],
+   "produces": "15 tens + 1 ten = 16 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "16 tens = 1 hundred 6 tens"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s3",
+    "s7"
+   ],
+   "produces": "6 hundreds + 1 hundred = 7 hundreds"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s4",
+    "s8",
+    "s7",
+    "s5"
+   ],
+   "produces": "3 thousands 7 hundreds 6 tens 2 ones = 3,762: 3 × 1,254 = 3,762"
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

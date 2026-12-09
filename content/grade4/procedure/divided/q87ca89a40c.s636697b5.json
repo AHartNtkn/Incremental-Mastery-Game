@@ -1,57 +1,62 @@
 {
-  "problem": "q87ca89a40c",
-  "solution": "s636697b5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 1 one = 3 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 5 tens = 15 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "15 tens = 1 hundred 5 tens = 150"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 8 hundreds = 24 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "24 hundreds = 2 thousands 4 hundreds = 2,400"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5"
-      ],
-      "produces": "3 + 150 + 2,400 = 2,553: 2 thousands 5 hundreds 5 tens 3 ones",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q87ca89a40c",
+ "solution": "s636697b5",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 851 = 3 × 1 one + 3 × 5 tens + 3 × 8 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 1 one = 3 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 5 tens = 15 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "15 tens = 1 hundred 5 tens = 150"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 8 hundreds = 24 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "24 hundreds = 2 thousands 4 hundreds = 2,400"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5"
+   ],
+   "produces": "3 + 150 + 2,400 = 2,553: 2 thousands 5 hundreds 5 tens 3 ones",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

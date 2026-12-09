@@ -1,43 +1,48 @@
 {
-  "problem": "q741525388d",
-  "solution": "sa688df99",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 4 = 12"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 tens = 6 tens = 60"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 2 hundreds = 6 hundreds = 600"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "12 + 60 + 600 = 672: 3 × 224 = 672",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q741525388d",
+ "solution": "sa688df99",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "3 × 224 = 3 × 4 + 3 × 2 tens + 3 × 2 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 4 = 12"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 tens = 6 tens = 60"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 2 hundreds = 6 hundreds = 600"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": "12 + 60 + 600 = 672: 3 × 224 = 672",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

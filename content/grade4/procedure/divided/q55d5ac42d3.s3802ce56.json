@@ -1,73 +1,77 @@
 {
-  "problem": "q55d5ac42d3",
-  "solution": "s3802ce56",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "32 = 30 + 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "43 = 40 + 3"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 3 = 6"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 4 tens = 8 tens = 80"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "3 tens × 3 = 9 tens = 90"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "3 tens × 4 tens = 12 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "12 hundreds = 1,200"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s3",
-        "s4",
-        "s5",
-        "s7"
-      ],
-      "produces": "6 + 80 + 90 + 1,200 = 1,376: 32 × 43 = 1,376",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q55d5ac42d3",
+ "solution": "s3802ce56",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "32 = 30 + 2"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "43 = 40 + 3"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "32 × 43 = 2 × 3 + 2 × 4 tens + 3 tens × 3 + 3 tens × 4 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 3 = 6"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 × 4 tens = 8 tens = 80"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 3 = 9 tens = 90"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 tens × 4 tens = 12 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "12 hundreds = 1,200"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s3",
+    "s4",
+    "s5",
+    "s7"
+   ],
+   "produces": "6 + 80 + 90 + 1,200 = 1,376: 32 × 43 = 1,376",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

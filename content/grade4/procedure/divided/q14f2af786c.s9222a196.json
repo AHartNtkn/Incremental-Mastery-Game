@@ -1,40 +1,46 @@
 {
-  "problem": "q14f2af786c",
-  "solution": "s9222a196",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "22 = 2 tens 2 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 tens × 100 = 2 thousands"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 ones × 100 = 2 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "2 thousands 2 hundreds = 2,200: 22 × 100 = 2,200"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q14f2af786c",
+ "solution": "s9222a196",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "22 = 2 tens 2 ones"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": "22 × 100 = 2 tens × 100 + 2 ones × 100"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 100 = 2 thousands"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 ones × 100 = 2 hundreds"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "2 thousands 2 hundreds = 2,200: 22 × 100 = 2,200"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

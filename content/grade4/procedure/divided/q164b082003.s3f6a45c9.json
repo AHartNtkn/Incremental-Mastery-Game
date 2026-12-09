@@ -1,57 +1,62 @@
 {
-  "problem": "q164b082003",
-  "solution": "s3f6a45c9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 5 ones = 20 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "20 ones = 2 tens 0 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 0 tens = 0 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "0 tens + 2 tens = 2 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 4 hundreds = 16 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4",
-        "s2"
-      ],
-      "produces": "16 hundreds 2 tens 0 ones = 1,620: 4 × 405 = 1,620"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q164b082003",
+ "solution": "s3f6a45c9",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 405 = 4 × 5 ones + 4 × 0 tens + 4 × 4 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 5 ones = 20 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "20 ones = 2 tens 0 ones"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 0 tens = 0 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "0 tens + 2 tens = 2 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 4 hundreds = 16 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4",
+    "s2"
+   ],
+   "produces": "16 hundreds 2 tens 0 ones = 1,620: 4 × 405 = 1,620"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

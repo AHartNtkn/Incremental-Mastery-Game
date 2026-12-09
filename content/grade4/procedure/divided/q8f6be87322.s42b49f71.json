@@ -1,73 +1,78 @@
 {
-  "problem": "q8f6be87322",
-  "solution": "s42b49f71",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 8 ones = 32 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "32 ones = 3 tens 2 ones: 2 ones written, 3 tens regrouped"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 3 tens = 12 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "12 tens + 3 tens = 15 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 × 2 hundreds = 8 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "8 hundreds + 1 hundred = 9 hundreds"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s5",
-        "s2"
-      ],
-      "produces": "9 hundreds 5 tens 2 ones = 952"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q8f6be87322",
+ "solution": "s42b49f71",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "4 × 238 = 4 × 8 ones + 4 × 3 tens + 4 × 2 hundreds"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 8 ones = 32 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "32 ones = 3 tens 2 ones: 2 ones written, 3 tens regrouped"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 3 tens = 12 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "12 tens + 3 tens = 15 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "4 × 2 hundreds = 8 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": "8 hundreds + 1 hundred = 9 hundreds"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s5",
+    "s2"
+   ],
+   "produces": "9 hundreds 5 tens 2 ones = 952"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

@@ -1,66 +1,70 @@
 {
-  "problem": "qaf8135af0b",
-  "solution": "sa05c6132",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 ones × 2 ones = 4 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 ones × 4 tens = 8 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "8 tens 4 ones = 84: 2 × 42 = 84"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 2 ones = 4 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 4 tens = 8 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4"
-      ],
-      "produces": "8 hundreds 4 tens = 840: 20 × 42 = 840"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s3",
-        "s6"
-      ],
-      "produces": "84 + 840 = 924: 22 × 42 = 924",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "qaf8135af0b",
+ "solution": "sa05c6132",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "22 × 42 = 2 ones × 2 ones + 2 ones × 4 tens + 2 tens × 2 ones + 2 tens × 4 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 ones × 2 ones = 4 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 ones × 4 tens = 8 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": "8 tens 4 ones = 84: 2 × 42 = 84"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 2 ones = 4 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 4 tens = 8 hundreds"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4"
+   ],
+   "produces": "8 hundreds 4 tens = 840: 20 × 42 = 840"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s3",
+    "s6"
+   ],
+   "produces": "84 + 840 = 924: 22 × 42 = 924",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

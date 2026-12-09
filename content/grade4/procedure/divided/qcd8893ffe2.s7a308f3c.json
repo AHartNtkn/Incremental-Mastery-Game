@@ -1,97 +1,101 @@
 {
-  "problem": "qcd8893ffe2",
-  "solution": "s7a308f3c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 8 ones = 24 ones"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "24 ones = 2 tens 4 ones: 4 ones written, 2 tens regrouped"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 7 tens = 21 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "21 tens + 2 tens = 23 tens",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "23 tens 4 ones = 234: 3 × 78 = 234"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 8 = 16 tens"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "16 tens = 160"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 tens × 7 tens = 14 hundreds"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8"
-      ],
-      "produces": "14 hundreds = 1,400"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s7",
-        "s9"
-      ],
-      "produces": "160 + 1,400 = 1,560: 20 × 78 = 1,560",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s5",
-        "s10"
-      ],
-      "produces": "234 + 1,560 = 1,794: 23 × 78 = 1,794",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s11"
-  ]
+ "problem": "qcd8893ffe2",
+ "solution": "s7a308f3c",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "23 × 78 = 3 × 8 ones + 3 × 7 tens + 2 tens × 8 + 2 tens × 7 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 8 ones = 24 ones"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "24 ones = 2 tens 4 ones: 4 ones written, 2 tens regrouped"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "3 × 7 tens = 21 tens"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "21 tens + 2 tens = 23 tens",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "23 tens 4 ones = 234: 3 × 78 = 234"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 8 = 16 tens"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "16 tens = 160"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 7 tens = 14 hundreds"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8"
+   ],
+   "produces": "14 hundreds = 1,400"
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s7",
+    "s9"
+   ],
+   "produces": "160 + 1,400 = 1,560: 20 × 78 = 1,560",
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s5",
+    "s10"
+   ],
+   "produces": "234 + 1,560 = 1,794: 23 × 78 = 1,794",
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s11"
+ ]
 }

@@ -1,87 +1,91 @@
 {
-  "problem": "qa5d9d24cad",
-  "solution": "s1864f5fa",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "26 = 20 + 6"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "34 = 30 + 4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "6 × 4 = 24"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "6 × 3 tens = 18 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "18 tens = 180"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 tens × 4 = 8 tens"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "8 tens = 80"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 tens × 3 tens = 6 hundreds"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8"
-      ],
-      "produces": "6 hundreds = 600"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s3",
-        "s5",
-        "s7",
-        "s9"
-      ],
-      "produces": "24 + 180 + 80 + 600 = 884: 26 × 34 = 884",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s10"
-  ]
+ "problem": "qa5d9d24cad",
+ "solution": "s1864f5fa",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "26 = 20 + 6"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "34 = 30 + 4"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "26 × 34 = 6 × 4 + 6 × 3 tens + 2 tens × 4 + 2 tens × 3 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "split"
+   ],
+   "produces": "6 × 4 = 24"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "6 × 3 tens = 18 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "18 tens = 180"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 4 = 8 tens"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "8 tens = 80"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "split"
+   ],
+   "produces": "2 tens × 3 tens = 6 hundreds"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8"
+   ],
+   "produces": "6 hundreds = 600"
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s3",
+    "s5",
+    "s7",
+    "s9"
+   ],
+   "produces": "24 + 180 + 80 + 600 = 884: 26 × 34 = 884",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s10"
+ ]
 }

@@ -1,73 +1,77 @@
 {
-  "problem": "q01bc589874",
-  "solution": "sdf63a594",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 4 = 28"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 6 tens = 42 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "42 tens = 420"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 tens × 4 = 32 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "32 tens = 320"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 tens × 6 tens = 48 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "48 hundreds = 4,800"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s3",
-        "s5",
-        "s7"
-      ],
-      "produces": "28 + 420 + 320 + 4,800 = 5,568: 64 × 87 = 5,568",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q01bc589874",
+ "solution": "sdf63a594",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "64 × 87 = 7 × 4 + 7 × 6 tens + 8 tens × 4 + 8 tens × 6 tens"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 4 = 28"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "7 × 6 tens = 42 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "42 tens = 420"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 tens × 4 = 32 tens"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "32 tens = 320"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "split"
+   ],
+   "produces": "8 tens × 6 tens = 48 hundreds"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": "48 hundreds = 4,800"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s1",
+    "s3",
+    "s5",
+    "s7"
+   ],
+   "produces": "28 + 420 + 320 + 4,800 = 5,568: 64 × 87 = 5,568",
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

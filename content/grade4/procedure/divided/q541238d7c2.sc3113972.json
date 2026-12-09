@@ -1,55 +1,61 @@
 {
-  "problem": "q541238d7c2",
-  "solution": "sc3113972",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "34 = 30 + 4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "9 tens × 4 = 36 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "36 tens = 360"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "9 tens × 3 tens = 27 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "27 hundreds = 2,700"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3",
-        "s5"
-      ],
-      "produces": "360 + 2,700 = 3,060: 90 × 34 = 3,060",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q541238d7c2",
+ "solution": "sc3113972",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": "34 = 30 + 4"
+  },
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": "90 × 34 = 9 tens × 4 + 9 tens × 3 tens"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 tens × 4 = 36 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "36 tens = 360"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "split"
+   ],
+   "produces": "9 tens × 3 tens = 27 hundreds"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "27 hundreds = 2,700"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3",
+    "s5"
+   ],
+   "produces": "360 + 2,700 = 3,060: 90 × 34 = 3,060",
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

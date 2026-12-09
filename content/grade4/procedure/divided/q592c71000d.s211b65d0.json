@@ -1,33 +1,39 @@
 {
-  "problem": "q592c71000d",
-  "solution": "s211b65d0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 tens × 3 tens = 15 hundreds"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 tens × 1 one = 5 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "15 hundreds 5 tens = 1,550: 50 × 31 = 1,550"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q592c71000d",
+ "solution": "s211b65d0",
+ "steps": [
+  {
+   "id": "split",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "50 × 31 = 5 tens × 3 tens + 5 tens × 1 one"
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 tens × 3 tens = 15 hundreds"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "split"
+   ],
+   "produces": "5 tens × 1 one = 5 tens"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "15 hundreds 5 tens = 1,550: 50 × 31 = 1,550"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }
