@@ -35,12 +35,6 @@
   "skill": "decimal_to_fraction",
   "takes": "a decimal with tenths or hundredths"
  },
- "asked:746e4420a325": {
-  "kind": "asked",
-  "produces": "roughly how many times the second fits into the first",
-  "skill": "estimate_quotient",
-  "takes": "two whole numbers"
- },
  "asked:7d04bff88a46": {
   "kind": "asked",
   "produces": "their difference as a decimal",
@@ -88,12 +82,6 @@
   "produces": "how many of that unit are in the number",
   "skill": "units_in",
   "takes": "a whole number and a place-value unit of ten or more"
- },
- "asked:fdcea0b39670": {
-  "kind": "asked",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-  "skill": "mixed_sub_from_one",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:011e5a59a10c": {
   "extra_step": {
@@ -160,6 +148,17 @@
   "produces": "its width",
   "skill": "rect_side_from_perimeter",
   "takes": "the perimeter of a rectangle and its length"
+ },
+ "case:0558405ee9bc": {
+  "extra_step": {
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "skill": "frac_add_like",
+   "takes": "two or more fractions with the same denominator"
+  },
+  "kind": "case",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub_from_one_by_mixed_sub",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:0560c81fa3a2": {
   "extra_step": {
@@ -281,6 +280,17 @@
   "produces": "k × c of that unit, as a count of the unit and as a number",
   "skill": "unit_times_digit",
   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+ },
+ "case:09ef0388b4b3": {
+  "extra_step": {
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+   "skill": "mixed_sub_from_one",
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+  },
+  "kind": "case",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub_from_one_by_mixed_sub",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:0a2e8690ac89": {
   "extra_step": {
@@ -3703,6 +3713,17 @@
   "skill": "whole_times_mixed",
   "takes": "a whole number and a mixed number"
  },
+ "case:bf68053d3a1e": {
+  "extra_step": {
+   "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+   "skill": "mixed_notation",
+   "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+  },
+  "kind": "case",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub_from_one_by_mixed_sub",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
+ },
  "case:bf6c7186ca61": {
   "extra_step": {
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -4362,6 +4383,17 @@
   "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
   "skill": "unit_times_digit_by_factor_regroup",
   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+ },
+ "case:ded87fa33e43": {
+  "extra_step": {
+   "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+   "skill": "mixed_add",
+   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
+  },
+  "kind": "case",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub_from_one_by_mixed_sub",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "case:df72bd7d78c6": {
   "extra_step": {
@@ -5312,6 +5344,12 @@
   "skill": "packages_spare",
   "takes": "how many one package holds and how many are needed"
  },
+ "own_right:56384b86dae7": {
+  "kind": "own_right",
+  "produces": "roughly how many times the second fits into the first, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit); and the multiple of that unit nearest the number",
+  "skill": "estimate_quotient_by_div_fact_remainder_round",
+  "takes": "two whole numbers"
+ },
  "own_right:57767cea21a3": {
   "kind": "own_right",
   "produces": "the sides of a rectangle k_l times as long and k_w times as wide",
@@ -5437,12 +5475,6 @@
   "produces": "how much is left",
   "skill": "left_after_groups",
   "takes": "a start amount and k equal groups of size x taken from it"
- },
- "own_right:746e4420a325": {
-  "kind": "own_right",
-  "produces": "roughly how many times the second fits into the first",
-  "skill": "estimate_quotient",
-  "takes": "two whole numbers"
  },
  "own_right:7851062cbac1": {
   "kind": "own_right",
@@ -5624,12 +5656,6 @@
   "skill": "digit_values_compare",
   "takes": "a whole number n and a digit d that appears in it more than once"
  },
- "own_right:9bd2ee71930e": {
-  "kind": "own_right",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
-  "skill": "mixed_sub_from_one_by_frac_compare_same_part",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
- },
  "own_right:9ca3cd9c9a73": {
   "kind": "own_right",
   "produces": "an area model of them and an expression for the total area",
@@ -5671,12 +5697,6 @@
   "produces": "the item at that position",
   "skill": "repeat_nth",
   "takes": "a repeating pattern and a position"
- },
- "own_right:9f6c66bbe886": {
-  "kind": "own_right",
-  "produces": "roughly how many times the second fits into the first, by a method that also finds their product",
-  "skill": "estimate_quotient_by_times_ten",
-  "takes": "two whole numbers"
  },
  "own_right:9ff6375440b4": {
   "kind": "own_right",
@@ -5761,12 +5781,6 @@
   "produces": "the lengths of the sides not given, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
   "skill": "side_from_perimeter_attributes_by_difference_sum",
   "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
- },
- "own_right:b4a8312529bf": {
-  "kind": "own_right",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-  "skill": "mixed_sub_from_one_by_mixed_sub",
-  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
  },
  "own_right:b65a46c1dfaf": {
   "kind": "own_right",

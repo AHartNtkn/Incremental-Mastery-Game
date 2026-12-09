@@ -16,7 +16,10 @@ def frac_op(xs,add):
     n=notation(xs)
     if not n: return None
     ks,ds=n
-    if 'dec' in ks: return 'dec_sum' if add else 'dec_difference'
+    if 'dec' in ks:
+        ts=[frac.term(str(x)) for x in xs]
+        if add and len(ts)==2 and sorted(t[0] for t in ts)==['dec','whole'] and all(t[1]<1 for t in ts if t[0]=='dec'): return 'dec_notation'
+        return 'dec_sum' if add else 'dec_difference'
     ts=[frac.term(str(x)) for x in xs]
     if add and len(ts)==2 and sorted(t[0] for t in ts)==['frac','whole'] and all(t[1]<1 for t in ts if t[0]=='frac'):
         return 'mixed_notation'  # a whole number and a fraction less than 1: the sum is the mixed number they write
@@ -53,6 +56,7 @@ def method(f,pid,d,labs,generic):
         if any((l if isinstance(l,str) else c[l[1]]['form']) in('difference',) for l in labs.values()) or 'in the quotient: ' in first and '×' in first or re.match(r'^\d+ × 10 = ',first): return 'divide_partial_quotients'
         if re.match(r'^[\d,]+ = [\d,]+ \+',first) or 'for each' in txt or re.search(r'\(\d+ ÷ \d\) \+',txt): return 'divide_by_parts'
         return 'divide'
+    if f=='dec_sum' and 'xs' in g and frac_op(g['xs'],True)=='dec_notation': return 'dec_notation'
     if f=='from_unit_counts' and any(float(u)<1 for u in g.get('counts',{})): return 'dec_from_unit_counts'
     return FORM_SKILL.get(f,f)
 def split(m,pid,d,labs):

@@ -20,6 +20,13 @@ VIA={}
 for k,m in _new.items():
     if m!=meth[k]: VIA[m]=(meth[k],sorted(x for x,vs in VERDICTS[meth[k]].items() if '.'.join(k) in vs.get('method',{}).get('solutions',[])))
 meth=_new
+# a step that uses a skill all of whose solutions are now methods of their own uses its most common method
+_bymeth=collections.Counter(meth.values())
+for k,r in res.items():
+    for st,l in r.items():
+        if l!='base' and l not in _bymeth:
+            ms=[m for m in _bymeth if m.startswith(l+'_by_')]
+            if ms: r[st]=max(ms,key=lambda m:(_bymeth[m],m))
 json.dump(VERDICTS,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'verdicts.json'),'w'),indent=1,ensure_ascii=False,sort_keys=True)
 BASE={b['id']:b for b in json.load(open(P+'domain/collect/base.json'))}
 DEFS=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json'))) if __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json')) else {}

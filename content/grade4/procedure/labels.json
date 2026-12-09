@@ -558,6 +558,7 @@
   "q38edef1ec8": "quotient|a:w,b:w",
   "q38f4f05e47": "equiv_reduce|k:w,x:frac",
   "q38fe2dbd1f": "equiv_model_next|xs:[frac]",
+  "q393da5962a": "frac_difference|x:mixed,y:mixed",
   "q3952b71ab7": "product|a:w,b:w",
   "q397814b131": "conversion_table|big:s,counts:[w],small:s",
   "q39b59a5322": "mixed_difference|a:s,b:s,unit:s",
@@ -907,6 +908,7 @@
   "q5c00326bc1": "quotient_remainder|a:w,b:w",
   "q5c1f3ba0b8": "frac_compare|x:frac,y:frac",
   "q5cc543cd15": "frac_compare|x:frac,y:frac",
+  "q5cceb87a50": "dec_sum|xs:[dec,whole]",
   "q5cfd164c51": "mixed_order|order:s,xs:[dec,frac,mixed]",
   "q5d015f8251": "product|a:w,b:w",
   "q5d05ec4d8e": "angle_missing_part|known:[w],n:w,whole:w",
@@ -1620,6 +1622,7 @@
   "qa9c86bdfdf": "prime_test|n:w",
   "qaa02a76b98": "quotient|a:w,b:w",
   "qaa068b331d": "quotient_remainder|a:w,b:w",
+  "qaa222ae6f9": "estimate_quotient|a:w,b:w",
   "qaa8436cd6c": "frac_difference|x:mixed,y:frac",
   "qaa9674c5fa": "frac_compare|x:frac,y:frac",
   "qaa9c2ba7ec": "product|a:w,b:w",
@@ -2905,6 +2908,12 @@
    "mixed_to_fraction",
    "sum"
   ],
+  "mixed_sub_from_one_by_mixed_sub": [
+   "frac_add_like",
+   "mixed_add",
+   "mixed_notation",
+   "mixed_sub_from_one"
+  ],
   "mixed_sum": [
    "convert",
    "convert_compound",
@@ -3744,16 +3753,16 @@
    "produces": "which estimate is closer to its value",
    "takes": "an expression x − y (or x + y) in mixed numbers and two estimates of it"
   },
-  "estimate_quotient": {
-   "produces": "roughly how many times the second fits into the first",
-   "takes": "two whole numbers"
-  },
   "estimate_quotient_by_div_fact_remainder": {
    "produces": "roughly how many times the second fits into the first, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
    "takes": "two whole numbers"
   },
-  "estimate_quotient_by_times_ten": {
-   "produces": "roughly how many times the second fits into the first, by a method that also finds their product",
+  "estimate_quotient_by_div_fact_remainder_round": {
+   "produces": "roughly how many times the second fits into the first, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit); and the multiple of that unit nearest the number",
+   "takes": "two whole numbers"
+  },
+  "estimate_quotient_by_round_times_ten": {
+   "produces": "roughly how many times the second fits into the first, by a method that also finds the multiple of that unit nearest the number; and their product",
    "takes": "two whole numbers"
   },
   "expanded": {
@@ -4246,10 +4255,6 @@
   },
   "mixed_sub_from_one": {
    "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
-  },
-  "mixed_sub_from_one_by_frac_compare_same_part": {
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
   },
   "mixed_sub_from_one_by_frac_decompose": {
@@ -5186,7 +5191,7 @@
   "q0bbbbf7cb3.s31adf57f": "counts_units_in",
   "q0be491d1aa.s432aadba": "product",
   "q0c2b8d91ab.s1df19c9b": "frac_compare_common_denominator",
-  "q0c46470b41.sc4780372": "mixed_sub_from_one_by_frac_compare_same_part",
+  "q0c46470b41.sc4780372": "mixed_sub_from_one",
   "q0c46470b41.se3c4529d": "mixed_sub",
   "q0c513d46f5.s384204d1": "prime_test_by_factor_pairs",
   "q0c6a838817.se8d47e9a": "parallel_pairs",
@@ -5727,6 +5732,7 @@
   "q38edef1ec8.sf5964cb5": "base:fact_quotient",
   "q38f4f05e47.sc9d4491e": "equiv_reduce",
   "q38fe2dbd1f.s90fd21a5": "equiv_model_next",
+  "q393da5962a.sc9e775c1": "mixed_sub_from_one_by_mixed_sub",
   "q3952b71ab7.sb8b47069": "product_partial",
   "q397814b131.s34d880ed": "conversion_table",
   "q39b59a5322.s2e043d6d": "mixed_difference",
@@ -6125,7 +6131,7 @@
   "q5a41dc011b.s1a6960b3": "rect_perimeter",
   "q5a41dc011b.sd4328d1f": "rect_perimeter",
   "q5a5c1cb9fd.sae656ec5": "frac_decompose",
-  "q5a6ec116f5.s321dc927": "estimate_quotient_by_times_ten",
+  "q5a6ec116f5.s321dc927": "estimate_quotient_by_round_times_ten",
   "q5a758cc851.s77510062": "equiv_reduce",
   "q5a8c772d81.s80306b86": "how_many_fit_by_unit_times_digit",
   "q5ae0548fc4.sf16250bd": "equiv_show",
@@ -6145,6 +6151,7 @@
   "q5c00326bc1.s1f9c8363": "div_fact_remainder",
   "q5c1f3ba0b8.se481c1d0": "frac_compare_same_part",
   "q5cc543cd15.sd1b8b73e": "frac_compare_common_denominator",
+  "q5cceb87a50.s5ac01c54": "dec_notation",
   "q5cfd164c51.s914e9027": "mixed_order_by_dec_order",
   "q5d015f8251.se1e4c641": "product_partial",
   "q5d05ec4d8e.sad8cfe72": "angle_missing_part",
@@ -7016,6 +7023,7 @@
   "qa9c86bdfdf.sfd76e3fd": "prime_test_by_factors",
   "qaa02a76b98.s07f95a42": "divide",
   "qaa068b331d.se235b885": "divide",
+  "qaa222ae6f9.sd82792eb": "estimate_quotient_by_div_fact_remainder",
   "qaa8436cd6c.se0b9dc1a": "mixed_sub_from_one_by_frac_decompose",
   "qaa9674c5fa.sf77f843a": "frac_compare_common_denominator",
   "qaa9c2ba7ec.s8e6a371b": "product_partial",
@@ -7599,7 +7607,7 @@
   "qdb84890867.s32366cc8": "mixed_sum",
   "qdbb50ca62b.s4d1d4fb9": "nl_choose_line",
   "qdbbbc19629.sf7212550": "convert_compound",
-  "qdbd3528e70.sb69ebdc8": "estimate_quotient_by_div_fact_remainder",
+  "qdbd3528e70.sb69ebdc8": "estimate_quotient_by_div_fact_remainder_round",
   "qdbe9ee501a.sa164b9cd": "frac_compare_benchmark_by_frac_vs_benchmark",
   "qdbee880c5c.s09bae7a6": "frac_compare_common_denominator",
   "qdbee880c5c.s6f6bab79": "frac_compare_common_denominator",
@@ -8180,7 +8188,6 @@
    "mixed_sub_count_down",
    "mixed_sub_count_up",
    "mixed_sub_from_one",
-   "mixed_sub_from_one_by_frac_compare_same_part",
    "mixed_sub_improper"
   ],
   "q0daeb10a99": [
@@ -13305,6 +13312,10 @@
   "q38f4f05e47.sc9d4491e.s2": "equiv_reduce",
   "q38fe2dbd1f.s90fd21a5.s1": "equiv_model_next",
   "q38fe2dbd1f.s90fd21a5.s2": "equiv_model_next",
+  "q393da5962a.sc9e775c1.s1": "base",
+  "q393da5962a.sc9e775c1.s2": "take_away",
+  "q393da5962a.sc9e775c1.s3": "mixed_add",
+  "q393da5962a.sc9e775c1.s4": "mixed_sub",
   "q3952b71ab7.sb8b47069.s1": "base",
   "q3952b71ab7.sb8b47069.s2": "unit_times_unit",
   "q3952b71ab7.sb8b47069.s3": "from_unit_counts",
@@ -14793,7 +14804,7 @@
   "q5a6ec116f5.s321dc927.s1": "round",
   "q5a6ec116f5.s321dc927.s2": "round",
   "q5a6ec116f5.s321dc927.s3": "times_ten",
-  "q5a6ec116f5.s321dc927.s4": "estimate_quotient",
+  "q5a6ec116f5.s321dc927.s4": "estimate_quotient_by_round_times_ten",
   "q5a758cc851.s77510062.s1": "base",
   "q5a758cc851.s77510062.s2": "equiv_reduce",
   "q5a8c772d81.s80306b86.s1": "unit_times_digit",
@@ -14855,6 +14866,9 @@
   "q5cc543cd15.sd1b8b73e.s2": "equiv_with_denominator",
   "q5cc543cd15.sd1b8b73e.s3": "equiv_with_denominator",
   "q5cc543cd15.sd1b8b73e.s4": "frac_compare_same_part",
+  "q5cceb87a50.s5ac01c54.s1": "dec_notation",
+  "q5cceb87a50.s5ac01c54.s2": "dec_notation",
+  "q5cceb87a50.s5ac01c54.s3": "dec_notation",
   "q5cfd164c51.s914e9027.s1": "decimal_to_fraction",
   "q5cfd164c51.s914e9027.s2": "equiv_scale",
   "q5cfd164c51.s914e9027.s3": "to_mixed",
@@ -17930,6 +17944,8 @@
   "qaa068b331d.se235b885.s7": "base",
   "qaa068b331d.se235b885.s8": "base",
   "qaa068b331d.se235b885.s9": "div_fact_remainder",
+  "qaa222ae6f9.sd82792eb.s1": "estimate_quotient_by_round_times_ten",
+  "qaa222ae6f9.sd82792eb.s2": "div_fact_remainder",
   "qaa8436cd6c.se0b9dc1a.s1": "frac_decompose",
   "qaa8436cd6c.se0b9dc1a.s2": "take_away",
   "qaa8436cd6c.se0b9dc1a.s3": "mixed_add",
