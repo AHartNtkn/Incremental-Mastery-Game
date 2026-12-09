@@ -1136,33 +1136,6 @@
    ]
   },
   {
-   "id": "rounded_u(n, u)#1",
-   "title": "rounded_u(n, u)#1: the first method",
-   "newUnit": "rounded_u(n, u)#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rounded_u(n, u)#1"
-   ],
-   "takes": [
-    "n",
-    "u"
-   ],
-   "produces": "rounded_u",
-   "own_rules": [
-    "cnt.next",
-    "pv.compose",
-    "pv.next_digit",
-    "pv.place_of_unit",
-    "pv.tens_count",
-    "rnd.decide_down"
-   ],
-   "problems": 130,
-   "case_uses": [
-    "digit_value(g, n)"
-   ]
-  },
-  {
    "id": "expr_value(expr)",
    "title": "expr_value(expr)",
    "newUnit": "expr_value(expr)",
@@ -1891,6 +1864,33 @@
    ]
   },
   {
+   "id": "rounded_u(n, u)#1",
+   "title": "rounded_u(n, u)#1: the first method",
+   "newUnit": "rounded_u(n, u)#1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rounded_u(n, u)#1"
+   ],
+   "takes": [
+    "n",
+    "u"
+   ],
+   "produces": "rounded_u",
+   "own_rules": [
+    "cnt.next",
+    "pv.compose",
+    "pv.next_digit",
+    "pv.place_of_unit",
+    "pv.tens_count",
+    "rnd.decide_down"
+   ],
+   "problems": 130,
+   "case_uses": [
+    "digit_value(g, n)"
+   ]
+  },
+  {
    "id": "shape_angle_classify(shape)",
    "title": "shape_angle_classify(shape)",
    "newUnit": "shape_angle_classify(shape)",
@@ -2560,28 +2560,6 @@
    ]
   },
   {
-   "id": "full_groups_of_total(size, total)",
-   "title": "full_groups_of_total(size, total)",
-   "newUnit": "full_groups_of_total(size, total)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "full_groups_of_total(size, total)"
-   ],
-   "takes": [
-    "size",
-    "total"
-   ],
-   "produces": "full_groups_of_total",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit"
-   ],
-   "problems": 1
-  },
-  {
    "id": "groups_model_value(model)",
    "title": "groups_model_value(model)",
    "newUnit": "groups_model_value(model)",
@@ -3195,29 +3173,6 @@
     "pv.term"
    ],
    "problems": 14
-  },
-  {
-   "id": "fit_count(A, s)~9b264e",
-   "title": "fit_count(A, s)~9b264e",
-   "newUnit": "fit_count(A, s)~9b264e",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "fit_count(A, s)~9b264e"
-   ],
-   "takes": [
-    "A",
-    "s"
-   ],
-   "produces": "fit_count",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit_2"
-   ],
-   "problems": 1
   },
   {
    "id": "less_by(d, n)",
@@ -4502,28 +4457,6 @@
    "case_uses": [
     "model_value(model)#1"
    ]
-  },
-  {
-   "id": "estimate_quotient(a, b)",
-   "title": "estimate_quotient(a, b)",
-   "newUnit": "estimate_quotient(a, b)",
-   "composite": false,
-   "prereqs": [
-    "quotient_ab(a, b)#2",
-    "rounded_u(n, u)#1"
-   ],
-   "components": [
-    "estimate_quotient(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "estimate_quotient",
-   "own_rules": [
-    "pv.count_units"
-   ],
-   "problems": 1
   },
   {
    "id": "factor_pair_count(n)",
@@ -6230,9 +6163,9 @@
   }
  ],
  "notes": [
-  "261 skills from 2298 collected problems of 537 forms; 354 edges where a skill's solutions use another, 315 after transitive reduction (P steps 3-4)",
+  "258 skills from 2298 collected problems of 537 forms; 349 edges where a skill's solutions use another, 310 after transitive reduction (P steps 3-4)",
   "141 skills joined into others solved by the same method",
-  "38 one-problem skills left out as quirks; 5 one-problem skills await the material's verdict",
+  "41 one-problem skills left out as quirks; 0 one-problem skills await the material's verdict",
   "186 form-and-method pairs are practice of the skills they use, not skills",
   "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'rel.flip', 'test.greater', 'test.less']",
   "calls that are a form's whole solution: ['add_many', 'column_add_many', 'column_sub', 'compare', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'insert_all', 'make_wholes', 'missing_part_of', 'multiply', 'quotient', 'round_digit', 'round_half', 'sub_any']",

@@ -478,7 +478,17 @@ def build(fams, items, P, subject="?"):
     for c in pending.values():
         c["problems_without_it"] = sorted(c["problems_without_it"] - c["problems_with_the_step"])
         c["problems_with_the_step"] = sorted(c["problems_with_the_step"])
-    build.candidates += [c for c in pending.values() if c["problems_without_it"]]
+    # one entry per key: a key already listed inside one form gains these problems
+    listed = {c["case"]: c for c in build.candidates}
+    for c in pending.values():
+        if not c["problems_without_it"]:
+            continue
+        if c["case"] in listed:
+            m = listed[c["case"]]
+            m["problems_with_the_step"] = sorted(set(m["problems_with_the_step"]) | set(c["problems_with_the_step"]))
+            m["problems_without_it"] = sorted((set(m["problems_without_it"]) | set(c["problems_without_it"])) - set(m["problems_with_the_step"]))
+        else:
+            build.candidates.append(c)
     rep = {}
     for g in final:
         r = sorted(g, key=lambda v: (-len(reg[sid[v]]["where"]), v))[0]

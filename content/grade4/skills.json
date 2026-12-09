@@ -4457,44 +4457,6 @@
     "m"
    ]
   },
-  "estimate_quotient(a, b)": {
-   "case_uses": [],
-   "contains": [
-    "quotient_ab(a, b)#2",
-    "rounded_u(n, u)#1"
-   ],
-   "givens": {
-    "a": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "b": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "pv.count_units"
-   ],
-   "produces": "estimate_quotient",
-   "sampled": [
-    "e68db20a041f889c5b9ae000593f9424762d22887ddcd239755f3734e3bfb038"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ]
-  },
   "expanded(n)": {
    "case_uses": [],
    "contains": [
@@ -5154,45 +5116,6 @@
     "8e3eef328b66b6ab63f61e2ed2b455e17e779b2b09636fb38cbd726174868435",
     "c6752cd4ff139377255d53f5266f4111182f065cfbd71bce1aaad28f3bf0b26f",
     "d90ecbb084bf5301f8c8bad577f6d44f62548e9a005e41f51fdd7457cd4048a0"
-   ],
-   "takes": [
-    "A",
-    "s"
-   ]
-  },
-  "fit_count(A, s)~9b264e": {
-   "case_uses": [],
-   "contains": [
-    "digit_value(g, n)",
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "A": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "s": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "div.decide_divide",
-    "div.qdigit_2"
-   ],
-   "produces": "fit_count",
-   "sampled": [
-    "84a9e954f90263936c901a0b9b0c89eff365c41d19bad636c0bf97b975efbda2"
    ],
    "takes": [
     "A",
@@ -6327,40 +6250,6 @@
    ],
    "takes": [
     "words"
-   ]
-  },
-  "full_groups_of_total(size, total)": {
-   "case_uses": [],
-   "contains": [
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "size": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "total": {
-     "written": [
-      "writing"
-     ]
-    }
-   },
-   "own_steps": [
-    "div.decide_divide",
-    "div.qdigit"
-   ],
-   "produces": "full_groups_of_total",
-   "sampled": [
-    "fb2738efbf87b841231d6f67f3fb22469144a5e4a1505075c8fd3cb1903d0169"
-   ],
-   "takes": [
-    "size",
-    "total"
    ]
   },
   "groups_model_of(k, x)": {
