@@ -1,0 +1,8 @@
+// The component library: each skill's component, by subject and skill id (interfaces/README.md, "The library
+// is kept apart from the skill graph"; note 169). A maker adds its component's module here; the orchestrator
+// keeps the library in order. A subject is finished when every skill of its graph has an entry.
+import type { AnyDef } from "./framework";
+
+export const LIBRARY: Record<string, Record<string, AnyDef>> = {
+  grade4: {},
+};

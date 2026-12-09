@@ -1,0 +1,97 @@
+// The framework that makes components fit inside each other (note 169; interfaces/README.md, "A skill's
+// component goes wherever the skill goes"). Subject-free.
+//
+// A component is one skill's interface: its state starts from the problem's givens alone, every drop is one
+// step and is recorded as it is made, a contained skill's component is held inside the caller's state and
+// drawn there by its own drawing (dragology's `embed`), and the component names the piece of its state that
+// is its result. Nothing here judges a step or a result: the interfaces stage judges own steps by the
+// subject's rules (engine/rules.ts) and the result by the skill's checker. Nothing here blocks a move.
+
+import type { Draggable, DraggableProps, Svgx } from "dragology";
+
+/** A value as the subject's rules take it (numbers, strings, lists, figures as plain data). */
+export type Value = unknown;
+export type Givens = Record<string, Value>;
+
+/** One drop. `own`: one of the skill's own steps, its rule applied to `inputs` leaving `result`. `call`: the
+ *  caller's step that starts a contained skill's component on `givens`, held at `calls[at]`. */
+export type StepRecord =
+  | { kind: "own"; rule: string; inputs: Value[]; result: Value }
+  | { kind: "call"; skill: string; at: string; givens: Givens };
+
+/** What every component's state holds besides its own pieces: which skill it is, the records of the drops
+ *  made in it, in order, and the states of the contained components it has called, by place. */
+export type ComponentState = {
+  skill: string;
+  steps: StepRecord[];
+  calls: Record<string, ComponentState>;
+};
+
+/** One skill's component, as its maker builds it (procedure/tasks.md job 4). */
+export interface ComponentDef<S extends ComponentState = ComponentState> {
+  /** The skill's id in the subject's graph (dag.json, skills.json). */
+  skill: string;
+  /** The starting state, from the givens alone (P step 5 rule 3: nothing worked out). Use `begin`. */
+  start(givens: Givens): S;
+  /** The drawing, with a drag spec on each piece the player can move. Every target state is built with
+   *  `own` or `call`, so no drop changes the state without its record. Contained components are drawn
+   *  with `drawCall`. */
+  draggable: Draggable<S>;
+  /** The piece that is the answer, once one has been made (interfaces/README.md: "the end state they reach
+   *  is their answer"). */
+  result(state: S): Value | undefined;
+}
+
+/** Any skill's component, whatever its own state's pieces (a caller holds it without knowing them). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AnyDef = ComponentDef<any>;
+
+/** The fields every starting state has. */
+export function begin<P extends object>(skill: string, pieces: P): P & ComponentState {
+  return { ...pieces, skill, steps: [], calls: {} };
+}
+
+/** The state a drop that applies one of the skill's own steps leads to: `next` (the pieces after the step),
+ *  with the step's record appended. A wrong step is recorded the same way as a right one. */
+export function own<S extends ComponentState>(state: S, rule: string, inputs: Value[], result: Value, next: Partial<S> = {}): S {
+  return { ...state, ...next, steps: [...state.steps, { kind: "own", rule, inputs, result }] };
+}
+
+/** The state a drop that calls a contained skill leads to: that skill's component started on `givens` and
+ *  held at `calls[at]`, with the call's record appended. `at` is a place name the caller chooses, unique
+ *  in its state. */
+export function call<S extends ComponentState>(state: S, def: AnyDef, at: string, givens: Givens, next: Partial<S> = {}): S {
+  if (state.calls[at]) throw new Error(`${state.skill}: a call is already held at ${at}`);
+  return {
+    ...state, ...next,
+    steps: [...state.steps, { kind: "call", skill: def.skill, at, givens }],
+    calls: { ...state.calls, [at]: def.start(givens) },
+  };
+}
+
+/** Draw the contained component held at `calls[at]` inside the caller, by its own drawing. Its drags and
+ *  state changes are lifted back into the caller's state (dragology `embed`). */
+export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def: AnyDef, at: string): Svgx {
+  const embed = props.embed as unknown as (d: Draggable<ComponentState>, path: readonly string[]) => Svgx;
+  return embed(def.draggable as Draggable<ComponentState>, ["calls", at]);
+}
+
+/** The result of the contained component held at `at`, once it has one. */
+export function callResult(state: ComponentState, def: AnyDef, at: string): Value | undefined {
+  const s = state.calls[at];
+  return s ? def.result(s) : undefined;
+}
+
+/** Every record of an attempt, each with the chain of skills it was made in (outermost first): the record
+ *  C3 of note 169 asks for. Records of a contained component follow the call that started it. */
+export type Placed = { chain: string[]; record: StepRecord };
+
+export function records(state: ComponentState, chain: string[] = []): Placed[] {
+  const here = [...chain, state.skill];
+  const out: Placed[] = [];
+  for (const r of state.steps) {
+    out.push({ chain: here, record: r });
+    if (r.kind === "call" && state.calls[r.at]) out.push(...records(state.calls[r.at], here));
+  }
+  return out;
+}

@@ -1,0 +1,112 @@
+# 169. How components fit inside each other
+
+**Status:** answered (Claude, 2026-12-09). Governs: the component library's framework
+(`interfaces/src/library/`), what a component maker builds and hands back (procedure/tasks.md job 4),
+and what the problems, interfaces and durations stages read from a component.
+
+**Why it was asked.** The skills of a graph built by `procedure/dag.py` are a form and a method: each one
+takes named givens, produces a result judged by a named checker, contains other skills, and applies some
+rules of the step library as its own steps (`skills.json`). The interfaces text says a contained skill's
+component sits inside the calling skill's interface, and that "one framework makes components fit inside
+each other". No such framework existed. The library held templates filled in per step type, which
+note 163 §4 found fail its test 1. So the question is what a component is, for a skill of that shape,
+such that each component can be built on its own by one maker and every skill's interface is still
+assembled from the components that already exist.
+
+## 1. The constraints
+
+From the accepted text (interfaces/README.md, P, design.md, tasks.md), and from note 163 §3, which
+works out the tests every component is judged by:
+
+- **(C1)** "Each skill has its component in the library, and what that component is follows from the
+  skill's own definition. When one skill's work calls another, the called skill's component sits inside
+  the calling skill's interface, and the player does that step with it there just as in its own lessons."
+- **(C2)** "Components work on any values. A component carries out its skill on whatever values the
+  problem and the player give it, judged by the skill's own rule, never by a stored solution."
+- **(C3)** "Every drag is one step, so the interface records, for every attempt, which steps were taken,
+  which went wrong and how long each took."
+- **(C4)** "Any valid route counts ... the stored solution is a guide, never the only accepted route."
+  "Every problem is something the player builds or carries out with the pieces on the screen, and the
+  end state they reach is their answer."
+- **(C5)** P step 5 rules 1 to 3: a move does what the rule does to whatever it's given, and a wrong move
+  isn't blocked; nothing gives the answer away; what the player must work out starts out not worked out.
+- **(C6)** "The walkthrough spells out only the steps the problem is about. Steps that use skills the
+  player already has are left for them to do without instructions." "The worked example is shown in the
+  same interface as the problems."
+- **(C7)** tasks.md job 4: whoever builds one skill's component sees the skill's definition and the
+  component library, never the collected problems or solutions.
+- **(C8)** Note 163 §3, tests 1 to 6.
+
+## 2. What follows
+
+**A component starts from the givens alone (C2, C5 rule 3).** A component is a function from a problem's
+givens to a starting state. Nothing else enters it: not the result, not a worked solution. So the same
+component poses any problem of its skill, and what the player must work out starts out not worked out.
+
+**The answer is a piece of the end state (C4).** The component says which piece of its state is its
+result, if one has been made. A problem is passed when the skill's checker (`produces`) accepts that
+result on the problem's givens. Nothing about the route is checked, so any valid route counts.
+
+**Every drop is one step, of one of two kinds (C3, C1).** In a skill's own interface, each drop either
+applies one of the skill's own steps, or works inside a contained skill's component. A drop that applies
+an own step names its rule, the values it acted on, and the result it left. That is the record C3 asks
+for, and the rule's own judgment (`Rules.judge`, the step library run as the game runs it) marks it
+right, wrong, or outside the rule. The mark is recorded and never blocks the drop (C5 rule 1). A drop
+inside a contained component is that component's own step, recorded by it in the same way, so the
+record of a whole attempt is a tree: each record sits under the chain of skills it was made in. Blame
+and credit go to the skill whose rule a wrong record names.
+
+**A contained skill is called, not copied (C1).** The calling component holds the contained component's
+whole state at a place in its own state, and draws it there with that component's own drawing.
+Dragology's `embed(draggable, path)` does exactly this: the contained component's drags and state
+changes are lifted back into the caller's state unchanged. So a contained component acts the same
+everywhere it appears (note 163 test 5), and it never needs to know who called it. What the caller
+supplies is the givens of the call, which are pieces of its own state. Which pieces the call works on is
+part of the caller's step that makes the call (P: a step that only decides what a step works on belongs
+to the skill whose solution contains it). It is recorded as a call record naming the contained skill and
+the values passed. When the call's own result is made, that piece is available to the caller.
+
+**A choice between methods is a component like any other.** A `choose:` skill contains the skills of the
+methods it chooses between. Its component offers each method's component, and the player's step is which
+one to call. This is the same call record, so the framework needs nothing extra for it.
+
+**The walkthrough and the worked example need only the record (C6).** Each record names the skill it was
+made in. A walkthrough shows instructions for the records whose skill the problem is about and leaves
+the others to the player. So these need no field of their own in a component.
+
+**What a maker builds (C7).** One module per skill: its skill id, its starting state from the givens,
+its drawing with drags, and its result. The module uses the components of the skills it contains from
+the library, never a copy of them. A maker sees the skill's definition, the definitions of the skills it
+contains, the words and signatures of its own steps' rules, and the library. A judge tool answers, for
+any rule, values and result, whether the rule gives that result, so the maker can check moves without
+seeing any stored solution.
+
+## 3. The contract
+
+In `interfaces/src/library/framework.ts`:
+
+- `ComponentState`: any plain object with `steps`, the records of the drops made in this component, in
+  order.
+- `StepRecord`: either `{kind: "own", rule, inputs, result}` or `{kind: "call", skill, at, givens}`. `at`
+  is where in the state the contained component's state is held.
+- `ComponentDef<S>`: `{skill, start(givens): S, draggable: Draggable<S>, result(state): value | undefined}`.
+- `own(state, rule, inputs, result, next)`: the state a drop leads to, with the own-step record
+  appended. A component's drag specs build their target states with it, so a drop can't change the state
+  without recording the step.
+- `call(state, def, at, givens)`: the state with the contained component started on those givens at
+  `at`, and the call record appended.
+- `records(def, state)`: the tree of records in an end state, each with the chain of skills it was made
+  in. The interfaces stage judges the own-step records with `Rules.judge` and the end state with the
+  checker.
+
+The library's index maps each skill id to its component. A subject is finished when every skill of its
+graph is in the index (interfaces/README.md, "The library is kept apart from the skill graph").
+
+## 4. What this leaves open
+
+- **What kind of value each given is.** `skills.json` names each given but not its sort, so a maker
+  can't tell a whole number from a figure. The skill side's definitions add each given's sorts (asked
+  of the solver-handoff thread on 2026-12-09).
+- **Guessing (note 163 test 6, design.md "How rarely guessing can pass").** It is measured over an item,
+  the problems posed together, by the interfaces stage. A component's part is only to be the design
+  guessing beats least among those that pass tests 1 to 5.

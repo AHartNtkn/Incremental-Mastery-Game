@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""What one component maker is given (procedure/tasks.md job 4; note 169), and the judge it checks moves with.
+
+    python3 procedure/component_brief.py <subject> brief <skill id>          # the maker's brief, as markdown
+    python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
+    python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
+    python3 procedure/component_brief.py <subject> todo                      # skills with no component yet, contained ones first
+
+The brief is written by code from what may cross to the making side (tasks.md, "What crosses between
+them"): the skill's definition and those of the skills it contains (skills.json), the player-facing words
+of its own steps (names.json), each own step's signature (its role and arity, from the step library, with
+no comment or example from it), and the library's index. Nothing from the collected problems or their
+solutions is read. `judge` and `sorts` answer only a verdict, so a maker can try a rule on values of its
+own without seeing the step library's source.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "procedure"))
+import construct  # noqa: E402
+
+# What a maker reads, by path and paragraph title; the brief names them and pastes none of them (CLAUDE.md,
+# "Briefing another thread").
+GOVERNING = [
+    ("procedure/P.md", ["Step 5: build each skill's component", "Every skill can be done with pieces",
+                        "Methods don't assume what a skill looks like"]),
+    ("interfaces/README.md", ["every paragraph"]),
+    ("docs/theory/163-tests-a-component-is-judged-by.md", ["§3, the tests a component is judged by"]),
+    ("docs/theory/169-how-components-fit-inside-each-other.md", ["§2 and §3, the framework's contract"]),
+    ("CLAUDE.md", ["One thing at a time", "Makers focus; the orchestrator keeps the library", "Would you be proud of it?"]),
+]
+# What a maker never opens (tasks.md jobs 1 to 3 and "What crosses between them").
+NEVER = ["content/<subject>/procedure/ (all of it: the collected problems, their solutions, the step library's source and the skill side's tools)",
+         "content/<subject>/dag.json notes", "docs/theory/archive/ answers about this subject's sources"]
+
+
+def load(subject):
+    c = ROOT / "content" / subject
+    skills = json.loads((c / "skills.json").read_text())
+    names = json.loads((c / "names.json").read_text())
+    P = construct.signature(c / "procedure")
+    return skills, names, P
+
+
+def library_index(subject):
+    """The skill ids the library has a component for (interfaces/src/library/index.ts)."""
+    src = (ROOT / "interfaces/src/library/index.ts").read_text()
+    m = re.search(rf"{re.escape(subject)}\s*:\s*\{{(.*?)\}}", src, re.S)
+    return set(re.findall(r'"([^"]+)"\s*:', m.group(1))) if m else set()
+
+
+def signature(P, rule):
+    pr = P.PRODUCTIONS.get(rule)
+    if pr is None:
+        return "not in the step library"
+    arity = pr.get("arity")
+    return f"role {pr.get('role')}, " + (f"{arity} input{'s' if arity != 1 else ''}" if arity is not None else "any number of inputs")
+
+
+def definition(sid, d, names, P):
+    takes = ", ".join(d["takes"]) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
+    lines = [f"- takes: {takes}",
+             f"- produces: a result judged by the checker `{d['produces']}`" if "produces" in d else "- produces: (none listed)",
+             f"- contains: {', '.join(f'`{x}`' for x in d['contains']) or 'no other skill'}"]
+    for r in d.get("own_steps", []):
+        lines.append(f"- own step `{r}`: \"{names['types'].get(r, '(no words yet)')}\"; {signature(P, r)}")
+    if sid.startswith("choose:"):
+        lines.append("- its step is choosing which of the skills it contains to use")
+    return "\n".join(lines)
+
+
+def brief(subject, sid):
+    skills, names, P = load(subject)
+    defs = skills["skills"]
+    if sid not in defs:
+        sys.exit(f"{subject} has no skill {sid!r}")
+    d, have = defs[sid], library_index(subject)
+    out = [f"# Build the component of one {subject} skill: `{sid}`", "",
+           "Your whole job is this one component (procedure/tasks.md job 4). Read these first, and build to them:", ""]
+    out += [f"- `{p}`: " + "; ".join(f"\"{t}\"" if not t.startswith(("§", "every")) else t for t in ts) for p, ts in GOVERNING]
+    out += ["", "Never open: " + "; ".join(x.replace("<subject>", subject) for x in NEVER) + ".", "",
+            "## The skill", "", definition(sid, d, names, P), ""]
+    if d["contains"]:
+        out += ["## The skills it contains", "",
+                "Use each one's component from the library inside yours (`call`, `drawCall`); never copy it.", ""]
+        for c in d["contains"]:
+            out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
+                    definition(c, defs[c], names, P), ""]
+    out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"]) + ".", "",
+            "## What you hand back", "",
+            f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
+            f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
+            "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
+            "and checks each move's record with the judge.",
+            f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
+            "- If no component can pass note 163 tests 1 and 2 for this skill, build nothing and report the skill and why.", ""]
+    return "\n".join(out)
+
+
+def module_name(sid):
+    """A file name for a skill id: its characters kept where a path allows them."""
+    return re.sub(r"[^A-Za-z0-9_.~#-]+", "_", sid).strip("_").replace("#", "-m")
+
+
+def main(argv):
+    if len(argv) < 2:
+        sys.exit(__doc__)
+    subject, cmd, rest = argv[0], argv[1], argv[2:]
+    if cmd == "brief" and len(rest) == 1:
+        print(brief(subject, rest[0]))
+    elif cmd == "judge" and len(rest) == 3:
+        _, _, P = load(subject)
+        print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
+    elif cmd == "sorts" and len(rest) == 1:
+        _, _, P = load(subject)
+        print(json.dumps(construct.sorts_of(P, json.loads(rest[0]))))
+    elif cmd == "todo" and not rest:
+        skills, _, _ = load(subject)
+        have = library_index(subject)
+        # a component uses those of the skills it contains, so they come first
+        import graphlib
+        order = graphlib.TopologicalSorter({s: d["contains"] for s, d in skills["skills"].items()}).static_order()
+        todo = [s for s in order if s not in have]
+        print("\n".join(todo))
+        print(f"{len(todo)} of {len(skills['skills'])} skills have no component", file=sys.stderr)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
