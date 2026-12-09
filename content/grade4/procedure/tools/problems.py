@@ -35,9 +35,11 @@ graph's own rules (procedure/dag.py Classifier), and checks the problem against 
     skill's `sampled` (procedure/definitions.py), so the collected problems are never read.
   - No problem repeats another of the set.
 
-Over the set the stage reports, without refusing, the skill's cases no problem shows (how its givens are
-written together with the skills its solutions use, and each outcome of each of its own decisions, as the
-collected problems show them), and SHORT by n where a player who has just opened the lesson and learns
+Over the set the stage reports, without refusing, the skill's cases no problem shows, as the collected
+problems show them: each way its givens are written, each combination of its own steps and the other skills
+one of its occurrences takes (an occurrence: a collected problem of the skill, or a step of a larger one that
+uses the skill as a whole, whose solution beneath it starts from that step's inputs), and each outcome of each
+of its own decisions, and SHORT by n where a player who has just opened the lesson and learns
 nothing more can be posed fewer than POOL_PROBLEMS problems (procedure/prereqs.py floor; theory/129). Seed 1,
 the worked example, is the problem that shows the most of the skill among those the lesson can open on.
 
@@ -108,21 +110,30 @@ def _compute():
     if graph["nodes"] != stored["nodes"]:
         raise SystemExit("dag.json is not the graph the collected problems give: rerun the dag stage first")
     nodes = {n["id"]: n for n in graph["nodes"]}
-    cases, outcomes = {}, {}
+    cases, outcomes, written = {}, {}, {}
+    for v, fs in C.node_families.items():
+        written[v] = {_written(fams[f]) for f in fs if f in fams}
     for qid, q in items.items():
         if not D.outside(q):
             continue
         fam = fams[q["family"]]
         for r, tr in zip(C.sort(fam, q["traces"]), q["traces"]):
-            if r["skill"] is None:
-                continue
-            v = r["skill"]
-            cases.setdefault(v, set()).add((_written(fam), tuple(r["uses"])))
-            own = set(nodes[v].get("own_rules", []))
-            for s in tr["steps"]:
-                if s.get("kind") == "decision" and s["rule"] in own:
-                    outcomes.setdefault(v, set()).add((s["rule"], key(s["result"])))
-    return {"known": known, "classifier": C, "cases": cases, "outcomes": outcomes}
+            # every occurrence of a skill is one of its cases: a problem of it, or a step of a larger problem that
+            # uses it as a whole (its solution beneath that step starts from the step's inputs)
+            for o in ([r] if r["skill"] else []) + r["inside"]:
+                v = o["skill"]
+                cases.setdefault(v, set()).add(_case(nodes[v], o))
+                own = set(nodes[v].get("own_rules", []))
+                for s in tr["steps"]:
+                    if s.get("kind") == "decision" and s["rule"] in own:
+                        outcomes.setdefault(v, set()).add((s["rule"], key(s["result"])))
+    return {"known": known, "classifier": C, "cases": cases, "outcomes": outcomes, "written": written}
+
+
+def _case(node, o):
+    """A case of a skill: which of its own steps one occurrence of it takes and which other skills it uses (P
+    "Find skills by solving problems": what a problem gives can make it need a step others don't)."""
+    return (tuple(sorted(set(o["own"]) & set(node.get("own_rules", [])))), tuple(o["uses"]))
 
 
 def _written(fam):
@@ -243,7 +254,8 @@ def solve(nid, givens):
         return {"givens": q["givens"], "traces": traces, "needs": needs, "checker": fam["checker"],
                 "sampled": digest(q["givens"]) in _sampled(),
                 "others": sorted({r["skill"] for i, r in enumerate(sorted_) if i not in mine and r["skill"]}),
-                "written": _written(fam), "uses": sorted(used - {nid})}
+                "written": _written(fam), "uses": sorted(used - {nid}),
+                "cases": {_case(nodes[nid], o) for i in mine for o in [sorted_[i]] + sorted_[i]["inside"] if o["skill"] == nid}}
     # not this skill's: say what it is instead, in the graph's own names
     got = sorted({r["skill"] for _, _, rs in tried for r in rs if r["skill"]})
     if got:
@@ -355,11 +367,13 @@ def build_set(nid, nodes):
         for n, e in enumerate(seeds, 1):
             e["seed"] = n
     st = state()
-    have_cases = {(r["written"], tuple(r["uses"])) for r in shown}
+    have_cases = set().union(*[r["cases"] for r in shown]) if shown else set()
+    have_written = {r["written"] for r in shown}
     have_out = {(s["rule"], key(s["result"])) for r in shown for tr in r["traces"] for s in tr["steps"]
                 if s.get("kind") == "decision" and s["rule"] in own}
-    uncovered = sorted(f"givens written ({', '.join(f'{g}: {w}' for g, w in wr)}), using {', '.join(us) if us else 'no other skill'}"
-                       for wr, us in st["cases"].get(nid, set()) - have_cases)
+    uncovered = sorted(f"givens written ({', '.join(f'{g}: {w}' for g, w in wr)})" for wr in st["written"].get(nid, set()) - have_written)
+    uncovered += sorted(f"own steps {', '.join(o) if o else 'none'}, using {', '.join(us) if us else 'no other skill'}"
+                        for o, us in st["cases"].get(nid, set()) - have_cases)
     uncovered += sorted(f"{r} → {json.loads(o)}" for r, o in st["outcomes"].get(nid, set()) - have_out)
     posable = PR.floor([e.get("needs") for e in seeds])
     return {"node": nid, "seeds": seeds, "uncovered": uncovered,

@@ -174,6 +174,9 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
     reg[k]["own"] += len(own)
     reg[k]["rules"].update(s["rule"] for s in own)
     reg[k]["where"].add(where)
+    if getattr(skill_of, "log", None) is not None:
+        # every level's own steps, for a reader that needs each occurrence of a skill (Classifier.sort)
+        skill_of.log.append((k, frozenset(s["rule"] for s in own)))
     if c is None:
         # what a solution does at its own level: its own steps' rules and the forms its other steps use as a whole
         skill_of.last_own = (frozenset(s["rule"] for s in own), frozenset(u[1] if u[0] == "choose" else u[0] for u in used))
@@ -671,16 +674,34 @@ class Classifier:
                 out.add(u)
         return out
 
+    def uses_of(self, k):
+        """The graph's nodes a solution key uses, and what in it no skill covers."""
+        uses, unknown = set(), []
+        for u in k[1]:
+            for x in self.resolve(self.mapu(u)):
+                y = self.node(x) if x is not None else None
+                if y is None and (x is None or x not in self.ids or self.ids[x] not in self.dropped):
+                    unknown.append(f"a way of solving {(u[1] if u[0] == 'choose' else u[0])[0]} no collected problem uses")
+                elif y is not None:
+                    uses.add(y)
+        return self.spliced(uses), unknown
+
     def sort(self, family, traces):
-        """[{"skill": node or None, "uses": [nodes], "practice": bool, "unknown": [what no skill covers]}] for
-        each worked solution of a problem of `family` (a family as families.json states one: checker, givens,
-        notation), in the order given."""
+        """[{"skill": node or None, "uses": [nodes], "own": [its own steps' rules], "practice": bool, "unknown":
+        [what no skill covers], "inside": [{"skill", "own", "uses"} for every skill a step of it uses as a whole,
+        at any depth]}] for each worked solution of a problem of `family` (a family as families.json states one:
+        checker, givens, notation), in the order given."""
         form = form_of(family)
         out, first = [], None
         for n, tr in enumerate(traces):
             scratch = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
-            k = skill_of(form, tr["steps"], Tree(tr), None, self.by_call, self.by_rule, self.base, scratch, "new",
-                         self.size, self.quirk, self.canon)
+            skill_of.log = []
+            try:
+                k = skill_of(form, tr["steps"], Tree(tr), None, self.by_call, self.by_rule, self.base, scratch, "new",
+                             self.size, self.quirk, self.canon)
+                log = skill_of.log
+            finally:
+                skill_of.log = None
             own = skill_of.last_own
             if first is None:
                 first, label = (k, own), "first"
@@ -689,24 +710,21 @@ class Classifier:
             else:
                 label = tr.get("method", f"way {n + 1}")
                 label = label.split(" by ", 1)[1] if " by " in label else label
-            uses, unknown = set(), []
-            for u in k[1]:
-                for x in self.resolve(self.mapu(u)):
-                    y = self.node(x) if x is not None else None
-                    if y is None and (x is None or x not in self.ids or self.ids[x] not in self.dropped):
-                        unknown.append(f"a way of solving {(u[1] if u[0] == 'choose' else u[0])[0]} no collected problem uses")
-                    elif y is not None:
-                        uses.add(y)
-            uses = self.spliced(uses)
+            uses, unknown = self.uses_of(k)
             # a form and method is a skill or practice as a whole (build: its solutions' own steps summed)
             M = self.merged(k, label)
             skill = None if M in self.practice else self.node(M)
             if skill is None and M not in self.practice and M not in self.ids and scratch[k]["own"]:
                 unknown.append("its own steps are a way of solving its form that no collected problem uses")
-            out.append({"skill": skill, "uses": sorted(uses - {skill}), "practice": skill is None and not unknown,
-                        "unknown": unknown, "form": form})
+            inside = []
+            for kk, rules in log[:-1]:
+                MM = self.merged(kk)
+                y = None if MM in self.practice else self.node(MM)
+                if y is not None:
+                    inside.append({"skill": y, "own": sorted(rules), "uses": sorted(self.uses_of(kk)[0] - {y})})
+            out.append({"skill": skill, "uses": sorted(uses - {skill}), "own": sorted(log[-1][1]),
+                        "practice": skill is None and not unknown, "unknown": unknown, "form": form, "inside": inside})
         return out
-
 
 def run(subject):
     subject = pathlib.Path(subject)
