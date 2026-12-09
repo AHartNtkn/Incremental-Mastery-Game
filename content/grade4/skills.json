@@ -339,7 +339,8 @@
     "times_ten"
    ],
    "contains": [
-    "mixed_add"
+    "mixed_add",
+    "times_ten"
    ],
    "own_steps": [],
    "produces": "the area of the border left showing",
@@ -453,17 +454,6 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_common_numerator"
-   ],
-   "own_steps": [],
-   "produces": "the method to use",
-   "sampled": [],
-   "takes": "a problem both methods solve"
-  },
-  "choose:frac_compare_as_mixed|frac_compare_distance_to_one": {
-   "case_uses": [],
-   "contains": [
-    "frac_compare_as_mixed",
-    "frac_compare_distance_to_one"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -612,7 +602,8 @@
   "choose:frac_compare_distance_to_one|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_distance_to_one"
+    "frac_compare_distance_to_one",
+    "frac_compare_same_part"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -623,39 +614,6 @@
    "case_uses": [],
    "contains": [
     "mixed_add_make_one"
-   ],
-   "own_steps": [],
-   "produces": "the method to use",
-   "sampled": [],
-   "takes": "a problem both methods solve"
-  },
-  "choose:mixed_sub_count_down|mixed_sub_from_one": {
-   "case_uses": [],
-   "contains": [
-    "mixed_sub_count_down",
-    "mixed_sub_from_one"
-   ],
-   "own_steps": [],
-   "produces": "the method to use",
-   "sampled": [],
-   "takes": "a problem both methods solve"
-  },
-  "choose:mixed_sub_count_up|mixed_sub_from_one": {
-   "case_uses": [],
-   "contains": [
-    "mixed_sub_count_up",
-    "mixed_sub_from_one"
-   ],
-   "own_steps": [],
-   "produces": "the method to use",
-   "sampled": [],
-   "takes": "a problem both methods solve"
-  },
-  "choose:mixed_sub|mixed_sub_from_one": {
-   "case_uses": [],
-   "contains": [
-    "mixed_sub",
-    "mixed_sub_from_one"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -713,7 +671,9 @@
   "collections_compare": {
    "case_uses": [],
    "contains": [
-    "frac_compare_benchmark"
+    "frac_compare_benchmark",
+    "to_mixed",
+    "whole_times_frac"
    ],
    "own_steps": [],
    "produces": "which collection has the greater total size",
@@ -746,31 +706,6 @@
     "0d57b4b58320eb126f6ed05d9919d467a32b05811f12a629ec8acb4679a1a5c8"
    ],
    "takes": "several whole numbers and some candidate numbers"
-  },
-  "compare_difference": {
-   "case_uses": [
-    "frac_sub_like",
-    "mixed_difference"
-   ],
-   "contains": [
-    "frac_sub_like",
-    "mixed_difference"
-   ],
-   "own_steps": [],
-   "produces": "how much the larger exceeds the smaller",
-   "sampled": [
-    "08649036038e4922782501b5624bdd0ca733d1af9283025d4472cfa3f8f822cb",
-    "1c7711c0518bf1d7a4c51a41a7efbb5bc21c03ed70eee649ca8b76a4dda70365",
-    "269da71c2457487c002970804abc0642b24a8d0342dd5c3ad193273abe35cfda",
-    "31e1c0506b57b3e72184baa21a018eaa402e6148255eed8582c9ff16ba85703e",
-    "450c41e9154d0c208e4154919264d4f2a81207ce2f781f6752824687aa2b3ab0",
-    "5d5a376670722fa01b355646b0b57da9ea4c7a8b03594bdd1bc8c767e569ec89",
-    "61d35073ad428257b09195c0b4090d312b22716795f6f4f104e523c93ca7445b",
-    "a02ba0c856762cb6abfd3ab26a1cb956c64dafcd1c0c8ab432e6be557ad555d7",
-    "a789de18cd474b493a488bf0c4b9ada01eb0fd7ff65ed9b98848d989a8bdcb09",
-    "b231e555aa7b1055262abdebedab2ea69e14d013f1d658ad686894e177cf46db"
-   ],
-   "takes": "two amounts"
   },
   "complete_symmetric": {
    "case_uses": [],
@@ -880,13 +815,13 @@
    ],
    "contains": [
     "div_fact_remainder",
+    "product",
     "product_partial",
     "unit_ratio"
    ],
    "own_steps": [],
    "produces": "the amount in the smaller unit",
    "sampled": [
-    "033c0fa7a10df992f74ab28c06457a8271adebdabcdc14e6c2962b4cfae690e5",
     "05df7ad104f2ee589e6b88646470e27dd26cb6d0f1e753108721f605af7f6af4",
     "06ce4fba7bb543b68f7c810485b7f35d48579825a2c82b94d47ed8ba6024ec68",
     "074e65b4271232918f5b2b075a582edc4664098431760bc4d653251df4e3ed4c",
@@ -894,58 +829,42 @@
     "0ef042427c7b0ad4f5597a26306a5f2a168c6a37f162c0e02c950927d04ea81e",
     "0ff20bb69b9724bd6a871269256de43b9b53258a06075e0aae593add9c55fc11",
     "1220e1780fd2dd93b5495f18f8a91611abfff91ea57c4d031b2d64d14732db6f",
-    "16e2d6d1f0c7c56b5ae3e9de3149329e2d55b030df4b531f7039ae2dd2829565",
     "17af639d14e36d9663edf90cec41487370ede7f248c1a9ca6468fb1f4f79d016",
     "198d28f3702187f07864a79cf95ed6a511398c432580bc523472afd5d326e85e",
     "1dbe90b426c6b852d1ff0a0db12f259eb94231e3cd92093b26c3f2d76aa15086",
     "1e907cb0adb59b25cc075d78e84b882fe09a25d2a669db3d2f6cc863348a5663",
     "1eb818d90caae95b63f9b1adc764fc986349501d753ef351bc22f4b235c08b76",
     "226e4a607f461e9e53ed42b60dcac5cd9eddead3f9904201b8ff0db89800bb79",
-    "2fc9a511093cdc3e285e0bffd741adc012a3e38ed35dc10e147e5c1798b20bff",
     "318e24842c618ec99b8e077509baf0dd799964882e4cba392ea3ad04ee58373a",
     "31d20932725c11390047ebb13b2f420c7b2680cc6c0eb90985249da23c238cbc",
     "31e17e0679762fce0ea1386b12d6e4d7ddcea913649260ae110754259bea9879",
     "3b7b84271d735f596f1d04ca07d9fe52f245040a75adb72523213f92d66c87b6",
     "40fae486b463c38498d181c4259431b21d3c3bd1a3c8922a5844a1562955145f",
-    "4c4a5cf5cb5b2e07d868bab4568d2ac1534bc39440a9a3c54693a22800b5c739",
     "4d0b89090b6660630a4d97b2bd9b9d1bb85f8c4b614d308cb56ca140802a1ff5",
-    "4d874a4ff2dd911e069d7592ea325121d79a57dd6360113d5521b71570e80c1c",
     "5c6d52ad0ae35ad7db0c3a85336e61e3c6d885b2915535c97e98ffd513c0def1",
-    "5f5e20b6f0ad474036a22bab78160bd35597c863ab853090ad87f4d7dc569bf0",
     "633614249281579b7bb06c93428a66e0412cf130f5eff3f044fdb10bebfa0b78",
     "65c43b52f4528864593de9eb8b023d0654a3bb64c58d4e20bea2679af82148c9",
     "662ebb757d0bea4cd84b405ef8e254b9461c75bb54a58ef7289212f4da9cb4d1",
     "6a3999f7ecdc2c1655ac53695b727cee1b8263914b87c2931d03b1be85efdb61",
-    "73294cc197064a6ccebc8045d623798adf22a4a6824f783af769338dd1aaa32a",
     "74b9a93fca8a3300d059b5950ee2c586c51dbfe0a0674f9eda6c93388384dea6",
     "79bbb10d58d102900186c65871028eb6b9564df77ba52bcba0891ae524160ed8",
     "7b21ef59c0285542e5271d008ec76d97838b8bad5307f3c6cd148aaa4a427b3e",
     "7c2e25c7b6e6b15fb165b65a7df1bedab4c69552a9ee7870bf19f70c3c647e15",
     "8121198597b8ffb5c85c38b832a36f59a8433cf94c3574a3c955b7cbfcb29b56",
-    "82dc3c3d0bc696c8bad46efa28a2246f18ab1df46cc7347afeb28236b5feecdb",
     "8806f562fda9ba599422531d63b1582115dec71f23ba5a1c0d602c8f2074bce0",
     "891a790ad3a413a0c5b5033e2151d49f31c9a3a2959fc16a9e017c88ead060ab",
     "8cef4a7adf0bf68e811a0c4679d116c8ad271b38e3aa20bfc6fdc4e54ae221a1",
     "99ffa23a0322892cb1295fa827fe97b8b92e7d37be2856d52b1d6645115b6a2f",
-    "9c742f73fd4b7d11a95fb6ebe1dd692c0b333d97ed02bb999fd3d71f509983d3",
     "9f6b31bdf9a950c11bd7b9dc4d4519a0a473b5c4255d0d5483395ccd17d43125",
-    "a2277e4d8873665da4f511b469949b9ccc6a37bbfb3fd47854c89f105f88c77e",
     "a53557092cb2fdf13d8077c474a06752ff7c80f2b70a90654db238e8bad72da9",
-    "b03a5aa2d353656e7b34b9b816d8102c12eb54b40c3bf91383f5e948b0978837",
     "b31a3d3dd09a17a0ccefda8c3992f20624b41fdadf09bd96a8df9d6de0392dae",
-    "b37516a94ef1dbb686aa6de4b43f07a157ffd698ac5e1b46907a2f96d8e04e87",
     "ba0d35f8cf1d421d2219730960afe189e82e9be8dc867dd55a9fb6c17093fedb",
-    "bf6172d235698cdac52e8b78a2d9fd56db9cee66aa42ce4d3acbf38b48c73887",
     "c048a2533b8f8aaeebaece87169cdb9a0a9e83cce6ab2e9f92b28992607d2536",
     "c56765a84e743316c03926f12902aef6bf48c58b3e739241fce17f41b6ba4fbe",
     "c8095c0aa5937f414531f684e96bcdbff62e0ea12f4d759264d712353d4d9c1e",
     "ccd882b7a3e87e14322fc1b6541bd137ed40840676c864acf62fa41ec55010f6",
-    "d2c7e6845352f79d111dd45ad7cf3723529d3c26feafdbf82fea203686f11f6a",
     "d4e6db422c2d8d328904a5c66ef07d69bdcf618145175172325e18cee2f863f7",
-    "da2b55209c36f2c42913f27962ee7a12e3254a33ac4caff018fda8e127521266",
     "dcad6ba6faa5583163929cb5527ea8d592249e08d79ca209aae9731c85139ca4",
-    "e19f9bab33fe963718f77d4c6bd1af9b870072c146dab3ceb01d83af6af5f5d1",
-    "e869cb634194a154c7275785f75f0e3b2ff0057a208f4195cc113bc3c414e2d7",
     "f0fe1f055cc355e00c3d253e0c7f997e04f46b8d3f2eeeb30a1f74ed10255e03",
     "f1f9d85819969cefda2fb2c3e2f62152382e302af120198bda79854f0ad4199d",
     "f3f1a214267036293e547657fcd71dd431ddd56b7e783fca7d96657634f30bce",
@@ -972,15 +891,12 @@
     "1585305f83146841aab483a6ea5777d27b76e3cfa961bf847f7ab55161aeb8ff",
     "1dbe90b426c6b852d1ff0a0db12f259eb94231e3cd92093b26c3f2d76aa15086",
     "318e24842c618ec99b8e077509baf0dd799964882e4cba392ea3ad04ee58373a",
-    "33cf728882471a9078e8fa7d3c333efa1cc5c747d4c9e5533dde1c12aab4cdf9",
     "3b7b84271d735f596f1d04ca07d9fe52f245040a75adb72523213f92d66c87b6",
     "49783c7dc69fd70d5c632df9f383b9182018162250268cadfc24c658d87680e3",
-    "5dc869d8342ad23883e24566ab26006d801cb988b67a7f56576143cea3fc41c8",
     "85d7a3fb152f3fba6dc0a886f56c565d369b2421c66c33c1d15cb46832df8edb",
     "c6a7059c6b06a9d4c3adff44e2149caf952ffb2f96e054e91516d154684711d6",
     "c7e4ecd3e3581f516ccecaaeb623b5fa0954a7f2d0e484c7a49244db2980b63f",
     "cb1fb72950565685e1f194d2b69225f82d42967190ef5f0f2531754f3d603ce0",
-    "ccdd7c80181fe842851d2aa37e01d2c3ce81a6c693c601913ad8c8dba8a18195",
     "cec590d2af27508f24ec7e716156edcfdebff0b205fc1d7faba3b3740de26b99",
     "df19062c71be3135b05fe90956c38c556742fe3045b6ec388014a0c96bb270a1",
     "e82f7288d9847b283843de376b14f023cc55b2e4fe7a57a4200585f6f5a29e02",
@@ -1005,7 +921,6 @@
   "convert_compound": {
    "case_uses": [
     "convert",
-    "product",
     "unit_ratio"
    ],
    "contains": [
@@ -1017,7 +932,6 @@
     "030ff887028d07f42b87c64d833e46387df34dfd2ce525da3eb8bf75831751cb",
     "1a5192e61b41e3ad4fc130a118f0dcf3fe83cf346107076325055cd39fb12119",
     "1ce637606841b93434c2f19062b148811e6e57c925cc95251a00116c9a83c0da",
-    "35623173de4b793c17e2e4fc14a8bc76497fbd5171e09caddc0a7a1e9dc5990b",
     "4641564c91c7aacfce7eacbb1621bc13f35f9b542ef3ac8cafb2e38076029761",
     "4908a826fc41a9423f095011fbada51b90f87f776b5f8b4fb5e3b917759c3865",
     "68ea08c28c59aa84365e1d0e9ca449e10f63f120838e83d6853bd181661048e1",
@@ -1297,6 +1211,19 @@
    "takes": "several decimals and whether to go up or down"
   },
   "dec_sum": {
+   "case_uses": [],
+   "contains": [
+    "mixed_add"
+   ],
+   "own_steps": [],
+   "produces": "the total",
+   "sampled": [
+    "008d49411b96beab8683db28f8b7555ede410655a31e2c5fece22d2feaac93ce",
+    "3cc81120c0af891c5cbe681bdde8b978c297b73d8737836c456f0048814b6577"
+   ],
+   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
+  },
+  "dec_sum_as_fractions": {
    "case_uses": [
     "frac_add_like",
     "mixed_add",
@@ -1304,26 +1231,25 @@
     "to_decimal"
    ],
    "contains": [
+    "decimal_to_fraction",
     "mixed_add_make_one",
     "to_decimal"
    ],
    "own_steps": [],
-   "produces": "the total",
+   "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
    "sampled": [
-    "008d49411b96beab8683db28f8b7555ede410655a31e2c5fece22d2feaac93ce",
     "0e15f3a3c7184aee42a81b2aeb8446fc4fd4397ba1b5040f61f7082d4428ae25",
     "3712b5ca4ccb76fb274e26b110d99fcce2ca030450daac842c3250c41c34487e",
-    "3cc81120c0af891c5cbe681bdde8b978c297b73d8737836c456f0048814b6577",
     "4de6c8cd47294152cabac933f23c8b73965f75d5de91978cd15afdb284083dc4",
     "5537d6927616a3b216fa40abf7bf434bb2d81484eb6a73836804a592dc354dd2",
     "5fad2365ed208cc2fc8a6301ba8a08294db45a342098c025945a84fc3c9ce928",
-    "7c65cdd8b6efd35bf8c8b83d472a54602e0ebe602cdd21a53d805046babcc6cf",
     "8d1d5d3b3865a4e0865fc35b020b3a353ccad3ec96aaa2906ba2ce37d32288c4",
     "922e9d8ce41716bd59ab650ed6d845f98ea837c9c6d863f1ae17356495f17fb2",
     "a3cc42938f7ef4ad63d5251d0d5ca9aba683115fb461eebd87bd2cf77b294a8b",
     "a59db37cfb1e9c2464ada4a3c2d2882d2f121222add9a5bdcd7014d7ab0d4408",
     "b1156d4308ea8a494592d6529ff7a026d2223a9590956f4ccd3a1ef74d8a0628",
     "bdd48a5b964fa2a9590b336f8af2d8aa63cf8c87c01a8f58c992301262c127c9",
+    "c4fa134eb6cbd1b919f830d3631c776e5deed315b0e3dd5cd03650ed6f08e369",
     "c56393c0ee3b42b7532410729070032bf92f9c71c8b546673855c84739e78441",
     "d2531f7ecd9ebffe1c2c6d605ed86e40202294d712ce79634fda55003ac188b6",
     "d626e706c98ec764819dcc451aa861392a80761abd204f4eb9cc2d801ad6afb3",
@@ -1409,17 +1335,14 @@
   },
   "digit_value_ratio": {
    "case_uses": [
-    "digit_value",
-    "times_ten"
+    "digit_value"
    ],
    "contains": [
-    "digit_value",
-    "times_ten"
+    "digit_value"
    ],
    "own_steps": [],
    "produces": "how many times its value in one is its value in the other",
    "sampled": [
-    "28a9bbd59c56a0e65e2c869518baff77a3cd7d40ee581159cf4be57debd6680d",
     "aadd918e79ee3a97955f04893d7c3358339d266f9eac049158e0b00480c3657b",
     "bb6e9394d83f0463348a10e4c0ad38b5919436975f9107ba495ed4d77f21a833"
    ],
@@ -1872,7 +1795,10 @@
    "takes": "a fraction and a number of equal pieces that is a multiple of its numerator"
   },
   "equiv_odd_one_out": {
-   "case_uses": [],
+   "case_uses": [
+    "equiv_reduce",
+    "equiv_scale"
+   ],
    "contains": [
     "equiv_with_denominator"
    ],
@@ -1914,12 +1840,8 @@
    "takes": "a fraction and a number that divides both its numerator and denominator"
   },
   "equiv_scale": {
-   "case_uses": [
-    "times_ten"
-   ],
-   "contains": [
-    "times_ten"
-   ],
+   "case_uses": [],
+   "contains": [],
    "own_steps": [],
    "produces": "the equal fraction with numerator and denominator both multiplied by that number",
    "sampled": [
@@ -1929,7 +1851,6 @@
     "6c1d007b8a0c8869cede8764d8303365c7239404c3c0eb0e8e43cb3c217da8d7",
     "7f97401a00865515db89eb8e4b7314d76d10768115628b1a1443c1c25875fe05",
     "bd78c7b307d0e79a1e491593fa57e40d56c5d4726f9b698edbefece3f4e4816a",
-    "c05069bc65d08250de35ecb303b95ed2884c8fa962da39bf4b7968b801c5113c",
     "c38d94e76329d77adc8d584744a249fdf3510e29b6cc6482d205355c4511109b",
     "ceafd0b26d603445cfeee2a69661850ae5f353b6b96b86de982748a78a4ed25e",
     "d0d821f9ad674723fc7dde99f6a6e4ff38d859986c060e00379d51282009d93b",
@@ -1962,7 +1883,6 @@
     "div_ten",
     "equiv_reduce",
     "equiv_scale",
-    "frac_add_like",
     "mixed_notation",
     "unit_ratio"
    ],
@@ -1971,67 +1891,29 @@
     "div_ten",
     "equiv_reduce",
     "equiv_scale",
-    "frac_add_like"
+    "mixed_notation"
    ],
-   "own_steps": [
-    "whole_as_fraction"
-   ],
+   "own_steps": [],
    "produces": "the equal fraction with that denominator, or that none exists",
    "sampled": [
-    "00f651dc0c2b074399b9af5029dc681ae3b5f3516fd4fc89c93c7e2cbb0d7ad5",
     "0246f4a382042d944986ad75146cfe4fc27b773a5d0bfef5bd38ebd5d6c5fda6",
-    "12a2828f3b05e93fc473102b2249ca53010a6d162f3760ccb7b8926c55972b81",
-    "1a0616e9c11521cecf70ac5494a60588d7b08fea1724dbfcffe13bda5b7706db",
-    "259d8787c186416e879ed854b0ea3227e18b46ca23580e03068aed82bbc29fbb",
-    "27868fb6c15180d4f43b3d5ad816ad5cd3338267af4304a28faa3d9ac1979cf0",
-    "2a2467caff22a454a5b7efd31c384c64c8c90a08f0c086d63f599693eabc88ad",
-    "379e34f65dadddfd7abc7076ddd78d94774f3dcddbf40df084c4c47c9956e77a",
     "3dceead3e9e1dae18d2a85e6ca0760f051e5330f9d2fbaa0d837626ea79b21fd",
-    "48053415ac21f749291ca6fb1fa3abb6c3803747d1bd32e6727c77202f9cbbb2",
     "52683436c0af8ee29e2e7624a9cc51b332804e2e5f7226cb0d4ddd78efde5f82",
     "5cd7927f43e38bafa30d1c5f19abdf4be621daaad8287cb955d327242c138876",
     "63e2704f1aa9f78cfe7402cd52ee06c0aba27669c15a71778bde01c9c9b4cb72",
-    "6a56a1a96c21fcc503efe26e171cf65d17fe5c7ae52898230b6afe0db16ecea7",
     "731d473078e2e562f507fb88d180def23e5b6f54b7a85c3d9a790e483e36b1e9",
-    "7d56021804456515ef59a6938a624f328aadbf56ffde81fd367a210f291fca24",
     "88ff4a63a2e65e26dd7a9a836b748f8663c37e15174493b673fd85ac18d21993",
-    "8c0ea686c6fab1d362eb42a22630b2d032a45398d6f8f92f9894004866dad203",
     "8ed6a1902801a3ce628f43e4ee0c0a246b2c7e37f4713495b938399354bf9aa9",
-    "90145dfe391b0415b306356f183adc6605cd10a232a19d5b31401a1cbdc56067",
     "98890f1219e15082a7d13db2bcaf993e0b749fb43f28e3478f280f08bac56ea1",
-    "9bcc323c2174fe228ec13bfaac95722932dc608ddcfc9befc23e3938c14298ee",
-    "9e9a70d90a1bcfbd961af20423b8cba459a3af6363e8b8d17088aab79b236ca6",
-    "a433e73d9a835eeda9c71d538b631687f4fe4d367997d4160af67c4e57a00504",
-    "a62f3102bda6efbb93ba76a3c356d82e8026c6e15717145a51824a1774fde505",
-    "a7737f43a5c554791fce8c66018371868fbf9a3b5c5eb45e52a9ce61b7e04c59",
-    "aa714ac0ecd07b45efee840691ca0cf37d2ea36ce3527261edbda83ec8b30324",
-    "ae417e5e5e1e2c4f9244a1db1331b949fc638c4cab87fc2d4cdf85b952076305",
-    "b335d0dc025db85194b0c43cede7ec47b67cca2ba1efb33133f81ff313518fec",
     "b3626bd4b84cc5de26e91777e7fa5c15eb5286ad05ac5f2eb5fa8e1a80661198",
-    "b8d6cccba74e6ab366f7c12c4e79e9dcd44c75ca7caea74c025fd2ae894c23a2",
     "ba8f7cf27190de9c97a396e35deef5b9f52d991597ab8d7b235c8998060980e6",
     "bc0cb7a2e1ab0b5f1441195323bed4d6f958daf67f1528a9f1c9a49b5ee57a2c",
-    "bf272c6a4af9242f360867b92ee95894978611244ac04745035355ad0f3f6ef7",
     "c68c01e5c3e2b3dd087b99ddc94631e94af9eec8136636fa04ee77759beb831b",
-    "c7246bfa80e6b670a518eb68d180503d880308cf2fbfab2ab9ce3eb636d86e32",
     "c9a3472d6598add85c7b8cc8b878e6c4df6796bbad8fa49e8b4c3db7213be7e8",
-    "cf700650b46213302dcb08e48bec3e0495c9c8fedd7c30dcd51a03968cdef170",
-    "d86e23653e07c348c6a55991809a69d39642234080f2ebd341c4cc99db9cfe36",
-    "d9b71151b90a9b60076d9671fc9ec16ca3dc47727bfa713324db2df226bee6f1",
     "dbcf7c51fbbfd848cc3b6e7e5e8ed23307bed98abdcb010285f8ab706d18797f",
-    "ddbbf189e6cc65f9eed26b25edf23dae9c554d3f81aa02394abd40447f65b63a",
-    "e8b35eba6f79263c19d5f0c4cab415fd93dba12e3a154a36fedd76cb5080face",
-    "f1db887600750ff2a18e142ecb924b35fff0b5df32d7cbf2226f8d4d10479f28"
+    "e8b35eba6f79263c19d5f0c4cab415fd93dba12e3a154a36fedd76cb5080face"
    ],
    "takes": "a fraction and a target denominator"
-  },
-  "estimate_quotient": {
-   "case_uses": [],
-   "contains": [],
-   "own_steps": [],
-   "produces": "roughly how many times the second fits into the first",
-   "sampled": [],
-   "takes": "two whole numbers"
   },
   "expanded": {
    "case_uses": [],
@@ -2051,22 +1933,14 @@
    "takes": "a whole number"
   },
   "expr_compare": {
-   "case_uses": [
-    "frac_add_like",
-    "times_ten",
-    "unit_add_sub",
-    "whole_times_frac"
-   ],
+   "case_uses": [],
    "contains": [
-    "frac_add_like"
+    "frac_compare_common_denominator"
    ],
    "own_steps": [],
    "produces": "whether they have the same value",
    "sampled": [
-    "04c5ed9a0c6f129e90b8f04d33fbd7964655a45daf00564e564e8b8b41b2b58d",
-    "35722273e63c3322c7858073f774223f2e80ca20d3fe03a2d3b3548665ad89c3",
-    "3a623baf66ddf5f9acbd408af86c024906a69b0f7f6e1a6aa8d34c1cb80cf361",
-    "cc5cc43bef2fad8fd3132f79c830ce830e10401dc9df665112c83f0e806f1497"
+    "7dcdc45f9854d91b15e03d848b1fa53c8aa10fa9d6fc5b44ceeff18c5d163072"
    ],
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
   },
@@ -2139,10 +2013,8 @@
     "190a1cb65881482484658dcac8d2c6c0b0d415578012403f7583b923c1153c7f",
     "254ca4c2b8500e76ec3bf6c893dc471857257b19609f3fec3b01938125ee3415",
     "4297ba1157077d5efeba15a71cae9ed495d98f16fc6a5ff92c96152c49a050c3",
-    "546a207ba55841398d3bb45c7648e2516da9a52e4447b3e0aa6d48f69580b18a",
     "73c2f5ed39ed9616bad97143fdb600732504a9bcb85898c1ee62560779419d2c",
     "98b1642e5dc0cab6965edd67d3d8d2c19bd9d3acbfad3978f4c2719e40520e63",
-    "d53403ca1eb30ed037b70770c246e8014f0571c932bf7de961db91e2237eb161",
     "e0a82b8e1ddcc43892f650f5d844c34e0dbe6ab001db87ebb3fd5a9a00377df9",
     "fdec4c6fc8dcc00c79a97509464d1e4274cebd27f8eff42f81abcf20246bd300"
    ],
@@ -2164,11 +2036,12 @@
    "case_uses": [
     "counts_units_in",
     "from_expanded",
-    "from_unit_counts"
+    "from_unit_counts",
+    "from_unit_counts_regroup"
    ],
    "contains": [
-    "counts_units_in",
-    "from_expanded"
+    "from_expanded",
+    "from_unit_counts_regroup"
    ],
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
@@ -2176,10 +2049,14 @@
     "09d8554c8594ef0a8f2def7de6582b96e3ee2468e42da02f06133b58047dd3cf",
     "203bb1a012ed92fea67e129373f42b9a9682c6027cb34bb5fa757cb4f45a13c4",
     "211f40a7d86f3d60332cc8a34e25a431d025eb482b23afb1c1396e90aad7901b",
+    "4214b16d7e7388f73555c9d0f15b7ba5cd5fa6ed5274bc2015a6f60bc3e32032",
     "426db749ad7125b6e8a07f9ec94a9d702003f8bd7824113eea649b7fa8b7385f",
     "46b827fac6c5916d61219642f244707297cb1e16fee0aedb0d1c3d92945ab697",
     "47851f670436e2879d2dd86c8c7f35253e70c02b915bf3040641df5ae350fbba",
+    "7f9420138357702e3d0cd4f86f94fef51b4b57b9f50a3266c71c20388b9eb74d",
     "8f662ebe9a73f558021b5825e33d0765ced1b71facb317e706ca6cc23e4e2bec",
+    "c6d1f2e026bc7ac999342db68cf586a9c150805379b224b7a87158762d9b1403",
+    "e33f34d94d8f15e5bed1c923491dabe85a375b61789369ce0dcdf558ca173be7",
     "efa27ef345a4862cdda438bfbe23e6a483b947c9e9d7f08640693b9f2c453348"
    ],
    "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such"
@@ -2187,12 +2064,10 @@
   "frac_add_like": {
    "case_uses": [
     "mixed_notation",
-    "to_mixed",
-    "whole_times_frac"
+    "to_mixed"
    ],
    "contains": [
-    "to_mixed",
-    "whole_times_frac"
+    "to_mixed"
    ],
    "own_steps": [
     "whole_as_fraction"
@@ -2202,17 +2077,13 @@
     "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
     "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
     "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
-    "1b9f4a9f5c05fe93e0c7b062fc12ec281ed80b9c0292029c15484602c497ea12",
-    "24bd31b8e998e7c63303981b9973bb4abadbe290cae112b09b575e7a46802f08",
     "2a2d8b37144c2739dadae1b3290a4c937b534bdd3c9f141bed58e27557555a02",
     "3ec1ffa3170867445cf689f498ab4b36a074e7a82a400bac84b83eabcce268b5",
-    "4b65d2b8ac845c9c545f5fd564a980962c36239e2577e1343f2cf496228475af",
     "5093ac628da5f186a91813ca28e41847e176a049c037b1bb19408c2f9dbee408",
     "54db099faf69a32b40e52b23e7c0dab74e9f4938686463cf02a710c8962281c5",
     "5b8542d4b4ebb6b0dc44acd3a7bf7dc592956ebf90e035d5976b178196f21526",
     "5d510af0d342f3c5d8a079e7f0c97ef7ee94dbb2c3bff8c481b88dfed2366b4e",
     "5dc460b4ce1f2b3b925a1e32e539d914220ea7818d5e6351b92ba9558790479c",
-    "6864b207c7221e7c2cdd58c6c64075c950bb4dcb2735e93404b555fd09b9c3b6",
     "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
     "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
     "772dfc2f0fa0a4544d23299ec26ed38a77fbdcc0b8c057a7a5b9ac7790504f95",
@@ -2230,14 +2101,14 @@
    ],
    "takes": "two or more fractions with the same denominator"
   },
-  "frac_as_whole_times": {
+  "frac_as_whole_times_by_whole_times_frac": {
    "case_uses": [],
    "contains": [
     "as_whole_times_unit",
     "whole_times_frac"
    ],
    "own_steps": [],
-   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
+   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds their product as a fraction",
    "sampled": [
     "b4de006477a86f4d9f42fc6b2d2825eebfa7c027fb30762fbe54ca162bb9bdde"
    ],
@@ -2252,12 +2123,12 @@
    ],
    "contains": [
     "equiv_with_denominator",
-    "frac_compare_same_part"
+    "frac_compare_same_part",
+    "to_mixed"
    ],
    "own_steps": [],
    "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
    "sampled": [
-    "07e09b6a3a924a521f7524d319c9aa26fce6fba9796303bd2d3a8741f074e44d",
     "08289a0b15b9cd05919407516b0efe843e5ff5c047ac7a6d07cef4cc036ce4c7",
     "09278d9c22e0f1ae85b545486d196568994a9d3befe0aa4acf9796d9b7f4a4c6",
     "0fdc814a2edda16b7bafa085b01e9042b45d85569846fd137a208e792782e3ea",
@@ -2271,7 +2142,6 @@
     "8a337e5fd28d55051770c5d7c1e216d4b4ba48ca9018f842586c3e5d36afb94b",
     "8d204b328f4b16989b231e6c42afd8dc09b4856f91a095a9583829ebdc83dcea",
     "a5ba599d1b3dde9b795677bb7498267051beabbddfff2e5369295e52fa992845",
-    "c047c0151c7386fce0c9775e4c565c14493f4120a10100f550c0c725d05b2c71",
     "d503139826b58642637cd39affe3b6df25221749106897dacf876c8dd6599f4e",
     "d5a8e9e234e30ef8f0ae9b559d7c425d436ecb5685d49bf0a33064b0f662ff9c",
     "d987684f0c08e5224ba4c10b06814cb23ca44e1020faeed6f4129bf08a1f2887",
@@ -2326,8 +2196,7 @@
     "equiv_scale",
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "mixed_to_fraction",
-    "product"
+    "mixed_to_fraction"
    ],
    "contains": [
     "equiv_with_denominator",
@@ -2366,11 +2235,9 @@
     "784be2f1a0d77dc67a8b39d9abfaeac210789250e5d1f00740eb16efb88cae2d",
     "78b2fb7209410649322332a53c55c39819b17afcf27bad787a21467cd0b98767",
     "7e9690f15ac97bed8f6bed82ae1a431add000c8a4a7f91288d8934f0d8cb2662",
-    "88f947046f7bbafba408fc7eefbceb6320c18edaf423e4d1a5eb1cd1f2faf297",
     "92d411cc365ac19de38558b4c86c7a648c11f658876fe2b2a1b6a101309ef9eb",
     "98318895cdbf8029a94dbc6ff31d1541f2944f5397e6c2caf9f042be6a8fc187",
     "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3",
-    "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd",
     "aab4f3773a10ad99d1e5a37ba2590895343839105edd017380ce72286967498b",
     "ab3eef7a811e161d441718c89e61529e62d535e71373419ece6e8ebf4f377ae4",
     "b112f6da539b0f658a1c91af685ca20d794cb9bb1d6f96db216ba35f65491af4",
@@ -2414,22 +2281,13 @@
    "takes": "two fractions with different denominators and different numerators"
   },
   "frac_compare_distance_to_one": {
-   "case_uses": [
-    "equiv_with_denominator",
-    "frac_compare_same_part",
-    "to_mixed"
-   ],
+   "case_uses": [],
    "contains": [
-    "equiv_with_denominator",
-    "frac_compare_same_part",
     "frac_sub_like"
    ],
    "own_steps": [],
    "produces": "which is greater, by comparing how far each is from 1",
    "sampled": [
-    "1a571d2d72d11879050521f13c28b19d36470f0cc1b04305d2f1d94110012e68",
-    "57ffbe2d8c8de20d58ef427c1a82bea2a785a4ee2a2d8e29e87af5c71c0a2a50",
-    "764b892eed7edff1f595f99f04ce959e744713725bcfaf2aa5a60eb878655bee",
     "9d6fe21533dc525b7cffa923fa15369ef605fb40d19657496b3cd296161ae24a"
    ],
    "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)"
@@ -2506,13 +2364,10 @@
   },
   "frac_estimate_difference": {
    "case_uses": [
-    "mixed_sub",
-    "mixed_sub_count_up",
     "to_mixed"
    ],
    "contains": [
-    "mixed_sub",
-    "mixed_sub_count_up"
+    "to_mixed"
    ],
    "own_steps": [],
    "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
@@ -2521,38 +2376,64 @@
     "22ef75c8cb804701d75eb70b2824a8f0e23423f2c66cff7a235d0547d5f5e9cf",
     "5e5fb3b1fa77a36b0deb1c2f1f09efba46f4bad1a83f45a6d4d0731282fdd9b9",
     "74722a8949b274756fcb883339a264fe524169094403f569e57e0774ec26e421",
-    "76a3f4619c4a06601f808fc5f5699e63b1d8b4195971dca62abd5e486e06080b",
-    "afbeb6ba29f5ae4b43ef1b9c4a356809f2de2c5b9fd4e6acd506595d27d5af8d",
-    "cc4c6ba09f43e6d6849e0525f1823d1bf0dbeca7d65a37d3f7d390f6cf676857",
     "d992f067a726bf2b5c1e251f7a77271d65a8de7dd882534ef91440911ff1c392"
+   ],
+   "takes": "two fractions or mixed numbers, the first not less than the second"
+  },
+  "frac_estimate_difference_by_mixed_sub_count_up": {
+   "case_uses": [],
+   "contains": [
+    "frac_estimate_difference",
+    "mixed_sub_count_up"
+   ],
+   "own_steps": [
+    "frac_estimate_difference"
+   ],
+   "produces": "an estimate of their difference, from each rounded to the nearest whole or half, by a method that also finds their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
+   "sampled": [
+    "afbeb6ba29f5ae4b43ef1b9c4a356809f2de2c5b9fd4e6acd506595d27d5af8d",
+    "cc4c6ba09f43e6d6849e0525f1823d1bf0dbeca7d65a37d3f7d390f6cf676857"
    ],
    "takes": "two fractions or mixed numbers, the first not less than the second"
   },
   "frac_estimate_sum": {
    "case_uses": [
+    "to_mixed"
+   ],
+   "contains": [
+    "to_mixed"
+   ],
+   "own_steps": [],
+   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
+   "sampled": [
+    "0a7d4b915b8086f50c084ac8307d57a78d0d68b510cf9ceb5fde6f077da37548",
+    "2e24b16624bbe73e25e223cc05a15074781867da10f90dca8bcda9f658d3fbba",
+    "6e680bd99d8ddebdb2c0ec88c02d967bbb202f06a848f89938e97d784a198185",
+    "78fb946926cc3b1e9c33b43db6248d5928e77188c7c97400316669385230007b",
+    "feb50b1997a1ae5d4ac70b73a5f3a0474c40b7649fbe7bd994867d669ab54827"
+   ],
+   "takes": "two fractions or mixed numbers"
+  },
+  "frac_estimate_sum_by_mixed_add": {
+   "case_uses": [
     "equiv_reduce",
-    "mixed_add",
     "to_mixed"
    ],
    "contains": [
     "equiv_reduce",
+    "frac_estimate_sum",
     "mixed_add"
    ],
    "own_steps": [
     "whole_as_fraction"
    ],
-   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
+   "produces": "an estimate of their sum, from each rounded to the nearest whole or half, by a method that also finds their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
    "sampled": [
-    "0a7d4b915b8086f50c084ac8307d57a78d0d68b510cf9ceb5fde6f077da37548",
     "16bac0a63a6996588019652a849eea19e30cfca29b9e473260794fb52e20b6da",
     "1de1e32e4276619131cf099bfcf2564c8983f7ed05789379fe714822dad524ef",
     "24e3ab82e364df74114f43b2018495bf986485cd9fb2e4695a87e41482ef3ce6",
-    "2e24b16624bbe73e25e223cc05a15074781867da10f90dca8bcda9f658d3fbba",
-    "6e680bd99d8ddebdb2c0ec88c02d967bbb202f06a848f89938e97d784a198185",
-    "78fb946926cc3b1e9c33b43db6248d5928e77188c7c97400316669385230007b",
     "980b27f7c0cb2e86dcdd76e366e289b542930ad44fbbf6799eefbf90b9966db1",
-    "afbeb6ba29f5ae4b43ef1b9c4a356809f2de2c5b9fd4e6acd506595d27d5af8d",
-    "feb50b1997a1ae5d4ac70b73a5f3a0474c40b7649fbe7bd994867d669ab54827"
+    "afbeb6ba29f5ae4b43ef1b9c4a356809f2de2c5b9fd4e6acd506595d27d5af8d"
    ],
    "takes": "two fractions or mixed numbers"
   },
@@ -2597,7 +2478,6 @@
     "189bab34b0d2611261b4019530ff7e3f13a0af0d09d648033765b4e624472a7f",
     "22223146e54b6541852fb2b815756f0c33dbd43d297063101ae74f71f6a0dadf",
     "3ede19fc7a10e4bde0d56c461adcf2db7b0a986d95d8f119e6d734f52815d798",
-    "42c0d5d9ded807006150fcdb1798f65e13b627247dfdf43c9be7ea5de74d0757",
     "7914ddd6f7c80b099ce9e4c5ee20fc9964b206a916a3a442e4bc3924546b5fd0",
     "c144b9a6662a4fc082e9041d07aeff003e92fda4a1fed4af250baa1db89afe8b",
     "d3090d537b788e48621c79ec003357ecf91a000b79172fa4204d81508431578e",
@@ -2637,13 +2517,13 @@
    ],
    "takes": "two fractions, the first smaller"
   },
-  "frac_order": {
+  "frac_order_by_mixed_sub": {
    "case_uses": [],
    "contains": [
     "mixed_sub"
    ],
    "own_steps": [],
-   "produces": "the fractions from least to greatest",
+   "produces": "the fractions from least to greatest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
     "01d17e2f18e06c4a202457913d753f0bcb789d35a82b5928fa4fde3fce27357e"
    ],
@@ -2705,15 +2585,24 @@
    "takes": "fractions x ≥ y with the same denominator"
   },
   "frac_vs_benchmark": {
-   "case_uses": [],
-   "contains": [
+   "case_uses": [
+    "equiv_reduce",
     "equiv_with_denominator",
-    "frac_compare_same_part"
+    "frac_compare_common_denominator",
+    "frac_compare_same_part",
+    "whole_times_frac"
+   ],
+   "contains": [
+    "frac_compare_common_denominator",
+    "whole_times_frac"
    ],
    "own_steps": [],
    "produces": "whether the fraction is less than, equal to or greater than it",
    "sampled": [
-    "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3"
+    "1dc8655cd4575c8788996b90abea39a11f3a5a0c1dd4244f9fa71ff52c287581",
+    "44ed14bb397bb9d40f98f49e63f3932900d48492a3b466c5dbce59f6fea78c69",
+    "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3",
+    "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd"
    ],
    "takes": "a fraction and either 1/2 or 1"
   },
@@ -2798,22 +2687,25 @@
    "takes": "a whole number and a bound"
   },
   "groups_rescale": {
-   "case_uses": [],
+   "case_uses": [
+    "divide"
+   ],
    "contains": [
+    "divide",
     "product"
    ],
    "own_steps": [],
    "produces": "the total of that many groups",
    "sampled": [
-    "48635df86323804e33c6825fde74f4739614d1b51b8832e5b5cdbdde99a7e415"
+    "36666693236864a24c2cd9aac923e1cb5c311b4339b796a2b04901eb40a32862",
+    "48635df86323804e33c6825fde74f4739614d1b51b8832e5b5cdbdde99a7e415",
+    "afc02af7734cf88b2565a841369c96e1a2d94e7f20682a8a77d3c83acfb646a3",
+    "cc89b2bbdf9fb72d1c7fff420ff2d16a156e54c37a6e05c54491ec5cc513a5bb"
    ],
    "takes": "the total of some number of equal groups, and another number of groups"
   },
   "groups_total": {
    "case_uses": [
-    "divide_by_parts",
-    "frac_add_like",
-    "mixed_add",
     "mixed_notation",
     "product",
     "product_partial",
@@ -2821,8 +2713,8 @@
     "whole_times_frac"
    ],
    "contains": [
-    "divide_by_parts",
-    "mixed_add"
+    "to_mixed",
+    "whole_times_frac"
    ],
    "own_steps": [],
    "produces": "the total",
@@ -2840,9 +2732,6 @@
     "988e3ad2c30bfa95d973e0acb2aab30a17c1f9204408a7609b25a60f9762eacf",
     "9a1ad8597c5ba1122731c098537413d2b9fe5dc0bedb92f020745404cd176b45",
     "aea5107c6c91946375a830a219e5c0e29cf02d6b16cc1bf6e5767f53c446e1ac",
-    "bec123e636456df6cd26c8652aa551ed6d9a92b5322db6ac263a801bbeb231a0",
-    "c1185062bb15aac582b2251ad57fe0bf8f630543ce06662ae034723cdf8a0c8c",
-    "c2a952b362e4c6f4c6d221cf40feda42885ca8f5a5439999ef5b2cc2baee28aa",
     "ce7c5868fefaacd32391809120bd0aab7d585c53a54d2adac2386d9d49fa0f12",
     "d3587f27ac469d3a3eef38766e2b9e9940b814318443508d8678225f89108040",
     "d635e484d632889acb7961fe803c22e07ed7c14535c74c2dbdfe13a01092e7eb",
@@ -3094,61 +2983,31 @@
    "takes": "two whole numbers sharing one unknown digit, placed in each"
   },
   "missing_factor": {
-   "case_uses": [
-    "divide_partial_quotients"
-   ],
-   "contains": [
-    "divide_partial_quotients"
-   ],
+   "case_uses": [],
+   "contains": [],
    "own_steps": [],
    "produces": "the unknown factor",
    "sampled": [
     "a1733efdc45edaf1da1c1906f4df5c14a3e9997b01e75bc7282697354558d6a8",
-    "c6b23ca07b68876a57444295b0795605ba9f006b33f4509914664b67e9923e6d",
     "db3125c41e6cfc0240f5229f4ee089716ba9449e617f260f921ca885c8be4482"
    ],
    "takes": "a multiplication equation in whole numbers with one factor unknown"
   },
-  "missing_part": {
+  "missing_part_by_mixed_sub+mixed_rename": {
    "case_uses": [
-    "frac_sub_like",
-    "mixed_difference",
-    "mixed_sub",
-    "mixed_to_fraction",
     "to_decimal"
    ],
    "contains": [
-    "mixed_difference",
     "mixed_sub",
-    "mixed_to_fraction",
     "to_decimal"
    ],
    "own_steps": [
     "mixed_rename"
    ],
-   "produces": "the other part",
+   "produces": "the other part, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
-    "2325798a9764896b340cac3e1d4144d19f20e88e2b1f144cd050e23bb592a530",
-    "2be5b5f37b4da4d5b62460ad1af7a937645f108f3c541e8fe3d646619d95b96d",
-    "3791b0517b7e168fcb8c3824644c6f2e143807c90ccb1fd6cdbd30a352a30a98",
-    "464608dd3eff795f719b432a28de052a6b79d0d4d6955c952d68ab3fc72acd11",
-    "66a83c04779e5f7534685c5ae65115218604a6e8866214e45a3357e3751dcbbb",
-    "6ba5ffd142b54be87790f1658f0117bde8fdd20dcdf11dc41b02783661abe72c",
-    "76b8b9cd70e7c74c8afea78488934a56d8bb55b64ba22cb6d1c5f4eb836be995",
-    "80c264fa1435efd388611d45bc34320d0c96cc6792a267118f8ed7f476337536",
-    "85796612b1eddc18916a628ee245f033f4bfe84503e65b5038b7243a4e4713ba",
     "99152c51d6fcfaeedeb9ee136b4e2390687831bb8b19868fad0acd5602cee7a8",
-    "a2085c50bba1968f70209a6991bed08e845ac12c6cd609125c8d8e50b872b164",
-    "aa28452386f5ecbaa406736ecc73123e6502ee7b7ea288426aa2e0239f4aec67",
-    "b058d27e271199d6d3312abd0d2e10ee1a2dadfe68f685fab97e7f805812814a",
-    "b09970fbdaa422dccd0930a910869dfa09f574a003e9bc06d6761519d4688f97",
-    "b6eca7de7220d21ec28b47f001a2510ab7284a4339e9c306c57498627eefd7ce",
-    "c5b98cdec64a1aa6813bf6b3ece37e7831ba200761a6cc2c2f770532fd17ceac",
-    "d401e8fa7ce97986321869b6ee9d02d88ad5ce096929ee00585a9167f7b191b5",
-    "e25d348f104175c6da5aead738d2138231333ef7b2e31bc13627577fe6e4fd86",
-    "e2be53c586a57930876f6877628d25d6b0c64048072c9a3f580b76b804322468",
-    "ebbea95f515f3a8bf883633213532e7ef2028d921f6ef539e4078b557d794613",
-    "ef5f0a826196fab0f76c09dcd76066a302edd7b0f4660a07dfac62d9a06ac58e"
+    "b058d27e271199d6d3312abd0d2e10ee1a2dadfe68f685fab97e7f805812814a"
    ],
    "takes": "a whole and one of its two parts"
   },
@@ -3265,6 +3124,7 @@
     "09ac7ed28dd71836c6626482b17a18b721054eb8199da4ed40c507672d18c512",
     "191d934c3b422388ba0ddb378f90327dd3fe01ebb285d798bb8a2dae7d3f76f8",
     "28ee09561b0b3ad496d488447d0028d43a0e31c1e76f9c9c6e7e55a71b182545",
+    "31e1c0506b57b3e72184baa21a018eaa402e6148255eed8582c9ff16ba85703e",
     "3382352d3b36040407145967cd93c88a6d9675574ac304b282f96a8f753e6542",
     "3e6a018d379a7f738222d1852a21df0c858cd715fea445ad78078153fc80fd1e",
     "411bb7ff2b42baeab64e9bccb5f9f305162bfeaf4fa99e9cde0412a26cfedd9f",
@@ -3282,6 +3142,7 @@
     "5bb74f8844bfcb8f1f7c861eb4da328380f619da4371bbbdeb6aaca9cedc06c4",
     "5dc1a6f734af68b03877963083c771158d3f52f3f00ada2c9cc922a1c20b4e4b",
     "60e13ab456fb458e885f7b7b1f980fd57343a14ea8b753db149e2e7c311a2d1c",
+    "61d35073ad428257b09195c0b4090d312b22716795f6f4f104e523c93ca7445b",
     "64cc4335dd509f9c1e3c0ac98fa92f910c90fe65168b5e89aa398b0ac7659b67",
     "65e9698466e05cd40196e9278b2a55e4411222299f561a66bd720d6e0611d8b6",
     "6f2f3cd05073cd8d23270314be06292ae51b2117d7e6bab4c71a6a0b370e6c3e",
@@ -3328,61 +3189,56 @@
    "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
   },
   "mixed_order": {
-   "case_uses": [],
-   "contains": [
+   "case_uses": [
+    "dec_order",
+    "decimal_to_fraction",
     "equiv_scale",
-    "to_decimal"
+    "to_decimal",
+    "to_mixed"
+   ],
+   "contains": [
+    "dec_order",
+    "to_decimal",
+    "to_mixed"
    ],
    "own_steps": [],
    "produces": "the numbers in that order",
    "sampled": [
-    "b479add941e105627e71e8fa911b6a2acb64fb1f77aa286d02700febd6bb14cc"
+    "7ef776c9a4da0e728dd66f8f3d46f689239316c69e4f1ae43a25c8f5bfbc0657",
+    "837bcac5d1181b72f6ec9f115f06031f3f66f36efc890ac50667ccfeff2028c5",
+    "b46438dd8ebb0f84dcfdaf53aee555bdfaa26af0c9b7df9dba734f740bfc3550",
+    "b479add941e105627e71e8fa911b6a2acb64fb1f77aa286d02700febd6bb14cc",
+    "b610bffc678361634ad3713aec111444194c2d9a72eec2b6c8bb6bc6e69618e6",
+    "db4f7dd73a548ad08aaabe09d16dfe8a0f1b0a1ad068691202d9d268996e25d1"
    ],
    "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
   },
   "mixed_sub": {
    "case_uses": [
     "frac_add_like",
-    "frac_compare_same_part",
     "frac_sub_like",
-    "mixed_add",
     "mixed_notation",
     "to_mixed"
    ],
    "contains": [
-    "frac_compare_same_part",
-    "frac_sub_like",
-    "mixed_add"
+    "frac_add_like",
+    "frac_sub_like"
    ],
    "own_steps": [],
    "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
-    "13ff993789af4be991432b3ba80f7c92e040f4fd677e8b52ea5bb3add375c825",
     "194e87bb440ae76d4ad0a66bbc35f9729c4e8a0dfcc5932d828f9a67630d0400",
     "28ad2a5b8e9e9f1817ebc2a1f8bbefed4aa1b79f3d6d2b5c792bd39955261b87",
-    "2d94c8ed261b1217f565e51d675ac3d285c9119baf1bbb8b79e3d8c3fd7d8624",
     "469b1529aaf58e631de230b9ea3b2f2a06569e75dbc855e2053ec4c279119795",
     "561c44052a16293e8e962c9d0f476e44ccfab3311e7bbcb311f20d1bd5a2fa01",
     "686031f10dd4a610ef59d2032aebdef3ac0d1a9348bd3107bdec85d5a993b2c0",
-    "6d2679897cc216bce2998fedb72a2a0522248b6b4eb1a5cf6c41e0fa72716ec9",
     "6d668e772f91c0bd21449fac4d8f23bdad8584f957b848ab1c5be9ee3a8c4096",
     "73ef3a467d19ffe4121329c9b38fb588d7900afe9d7f7ba6e69dae22eef27c98",
     "7b1e1307186657d740d30060cb5e7513ef23e20d47474691a2225a3dc2635416",
-    "8a6abaf0e46ed8062664905db04a5bc6b69e14cdb0c188766f8f9b40b707c3ec",
-    "a08575a5b37109be8ad47db3b6d725d499a94f8144ec770e83d102e7d328e923",
     "a3357cf4e6eaa0b30f91348e0c6ab41f7d2b1ed1cfd0b553455201695c4304ed",
-    "a77ab80e74f89a57bb7a11d5f0809537bbbe35fbc98be29b665d6b63ba642436",
-    "ad169955607525427f7855bae8f777fbd605df1a36dddbba8d94d41b77e6322f",
     "b1d5d8e810bd3e091f0e62a25681c5eb0151482a445fbe8e35a0ef3c4171b960",
-    "b3e4433ed9063ea27fdf72997cfdb15dd90f47383a3f4dfd142bba5e0e0da5e7",
     "ba8e59188536642098ab2d1c066cbe96d0693e85b0acab9e4be72d2a3f10e8fa",
-    "bbb203ebc8a2619e7ef33bfaf92d70d82527820328643f5d6e5b9df02c839fe9",
-    "cbd9a8f494eaf948de16e26d61482458febeac1825017d57b0323750c0b472bc",
-    "e13ad6d463172862b8992e7ea9b4fabed29020e874bdb3f0a3f274235835b7f5",
-    "f43e383a06c5388866730e28f11918addf7d5a8ceef65a27c43664ee13f4d390",
-    "f5f15fc6f90420980d6e6ce6a145f36122050a3bf4e4c1b5d557db14c3308c32",
-    "f7828a52012bfdc3a5bdb8c2ba0f6e3e7051d8606b93906ed94825c670b106d0",
-    "fa0551db9c2f1335d1718dcbcd4fcb9222b73b013535ad844c0294d605910719"
+    "cbd9a8f494eaf948de16e26d61482458febeac1825017d57b0323750c0b472bc"
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
   },
@@ -3420,15 +3276,15 @@
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
   },
-  "mixed_sub+whole_as_fraction": {
+  "mixed_sub_by_frac_sub_like+whole_as_fraction": {
    "case_uses": [],
    "contains": [
-    "mixed_sub"
+    "frac_sub_like"
    ],
    "own_steps": [
     "whole_as_fraction"
    ],
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds x − y as a fraction with that denominator (taking away counts of the unit fraction)",
    "sampled": [
     "00f587bc3e60626af2af3f728caf9df73f81cf70911ee47c7e3fa0a71ded7de5",
     "1d9dea80967af27cb25ddf9df270a28755ccb7572a192c2df7e58757d1392814",
@@ -3487,14 +3343,6 @@
     "de664486575cbc60b39802ef770dde964d0770943392692b839b030c8460ca6d"
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator"
-  },
-  "mixed_sub_from_one": {
-   "case_uses": [],
-   "contains": [],
-   "own_steps": [],
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-   "sampled": [],
-   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's"
   },
   "mixed_sum": {
    "case_uses": [
@@ -3616,14 +3464,22 @@
    "takes": "a picture of tenths or hundredths with some shaded"
   },
   "money_as_dollars": {
-   "case_uses": [],
-   "contains": [],
+   "case_uses": [
+    "coins_value_cents",
+    "to_mixed"
+   ],
+   "contains": [
+    "coins_value_cents",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
    "sampled": [
     "04993cec2052749b19f99ef7764d9dab16b634d58d73fcb7a0582949851d9117",
     "48fd2b2c5f5279b0cb69a1593ee98e7171737ef1a531c2b88165d4c68c6d3f06",
-    "a2c5074a2a3f1c18f68d8de9cd281963281f1e10de2064673a80e8c82924e0d0"
+    "57fd997fb9e0c1286344f0ca9ba4b42215d509ecc2dc85aff622a99dd360214d",
+    "a2c5074a2a3f1c18f68d8de9cd281963281f1e10de2064673a80e8c82924e0d0",
+    "b9187486e03f28ea38c78d930eb679c7ce0ffc42c369afc50e2776f4cbfbfb07"
    ],
    "takes": "numbers of pennies, dimes and quarters"
   },
@@ -3653,17 +3509,27 @@
   },
   "money_sum": {
    "case_uses": [
+    "coins_value_cents",
+    "convert_to_mixed",
+    "dec_sum_as_fractions",
     "equiv_scale",
     "to_mixed"
    ],
    "contains": [
-    "equiv_scale",
-    "to_mixed"
+    "coins_value_cents",
+    "convert_to_mixed",
+    "dec_sum_as_fractions"
    ],
    "own_steps": [],
    "produces": "their total in dollars, as a decimal or a fraction",
    "sampled": [
+    "20d2b5154227fc1171e44b8e80bf7e37a0318fd7921046965a89465e4b7539b2",
+    "2bdc1500a61723224f50dfd0ee11adf5dd6d5339441ee39aa6c004687164054f",
+    "49354f1ff8a3b7c5544bacfc2936ed7057a8ad0fdbf78a67d2f051e59618f36f",
+    "a77a6731245f589c6bf587b42fb91183c7f7f3341edc4f5b1130729b8bb8db2f",
     "be04751776f328c51b1d9226ff7ef4f0b1992a87f0aa01377904cc4206f886d4",
+    "e0a44ceffca577086d4da7691671720d50b7f01b1ffb8cce6bd8d2996f578580",
+    "ee7b6380ea9fd91b10bef02a64c565b1c00783784bdd1448203262453de50142",
     "eff6ee1496298d8cc8d0515e72d4a77a1b9a068c8474bc250f964e8f3c6b61f9"
    ],
    "takes": "two sums of money, each as dollars and coins"
@@ -3832,25 +3698,25 @@
   "num_compare_forms": {
    "case_uses": [
     "dec_compare",
+    "decimal_to_fraction",
+    "equiv_with_denominator",
     "to_decimal",
     "to_mixed"
    ],
    "contains": [
     "dec_compare",
-    "to_decimal"
+    "to_decimal",
+    "to_mixed"
    ],
-   "own_steps": [
-    "mixed_rename"
-   ],
+   "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
     "1e6613df49023b801c609a3efbc36ecc974f1fad8b3de495f34cf9aeccabb643",
     "24d76a7db7888c5b0f6839ff5edeb088389e85fe9d89e2b2b4619a0bfcc5bf87",
-    "4eff65f9be382291f4df5e8ef5ea64811133426cde56e3947ada43111b1a9459",
     "655a6ed20450d936a24c9a773a43d79d113f0a668012ccd4d501bff76a08e7b1",
-    "ab65a07cf47501e222f27d863803b572c7bfd7642a7c6794c8fb378bf9b31c5c",
     "bb7e3c62f68d3b2d6531d7f183e93536987bcdd74735897feb76fe9a4691a37e",
-    "c5b40b8a1d5de3cd739d6a7daaf0685857b555b491ee587e9a62bfa42071e023"
+    "c5b40b8a1d5de3cd739d6a7daaf0685857b555b491ee587e9a62bfa42071e023",
+    "ebb2fe9cb1a5868f12f76a5988d6b67ba603ee0dd31d88e09085d3e88492c6c3"
    ],
    "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
   },
@@ -3936,25 +3802,16 @@
   },
   "part_plus_times": {
    "case_uses": [
-    "equiv_reduce",
-    "mixed_add",
-    "product",
-    "to_mixed",
-    "whole_times_frac"
+    "product"
    ],
    "contains": [
-    "equiv_reduce",
-    "mixed_add"
+    "product"
    ],
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
-    "2951f9cb757e9418f82fb53ccea62561b2e6bee3c99bfc66afa9deff0418527e",
-    "32e0bbf4e2f96b53c24d4c51d5bcaee6fca334a48244e25c9a4a98a5d32fa974",
     "36576741eaa5d433153822ffbf11b1d34e3a08662e18f55256b06464534ba3b8",
-    "b9c1097dd8c463c0cc0e34e76a8a2aad77f3f1a2d232be84ffcf68f34162e98a",
-    "c2a6385b530a5cfb79b4014368144fe5b0f4c09c05c51d9ea2792b405365eebf",
-    "f6fc6ad8bed821bb69b0e1c3de78037bea4e9ee3b0ba6637516c0558a67acbb9"
+    "c2a6385b530a5cfb79b4014368144fe5b0f4c09c05c51d9ea2792b405365eebf"
    ],
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
@@ -4234,7 +4091,8 @@
   "product_as_unit_times": {
    "case_uses": [],
    "contains": [
-    "mixed_to_fraction"
+    "mixed_to_fraction",
+    "unit_times_digit"
    ],
    "own_steps": [],
    "produces": "the product as a whole number times a unit fraction, and its value",
@@ -4347,17 +4205,12 @@
    "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
   },
   "ratio_of": {
-   "case_uses": [
-    "times_ten"
-   ],
-   "contains": [
-    "times_ten"
-   ],
+   "case_uses": [],
+   "contains": [],
    "own_steps": [],
    "produces": "how many times the second the first is",
    "sampled": [
-    "e8a61c796f659beb164117c31370f4aef66a0cb709eff73fae944ade058e2e93",
-    "ecc38f365477978f378bcf9f27acb4ed8f8aabcaaf4d1f7cd7a8f5c43c34eaab"
+    "e8a61c796f659beb164117c31370f4aef66a0cb709eff73fae944ade058e2e93"
    ],
    "takes": "two whole numbers, the first a multiple of the second"
   },
@@ -4517,23 +4370,6 @@
    ],
    "takes": "the area of a rectangle and one side"
   },
-  "rect_side_from_perimeter": {
-   "case_uses": [
-    "divide",
-    "unit_times_digit"
-   ],
-   "contains": [
-    "divide"
-   ],
-   "own_steps": [],
-   "produces": "its width",
-   "sampled": [
-    "3cdc7b9e86cd2a14b4313157264964ac8ad5fb463686fc787d2450da3ade0997",
-    "9a7150e3972dbb3017839127872dd2c580a27fda4f19bf75a899182d19e65755",
-    "a88ff30ee3afc9910f9bb869f5b19b2f365028e9fe923f07a3eae96747178aa3"
-   ],
-   "takes": "the perimeter of a rectangle and its length"
-  },
   "rect_sides_from_area_perimeter": {
    "case_uses": [],
    "contains": [
@@ -4557,6 +4393,20 @@
     "05b74625cfa1467d930e5e43aff6d8717ae50a88dab6c6e9ed0f140db123d1af"
    ],
    "takes": "a polygon whose corners are all right angles, with enough side lengths known"
+  },
+  "relation_total": {
+   "case_uses": [],
+   "contains": [],
+   "own_steps": [],
+   "produces": "the total of them all",
+   "sampled": [
+    "07e8258e3f66460e7d69d0fed784bec9af6bad3904a91e9a95a44725a65092fe",
+    "2185602057c5f11a4c9a01663c9c85e449112ae479a9aa00bd1adc0f1fb56fb1",
+    "56c602a335835da7f9bbc2018fff75d75cba9e0eae2e0a87265dca97fd8577dc",
+    "8b74aad3c8927af129d3ee42e02a109cbdf67dcf32a99b8f5e197ad4573f9a1c",
+    "9614586bf7f6c40457cec8c72d5844c45bbe46ee1948aaa72c77b8140bf1c625"
+   ],
+   "takes": "named amounts, each given outright or as another named amount plus or minus some amount"
   },
   "relations_find": {
    "case_uses": [
@@ -4802,6 +4652,7 @@
    "own_steps": [],
    "produces": "the lengths of the sides not given",
    "sampled": [
+    "6090d9c7ccd62dc974adb224a399f4a92b4160336d5e2540a3bf47cf931d7d14",
     "70965d615597282940da2e27432718a3fad6da479d2436c1135ac3b95c959cf6",
     "f2145b5589642d106bacbe84f8a381287c3d7070eeb5aa57496e5f6f225e8c03"
    ],
@@ -4831,25 +4682,33 @@
    "takes": "two kinds of shape, the first always also of the second kind"
   },
   "square_side_from_perimeter": {
-   "case_uses": [],
+   "case_uses": [
+    "convert",
+    "missing_factor"
+   ],
    "contains": [
-    "convert"
+    "convert",
+    "missing_factor"
    ],
    "own_steps": [],
    "produces": "the length of a side",
    "sampled": [
+    "e25afbeeb81418e3d46743b60a57ae36b89e310fd4860043eda7c15724c408a6",
     "f78d6db04b5c388f0b6c9dbfb34aafc71f68159e878819d5daa379ba52558327"
    ],
    "takes": "the perimeter of a square"
   },
   "sum_vs": {
-   "case_uses": [],
+   "case_uses": [
+    "mixed_add_make_one"
+   ],
    "contains": [
     "mixed_add_make_one"
    ],
    "own_steps": [],
    "produces": "whether their total is below, at or above the limit",
    "sampled": [
+    "5123e50777badf0727577def6ca78ef4ee2b393296fc59e74716e56a09035668",
     "f3b7d8fa06843166ce778fea867f1c8e037f718319548d612530300550538f1c"
    ],
    "takes": "two or more amounts and a limit"
@@ -4907,14 +4766,12 @@
     "frac_add_like",
     "frac_sub_like",
     "mixed_difference",
-    "mixed_notation",
-    "mixed_sub",
     "mixed_sum",
     "mixed_to_fraction"
    ],
    "contains": [
+    "frac_sub_like",
     "mixed_difference",
-    "mixed_sub",
     "mixed_sum",
     "mixed_to_fraction"
    ],
@@ -4923,24 +4780,18 @@
    "sampled": [
     "07d6dc8e2b28df5e3d4cf1a93e231c94cdbaaa3e7b98a7a5382324f77c80fe64",
     "08ed4123c410e250e232e5330ba6c6766a2d9ffe34406f3d4556ae80613b37c6",
-    "0f9be393914b22997d7be410273adc53d816921b1027fcb13b64184b15d82d3e",
     "1144642714d4fbb92a6ff5950dafbdafda4f0e54db9a19d2fede28694cc0f1ca",
-    "1341269cac8e1b1fa5a3c750a118857f89f74a31e1be0dd19861447b292c6a51",
     "1cef85c6a6936ede9e5a03a3e8f885d91fc19bfd18216d021f52dc63d4f0ea40",
     "4484478d539676a3c7dec0ea4e9b885d275a7a06745a0bcf03791256fffea305",
     "55114e82db75413307a8a3c05544db2b0b1d84e8854a5395c2a647e7dfcc756b",
-    "6dd574effffb84912d2062abf2c4207d525947a08b98836809c17d39dfec3653",
     "7bb9b9f03d7acc51ad5eaee34603e29ca812c644bf5456b772fb8a3608fcf96e",
     "7dd4ce22a6fc37e9f5b89f7182e96a064cc93a015fb18b95dbed459c8bc5c9e5",
     "886fedb0a1287ad20d9612fbdcc1dea31c1abca179be7739952eb9c2ba5a1eff",
-    "8bf75585a7948892f63eef01544e20b298dd710d9cc72affce07a1f2f07c121b",
     "8f705d3ef5865e9faa9dce1c78d49831a6249679e3af53429fda4409e8cd1013",
     "a209656a0c9c7c899b66a9dbdf1dfbc49d00e6d44ae34144cec7461d0a6a9d31",
-    "c5c661be7bdea6f0d943c56c870d889fe203bfac8677a0d801c7589b4a9ef4c9",
     "d292c5e86b77295bba2e07411f588f85ef1cb4ef63da79e7fffb52c59130ec66",
     "df1248f2d1391dfbc354866060cdedae92c8e0837c0bdb83d4e0be2e498e4bd9",
     "e513e3bad44bd0e1fcf01c8db12f44be1ca123751bee0c98dfe1fd7dd10ae472",
-    "f2e90af273605c9317cf277b75db52ce31f3fbb50567dcf4f3d676091d6d2bc6",
     "fa17adf785be9816de375cfc0863de15f46cbb0ecb418b4d4d4936a7c1c9c790"
    ],
    "takes": "a starting amount and several amounts removed from it"
@@ -4991,6 +4842,23 @@
    ],
    "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
   },
+  "tape_sentence_by_frac_decompose": {
+   "case_uses": [
+    "to_mixed"
+   ],
+   "contains": [
+    "frac_decompose"
+   ],
+   "own_steps": [],
+   "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "sampled": [
+    "33232b6313b467a67eada8ad743342bb5325ae1dec70f21ac660fef16539d76e",
+    "8846923a61b38b0c8b244b1fd98a9f9d0ee7500bd5658e82fa942a85ecc87cfb",
+    "b0bcca07d288ccdae907a962d5a7005fc05136563e1ed532366a772ee97a214c",
+    "f5ed1fb61da60fe1978a0379e11ac43ef2a431129590d73d61a5d076c6729728"
+   ],
+   "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed"
+  },
   "time_before": {
    "case_uses": [
     "mixed_difference"
@@ -5008,23 +4876,22 @@
   },
   "times_as_many": {
    "case_uses": [
+    "mixed_add_make_one",
     "product",
     "product_partial",
     "times_ten",
     "unit_times_digit",
-    "whole_times_frac_mixed",
-    "whole_times_mixed"
+    "whole_times_frac_mixed"
    ],
    "contains": [
-    "whole_times_frac_mixed",
-    "whole_times_mixed"
+    "mixed_add_make_one",
+    "whole_times_frac_mixed"
    ],
    "own_steps": [],
    "produces": "the amount that many times as large",
    "sampled": [
     "059ff4ee2d5accdc7bf6a630563c7ebc7a4b4fd6c4d24b86f0d62750c96b1881",
     "06cb04988e23631781fd0a4a28130861ecd72678431e886db3c300c700a97d80",
-    "18a0f676e997e62c4108518e514c15d79868d632c26c55bd029b72322017455c",
     "1b41d7aedf3db1cb8a3b883008b71e5d96bc997285c7fa59400a72be3b6174cb",
     "20aa4f884dab0795d7a586700c470405a4ecfb4abe82fe8390626beb492dd957",
     "2229aea4ae6edb0d22a5bafc2a1f1d6de72fe5f9bd287e2c9458cd451cafc666",
@@ -5044,8 +4911,7 @@
     "bc4cc5c8a1defdf9bed28d19220ed1a50f78fe90d44ed5de624b5730bf2a6022",
     "cd778cf0c118e3e2447e32efeda43bd2447b9aa5e446765c432810a4a12a3345",
     "d5e05566df9f2538445e88e066e45c994624a3e75395fcec6aa32b490ddd91cf",
-    "dff0649096357b29f03698bed95a7d45670f45b59f522c704f029771fda17058",
-    "dffd4eab9f4e49809e3e5429c8b50f956236510945429601428fd4817dc75450"
+    "dff0649096357b29f03698bed95a7d45670f45b59f522c704f029771fda17058"
    ],
    "takes": "an amount and a whole number"
   },
@@ -5232,9 +5098,7 @@
    ],
    "produces": "the same number as a whole number and a fraction less than 1",
    "sampled": [
-    "02c8c0a4e975f1cb784030dddc09045d581b2c05a3238a3bb3e8229a2cf161e8",
     "02e9f1c46eeeae1fcfcf956eac2aef1f2018e77b906d05987bd1327326b40c6e",
-    "1bdc566209dcc31780d1565eed367b4852e6d851dec50e566cc7f5ab628c2eb4",
     "1fb9bf9c970962511fddc5918e9425d4c76b46a15c03b6cd701d788676bdc46f",
     "2da34a91e8ad71ef5a591eb9378984294e4ffa73df19a1eb006ef034769a298e",
     "3e49534a14817b1bd2fe3c63435e8ed2921d099203e89a85baad010cfc54261b",
@@ -5243,7 +5107,6 @@
     "b634cb1c0826f4f5e3961cf0513627fc568f9d50e044f72ce9e6638d55ba4177",
     "cb9356fb15249d607a543565f84e38bb31236cdeb8c685f4677e63d5a30235b5",
     "dbd41617a327d7a7cfb96e5be1056b7f909fe967355560b1d6d49a6325b9d63b",
-    "f8144a73d269c9a3c754c2caa1caeba7590e393f26bf931be71da534c658ab7e",
     "f956e78bf0534d572ee44a7162e11e0d90bc1bf20fd229ea6ad5b1ece28a74be",
     "fd992245e6866c1d358687c5542ace01bb13015458a3071fb0d7edd2b9d2ac27"
    ],
@@ -5261,6 +5124,8 @@
    ],
    "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
    "sampled": [
+    "02c8c0a4e975f1cb784030dddc09045d581b2c05a3238a3bb3e8229a2cf161e8",
+    "1bdc566209dcc31780d1565eed367b4852e6d851dec50e566cc7f5ab628c2eb4",
     "45792e7651de92f3e6a56c92cdf3084d5cb92e3d3cf99867dabbbd65855f5ec9",
     "48abc8f250b30ed197a2016c3bb3b9ed28fc56a1404989d76609d593c8531801",
     "4fc08eb8a10e9292e4f7a4801f5e813e96124ffb2bc8e963a49985069f1df32d",
@@ -5367,12 +5232,8 @@
    "takes": "two counts of one fractional unit"
   },
   "unit_ratio": {
-   "case_uses": [
-    "product"
-   ],
-   "contains": [
-    "product"
-   ],
+   "case_uses": [],
+   "contains": [],
    "own_steps": [],
    "produces": "how many of the smaller make one of the larger",
    "sampled": [
@@ -5380,7 +5241,6 @@
     "89409e0ab4885a88923eed4b2f4b3f9c605f4eca442b31fe8007f5b27901a35f",
     "8efe4d0b963935e3258a92a58cf01e40211f8f93de0411ef0c6d8c396e71460d",
     "b116d627d6e81a327627435884e6afbad013fe47cd435a81630bfea14fd3c655",
-    "c99c3b65f549713aa7195b6bfdb68675dfc7723d2072ded4d6c81a00fe78a81b",
     "e82e4ee323abd54d563c064584553b7c2dc461c8c2aa1b18a4ee382d05d1d2c6",
     "f14dc3e95e1df307bd420ed42e8ab5259dcc79885c86c503f01a85a34493e354"
    ],
@@ -5521,20 +5381,17 @@
   },
   "whole_run_sum": {
    "case_uses": [
-    "divide",
     "product",
     "times_ten",
     "unit_add_sub"
    ],
    "contains": [
-    "divide",
     "product"
    ],
    "own_steps": [],
    "produces": "the sum of all whole numbers from the start up to it",
    "sampled": [
     "4a6223cf6b498673cc928efb7d7a7c7724b4aac2655ccb8ccbd17b6b0661bbe1",
-    "d11d4e1dcf13d2d58c1444f6f437783d871cde5e5e3abbe5bdbc622c4d77b8f1",
     "f858319f83cc224255e4d53db8ebbd53e7f4a474f4fd35eb45c4b2e8b800beb4"
    ],
    "takes": "a whole number, and whether to start from 0 or 1"
@@ -5582,21 +5439,19 @@
   },
   "whole_times_frac_mixed": {
    "case_uses": [
-    "div_fact_remainder",
     "divide",
     "product_partial",
     "to_mixed",
-    "unit_times_digit"
+    "whole_times_frac"
    ],
    "contains": [
     "divide",
-    "product_partial",
-    "to_mixed"
+    "to_mixed",
+    "whole_times_frac"
    ],
    "own_steps": [],
    "produces": "their product as a whole or mixed number",
    "sampled": [
-    "0c740da5b09816c81c2d46a491e796dad26ea51cb9a53e3721e2bdd72d01ba7a",
     "13152547ff25f3c6e0188163f7dfc172eef2848cfd6be7bbfcc80acea87b6598",
     "2d037bbd38668b79f4685b86f2637509cf7b9725efa454e2c56ffe4c40245fbb",
     "2f8015504ea0e04dd44f652ce0fe0e436469e4b1fe113ca8f5368b14bf421111",
@@ -5633,8 +5488,10 @@
     "050df1d548441c9bab41768543688e708c3101bb89a3c6691f395e5af80432bd",
     "0771da14b651d22cebaabc5de0c1c71cfabd801c76b78f82577f6463aa1db9b5",
     "12bd2ae011522e70cce316b2f8531807102037ded7885b29482038267890bf1b",
+    "18a0f676e997e62c4108518e514c15d79868d632c26c55bd029b72322017455c",
     "1facb7ff7e7b859fc209bcb335e2bf33d55f10ae7563cff13e673a5bf918d4ca",
     "3fe031184bfbe50357fae405aaa45390354bac9ce65717e811bc449f0076157b",
+    "435691769b67f45880ff164ed5147f999b5b325a3f5cdbe9d0ffb7c97570ce20",
     "47982063a0894a3c5e666f8750fd1354cb912ea2e5eb346e2da3f45b3489278f",
     "4d844cc6b0ffb934990a34095209cb50b3efcf8a0444c55b2fd809106e378134",
     "6d854aacc1f827ca30c7a2718fcdee550031494301dcf7f7d7826c908513995a",
@@ -5645,6 +5502,7 @@
     "af7c62b05ec7cc8abf46627dd5f292ccc5821679cf374c27f097fc853a85794a",
     "d9a0707e625c833b830e225cada8e596f860c3384d782af7c8b9d9da73a08d5b",
     "dfc9e18f5ab6dafe955bbedf1814ed38b235bc5d9e3676f96873de81a6c37a57",
+    "dffd4eab9f4e49809e3e5429c8b50f956236510945429601428fd4817dc75450",
     "ef039f5c555f7b14c5f9cceec484e7380e8b074ec216c9e6308620c6c5fa4edb"
    ],
    "takes": "a whole number and a mixed number"
