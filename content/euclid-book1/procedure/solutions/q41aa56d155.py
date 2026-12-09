@@ -1,5 +1,12 @@
 KIND = "relation"
 
+# Two configurations, each its own trace opening with the recognition of its side: the centres (and so the far
+# ends C, D of the diameters) on opposite sides of the common chord AB, where I.14 joins CB and BD; or both on one
+# side, where BC and BD, each at right angles to AB on that side, coincide (whole and part). Which of C, D is the
+# nearer B on one side is a letter swap (the two circles exchanged). The boundary, a centre on the common chord, is
+# not traced: there AB itself is the diameter through A, its far end is B, and the three points the statement puts
+# on one straight line are two (one name, one place); both centres cannot be on AB, which is at right angles to OQ.
+
 
 def _figure(O0, r1, Q0, r2):
     """Two circles, centres O and Q, cutting at A and B; AC, AD the diameters through A."""
@@ -66,7 +73,7 @@ def solve():
         q = sub.g
         e = sub.step("ax.trans", [args[0], args[1]], "the angles ABC, ABD are both right angles: they are equal")
         w = sub.step("fig.ang_sum", [q("A"), q("B"), q("C"), q("D")],
-                     "BD would lie within the angle ABC: it is ABD and DBC together")
+                     "BD would lie within the angle ABC (were it beyond BC, C and D change places): the angle ABC is ABD and DBC together")
         p = sub.step("ax.whole_part_sum", [w], "the whole angle ABC is greater than its part ABD")
         sub.step("ax.absurd", [e, pick(p, gt([ang("A", "B", "C")], [ang("A", "B", "D")]))],
                  "the part equal to the whole, which is impossible")

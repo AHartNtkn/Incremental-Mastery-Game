@@ -685,7 +685,7 @@ def i13(t, inputs, result):
     a, b, c, d = inputs[:4]
     A, B, C, D = (x.value["pt"] for x in (a, b, c, d))
     m = t.coords
-    if abs(P.dot(_pa_unit(m[B], m[A]), _pa_unit(m[C], m[D]))) > 1e-7:
+    if not P.equal_case_holds(m[C], m[B], m[A], m[A], m[B], m[D]):
         return [_pa_i13_unequal(t, a, b, c, d)]
     # Euclid's first case: the angles CBA, ABD are equal, and by Def. 10 each is a right angle. Which case the
     # figure is in is read off the figure the proposition is cited on: the proof argues both
@@ -730,9 +730,11 @@ def i14(t, inputs, result):
 
 @proof("I.15")
 def i15(t, inputs, result):
-    a, b, c, d, e = inputs
-    A, B, C, D, E = (x.value["pt"] for x in inputs)
-    s1 = t.step("I.13", [a, e, c, d], f"{A}{E} stands on the straight line {C}{D}: the angles {C}{E}{A}, {A}{E}{D} together equal two right angles")
-    s2 = t.step("I.13", [d, e, a, b], f"{D}{E} stands on the straight line {A}{B}: the angles {A}{E}{D}, {D}{E}{B} together equal two right angles")
+    a, b, c, d, e = inputs[:5]
+    A, B, C, D, E = (x.value["pt"] for x in inputs[:5])
+    # a proved straight line among the inputs goes to the step that stands on it
+    on = lambda X, Y: [l for l in inputs[5:] if set(P.one_fact(l.value)[1]) == {X, E, Y}]
+    s1 = t.step("I.13", [a, e, c, d] + on(C, D), f"{A}{E} stands on the straight line {C}{D}: the angles {C}{E}{A}, {A}{E}{D} together equal two right angles")
+    s2 = t.step("I.13", [d, e, a, b] + on(A, B), f"{D}{E} stands on the straight line {A}{B}: the angles {A}{E}{D}, {D}{E}{B} together equal two right angles")
     s3 = t.step("ax.trans", [s1, s2], f"so {C}{E}{A}, {A}{E}{D} together equal {A}{E}{D}, {D}{E}{B} together")
     return [t.step("ax.cancel", [s3], f"take the common angle {A}{E}{D} away: the angle {C}{E}{A} equals the angle {B}{E}{D}")]

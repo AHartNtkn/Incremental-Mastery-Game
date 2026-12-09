@@ -533,6 +533,137 @@
   ]
  },
  {
+  "id": "f14bc6e0d61",
+  "checker": "locus",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5",
+   "pt6"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "AD"
+    },
+    {
+     "seg": "BC"
+    },
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "FG"
+    }
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ACB"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:ADB"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CAD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CBD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC",
+      "s:AC",
+      "s:AC"
+     ],
+     [
+      "s:BC",
+      "s:BC",
+      "s:BC",
+      "s:BC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:FG"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:EF"
+     ],
+     [
+      "s:EG"
+     ]
+    ],
+    [
+     ">",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BC"
+     ]
+    ],
+    [
+     "line",
+     "FEG"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "not",
+    [
+     ">",
+     [
+      "s:AC"
+     ],
+     [
+      "s:CE",
+      "s:CE"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
   "id": "f15ea538313",
   "checker": "relation",
   "givens": [
@@ -1414,6 +1545,127 @@
   ]
  },
  {
+  "id": "f32d0fcbf23",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5",
+   "pt6",
+   "pt7",
+   "pt8",
+   "pt9",
+   "pt10"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "G",
+      "J"
+     ]
+    },
+    {
+     "circle": [
+      "H",
+      "I"
+     ]
+    },
+    {
+     "seg": "AB"
+    },
+    {
+     "seg": "EK"
+    },
+    {
+     "seg": "FK"
+    }
+   ],
+   "facts": [
+    [
+     "line",
+     "AKB"
+    ],
+    [
+     "line",
+     "ECK"
+    ],
+    [
+     "line",
+     "FDK"
+    ],
+    [
+     "on",
+     "C",
+     "GJ"
+    ],
+    [
+     "on",
+     "D",
+     "GJ"
+    ],
+    [
+     "on",
+     "E",
+     "HI"
+    ],
+    [
+     "on",
+     "F",
+     "HI"
+    ],
+    [
+     "on",
+     "J",
+     "HI"
+    ],
+    [
+     "touch",
+     "GJ",
+     "CK"
+    ],
+    [
+     "touch",
+     "GJ",
+     "DK"
+    ],
+    [
+     "touch",
+     "HI",
+     "EK"
+    ],
+    [
+     "touch",
+     "HI",
+     "FK"
+    ],
+    [
+     "touch_out",
+     "GJ",
+     "HI",
+     "J"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "polar",
+    "HI",
+    "G",
+    "NO"
+   ],
+   [
+    "touch",
+    "LM",
+    "ON"
+   ]
+  ]
+ },
+ {
   "id": "f3602d08599",
   "checker": "relation",
   "givens": [
@@ -1505,67 +1757,6 @@
     "par",
     "CD",
     "EF"
-   ]
-  ]
- },
- {
-  "id": "f38185c3126",
-  "checker": "construction",
-  "givens": [
-   "pt0",
-   "pt1",
-   "pt2",
-   "pt3",
-   "pt4"
-  ],
-  "hyp": {
-   "objects": [
-    {
-     "circle": [
-      "B",
-      "C"
-     ]
-    },
-    {
-     "seg": "DE"
-    }
-   ],
-   "facts": [
-    [
-     "in",
-     "A",
-     "BC"
-    ]
-   ]
-  },
-  "notation": null,
-  "goal": [
-   [
-    "=",
-    [
-     "S:DE"
-    ],
-    [
-     "r:AFFG"
-    ]
-   ],
-   [
-    ">",
-    [
-     "S:DE"
-    ],
-    [
-     "r:AHHI"
-    ]
-   ],
-   [
-    ">",
-    [
-     "r:AIHI"
-    ],
-    [
-     "S:DE"
-    ]
    ]
   ]
  },
@@ -3513,6 +3704,49 @@
   ]
  },
  {
+  "id": "f719848ff4d",
+  "checker": "construction",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "circle": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "seg": "DE"
+    }
+   ],
+   "facts": [
+    [
+     "in",
+     "A",
+     "BC"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "S:DE"
+    ],
+    [
+     "r:AFFG"
+    ]
+   ]
+  ]
+ },
+ {
   "id": "f73488ca2dc",
   "checker": "relation",
   "givens": [
@@ -3765,157 +3999,6 @@
     ],
     [
      "s:BC"
-    ]
-   ]
-  ]
- },
- {
-  "id": "f81c4ddaf4b",
-  "checker": "locus",
-  "givens": [
-   "pt0",
-   "pt1",
-   "pt2",
-   "pt3",
-   "pt4",
-   "pt5",
-   "pt6",
-   "pt7"
-  ],
-  "hyp": {
-   "objects": [
-    {
-     "seg": "AC"
-    },
-    {
-     "seg": "AD"
-    },
-    {
-     "seg": "BC"
-    },
-    {
-     "seg": "BD"
-    },
-    {
-     "seg": "FG"
-    }
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:ACB"
-     ]
-    ],
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:ADB"
-     ]
-    ],
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:CAD"
-     ]
-    ],
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:CBD"
-     ]
-    ],
-    [
-     "=",
-     [
-      "s:AC",
-      "s:AC",
-      "s:AC",
-      "s:AC"
-     ],
-     [
-      "s:BC",
-      "s:BC",
-      "s:BC"
-     ]
-    ],
-    [
-     "=",
-     [
-      "s:BC"
-     ],
-     [
-      "s:CH",
-      "s:CH"
-     ]
-    ],
-    [
-     "=",
-     [
-      "s:BC"
-     ],
-     [
-      "s:FG"
-     ]
-    ],
-    [
-     "=",
-     [
-      "s:EF"
-     ],
-     [
-      "s:EG"
-     ]
-    ],
-    [
-     "line",
-     "FEG"
-    ]
-   ]
-  },
-  "notation": null,
-  "goal": [
-   [
-    "=",
-    [
-     "s:HI"
-    ],
-    [
-     "s:HJ"
-    ]
-   ],
-   [
-    "=",
-    [
-     "s:BC"
-    ],
-    [
-     "s:IJ"
-    ]
-   ],
-   [
-    "not",
-    [
-     ">",
-     [
-      "s:BC"
-     ],
-     [
-      "s:CE",
-      "s:CE"
-     ]
     ]
    ]
   ]
@@ -4184,6 +4267,128 @@
     [
      "s:BD"
     ]
+   ]
+  ]
+ },
+ {
+  "id": "f906bc6ef0c",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5",
+   "pt6",
+   "pt7",
+   "pt8",
+   "pt9"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AF"
+    },
+    {
+     "seg": "AJ"
+    },
+    {
+     "seg": "BG"
+    },
+    {
+     "seg": "BI"
+    },
+    {
+     "seg": "CG"
+    },
+    {
+     "seg": "CJ"
+    },
+    {
+     "seg": "EF"
+    },
+    {
+     "seg": "EG"
+    },
+    {
+     "seg": "EJ"
+    },
+    {
+     "seg": "FG"
+    },
+    {
+     "seg": "FI"
+    },
+    {
+     "seg": "GH"
+    },
+    {
+     "seg": "HI"
+    },
+    {
+     "seg": "HJ"
+    },
+    {
+     "seg": "IJ"
+    }
+   ],
+   "facts": [
+    [
+     "line",
+     "AEF"
+    ],
+    [
+     "line",
+     "AJI"
+    ],
+    [
+     "line",
+     "BFG"
+    ],
+    [
+     "line",
+     "BIH"
+    ],
+    [
+     "line",
+     "CGE"
+    ],
+    [
+     "line",
+     "CHJ"
+    ],
+    [
+     "line",
+     "EDJ"
+    ],
+    [
+     "line",
+     "FDI"
+    ],
+    [
+     "line",
+     "GDH"
+    ],
+    [
+     "line",
+     "HEI"
+    ],
+    [
+     "line",
+     "HFJ"
+    ],
+    [
+     "line",
+     "IGJ"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "line",
+    "ACB"
    ]
   ]
  },
@@ -6712,47 +6917,6 @@
   ]
  },
  {
-  "id": "fda76e84429",
-  "checker": "construction",
-  "givens": [
-   "pt0",
-   "pt1",
-   "pt2",
-   "pt3",
-   "pt4"
-  ],
-  "hyp": {
-   "objects": [
-    {
-     "seg": "AB"
-    },
-    {
-     "seg": "DE"
-    },
-    {
-     "seg": "DF"
-    },
-    {
-     "seg": "EF"
-    }
-   ],
-   "facts": []
-  },
-  "notation": null,
-  "goal": [
-   [
-    "=",
-    [
-     "S:AC",
-     "t:DEF"
-    ],
-    [
-     "S:BC"
-    ]
-   ]
-  ]
- },
- {
   "id": "fdee79c68a9",
   "checker": "construction",
   "givens": [
@@ -7785,6 +7949,57 @@
     ],
     [
      "s:DF"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "ff68bb499ba",
+  "checker": "construction",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AB"
+    },
+    {
+     "seg": "CD"
+    },
+    {
+     "seg": "CE"
+    },
+    {
+     "seg": "DE"
+    }
+   ],
+   "facts": [
+    [
+     ">",
+     [
+      "S:AB"
+     ],
+     [
+      "t:CDE"
+     ]
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "S:AF",
+     "t:CDE"
+    ],
+    [
+     "S:BF"
     ]
    ]
   ]

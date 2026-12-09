@@ -556,6 +556,17 @@ def stated(g, params):
 
 
 def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
+    """The straight line through P and K meets CD: _line_meet_marked, with the name the caller chose for the meeting
+    point kept while it runs, so that no point its own steps take (post5_meets, trace.fresh) takes that name."""
+    kept = t.__dict__.setdefault("reserved", [])
+    kept.append(name)
+    try:
+        return _line_meet_marked(t, Pr, K, Cr, Dr, name, side_key, rays, data)
+    finally:
+        kept.remove(name)
+
+
+def _line_meet_marked(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     """The straight line through P and K (drawn by a construction) meets the
     straight line CD: see where (a recognition), draw each line only as far
     as that needs, and mark the meeting point (a base step). Returns the point.

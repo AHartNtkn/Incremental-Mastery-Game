@@ -138,19 +138,21 @@ class Trace:
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         # the points the statement puts on one straight line, stated as given
         # facts in the order they lie (note 61 F2; trace review 9 S6)
+        # what the trace is given: never its goal, which it must conclude
+        given = {k: v for k, v in givens.items() if k != "goal"}
         if not scope:
-            have = {"".join(sorted(v[1])) for v in givens.values() if P.is_fact(v) and v[0] == "line"}
+            have = {"".join(sorted(v[1])) for v in given.values() if P.is_fact(v) and v[0] == "line"}
             for x in P.BOX.get("lines") or []:
                 if all(c in self.coords for c in x) and len(set(x)) == len(x) and "".join(sorted(x)) not in have:
-                    givens[f"l{len(have) + 1}"] = ["line", P.order_on_line(x, self.coords)]
+                    givens[f"l{len(have) + 1}"] = given[f"l{len(have) + 1}"] = ["line", P.order_on_line(x, self.coords)]
                     have.add("".join(sorted(x)))
-        self.lines = P.given_lines(givens)
+        self.lines = P.given_lines(given)
         # the declared relations and the parallels held, read with the
         # readings (note 83 R2)
-        self.relations = [] if scope else P.relations_at(givens, P.BOX.get("family"))
-        self.pars = [x for v in givens.values() for x in P.pars_of(v)]
+        self.relations = [] if scope else P.relations_at(given, P.BOX.get("family"))
+        self.pars = [x for v in given.values() for x in P.pars_of(v)]
         if not scope:
-            P.box_check(givens)
+            P.box_check(given)
         self.scale = P.figure_scale(givens)
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
         self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
@@ -159,8 +161,12 @@ class Trace:
                      if isinstance(v, dict) and "seg" in v]
 
     def drawn(self, a, b):
-        """Whether the segment ab lies within the straight lines drawn so far."""
-        return P._covered(self.coords, [o[:3] for o in self.objs], a, b)
+        """Whether the segment ab lies within the straight lines drawn so far. A drawn straight line xy covers it only
+        where ab is xy or the trace knows a, b, x, y to lie on one straight line, never because the figure's numbers
+        put a and b on it (a point is on a line only by a datum, a construction or a proof, note 61 F1-F2)."""
+        objs = [o[:3] for o in self.objs
+                if {a, b} == {o[1], o[2]} or any({a, b, o[1], o[2]} <= set(L) for L in self.lines)]
+        return P._covered(self.coords, objs, a, b)
 
     def on_drawn(self, a, b, at):
         """A drawn straight line of the line ab that the place `at` lies on, or None."""
@@ -353,6 +359,9 @@ class Trace:
     def _enter_figure(self, inputs, result, keeps=()):
         saved = (dict(self.coords), dict(self.points), dict(self.segs), list(self.objs),
                  [set(L) for L in self.lines], list(self.pars))
+        # no recognition made in the citing figure is known in this one (solve.ray_side's readings)
+        self.__dict__.setdefault("_rays_stack", []).append(self.__dict__.get("rays", {}))
+        self.__dict__["rays"] = {}
         names = set()
 
         # the points the inputs name: a point input by its name and the facts its construction states (not the
@@ -399,6 +408,7 @@ class Trace:
         return saved + (keep, mine)
 
     def _leave_figure(self, saved, result, ok=True):
+        self.__dict__["rays"] = self._rays_stack.pop()
         inner_coords, inner_points = dict(self.coords), dict(self.points)
         inner_lines = [set(L) for L in self.lines]
         entered, mine = saved[-2:]

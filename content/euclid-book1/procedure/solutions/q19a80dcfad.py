@@ -1,5 +1,18 @@
 KIND = "relation"
 
+# A triangle ABC, the squares BCDE, CAFG, ABHK described on its sides away from it (the corners F, K next to A,
+# H, E next to B, D, G next to C), and the corners next to one corner joined: FK, HE, DG. Asked: the triangles
+# AFK, BHE, CDG are equal. Each is shown equal to ABC. At a corner V between the squares on VX and VY (P the
+# corner of the square on VX next to V, Q that of the square on VY), QV is produced to M with VM equal to VY, so
+# that the angle YVM is right; the triangle VPM equals VXY (I.4, the angle MVP equal to XVY) and VPQ equals VPM
+# (I.38, equal bases QV, VM in one straight line). Where the steps differ is where VX falls with respect to the
+# right angle YVM: within it when the triangle's angle at V is acute, without it when that angle is obtuse,
+# and on VM when it is right. So three figures: every angle acute; the angle at A obtuse; the angle at A right
+# (the boundary, stated as a given: there QV and VX are one straight line by I.14, and VPQ equals VXY by I.4
+# directly). An obtuse or right angle at B or C is a letter swap of these. The squares are read as described
+# away from the triangle, so that the joins close the three gaps between them; squares described towards the
+# triangle are another reading of the statement, not a configuration of this figure, and are not written.
+
 
 def _outward(x, y, z):
     """The square on XY on the side away from Z: the corners next to Y and to X."""
@@ -133,8 +146,14 @@ def _solve(shape):
 
 
 def solve():
-    # the right-angled triangle is written (_solve("right-angled")) but not built: the datum makes F, A, B one straight
-    # line, which the figure's box refuses as an unstated collinearity (Trace: box_check, "FAB a triangle" at 0°)
-    out = [_solve(s) for s in SHAPES if s != "right-angled"]
-    return out[0][0], [("equal_to_the_triangle_" + s.split("-")[0], t) for s, (_, t) in
-                       zip([s for s in SHAPES if s != "right-angled"], out)]
+    # The right-angled figure (_solve("right-angled")) is written and every step of it checks, but Trace refuses its
+    # given figure before the first step: productions.box_check reads, by item_readings (c), the segments FA, AB
+    # meeting at A and KA, AC meeting at A, and finds F, A, B and K, A, C on one straight line (0° from the
+    # boundary) with no declared relation holding them. The datum (the angle BAC right) and the squares entail
+    # both (I.14), and the trace proves FAB before any step reads it; but a collected figure has no way to
+    # declare a relation its data entail (build.py runs with P.BOX["family"] None), and stating the two lines as
+    # givens would hand the learner the step this configuration asks for. Returned once the builder lets a
+    # collected figure declare relations its data hold.
+    built = [s for s in SHAPES if s != "right-angled"]
+    out = [_solve(s) for s in built]
+    return out[0][0], [("equal_to_the_triangle_" + s.split("-")[0], t) for s, (_, t) in zip(built, out)]

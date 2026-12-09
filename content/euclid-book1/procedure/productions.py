@@ -2086,8 +2086,13 @@ def _I13(v):
 
 
 def _I15(v):
-    """I.15: AB and CD cut at E: the vertical angles AEC, BED are equal."""
-    a, b, c, d, e = v
+    """I.15: AB and CD cut at E: the vertical angles AEC, BED are equal. Where AEB or CED is a straight line a
+    proposition proved (I.14), not a drawn one, the step cites it, as I.13 does (note 61 F2)."""
+    a, b, c, d, e = v[:5]
+    A, B, C, D, Ee = names(v[:5])
+    for f in v[5:]:
+        f = one_fact(f)
+        assert f is not None and f[0] == "line" and set(f[1]) in ({A, Ee, B}, {C, Ee, D}), "not one of the straight lines"
     assert between(xy(a), xy(e), xy(b)) and between(xy(c), xy(e), xy(d))
     assert not collinear(xy(a), xy(b), xy(c), ask=2)
     A, B, C, D, Ee = names(v)
@@ -2447,7 +2452,7 @@ reg("I.5.under", "infer", arity=6, run=_I5_under, triangles=(3, _I5_under_tri))
 _treg("I.6", _I6, 1, 1, _tri_one)
 _treg("I.8", _I8, 3, 2, _tri_by_angle)
 reg("I.13", "infer", arity=None, run=_I13)
-reg("I.15", "infer", arity=5, run=_I15)
+reg("I.15", "infer", arity=None, run=_I15)
 reg("I.16", "infer", arity=4, run=_I16)
 _treg("I.18", _I18, 1, 1, _tri_one)
 _treg("I.19", _I19, 1, 1, _tri_one)
@@ -4587,7 +4592,7 @@ DECL = {
     "I.6": ([["fact:=:a"]], {"=:s"}),
     "I.8": ([["fact:=:s", "fact:=:s", "fact:=:s"]], {"=:a"}),
     "I.13": ([_P4, _P4 + ["fact:line"]], {"=:a"}),
-    "I.15": ([_P5], {"=:a"}),
+    "I.15": ([_P5, _P5 + ["fact:line"], _P5 + ["fact:line", "fact:line"]], {"=:a"}),
     "I.16": ([_P4], {">:a"}),
     "I.17": ([_P3], {">:a"}),
     "I.18": ([["fact:>:s"]], {">:a"}),
@@ -5772,12 +5777,17 @@ def _equal_case(v):
     assert len(v) == 6 and all(is_point(p) for p in v)
     a = [xy(p) for p in v]
     n = names(v)
+    assert equal_case_holds(*a), "the angles are not equal: this is the other case"
+    return eq([ang(*n[:3])], [ang(*n[3:])])
 
+
+def equal_case_holds(x, v, y, x2, v2, y2):
+    """Whether the angles xvy, x2v2y2 are equal as the figure has them exactly: the one test both a proof choosing
+    its case and the step case.equal apply."""
     def angle(p, q, r):
         u, w = sub(p, q), sub(r, q)
         return math.atan2(abs(cross(u, w)), dot(u, w))
-    assert abs(angle(*a[:3]) - angle(*a[3:])) < 1e-7, "the angles are not equal: this is the other case"
-    return eq([ang(*n[:3])], [ang(*n[3:])])
+    return abs(angle(x, v, y) - angle(x2, v2, y2)) < 1e-7
 
 
 reg("case.equal", "choose", arity=6, run=_equal_case)

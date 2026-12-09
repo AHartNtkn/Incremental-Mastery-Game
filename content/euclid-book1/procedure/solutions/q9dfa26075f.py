@@ -39,7 +39,9 @@ def _part(ref, *terms):
 def solve():
     # CS, BP, AQ less than half the side, or greater: the order of L, M, N on the three straight lines is then
     # reversed, and the angle of LMN at each is the exterior angle of a different side's triangle. Half the side
-    # is not a figure of the problem in general position: the three straight lines then meet in one point.
+    # the item's data rule out: the three straight lines then meet in one point, and there is no triangle LMN.
+    # Nothing else is open: a length cut off a side is less than the side, and the order is the same throughout
+    # each of the two ranges.
     g, t1 = _trace(0.3)
     _, t2 = _trace(0.7)
     return g, [("equal_triangles", t1), ("equal_triangles_greater_parts", t2)]
@@ -80,7 +82,7 @@ def _trace(k):
     em = "CMS" if big else "AMP"
     m2 = t.step("fig.same_angle", [S, A, C, M], "M is on AS, so the angle MAC is the angle SAC")
     m3 = t.step("ax.subst", [m1, m2], f"so the angle {em} is the angles CAS, ACM together", out=ang("M", "A", "C"))
-    m4 = t.step("ax.subst", [m3, car_bcp], "the angle CAS equals the angle BCP", out=ang("C", "A", "S"))
+    m4 = t.step("ax.subst", [m3, car_bcp], f"the angle CAS equals the angle BCP, so the angle {em} is the angles BCP, ACM together", out=ang("C", "A", "S"))
     m5 = t.step("fig.same_angle", [P_, C, A, M], "M is on CP, so the angle ACM is the angle ACP")
     m6 = t.step("ax.subst", [m4, m5], f"so the angle {em} is the angles BCP, ACP together", out=ang("A", "C", "M"))
     m7 = t.step("fig.ang_sum", [A, C, B, P_], "CP is within the angle ACB: the angle ACB is the angles ACP, PCB together")
@@ -103,7 +105,7 @@ def _trace(k):
     l3 = t.step("ax.subst", [l1, l2], f"so the angle {el} is the angles QBC, BCL together", out=ang("L", "B", "C"))
     l4 = t.step("fig.same_angle", [P_, C, B, L], "L is on CP, so the angle BCL is the angle BCP")
     l5 = t.step("ax.subst", [l3, l4], f"so the angle {el} is the angles QBC, BCP together", out=ang("B", "C", "L"))
-    l6 = t.step("ax.subst", [l5, abq_bcp], "the angle BCP equals the angle ABQ", out=ang("B", "C", "P"))
+    l6 = t.step("ax.subst", [l5, abq_bcp], f"the angle BCP equals the angle ABQ, so the angle {el} is the angles QBC, ABQ together", out=ang("B", "C", "P"))
     l7 = t.step("fig.ang_sum", [A, B, C, Q], "BQ is within the angle ABC: the angle ABC is the angles ABQ, QBC together")
     l8 = t.step("ax.trans", [l6, l7], f"so the angle {el} equals the angle ABC")
     if not big:

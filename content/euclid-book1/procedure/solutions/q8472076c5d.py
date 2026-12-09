@@ -6,6 +6,8 @@ the same way where the variable circle touches the two alike, the opposite way w
 centres at S, and the rectangle OS, LB equals the rectangle OA, OE, where LB is the difference (the sum) of the
 radii (lem:line_through_ends_of_parallel_radii_cuts_line_of_centres_where_rectangles_equal). For any variable
 circle (centre X) touching at P and Q, each contact is on its line of centres (III.11, III.12 proved from Book I);
+where the circle through A is within the variable circle and that within the circle through B, those lines show
+EB greater than OA; elsewhere which of two circles touched alike is the greater is a choice of letters;
 QP meets the circle with centre O again at N, and the isosceles triangles OPN, XPQ make ON parallel to EQ, so
 NQ meets the line of centres at a point whose rectangle with LB is the same; it is S, since from O the farther
 point has the greater rectangle. So PQ passes through S.
@@ -13,7 +15,9 @@ point has the greater rectangle. So PQ passes through S.
 One trace for each configuration where the steps differ: the six manners of touching (the rest are the letter
 swaps of these), each with the centres apart and X off the line of centres (a-f); the equal circles touched
 alike, where PQ is parallel to the line of centres and there is no fixed point (g-i); X on the line of centres,
-stated as a given (j-r); the fixed circles with one centre, where the fixed point is that centre (s, t)."""
+stated as a given (j-r), where P and Q are on the line of centres and so is S (two straight lines cannot enclose a
+space), whatever the order of the points on it; the fixed circles with one centre, where the fixed point is that
+centre (s, t). Where the fixed circles lie apart, cut, touch or one within the other, the steps are the same."""
 KIND = "relation"
 import math
 
@@ -70,8 +74,10 @@ def figure(O0, r1, E0, r2, rho, kinds, sgn=1, aA=110, aB=-60, where="off"):
 
 def vertical(t, A, B, C, D, E, lAB):
     """The straight lines AB and CD cut at E, AB a straight line a proposition proved (it is read only by citing
-    it): the vertical angles AEC, BED are equal, by Euclid's proof of I.15 (I.13 twice, then take the common
-    angle away). Returns that step."""
+    it): the vertical angles AEC, BED are equal. This is I.15, but the step library's I.15 takes no proved straight
+    line as an input (productions.py _I15, arity 5; I.13 takes one), so its proof (I.13 twice, then take the
+    common angle away) is written here in its place: reported, and to be one I.15 step citing lAB once I.15 takes
+    it. Returns that step."""
     a, b, c, d, e = (x.value["pt"] for x in (A, B, C, D, E))
     s1 = t.step("I.13", [A, E, C, D], f"{a}{e} stands on {c}{d}: the angles {a}{e}{c}, {a}{e}{d} together equal two right angles")
     s2 = t.step("I.13", [D, E, A, B, lAB], f"{d}{e} stands on {a}{b}: the angles {d}{e}{a}, {d}{e}{b} together equal two right angles")
@@ -119,9 +125,11 @@ def through_fixed_point(t, S, fixed, eL, N, Q, pNQ, h, sense, order):
     names_ = ["O", "A", "E", "B", "L", "P", "Q", "N"]
     k1, k2 = {"circle": ["O", "A"]}, {"circle": ["E", "B"]}
     fig = {n: pt(n, *m[n]) for n in names_}
-    # the supposed figure: S on the line of centres where it lies, but off PQ (not drawn to scale)
+    # the supposed figure: S on the line of centres where it lies (beyond O, or between O and E), but off PQ (not
+    # drawn to scale)
     w = P.sub(m["S"], m["O"])
-    fig["S"] = pt("S", *P.add_at(m["O"], w, 1.35 * math.hypot(*w)))
+    far = 1.35 * math.hypot(*w) if sense == "same" else math.hypot(*w) + 0.4 * math.dist(m["S"], m["E"])
+    fig["S"] = pt("S", *P.add_at(m["O"], w, far))
     fig["N"] = dict(fig["N"], on=[k1])
     fig["P"] = dict(fig["P"], on=[k1])
     fig["Q"] = dict(fig["Q"], on=[k2])
@@ -158,6 +166,26 @@ RADII = (["unequal", "equal"], "whether the fixed circles are equal, where the v
 WHERE_X = (["off the line of centres", "on the line of centres"], "where the centre X of the variable circle lies")
 
 
+def nested_greater(t, O, A, E, B, X, Pp, Q, lP, lQ):
+    """The circle through A within the variable circle, touching it at P, and the variable circle within the circle
+    through B, touching it at Q: the radius EB is greater than the radius OA (returned, with the steps OP equals OA
+    and XQ equals XP). O is between X and P, and X between E
+    and Q (the lines of centres through the contacts), so XP is greater than OP and EQ than XQ (the whole is greater
+    than the part), and EB, EQ, XQ, XP, OP, OA follow one another down."""
+    k1, k2, kW = t.g("k1"), t.g("k2"), t.g("kW")
+    s1 = t.step("fig.seg_sum_on_line", [X, O, Pp, lP], "O is on XP: XP is XO and OP together")
+    g1 = pick(t.step("ax.whole_part_sum", [s1], "the whole XP is greater than its part OP"), gt([seg("X", "P")], [seg("O", "P")]))
+    s2 = t.step("fig.seg_sum_on_line", [E, X, Q, lQ], "X is on EQ: EQ is EX and XQ together")
+    g2 = pick(t.step("ax.whole_part_sum", [s2], "the whole EQ is greater than its part XQ"), gt([seg("E", "Q")], [seg("Q", "X")]))
+    r1 = t.step("def.circle", [kW, X, Pp, Q], "Q is on the circle with centre X: XQ equals XP")
+    g = t.step("ax.trans_unequal", [g2, r1], "so EQ is greater than XP")
+    g = t.step("ax.trans_unequal", [g, g1], "which is greater than OP: so EQ is greater than OP")
+    r2 = t.step("def.circle", [k1, O, A, Pp], "P is on the circle with centre O: OP equals OA")
+    g = t.step("ax.trans_unequal", [g, r2], "so EQ is greater than OA")
+    r3 = t.step("def.circle", [k2, E, B, Q], "Q is on the circle with centre E: EQ equals EB")
+    return t.step("ax.trans_unequal", [g, r3], "so the radius EB is greater than the radius OA"), r2, r1
+
+
 def contact_line(t, kind, k, C, Tq, h):
     """The line of centres of the fixed circle k (centre C) and the variable circle falls on their contact Tq."""
     X, kW = t.points["X"], t.g("kW")
@@ -172,107 +200,14 @@ def contact_line(t, kind, k, C, Tq, h):
         t, kW, X, C, Tq, h, f"the circle with centre {c} through {k.value['circle'][1]} touches the variable circle within at {tq}: X{c} produced falls on {tq}")
 
 
-def one_line(t, Y, want, proved, say=""):
-    """Points all on one straight line, known three at a time (drawn straight lines, and `proved`, straight lines
-    propositions proved): the three points `want` in one straight line. Each further three is found one of two
-    ways, Y a point off the line joined to the point v that is between the others:
-    (i) x, v, z in one straight line and y on vz (or vz produced): the angles Yvx, Yvz together equal two right
-    angles (I.13), the angle Yvy is the angle Yvz, so Yvx, Yvy together equal two right angles and x, v, y are in
-    one straight line (I.14);
-    (ii) x, v, z and y, v, z each in one straight line, x and y on the same side of v: the angles Yvx, Yvy each
-    make two right angles with Yvz (I.13), so are equal; were x, y, v not in one straight line, the one would be
-    within the other and the angles unequal (Common notion 5).
-    `say` closes the reason of the step concluding `want`, which it returns."""
-    import itertools
-    m = t.coords
-    y_ = Y.value["pt"]
-    have = {}
-    for s in t.lines:
-        for tr in itertools.combinations(sorted(s), 3):
-            have[frozenset(tr)] = None
-    for r in proved:
-        have.setdefault(frozenset(P.one_fact(r.value)[1]), r)
-    mid = lambda fs: next(v for v in fs if P.between(m[min(fs - {v})], m[v], m[max(fs - {v})]))
-    how = {}
-    while frozenset(want) not in have:
-        new = {}
-        for F in have:
-            v = mid(F)
-            for x in F - {v}:
-                z = next(iter(F - {v, x}))
-                for G in have:
-                    if G == F or not {v, z} <= G:
-                        continue
-                    y = next(iter(G - {v, z}))
-                    if y in F:
-                        continue
-                    if v == mid(G):
-                        # (ii): x and y each in one straight line with v, z, beyond v from z
-                        n, d = frozenset((x, y, v)), ("ii", F, G, x, v, z, y)
-                    elif P.dot(P.sub(m[y], m[v]), P.sub(m[z], m[v])) > 0:
-                        # (i): y on vz or vz produced
-                        n, d = frozenset((x, v, y)), ("i", F, G, x, v, z, y)
-                    else:
-                        continue
-                    if n not in have and n not in new:
-                        new[n] = d
-        assert new, f"no way to {want}"
-        for n, d in new.items():
-            have[n] = "derive"
-            how[n] = d
-    refs = {}
-
-    def get(fs):
-        if fs in refs:
-            return refs[fs]
-        if have[fs] != "derive":
-            return have[fs]
-        kind, F, G, x, v, z, y = how[fs]
-        lF, lG = get(F), get(G)
-        R_ = t.points
-        end = say if fs == frozenset(want) else ""
-        if not t.drawn(y_, v):
-            t.step("g.join", [Y, R_[v]], f"join {y_}{v}")
-        s1 = t.step("I.13", [Y, R_[v], R_[x], R_[z]] + ([lF] if lF is not None else []),
-                    f"{y_}{v} stands on the straight line {x}{v}{z}: the angles {y_}{v}{x}, {y_}{v}{z} together equal two right angles")
-        if kind == "i":
-            s2 = t.step("fig.same_angle_on_line" if lG is not None else "fig.same_angle",
-                        [R_[z], R_[v], Y, R_[y]] + ([lG] if lG is not None else []),
-                        f"{y} is on {v}{z}" + ("" if P.between(m[v], m[y], m[z]) else " produced") + f": the angle {y_}{v}{y} is the angle {y_}{v}{z}")
-            s3 = t.step("ax.subst", [s1, s2], f"so the angles {y_}{v}{x}, {y_}{v}{y} together equal two right angles", out=ang(y_, v, z))
-            refs[fs] = t.step("I.14", [s3, Y, R_[v], R_[x], R_[y]],
-                              f"{v}{x}, {v}{y} make with {v}{y_} adjacent angles together equal to two right angles: {x}, {v}, {y} are in one straight line" + end)
-            return refs[fs]
-        s2 = t.step("I.13", [Y, R_[v], R_[y], R_[z]] + ([lG] if lG is not None else []),
-                    f"{y_}{v} stands on the straight line {y}{v}{z}: the angles {y_}{v}{y}, {y_}{v}{z} together equal two right angles")
-        s3 = t.step("ax.trans", [s1, s2], f"so the angles {y_}{v}{x}, {y_}{v}{z} together equal the angles {y_}{v}{y}, {y_}{v}{z} together")
-        s4 = t.step("ax.cancel", [s3], f"take the common angle {y_}{v}{z} away: the angles {y_}{v}{x}, {y_}{v}{y} are equal")
-        near, far = (x, y) if math.dist(m[v], m[x]) < math.dist(m[v], m[y]) else (y, x)
-        order = P.order_on_line([v, near, far], m)
-        uf, uy = P.sub(m[far], m[v]), P.sub(m[y_], m[v])
-        uf, uy = (uf[0] / math.hypot(*uf), uf[1] / math.hypot(*uf)), (uy[0] / math.hypot(*uy), uy[1] / math.hypot(*uy))
-        w = (uf[0] + 2 * uy[0], uf[1] + 2 * uy[1])
-        fig = {y_: pt(y_, *m[y_]), v: pt(v, *m[v]), far: pt(far, *m[far]),
-               near: pt(near, *P.add_at(m[v], w, math.dist(m[v], m[near]) / math.hypot(*w)))}
-        fig.update(segs(y_ + v, v + far, v + near))
-
-        def argue(sub, s_, args):
-            gr = sub.step("ax.whole_part_ang", [sub.g(y_), sub.g(v), sub.g(far), sub.g(near)],
-                          f"{v}{near} would fall within the angle {y_}{v}{far}: the angle {y_}{v}{far} would be greater than the angle {y_}{v}{near}")
-            sub.step("ax.absurd", [args[0], gr], f"but the angles {y_}{v}{far}, {y_}{v}{near} are equal: impossible")
-        n = t.suppose(["not", ["line", order]], fig, [s4],
-                      f"suppose {near} were not on the straight line {v}{far}", argue)
-        refs[fs] = t.step("ax.not_not", [n], f"so {order[0]}, {order[1]}, {order[2]} are in one straight line" + end)
-        return refs[fs]
-    return get(frozenset(want))
-
-
 def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where="off"):
     g = figure(O0, r1, E0, r2, rho, kinds, sgn, aA, aB, where)
     like = (kinds[0] == "out") == (kinds[1] == "out")
-    equal = abs(r1 - r2) < 1e-12
+    equal = like and abs(r1 - r2) < 1e-12   # equal circles touched alike: PQ parallel to the line of centres
     sense = "same" if like else "opposite"
-    if like and where != "one":
+    nested = tuple(kinds) == ("Cin", "Win")   # the circle through A within the variable circle, it within the other
+    if like and where != "one" and not nested:
+        # which of the circles touched alike is the greater is a choice of letters: the one through B
         g["h3"] = (eq if equal else gt)([seg("E", "B")], [seg("O", "A")])
     t, (O, A, B, X, Pp, Q) = setup(g, *"OABXPQ")
     E = t.points["E"] if where != "one" else O
@@ -291,25 +226,38 @@ def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where
     if where == "one":
         lP = contact_line(t, kinds[0], k1, O, Pp, t.g("h1"))
         lQ = contact_line(t, kinds[1], k2, O, Q, t.g("h2"))
-        order = P.order_on_line(["O", "P", "Q"], m)
-        g["goal"] = one_line(t, A, "OPQ", [lP, lQ], ": PQ passes through the common centre O").value
+        g["goal"] = t.step("post.1.on_line", [lQ, O, X, Pp, Q, lP],
+                           "Q is on the straight line OX, and so is P (each contact is on the line of the centres O, X): two "
+                           "straight lines cannot enclose a space, so P, Q and O are in one straight line: PQ passes through "
+                           "the common centre O").value
         return g, t
-    if like:
+    if like and not nested:
         t.plan(RADII[0], RADII[0][equal], RADII[1], "the radius EB equals the radius OA (given)" if equal
-               else "the radius EB is greater than the radius OA (given)")
+               else "the radius EB is greater than the radius OA (given: the circle through B is the greater)")
     t.plan(WHERE_X[0], WHERE_X[0][where == "on"], WHERE_X[1],
            "X is on the straight line OE (given)" if where == "on" else "X is not on the straight line OE (given)")
-    h = t.g("h3") if like else None
-    if not equal:
-        S, fixed, eL = fixed_point(t, O, A, E, B, k1, k2, h, sense)
-    else:
-        t.step("g.join", [O, E], "join the centres O, E")
     lP = contact_line(t, kinds[0], k1, O, Pp, t.g("h1"))
     lQ = contact_line(t, kinds[1], k2, E, Q, t.g("h2"))
+    rP = rQ = None
+    if nested:
+        h, rP, rQ = nested_greater(t, O, A, E, B, X, Pp, Q, lP, lQ)
+    else:
+        h = t.g("h3") if like else None
+    if not equal:
+        S, fixed, eL = fixed_point(t, O, A, E, B, k1, k2, h, sense)
+    elif where != "on":
+        t.step("g.join", [O, E], "join the centres O, E")
     if where == "on":
-        want = "OPQ" if equal else "SPQ"
-        g["goal"] = one_line(t, A, want, [lP, lQ, t.g("l0")],
-                             ": PQ falls on the line of centres" if equal else ": PQ passes through S").value
+        if equal:
+            g["goal"] = t.step("post.1.one_line", [lQ, E, X, O, Pp, Q, lP, t.g("l0")],
+                               "Q is on the straight line EX, which is the line of centres OE (X is on OE), and so are O "
+                               "and P (P is on OX): two straight lines cannot enclose a space, so O, Q, P are in one straight "
+                               "line: PQ falls on the line of centres").value
+        else:
+            g["goal"] = t.step("post.1.one_line", [lP, O, X, S, Q, Pp, lQ, t.g("l0")],
+                               f"P is on the straight line OX, which is the line of centres OE (X is on OE), and so are S "
+                               f"and Q (Q is on {e_}X): two straight lines cannot enclose a space, so S, P, Q are in one "
+                               f"straight line: PQ passes through S").value
         return g, t
     t.step("g.join", [Pp, Q], "join PQ")
     u = P.sub(m["P"], m["Q"]); u = (u[0] / math.hypot(*u), u[1] / math.hypot(*u))
@@ -325,11 +273,11 @@ def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where
         N = t.step("g.mark", [k1, t.segs["PQ"], O, A, Pp, Q], "mark N, where PQ meets the circle with centre O again", result=atN)
     t.step("g.join", [O, N], "join ON")
     t.step("g.join", [O, Pp], "join OP")
-    rP = t.step("def.circle", [k1, O, A, Pp], "P is on the circle with centre O: OP equals OA")
+    rP = rP or t.step("def.circle", [k1, O, A, Pp], "P is on the circle with centre O: OP equals OA")
     rN = t.step("def.circle", [k1, O, A, N], "N is on the circle with centre O: ON equals OA")
     e = t.step("ax.trans", [rP, rN], "so OP equals ON")
     e1 = t.step("I.5", [e], "OP equals ON: the angles OPN, ONP at the base of the triangle OPN are equal")
-    rQ = t.step("def.circle", [kW, X, Pp, Q], "Q is on the circle with centre X: XQ equals XP")
+    rQ = rQ or t.step("def.circle", [kW, X, Pp, Q], "Q is on the circle with centre X: XQ equals XP")
     e2 = t.step("I.5", [rQ], "XP equals XQ: the angles XPQ, XQP at the base of the triangle XPQ are equal")
     if kinds[0] == "out":
         v = vertical(t, O, X, N, Q, Pp, lP)
@@ -362,7 +310,8 @@ def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where
                      "ON and EQ are equal and parallel, and drawn the same way: OE and NQ, joining their ends, are equal and parallel")
         pNQ = pick(i33, P.par("OE", "NQ"))
         g["goal"] = P.par("OE", "PQ")
-        t.step("fig.par_on_line", [pNQ, Q, N, Pp], "P is on NQ: PQ is parallel to OE, and so meets it nowhere")
+        t.step("fig.par_on_line", [pNQ, Q, N, Pp], "P is on the straight line NQ: PQ is parallel to OE, and so meets it nowhere: "
+               "the lines joining the contacts are all parallel to the line of centres, and no point is on them all")
         return g, t
     order = "".join(P.order_on_line(["S", "P", "Q"], m))
     through_fixed_point(t, S, fixed, eL, N, Q, p, h, sense, order=tuple(order))

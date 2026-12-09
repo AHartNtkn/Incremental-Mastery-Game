@@ -85,7 +85,9 @@ settles it now. The log of the build retired on 2026-11-26 is in git history.
    `tools/build.py` records them). A boundary configuration (a right angle between acute and obtuse, a
    point falling on a line or circle) is one of these when the item allows it and its steps differ: a figure
    is read exactly only from stated data, so its trace states the boundary as a given. A configuration the
-   item's data rule out, or one a letter swap of a written trace gives, needs no trace; where the item asks
+   item's data rule out, one a letter swap of a written trace gives, or one whose steps are a written
+   trace's with some left out (it needs no step, choice or order of steps that no written trace has) needs
+   no trace; where the item asks
    when its construction is possible, the limit is proved, not stated.
 
 Open: the keys the domain screen bounds that are neither units nor shown absent, which the dag stage

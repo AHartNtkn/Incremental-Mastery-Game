@@ -14,7 +14,10 @@ KIND = "relation"
 # greater than its part towards the corner (the part beyond O is to the whole line as the triangle on the
 # opposite side with vertex O is to ABC, and only one of the three can exceed half of ABC). So there are two
 # figures: P, Q, S each between its corner and O, and O within PQS; or P beyond O (between O and D), and then
-# P is within the triangle OQS. (P at O, OD equal to OA, is where the two meet.)
+# P is within the triangle OQS. Where the two meet, OD equal to OA (the boundary, stated as a given), the cut-off
+# AP is AO itself and P falls at O: the triangle PQS is OQS, and the equalities for AB and CA come from the equal
+# bases AO, OD alone, each by two triangles on them (with the vertex at the other corner and at its foot), so this
+# figure has its own trace. Only one end can fall at O, and then the other two are between their corners and O.
 
 
 def _bary(A, B, C, u, v, w):
@@ -29,9 +32,13 @@ def _figure(u, v, w):
     F0 = _bary(A0, B0, C0, u / (u + v), v / (u + v), 0)
     cut = lambda X, Y: P.add_at(X, P.sub(Y, X), P.dist(O0, Y))   # from the corner X towards its foot Y, OY's length
     P0, Q0, S0 = cut(A0, D0), cut(B0, E0), cut(C0, F0)
-    g = {k: pt(k, *at) for k, at in zip("ABCODEFPQS", (A0, B0, C0, O0, D0, E0, F0, P0, Q0, S0))}
+    at_O = abs(u - 0.5) < 1e-12   # the boundary: OD equal to OA, and the cut-off AP is AO itself
+    g = {k: pt(k, *at) for k, at in zip("ABCODEFPQS", (A0, B0, C0, O0, D0, E0, F0, P0, Q0, S0)) if not (at_O and k == "P")}
     g.update(segs("AB", "BC", "CA", "AD", "BE", "CF"))
     for i, (X, x, Dp) in enumerate((("A", "P", "D"), ("B", "Q", "E"), ("C", "S", "F"))):
+        if at_O and x == "P":
+            g["l0a"] = P.line_fact("A", "O", "D")
+            continue
         near = P.dist(g[X]["at"], g[x]["at"]) < P.dist(g[X]["at"], O0)
         g[f"l{i}a"] = P.line_fact(X, x, "O") if near else P.line_fact(X, "O", x)
         g[f"l{i}b"] = P.line_fact(x, "O", Dp) if near else P.line_fact("O", x, Dp)
@@ -39,6 +46,8 @@ def _figure(u, v, w):
              h1=eq([seg("A", "P")], [seg("O", "D")]), h2=eq([seg("B", "Q")], [seg("O", "E")]),
              h3=eq([seg("C", "S")], [seg("O", "F")]),
              goal=eq([tri("D", "E", "F")], [tri("P", "Q", "S")]))
+    if at_O:
+        g.update(h1=eq([seg("A", "O")], [seg("O", "D")]), goal=eq([tri("D", "E", "F")], [tri("O", "Q", "S")]))
     return g
 
 
@@ -60,7 +69,8 @@ def _replace(f, old, new):
 def _trace(g):
     names_ = "ABCODEFPQS"
     t = Trace(g)
-    R = {n: t.g(n) for n in names_}
+    R = {n: t.g(n) for n in names_ if n in g}
+    at_O = "P" not in g
     m = t.coords
 
     def join(x, y):
@@ -89,8 +99,11 @@ def _trace(g):
         return t.step("ax.subst", [f, g_], why, result=_replace(f.value, old, new))
 
     cevian = {"A": ("P", "D", "AD", "h1"), "B": ("Q", "E", "BE", "h2"), "C": ("S", "F", "CF", "h3")}
+    if at_O:
+        del cevian["A"]
     beyond = {X: not P.between(m[X], m[c[0]], m["O"]) for X, c in cevian.items()}
-    # the recognition: where each cut-off end falls, between the corner and O or beyond O
+    # the recognition: where each cut-off end falls, between the corner and O or beyond O (at the boundary, the
+    # given OA equal to OD puts P at O, and the recognition is of the other two)
     for X, (x, Dp, ln, h) in cevian.items():
         t.step("rec.ray", [R["O"], R[X], R[x]],
                f"{x} lies on O{X}, between {X} and O: O{Dp} is less than O{X}" if not beyond[X]
@@ -107,10 +120,21 @@ def _trace(g):
     pairs = []
     O = "O"
     for X, Y in (("A", "B"), ("B", "C"), ("C", "A")):
-        x, Dp, lX, hX = cevian[X]
-        y, Ep, lY, hY = cevian[Y]
         join(O, X)
         join(O, Y)
+        if at_O and "A" in (X, Y):
+            # P is O: the triangles with one vertex on the equal bases AO, OD are equal, for the vertex at the other
+            # corner Z and for the vertex at its foot W
+            Z = Y if X == "A" else X
+            W = cevian[Z][1]
+            z1 = equal_bases(Z, "A", O, O, "D", t.g("h1"), "AD")
+            z2 = equal_bases(W, "A", O, O, "D", t.g("h1"), "AD")
+            e = t.step("ax.add", [z1, z2], f"add them across: the triangles {X}O{Y}, DO{W} together equal {Z}OD, AO{W} together",
+                       result=eq(z1.value[1] + z2.value[2], z1.value[2] + z2.value[1]))
+            pairs.append(e)
+            continue
+        x, Dp, lX, hX = cevian[X]
+        y, Ep, lY, hY = cevian[Y]
         if not beyond[X] and not beyond[Y]:
             # x between X and O, y between Y and O
             s1 = split(X, O, Y, y)
@@ -195,12 +219,15 @@ def _trace(g):
         return sub(s, w4, f"so the triangle {Pn}{Qn}{Sn} is the triangles O{Pn}{Qn}, O{Qn}{Sn}, O{Sn}{Pn}",
                    T(O + Pn + Wn, O + Wn + Qn), T(O + Pn + Qn))
 
-    for a_, b_ in (("D", "E"), ("E", "F"), ("F", "D"), ("P", "Q"), ("Q", "S"), ("S", "P")):
+    for a_, b_ in (("D", "E"), ("E", "F"), ("F", "D"), ("Q", "S")) + ((("P", "Q"), ("S", "P")) if not at_O else ()):
         join(a_, b_)
     # O within the triangle DEF: FO produced meets DE, and DEF is the three triangles about O
     wD = fresh_names(t, 1)[0]
     R[wD] = line_meet(t, R["F"], R["O"], R["D"], R["E"], wD)
     small = three("D", "E", "F", wD)
+    if at_O:
+        t.step("ax.trans", [small, a], "they make up the triangle DEF: the triangles DEF and OQS are equal")
+        return t
     if not any(beyond.values()):
         # O within PQS too
         wP = fresh_names(t, 1)[0]
@@ -236,4 +263,7 @@ def solve():
     t1 = _trace(g1)
     t2 = _trace(g2)
     t2.goal = g2["goal"]
-    return g1, [("equal_bases_within", t1), ("equal_bases_beyond", t2)]
+    g3 = _figure(0.5, 0.23, 0.27)
+    t3 = _trace(g3)
+    t3.goal = g3["goal"]
+    return g1, [("equal_bases_within", t1), ("equal_bases_beyond", t2), ("equal_bases_at_O", t3)]
