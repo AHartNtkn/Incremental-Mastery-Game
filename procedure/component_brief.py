@@ -62,7 +62,11 @@ def signature(P, rule):
 
 def definition(sid, d, names, P):
     takes = ", ".join(d["takes"]) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
-    lines = [f"- takes: {takes}",
+    lines = [f"- takes: {takes}"]
+    for g, k in (d.get("givens") or {}).items():
+        lines.append(f"  - `{g}`: written as {' or '.join(k.get('written', ['?']))}"
+                     + (f"; step-library sorts {', '.join(k['sorts'])}" if k.get("sorts") else ""))
+    lines += [
              f"- produces: a result judged by the checker `{d['produces']}`" if "produces" in d else "- produces: (none listed)",
              f"- contains: {', '.join(f'`{x}`' for x in d['contains']) or 'no other skill'}"]
     for r in d.get("own_steps", []):
@@ -89,20 +93,26 @@ def brief(subject, sid):
         for c in d["contains"]:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
-    out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"]) + ".", "",
+    out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
+            + ", and every step the taught method's worked steps tag with `base`. A base step is still done by the player "
+            "on the pieces (note 163 test 1), but it is never one of the skill's own steps.", "",
             "## What you hand back", "",
             f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
             "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
             "and checks each move's record with the judge.",
             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
+            f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
+            f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files).",
+            f"- Look at it, and drag it: `node --import tsx interfaces/scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
+            "writes a screenshot before and after each drag and prints each drop's records. Look at every screenshot.",
             "- If no component can pass note 163 tests 1 and 2 for this skill, build nothing and report the skill and why.", ""]
     return "\n".join(out)
 
 
 def module_name(sid):
     """A file name for a skill id: its characters kept where a path allows them."""
-    return re.sub(r"[^A-Za-z0-9_.~#-]+", "_", sid).strip("_").replace("#", "-m")
+    return re.sub(r"[^A-Za-z0-9_]+", "-", sid.replace("#", " m")).strip("-")
 
 
 def main(argv):
