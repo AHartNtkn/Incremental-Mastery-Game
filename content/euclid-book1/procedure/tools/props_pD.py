@@ -230,41 +230,55 @@ def _d_top_other(t, fp, V, not_=()):
     raise AssertionError(f"no point of the parallel through {V}")
 
 
-def _d_half_options(t, X, Y, V, other):
-    """The ways _d_half_pg can make its parallelogram on XY with the corner V (through X the parallel to YV, or
-    through Y the parallel to XV, meeting the parallel through V and `other`), each as (cost, S, T, the fourth
-    corner's place): those whose corner is at no drawn point and not on a drawn straight line not known to be
-    the parallel through V (solve.line_meet would mark it there). The cost counts the coincidences the figure
-    does not record that it would make: drawn points on the new parallel (none where it is drawn already), and
-    drawn points within the margin of its corner and drawn straight lines through it."""
+def _d_half_options(t, X, Y, V, other, at=None):
+    """The ways a parallelogram on XY with the corner V (at `at` when V is a point not yet taken) can be made:
+    through X the parallel to YV, or through Y the parallel to XV, meeting the parallel through V and `other` at
+    its fourth corner W. Each as (cost, S, T, W's place). A way is left out where W's place is a point of the
+    figure, unless the figure knows that point on both straight lines (the parallel through S drawn already and
+    marked there), or where W's place is on a drawn straight line not known to be the parallel through V
+    (marking W would read an incidence no datum gives). The cost counts the coincidences the figure does not
+    record that the way would make: drawn points within the margin of the new parallel (none where it is drawn
+    already), and drawn points within the margin of W and drawn straight lines through it."""
     import solve as _s
     m = t.coords
+    Vat = m[V] if at is None else at
     gap = lambda p, x, y: P.within_margin(_s._gap_deg(_s._line_gap(p, x, y), t.scale))
-    top = next((L for L in t.lines if V in L and (other is None or other in L)), {V, other})
+    top = next((L for L in t.lines if V in L and other in L), {V, other})
+    have = t.__dict__.get("_d_pars", {})
     out = []
     for S, T in ((X, Y), (Y, X)):
-        W = (m[S][0] + m[V][0] - m[T][0], m[S][1] + m[V][1] - m[T][1])
-        if P.place_of(W, m) is not None:
+        W = (m[S][0] + Vat[0] - m[T][0], m[S][1] + Vat[1] - m[T][1])
+        line = have.get((S, frozenset((T, V)))) if at is None else None
+        if line is not None and not (line["aux"] in m and t.points.get(line["aux"]) is line["K"]):
+            line = None
+        at_pt = P.place_of(W, m)
+        if at_pt is not None:
+            # the point there is the corner only where the parallel through S was drawn and marked there
+            if line is None or not any(E.value["pt"] == at_pt for E, _ in line.get("met", [])):
+                continue
+            out.append((0, S, T, W))
             continue
-        hit = t.on_drawn(V, other, W) if other is not None else None
+        hit = t.on_drawn(V, other, W)
         if hit is not None and not any({x, y} <= top for _, x, y, r in t.objs if r is hit):
             continue
-        far = P.add_at(m[S], P.sub(m[V], m[T]), 1.0)
-        on = 0 if (S, frozenset((T, V))) in t.__dict__.get("_d_pars", {}) else \
-            sum(1 for k, p in m.items() if k != S and gap(p, m[S], far))
+        far = P.add_at(m[S], P.sub(Vat, m[T]), 1.0)
+        on = 0 if line is not None else sum(1 for k, p in m.items() if k != S and gap(p, m[S], far))
         near = sum(1 for p in m.values() if not _s._apart(t, W, p))
         out.append((on + near + sum(1 for _, x, y, _ in t.objs if not {x, y} <= top and gap(W, m[x], m[y])), S, T, W))
     return out
 
 
-def _d_half_pg(t, fp, X, Y, V, other):
-    """The parallelogram on the base XY with the corner V, the triangle XYV its half: through X draw the
-    parallel to YV, or through Y the parallel to XV (the better of _d_half_options), meeting the
-    parallel through V (the straight line through V and `other`, produced as need be) at a new point W.
-    Returns the parallelogram's step, its corners as I.35 takes them (X, Y, the corner over Y, the corner over
-    X) and the step concluding it double of the triangle XYV."""
-    ways = _d_half_options(t, X, Y, V, other)
-    S, T = min(ways)[1:3] if ways else (X, Y)
+def _d_half_pg(t, fp, X, Y, V, other, first):
+    """The parallelogram on the base XY with the corner V, the triangle XYV its half: through `first` (X or Y,
+    the end Euclid draws it through) the parallel to the side from the other end to V, meeting the parallel
+    through V (the straight line through V and `other`, produced as need be) at the corner W; through the other
+    end where Euclid's corner cannot be made or makes more coincidences (_d_half_options). Returns the
+    parallelogram's step, its corners as I.35 and I.36 take them (X, Y, the corner over Y, the corner over X)
+    and the step concluding it double of the triangle XYV; None where neither way can be made."""
+    ways = sorted(_d_half_options(t, X, Y, V, other), key=lambda w: (w[0], w[1] != first))
+    if not ways:
+        return None
+    S, T = ways[0][1:3]
     # through S the parallel to TV
     aux = _d_fresh(t, 1)
     line = _d_parallel_line(t, S, T, V, aux, meets=[(V, other)])
@@ -283,16 +297,68 @@ def _d_half_pg(t, fp, X, Y, V, other):
     return pg, corners, w
 
 
+def _d_moved_vertex(t, fp, X, Y, V, other, first):
+    """Where no parallelogram on XY with the corner V can be made (each of its two places for the fourth corner
+    is a point of the figure not known to be there, or lies on a drawn straight line), the triangle XYV is first
+    exchanged for an equal one: a point K is taken on the parallel through V, apart from the figure and where
+    the parallelogram on XY with the corner K can be made, and the triangle XYK equals XYV (I.37, on the same
+    base between the same parallels). Returns K, the step concluding XYV equal to XYK, and the parallelogram
+    as _d_half_pg returns it."""
+    import solve as _s
+    m = t.coords
+    d = P.sub(m[other], m[V])
+    f = t.scale / _d_math.hypot(*d)
+    gap = lambda p, x, y: P.within_margin(_s._gap_deg(_s._line_gap(p, x, y), t.scale))
+    top = next((L for L in t.lines if V in L and other in L), {V, other})
+    best = None
+    for c in (0.73, -0.73, 1.19, -1.19, 0.41, -0.41, 1.61, -1.61, 2.3, -2.3):
+        at = (m[V][0] + c * f * d[0], m[V][1] + c * f * d[1])
+        if not all(_s._apart(t, at, p) for p in m.values()):
+            continue
+        # the triangle's sides KX, KY are drawn: they pass apart from the figure's other points
+        if any(gap(p, m[e], at) and k != e for e in (X, Y) for k, p in m.items()):
+            continue
+        if any(not {x, y} <= top and gap(at, m[x], m[y]) for _, x, y, _ in t.objs):
+            continue
+        ways = _d_half_options(t, X, Y, V, other, at=at)
+        if ways:
+            cost = min(w[0] for w in ways)
+            if best is None or cost < best[0]:
+                best = (cost, at)
+            if cost == 0:
+                break
+    assert best is not None, f"no place on the parallel through {V} for the vertex of a triangle on {X}{Y} equal to {X}{Y}{V}"
+    at = best[1]
+    K = _d_fresh(t)
+    obj = _d_line_on(t, V, other, at)
+    ends = [c for c in (obj.value.get("seg") or obj.value.get("ray")) if c not in (V, other)]
+    Kr = t.step("g.point", [obj, _d_R(t, V), _d_R(t, other)] + [_d_R(t, c) for c in ends],
+                f"take a point {K} on {V}{other}" + (" produced" if obj.value.get("ray") else "") +
+                f": the triangle {X}{Y}{K} is to stand for {X}{Y}{V}", result=_d_pt(K, *at))
+    _d_join(t, K, X)
+    _d_join(t, K, Y)
+    e = t.step("I.37", [fp, _d_R(t, X), _d_R(t, Y), _d_R(t, V), Kr],
+               f"the triangles {X}{Y}{V} and {X}{Y}{K} are on the same base {X}{Y} and between the same parallels: they are equal")
+    h = _d_half_pg(t, fp, X, Y, K, other, first)
+    assert h is not None, f"the parallelogram on {X}{Y} with the corner {K} cannot be made"
+    return K, e, h
+
+
 @proof("I.37")
 def i37(t, inputs, result):
     """Euclid I.37: ABC, DBC on the base BC between the parallels AD, BC. Through B draw BE parallel to CA and
     through C draw CF parallel to BD, meeting AD produced at E and F. EBCA and DBCF are parallelograms, equal
     (I.35, on the same base BC between the same parallels); the diameters AB, DC bisect them (I.34); so the
-    triangles ABC, DBC, the halves of equals, are equal."""
+    triangles ABC, DBC, the halves of equals, are equal. Where the figure has a point at E's place or F's (or
+    a drawn straight line through it) that it does not know to be there, the parallel is drawn through the
+    base's other end instead."""
     fp, x, y, v1, v2 = inputs[:5]
     B, C, A, D = (r.value["pt"] for r in (x, y, v1, v2))
-    pg1, c1, w1 = _d_half_pg(t, fp, B, C, A, D)
-    pg2, c2, w2 = _d_half_pg(t, fp, C, B, D, A)
+    h1 = _d_half_pg(t, fp, B, C, A, D, B)
+    assert h1 is not None, f"no parallelogram on {B}{C} with the corner {A} can be made in this figure"
+    h2 = _d_half_pg(t, fp, C, B, D, A, C)
+    assert h2 is not None, f"no parallelogram on {B}{C} with the corner {D} can be made in this figure"
+    (pg1, c1, w1), (pg2, c2, w2) = h1, h2
     n1, n2 = P.one_fact(pg1.value)[1], P.one_fact(pg2.value)[1]
     c = t.step("ax.common", [_d_R(t, B), _d_R(t, C)], f"{B}{C} is the base of both parallelograms")
     e = t.step("I.35", _d_i35_inputs(t, [c, fp, pg1, pg2] + [_d_R(t, k) for k in c1 + [B, C, c2[3], c2[2]]]),
@@ -305,20 +371,41 @@ def i37(t, inputs, result):
 @proof("I.38")
 def i38(t, inputs, result):
     """Euclid I.38: ABC on BC and DEF on EF, BC equal to EF, in one straight line, between the parallels AD, BF.
-    Through B draw BG parallel to CA and through F draw FH parallel to DE, meeting AD produced at G and H.
-    GBCA and DEFH are parallelograms, equal (I.36, on equal bases between the same parallels); the diameters
-    AB, DF bisect them (I.34); so the triangles, the halves of equals, are equal."""
+    Through B draw BG parallel to CA and through F draw FH parallel to DE (B and F the bases' outer ends),
+    meeting AD produced at G and H. GBCA and DEFH are parallelograms, equal (I.36, on equal bases between the
+    same parallels); the diameters AB, DF bisect them (I.34); so the triangles, the halves of equals, are equal.
+    Where G's place (or H's) is a point the figure does not know to be there, or on a drawn straight line, the
+    parallel is drawn through the base's other end; where that place is taken too (the triangles share their
+    vertex and the figure has points at both places), the triangle is first exchanged for an equal one whose
+    vertex is a point taken on the parallel (I.37)."""
     fb, fp, x1, y1, x2, y2, v1, v2 = inputs[:8]
     B, C, E, F, A, D = (r.value["pt"] for r in (x1, y1, x2, y2, v1, v2))
+    m = t.coords
+    mid = lambda p, q: ((m[p][0] + m[q][0]) / 2, (m[p][1] + m[q][1]) / 2)
+    # Euclid's figure: the parallels are drawn through the ends of the bases away from each other
+    out1 = max((B, C), key=lambda p: P.dist(m[p], mid(E, F)))
+    out2 = max((E, F), key=lambda p: P.dist(m[p], mid(B, C)))
     o1 = D if D != A else _d_top_other(t, fp, A)
-    pg1, c1, w1 = _d_half_pg(t, fp, B, C, A, o1)
-    pg2, c2, w2 = _d_half_pg(t, fp, F, E, D, A if D != A else _d_top_other(t, fp, D, tuple(c1)))
+
+    def half(X, Y, V, other, first):
+        """The parallelogram double of the triangle XYV, or, where none can be made, of an equal triangle XYK."""
+        h = _d_half_pg(t, fp, X, Y, V, other, first)
+        if h is not None:
+            return V, None, h
+        return _d_moved_vertex(t, fp, X, Y, V, other, first)
+    K1, m1, (pg1, c1, w1) = half(B, C, A, o1, out1)
+    K2, m2, (pg2, c2, w2) = half(F, E, D, A if D != A else _d_top_other(t, fp, D, tuple(c1)), out2)
     n1, n2 = P.one_fact(pg1.value)[1], P.one_fact(pg2.value)[1]
     e = t.step("I.36", _d_i35_inputs(t, [fb, fp, pg1, pg2] + [_d_R(t, k) for k in c1 + [E, F, c2[3], c2[2]]]),
                f"the parallelograms {n1} and {n2} are on the equal bases {B}{C}, {E}{F} and between the same parallels: they are equal")
-    e = t.step("ax.subst", [e, w1], f"{n1} is double of the triangle {A}{B}{C}", out=_d_quad(*n1))
-    e = t.step("ax.subst", [e, w2], f"and {n2} double of the triangle {D}{E}{F}", out=_d_quad(*n2))
-    return [t.step("ax.halves", [e], f"the halves of equals are equal: the triangle {A}{B}{C} equals the triangle {D}{E}{F}")]
+    e = t.step("ax.subst", [e, w1], f"{n1} is double of the triangle {K1}{B}{C}", out=_d_quad(*n1))
+    e = t.step("ax.subst", [e, w2], f"and {n2} double of the triangle {K2}{E}{F}", out=_d_quad(*n2))
+    e = t.step("ax.halves", [e], f"the halves of equals are equal: the triangle {K1}{B}{C} equals the triangle {K2}{E}{F}")
+    if m1 is not None:
+        e = t.step("ax.trans", [m1, e], f"and the triangle {A}{B}{C} equals {K1}{B}{C}: so it equals the triangle {K2}{E}{F}")
+    if m2 is not None:
+        e = t.step("ax.trans", [e, m2], f"and the triangle {D}{E}{F} equals {K2}{E}{F}: so the triangle {A}{B}{C} equals the triangle {D}{E}{F}")
+    return [e]
 
 
 # ---------------------------------------------------------------- I.39, I.40
@@ -412,9 +499,9 @@ def _d_i41_body(t, fp, pg, X, Y, Z, W, V, corner=None):
     the corner `corner` (W, Euclid's, unless given) cuts off a triangle on XY, equal to XYV (I.37)."""
     nm = P.one_fact(pg.value)[1]
     if corner is None:
-        # Euclid's diameter is from W; where I.37's constructions on the triangle XYW would put a point where one
-        # is drawn already (the corners of the figure fall there in I.47), the other diameter serves as well
-        corner = Z if V == Z or not (_d_half_options(t, X, Y, W, None) and _d_half_options(t, Y, X, V, None)) else W
+        # Euclid's diameter is from W (I.37 is cited as one step, its own proof not written here); where the
+        # triangle's vertex is the corner Z, the diameter from Z cuts off the triangle itself
+        corner = Z if V == Z else W
     assert corner == Z or corner == W
     if corner == Z:
         k = _d_i34(t, pg, nm, f"{nm} is a parallelogram: its diameter {X}{Z} bisects it")

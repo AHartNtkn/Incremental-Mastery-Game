@@ -90,11 +90,11 @@ def _solve(beyond):
                result=eq([S("P", "C"), S("P", "D")], [S("P", "E"), S("C", "E"), S("P", "F"), S("D", "F")]))
     s = t.step("ax.subst", [s, sCD], "put the square on CE for the equal square on DF", out=S("D", "F"))
     if beyond:
-        hEF = s5_unequal_parts_squares_produced(
+        hEF = bisected_line_produced_squares_double_half_and_whole(
             t, E, F, O, Pp, eOEF,
             "EF is bisected at O and produced to P: the squares on PE, PF are double the squares on OE and on OP", side=-1)
     else:
-        hEF = s5_unequal_parts_squares(t, E, F, O, Pp, eOEF,
+        hEF = unequal_parts_squares_double_half_and_between(t, E, F, O, Pp, eOEF,
                                        "EF is cut equally at O and unequally at P: the squares on PE, PF are double the squares on OE and on OP",
                                        side=-1)
     s = t.step("ax.subst", [s, hEF], "the squares on PE, PF are double the squares on OE and on OP", out=S("P", "E"))
@@ -103,7 +103,7 @@ def _solve(beyond):
     sOA = t.step("lem.sq_of_equal", [rO1], "OC equals OA, so their squares are equal")
     s = t.step("ax.subst", [s, sOA], "put the square on OA for the square on OC", out=S("O", "C"))
     s = t.step("ax.subst", [s, sOA], "and again: the squares on PC, PD together are double the squares on OA and on OP", out=S("O", "C"))
-    hAB = s5_unequal_parts_squares(t, A, B, O, Pp, rO3,
+    hAB = unequal_parts_squares_double_half_and_between(t, A, B, O, Pp, rO3,
                                    "AB is cut equally at O and unequally at P: the squares on PA, PB are double the squares on OA and on OP",
                                    circle=t.g("k"))
     t.step("ax.trans", [s, hAB], "both are double the squares on OA and on OP: the squares on PC, PD together equal the squares on PA, PB")

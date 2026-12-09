@@ -22,24 +22,24 @@ def solve():
     t.step("g.join", [F, B], "join FB, from the last point F to the other end B")
     # the parallels to FB through D and E
     made = "GHNP"
-    G, pDG, _ = s9_parallel(t, D, F, B, A, B, "through D draw a straight line parallel to FB", name="G", avoid=made)
-    H, pEH, _ = s9_parallel(t, E, F, B, A, B, "through E draw a straight line parallel to FB", name="H", avoid=made)
+    G, pDG, _ = parallel_to_meet(t, D, F, B, A, B, "through D draw a straight line parallel to FB", name="G", avoid=made)
+    H, pEH, _ = parallel_to_meet(t, E, F, B, A, B, "through E draw a straight line parallel to FB", name="H", avoid=made)
     # the proof: through D and E draw parallels to AB, meeting EH at N and FB at P
-    N, pDN, _ = s9_parallel(t, D, A, B, E, H, "through D draw a straight line parallel to AB", name="N", avoid=made)
-    Pp, pEP, _ = s9_parallel(t, E, A, B, F, B, "through E draw a straight line parallel to AB", name="P", avoid=made)
+    N, pDN, _ = parallel_to_meet(t, D, A, B, E, H, "through D draw a straight line parallel to AB", name="N", avoid=made)
+    Pp, pEP, _ = parallel_to_meet(t, E, A, B, F, B, "through E draw a straight line parallel to AB", name="P", avoid=made)
     pDE = t.step("I.30", i30(t, pDG, pEH), "DG and EH are both parallel to FB, so they are parallel to one another")
     pDP = t.step("I.30", i30(t, pDN, pEP), "DN and EP are both parallel to AB, so they are parallel to one another")
     # the triangles ADG, DEN
-    a1 = t.step("I.29.ext", [pDN, D, N, A, G, D, A, E] + s9_extras(t, pDN, "DNAGDAE"),
+    a1 = t.step("I.29.ext", [pDN, D, N, A, G, D, A, E] + parallel_extras(t, pDN, "DNAGDAE"),
                 "AE falls on the parallels DN, AB: the exterior angle EDN equals the interior and opposite angle DAG")
-    a2 = t.step("I.29.ext", [pDE, D, G, E, N, D, E, A] + s9_extras(t, pDE, "DGENDEA"),
+    a2 = t.step("I.29.ext", [pDE, D, G, E, N, D, E, A] + parallel_extras(t, pDE, "DGENDEA"),
                 "AE falls on the parallels DG, EH: the exterior angle ADG equals the interior and opposite angle DEN")
     k1 = t.step("I.26", [a1, a2, e1, A, D, G, D, E, N],
                 "the triangles ADG, DEN have the angles at A, D equal to the angles at D, E, and the sides AD, DE between them equal: so AG equals DN")
     # the triangles DEN, EFP
-    a3 = t.step("I.29.ext", [pDP, E, Pp, D, N, E, D, F] + s9_extras(t, pDP, "EPDNEDF"),
+    a3 = t.step("I.29.ext", [pDP, E, Pp, D, N, E, D, F] + parallel_extras(t, pDP, "EPDNEDF"),
                 "DF falls on the parallels EP, DN: the exterior angle FEP equals the interior and opposite angle EDN")
-    a4 = t.step("I.29.ext", [pEH, E, H, F, B, E, F, D] + s9_extras(t, pEH, "EHFBEFD"),
+    a4 = t.step("I.29.ext", [pEH, E, H, F, B, E, F, D] + parallel_extras(t, pEH, "EHFBEFD"),
                 "DF falls on the parallels EH, FB: the exterior angle DEH equals the interior and opposite angle EFB")
     x1 = t.step("fig.same_angle", [H, E, D, N], "N is on EH, so the angle DEN is the angle DEH")
     x2 = t.step("fig.same_angle", [B, F, E, Pp], "P is on FB, so the angle EFP is the angle EFB")
@@ -48,9 +48,9 @@ def solve():
     k2 = t.step("I.26", [a3, a4, e2, D, E, N, E, F, Pp],
                 "the triangles DEN, EFP have the angles at D, E equal to the angles at E, F, and the sides DE, EF between them equal: so DN equals EP")
     # the parallelograms DGHN, EHBP
-    q1 = t.step("def.parallelogram_from", [D, G, H, N, pDN, pDE] + s9_extras(t, [pDN, pDE], "DGHN"),
+    q1 = t.step("def.parallelogram_from", [D, G, H, N, pDN, pDE] + parallel_extras(t, [pDN, pDE], "DGHN"),
                 "DN is parallel to GH and DG to NH: DGHN is a parallelogram")
-    q2 = t.step("def.parallelogram_from", [E, H, B, Pp, pEP, pEH] + s9_extras(t, [pEP, pEH], "EHBP"),
+    q2 = t.step("def.parallelogram_from", [E, H, B, Pp, pEP, pEH] + parallel_extras(t, [pEP, pEH], "EHBP"),
                 "EP is parallel to HB and EH to PB: EHBP is a parallelogram")
     o1 = t.step("I.34", [q1], "the opposite sides of the parallelogram DGHN are equal: DN equals GH")
     o2 = t.step("I.34", [q2], "the opposite sides of the parallelogram EHBP are equal: EP equals HB")

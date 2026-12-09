@@ -171,7 +171,7 @@ def _converse(produced):
              h3=eq([seg("X", "M")], [seg("X", "N")]))
     t, (A, B, C, X, M, N) = setup(g, *"ABCXMN")
     t.step("g.join", [A, X], "join AX")
-    eA = s3_hypotenuse_side(t, t.g("h1"), t.g("h2"), None, t.g("h3"),
+    eA = right_triangles_hypotenuse_and_side(t, t.g("h1"), t.g("h2"), None, t.g("h3"),
                             "the triangles AMX and ANX are right-angled at M and N, have the hypotenuse AX common and XM "
                             "equal to XN: so AM equals AN")
     cm = t.step("ax.common", [A, X], "AX is common to the triangles AMX and ANX")

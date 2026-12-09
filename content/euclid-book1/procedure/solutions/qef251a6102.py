@@ -35,11 +35,11 @@ def solve():
     rADB = other(t.g("h1"), A, D, B, C, "A", "D", "B", "C")
     rBEC = other(t.g("h2"), B, E, C, A, "B", "E", "C", "A")
     rCFA = other(t.g("h3"), C, F, A, B, "C", "F", "A", "B")
-    a1, a2 = feet_make_equal_angles(t, B, A, C, F, D, rCFA, t.g("h1"),
+    a1, a2 = joined_feet_of_perpendiculars_make_angles_equal_to_opposite_angles(t, B, A, C, F, D, rCFA, t.g("h1"),
                                     "F, D are the feet of the perpendiculars from C, A: the angles BDF, BFD equal the angles BAC, BCA")
-    b1, b2 = feet_make_equal_angles(t, C, B, A, D, E, rADB, t.g("h2"),
+    b1, b2 = joined_feet_of_perpendiculars_make_angles_equal_to_opposite_angles(t, C, B, A, D, E, rADB, t.g("h2"),
                                     "D, E are the feet of the perpendiculars from A, B: the angles CED, CDE equal the angles CBA, CAB")
-    c1, c2 = feet_make_equal_angles(t, A, C, B, E, F, rBEC, t.g("h3"),
+    c1, c2 = joined_feet_of_perpendiculars_make_angles_equal_to_opposite_angles(t, A, C, B, E, F, rBEC, t.g("h3"),
                                     "E, F are the feet of the perpendiculars from B, C: the angles AFE, AEF equal the angles ACB, ABC")
     t.step("ax.trans", [a1, b2], "the angles FDB and EDC both equal the angle BAC: BC makes equal angles with DF and DE, "
            "so it bisects the angle of the pedal triangle at D without")

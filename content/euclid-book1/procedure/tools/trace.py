@@ -52,6 +52,25 @@ def proof(*rules):
         return f"{self.ref}={self.value}"
 
 
+def _names(v):
+    """The point names a value speaks of: a point by its name, an object or a fact by the letters of its terms (a
+    fact's kind, "par", "line", "=", names no point)."""
+    out = set()
+    if isinstance(v, dict):
+        if "pt" in v:
+            return {v["pt"]}
+        for x in v.values():
+            out |= _names(x)
+    elif isinstance(v, list):
+        for k, x in enumerate(v):
+            if k == 0 and isinstance(x, str) and (x in ("=", ">", "<") or (len(x) > 1 and x.isalpha() and x.islower())):
+                continue
+            out |= _names(x)
+    elif isinstance(v, str):
+        out |= set(v.split(":", 1)[1] if re.match(r"^[A-Za-z]:", v) else v) - {"R"}
+    return out
+
+
 def _replace(cur, new):
     """Give a dict or list new contents, keeping the object."""
     if isinstance(cur, dict):
@@ -370,12 +389,13 @@ class Trace:
         mine = ([p["pt"] for p in P.result_points(result)] + ([result["pt"]] if P.is_point(result) else [])
                 if result is not None else []) + list(keeps)
         self.__dict__.setdefault("reserved", []).extend(mine)
-        return saved + (mine,)
+        return saved + (keep, mine)
 
     def _leave_figure(self, saved, result, ok=True):
         inner_coords, inner_points = dict(self.coords), dict(self.points)
-        mine = saved[-1]
-        for cur, old in zip((self.coords, self.points, self.segs, self.objs, self.lines, self.pars), saved[:-1]):
+        inner_lines = [set(L) for L in self.lines]
+        entered, mine = saved[-2:]
+        for cur, old in zip((self.coords, self.points, self.segs, self.objs, self.lines, self.pars), saved[:-2]):
             _replace(cur, old)
         for n in mine:
             self.reserved.remove(n)
@@ -389,8 +409,22 @@ class Trace:
         for n in mine:
             assert n in inner_points, f"the proof does not mark the point {n} it constructs"
             self.coords[n] = inner_coords[n]
+        for n in mine:
             v = dict(stated.get(n, inner_points[n].value), at=list(inner_coords[n]))
+            if result is None:
+                # a point a lemma constructs for the figure that uses it (Trace.use keeps) comes back with what its
+                # record says of the points both figures share (those the lemma's inputs name, and the points it
+                # keeps): a name of the lemma's own figure may name another point in the figure that uses it
+                for k in ("on", "facts"):
+                    if k in v:
+                        v[k] = [o for o in v[k] if _names(o) <= set(entered) | set(mine)]
             self.points[n] = Ref(inner_points[n].ref, v, parts=inner_points[n].parts)
+        if result is None:
+            # and with the straight lines the lemma's figure knows it on, among those shared points
+            for L in inner_lines:
+                L &= set(entered) | set(mine)
+                if L & set(mine) and len(L) >= 3:
+                    P.add_line(self.lines, L)
 
     def _run(self, rule, prod, vals, result, out, side):
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:

@@ -52,13 +52,13 @@ def parallelogram(t, A, B, C, D, Pp, Q, R, S):
     """PQRS is a parallelogram: its sides join the middle points of the sides of ABCD. Returns the
     parallelogram's step and the parallels QP | BD, QR | AC."""
     h = t.g
-    pQP, _ = s4_midline(t, A, B, D, Q, Pp, h("h3"), h("h2"),
+    pQP, _ = line_joining_middles_of_two_sides_parallel_and_half(t, A, B, D, Q, Pp, h("h3"), h("h2"),
                         "Q and P are the middle points of AB and AD: QP is parallel to BD")
-    pRS, _ = s4_midline(t, C, B, D, R, S, h("h4"), h("h5"),
+    pRS, _ = line_joining_middles_of_two_sides_parallel_and_half(t, C, B, D, R, S, h("h4"), h("h5"),
                         "R and S are the middle points of CB and CD: RS is parallel to BD")
-    pQR, _ = s4_midline(t, B, A, C, Q, R, h("h3"), h("h4"),
+    pQR, _ = line_joining_middles_of_two_sides_parallel_and_half(t, B, A, C, Q, R, h("h3"), h("h4"),
                         "Q and R are the middle points of BA and BC: QR is parallel to AC")
-    pPS, _ = s4_midline(t, D, A, C, Pp, S, h("h2"), h("h5"),
+    pPS, _ = line_joining_middles_of_two_sides_parallel_and_half(t, D, A, C, Pp, S, h("h2"), h("h5"),
                         "P and S are the middle points of DA and DC: PS is parallel to AC")
     a1 = t.step("I.30", i30(t, pQP, pRS), "QP and RS are both parallel to BD, so QP is parallel to RS")
     a2 = t.step("I.30", i30(t, pQR, pPS), "QR and PS are both parallel to AC, so QR is parallel to PS")
@@ -73,14 +73,14 @@ def through_o(g):
     h = t.g
     O = t.step("g.mark", [t.segs["PR"], t.segs["QS"], Pp, R, Q, S], "mark O, where PR and QS cut one another", result=pt("O", *O0))
     pg = parallelogram(t, A, B, C, D, Pp, Q, R, S)[0]
-    _, eQO = s4_pg_diagonals_bisect(t, pg, Pp, Q, R, S, O,
+    _, eQO = parallelogram_diagonals_bisect_one_another(t, pg, Pp, Q, R, S, O,
                                     "PR and QS are the diagonals of the parallelogram PQRS and cut at O: they bisect one another, so QO equals OS")
     # ---- AC passes through O
     N = t.tool("c.I10", [A, C], "N", "bisect AC at N")
     eAN = pick(N, eq([seg("A", "N")], [seg("N", "C")]))
-    pQM, dQM = s4_midline(t, B, A, D, Q, M, h("h3"), h("h1"),
+    pQM, dQM = line_joining_middles_of_two_sides_parallel_and_half(t, B, A, D, Q, M, h("h3"), h("h1"),
                           "Q and M are the middle points of BA and BD: QM is parallel to AD and half of it")
-    pNS, dNS = s4_midline(t, C, A, D, N, S, eAN, h("h5"),
+    pNS, dNS = line_joining_middles_of_two_sides_parallel_and_half(t, C, A, D, N, S, eAN, h("h5"),
                           "N and S are the middle points of CA and CD: NS is parallel to AD and half of it")
     b1 = t.step("I.30", i30(t, pQM, pNS), "QM and NS are both parallel to AD, so QM is parallel to NS")
     b2 = t.step("ax.trans", [dQM, dNS], "AD is twice QM and twice NS, so twice QM equals twice NS")
@@ -126,6 +126,7 @@ def rectangle(g):
                 "so the angles AMB and AMD are equal")
     d9 = t.step("def.right", [pick(d8, eq([ang("A", "M", "B")], [ang("A", "M", "D")])), B, M, D, A],
                 "AM stands on BD making the adjacent angles AMB and AMD equal: each is a right angle")
+    t.step("g.join", [Pp, Q], "join QP")
     X = t.step("g.mark", [t.segs["PQ"], t.segs["AC"], Pp, Q, A, C], "mark X, where QP cuts AC",
                result=pt("X", *line_x(t, "P", "Q", "A", "C")))
     e1 = t.step("I.29.alt", [pQP, Q, Pp, B, D, X, M],

@@ -86,7 +86,7 @@ def power(t, A, B, D, K, O, eK, hD, away, where):
     pKF = t.step("I.28", [r4, F, K, D, B, F, D, A],
                  f"{a}{d} falls on {f}{k} and {d}{b} making the exterior angle {a}{f}{k} equal to the interior opposite "
                  f"angle {f}{d}{b}: {k}{f} is parallel to {b}{d}")
-    eF = s4_mid_parallel(t, A, B, D, K, F, eK, pKF,
+    eF = parallel_through_middle_of_side_bisects_third_side(t, A, B, D, K, F, eK, pKF,
                          f"{k}{f} is drawn through the middle point {k} of {a}{b} parallel to {b}{d}: it bisects {a}{d}, so {a}{f} equals {f}{d}")
     # the angle KFD is a right angle too
     x1 = t.step("I.13", [K, F, A, D], f"{k}{f} stands on {a}{d}: the angles {k}{f}{a} and {k}{f}{d} together equal two right angles")
@@ -105,7 +105,7 @@ def power(t, A, B, D, K, O, eK, hD, away, where):
     q1 = t.step("I.47", [rA], f"{a}{f}{k} is right-angled at {f}: the square on {a}{k} equals the squares on {a}{f}, {f}{k}")
     q2 = t.step("I.47", [rO], f"{o}{f}{k} is right-angled at {f}: the square on {o}{k} equals the squares on {o}{f}, {f}{k}")
     if where == "within":
-        h = s4_ii5(t, other, End, F, O, eF, f"{a}{d} is bisected at {f} and cut unequally at {o}: the square on {f}{end} "
+        h = rectangle_unequal_parts_with_square_between(t, other, End, F, O, eF, f"{a}{d} is bisected at {f} and cut unequally at {o}: the square on {f}{end} "
                    f"equals the rectangle {a}{o}, {o}{d} with the square on {f}{o}", away=away)
         if end == d:
             s = t.step("lem.sq_of_equal", [eF], f"{a}{f} equals {f}{d}, so the squares on them are equal")
@@ -114,7 +114,7 @@ def power(t, A, B, D, K, O, eK, hD, away, where):
                    out="S:" + "".join(sorted(a + f)))
         return t.step("ax.subst", [w, q2], f"put the square on {o}{k} for the squares on {o}{f}, {f}{k}: the square on "
                       f"{a}{k} equals the rectangle {a}{o}, {o}{d} with the square on {o}{k}", out="S:" + "".join(sorted(f + o)))
-    h = s9_rect_produced(t, other, End, F, O, eF, f"{a}{d} is bisected at {f} and produced to {o}: the rectangle {a}{o}, "
+    h = rectangle_on_line_produced_with_square_on_half(t, other, End, F, O, eF, f"{a}{d} is bisected at {f} and produced to {o}: the rectangle {a}{o}, "
                          f"{o}{d} with the square on {f}{end} equals the square on {f}{o}", side=away)
     if end == d:
         s = t.step("lem.sq_of_equal", [eF], f"{a}{f} equals {f}{d}, so the squares on them are equal")

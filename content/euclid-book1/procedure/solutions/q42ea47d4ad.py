@@ -35,7 +35,7 @@ def _necessary():
     # the radius to each point of contact is at right angles to the side there
     right = {}
     for x, u, v in (("P", "A", "B"), ("Q", "B", "C"), ("T", "C", "D"), ("S", "D", "A")):
-        right[(x, u)] = s5_tangent_right(t, kk, O, K, R_[x], R_[u], R_[u], t.g({"P": "h1", "Q": "h2", "T": "h3", "S": "h4"}[x]),
+        right[(x, u)] = tangent_at_right_angles_to_radius(t, kk, O, K, R_[x], R_[u], R_[u], t.g({"P": "h1", "Q": "h2", "T": "h3", "S": "h4"}[x]),
                                          f"{u}{v} touches the circle at {x}: O{x} is at right angles to {u}{v}", radius=rad[x])
         right[(x, v)] = _right_transfer(t, R_, x, u, "O", v, "O", right[(x, u)])
     # the two tangents from each corner are equal
@@ -43,7 +43,7 @@ def _necessary():
     for c_, x, y in (("A", "P", "S"), ("B", "P", "Q"), ("C", "Q", "T"), ("D", "T", "S")):
         t.step("g.join", [O, R_[c_]], f"join O{c_}")
         e = t.step("ax.trans", [rad[x], rad[y]], f"O{x} and O{y} both equal OK, so they are equal")
-        tang[c_] = s3_hypotenuse_side(t, right[(x, c_)], right[(y, c_)], None, e,
+        tang[c_] = right_triangles_hypotenuse_and_side(t, right[(x, c_)], right[(y, c_)], None, e,
                                       f"the triangles O{x}{c_}, O{y}{c_} are right-angled at {x} and {y}, with the hypotenuse O{c_} common and O{x} equal to O{y}: so {c_}{x} equals {c_}{y}, the two tangents from {c_}")
     # add up the sides
     s1 = t.step("fig.seg_sum", [A, Pp, B], "P is on AB: AB is AP and PB together")
@@ -138,11 +138,11 @@ def _touching(t, M, at, names, pts):
         on[f_] = t.step("def.circle", [k, M, R_[P_], R_[f_], e], f"{m_}{f_} equals {m_}{P_}, the radius: so {f_} is on the circle")
     goal = []
     last = None
-    for ((x, y), f_), u, nm in zip(zip(sides, names), "BCDA", "WXYZ"):
+    for ((x, y), f_), u in zip(zip(sides, names), "BCDA"):
         rT = _right_at(t, feet[(x, y)], M, u)
-        last = s0_touches_at_end_of_radius(t, k, M, R_[P_], R_[f_], R_[u], t.segs[x + y] if (x + y) in t.segs else t.segs[y + x],
-                                           rT, u, nm, 0.5, to_radius=rad.get(f_), on_T=on.get(f_),
-                                           reason=f"{x}{y} is at right angles to the radius {m_}{f_} at its end {f_}: it touches the circle at {f_}")
+        last = line_at_right_angles_to_radius_at_its_end_touches(t, k, M, R_[P_], R_[f_], R_[u], t.segs[x + y] if (x + y) in t.segs else t.segs[y + x],
+                                                                 rT, u, 0.5, to_radius=rad.get(f_), on_T=on.get(f_),
+                                                                 reason=f"{x}{y} is at right angles to the radius {m_}{f_} at its end {f_}: it touches the circle at {f_}")
         goal.append(last.value)
     return goal
 
@@ -171,7 +171,7 @@ def _converse_unequal():
     eB = t.step("ax.cancel", [s2], "take CD from both: BE equals BF")
     for x, y in (("D", "E"), ("E", "F"), ("F", "D")):
         t.step("g.join", [t.points[x], t.points[y]], f"join {x}{y}")
-    k, M, about, on = s0_circle_described_about_triangle(t, D, E, F, "describe a circle about the triangle DEF: its centre is equally distant from D, E and F")
+    k, M, about, on = circle_described_about_triangle(t, D, E, F, "describe a circle about the triangle DEF: its centre is equally distant from D, E and F")
     m_ = M.value["pt"]
     eDE = t.step("def.circle", [k, M, D, E, on["E"]], f"E is on the circle with centre {m_} through D: {m_}E equals {m_}D")
     eDF = t.step("def.circle", [k, M, D, F, on["F"]], f"F is on the circle with centre {m_} through D: {m_}F equals {m_}D")

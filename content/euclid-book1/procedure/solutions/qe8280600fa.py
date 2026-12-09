@@ -88,11 +88,11 @@ def _trace(case, deg, u0, v0):
     s5 = t.step("fig.same_angle", [E, B, D, O], "O is on BE, so the angle DBO is the angle DBE, a right angle")
     dbo = t.step("ax.trans", [s5, pick(E, P.facts_of(E.value)[0])], "so the angle DBO is a right angle")
     if toward:
-        boc = s8_chord_perpendicular_half_centre_angle(t, O, B, C, D, ob_oc, dbo,
+        boc = angle_at_centre_double_angle_of_chord_with_perpendicular_to_radius(t, O, B, C, D, ob_oc, dbo,
                                                        "BD is at right angles to the radius OB, and OC equals OB: the angle BOC is double the angle CBD")
         # the angle BAC is half the angle BOC
         c_on = t.step("def.circle", [k, O, B, C, ob_oc], "OC equals OB, the radius: C is on the circle with centre O through B")
-        w = s0_angle_at_centre_double(t, k, O, B, A, B, C, ons={"C": c_on},
+        w = angle_at_centre_double_angle_at_circumference(t, k, O, B, A, B, C, ons={"C": c_on},
                                       reason="A and C are on the circle with centre O through B: the angle BOC at the centre is double the angle BAC at the circumference")
         w = t.step("ax.trans", [w, boc], "the angle BOC is double the angle CBD: so twice the angle BAC is twice the angle CBD")
         w = t.step("ax.halves", [w], "halves of equals: the angle BAC equals the angle CBD")

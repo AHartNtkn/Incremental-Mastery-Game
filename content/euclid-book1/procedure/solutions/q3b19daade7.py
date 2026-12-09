@@ -69,9 +69,9 @@ def _trace(cfg):
     t.step("rec.ray", [Pp, Q, D], "D lies on QP produced beyond P" if near == "P" else "D lies on PQ produced beyond Q",
            decision=(["same", "opposite"], "whether the chord produced meets MN beyond P or beyond Q"))
     # AB equals AC, and the angles BAO, CAO are equal
-    tB = s5_tangent_right(t, t.g("kO"), O, B, B, A, A, t.g("h1"), "AB touches the circle at B, so OB is at right angles to it")
+    tB = tangent_at_right_angles_to_radius(t, t.g("kO"), O, B, B, A, A, t.g("h1"), "AB touches the circle at B, so OB is at right angles to it")
     rC = t.step("def.circle", [t.g("kO"), O, B, C], "C is on the circle: OC equals OB")
-    tC = s5_tangent_right(t, t.g("kO"), O, B, C, A, A, t.g("h2"), "AC touches the circle at C, so OC is at right angles to it", radius=rC)
+    tC = tangent_at_right_angles_to_radius(t, t.g("kO"), O, B, C, A, A, t.g("h2"), "AC touches the circle at C, so OC is at right angles to it", radius=rC)
     t.step("g.join", [O, A], "join OA")
     q1 = t.step("I.47", [tB], "OBA is right-angled at B: the square on OA equals the squares on OB, BA")
     q2 = t.step("I.47", [tC], "OCA is right-angled at C: the square on OA equals the squares on OC, CA")
@@ -215,7 +215,7 @@ def _trace(cfg):
         kE = t.step("g.circle", [E, A], "with centre E and distance EA describe the circle through A, P, Q")
         onP = t.step("def.circle", [kE, E, A, Pp, eAP], "EP equals EA: P is on the circle")
         onQ = t.step("def.circle", [kE, E, A, Q, eAE], "EQ equals EA: Q is on the circle")
-        dbl = s0_angle_at_centre_double(t, kE, E, A, Q, A, Pp, ons={"P": onP, "Q": onQ},
+        dbl = angle_at_centre_double_angle_at_circumference(t, kE, E, A, Q, A, Pp, ons={"P": onP, "Q": onQ},
                                         reason="the angle AEP at the centre is double the angle AQP at the circumference on the same base AP")
         i1 = t.step("I.5", [eAP], "EA equals EP, so the angles EAP and EPA are equal")
         x = t.step("I.32.sum", [A, E, Pp], "the three angles of the triangle AEP together equal two right angles")

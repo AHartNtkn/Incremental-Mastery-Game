@@ -20,8 +20,8 @@ def _figure(A0, B0, C0, goal):
 def _right_angles(t, A, B, C, M, N, E):
     for x in (A, C, B):
         t.step("g.join", [E, x], f"join E{x.value['pt']}")
-    r1 = s3_angle_in_semicircle(t, t.g("k1"), M, A, B, E, "E is on the semicircle on AB: the angle AEB, in a semicircle, is a right angle")
-    r2 = s3_angle_in_semicircle(t, t.g("k2"), N, A, C, E, "E is on the semicircle on AC: the angle AEC, in a semicircle, is a right angle")
+    r1 = angle_in_semicircle_right(t, t.g("k1"), M, A, B, E, "E is on the semicircle on AB: the angle AEB, in a semicircle, is a right angle")
+    r2 = angle_in_semicircle_right(t, t.g("k2"), N, A, C, E, "E is on the semicircle on AC: the angle AEC, in a semicircle, is a right angle")
     return r1, r2
 
 

@@ -2449,6 +2449,50 @@
   ]
  },
  {
+  "id": "f642e50f04c",
+  "checker": "construction",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AB"
+    },
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CD"
+    }
+   ],
+   "facts": [
+    [
+     "rh",
+     "ACDB"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "q:ABDC"
+    ],
+    [
+     "t:ABE"
+    ]
+   ]
+  ]
+ },
+ {
   "id": "f65aac4db1d",
   "checker": "position",
   "givens": [
@@ -3034,6 +3078,163 @@
     ],
     [
      "s:BC"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "f73488ca2dc",
+  "checker": "relation",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "AD"
+    },
+    {
+     "seg": "BE"
+    },
+    {
+     "seg": "CD"
+    },
+    {
+     "seg": "CE"
+    },
+    {
+     "seg": "DE"
+    }
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CAD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CBE"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:DAE"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:DBE"
+     ]
+    ],
+    [
+     "line",
+     "AFD"
+    ],
+    [
+     "line",
+     "BFE"
+    ],
+    [
+     "line",
+     "CAE"
+    ],
+    [
+     "line",
+     "CBD"
+    ]
+   ]
+  },
+  "notation": null,
+  "goal": [
+   [
+    "=",
+    [
+     "r:AFDF"
+    ],
+    [
+     "r:BFEF"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "f7aff29fc53",
+  "checker": "construction",
+  "givens": [
+   "pt0",
+   "pt1",
+   "pt2",
+   "pt3",
+   "pt4",
+   "pt5",
+   "pt6",
+   "pt7"
+  ],
+  "hyp": {
+   "objects": [
+    {
+     "seg": "CD"
+    },
+    {
+     "seg": "CE"
+    },
+    {
+     "seg": "DF"
+    },
+    {
+     "seg": "EF"
+    },
+    {
+     "seg": "GH"
+    },
+    {
+     "seg": "GI"
+    },
+    {
+     "seg": "HJ"
+    },
+    {
+     "seg": "IJ"
+    }
+   ],
+   "facts": []
+  },
+  "notation": null,
+  "goal": [
+   [
+    "pg",
+    "IJAB"
+   ],
+   [
+    "=",
+    [
+     "q:ABIJ"
+    ],
+    [
+     "q:CDFE",
+     "q:GHJI"
     ]
    ]
   ]

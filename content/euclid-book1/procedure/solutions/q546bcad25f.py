@@ -49,7 +49,7 @@ def _trace(g, on, case):
     t.plan(["on the side of AB towards T", "on AB", "beyond AB from T"], case,
            "where the centre O of the greater circle lies against the chord AB", f"the centre O lies {case}")
     # the line of centres passes through the contact
-    lOQT = s6_centres_in_line_with_contact(t, k1, R["O"], R["Q"], R["T"], t.g("h1"),
+    lOQT = line_of_centres_through_contact(t, k1, R["O"], R["Q"], R["T"], t.g("h1"),
                                            "the circles touch within at T: the straight line through their centres O, Q falls on T")
     # TP produced meets the greater circle at M
     t.step("g.join", [R["T"], R["P"]], "join TP")
@@ -86,7 +86,7 @@ def _trace(g, on, case):
         R["N"] = N
         nN = "N"
     # the radius QP is at right angles to the chord, which touches the less circle at P
-    rQPN = s5_tangent_right(t, k2, R["Q"], R["T"], R["P"], R["A"], N, t.g("h2"),
+    rQPN = tangent_at_right_angles_to_radius(t, k2, R["Q"], R["T"], R["P"], R["A"], N, t.g("h2"),
                             f"AB touches the less circle at P: the radius QP is at right angles to it, so the angle QP{nN} is right", radius=rP)
     c1 = t.step("I.29.alt", [pQM, R["Q"], R["P"], R["O"], M, R["P"], N],
                 f"P{nN} falls on the parallels PQ and OM: the alternate angles QP{nN}, P{nN}M are equal")
@@ -117,7 +117,7 @@ def _trace(g, on, case):
             # O between N and M: the angle ONA is the angle MNA
             s = t.step("fig.same_angle", [M, N, R["A"], R["O"]], "O is on NM: the angle ONA is the angle MNA")
             rO = t.step("ax.trans", [s, rAB["A"]], "so the angle ONA is a right angle")
-        half = s0_perpendicular_from_centre_bisects_chord(t, k1, R["O"], R["T"], R["A"], R["B"], N, rO,
+        half = perpendicular_from_centre_bisects_chord(t, k1, R["O"], R["T"], R["A"], R["B"], N, rO,
                                                           reason="ON is drawn from the centre at right angles to the chord AB: it bisects it")
     # the triangles MNA, MNB: MA equals MB
     t.step("g.join", [M, R["A"]], "join MA")
@@ -130,7 +130,7 @@ def _trace(g, on, case):
     # equal chords subtend equal angles at T
     t.step("g.join", [R["T"], R["A"]], "join TA")
     t.step("g.join", [R["T"], R["B"]], "join TB")
-    h = s0_equal_chords_equal_angles(t, k1, R["O"], R["T"], R["A"], M, R["T"], M, R["B"], R["T"], eM,
+    h = equal_chords_subtend_equal_angles_at_circumference(t, k1, R["O"], R["T"], R["A"], M, R["T"], M, R["B"], R["T"], eM,
                                      reason="the chords AM, MB are equal: the angles ATM, MTB they subtend at T are equal")
     f1 = t.step("fig.same_angle", [M, R["T"], R["A"], R["P"]], "P is on TM: the angle ATP is the angle ATM")
     f2 = t.step("fig.same_angle", [M, R["T"], R["B"], R["P"]], "and the angle PTB is the angle MTB")

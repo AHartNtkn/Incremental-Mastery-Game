@@ -30,7 +30,7 @@ def solve():
     D = t.tool("c.I3", [ray, K, O, O, B], "D", "from KO produced beyond O cut off OD equal to OB")
     for p, q in ("AB", "BC", "CD", "DA"):
         t.step("g.join", [t.points[p], t.points[q]], f"join {p}{q}")
-    pg = bisected_diagonals_parallelogram(t, A, B, C, D, O, pick(O, eq([seg("A", "O")], [seg("C", "O")])),
+    pg = quadrilateral_with_bisecting_diagonals_is_parallelogram(t, A, B, C, D, O, pick(O, eq([seg("A", "O")], [seg("C", "O")])),
                                           pick(D, eq([seg("D", "O")], [seg("B", "O")])),
                                           "the diagonals AC, BD bisect one another at O")
     # BD equals XY

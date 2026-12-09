@@ -68,7 +68,7 @@ def _bisected(g, case):
     for i in range(4):
         X, Y, Z = (R[k] for k in BASE[i:i + 3])
         x, y, z = (R[k] for k in LOW[i:i + 3])
-        s6_median_bisects_parallel(
+        median_bisects_parallel(
             t, R["O"], X, Y, Z, x, y, z, t.g(f"h{i + 1}"), t.g("h5"), pOA, pOx,
             f"in the triangle O{BASE[i]}{BASE[i + 2]}, O{BASE[i + 1]} goes to the middle of the base and {LOW[i]}{LOW[i + 2]} is parallel to it: "
             f"O{BASE[i + 1]} bisects {LOW[i]}{LOW[i + 2]} at {LOW[i + 1]}")
@@ -144,7 +144,7 @@ def _method():
     for i in range(4):
         X, Y, Z = (pts[k] for k in ups[i:i + 3])
         x, y, z = (low[k] for k in ups[i:i + 3])
-        r = s6_median_bisects_parallel(
+        r = median_bisects_parallel(
             t, O, X, Y, Z, x, y, z, eqs[i], pAB, pOA, pOx,
             f"in the triangle O{ups[i]}{ups[i + 2]}, O{ups[i + 1]} goes to the middle of the base and {lows[i]}{lows[i + 2]} is parallel to it: "
             f"O{ups[i + 1]} bisects {lows[i]}{lows[i + 2]} at {lows[i + 1]}")

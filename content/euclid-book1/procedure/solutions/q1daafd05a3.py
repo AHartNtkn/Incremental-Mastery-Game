@@ -94,7 +94,7 @@ def _trace(g, foot, opening):
         t.step("g.join", [Pp, K], f"join {p}K")
         if not t.drawn(p, "O"):
             t.step("g.join", [Pp, O], f"join {p}O")
-        right = s3_angle_in_semicircle(t, k, R["M"], O, K, Pp,
+        right = angle_in_semicircle_right(t, k, R["M"], O, K, Pp,
                                        f"{p} is on the circle on the diameter OK: the angle O{p}K, in a semicircle, is a right angle")
         # which end of the side lies on K's side of the perpendicular
         sd = t.step("rec.side", [O, Pp, K, R[X]], f"K and {X} lie on "

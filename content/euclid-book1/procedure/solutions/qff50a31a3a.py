@@ -33,7 +33,7 @@ def solve():
     R = {"O": O, "A": A, "B": B, "C": C, "D": D, "E": E, "M": M}
     for x in "ABCDEM":
         t.step("g.join", [O, R[x]], f"join O{x}")
-    rad = lambda X, Y: s0_equal_radii(t, k, O, A, R[X], R[Y], ons)
+    rad = lambda X, Y: equal_radii(t, k, O, A, R[X], R[Y], ons)
 
     # the angles at the centre on the five sides are equal (I.8)
     c = []
@@ -131,7 +131,7 @@ def solve():
     N = t.tool("c.I12", [O, A, M], nn, f"from O let fall O{nn} perpendicular to AM")
     R[nn] = N
     rN = pick(N, P.facts_of(N.value)[0])
-    half = s0_perpendicular_from_centre_bisects_chord(t, k, O, A, A, M, N, rN, ons,
+    half = perpendicular_from_centre_bisects_chord(t, k, O, A, A, M, N, rN, ons,
                                                      f"O{nn} is perpendicular from the centre on the chord AM: it bisects it, A{nn} equals {nn}M")
     t.step("g.join", [O, N], f"join O{nn}")
     p1 = t.step("I.47", [rN], f"the angle O{nn}A is right: the square on OA equals the squares on O{nn}, {nn}A")
@@ -155,7 +155,7 @@ def solve():
     eAM = t.step("ax.trans", [x, zk], f"so AM equals {zn}{kn}")
     rc = P.rect(zn, "O", "O", kn)
     # the square on NM is the rectangle AK, KM, that is ZO, OK, with the square on NK (Book II.5)
-    ii5 = s4_ii5(t, A, M, N, K, half, f"AM is cut equally at {nn} and unequally at {kn}: the rectangle A{kn}, {kn}M with the square on {nn}{kn} equals the square on {nn}M; and A{kn}, {kn}M equal {zn}O, O{kn}",
+    ii5 = rectangle_unequal_parts_with_square_between(t, A, M, N, K, half, f"AM is cut equally at {nn} and unequally at {kn}: the rectangle A{kn}, {kn}M with the square on {nn}{kn} equals the square on {nn}M; and A{kn}, {kn}M equal {zn}O, O{kn}",
                  as_rect=(eAZ, eKO))
     y = t.step("lem.sq_of_equal", [half], f"A{nn} equals {nn}M, so the squares on them are equal")
     x = t.step("ax.trans", [y, ii5], f"so the square on A{nn} is the rectangle {zn}O, O{kn} with the square on {nn}{kn}")
@@ -163,11 +163,11 @@ def solve():
     star = t.step("ax.subst", [x, p2], f"and the squares on O{nn}, {nn}{kn} are the square on O{kn}: the square on OA is the square on O{kn} with the rectangle {zn}O, O{kn}",
                   result=eq([S("A", "O")], [S("O", kn), rc]))
     # the third: the rectangle AM, MB is the square on the radius (Book II.3 on ZK)
-    w3 = s8_rect_whole_and_line_equal_to_part(t, Z, O, K, f"{zn}{kn} is cut at O, {zn}{kn} equals AM and O{kn} equals MB: the rectangle AM, MB is the rectangle {zn}O, O{kn} with the square on O{kn}",
-                                              side=eMBKO, whole=eAM, flip=True)
+    w3 = rectangle_whole_and_part(t, Z, O, K, f"{zn}{kn} is cut at O, {zn}{kn} equals AM and O{kn} equals MB: the rectangle AM, MB is the rectangle {zn}O, O{kn} with the square on O{kn}",
+                                  away=M, side=eMBKO, whole=eAM)
     g3 = t.step("ax.trans", [w3, star], "so the rectangle AM, MB equals the square on OA, the radius")
     # the second: the squares on AM, MB are three times the square on the radius (Book II.4 on ZK)
-    w4 = s7_square_on_line_cut(t, Z, O, K, f"{zn}{kn} is cut at O: the square on {zn}{kn} is the squares on {zn}O, O{kn} with twice the rectangle {zn}O, O{kn}")
+    w4 = square_on_line_cut(t, Z, O, K, f"{zn}{kn} is cut at O: the square on {zn}{kn} is the squares on {zn}O, O{kn} with twice the rectangle {zn}O, O{kn}")
     y = t.step("lem.sq_of_equal", [eAM], f"AM equals {zn}{kn}, so the squares on them are equal")
     x = t.step("ax.trans", [y, w4], f"so the square on AM is the squares on {zn}O, O{kn} with twice the rectangle {zn}O, O{kn}")
     y = t.step("lem.sq_of_equal", [eMBKO], f"MB equals O{kn}, so the squares on them are equal")

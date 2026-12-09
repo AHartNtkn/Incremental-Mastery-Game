@@ -15,7 +15,7 @@ def solve():
     bd = t.step("g.join", [B, D], "join BD, the other diagonal of ABCD")
     ac = t.segs["AC"]
     O = t.step("g.mark", [ac, bd, A, C, B, D], "mark O, where the diagonals AC and BD cut", result={"pt": "O", "at": [0.5, 0.5]})
-    eAO, eBO = pg_diagonals_bisect(t, t.g("h1"), A, B, C, D, O, "the diagonals of the parallelogram ABCD bisect one another")
+    eAO, eBO = parallelogram_diagonals_bisect_one_another(t, t.g("h1"), A, B, C, D, O, "the diagonals of the parallelogram ABCD bisect one another")
     t.step("g.join", [E, O], "join EO")
     t.step("g.join", [O, F], "join OF")
     t.step("g.join", [B, E], "join BE")

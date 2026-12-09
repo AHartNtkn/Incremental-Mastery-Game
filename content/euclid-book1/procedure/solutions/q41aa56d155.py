@@ -30,9 +30,9 @@ def _right_angles(t, g, A, B, C, D, O, Q):
     t.step("g.join", [B, A], "join BA, the common chord")
     t.step("g.join", [B, D], "join BD")
     t.step("g.join", [B, C], "join BC")
-    r1 = s3_angle_in_semicircle(t, t.g("k1"), O, A, C, B,
+    r1 = angle_in_semicircle_right(t, t.g("k1"), O, A, C, B,
                                 "AC is a diameter of the circle with centre O, so the angle ABC in the semicircle is a right angle")
-    r2 = s3_angle_in_semicircle(t, t.g("k2"), Q, A, D, B,
+    r2 = angle_in_semicircle_right(t, t.g("k2"), Q, A, D, B,
                                 "AD is a diameter of the circle with centre Q, so the angle ABD in the semicircle is a right angle")
     return r1, r2
 

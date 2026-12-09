@@ -29,9 +29,9 @@ def _solve(g, right):
         h = t.step("ax.subst", [t.g("h4"), s1], "so the square on AB equals the squares on AK, EF", out="S:CD")
         h = t.step("ax.subst", [h, s2], "so the square on AB equals the squares on AK, BK", out="S:EF")
         rK = t.step("I.48", [h], "the square on AB equals the squares on AK, KB: the angle AKB is a right angle")
-    k1, c1, ins = s0_circle_inscribed_in_triangle(t, A, B, K, {"AB": t.g("sAB"), "AK": jAK, "BK": jBK},
+    k1, c1, ins = circle_inscribed_in_triangle(t, A, B, K, {"AB": t.g("sAB"), "AK": jAK, "BK": jBK},
                                                    "inscribe a circle in the triangle ABK")
-    k2, c2, about, _ = s0_circle_described_about_triangle(t, A, B, K, "describe a circle about the triangle ABK", right=rK)
+    k2, c2, about, _ = circle_described_about_triangle(t, A, B, K, "describe a circle about the triangle ABK", right=rK)
     goal = eK + P.facts_of(ins.value) + P.facts_of(about.value)
     t.step("g.state", [pick(K, eK[0]), pick(K, eK[1]), ins, about],
            "ABK is the triangle whose sides equal the three given straight lines, with the circle inscribed in it and the circle described about it")

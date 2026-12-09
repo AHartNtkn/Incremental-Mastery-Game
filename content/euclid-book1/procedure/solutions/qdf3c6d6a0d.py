@@ -54,9 +54,9 @@ def _position(t, X, Y, Z, rX, rY, nm):
     t.steps[-1]["reason"] = {"inside": f"{nm}{z} falls within the angle {x}{nm}{y}",
                              "outside": f"{nm}{z} falls outside the angle {x}{nm}{y}: the angle at an end of {x}{y} is obtuse",
                              "opposite": f"{nm}{z} falls within the angle vertically opposite {x}{nm}{y}: the angle {x}O{y} is obtuse"}[where]
-    eX = right_angle_midpoint(t, O, X, Z, N, eON, rX,
+    eX = middle_of_hypotenuse_as_far_from_right_angle_as_from_ends(t, O, X, Z, N, eON, rX,
                               f"O{x}{z} is right-angled at {x} and {nm} is the middle point of O{z}: {nm}{x} equals {nm}O")
-    eY = right_angle_midpoint(t, O, Y, Z, N, eON, rY,
+    eY = middle_of_hypotenuse_as_far_from_right_angle_as_from_ends(t, O, Y, Z, N, eON, rY,
                               f"O{y}{z} is right-angled at {y} and {nm} is the middle point of O{z}: {nm}{y} equals {nm}O")
     i1 = t.step("I.5", [eX], f"{nm}{x} equals {nm}O: the base angles {nm}{x}O, {nm}O{x} of the triangle {nm}O{x} are equal")
     i2 = t.step("I.5", [eY], f"{nm}{y} equals {nm}O: the base angles {nm}{y}O, {nm}O{y} of the triangle {nm}O{y} are equal")

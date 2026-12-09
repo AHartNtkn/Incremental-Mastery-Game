@@ -43,7 +43,7 @@ def _s7_figure():
 
 def _s7_equally_inclined(t, R_, x, c, p, q, k, thr, hp, hq):
     """The straight lines from x touch the circle k (centre c, drawn through thr) at p and q: the angles pxc, qxc
-    are equal (lem:tangents_from_a_point_equal, the right angles at the contacts from
+    are equal (lem:right_triangles_on_common_hypotenuse_make_equal_angles_with_it, the right angles at the contacts from
     lem:tangent_at_right_angles_to_radius). Returns that step."""
     X, C, Pp, Q, K = R_[x], R_[c], R_[p], R_[q], t.g(k)
     T0 = R_[thr]
@@ -51,15 +51,15 @@ def _s7_equally_inclined(t, R_, x, c, p, q, k, thr, hp, hq):
     for z in (p, q):
         if z != thr:
             rad[z] = t.step("def.circle", [K, C, T0, R_[z]], f"{z} is on the circle with centre {c}: {c}{z} equals {c}{thr}")
-    r1 = s5_tangent_right(t, K, C, T0, Pp, X, X, t.g(hp), f"{x}{p} touches the circle with centre {c} at {p}, so {c}{p} is at right angles to it",
+    r1 = tangent_at_right_angles_to_radius(t, K, C, T0, Pp, X, X, t.g(hp), f"{x}{p} touches the circle with centre {c} at {p}, so {c}{p} is at right angles to it",
                           radius=rad.get(p))
-    r2 = s5_tangent_right(t, K, C, T0, Q, X, X, t.g(hq), f"{x}{q} touches the circle with centre {c} at {q}, so {c}{q} is at right angles to it",
+    r2 = tangent_at_right_angles_to_radius(t, K, C, T0, Q, X, X, t.g(hq), f"{x}{q} touches the circle with centre {c} at {q}, so {c}{q} is at right angles to it",
                           radius=rad.get(q))
     if p in rad and q in rad:
         e = t.step("ax.trans", [rad[p], rad[q]], f"{c}{p} and {c}{q} both equal {c}{thr}: {c}{p} equals {c}{q}")
     else:
         e = rad.get(p) or rad.get(q)
-    _, b = s6_tangents_from_a_point(t, C, X, Pp, Q, r1, r2, e,
+    _, b = right_triangles_on_common_hypotenuse_make_equal_angles_with_it(t, C, X, Pp, Q, r1, r2, e,
                                     f"the tangents {x}{p}, {x}{q} from {x} are equal and make equal angles with {x}{c}")
     return b
 
@@ -184,8 +184,7 @@ def _tangents_from(t, A, E, Z, kA):
                     f"{a}{e}, {a}{xn} equal {a}{nm}, {a}{z} and contain equal angles: the triangles {a}{e}{xn} and {a}{nm}{z} are equal in every respect")
         x = pick(k4, eq([ang(a, e, xn)], [ang(a, nm, z)]))
         rT = t.step("ax.trans", [rX, x], f"so the angle {a}{nm}{z} equals the right angle {a}{e}{xn}: it is a right angle")
-        touch = s0_touches_at_end_of_radius(t, kA, A, E, T, Z, side, rT, z,
-                                            trace_fresh(t, 1)[0], 0.5, to_radius=eT,
+        touch = line_at_right_angles_to_radius_at_its_end_touches(t, kA, A, E, T, Z, side, rT, z, 0.5, to_radius=eT,
                                             reason=f"{z}{nm} is at right angles to the radius {a}{nm} at its end {nm}: it touches the circle at {nm}")
         out.append((T, rT, touch, eT))
     return out
@@ -210,7 +209,7 @@ def _a_meeting_point(beyond):
     tn, sn = T.value["pt"], S.value["pt"]
     # the tangents make equal angles with ZA
     eTS = t.step("ax.trans", [eT, eS], f"A{tn} and A{sn} both equal AE: they are equal")
-    _, inc = s6_tangents_from_a_point(t, A, Z, T, S, rT, rS, eTS, f"the tangents {z}{tn}, {z}{sn} from {z} make equal angles with {z}A")
+    _, inc = right_triangles_on_common_hypotenuse_make_equal_angles_with_it(t, A, Z, T, S, rT, rS, eTS, f"the tangents {z}{tn}, {z}{sn} from {z} make equal angles with {z}A")
     if beyond:
         # the perpendiculars from B on ZT and ZS
         U = t.tool("c.I12", [B, Z, T], "U", f"from B let fall BU perpendicular on {z}{tn}")
@@ -249,9 +248,9 @@ def _a_meeting_point(beyond):
     onV = t.step("def.circle", [kB, B, U, V, eBV], "BV equals BU: V is on the circle about B")
     sT = rT_ if not beyond else _s7_drawn(t, z, tn)
     sS = rS_ if not beyond else _s7_drawn(t, z, sn)
-    t1 = s0_touches_at_end_of_radius(t, kB, B, U, U, Z, sT, rU, z, trace_fresh(t, 1)[0], 0.5,
+    t1 = line_at_right_angles_to_radius_at_its_end_touches(t, kB, B, U, U, Z, sT, rU, z, 0.5,
                                      reason=f"{z}U is at right angles to the radius BU at its end U: {z}{tn} touches the circle about B at U")
-    t2 = s0_touches_at_end_of_radius(t, kB, B, U, V, Z, sS, rV, z, trace_fresh(t, 1)[0], 0.5, to_radius=eBV, on_T=onV,
+    t2 = line_at_right_angles_to_radius_at_its_end_touches(t, kB, B, U, V, Z, sS, rV, z, 0.5, to_radius=eBV, on_T=onV,
                                      reason=f"{z}V is at right angles to the radius BV at its end V: {z}{sn} touches the circle about B at V")
     t.goal = [["touch", "AE", tn + z], ["touch", "AE", sn + z], ["touch", "BU", "U" + z], ["touch", "BU", "V" + z]]
     return g, t

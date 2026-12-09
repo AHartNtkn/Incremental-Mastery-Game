@@ -27,7 +27,7 @@ def solve():
                "the triangles ABD, ACD have the angles at D and at B, C equal, and the side AD opposite the equal angles at B, C common: so BD equals DC")
     eBD = pick(k, eq([seg("B", "D")], [seg("C", "D")]))
     # the square on BC is four times the square on BD
-    f = s9_square_on_double(t, B, C, D, eBD, "D bisects BC: the square on BC is four times the square on BD", away=A)
+    f = square_on_line_four_times_square_on_half(t, B, C, D, eBD, "D bisects BC: the square on BC is four times the square on BD", away=A)
     q = t.step("I.47", [t.g("h3")], "ABD is right-angled at D: the square on AB equals the squares on AD, BD")
     e1 = t.step("lem.sq_of_equal", [t.g("h1")], "AB equals BC, so the squares on them are equal")
     q = t.step("ax.subst", [q, e1], "put the square on BC for the square on AB", out=S("A", "B"))

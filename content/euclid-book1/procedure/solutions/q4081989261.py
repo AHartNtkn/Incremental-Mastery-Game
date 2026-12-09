@@ -70,10 +70,10 @@ def _usual(case):
            decision=(P.foot_options("B", "C"), FOOT))
     if within:
         # II.7 on BC cut at D, the part BD (its square falls on the left of C to B, away from A)
-        s1 = s1_squares_whole_and_part(t, C, D, B, "BC is cut at D: the squares on CB, BD together equal twice the rectangle CB, BD with the square on DC")
+        s1 = squares_on_whole_and_part(t, C, D, B, "BC is cut at D: the squares on CB, BD together equal twice the rectangle CB, BD with the square on DC")
     else:
         # II.7 on BD cut at C, the part BC
-        s1 = s1_squares_whole_and_part(t, D, C, B, "BD is cut at C: the squares on DB, BC together equal twice the rectangle DB, BC with the square on DC")
+        s1 = squares_on_whole_and_part(t, D, C, B, "BD is cut at C: the squares on DB, BC together equal twice the rectangle DB, BC with the square on DC")
     s2 = t.step("ax.common_square", [A, D], "the square on AD is common")
     s3 = t.step("ax.add", [s1, s2], "add the square on AD to each",
                 result=eq([sq("B", "C"), sq("B", "D"), sq("A", "D")], [P.rect("C", "B", "B", "D"), P.rect("C", "B", "B", "D"), sq("C", "D"), sq("A", "D")]))

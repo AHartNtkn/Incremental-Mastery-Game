@@ -61,16 +61,16 @@ def solve():
     k2 = t.step("I.34", [pg2], f"the opposite angles of the parallelogram OCD{Pn} are equal")
     eC = pick(k2, eq([ang("O", "C", "D")], [ang("D", Pn, "O")]))
     # ---- A, O, D, P on one circle
-    kc, F, about, ons = s0_circle_described_about_triangle(t, A, O, D, "describe the circle through A, O and D")
+    kc, F, about, ons = circle_described_about_triangle(t, A, O, D, "describe the circle through A, O and D")
     m = t.coords
     mid = ((m["A"][0] + m["O"][0]) / 2, (m["A"][1] + m["O"][1]) / 2)
     dP = P.sub(m[Pn], mid)
-    oP = s0_concyclic_by_equal_angles(t, kc, F, A, O, D, Pp, e, ons["O"], ons["D"],
+    oP = equal_angles_on_same_base_lie_on_one_circle(t, kc, F, A, O, D, Pp, e, ons["O"], ons["D"],
                                       (mid[0] + 0.55 * dP[0], mid[1] + 0.55 * dP[1]),
                                       (mid[0] + 2.2 * dP[0], mid[1] + 2.2 * dP[1]),
                                       f"{Pn} and D see AO under equal angles on the same side of it: {Pn} is on the circle through A, O, D")
     ons = dict(ons, **{Pn: oP})
-    s = s0_angles_in_same_segment(t, kc, F, A, O, D, A, Pp, ons,
+    s = angles_in_same_segment_equal(t, kc, F, A, O, D, A, Pp, ons,
                                   reason=f"A and {Pn} are in the same segment on OD: the angles OAD and O{Pn}D are equal")
     t.step("ax.trans", [s, eC], f"the angles OAD and OCD both equal the angle O{Pn}D, so they are equal")
     return g, [("carry_the_triangle_along_a_side", t)]

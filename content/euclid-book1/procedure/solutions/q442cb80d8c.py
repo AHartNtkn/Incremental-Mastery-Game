@@ -112,7 +112,7 @@ def solve():
         Yc = t.step("g.mark", [kk, rayH, O, A, Pp, H], f"mark {n_y} where P{f} produced meets the circle", result=pt(n_y, *X2))
         a4 = t.step("fig.same_angle", [Pp, H, O, Xc], f"{n_x} is on {f}P: the angle O{f}{n_x} is the angle O{f}P")
         rHX = t.step("ax.trans", [a4, rH], f"so the angle O{f}{n_x} is a right angle")
-        e2 = s4_equally_distant_chords_equal(t, kk, O, A, Xc, Yc, A, C, H, D, rHX, rD, eH,
+        e2 = equally_distant_chords_equal(t, kk, O, A, Xc, Yc, A, C, H, D, rHX, rD, eH,
                                              reason=f"{n_x}{n_y} and AC are chords whose distances O{f}, OD from the centre are equal: {n_x}{n_y} equals AC")
         return t.step("ax.trans", [e2, eAC], f"{n_x}{n_y} equals AC, and AC equals MN: the chord {n_x}{n_y} through P equals MN")
 

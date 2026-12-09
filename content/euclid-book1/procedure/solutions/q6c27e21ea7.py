@@ -55,7 +55,7 @@ def solve():
     # the half of BC is greater than the half of FG
     d = t.step("def.III.5", [t.g("h3"), rH, rK, E, H, B, C, E, K, F, G],
                "BC is nearer the centre than FG: the perpendicular EK on FG is greater than the perpendicular EH on BC (III Def. 5)")
-    w = s9_greater_square(t, d, "EK is greater than EH, so the square on EK is greater than the square on EH", at="E")
+    w = greater_line_has_greater_square(t, d, "EK is greater than EH, so the square on EK is greater than the square on EH", at="E")
     c = t.step("ax.common", [H, C], "HC is HC")
     c = t.step("lem.sq_of_equal", [c], "so the square on HC is the square on HC")
     w = t.step("ax.add_unequal", [w, c], "add the square on HC to both: the squares on EK, HC together are greater than the squares on EH, HC together")
@@ -64,7 +64,7 @@ def solve():
     s = t.step("ax.trans", [s, q4], "so the squares on EH, HC together equal the squares on EK, KG together")
     w = t.step("ax.subst", [w, s], "put the squares on EK, KG for the squares on EH, HC: the squares on EK, HC are greater than the squares on EK, KG")
     w = t.step("ax.cancel", [w], "take the square on EK from both: the square on HC is greater than the square on KG")
-    w = s9_greater_line(t, w, "the square on HC is greater than the square on KG, so HC is greater than KG")
+    w = greater_square_on_greater_line(t, w, "the square on HC is greater than the square on KG, so HC is greater than KG")
     # so BC is greater than FG
     b = t.step("ax.add_unequal", [w, w], "doubles of unequals are unequal: twice HC is greater than twice KG")
     x1 = t.step("fig.seg_sum", [B, H, C], "H is on BC: BC is BH and HC together")

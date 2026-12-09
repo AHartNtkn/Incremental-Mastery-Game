@@ -12,7 +12,7 @@ def solve():
     th = math.radians(33)
     u = 0.105
     c_at = (0.08 + u * math.cos(th), 0.30 + u * math.sin(th))
-    Ps, w, parts = s0_divide_into_equal_parts(t, A, B, 7, "CDEFGHJ", "KLMNPQ", "abcdef", "ghjkmn", "STUVWX", c_at,
+    Ps, w, parts = divide_straight_line_into_equal_parts(t, A, B, 7, "KLMNPQ", c_at,
                                        "divide AB into seven equal parts")
     K, L, M, N = Ps[:4]
     # AN is four of the parts

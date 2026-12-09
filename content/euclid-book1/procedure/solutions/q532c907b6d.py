@@ -30,7 +30,7 @@ def solve():
     rect = t.step("def.II.1", [pg, rX, eCG, eBQ],
                   "CGXY is right-angled at G: it is contained by CG, GX, and CG equals AB, GX equals BQ, so it is the rectangle AB, BQ")
     half = pick(Pm, Pm.value["facts"][0])
-    out = s5_half_and_unequal_parts(t, A, Q, Pm, B, half, "AQ is cut equally at P and unequally at B: the rectangle AB, BQ with the square on PB equals the square on PQ")
+    out = rectangle_unequal_parts_with_square_between(t, A, Q, Pm, B, half, "AQ is cut equally at P and unequally at B: the rectangle AB, BQ with the square on PB equals the square on PQ")
     s = t.step("ax.subst", [out, rect], "the rectangle AB, BQ is the parallelogram CGXY", out=P.rect("A", "B", "B", "Q"))
     s = t.step("ax.subst", [s, area], "which equals the triangle CDE", out=P.quad("C", "G", "X", "Y"))
     sAP = t.step("lem.sq_of_equal", [half], "AP equals PQ, so the squares on them are equal")

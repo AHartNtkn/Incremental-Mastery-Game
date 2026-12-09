@@ -50,7 +50,7 @@ def solve():
     right = {}
     for x, u, v, tg in sides:
         tu = g[tg][2][1]
-        right[(x, tu)] = s5_tangent_right(t, kk, O, R_["F"], R_[x], R_[tu], R_[tu], t.g(tg),
+        right[(x, tu)] = tangent_at_right_angles_to_radius(t, kk, O, R_["F"], R_[x], R_[tu], R_[tu], t.g(tg),
                                           f"{u}{v} touches the circle at {x}: O{x} is at right angles to {u}{v}", radius=rad.get(x))
         ov = v if tu == u else u
         right[(x, ov)] = _right_transfer(t, R_, x, tu, "O", ov, "O", right[(x, tu)])
@@ -70,7 +70,7 @@ def solve():
         else:
             e = t.step("ax.trans", [rad[x], rad[y]], f"O{x} and O{y} both equal OF, so they are equal")
         rr[c_] = e
-        tang[c_] = s3_hypotenuse_side(t, right[(x, c_)], right[(y, c_)], None, e,
+        tang[c_] = right_triangles_hypotenuse_and_side(t, right[(x, c_)], right[(y, c_)], None, e,
                                       f"the triangles O{x}{c_}, O{y}{c_} are right-angled at {x} and {y}, with the hypotenuse O{c_} common and O{x} equal to O{y}: so {c_}{x} equals {c_}{y}, the two tangents from {c_}")
     # each side is the two tangents from its ends
     split = {}

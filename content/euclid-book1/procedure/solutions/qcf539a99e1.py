@@ -12,7 +12,7 @@ def solve():
     th = math.radians(-31)
     u = 0.093
     c_at = (0.10 + u * math.cos(th), 0.62 + u * math.sin(th))
-    Ps, w, parts = s0_divide_into_equal_parts(t, A, B, 7, "CDEFGHJ", "KLMNPQ", "abcdef", "ghjkmn", "pqstuv", c_at,
+    Ps, w, parts = divide_straight_line_into_equal_parts(t, A, B, 7, "KLMNPQ", c_at,
                                               "divide AB into seven equal parts, each the side of the unit the triangle's sides are measured by")
     K, L, M, N, Pp, Q = Ps
     part = dict(zip(("KL", "LM", "MN", "NP", "PQ", "QB"), parts))

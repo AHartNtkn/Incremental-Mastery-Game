@@ -12,9 +12,9 @@ def solve():
     t.step("g.join", [D, E], "join DE, a straight line on which to set the two figures side by side")
     M = t.tool("c.I10", [D, E], "M", "bisect DE at M")
     eDM = pick(M, eq([seg("D", "M")], [seg("M", "E")]))
-    X, w1 = s3_triangle_on_base(t, D, E, M, eDM, [A, D, C], [A, B, C, D], "XY",
+    X, w1 = triangle_on_base_equal_to_figure(t, D, E, M, eDM, [A, D, C], [A, B, C, D], "XY",
                                 "on DE, on the side of it away from the figure EFGH, describe the triangle DEX equal to the figure ABCD")
-    K, w2 = s3_triangle_on_base(t, D, E, M, eDM, [C, D, A], [E, F, G, H], "KL",
+    K, w2 = triangle_on_base_equal_to_figure(t, D, E, M, eDM, [C, D, A], [E, F, G, H], "KL",
                                 "on DE, on the other side of it, describe the triangle DEK equal to the figure EFGH")
     s1 = t.step("fig.area_split", [D, X, E, K, D, E], "DE divides the four-sided figure DXEK into the triangles DEX and DEK")
     s2 = t.step("ax.subst", [s1, w1], "the triangle DEX equals the figure ABCD", out=tri("D", "E", "X"))

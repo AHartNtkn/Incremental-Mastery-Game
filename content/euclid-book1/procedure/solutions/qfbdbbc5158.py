@@ -76,8 +76,7 @@ def solve():
         rT = t.step("ax.trans", [pick(cong, eq([ang("O", name, "P")], [ang("O", "A", "Q")])), rA],
                     f"so the angle O{name}P equals the angle OAQ, a right angle")
         jT = t.step("g.join", [Pp, T], f"join P{name}")
-        (xn,) = trace_fresh(t, 1)
-        touch = s0_touches_at_end_of_radius(t, k, O, A, T, Pp, jT, rT, "P", xn, 0.5, to_radius=eT, on_T=None,
+        touch = line_at_right_angles_to_radius_at_its_end_touches(t, k, O, A, T, Pp, jT, rT, "P", 0.5, to_radius=eT, on_T=None,
                                             reason=f"P{name} is at right angles to the radius O{name} at its end: it touches the circle at {name}")
         pts[name] = (T, aT, touch)
     (T, aT, tT), (U, aU, tU) = pts["T"], pts["U"]
@@ -92,7 +91,7 @@ def solve():
     v0 = (0.5 + 0.18 * math.cos(th), 0.6 + 0.18 * math.sin(th))
     V = t.step("g.point", [k, O, A], "take any point V of the circle on the side of TU away from P", result=pt("V", *v0),
                free="any point of the greater arc TU: the same argument")
-    c = s0_angle_at_centre_double(t, k, O, A, V, T, U, reason="the angle TOU at the centre is double the angle TVU at the circumference on the same base")
+    c = angle_at_centre_double_angle_at_circumference(t, k, O, A, V, T, U, reason="the angle TOU at the centre is double the angle TVU at the circumference on the same base")
     s = t.step("ax.trans", [c, w], "both are double: twice the angle TVU is twice the angle XYZ")
     s = t.step("ax.halves", [s], "halves of equals are equal: the chord of contact TU subtends at V an angle equal to XYZ")
     g["goal"] = [tT.value, tU.value, s.value]

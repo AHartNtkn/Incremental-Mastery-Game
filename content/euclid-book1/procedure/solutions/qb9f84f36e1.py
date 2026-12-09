@@ -54,7 +54,7 @@ def solve():
                 "two angles of the triangle ACF equal two angles of LCF each to each, and the side CF between them is common: AF equals FL")
     eF = pick(k2, eq([seg("A", "F")], [seg("F", "L")]))
     # E and F are the middle points of AG and AL
-    p, _ = s4_midline(t, A, G, L, E, F, eE, eF,
+    p, _ = line_joining_middles_of_two_sides_parallel_and_half(t, A, G, L, E, F, eE, eF,
                       "E and F are the middle points of the sides AG and AL of the triangle AGL: EF is parallel to GL")
     p = t.step("fig.par_on_line", [p, G, L, B], "B is on the straight line GL: EF is parallel to GB")
     t.step("fig.par_on_line", [p, B, G, C], "C is on the straight line GB: EF is parallel to BC")

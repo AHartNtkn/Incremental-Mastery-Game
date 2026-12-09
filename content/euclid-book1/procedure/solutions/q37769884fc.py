@@ -64,7 +64,7 @@ def solve():
             return t.step("ax.cancel", [s], f"take a right angle from both: the angle {X}{T}{W} is a right angle")
         k, p = circle[X]
         touch = g["t" + T]
-        r = s5_tangent_right(t, k, R_[X], R_[p], R_[T], R_[touch[2][1]], R_[W], t.g("t" + T),
+        r = tangent_at_right_angles_to_radius(t, k, R_[X], R_[p], R_[T], R_[touch[2][1]], R_[W], t.g("t" + T),
                              f"{touch[2]} touches the circle with centre {X} at {T}, so {X}{T} is at right angles to it", radius=e)
         rights[(X, T)] = (W, r)
         return r

@@ -41,16 +41,16 @@ def _trace(g):
         return t.step("ax.trans", [k, t.g(hk)], f"so the angle {s}{foot}{a} is a right angle")
     sq = {}
     for a, b, c in (("A", "B", "C"), ("B", "C", "A"), ("C", "A", "B")):
-        st, nm, na, nb = s2_square_out(t, a, b, c)
+        st, nm, na, nb = square_out(t, a, b, c)
         sq[a + b], sq[b + a] = (st, nm, na, nb), (st, nm, nb, na)
     rYA = at_foot("B", "Y", "A", "C", "h2")
-    s2_rectangles_at_vertex(t, A, B, C, Y, Z, rYA, t.g("h3"), sq["AB"], sq["AC"],
+    rectangles_cut_off_by_perpendiculars(t, A, B, C, Y, Z, rYA, t.g("h3"), sq["AB"], sq["AC"],
                             "the perpendiculars from B and C cut off at A the rectangles AC, AY and AB, AZ: they are equal")
     rZB = at_foot("C", "Z", "B", "A", "h3")
-    s2_rectangles_at_vertex(t, B, C, A, Z, X, rZB, t.g("h1"), sq["BC"], sq["BA"],
+    rectangles_cut_off_by_perpendiculars(t, B, C, A, Z, X, rZB, t.g("h1"), sq["BC"], sq["BA"],
                             "the perpendiculars from C and A cut off at B the rectangles BA, BZ and BC, BX: they are equal")
     rXC = at_foot("A", "X", "C", "B", "h1")
-    s2_rectangles_at_vertex(t, C, A, B, X, Y, rXC, t.g("h2"), sq["CA"], sq["CB"],
+    rectangles_cut_off_by_perpendiculars(t, C, A, B, X, Y, rXC, t.g("h2"), sq["CA"], sq["CB"],
                             "the perpendiculars from A and B cut off at C the rectangles CB, CX and CA, CY: they are equal")
     return t
 

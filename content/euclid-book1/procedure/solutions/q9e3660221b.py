@@ -58,7 +58,7 @@ def solve():
     s = t.step("ax.trans", [b1, s], "so AX equals MB, MY together")
     eXA = t.step("ax.trans", [s, b2], "so AX equals BY")
     # the rectangle AX, XB (and YB, YA, contained by straight lines equal to them)
-    w, wY = s9_rect_produced(t, A, B, M, X, eAM,
+    w, wY = rectangle_on_line_produced_with_square_on_half(t, A, B, M, X, eAM,
                              "AB is bisected at M and produced to X: the rectangle AX, XB with the square on MB equals the square on MX",
                              also=(eXA, eXB))
     e1 = t.step("ax.trans", [eX, pick(O0, eq([seg("M", "F")], [seg("D", "N")]))], "MX and DN both equal MF, so MX equals DN")

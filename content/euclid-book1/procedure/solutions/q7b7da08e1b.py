@@ -31,11 +31,11 @@ def solve():
     # each side is at right angles to the radius to its point of contact
     right = {}
     for T, U, h in (("E", "A", "h2"), ("F", "B", "h3"), ("G", "C", "h4"), ("H", "D", "h5")):
-        right[T + U] = s5_tangent_right(
+        right[T + U] = tangent_at_right_angles_to_radius(
             t, kk, R["O"], R["E"], R[T], R[U], R[U], t.g(h),
             f"{T}{U} touches the circle at {T}: the radius O{T} is at right angles to it", radius=rad.get(T))
     for T, U, W, h in (("E", "A", "B", "h2"), ("F", "B", "C", "h3"), ("G", "C", "D", "h4"), ("H", "D", "A", "h5")):
-        right[T + W] = s5_tangent_right(
+        right[T + W] = tangent_at_right_angles_to_radius(
             t, kk, R["O"], R["E"], R[T], R[U], R[W], t.g(h),
             f"{T}{W} is part of the same touching side: O{T} is at right angles to it", radius=rad.get(T))
     # the two tangents from each corner are equal, and equally inclined to the straight line to the centre
@@ -43,7 +43,7 @@ def solve():
     eGH = t.step("ax.trans", [rad["G"], rad["H"]], "OG and OH both equal OE, so OG equals OH")
     tan, bis = {}, {}
     for V, T1, T2, e12 in (("A", "E", "H", rad["H"]), ("B", "E", "F", rad["F"]), ("C", "F", "G", eFG), ("D", "G", "H", eGH)):
-        tan[V], bis[V] = s6_tangents_from_a_point(
+        tan[V], bis[V] = right_triangles_on_common_hypotenuse_make_equal_angles_with_it(
             t, R["O"], R[V], R[T1], R[T2], right[T1 + V], right[T2 + V], e12,
             f"{V}{T1}, {V}{T2} touch the circle at {T1}, {T2}: they are equal and make equal angles with {V}O")
     # ---- a rhombus: the opposite sides together are equal

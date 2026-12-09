@@ -48,7 +48,7 @@ def solve():
     a = t.step("I.13", [Z, Pp, A, O], "ZP stands on the straight line AO: the angles ZPA and ZPO together equal two right angles")
     a = t.step("ax.subst", [a, rAPZ], "the angle ZPA is a right angle", out=ang("A", "P", "Z"))
     rOPZ = t.step("ax.cancel", [a], "take a right angle from both: the angle ZPO is a right angle")
-    ii5AB = s4_ii5(t, B, A, O, Pp, eOA_OB, "AB is bisected at O and cut unequally at P: the rectangle BP, PA with the "
+    ii5AB = rectangle_unequal_parts_with_square_between(t, B, A, O, Pp, eOA_OB, "AB is bisected at O and cut unequally at P: the rectangle BP, PA with the "
                    "square on OP equals the square on OA (II.5)", away=Z)
     q = t.step("I.47", [rOPZ], "the triangle OPZ is right-angled at P: the square on OZ equals the squares on OP and PZ")
     rZ = t.step("def.circle", [kk, O, K, Z], "Z is on the circle, so OZ equals OK")
@@ -94,17 +94,17 @@ def solve():
     rH = pick(H, P.facts_of(H.value)[0])
     rX = t.step("def.circle", [kk, O, K, X], "X is on the circle, so OX equals OK")
     rY = t.step("def.circle", [kk, O, K, Y], "Y is on the circle, so OY equals OK")
-    hH = s0_perpendicular_from_centre_bisects_chord(t, kk, O, K, X, Y, H, rH)
+    hH = perpendicular_from_centre_bisects_chord(t, kk, O, K, X, Y, H, rH)
     m = t.coords
     R_ = {n: t.points[n] for n in t.points}
     R_.update({"O": O, "P": Pp, "K": K})
     if P.between(m["H"], m["P"], m["Y"]):
         far = Y
-        e1 = s4_ii5(t, X, Y, H, Pp, hH, "XY is bisected at H and cut unequally at P: the rectangle XP, PY with the "
+        e1 = rectangle_unequal_parts_with_square_between(t, X, Y, H, Pp, hH, "XY is bisected at H and cut unequally at P: the rectangle XP, PY with the "
                     "square on HP equals the square on HY (II.5)", away=O)
     else:
         far = X
-        e1 = s4_ii5(t, Y, X, H, Pp, hH, "XY is bisected at H and cut unequally at P: the rectangle YP, PX with the "
+        e1 = rectangle_unequal_parts_with_square_between(t, Y, X, H, Pp, hH, "XY is bisected at H and cut unequally at P: the rectangle YP, PX with the "
                     "square on HP equals the square on HX (II.5)", away=O)
     fn = far.value["pt"]
     y0, z0 = [q for q in P.letters(P.eq_sides_of(rH.value)[0][0] if P.eq_sides_of(rH.value)[0] != ["R"] else P.eq_sides_of(rH.value)[1][0]) if q != "H"]
@@ -125,7 +125,7 @@ def solve():
     q5 = t.step("ax.trans", [q4, ii5AB], "and the square on OA equals the rectangle BP, PA with the square on OP")
     eR = t.step("ax.cancel", [q5], "take the square on OP from both: the rectangle XP, PY equals the rectangle BP, PA")
     # the rectangle XY, XP is the given square
-    m3 = s4_ii3(t, Y, X, Pp, "XY is cut at P: the rectangle YX, XP equals the rectangle YP, PX with the square on PX (II.3)", away=O)
+    m3 = rectangle_whole_and_part(t, Y, Pp, X, "XY is cut at P: the rectangle YX, XP equals the rectangle YP, PX with the square on PX (II.3)", away=O)
     mA = t.step("ax.subst", [m3, eR], "the rectangle XP, PY equals the rectangle BP, PA", out=rect1)
     w = t.step("ax.subst", [mA, ePZ], "and the rectangle BP, PA equals the square on PZ", out=rect2)
     e = t.step("lem.sq_of_equal", [eX], "PX equals PW, so the squares on them are equal")
@@ -143,10 +143,10 @@ def solve():
     s1 = t.step("fig.seg_sum", [O, Pp, A], "P is on OA: OA is OP and PA together")
     i = t.step("ax.subst", [i, s1], "so OP, PX together are greater than OP, PA together", out=seg("O", "A"))
     i = t.step("ax.cancel", [i], "take OP from both: PX is greater than PA")
-    g1 = s9_greater_square(t, i, "PX is greater than PA, so the square on PX is greater than the square on PA")
+    g1 = greater_line_has_greater_square(t, i, "PX is greater than PA, so the square on PX is greater than the square on PA")
     g2 = t.step("ax.add_unequal", [g1, eR], "add the equal rectangles BP, PA and XP, PY: the square on PX with the "
                 "rectangle BP, PA is greater than the square on PA with the rectangle XP, PY")
-    L1 = s4_ii3(t, B, A, Pp, "BA is cut at P: the rectangle BA, AP equals the rectangle BP, PA with the square on PA (II.3)", away=X)
+    L1 = rectangle_whole_and_part(t, B, Pp, A, "BA is cut at P: the rectangle BA, AP equals the rectangle BP, PA with the square on PA (II.3)", away=X)
     g2 = t.step("ax.subst", [g2, eR], "put the rectangle BP, PA for its equal XP, PY",
                 result=gt([P.sq("P", "X"), rect2], [P.sq("A", "P"), rect2]))
     g3 = t.step("ax.subst", [g2, mA], "the square on PX with the rectangle BP, PA is the rectangle YX, XP",
@@ -160,12 +160,12 @@ def solve():
     i = t.step("ax.subst", [i, e], "OX equals OB", out=seg("O", "X"))
     s2 = t.step("fig.seg_sum", [Pp, O, B], "O is on PB: PB is PO and OB together")
     i = t.step("ax.subst", [i, s2], "so PB is greater than PX", result=gt([seg("B", "P")], [seg("P", "X")]))
-    g1 = s9_greater_square(t, i, "PB is greater than PX, so the square on PB is greater than the square on PX", at="B")
+    g1 = greater_line_has_greater_square(t, i, "PB is greater than PX, so the square on PB is greater than the square on PX", at="B")
     g2 = t.step("ax.add_unequal", [g1, eR], "add the equal rectangles BP, PA and XP, PY: the square on PB with the "
                 "rectangle BP, PA is greater than the square on PX with the rectangle XP, PY")
     g2 = t.step("ax.subst", [g2, eR], "put the rectangle BP, PA for its equal XP, PY",
                 result=gt([P.sq("B", "P"), rect2], [P.sq("P", "X"), rect2]))
-    L2 = s4_ii3(t, A, B, Pp, "AB is cut at P: the rectangle AB, BP equals the rectangle AP, PB with the square on PB (II.3)", away=X)
+    L2 = rectangle_whole_and_part(t, A, Pp, B, "AB is cut at P: the rectangle AB, BP equals the rectangle AP, PB with the square on PB (II.3)", away=X)
     g3 = t.step("ax.subst", [g2, L2], "the square on PB with the rectangle AP, PB is the rectangle AB, BP",
                 result=gt([P.rect("A", "B", "B", "P")], [P.sq("P", "X"), rect2]))
     g4 = t.step("ax.subst", [g3, mA], "and the square on PX with the rectangle BP, PA is the rectangle YX, XP",
