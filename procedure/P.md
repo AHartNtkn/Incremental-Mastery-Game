@@ -69,7 +69,7 @@
 
 **Which skills are included.** A skill belongs to the subject when the material about the subject teaches it, even if other skills already solve the same problems. A digit-sum test for divisibility by three is a skill of a course that teaches it, though long division answers the same question. Skills the material doesn't teach aren't sought out. Where a subject has little written material, the honest judgment described in "What a DAG covers" decides instead. Skills are found only from the worked solutions, so every skill the material teaches must be used in at least one of them. If the material teaches a skill that none of them uses, step 1 has us write a problem and its worked solution for it.
 
-**Step 3: sort the steps into skills.** Label every step of every solution with the skill it belongs to, or with the base, by the rules in "Find skills by solving problems" and "Where the graph starts". Skills the subject assumes every student already has are its starting point, not skills it teaches.
+**Step 3: sort the steps into skills.** Label every step of every solution with the skill it belongs to, or with the base, by the rules in "Which steps are skills", "Problems that differ only in what they give", "Different methods and different questions" and "Where the graph starts". Skills the subject assumes every student already has are its starting point, not skills it teaches.
 
 **Naming the skill each step uses.** Step 3 groups steps by the skill each one uses, so everyone writing solutions has to name a step's skill the same way. The subject publishes a list of the skills its solutions use, each with what it takes in and what it produces, and every step names one skill from that list:
 
