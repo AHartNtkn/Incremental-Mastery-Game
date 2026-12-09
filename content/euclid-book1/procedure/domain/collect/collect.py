@@ -1,6 +1,6 @@
 """Book I's collected problems (P step 1), built from the transcripts in found/.
 
-    python3 collect.py          # check every transcript, write problems.json and solve_these.json
+    python3 collect.py          # check every transcript, write problems.json, solve_these.json and base.json
 
 A transcript found/<source>.<part>.txt holds what one part of one source sets on Book I, one problem
 per line, in the source's order:
@@ -25,8 +25,18 @@ a problem already collected from another source, with the same gives and asks; i
 that problem and makes no new problem. The id may also be that of another "=" line, which stands for
 the problem that line names.
 
+Each source in sources.json lists under "assumes" what it says the student already knows before
+starting, each with its line in the copy read and its words; a source that says nothing lists none.
+No source sets problems on earlier work only as review: everything a source sets is on its own
+subject, and computing with numbers is outside the domain (DOMAIN.md).
+
+The base (P "Where the graph starts") is what every collected source treats as already known, so it
+is every "what" that every source in sources.json lists. A source that lists nothing leaves the base
+empty, and then every step of every solution belongs to a skill.
+
 problems.json: every problem with every place it was found. solve_these.json: the same problems without
-where any came from, as the solution-writing job reads them (procedure/tasks.md, job 2).
+where any came from, as the solution-writing job reads them (procedure/tasks.md, job 2). base.json: the
+base, by name, without the evidence for it, which names the sources.
 """
 import hashlib
 import json
@@ -107,7 +117,20 @@ def build():
             errs.append(f"{name}:{n}: =({target}) is no collected problem")
         else:
             problems[target]["found"].append(where)
+    for s in sources.values():
+        for a in s.get("assumes", []):
+            if not (a.get("what") and isinstance(a.get("line"), int) and a.get("says")):
+                errs.append(f"sources.json {s['id']}: an assumes entry needs what, line and says")
     return problems, errs
+
+
+def base(sources):
+    """Every "what" that every source lists under assumes."""
+    shared = None
+    for s in sources:
+        own = {a["what"] for a in s.get("assumes", [])}
+        shared = own if shared is None else shared & own
+    return sorted(shared or ())
 
 
 def main():
@@ -124,11 +147,16 @@ def main():
                       "ways_shown": sorted({w["shows"] for w in p["found"] if w.get("shows")})})
     blind.sort(key=lambda p: p["id"])
     (HERE / "solve_these.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False) + "\n")
+    sources = json.loads((HERE / "sources.json").read_text())
+    shared = base(sources)
+    (HERE / "base.json").write_text(json.dumps([{"id": w} for w in shared], indent=1, ensure_ascii=False) + "\n")
+    stating = sum(1 for s in sources if s.get("assumes"))
     by = {}
     for p in out:
         for w in p["found"]:
             by[w["source"]] = by.get(w["source"], 0) + 1
     print(f"{len(out)} problems; found in: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+    print(f"base: {len(shared)} entries; {stating} of {len(sources)} sources state what they assume")
 
 
 if __name__ == "__main__":
