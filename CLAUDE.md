@@ -2,7 +2,7 @@
 
 **Documentation.** Documentation should consist only of paragraphs whose exact wording the project lead was shown and explicitly accepted. Any change to a paragraph's wording needs the same acceptance.
 
-**Proposing a change to wording.** A change to documentation is put to the project lead one paragraph at a time. Where only some of a paragraph's sentences change, just those sentences are shown, each current sentence beside its replacement. Otherwise the paragraph's current wording is quoted in full, then the proposed wording in full. The next paragraph is put only once this one is accepted or dropped.
+**Proposing a change to wording.** A change to documentation is put to the project lead one paragraph at a time. Where only some of a paragraph's sentences change, just those sentences are shown, each current sentence beside its replacement. Otherwise the paragraph's current wording is quoted in full, then the proposed wording in full. The next paragraph is put only once this one is accepted or dropped. When a sentence moves from one paragraph to another, both paragraphs are put as one change, with the sentence shown where it leaves and where it arrives.
 
 **Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
 
