@@ -1,0 +1,49 @@
+{
+  "problem": "qf42c05cff4",
+  "solution": "sb5ede0a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ, OQ, OY, XQ, XO joined; X on the circle through O, P, Q, Y on the circle with centre O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles XOQ and XPQ stand on XQ in the same segment of the circle OPQ: the angle XOQ equals the angle XPQ",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "YOQ at the centre and YPQ at the circumference on the arc YQ: the angle YOQ is double the angle YPQ, i.e. double XPQ",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angle YOQ is double the angle XOQ, so the angle YOX equals the angle XOQ"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the triangles YOX and QOX: OY = OQ, radii, OX common, the angles YOX and QOX equal: XY = XQ"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

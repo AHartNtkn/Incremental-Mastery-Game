@@ -1,0 +1,132 @@
+{
+  "problem": "qcf5d2da612",
+  "solution": "se0e8485b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M divided into three equal parts; a line two-thirds of M",
+      "answers": "qa1cda06573"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "N divided into three equal parts; a line two-thirds of N",
+      "answers": "qa1cda06573"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q divided into three equal parts; a line two-thirds of Q",
+      "answers": "qa1cda06573"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle BGH with BG, GH, HB equal to two-thirds of M, N, Q",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "GC through G parallel to BH",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "HC through H parallel to BG, meeting GC at C: BGCH a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "BC joined, cutting GH at D"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "HG produced to A with GA equal to HG; BA and CA joined: the triangle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "BG produced to meet AC at E; CG produced to meet AB at F"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the diagonals BC, GH of the parallelogram BGCH bisect each other: D the middle point of BC",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "in triangle ABH, GF passes through G, the middle point of AH, parallel to HB: F the middle point of AB",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "in triangle AHC, GE passes through G, the middle point of AH, parallel to HC: E the middle point of AC",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "AD, BE, CF the medians of ABC, meeting at G: AG two-thirds of AD, BG two-thirds of BE, CG two-thirds of CF",
+      "answers": "q17829f0851"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s6",
+        "s8",
+        "s13"
+      ],
+      "produces": "AG equals GH, two-thirds of N; BG two-thirds of M; CG equals BH, two-thirds of Q: so AD equals N, BE equals M, CF equals Q, and ABC is the triangle required"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "problem": "qb73d8a03d8",
+  "solution": "seebd9856",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC an isosceles triangle on AB, CA equal to CB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced to D with CD equal to BC; AD joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angles ACD and ACB together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CA equals CB, so the angle CAB equals the angle CBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the angle ACD, exterior to the triangle ABC, equals the angles CAB and CBA together: twice the angle CAB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CA equals CD, each being equal to CB, so the angle CAD equals the angle CDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "the angle ACB, exterior to the triangle ACD, equals the angles CAD and CDA together: twice the angle DAC",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "two right angles equal twice the angles CAB and DAC together, that is twice the angle DAB: the angle DAB is a right angle, and AD is at right angles to AB"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

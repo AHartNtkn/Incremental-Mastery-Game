@@ -1,0 +1,75 @@
+{
+  "problem": "q96c5f965b9",
+  "solution": "s880179b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with D, E, F the middle points of BC, CA, AB; the lines DO, EO at right angles to BC, CA meet at a point O, since BC and CA are not parallel"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OA, OB, OC, OF joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles BDO, CDO: BD = CD, DO common, angle BDO = angle CDO, both right; so BO = CO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles CEO, AEO: CE = AE, EO common, angle CEO = angle AEO, both right; so CO = AO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AO = BO, each being equal to CO"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles AFO, BFO: AF = BF, FO common, AO = BO; so angle AFO = angle BFO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angles AFO, BFO, adjacent and equal, are each a right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "FO is the line at right angles to AB through its middle point F; so the three lines meet in the one point O"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

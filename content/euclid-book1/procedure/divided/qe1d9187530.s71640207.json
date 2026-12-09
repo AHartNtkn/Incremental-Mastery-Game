@@ -1,0 +1,69 @@
+{
+  "problem": "qe1d9187530",
+  "solution": "s71640207",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "F any point in BD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "from AE, AG cut off equal to AF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "FC and GB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AFC and AGB: FA equal to GA, AC equal to AB, angle FAG common: FC equal to GB, angle ACF equal to angle ABG, angle AFC equal to angle AGB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AF equal to AG and AB equal to AC: the remainder BF equal to the remainder CG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles BFC and CGB: BF equal to CG, FC equal to GB, angle BFC equal to angle CGB: angle FBC equal to angle GCB, angle BCF equal to angle CBG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the whole angles ABG and ACF equal, their parts CBG and BCF equal: the remaining angle ABC equal to the remaining angle ACB"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "problem": "q97195dc810",
+  "solution": "s2ab1c4b4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B, C three points on the arc; AB and BC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DO through D at right angles to AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EO through E at right angles to BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "DO and EO meet, since if they were parallel AB and BC, at right angles to them, would be parallel, but they meet at B; O their meeting point"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DO, at right angles to the chord AB through its middle point, passes through the centre",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "EO, at right angles to the chord BC through its middle point, passes through the centre",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "O, the meeting point of DO and EO, is the centre of the arc"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

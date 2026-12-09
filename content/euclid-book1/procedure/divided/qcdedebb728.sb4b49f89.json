@@ -1,0 +1,68 @@
+{
+  "problem": "qcdedebb728",
+  "solution": "sb4b49f89",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line to be divided, CD the other; BE at right angles to AB from its end B",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BE made equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "at E the angle AEF made equal to the angle BAE, EF meeting AB at F",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angles EAF and AEF equal: AF = FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the triangle EBF right-angled at B: the square on FE equals the squares on EB and BF",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "the square on AF equals the squares on EB and BF: the difference of the squares on AF and FB equals the square on EB, i.e. on CD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "problem": "q668216361a",
+  "solution": "se861a7bd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C the centre, YCZ the diameter, YA and ZB the tangents at Y and Z, the third tangent touching at O and meeting them at A and B; CO joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO and AY tangents from A: AO equal to AY",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles YAC and OAC: AY equal to AO, AC common, CY equal to CO: angle YCA equal to angle OCA",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BO and BZ tangents from B: BO equal to BZ",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "triangles ZBC and OBC: BZ equal to BO, BC common, CZ equal to CO: angle OCB equal to angle ZCB",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CO standing on YZ: the angles OCY and OCZ together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "the angles OCY and OCZ together equal twice ACO with twice OCB, that is twice ACB: ACB a right angle"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "problem": "q2f437950c1",
+  "solution": "sc7d3a0de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when the circles touch internally: O, O' their centres, A the point of contact; OO' produced passes through A, O' between O and A",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "B any other point of the circle with centre O; O' a point within that circle, not its centre: O'A, the remaining part of the diameter through O', is the least line from O' to the circumference, so O'B greater than O'A",
+      "answers": "q99328315b7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "O'B greater than the radius O'A: B outside the circle with centre O', so not common to both; so A is their only common point"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "when the circles touch externally: OO' passes through A: OO' equal to OA and AO' together",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "B any other point of the circle with centre O, not in OO': in triangle OBO', OB and BO' together greater than OO'",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "OB equal to OA, so BO' greater than AO': B outside the circle with centre O', so not common to both; so A is their only common point"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

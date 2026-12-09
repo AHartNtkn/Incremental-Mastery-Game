@@ -1,0 +1,49 @@
+{
+  "problem": "qd4a57e175e",
+  "solution": "s343b4a42",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle with centre A and radius AB, cutting BC at E between B and C; AE joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE equal to AB (radii of the circle)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle ABE with AB equal to AE: angle AEB equal to angle ABE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle AEC with CE produced to B: exterior angle AEB greater than angle ACB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABE greater than angle ACB; since E lies in BC, angle ABE is angle ABC: angle ABC greater than angle ACB"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "q57dd98b968",
+  "solution": "s63441429",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line, C its middle point: CD at right angles to AB at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CD made equal to AC, or CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AD, DB joined: the square on AD equals the squares on AC, CD, that is twice the square on AC; likewise the square on DB is twice the square on CB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the squares on AD, DB together equal twice the square on AC with twice the square on CB, that is four times the square on AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the angles of each of the triangles ACD, BCD together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "CA equals CD and CB equals CD, so the angles CDA and CDB are each half a right angle: the angle ADB is a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the square on AB equals the squares on AD, DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "the square on AB is four times the square on AC, its half"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "problem": "q76023b6360",
+  "solution": "sbfc36683",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on AB equals the squares on AC, CB with twice the rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square on CB added to each: the squares on AB, CB equal the square on AC, twice the square on CB and twice the rectangle AC, CB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the rectangle AB, BC equals the square on CB with the rectangle AC, CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "twice the rectangle AB, BC equals twice the square on CB with twice the rectangle AC, CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on AC added to each: the square on AC with twice the rectangle AB, BC equals the square on AC, twice the square on CB and twice the rectangle AC, CB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the squares on AB, CB together equal twice the rectangle AB, BC with the square on AC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

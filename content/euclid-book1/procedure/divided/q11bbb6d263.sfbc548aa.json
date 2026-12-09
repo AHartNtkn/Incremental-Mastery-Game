@@ -1,0 +1,50 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "sfbc548aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AFDC the quadrilateral, the angles at A and D together two right angles; the diagonal FC drawn and the circle about the triangle FAC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "B any point on the arc of that circle on the side of FC remote from A, i.e. on D's side; BF and BC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AFBC a quadrilateral inscribed in the circle: the angles at A and B together two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the angles at B and D each make two right angles with the angle at A: the angle FBC equals the angle FDC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the angles FBC and FDC stand on FC on the same side, B on the circle: D on the same arc, so the circle about FAC passes through D and is described about AFDC",
+      "answers": "qbba3b9e44d"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

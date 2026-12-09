@@ -1,0 +1,40 @@
+{
+  "problem": "q328669f63a",
+  "solution": "sc0756e4b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "circles touching externally, A and B their centres, C the point of contact: AB passes through C",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "circles touching internally, A and B their centres, C the point of contact: AB produced passes through C",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "external contact: C lies on AB between A and B, so AB equals AC and CB together, the sum of the radii"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "internal contact: C lies on AB produced, so AB equals the difference of AC and BC, the difference of the radii"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

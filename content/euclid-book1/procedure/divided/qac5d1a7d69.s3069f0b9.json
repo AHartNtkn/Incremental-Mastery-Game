@@ -1,0 +1,57 @@
+{
+  "problem": "qac5d1a7d69",
+  "solution": "s3069f0b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a point D on the side of AB away from C; the circle with centre C and radius CD, meeting AB at F and G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "H the point bisecting FG",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "CH joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF, CG joined; CF equals CG, radii of the circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the triangles FHC, GHC: FH equal to GH, HC common, CF equal to CG; so the angle CHF equals the angle CHG",
+      "answers": "q8c18acafaa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the adjacent angles CHF, CHG equal, so each a right angle: CH perpendicular to AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

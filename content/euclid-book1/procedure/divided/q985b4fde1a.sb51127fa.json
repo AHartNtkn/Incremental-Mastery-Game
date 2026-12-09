@@ -1,0 +1,43 @@
+{
+  "problem": "q985b4fde1a",
+  "solution": "sb51127fa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a straight line from the point D cutting the circle at C and A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "the square on DB equals the rectangle AD, DC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "the square on DE equals the rectangle AD, DC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the squares on DB and DE are equal, each being equal to the rectangle AD, DC; so DB = DE"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "problem": "q44aa1ed425",
+  "solution": "s6e531041",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A and B the centres of the circles, B the centre of the lesser; DE the line"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line parallel to DE, on the side of DE away from B, at a distance from DE equal to the radius of B"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre A and radius the difference of the radii of A and B"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "a circle through B touching the parallel at N and the circle of s3 at M",
+      "answers": "q1cec0ace68"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "O the centre of that circle; ON meeting ED at R, OA meeting the circle A at P, OB meeting the circle B at Q"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "OB equals ON, radii, and QB equals RN, each equal to the radius of B: OR equals OQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "OM equals OB, radii, and AM, the difference of the radii, taken from AP leaves PM equal to QB: OP equals OQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle with centre O and radius OP passes through Q and R, and touches the circles A and B at P and Q and the line DE at R"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

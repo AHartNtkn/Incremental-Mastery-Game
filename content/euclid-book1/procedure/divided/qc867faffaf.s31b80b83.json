@@ -1,0 +1,52 @@
+{
+  "problem": "qc867faffaf",
+  "solution": "s31b80b83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, O the point: whether O lies on a side, say CA, or not",
+      "decides": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O inside or outside ABC: AO and BO together greater than AB, BO and CO greater than BC, CO and AO greater than CA, from the triangles AOB, BOC, COA",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "adding, twice AO, BO, CO together greater than AB, BC, CA together: AO, BO, CO together greater than half the perimeter"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O on the side CA: CO and AO together equal CA, while AO and BO together are greater than AB and BO and CO greater than BC, from the triangles AOB, BOC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "adding, twice AO, BO, CO together greater than AB, BC, CA together: AO, BO, CO together greater than half the perimeter"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

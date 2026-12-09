@@ -1,0 +1,34 @@
+{
+  "problem": "q1b02661305",
+  "solution": "s8a3c78a3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "ABC applied to DEF with B on E and BC along EF: C falls on F, since BC equals EF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BA, AC fall on ED, DF: otherwise two triangles on the base EF, on the same side, would have their sides from E equal and their sides from F equal, which cannot be",
+      "answers": "q3196f8495b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angle BAC coincides with the angle EDF, so equals it"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

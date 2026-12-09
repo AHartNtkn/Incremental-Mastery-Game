@@ -1,0 +1,89 @@
+{
+  "problem": "qcb58d10954",
+  "solution": "sd321e756",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "P a point outside the circle, secants PAB and PCD; F where AC and BD meet, E where DA and CB meet; EF meeting PB at G and PC at H"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "F within the triangle CED with lines from its corners through F: PB cut harmonically at A and G"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "likewise PC cut harmonically at D and H"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "G the harmonic conjugate of P with respect to A and B: G on the polar of P"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "H the harmonic conjugate of P with respect to D and C: H on the polar of P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "GH, that is EF, the polar of P: AC and BD meet on it at F, CB and DA at E"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "F a point inside the circle, chords AC and BD through it; E where CB and DA meet, P where BA and CD meet; EP meeting CA at K and BD at L"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "K the harmonic conjugate of F with respect to A and C"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "L the harmonic conjugate of F with respect to D and B"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "K and L on the polar of F: KL, that is EP, the polar of F, so E and P lie on it"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

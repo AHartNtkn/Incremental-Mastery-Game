@@ -1,0 +1,85 @@
+{
+  "problem": "qcfc3ab6f37",
+  "solution": "sc46c49fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB, on a straight line from A, equal to the difference of the sides",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB produced to C; BQ at right angles to BC at B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BP bisecting the right angle CBQ: angle CBP half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line from A equal to the hypotenuse",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the circle with centre A and that radius, cutting BP at P; AP joined, equal to the hypotenuse"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "PM perpendicular from P to AC: angle AMP a right angle",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "in triangle BMP, angle BMP a right angle and angle MBP half a right angle: angle BPM half a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in triangle BMP, angle BPM equal to angle PBM: PM equal to BM",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "AM less MP equals AM less MB, which is AB, the given difference; AP the hypotenuse; angle AMP right: APM the required triangle"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

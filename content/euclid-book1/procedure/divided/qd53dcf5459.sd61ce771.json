@@ -1,0 +1,39 @@
+{
+  "problem": "qd53dcf5459",
+  "solution": "sd61ce771",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "circles ABC, ABD meeting at A and B; the lines CAD, C'AD' through A; CC' and DD' joined and produced to meet at O; AB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles CBD, COD together equal two right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles C'BD', COD together equal two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angle CBD equals the angle C'BD': the two lines subtend equal angles at B"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "problem": "qfee8d185b7",
+  "solution": "s14bbfc00",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, E, A, B, C consecutive corners of the polygon; AO bisecting the angle EAB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BO bisecting the angle ABC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "O, where AO and BO meet; EO joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "the triangles EAO and BAO: EA equals BA, sides of the regular polygon, AO common, the angles EAO and BAO equal, so the angle OEA equals the angle OBA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s4"
+      ],
+      "produces": "the angle OBA is half the angle ABC, which equals the angle DEA, the polygon being regular: the angle OEA is half the angle DEA, so EO bisects the angle DEA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the same taken from each corner to the next round the polygon: O joined to every remaining corner bisects the angle there, so the bisectors of all the angles meet at O"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

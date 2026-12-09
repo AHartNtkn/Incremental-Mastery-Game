@@ -1,0 +1,124 @@
+{
+  "problem": "q74d899e51d",
+  "solution": "s03ce9d35",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a square equal to the first given area",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a square equal to the second given area",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; AD at right angles to AB at A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE at right angles to AB at B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AD made equal to the side of the first square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "BE made equal to the side of the second square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "DE joined and bisected at F",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "FC at right angles to DE at F, meeting AB, produced if need be, at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "CD and CE joined; triangles CFD, CFE: DF = FE, FC common, the right angles at F equal; so CD = CE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s4",
+        "s9"
+      ],
+      "produces": "the circle with centre C and radius CD, passing through E, meeting AB produced both ways at G and H; A and B lie within it, CA being less than CD and CB less than CE, the sides opposite the right angles at A and B being the greatest"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s10"
+      ],
+      "produces": "DA at right angles to the diameter GH from a point D of the circle: the rectangle GA, AH equals the square on AD",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "EB at right angles to the diameter GH from a point E of the circle: the rectangle GB, BH equals the square on BE",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5",
+        "s6",
+        "s11",
+        "s12"
+      ],
+      "produces": "AB produced both ways to G and H: the rectangle GA, AH equals the first given area and the rectangle GB, BH the second"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "problem": "q61bac19254",
+  "solution": "s372a5dc0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "ACB, AC'B the triangles on the base AB, D where CC' meets AB produced; C'D double CD, so CC' equal to CD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ACC' and ACD on equal bases CC', CD in one line with vertex A: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle AC'D double triangle ACD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles BCC' and BCD on equal bases CC', CD in one line with vertex B: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle C'BD double triangle CBD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AC'D made of AC'B and C'BD, ACD made of ACB and CBD: AC'B with C'BD equals twice ACB with twice CBD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle AC'B double triangle ACB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

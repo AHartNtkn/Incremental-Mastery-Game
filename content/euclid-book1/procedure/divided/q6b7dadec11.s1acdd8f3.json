@@ -1,0 +1,43 @@
+{
+  "problem": "q6b7dadec11",
+  "solution": "s1acdd8f3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangles FAB and HAC: FA equals HA and AB equals AC, sides of squares, and the angles FAB and HAC are right angles; so they are equal in all respects and the angle ACH equals the angle ABF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angles AHC and LHB, vertically opposite, are equal",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "the triangles AHC and LHB: the angles ACH and LBH equal and the angles AHC and LHB equal, so the remaining angles HAC and HLB are equal",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angle HLB equals the right angle HAC: CL is perpendicular to BF"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

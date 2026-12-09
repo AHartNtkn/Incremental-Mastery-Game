@@ -1,0 +1,72 @@
+{
+  "problem": "q64d99ebb05",
+  "solution": "sda241566",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "each base angle of ABD twice angle BAD, so the three angles are five times BAD: angle BAD is a fifth of two right angles, a tenth of four right angles"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "A the centre of the circle BDE: BD subtends at the centre a tenth of four right angles, so BD is the side of a regular decagon inscribed in it"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD equals DE",
+      "answers": "qc055a02038"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DE, equal to BD, is also such a side: BD, DE are sides of a regular decagon inscribed in the circle BDE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CAD, the same as angle BAD, is a tenth of four right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the angle at the centre of the circle ACD on CD is twice angle CAD: a fifth of four right angles",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "CD is the side of a regular pentagon inscribed in the circle ACD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s7"
+      ],
+      "produces": "CD equals DB, which equals AC, and DB equals DE: AC, CD, DE are equal chords of the circle ACD, sides of a regular pentagon inscribed in it"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

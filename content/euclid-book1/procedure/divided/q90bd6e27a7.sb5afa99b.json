@@ -1,0 +1,82 @@
+{
+  "problem": "q90bd6e27a7",
+  "solution": "sb5afa99b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with AB = AC; CD from C to AB, produced if need be, equal to AC; BC produced to E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CA = CD, so angle CAD = angle CDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB = AC, so angle ABC = angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles CAB, ABC, ACB together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle CDA together with twice angle ABC equals two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD standing on AB: angles CDA and CDB together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle CDB equals twice angle ABC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CDB with BC produced to E: angle DCE equals angles CDB and CBD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle DCE equals three times angle ABC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

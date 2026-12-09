@@ -1,0 +1,82 @@
+{
+  "problem": "qc85eb7fe9f",
+  "solution": "s2cac91ed",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the triangle PBC: PB, PC together greater than BC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the triangle PCA: PC, PA together greater than CA",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the triangle PAB: PA, PB together greater than AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "added: twice PA, PB, PC greater than AB, BC, CA, so PA, PB, PC together greater than half the perimeter"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P within ABC: BP, PC together less than BA, AC",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CP, PA together less than CB, BA",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AP, PB together less than AC, CB",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "added: twice PA, PB, PC less than twice AB, BC, CA, so PA, PB, PC together less than the perimeter"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

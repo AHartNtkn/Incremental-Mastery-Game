@@ -1,0 +1,33 @@
+{
+  "problem": "q2cd2269785",
+  "solution": "sd1af81b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle BC, AD equal to rectangles BC, AB and BC, BC and BC, CD together (AD made of AB, BC, CD)",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle AC, BD equal to rectangles AB, BC and AB, CD and BC, BC and BC, CD together (AC made of AB, BC; BD of BC, CD)",
+      "answers": "q55f47591d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "rectangles AB, CD and BC, AD together equal rectangles AB, CD and AB, BC and BC, BC and BC, CD, that is rectangle AC, BD"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

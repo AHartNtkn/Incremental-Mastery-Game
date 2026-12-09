@@ -1,0 +1,62 @@
+{
+  "problem": "q4007637422",
+  "solution": "sb04cdb65",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angle at B acute: twice the rectangle CB, BD equals the squares on CB, BA less the square on AC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angle at B acute: twice the rectangle AB, BE equals the squares on AB, BC less the square on AC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "each rectangle is half the same difference: the rectangle BC, BD equals the rectangle BA, BE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angle at B obtuse: twice the rectangle CB, BD equals the square on AC less the squares on CB, BA",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angle at B obtuse: twice the rectangle AB, BE equals the square on AC less the squares on AB, BC",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "each rectangle is half the same difference: the rectangle BC, BD equals the rectangle BA, BE"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

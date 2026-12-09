@@ -1,0 +1,69 @@
+{
+  "problem": "q100690b3fc",
+  "solution": "se9708c41",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC and BD joined; the angles ACB and ADB right angles, being angles in a semicircle on the diameter AB; so BC is perpendicular to AE and BD to AF",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angles ABE and ABF right angles, since EF touches the circle at B, the end of the diameter AB",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangle ABE, right-angled at B, with BC perpendicular to the hypotenuse AE: the rectangle AE, AC equals the square on AB",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the triangle ABF, right-angled at B, with BD perpendicular to the hypotenuse AF: the rectangle AF, AD equals the square on AB",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle AE, AC equals the rectangle AF, AD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "C, E, F, D lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the angles FCE and FDE, standing on EF in the same segment of that circle, are equal",
+      "answers": "q111a76fea5"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

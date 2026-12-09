@@ -1,0 +1,49 @@
+{
+  "problem": "q4b2497d82f",
+  "solution": "s73a809bc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD joined; supposing AD not parallel to BC, AE through A parallel to BC, meeting BD at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EC joined: triangles ABC and EBC on the base BC between the parallels BC and AE are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangle DBC equal to triangle EBC, the greater to the less, E lying within BD: impossible; AE not parallel to BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE meeting BD produced beyond D at E: likewise triangle DBC equal to triangle EBC, the less to the greater: impossible"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "no straight line through A other than AD is parallel to BC: AD parallel to BC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

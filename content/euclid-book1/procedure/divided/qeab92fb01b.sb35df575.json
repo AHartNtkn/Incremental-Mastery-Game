@@ -1,0 +1,62 @@
+{
+  "problem": "qeab92fb01b",
+  "solution": "sb35df575",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C any point of the locus; CD perpendicular from C to AB, produced if necessary, meeting it at D",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CD perpendicular to the base of the triangle ACB: the square on AC exceeds the square on BC by as much as the square on AD exceeds the square on BD",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "the square on AD exceeds the square on BD by the given square"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "D the one point of AB, or of AB produced through B, the square on whose distance from A exceeds that on its distance from B by the given square: D a fixed point",
+      "answers": "q34d745ca8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "every point C of the locus lies on the straight line through the fixed point D at right angles to AB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s4",
+        "s5"
+      ],
+      "produces": "conversely, for any point C of that perpendicular, the square on AC exceeds the square on BC by as much as the square on AD exceeds that on BD, i.e. by the given square: the locus is that perpendicular"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

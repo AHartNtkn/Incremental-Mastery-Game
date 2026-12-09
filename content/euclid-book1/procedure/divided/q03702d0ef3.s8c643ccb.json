@@ -1,0 +1,50 @@
+{
+  "problem": "q03702d0ef3",
+  "solution": "s8c643ccb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the parallelogram, its diagonals AC and BD meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC meeting the parallels AB and CD: angle BAO equal to the alternate angle DCO",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD meeting the parallels AB and CD: angle ABO equal to the alternate angle CDO",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB equal to CD, opposite sides of the parallelogram",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ABO and CDO, two angles and the side between them equal: AO equal to OC and BO equal to OD",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

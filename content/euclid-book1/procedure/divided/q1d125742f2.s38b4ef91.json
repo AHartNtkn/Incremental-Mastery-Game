@@ -1,0 +1,52 @@
+{
+  "problem": "q1d125742f2",
+  "solution": "s38b4ef91",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "OC joined; the straight line through C at right angles to OC, meeting the circle at A and B: the diameter AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "the circle with centre O and radius OA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ACO, BCO: AC equal to BC (radii), CO common, angles ACO and BCO right; so AO equal to BO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the circle with centre O and radius OA passes through B: it cuts the given circle at A and B, the ends of the diameter AB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

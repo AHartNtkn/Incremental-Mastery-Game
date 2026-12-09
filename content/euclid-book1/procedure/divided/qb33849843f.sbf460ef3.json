@@ -1,0 +1,47 @@
+{
+  "problem": "qb33849843f",
+  "solution": "sbf460ef3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AC and BF cutting at E: angle AEB equal to angle CEF",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "triangles AEB and CEF with AE, EB equal to CE, EF and the angles at E equal: angle BAE equal to angle FCE, that is angle BAC equal to angle ACF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "if BA and CF produced met at a point X: in triangle CAX, the exterior angle BAC greater than the interior opposite angle ACX",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ACX is angle ACF, which equals angle BAC: the exterior angle would equal the interior opposite one, which cannot be: BA and CF produced do not meet"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "problem": "qa078872ede",
+  "solution": "s1757e6e7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the chord CX through C parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the parallel chords AB and CX intercept equal arcs: arc AC equals arc BX",
+      "answers": "q1d6b4b7af9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "arc DBX equals arc AC together with arc BD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the line DC cuts the parallels AB and CX: the angle BED equals the alternate angle DCX",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the angle AEC equals its vertical angle BED"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle at the centre on arc DBX is twice DCX, the angle at the circumference on it",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the angle AEC equals DCX, half the angle at the centre on arc DBX: it equals the angle at the centre on half the sum of the arcs AC and BD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

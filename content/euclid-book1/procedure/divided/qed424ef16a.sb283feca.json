@@ -1,0 +1,56 @@
+{
+  "problem": "qed424ef16a",
+  "solution": "sb283feca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABF and CED the circles, cutting orthogonally at A and B; O the centre of ABF; CD any diameter of CED; OC joined, meeting CED again at E; ED and OA joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circles cutting orthogonally: OA, the radius of ABF to A, touches CED at A"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OA touching CED and OEC cutting it: the rectangle OC, OE equals the square on OA, the square on the radius of ABF",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle CED in the semicircle on CD is a right angle: ED perpendicular to OC at E",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "ED is the perpendicular to OC through the point E with the rectangle OC, OE equal to the square on the radius: ED is the polar of C with respect to ABF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "D lies on ED, the polar of C: C and D are conjugate points with respect to ABF"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

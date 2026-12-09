@@ -1,0 +1,85 @@
+{
+  "problem": "q3b8a4d0d72",
+  "solution": "s8e39b992",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD, DE two adjacent unequal sides of the polygon (some two adjacent sides are unequal, the sides not all being equal)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a straight line through D parallel to CE",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "L the middle point of CE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "from L a straight line at right angles to CE, meeting the parallel through D at K",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles CLK and ELK: CL equal to EL, LK common, right angles at L: CK equal to KE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangles CKE and CDE on the base CE between the parallels CE and DK: equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "CKE the isosceles one of equal triangles on CE, CDE not isosceles: CK and KE together less than CD and DE",
+      "answers": "q8bda9da4ad"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the polygon with the triangle CDE removed and the triangle CKE added: as many sides, equal area, less perimeter"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

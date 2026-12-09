@@ -1,0 +1,55 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s854a824a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCDE the figure; F a point within it; FA, FB, FC, FD, FE joined: as many triangles FAB, FBC, ... as the figure has sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of each triangle together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angles of all the triangles together equal twice as many right angles as the figure has sides"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles the lines FA, FB, FC, FD, FE make at F together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of all the triangles are the angles at F together with the angles of the figure (the two base angles at each corner make up the figure's angle there)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the angles of the figure equal twice as many right angles as it has sides, less four right angles: with four right angles they equal twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

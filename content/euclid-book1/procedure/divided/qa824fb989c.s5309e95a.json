@@ -1,0 +1,75 @@
+{
+  "problem": "qa824fb989c",
+  "solution": "s5309e95a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, AD, BE, CF the perpendiculars, DEF the pedal triangle: AD, BE, CF meet at one point O",
+      "answers": "q1e5d3a1da1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles ODC and OEC are right, so together two right angles: O, D, C, E are concyclic",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angle ODE equals OCE, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles ODB and OFB are right: O, D, B, F are concyclic",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angle ODF equals OBF, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the right-angled triangles AFC and AEB, OCE (that is FCA) and OBF (that is EBA) are each the complement of the angle BAC, so they are equal",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "the angle ODE equals ODF: AD bisects the angle FDE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in the same way at E and at F: BE bisects the angle DEF and CF bisects the angle EFD"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

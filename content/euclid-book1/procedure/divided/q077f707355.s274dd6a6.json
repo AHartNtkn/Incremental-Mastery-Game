@@ -1,0 +1,61 @@
+{
+  "problem": "q077f707355",
+  "solution": "s274dd6a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O'C', O'D' parallel to OC, OD at a distance from them equal to the radius A'A of the given circle (centre A'), on the same side of OC, OD as A' or on the opposite side"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a circle through A' touching O'C', O'D' at C', D'; E its centre",
+      "answers": "q875e385d20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EC', ED' produced to meet OC, OD at C, D; EA' produced to meet the given circle at A"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "EC' at right angles to O'C', so to its parallel OC, and C'C is the distance between them; likewise for ED': C'C equals A'A equals D'D, and EC, ED at right angles to OC, OD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "EC' equals EA' equals ED' and C'C equals A'A equals D'D: EC equals EA equals ED"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the circle with centre E and radius EC passes through C, D, A, touches OC and OD at C and D (radii at right angles to them), and touches the given circle at A (on the line of centres EA')"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

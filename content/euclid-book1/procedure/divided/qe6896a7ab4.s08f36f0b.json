@@ -1,0 +1,67 @@
+{
+  "problem": "qe6896a7ab4",
+  "solution": "s08f36f0b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DE a position of the chord, P its middle point, A the centre: AP bisecting DE cuts it at right angles, the angle APE right",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square on AP equals the square on AE less the square on PE",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE the radius and PE half the given chord, both fixed: AP constant, so P lies on the circle with centre A and radius AP"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "Q any point of that circle: the straight line through Q at right angles to AQ, meeting the circumference at D' and E'",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AQ at right angles to D'E' bisects it at Q, and the square on QE' equals the square on AE' less the square on AQ, that is the square on PE: D'E' equals the given chord, a position of it with Q its middle point; the locus of P is the whole circle with centre A"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "B the fixed point on the chord: PB constant, the angle APB right, so the square on AB equals the squares on AP and PB, a constant: AB constant, B on the circle with centre A and radius AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "R any point of the circle with centre A and radius AB: a point P' of the circle with centre A and radius AP with the angle AP'R right, so that P'R equals PB; the chord through P' at right angles to AP' is a position of the chord with middle point P', and R its point at distance PB from P' on B's side: the locus of B is the whole circle with centre A"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

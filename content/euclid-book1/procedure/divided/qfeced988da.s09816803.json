@@ -1,0 +1,42 @@
+{
+  "problem": "qfeced988da",
+  "solution": "s09816803",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQR the triangle; X, Y, Z the centres of its escribed circles touching PQ, QR, RP; R lies on YZ, P on ZX, Q on XY, and XR, YP, ZQ are perpendicular to YZ, ZX, XY: P, Q, R are the feet of the perpendiculars of the triangle XYZ",
+      "answers": "q3d5e6aaada"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle about XYZ, O its centre",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XO perpendicular to PQ, YO perpendicular to QR, ZO perpendicular to RP",
+      "answers": "q701f3062ab"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "the perpendiculars from X, Y, Z to PQ, QR, RP are XO, YO, ZO, so all three pass through O"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

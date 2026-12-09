@@ -1,0 +1,78 @@
+{
+  "problem": "q9c882587d8",
+  "solution": "sa6f9ec7f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre; XOY the diameter through A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "APQ and ARS placed alike on either side of XY: PS and QR meet at a point L of XY"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "OP and OR joined: OA bisects the angle POR, the angle POA being half the angle POR"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angle POR at the centre is double the angle PQR at the circumference on the arc PR: the angle POA equals the angle PQR",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the angles POL and PQL on PL equal: P, L, O, Q lie on one circle",
+      "answers": "qc3776af069"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s5"
+      ],
+      "produces": "from A, AQ and AO cut the circle PLOQ: the rectangle AL, AO equals the rectangle AP, AQ",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "from A, AQ and AY cut the given circle: the rectangle AP, AQ equals the rectangle AX, AY",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the rectangle AL, AO equals the rectangle AX, AY, which with AO is fixed: AL is fixed, so L is a fixed point"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

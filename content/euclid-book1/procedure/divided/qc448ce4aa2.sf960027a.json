@@ -1,0 +1,135 @@
+{
+  "problem": "qc448ce4aa2",
+  "solution": "sf960027a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQRS the quadrilateral; PO bisecting angle SPQ",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "QO bisecting angle PQR, meeting PO at O",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OA perpendicular from O to SP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OB perpendicular from O to PQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OC perpendicular from O to QR",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "O on the bisector of angle P: OA equal to OB",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "O on the bisector of angle Q: OB equal to OC",
+      "answers": "qd697eb1552"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle with centre O and radius OA passes through B and C and, its radii being perpendicular to SP, PQ, QR at A, B, C, touches the three sides SP, PQ, QR: O is the centre of one of the four circles",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s8"
+      ],
+      "produces": "D where the bisectors of angles Q and R meet, E where those of R and S meet, F where those of S and P meet: by the same steps, the centres of the circles touching PQ, QR, RS; QR, RS, SP; and RS, SP, PQ"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "s9"
+      ],
+      "produces": "in triangle OPQ, the exterior angle DOF equals half angle P together with half angle Q",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "in triangle ERS, the exterior angle DEF equals half angle R together with half angle S",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the angles P, Q, R, S of the quadrilateral together equal four right angles",
+      "answers": "q94fb4c4924"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "angles DOF and DEF together equal half of angles P, Q, R, S, that is, two right angles"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s13"
+      ],
+      "produces": "the quadrilateral ODEF has opposite angles at O and E together equal to two right angles: O, D, E, F are concyclic",
+      "answers": "q11bbb6d263"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

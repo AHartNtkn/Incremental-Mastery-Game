@@ -1,0 +1,69 @@
+{
+  "problem": "qbdd54eee97",
+  "solution": "s9286d6aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the angles APY and AQY are right, so together equal two right angles: A, P, Y, Q lie on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles AQP and AYP in the same segment of that circle are equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "the angles AYX and AZX in the same segment of the given circle are equal: the angle AYP equals the angle OZA",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "the angles AQP, AQO together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the angle AQP equals the angle OZA, so the angles OZA, AQO together equal two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "A, Q, O, Z lie on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g3"
+      ],
+      "produces": "the angles AOZ and AQZ in the same segment are equal, and AQZ is right: AO is perpendicular to XZ",
+      "answers": "q111a76fea5"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "problem": "q6a6aebcf11",
+  "solution": "sef866769",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the case: P and Q both outside the circle, both within it, or one within and one without (no triangle then)",
+      "decides": [
+        "s2",
+        "s19"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a tangent from Q to the circle; the square on it",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "G on QP with the rectangle PQ, QG equal to the square on the tangent from Q",
+      "answers": "qdb275e2d83"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "G lies outside the circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the tangents GC and GF from G, touching the circle at C and F",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s5"
+      ],
+      "produces": "QC and QF produced to meet the circle again at A and D"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s6"
+      ],
+      "produces": "AP and DP produced to meet the circle again at B and E; BC and EF joined: the triangles ABC and DEF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "produces": "the rectangle QA, QC and the rectangle QD, QF each equal the square on the tangent from Q, so each equals the rectangle PQ, QG"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "A, P, G, C lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the exterior angle CGQ of the quadrilateral APGC, made by producing PG, equals the interior opposite angle PAC, that is the angle CAB",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "the angle BCG between the tangent GC and the chord CB equals the angle CAB in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "the alternate angles CGQ and BCG are equal, so BC is parallel to PQ",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "F, P, G, D lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "the angles GFD and GPD in the same segment are equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "the angle GFD between the tangent GF and the chord FD equals the angle DEF in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "the angle GPD equals the angle DEF, so EF is parallel to PQ",
+      "answers": "qafae95e0b1"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s7",
+        "s12"
+      ],
+      "produces": "the triangle ABC: inscribed in the circle, AB through P, AC through Q, BC parallel to PQ"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s7",
+        "s16"
+      ],
+      "produces": "the triangle DEF: inscribed in the circle, DE through P, DF through Q, EF parallel to PQ"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ produced both ways to meet the circle at H and K, H beyond P and K beyond Q"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "given:g2",
+        "s19"
+      ],
+      "produces": "G on PQ produced beyond Q with the rectangle PQ, QG equal to the rectangle HQ, QK"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "HQ greater than PQ, so QG greater than QK: G lies outside the circle"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "given:g1",
+        "s21"
+      ],
+      "produces": "the tangents GC and GF from G, touching the circle at C and F",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s22"
+      ],
+      "produces": "CQ and FQ produced to meet the circle again at A and D"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s23"
+      ],
+      "produces": "AP and DP produced to meet the circle again at B and E; BC and EF joined: the triangles ABC and DEF"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s19",
+        "s20",
+        "s23"
+      ],
+      "produces": "the rectangles AQ, QC and DQ, QF each equal the rectangle HQ, QK, so each equals the rectangle PQ, QG",
+      "answers": "q75f25cca1d"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s25"
+      ],
+      "produces": "A, P, C, G lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s26"
+      ],
+      "produces": "the angles ACG and APG in the same segment are equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s22",
+        "s24"
+      ],
+      "produces": "the angle ACG between the tangent GC and the chord CA equals the angle ABC in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s27",
+        "s28"
+      ],
+      "produces": "the angle APG equals the angle ABC, so BC is parallel to PQ",
+      "answers": "qafae95e0b1"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s25"
+      ],
+      "produces": "D, P, F, G lie on one circle",
+      "answers": "q57a024b21a"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s30"
+      ],
+      "produces": "the angles DFG and DPG in the same segment are equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s22",
+        "s24"
+      ],
+      "produces": "the angle DFG between the tangent GF and the chord FD equals the angle DEF in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s31",
+        "s32"
+      ],
+      "produces": "the angle DPG equals the angle DEF, so EF is parallel to PQ",
+      "answers": "qafae95e0b1"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s24",
+        "s29"
+      ],
+      "produces": "the triangle ABC: inscribed in the circle, AB through P, AC through Q, BC parallel to PQ"
+    },
+    {
+      "id": "s35",
+      "works_on": [
+        "s24",
+        "s33"
+      ],
+      "produces": "the triangle DEF: inscribed in the circle, DE through P, DF through Q, EF parallel to PQ"
+    }
+  ],
+  "answer": [
+    "s17",
+    "s18",
+    "s34",
+    "s35"
+  ]
+}

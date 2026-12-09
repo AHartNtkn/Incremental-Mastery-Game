@@ -1,0 +1,60 @@
+{
+  "problem": "q463d7286e1",
+  "solution": "sc3aaac03",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the rectangle: its diagonals AC and BD are equal",
+      "answers": "q8ec0bf05fd"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC and BD meet at P, which bisects each: AP = PC, BP = PD",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AP = DP, the halves of the equal diagonals"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "O the point, OP joined, OP the median of the triangle AOC: the squares on AO, OC together equal twice the square on AP with twice the square on OP",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "OP the median of the triangle BOD: the squares on OB, OD together equal twice the square on DP with twice the square on OP",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the square on AP with twice the square on OP equals twice the square on DP with twice the square on OP; so the squares on AO, OC together equal the squares on OB, OD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

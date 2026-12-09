@@ -1,0 +1,51 @@
+{
+  "problem": "q7683591d5c",
+  "solution": "s113e19a4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O' the centre of the escribed circle, r' its radius; the radii from O' to the points of contact with BC, AC produced (E') and AB produced are each r' and perpendicular to those lines",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the rectangle r', AC double of triangle AO'C; the rectangle r', AB double of triangle AO'B; the rectangle r', BC double of triangle BO'C",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "triangles AO'C and AO'B together make the figure ABO'C, which is triangle ABC with triangle BO'C: triangle AO'C with triangle AO'B, less triangle BO'C, equals triangle ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle r', (AC + AB - BC) equals twice triangle ABC",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "AC + AB - BC is twice the excess of half the sum of the sides over BC: the rectangle r', (s - a) equals triangle ABC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

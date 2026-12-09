@@ -1,0 +1,120 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "s98e7e642",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angles ACB and ACP together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "which case: AC perpendicular to BP (both angles right), or not (one obtuse, lettered ACB, and ACP acute)",
+      "decides": [
+        "s3",
+        "s4",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "AC perpendicular to BP: square on AB equal to squares on AC and CB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "AC perpendicular to BP: square on AP equal to squares on AC and CP",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g2"
+      ],
+      "produces": "squares on AB and AP together equal twice the square on AC with the squares on CB and CP, that is twice the square on AC with twice the square on CB (CB equal to CP)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AF perpendicular from A to BP, F on BP produced beyond C",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "square on AB equal to squares on AC and CB together with twice rectangle BC, CF (angle ACB obtuse)",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "square on AP together with twice rectangle PC, CF equal to squares on AC and CP (angle ACP acute)",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:g2"
+      ],
+      "produces": "square on AP together with twice rectangle BC, CF equal to squares on AC and CP (PC equal to BC)"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "squares on AB and AP together with twice rectangle BC, CF equal to twice the square on AC with squares on BC and CP and twice rectangle BC, CF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "squares on AB and AP equal twice the square on AC with squares on BC and CP"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "given:g2"
+      ],
+      "produces": "squares on AB and AP equal twice the square on AC with twice the square on BC (BC equal to CP)"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s12"
+  ]
+}

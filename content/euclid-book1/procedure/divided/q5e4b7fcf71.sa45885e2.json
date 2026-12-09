@@ -1,0 +1,60 @@
+{
+  "problem": "q5e4b7fcf71",
+  "solution": "sa45885e2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; D its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a triangle equal to half the given square, cut off from it by a diagonal",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a rectangle on AB equal to that triangle, so to half the given square",
+      "answers": "q45266554d3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "C found on DB, or on DB produced, with DC equal to the side of that rectangle adjacent to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AB bisected at D and divided at C, internally or externally: the square on AC less the square on CB equals twice the rectangle AB, DC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the rectangle AB, DC is twice that rectangle, so equals the given square; so AB is divided at C into parts the difference of whose squares equals the given square"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

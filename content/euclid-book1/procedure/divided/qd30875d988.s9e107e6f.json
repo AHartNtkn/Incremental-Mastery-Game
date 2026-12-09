@@ -1,0 +1,95 @@
+{
+  "problem": "qd30875d988",
+  "solution": "s9e107e6f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O1, O2, O3 the centres and r1, r2, r3 the radii of the three circles, numbered so that r1 is not greater than r2 or r3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre O2 and radius r2 - r1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre O3 and radius r3 - r1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the circle through O1 touching these two circles at K and L; O its centre",
+      "answers": "q5e0716e15c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "OO1 joined, cutting the first given circle at M; the circle with centre O and radius OM, OM = OO1 - r1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the circle O touching the circle (O2, r2 - r1) at K: O, K, O2 in one straight line, OO2 = OK + r2 - r1 = OO1 + r2 - r1",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "OO2 = OM + r2: the circle (O, OM) touches the circle with centre O2",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "likewise O, L, O3 in one straight line, OO3 = OO1 + r3 - r1",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "OO3 = OM + r3: the circle (O, OM) touches the circle with centre O3",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "OO1 = OM + r1: the circle (O, OM) touches the circle with centre O1",
+      "answers": "q4096c37af2"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7",
+    "s9",
+    "s10"
+  ]
+}

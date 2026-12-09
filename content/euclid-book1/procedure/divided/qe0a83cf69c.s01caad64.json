@@ -1,0 +1,55 @@
+{
+  "problem": "qe0a83cf69c",
+  "solution": "s01caad64",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle DBA equals angle CBF: each is a right angle (DBC, ABF) together with angle ABC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles ABD and FBC equal in every respect: AB equals FB, BD equals BC, and the included angles DBA, CBF equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle BAD equals angle BFC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the meeting point of AD and FC, Q the meeting point of FC and AB; angle AQO equals angle FQB, vertically opposite"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangles AQO and FQB two angles equal two angles, so angle AOQ equals angle FBQ",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "angle FBQ is the angle FBA of the square ABFG, a right angle; so angle AOQ is right and AD is at right angles to FC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

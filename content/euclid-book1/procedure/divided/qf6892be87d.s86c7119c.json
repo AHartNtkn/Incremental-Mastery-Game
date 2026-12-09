@@ -1,0 +1,91 @@
+{
+  "problem": "qf6892be87d",
+  "solution": "s86c7119c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AB any chord through P; T the meeting point of the tangents at A and B"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OT joined; it bisects AB at right angles at E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OE is to the radius as the radius is to OT: the rectangle OT, OE equals the square on the radius"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "TL drawn perpendicular to OP produced, meeting it at L"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the angles TEP and TLP right, so together two right angles: a circle described about the quadrilateral TEPL",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "OET and OPL two straight lines from O cutting that circle: the rectangle OT, OE equals the rectangle OL, OP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the rectangle OL, OP equals the square on the radius: L the same point whichever chord through P is taken"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "every meeting point T lies on the straight line at right angles to OP through the fixed point L"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the locus constructed: OL taken on OP produced equal to a third proportional to OP and the radius, and the perpendicular to OP drawn through L"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "every point of that perpendicular is the meeting point of the tangents at the ends of a chord through P"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s10"
+  ]
+}

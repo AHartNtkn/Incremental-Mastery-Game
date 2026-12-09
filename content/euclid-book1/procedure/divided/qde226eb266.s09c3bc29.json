@@ -1,0 +1,43 @@
+{
+  "problem": "qde226eb266",
+  "solution": "s09c3bc29",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "D, E any points in CD, CE; DE joined: triangle CDE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CDE any two of CD, DE, EC together greater than the third",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangle AFG with F in AB, AF equal to CD, AG equal to CE, FG equal to DE",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles AFG and CDE with FA, AG equal to DC, CE and FG equal to DE: angle FAG equal to angle DCE, at A with AB",
+      "answers": "q1b02661305"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

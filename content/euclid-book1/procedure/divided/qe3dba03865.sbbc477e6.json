@@ -1,0 +1,50 @@
+{
+  "problem": "qe3dba03865",
+  "solution": "sbbc477e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, AD perpendicular to BC, AE bisecting the angle BAC; in the triangle ABD the exterior angle ADC equals the angles ABC and BAD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in the triangle ACD the exterior angle ADB equals the angles ACB and CAD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ADC and ADB both right: angle ABC less angle ACB equals angle CAD less angle BAD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle CAE equal to angle BAE: angle CAD equals CAE with DAE, that is BAE with DAE, that is BAD with twice DAE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC less angle ACB equals twice the angle DAE"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

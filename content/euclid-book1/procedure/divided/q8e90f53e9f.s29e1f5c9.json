@@ -1,0 +1,79 @@
+{
+  "problem": "q8e90f53e9f",
+  "solution": "s29e1f5c9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQR the inscribed equilateral triangle; the tangents at P, Q, R meet in X (at P and Q), Y (at P and R), Z (at Q and R)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each angle of PQR is a third of two right angles",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles XPQ and XQP between the tangents and the chord PQ each equal the angle PRQ in the alternate segment; likewise at the other sides",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angles XPQ and XQP are each a third of two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angles of the triangle PQX together equal two right angles, so the angle PXQ is also a third of two right angles; likewise at Y and Z",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "PQX is equiangular, so PX equals PQ; likewise PY equals PR"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "XYZ has its three angles equal, so its sides are equal: it is the equilateral triangle described about the circle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "XY, a side of XYZ, is XP and PY together, PQ and PR, that is twice PQ"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the square on XY is four times the square on PQ",
+      "answers": "q0d751605d2"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "qa4fdaff14f",
+  "solution": "sf5769339",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CB divided at D: the square on CB equals the rectangles CB, BD and BC, CD together",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CB divided at D: the rectangle BC, CD equals the rectangle CD, DB together with the square on CD",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC equal to CB, so the rectangle CB, BD equals the rectangle AC, DB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD divided at C: the rectangle AD, DB equals the rectangles AC, DB and CD, DB together",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on CB equals the rectangles AC, DB and CD, DB with the square on CD, that is the rectangle AD, DB together with the square on CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

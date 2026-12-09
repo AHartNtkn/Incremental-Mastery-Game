@@ -1,0 +1,41 @@
+{
+  "problem": "qeb403e5b7a",
+  "solution": "sf55d2788",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle with the angle ABC obtuse; the angles BAC and BCA, each together with ABC less than two right angles, are each acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle ABC, obtuse, is greater than each of the acute angles BAC and BCA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC, opposite the greater angle ABC, is greater than BC, opposite BAC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC, opposite the greater angle ABC, is greater than AB, opposite BCA",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

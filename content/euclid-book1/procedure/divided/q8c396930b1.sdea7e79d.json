@@ -1,0 +1,60 @@
+{
+  "problem": "q8c396930b1",
+  "solution": "sdea7e79d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B the points of intersection, AB the common chord, ADC the line from A meeting the circles at D and C: the circle AEB on AB as diameter, meeting ADC at E; BD, BE, BC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BD equals BC",
+      "answers": "q4d88882ba0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BD equals BC, so the angle BDE equals BCE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle BED, in a semicircle, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angles BED and BEC on the line DC together equal two right angles, so BEC is also a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles BED, BEC: the angles at D and C equal, the right angles at E equal, BE common: DE equals EC, so the circle on AB bisects DC at E"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

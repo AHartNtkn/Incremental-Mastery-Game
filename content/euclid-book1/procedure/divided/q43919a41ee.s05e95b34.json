@@ -1,0 +1,186 @@
+{
+  "problem": "q43919a41ee",
+  "solution": "s05e95b34",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCDEF the given circle; G its centre",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the diameter AGD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the circle with centre D and radius DG, cutting the given circle at E and C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "EG and CG joined and produced to meet the circle at B and F"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "AB, BC, CD, DE, EF, FA joined: the hexagon ABCDEF inscribed in the circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "GE = GD, radii of the given circle; DE = DG, radii of the circle about D; so GE = DE and triangle EGD is equilateral"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle EGD is the third part of two right angles",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "GC = GD and DC = DG, so triangle DGC is equilateral"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "angle DGC is the third part of two right angles",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "GC standing on EB: angles EGC and CGB together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s9",
+        "s10"
+      ],
+      "produces": "angle CGB, the rest of two right angles after EGD and DGC, is the third part of two right angles; so angles EGD, DGC, CGB are equal"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AD and EB cutting at G: angle BGA equals the vertically opposite angle EGD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AD and CF cutting at G: angle AGF equals the vertically opposite angle DGC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "CF and EB cutting at G: angle FGE equals the vertically opposite angle CGB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the six angles EGD, DGC, CGB, BGA, AGF, FGE at the centre are equal"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s5",
+        "s15"
+      ],
+      "produces": "the six arcs AB, BC, CD, DE, EF, FA, on which these angles stand, are equal",
+      "answers": "qa41f4529c0"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "the six chords AB, BC, CD, DE, EF, FA, subtending equal arcs, are equal: the hexagon is equilateral",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "arc AF equals arc ED; adding the arc ABCD to each, arc FABCD equals arc ABCDE"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s18"
+      ],
+      "produces": "angle FED, standing on arc FABCD, equals angle AFE, standing on arc ABCDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s5",
+        "s16",
+        "s19"
+      ],
+      "produces": "in the same way each other angle of the hexagon stands on an arc made of four of the six equal arcs, so equals angle AFE: the hexagon is equiangular",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s5",
+        "s17",
+        "s20"
+      ],
+      "produces": "ABCDEF is an equilateral and equiangular hexagon inscribed in the given circle"
+    }
+  ],
+  "answer": [
+    "s21"
+  ]
+}

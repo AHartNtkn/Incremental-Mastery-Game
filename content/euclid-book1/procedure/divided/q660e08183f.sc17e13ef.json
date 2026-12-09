@@ -1,0 +1,82 @@
+{
+  "problem": "q660e08183f",
+  "solution": "sc17e13ef",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "suppose the perpendiculars to the sides at X, Y, Z meet at P; PA, PB, PC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on BX less square on CX equal to square on BP less square on CP (triangle PBC, PX perpendicular to BC)",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on CY less square on AY equal to square on CP less square on AP (triangle PCA, PY perpendicular to CA)",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on AZ less square on BZ equal to square on AP less square on BP (triangle PAB, PZ perpendicular to AB)",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the three differences together are nothing: squares on BX, CY, AZ together equal squares on CX, AY, BZ together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "conversely, suppose squares on BX, CY, AZ together equal squares on CX, AY, BZ together; the perpendiculars at X and Y meet at P; PZ' perpendicular from P to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the perpendiculars at X, Y, Z' meet at P, so by the first part squares on BX, CY, AZ' together equal squares on CX, AY, BZ' together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "square on AZ' less square on BZ' equal to square on AZ less square on BZ"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "Z and Z' the same point (one point only of AB has a given difference of the squares on its distances from A and B): the perpendicular at Z passes through P"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s9"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "problem": "q92b0e62a1a",
+  "solution": "sbec5ecd6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "C the centre, AB the chord, CA and CB equal radii, AMB the arc it cuts off; the straight line meets AB at F and the arc AMB at M"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line through C: if it bisects AB it cuts it at right angles, and if it cuts AB at right angles it bisects it",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line bisecting AB at right angles passes through the centre C",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "a line through C bisecting AB at right angles at F: the triangles ACF and BCF have their three sides equal, so the angles ACF and BCF are equal: it bisects the angle ACB",
+      "answers": "q8c18acafaa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "CM bisecting the angle ACB at the centre: the arcs AM and MB, on which the equal angles ACM, BCM stand, are equal: it bisects the arc AMB",
+      "answers": "qa41f4529c0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF through C bisecting the angle ACB: AC equals CB, CF common, the angles ACF and BCF equal, so the triangles ACF, BCF are equal in every respect: AF equals FB, and the equal adjacent angles AFC, BFC are right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CM through C bisecting the arc AMB: the angles ACM and BCM, standing on the equal arcs AM and MB, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "CM through C bisecting the arc AMB bisects the angle ACB, so it bisects AB and cuts it at right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "FM bisecting the arc AMB and AB: CM, from the centre to the middle point M of the arc, also bisects AB at F, so FM coincides with CM: it passes through C, cuts AB at right angles and bisects the angle ACB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "FM bisecting the arc AMB and cutting AB at right angles: CM, from the centre to M, also cuts AB at right angles, so FM coincides with CM: it passes through C, bisects AB and bisects the angle ACB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "a line bisecting the arc AMB and the angle ACB passes through C, the vertex of that angle: the case of a line through C bisecting the arc; it bisects AB and cuts it at right angles"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "a line bisecting AB and the angle ACB passes through C, the vertex of that angle: the case of a line through C bisecting AB; it cuts AB at right angles and bisects the arc AMB"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "a line cutting AB at right angles and bisecting the angle ACB passes through C: the case of a line through C at right angles to AB; it bisects AB and bisects the arc AMB"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13"
+  ]
+}

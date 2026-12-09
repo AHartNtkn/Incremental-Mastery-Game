@@ -1,0 +1,77 @@
+{
+  "problem": "q668216361a",
+  "solution": "s7834ab9c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre, AB the diameter, AD and BE the tangents at A and B meeting the tangent at C in D and E: the angles OAD, OBE, OCD, OCE are right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CE equals EB and CD equals DA, the tangents from E and from D",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles OCE, OBE: CE equals EB, OC equals OB, and the right angles OCE, OBE between them equal: the angle CEO equals OEB, so EO bisects the angle CEB; likewise DO bisects the angle CDA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angles of the quadrilateral ABED together equal four right angles",
+      "answers": "q94fb4c4924"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the angles at A and B are right, so the angles CDA and CEB together equal two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the angles CDO and CEO, halves of CDA and CEB, together equal one right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the angles of the triangle DOE together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the angle DOE equals two right angles less one right angle: DOE is a right angle"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

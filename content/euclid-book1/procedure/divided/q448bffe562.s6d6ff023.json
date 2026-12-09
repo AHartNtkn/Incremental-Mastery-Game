@@ -1,0 +1,90 @@
+{
+  "problem": "q448bffe562",
+  "solution": "s6d6ff023",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral in the circle; diagonals AC and BD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE drawn making angle ABE equal to angle DBC, E on AC",
+      "answers": "qaae25f6428"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "adding angle EBD to each: angle ABD equals angle EBC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BDA equals angle BCE (that is BCA), in the same segment on AB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ABD and EBC equiangular",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "rectangle BC, AD equals rectangle BD, CE",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAE (that is BAC) equals angle BDC, in the same segment on BC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles ABE and DBC equiangular",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "rectangle BA, DC equals rectangle BD, AE",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "rectangles BD, AE and BD, EC together equal rectangle BD, AC: so rectangle AC, BD equals rectangles AB, DC and AD, BC together",
+      "answers": "qe810ceb805"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

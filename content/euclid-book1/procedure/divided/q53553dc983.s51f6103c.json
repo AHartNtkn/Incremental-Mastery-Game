@@ -1,0 +1,50 @@
+{
+  "problem": "q53553dc983",
+  "solution": "s51f6103c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the isosceles triangle with AB equal to AC and base BC, produced to D; AD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle ACB, exterior to the triangle ACD, is greater than the interior opposite angle ADC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle ABC equals the angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angle ABC, that is ABD, is greater than the angle ADC, that is ADB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "in the triangle ABD, AD, opposite the greater angle ABD, is greater than AB, and so than AC, which equals AB",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

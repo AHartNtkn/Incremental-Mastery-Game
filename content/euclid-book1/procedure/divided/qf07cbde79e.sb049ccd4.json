@@ -1,0 +1,39 @@
+{
+  "problem": "qf07cbde79e",
+  "solution": "sb049ccd4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles abc, a'b'c', a''b''c'' with O the common point of the lines joining corresponding vertices; so a, a', a'' lie on one straight line through O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the triangle formed by the lines ab, a'b', a''b'' and the triangle formed by the lines ac, a'c', a''c'': their corresponding sides meet at a, a', a'', on the line Oaa'a''"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the lines joining the corresponding vertices of those two triangles (the meets of ab and a'b' with that of ac and a'c', and so on) are concurrent",
+      "answers": "q54547b5fa6"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "each of those joining lines passes through the meets of two pairs of corresponding sides of two of the given triangles, so it is the line on which their corresponding sides meet; so the three such lines are concurrent"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

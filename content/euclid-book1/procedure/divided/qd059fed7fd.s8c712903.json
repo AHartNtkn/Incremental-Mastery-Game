@@ -1,0 +1,74 @@
+{
+  "problem": "qd059fed7fd",
+  "solution": "s8c712903",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB produced meeting XY at C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a square equal to the rectangle AC, CB; its side the length for CD",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "CD and CD' cut off along XY on either side of C, each equal to that side: the square on CD and the square on CD' each equal the rectangle AC, CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the circle through A, B, D",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the circle through A, B, D'",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "from C, CBA cuts the circle ABD and CD meets it, the rectangle CA, CB equal to the square on CD: XY touches the circle ABD at D",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "likewise XY touches the circle ABD' at D'",
+      "answers": "q15348e8870"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}
