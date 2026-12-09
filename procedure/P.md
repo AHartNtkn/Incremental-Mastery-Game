@@ -58,9 +58,7 @@
 
 ## Step 4: connecting
 
-**Step 4: connect the skills.** Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A. What produced B's inputs inside some larger collected problem doesn't count. Nothing else adds an edge. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
-
-**Edges come from the same solutions.** A comes before B when doing B always involves doing A. A skill is one way of doing something: where a problem can be solved in different ways, each way is a separate skill with its own edges. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
+**Step 4: connect the skills.** Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A. What produced B's inputs inside some larger collected problem doesn't count. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B. Edges already implied by others aren't drawn: if A comes before B and B before C, no separate edge goes from A to C.
 
 **The graph.** A skill is identified by what it takes in and what it produces, and found by the rules of step 3. Where one problem can be solved with different sets of skills, choosing between them is a skill of its own only where other problems of the same form can be solved with just one of them. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
 
