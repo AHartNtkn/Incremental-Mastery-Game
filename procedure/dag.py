@@ -30,6 +30,10 @@ What P says, and how this file applies it:
   A case the sources teach separately, with exercises just for it, is a skill of its own: the material's verdict
   on each case is declared in productions.py (CASES) by a reader of the sources, and the cases still awaiting
   one are written to procedure/cases.json.
+- One problem's quirk, for a whole skill (P "A skill isn't one problem's quirk"). A skill only one collected
+  problem has is a skill of the subject only where the material teaches that kind of problem in its own right:
+  the reader's verdict per skill is declared in productions.py (QUIRKS), "own" or "quirk"; those awaiting one
+  are written to procedure/quirks.json. A quirk's own steps are left out and it is practice of what it uses.
 - One method, whatever the question (P "Find skills by solving problems"). Problems that ask different
   questions or write their givens differently are one skill when the same method answers them. Forms of one
   question (one checker) solved by the same method, where one's solutions do all another's do and more, are
@@ -498,6 +502,28 @@ def build(fams, items, P, subject="?"):
     pred = {r: {rep2[u] for v in t2[r] if v in together for u in pred[v]} - {r} for r in t2}
     together = t2
     choices = {cid: {rep2[rep[x]] for x in xs} for cid, xs in choices.items()}
+    # one problem's quirk (P "A skill isn't one problem's quirk"): a skill only one collected problem has needs its
+    # own steps for that one problem alone, so they are a skill of the subject only where the material teaches that
+    # kind of problem in its own right. The material's verdict per skill, "own" or "quirk", is declared in
+    # productions.py (QUIRKS) by a reader of the sources; a skill still awaiting one is listed in quirks.json and
+    # stays. A quirk's own steps are left out, and what used it uses the skills it used.
+    quirks_decl = getattr(P, "QUIRKS", {}) or {}
+
+    def qname(k):
+        return fname(k[0]) + ("" if k[1] == "first" else f" by {k[1]}")
+    lone = {v: sid[v] for v, vs in together.items() if v in sid and len(set().union(*[reg[sid[w]]["where"] for w in vs])) == 1}
+    dropped = {v for v, k in lone.items() if quirks_decl.get(qname(k)) == "quirk"}
+    build.quirks = [{"skill": qname(k), "families": ffam.get(k[0], []), "problem": sorted(reg[k]["where"])[0]}
+                    for v, k in sorted(lone.items()) if qname(k) not in quirks_decl]
+
+    def spliced(us, seen=()):
+        out = set()
+        for u in us:
+            out |= spliced(pred[u], seen + (u,)) if u in dropped and u not in seen else ({u} if u not in dropped else set())
+        return out
+    pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
+    choices = {cid: spliced(xs) for cid, xs in choices.items()}
+    together = {v: vs for v, vs in together.items() if v not in dropped}
 
     try:
         topo = list(graphlib.TopologicalSorter({v: sorted(p) for v, p in pred.items()}).static_order())
@@ -536,6 +562,7 @@ def build(fams, items, P, subject="?"):
              f"{sum(len(pred[v]) for v in topo)} edges where a skill's solutions use another, "
              f"{sum(len(r) for r in reduced.values())} after transitive reduction (P steps 3-4)",
              f"{sum(len(vs) - 1 for vs in together.values() if len(vs) > 1)} skills joined into others solved by the same method",
+             f"{len(dropped)} one-problem skills left out as quirks; {len(build.quirks)} one-problem skills await the material's verdict",
              f"{len(practice)} form-and-method pairs are practice of the skills they use, not skills",
              f"steps left out as one problem's quirk: {sorted(quirk)}",
              f"calls that are a form's whole solution: {sorted(by_call)}",
@@ -558,6 +585,8 @@ def run(subject):
     (proc / "skill_forms.json").write_text(json.dumps(forms, indent=1, ensure_ascii=False) + "\n")
     # the cases awaiting the material's verdict (productions.py CASES): read by the reader of the sources
     (proc / "cases.json").write_text(json.dumps(getattr(build, "candidates", []), indent=1, ensure_ascii=False) + "\n")
+    # the skills only one collected problem has, awaiting the material's verdict (productions.py QUIRKS)
+    (proc / "quirks.json").write_text(json.dumps(getattr(build, "quirks", []), indent=1, ensure_ascii=False) + "\n")
     return dag
 
 

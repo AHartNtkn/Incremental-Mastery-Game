@@ -2334,6 +2334,14 @@ SAME_TASK = {}
 # names each case ("<skill's family> | <extra step's family>"), each "separate" or "inside": the verdicts of a
 # reader of the sources who reports only verdicts, so the skill side never sees the sources (CLAUDE.md "Keep out
 # of view"). A case with no verdict stays inside its skill and is listed in cases.json.
+# ---- skills only one collected problem has (P "A skill isn't one problem's quirk": not a skill of the subject
+# "unless the subject's material teaches it in its own right"). Keyed as procedure/quirks.json names each skill
+# ("<family>" or "<family> by <method>"), each "own" (the material teaches that kind of problem in its own right
+# and sets exercises for it) or "quirk": the verdicts of a reader of the sources who reports only verdicts. A
+# skill with no verdict stays and is listed in quirks.json.
+QUIRKS = {}
+
+
 CASES = {
     "angle_classify_parts(parts) | sum_many(xs)": "inside",
     "angle_missing_part(known,n,whole) | compare_difference(a,b)#2": "inside",

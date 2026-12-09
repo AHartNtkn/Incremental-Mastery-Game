@@ -123,6 +123,25 @@ class Uses(unittest.TestCase):
         self.assertEqual(n[totals[0]]["prereqs"], ["sum(a, b)"])
         self.assertEqual([c["case"] for c in dag.build.candidates], ["total_written | twice"])
 
+    def test_a_one_problem_skill_the_material_calls_a_quirk_is_left_out(self):
+        # big has one collected problem; with the verdict "quirk" its own step w is left out and what used it
+        # uses sum; with no verdict it stays and awaits one
+        big, top = fam("big", "big", ["a", "b", "c", "d"]), fam("top", "top", ["a"])
+        its = [item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+               item("r", "big", trace(("add", []), ("w", []))),
+               item("s", "top", trace(("add", ["c0"]), ("w", ["c0"]), ("v", []), calls=[("c0", "bg", None)])),
+               item("s2", "top", trace(("add", ["c0"]), ("w", ["c0"]), ("v", []), calls=[("c0", "bg", None)]))]
+        n = nodes([SUM, big, top], *its)
+        self.assertIn("big(a, b, c, d)", n)
+        self.assertEqual([q["skill"] for q in dag.build.quirks], ["big"])
+        P.QUIRKS = {"big": "quirk"}
+        try:
+            n = nodes([SUM, big, top], *its)
+        finally:
+            del P.QUIRKS
+        self.assertNotIn("big(a, b, c, d)", n)
+        self.assertEqual(n["top(a)"]["prereqs"], ["sum(a, b)"])
+
     def test_two_methods_of_one_problem_are_two_skills(self):
         n = nodes([SUM, TWICE, TOTAL],
                   item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
