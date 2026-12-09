@@ -358,6 +358,8 @@ def build(fams, items, P, subject="?"):
     # an edge only where doing the skill always involves the other (P "Edges come from the same solutions"): what
     # every case's solutions use
     used = {M: set.intersection(*[{mapu(u) for u in k[1]} for k in ks]) - {M} for M, ks in members.items()}
+    # what some of a skill's cases use and others don't: no edge, but those problems need it (the cases' steps)
+    used_any = {M: set.union(*[{mapu(u) for u in k[1]} for k in ks]) - {M} for M, ks in members.items()}
     # a form whose solution has no step of its own is practice of the skills it uses
     practice = {M for M, r in sreg.items() if r["own"] == 0}
 
@@ -398,12 +400,17 @@ def build(fams, items, P, subject="?"):
         ids[("choose", form)] = cid
         choices[cid] = {ids[x] for o in options for x in resolve(o) if x in ids}
     pred = {cid: set(v) for cid, v in choices.items()}
+    pred_any = {cid: set(v) for cid, v in choices.items()}
     for k in skills:
         p = set()
         for u in used[k]:
             p |= resolve(u)
         p.discard(k)
         pred[ids[k]] = {ids[u] for u in p}
+        pa = set()
+        for u in used_any[k]:
+            pa |= resolve(u)
+        pred_any[ids[k]] = {ids[u] for u in pa if u in ids} - {ids[k]}
 
     # one method, whatever the question (P "Find skills by solving problems"). Skills are joined in two passes.
     sid = {ids[k]: k for k in skills}
@@ -478,6 +485,7 @@ def build(fams, items, P, subject="?"):
     together = collections.defaultdict(list)
     for v, r in rep.items():
         together[r].append(v)
+    pred_any = {r: {rep[u] for v in vs for u in pred_any[v]} - {r} for r, vs in together.items()}
     pred = {r: {rep[u] for u in set.intersection(*[pred[v] for v in vs])} - {r} for r, vs in together.items()}
     rules = {r: set().union(*[rules[v] for v in vs]) for r, vs in together.items() if r in sid}
     # 2. Different questions answered by the same method: skills of different questions whose solutions have the
@@ -501,6 +509,7 @@ def build(fams, items, P, subject="?"):
     for v, r in rep2.items():
         t2[r] += together[v]
     pred = {r: {rep2[u] for v in t2[r] if v in together for u in pred[v]} - {r} for r in t2}
+    pred_any = {r: {rep2[u] for v in t2[r] if v in together for u in pred_any[v]} - {r} for r in t2}
     together = t2
     choices = {cid: {rep2[rep[x]] for x in xs} for cid, xs in choices.items()}
     # one problem's quirk (P "A skill isn't one problem's quirk"): a skill only one collected problem has, and no
@@ -513,7 +522,7 @@ def build(fams, items, P, subject="?"):
     def qname(k):
         return fname(k[0]) + ("" if k[1] == "first" else f" by {k[1]}")
     # a skill other skills use has its steps needed by their problems too, so only an unused one can be a quirk
-    used_by_others = set().union(*pred.values(), *choices.values())
+    used_by_others = set().union(*pred_any.values(), *choices.values())
     lone = {v: sid[v] for v, vs in together.items() if v in sid and v not in used_by_others
             and len(set().union(*[reg[sid[w]]["where"] for w in vs])) == 1}
     dropped = {v for v, k in lone.items() if quirks_decl.get(qname(k)) == "quirk"}
@@ -528,6 +537,7 @@ def build(fams, items, P, subject="?"):
     pred_whole = {v: set(p) for v, p in pred.items()}
     choices = {cid: spliced(xs) for cid, xs in choices.items()}
     pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
+    pred_any = {v: spliced(p) - {v} for v, p in pred_any.items() if v not in dropped}
     together = {v: vs for v, vs in together.items() if v not in dropped}
 
     try:
@@ -563,7 +573,8 @@ def build(fams, items, P, subject="?"):
         nodes.append({"id": v, "title": title(k), "newUnit": v, "composite": False, "prereqs": reduced[v],
                       "components": [v], "takes": list(k[0][1]), "produces": k[0][0],
                       "own_rules": sorted(set().union(*[reg[x]["rules"] for x in ks])), "problems": len(where),
-                      **({"same_method_as": [w for w in sorted(together[v]) if w != v]} if len(ks) > 1 else {})})
+                      **({"same_method_as": [w for w in sorted(together[v]) if w != v]} if len(ks) > 1 else {}),
+                      **({"case_uses": sorted(pred_any[v] - pred[v])} if pred_any[v] - pred[v] else {})})
         forms_out[v] = {"families": sorted({f for x in ks for f in form_fams.get(x[0], [])}), "problems": sorted(where)}
     n_out = sum(outside(q) for q in items.values())
     notes = [f"{len(nodes)} skills from {n_out} collected problems of {len({form_of(fams[q['family']]) for q in items.values() if outside(q)})} forms; "

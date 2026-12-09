@@ -29,6 +29,10 @@
  "schema": "skill-definitions/2",
  "skills": {
   "amount_difference(x, y)~27bc7b#1": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -89,6 +93,11 @@
    ]
   },
   "amount_difference(x, y)~27bc7b#2": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1"
    ],
@@ -158,6 +167,9 @@
    ]
   },
   "amount_difference(x, y)~292658": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -199,6 +211,9 @@
    ]
   },
   "amount_difference(x, y)~3c9abd#1": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1"
+   ],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -236,6 +251,7 @@
    ]
   },
   "amount_difference(x, y)~3c9abd#2": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -270,6 +286,10 @@
    ]
   },
   "amount_difference(x, y)~6cebb9#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -316,6 +336,9 @@
    ]
   },
   "amount_left(x, y)~6cebb9#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -358,6 +381,9 @@
    ]
   },
   "amount_left(x, y)~6cebb9#2": {
+   "case_uses": [
+    "sum(a, b)"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "product(a, b)#1"
@@ -408,6 +434,11 @@
    ]
   },
   "amount_left_many(x, ys)#1": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -445,6 +476,11 @@
    ]
   },
   "amount_left_many(x, ys)#2": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1"
    ],
@@ -484,6 +520,11 @@
    ]
   },
   "amount_sum(xs)~3c5586": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "k_times_x(k, x)~5f116d",
+    "sum(a, b)"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_sum(xs)~eab550",
@@ -515,6 +556,10 @@
    ]
   },
   "amount_sum(xs)~e84afa#1": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -552,6 +597,15 @@
    ]
   },
   "amount_sum(xs)~eab550": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "digit_value(g, n)",
+    "full_groups_of_total(size, xs)",
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "product(a, b, known)",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "xs": {
@@ -620,6 +674,7 @@
    ]
   },
   "angle_kind_drawn(angle)~92373a": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "angle": {
@@ -649,6 +704,7 @@
    ]
   },
   "angle_kind_parts(parts)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "parts": {
@@ -676,6 +732,7 @@
    ]
   },
   "angle_measure_drawn(d)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "d": {
@@ -697,6 +754,7 @@
    ]
   },
   "angles_fill_turn(d)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -728,6 +786,7 @@
    ]
   },
   "angles_of_kind(angles, figure, kind)~704db1": {
+   "case_uses": [],
    "contains": [
     "angle_kind_drawn(angle)~92373a"
    ],
@@ -773,6 +832,7 @@
    ]
   },
   "angles_on_ray(d)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "d": {
@@ -797,6 +857,10 @@
    ]
   },
   "answer_check(claim, expr)": {
+   "case_uses": [
+    "measure_relation(a, b)#1",
+    "product(a, b, known)"
+   ],
    "contains": [
     "digit_value(g, n)",
     "product(a, b)#1",
@@ -833,6 +897,7 @@
    ]
   },
   "choose:amount_difference(x, y)~3c9abd": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~3c9abd#1",
     "amount_difference(x, y)~3c9abd#2"
@@ -869,6 +934,7 @@
    ]
   },
   "choose:amount_sum(xs)~e84afa": {
+   "case_uses": [],
    "contains": [
     "amount_sum(xs)~e84afa#1"
    ],
@@ -901,6 +967,7 @@
    ]
   },
   "choose:clock_angle_compare(t1, t2)": {
+   "case_uses": [],
    "contains": [
     "clock_angle_compare(t1, t2)#1",
     "clock_angle_compare(t1, t2)#2"
@@ -937,6 +1004,7 @@
    ]
   },
   "choose:dec_equal_test(x, y)~30c756": {
+   "case_uses": [],
    "contains": [
     "dec_equal_test(x, y)~30c756#1",
     "dec_equal_test(x, y)~30c756#2"
@@ -978,6 +1046,7 @@
    ]
   },
   "choose:dec_ordered(order, xs)": {
+   "case_uses": [],
    "contains": [
     "dec_ordered(order, xs)#1",
     "dec_ordered(order, xs)#2"
@@ -1015,6 +1084,7 @@
    ]
   },
   "choose:expr_among_equal(exprs, x)~0bc9bb": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -1051,6 +1121,7 @@
    ]
   },
   "choose:expr_equal_test(left, right)~5b4e01": {
+   "case_uses": [],
    "contains": [
     "expr_equal_test(left, right)~5b4e01#2",
     "expr_equal_test(left, right)~ddc5bb#1"
@@ -1086,6 +1157,7 @@
    ]
   },
   "choose:expr_equal_test(left, right)~830812": {
+   "case_uses": [],
    "contains": [
     "expr_equal_test(left, right)~830812#1",
     "expr_equal_test(left, right)~830812#2",
@@ -1143,6 +1215,7 @@
    ]
   },
   "choose:expr_equal_test(left, right)~ddc5bb": {
+   "case_uses": [],
    "contains": [
     "expr_equal_test(left, right)~5b4e01#2",
     "expr_equal_test(left, right)~ddc5bb#1"
@@ -1185,6 +1258,7 @@
    ]
   },
   "choose:expr_relation_ab(a, b)~0b1167": {
+   "case_uses": [],
    "contains": [
     "expr_relation_ab(a, b)~0b1167#1",
     "frac_xy_relation(x, y)#6"
@@ -1220,6 +1294,7 @@
    ]
   },
   "choose:expr_relation_ab(a, b)~1f6d82": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)",
     "expr_relation_ab(a, b)~0b1167#1"
@@ -1255,6 +1330,7 @@
    ]
   },
   "choose:frac_xy_relation(x, y)": {
+   "case_uses": [],
    "contains": [
     "frac_xy_relation(x, y)#1",
     "frac_xy_relation(x, y)#2",
@@ -1365,6 +1441,7 @@
    ]
   },
   "choose:model_of_dec(x)": {
+   "case_uses": [],
    "contains": [
     "model_of_dec(x)#1",
     "model_of_dec(x)#2"
@@ -1391,6 +1468,7 @@
    ]
   },
   "choose:perimeter_from_attributes(shape)~067feb": {
+   "case_uses": [],
    "contains": [
     "perimeter_from_attributes(shape)~067feb#1",
     "perimeter_from_attributes(shape)~067feb#2"
@@ -1417,6 +1495,10 @@
    ]
   },
   "clock_angle(t)": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "crossing_angles(d)",
     "measure_relation(a, b)#1"
@@ -1451,6 +1533,12 @@
    ]
   },
   "clock_angle_compare(t1, t2)#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "amount_difference(x, y)~6cebb9#1",
+    "choose:frac_xy_relation(x, y)",
+    "sum(a, b)"
+   ],
    "contains": [
     "crossing_angles(d)",
     "measure_relation(a, b)#1",
@@ -1494,6 +1582,10 @@
    ]
   },
   "clock_angle_compare(t1, t2)#2": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "choose:frac_xy_relation(x, y)"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "crossing_angles(d)",
@@ -1538,6 +1630,7 @@
    ]
   },
   "clue_puzzle(among, names, relations, unit)~34a73d": {
+   "case_uses": [],
    "contains": [
     "in_unit(q, to, unit)~c7a2d3",
     "measure_relation(a, b)#1",
@@ -1595,6 +1688,7 @@
    ]
   },
   "collections_compare(a, b)": {
+   "case_uses": [],
    "contains": [
     "amount_sum(xs)~eab550",
     "choose:frac_xy_relation(x, y)",
@@ -1633,6 +1727,7 @@
    ]
   },
   "collections_total(xs)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -1659,6 +1754,7 @@
    ]
   },
   "collections_total_vs(limit, xs)": {
+   "case_uses": [],
    "contains": [
     "amount_sum(xs)~eab550",
     "choose:frac_xy_relation(x, y)",
@@ -1697,6 +1793,7 @@
    ]
   },
   "comparison_sets_true(sets)": {
+   "case_uses": [],
    "contains": [
     "amount_sum(xs)~eab550",
     "measure_relation(a, b)#1",
@@ -1728,6 +1825,7 @@
    ]
   },
   "comparison_to_equation(a, b, k)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "a": {
@@ -1773,6 +1871,7 @@
    ]
   },
   "complete_symmetric(half)~f955f3": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "half": {
@@ -1808,6 +1907,7 @@
    ]
   },
   "complete_to_symmetry(k, segments)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "k": {
@@ -1845,6 +1945,9 @@
    ]
   },
   "count_combinations(units, x)": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -1881,6 +1984,7 @@
    ]
   },
   "count_corner_kind(kind, shape)": {
+   "case_uses": [],
    "contains": [
     "angle_kind_drawn(angle)~92373a"
    ],
@@ -1918,6 +2022,7 @@
    ]
   },
   "count_corners(shape)~a0271b": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -1946,6 +2051,7 @@
    ]
   },
   "count_right_angles(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -1970,6 +2076,7 @@
    ]
   },
   "crossing_angles(d)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "d": {
@@ -1994,6 +2101,7 @@
    ]
   },
   "data_count_at(data, v)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -2030,6 +2138,9 @@
    ]
   },
   "data_min_max(data, which)~14d8a2": {
+   "case_uses": [
+    "measure_relation(a, b)#1"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -2067,6 +2178,7 @@
    ]
   },
   "data_mode(data)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "data": {
@@ -2092,6 +2204,7 @@
    ]
   },
   "data_range(plot)#1": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~6cebb9#1"
    ],
@@ -2118,6 +2231,7 @@
    ]
   },
   "data_range(plot)#2": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -2146,6 +2260,7 @@
    ]
   },
   "dec_equal_among(x, xs)~20b0dc": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -2182,6 +2297,9 @@
    ]
   },
   "dec_equal_among(x, xs)~9c7029": {
+   "case_uses": [
+    "to_decimal(x)"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -2220,6 +2338,7 @@
    ]
   },
   "dec_equal_test(x, y)~30c756#1": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "quotient_ab(a, b)#3"
@@ -2270,6 +2389,10 @@
    ]
   },
   "dec_equal_test(x, y)~30c756#2": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
@@ -2328,6 +2451,10 @@
    ]
   },
   "dec_extreme(which, xs)": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "frac_greatest(xs)",
     "measure_relation(a, b)#1"
@@ -2368,6 +2495,7 @@
    ]
   },
   "dec_ordered(order, xs)#1": {
+   "case_uses": [],
    "contains": [
     "frac_ascending_xs(xs)#1",
     "product(a, b)#1",
@@ -2410,6 +2538,7 @@
    ]
   },
   "dec_ordered(order, xs)#2": {
+   "case_uses": [],
    "contains": [
     "frac_ascending_xs(xs)#1"
    ],
@@ -2447,6 +2576,7 @@
    ]
   },
   "dec_words(x)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -2474,6 +2604,10 @@
    ]
   },
   "dec_xy_relation(x, y)": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "amount_sum(xs)~eab550",
     "measure_relation(a, b)#1"
@@ -2527,6 +2661,7 @@
    ]
   },
   "decimal_to_fraction(x)": {
+   "case_uses": [],
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
@@ -2554,6 +2689,10 @@
    ]
   },
   "difference(a, b)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "k_times_x(k, x)~47758e"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -2947,6 +3086,9 @@
    ]
   },
   "digit_value(g, n)": {
+   "case_uses": [
+    "product(a, b, known)"
+   ],
    "contains": [],
    "givens": {
     "g": {
@@ -2999,6 +3141,7 @@
    ]
   },
   "digits_number_rounding(digits, t, u, which)": {
+   "case_uses": [],
    "contains": [
     "difference(a, b)",
     "digit_value(g, n)",
@@ -3049,6 +3192,11 @@
    ]
   },
   "divides_test(k, n)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "pattern_term_parity(n, terms)",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "k": {
@@ -3178,6 +3326,7 @@
    ]
   },
   "draw_angle(d)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "d": {
@@ -3212,6 +3361,7 @@
    ]
   },
   "draw_perpendicular(line)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "line": {
@@ -3235,6 +3385,7 @@
    ]
   },
   "draw_shape(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -3263,6 +3414,7 @@
    ]
   },
   "draw_shape_with_attributes(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -3290,6 +3442,7 @@
    ]
   },
   "equal_test_xy(x, y)~292658": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -3345,6 +3498,7 @@
    ]
   },
   "equation_shows_times(eq, k)": {
+   "case_uses": [],
    "contains": [
     "times_as_many_test(a, b, k)"
    ],
@@ -3385,6 +3539,7 @@
    ]
   },
   "equation_to_comparison(eq)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "eq": {
@@ -3409,6 +3564,7 @@
    ]
   },
   "equations_for_groups_among(equations, k, x)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
@@ -3454,6 +3610,7 @@
    ]
   },
   "equations_for_relation_among(eqs, relation)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "quotient_ab(a, b)#3",
@@ -3491,6 +3648,7 @@
    ]
   },
   "equations_for_steps_among(sets, situation)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "quotient_ab(a, b)#3"
@@ -3526,6 +3684,10 @@
    ]
   },
   "equiv_other(x)": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -3556,6 +3718,7 @@
    ]
   },
   "equiv_scale(k, x)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -3604,6 +3767,11 @@
    ]
   },
   "equiv_with_denominator(d, x)": {
+   "case_uses": [
+    "divides_test(k, n)",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "d": {
@@ -3651,6 +3819,7 @@
    ]
   },
   "equiv_with_numerator(n, x)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -3689,6 +3858,7 @@
    ]
   },
   "estimate_product_vs(a, b, m)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -3737,6 +3907,9 @@
    ]
   },
   "expr_equal_test(left, right)~1c0d18": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -3773,6 +3946,9 @@
    ]
   },
   "expr_equal_test(left, right)~5b4e01#2": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -3815,6 +3991,15 @@
    ]
   },
   "expr_equal_test(left, right)~830812#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "amount_difference(x, y)~6cebb9#1",
+    "amount_sum(xs)~eab550",
+    "choose:frac_xy_relation(x, y)",
+    "k_times_x(k, x)~5f116d",
+    "measure_relation(a, b)#1",
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "left": {
@@ -3883,6 +4068,10 @@
    ]
   },
   "expr_equal_test(left, right)~830812#2": {
+   "case_uses": [
+    "amount_sum(xs)~eab550",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -3923,6 +4112,7 @@
    ]
   },
   "expr_equal_test(left, right)~830812#3": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -3964,6 +4154,7 @@
    ]
   },
   "expr_equal_test(left, right)~830812#4": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -4002,6 +4193,15 @@
    ]
   },
   "expr_equal_test(left, right)~ddc5bb#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "amount_difference(x, y)~6cebb9#1",
+    "amount_sum(xs)~eab550",
+    "choose:frac_xy_relation(x, y)",
+    "k_times_x(k, x)~5f116d",
+    "measure_relation(a, b)#1",
+    "product(a, b)#1"
+   ],
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
@@ -4052,6 +4252,11 @@
    ]
   },
   "expr_relation_ab(a, b)~0b1167#1": {
+   "case_uses": [
+    "amount_sum(xs)~eab550",
+    "k_times_x(k, x)~5f116d",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "measure_relation(a, b)#1",
     "product(a, b)#1"
@@ -4095,6 +4300,11 @@
    ]
   },
   "factor_of(n)": {
+   "case_uses": [
+    "divides_test(k, n)",
+    "quotient_ab(a, b)#3",
+    "units_in(n, u)"
+   ],
    "contains": [],
    "givens": {
     "n": {
@@ -4153,6 +4363,7 @@
    ]
   },
   "factor_pair_count(n)": {
+   "case_uses": [],
    "contains": [
     "factor_of(n)"
    ],
@@ -4191,6 +4402,9 @@
    ]
   },
   "factor_pairs_n(n)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "divides_test(k, n)"
    ],
@@ -4227,6 +4441,7 @@
    ]
   },
   "forms_match_among(pairs)": {
+   "case_uses": [],
    "contains": [
     "from_expanded(terms)",
     "product(a, b)#1",
@@ -4256,6 +4471,9 @@
    ]
   },
   "frac_as_whole_times(ways, x)": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "divides_test(k, n)",
     "quotient_ab(a, b)#3"
@@ -4300,6 +4518,7 @@
    ]
   },
   "frac_ascending_xs(xs)#1": {
+   "case_uses": [],
    "contains": [
     "measure_relation(a, b)#1"
    ],
@@ -4341,6 +4560,9 @@
    ]
   },
   "frac_ascending_xs(xs)#2": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -4375,6 +4597,9 @@
    ]
   },
   "frac_greatest(xs)": {
+   "case_uses": [
+    "choose:frac_xy_relation(x, y)"
+   ],
    "contains": [],
    "givens": {
     "xs": {
@@ -4408,6 +4633,7 @@
    ]
   },
   "frac_in_range(below, xs)": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -4455,6 +4681,10 @@
    ]
   },
   "frac_xy_relation(x, y)#1": {
+   "case_uses": [
+    "amount_sum(xs)~eab550",
+    "measure_relation(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "x": {
@@ -4546,6 +4776,9 @@
    ]
   },
   "frac_xy_relation(x, y)#2": {
+   "case_uses": [
+    "amount_sum(xs)~eab550"
+   ],
    "contains": [
     "measure_relation(a, b)#1",
     "product(a, b)#1"
@@ -4638,6 +4871,9 @@
    ]
   },
   "frac_xy_relation(x, y)#3": {
+   "case_uses": [
+    "amount_sum(xs)~eab550"
+   ],
    "contains": [
     "measure_relation(a, b)#1",
     "product(a, b)#1",
@@ -4777,6 +5013,7 @@
    ]
   },
   "frac_xy_relation(x, y)#4": {
+   "case_uses": [],
    "contains": [
     "measure_relation(a, b)#1"
    ],
@@ -4942,6 +5179,7 @@
    ]
   },
   "frac_xy_relation(x, y)#5": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -5013,6 +5251,7 @@
    ]
   },
   "frac_xy_relation(x, y)#6": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -5120,6 +5359,7 @@
    ]
   },
   "frac_xy_relation(x, y)#7": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -5183,6 +5423,7 @@
    ]
   },
   "frac_xy_relation(x, y)#8": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -5233,6 +5474,7 @@
    ]
   },
   "fracs_equal_to_model(model, xs)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -5269,6 +5511,7 @@
    ]
   },
   "from_expanded(terms)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "terms": {
@@ -5293,6 +5536,7 @@
    ]
   },
   "from_words_g(words)": {
+   "case_uses": [],
    "contains": [
     "from_expanded(terms)"
    ],
@@ -5324,6 +5568,10 @@
    ]
   },
   "full_groups_of_total(size, xs)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3",
+    "sum(a, b)"
+   ],
    "contains": [],
    "givens": {
     "size": {
@@ -5358,6 +5606,7 @@
    ]
   },
   "groups_model_of(k, x)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "k": {
@@ -5398,6 +5647,7 @@
    ]
   },
   "groups_model_value(model)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -5424,6 +5674,7 @@
    ]
   },
   "has_parallel(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -5448,6 +5699,7 @@
    ]
   },
   "has_perpendicular(shape)~a0271b": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -5483,6 +5735,7 @@
    ]
   },
   "in_unit(q, to)~fea7e9": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -5523,6 +5776,7 @@
    ]
   },
   "in_unit(q, to, unit)~b7c7e4": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "in_unit(q, to, unit)~c7a2d3",
@@ -5576,6 +5830,11 @@
    ]
   },
   "in_unit(q, to, unit)~c7a2d3": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "q": {
@@ -5667,6 +5926,7 @@
    ]
   },
   "is_angle(figure)~2b86fe": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "figure": {
@@ -5700,6 +5960,9 @@
    ]
   },
   "k_times_x(k, x)~195d77": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "k": {
@@ -5733,6 +5996,7 @@
    ]
   },
   "k_times_x(k, x)~47758e": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "k": {
@@ -5772,6 +6036,9 @@
    ]
   },
   "k_times_x(k, x)~5f116d": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "k": {
@@ -5884,6 +6151,7 @@
    ]
   },
   "less_by(d, n)": {
+   "case_uses": [],
    "contains": [
     "digit_value(g, n)",
     "k_times_x(k, x)~47758e"
@@ -5926,6 +6194,12 @@
    ]
   },
   "line_between(between, line, nearer)~d4eb23": {
+   "case_uses": [
+    "amount_sum(xs)~eab550",
+    "k_times_x(k, x)~5f116d",
+    "quotient_ab(a, b)#3",
+    "to_decimal(x)"
+   ],
    "contains": [
     "line_value(line)~aeb231",
     "product(a, b)#1"
@@ -5976,6 +6250,9 @@
    ]
   },
   "line_distance(b, line)": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d",
@@ -6014,6 +6291,9 @@
    ]
   },
   "line_labels(line)": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "product(a, b)#1"
    ],
@@ -6043,6 +6323,7 @@
    ]
   },
   "line_mark(line, x)~39fac9": {
+   "case_uses": [],
    "contains": [
     "line_value(line)~aeb231",
     "quotient_ab(a, b)#3"
@@ -6092,6 +6373,10 @@
    ]
   },
   "line_mark(line, x)~48ce7e": {
+   "case_uses": [
+    "amount_sum(xs)~eab550",
+    "product(a, b)#1"
+   ],
    "contains": [
     "k_times_x(k, x)~5f116d",
     "line_value(line)~aeb231",
@@ -6156,6 +6441,7 @@
    ]
   },
   "line_plot_make(data)~2c0004": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "data": {
@@ -6189,6 +6475,7 @@
    ]
   },
   "line_value(line)~6fd127": {
+   "case_uses": [],
    "contains": [
     "k_times_x(k, x)~5f116d",
     "line_value(line)~aeb231",
@@ -6218,6 +6505,12 @@
    ]
   },
   "line_value(line)~aeb231": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "line": {
@@ -6281,6 +6574,7 @@
    ]
   },
   "line_vs_b(b, between, line, nearer)": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d",
@@ -6338,6 +6632,10 @@
    ]
   },
   "line_vs_b(b, line)~37e4ae": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -6379,6 +6677,7 @@
    ]
   },
   "lines_relation(figure, lines)~e4ae99": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "figure": {
@@ -6418,6 +6717,7 @@
    ]
   },
   "make_numbers_between(digits, hi, k, lo)~012f1b": {
+   "case_uses": [],
    "contains": [
     "digit_value(g, n)",
     "k_times_x(k, x)~47758e",
@@ -6479,6 +6779,10 @@
    ]
   },
   "make_with_units(units, x)~0b5e49": {
+   "case_uses": [
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -6525,6 +6829,7 @@
    ]
   },
   "measure_ordered(order, xs)": {
+   "case_uses": [],
    "contains": [
     "frac_ascending_xs(xs)#1",
     "in_unit(q, to, unit)~c7a2d3",
@@ -6563,6 +6868,10 @@
    ]
   },
   "measure_ratio(a, b)": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1",
@@ -6607,6 +6916,10 @@
    ]
   },
   "measure_relation(a, b)#1": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -7172,6 +7485,11 @@
    ]
   },
   "measure_relation(a, b)#2": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "choose:frac_xy_relation(x, y)",
+    "digit_value(g, n)"
+   ],
    "contains": [
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
@@ -7223,6 +7541,10 @@
    ]
   },
   "measure_total(unit, xs)": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
@@ -7261,6 +7583,7 @@
    ]
   },
   "measure_with_ruler(length, marks, unit)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "length": {
@@ -7304,6 +7627,7 @@
    ]
   },
   "minute_turn(amount, unit)~b61d1e": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
@@ -7352,6 +7676,7 @@
    ]
   },
   "minutes_for_turn_d(d)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -7379,6 +7704,7 @@
    ]
   },
   "minutes_for_turn_time(d, start)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -7417,6 +7743,10 @@
    ]
   },
   "missing_addend_amount(a, s)~201cc9": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "amount_sum(xs)~eab550"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "k_times_x(k, x)~5f116d"
@@ -7460,6 +7790,9 @@
    ]
   },
   "missing_addend_amount(a, s)~5174d2#1": {
+   "case_uses": [
+    "amount_sum(xs)~eab550"
+   ],
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
@@ -7499,6 +7832,10 @@
    ]
   },
   "missing_addend_amount(a, s)~53c4b3#1": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -7536,6 +7873,10 @@
    ]
   },
   "missing_addend_amount(a, s)~53c4b3#2": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "product(a, b)#1"
@@ -7574,6 +7915,7 @@
    ]
   },
   "missing_addend_amount(a, s)~6b0bd9": {
+   "case_uses": [],
    "contains": [
     "amount_sum(xs)~eab550",
     "k_times_x(k, x)~5f116d"
@@ -7619,6 +7961,7 @@
    ]
   },
   "missing_digit_compare(a, b)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "a": {
@@ -7668,6 +8011,7 @@
    ]
   },
   "mixed_order(order, xs)~bd713e": {
+   "case_uses": [],
    "contains": [
     "frac_ascending_xs(xs)#1",
     "k_times_x(k, x)~5f116d"
@@ -7706,6 +8050,7 @@
    ]
   },
   "model_decimal_among(model, xs)": {
+   "case_uses": [],
    "contains": [
     "model_value(model)#1",
     "to_decimal(x)"
@@ -7742,6 +8087,9 @@
    ]
   },
   "model_names(model)": {
+   "case_uses": [
+    "model_value(model)#1"
+   ],
    "contains": [
     "equiv_other(x)",
     "k_times_x(k, x)~5f116d",
@@ -7773,6 +8121,9 @@
    ]
   },
   "model_of(d, n)": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1"
+   ],
    "contains": [],
    "givens": {
     "d": {
@@ -7825,6 +8176,11 @@
    ]
   },
   "model_of_dec(x)#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "model_of(d, n)"
    ],
@@ -7852,6 +8208,7 @@
    ]
   },
   "model_of_dec(x)#2": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "model_of(d, n)"
@@ -7879,6 +8236,9 @@
    ]
   },
   "model_value(model)#1": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [],
    "givens": {
     "model": {
@@ -7939,6 +8299,7 @@
    ]
   },
   "model_value(model)#2": {
+   "case_uses": [],
    "contains": [
     "to_decimal(x)"
    ],
@@ -7977,6 +8338,7 @@
    ]
   },
   "models_as_hundredths_sum(hundredths, tenths)": {
+   "case_uses": [],
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
@@ -8013,6 +8375,9 @@
    ]
   },
   "models_equal_to(models, x)~31f6cb": {
+   "case_uses": [
+    "model_value(model)#1"
+   ],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -8054,6 +8419,9 @@
    ]
   },
   "models_total(models)": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d"
+   ],
    "contains": [
     "amount_sum(xs)~eab550"
    ],
@@ -8082,6 +8450,7 @@
    ]
   },
   "most_factors_upto(n)": {
+   "case_uses": [],
    "contains": [
     "factor_of(n)",
     "measure_relation(a, b)#1"
@@ -8110,6 +8479,7 @@
    ]
   },
   "number_words(n)": {
+   "case_uses": [],
    "contains": [
     "units_in(n, u)"
    ],
@@ -8148,6 +8518,7 @@
    ]
   },
   "numbers_with_factor_count(c, n)": {
+   "case_uses": [],
    "contains": [
     "factor_of(n)",
     "times_as_many_test(a, b, k)"
@@ -8186,6 +8557,9 @@
    ]
   },
   "packages_needed(k, n)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "k": {
@@ -8229,6 +8603,9 @@
    ]
   },
   "pair_meeting(condition, xs)~4b6186": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [
     "amount_sum(xs)~eab550",
     "choose:frac_xy_relation(x, y)",
@@ -8268,6 +8645,9 @@
    ]
   },
   "pattern_contains(start, step, v)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "divides_test(k, n)",
     "measure_relation(a, b)#1"
@@ -8322,6 +8702,7 @@
    ]
   },
   "pattern_has_parity(parity, start, step)": {
+   "case_uses": [],
    "contains": [
     "pattern_term_parity(n, terms)"
    ],
@@ -8368,6 +8749,9 @@
    ]
   },
   "pattern_term_parity(n, terms)": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "n": {
@@ -8402,6 +8786,7 @@
    ]
   },
   "per_each_total(each, n)": {
+   "case_uses": [],
    "contains": [
     "product(a, b)#1"
    ],
@@ -8437,6 +8822,10 @@
    ]
   },
   "perimeter_from_attributes(shape)~067feb#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "amount_sum(xs)~eab550"
+   ],
    "contains": [],
    "givens": {
     "shape": {
@@ -8465,6 +8854,10 @@
    ]
   },
   "perimeter_from_attributes(shape)~067feb#2": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "count_corners(shape)~a0271b"
+   ],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_sum(xs)~eab550",
@@ -8497,6 +8890,7 @@
    ]
   },
   "perimeter_from_attributes(shape)~67e7de": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -8526,6 +8920,7 @@
    ]
   },
   "perimeter_from_attributes(shape)~fc955a": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -8556,6 +8951,7 @@
    ]
   },
   "perimeter_from_attributes(shape, unit)#1": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_difference(x, y)~6cebb9#1",
@@ -8596,6 +8992,7 @@
    ]
   },
   "perimeter_of_kind(shape, side)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -8629,6 +9026,7 @@
    ]
   },
   "prime_or_composite(n)": {
+   "case_uses": [],
    "contains": [
     "factor_of(n)"
    ],
@@ -8672,6 +9070,11 @@
    ]
   },
   "product(a, b)#1": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "k_times_x(k, x)~195d77",
+    "product(a, b, known)"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -9425,6 +9828,10 @@
    ]
   },
   "product(a, b)#2": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "product(a, b, known)"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -9776,6 +10183,9 @@
    ]
   },
   "product(a, b, known)": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -9819,6 +10229,7 @@
    ]
   },
   "protractor_read(rays)~a135ae": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "rays": {
@@ -9858,6 +10269,10 @@
    ]
   },
   "quotient_ab(a, b)#1": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "k_times_x(k, x)~47758e"
+   ],
    "contains": [
     "full_groups_of_total(size, xs)"
    ],
@@ -10114,6 +10529,12 @@
    ]
   },
   "quotient_ab(a, b)#2": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)",
+    "units_in(n, u)"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -10305,6 +10726,10 @@
    ]
   },
   "quotient_ab(a, b)#3": {
+   "case_uses": [
+    "times_missing_whole(p, x)",
+    "units_in(n, u)"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -10729,6 +11154,13 @@
    ]
   },
   "quotient_remainder(a, b)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "full_groups_of_total(size, xs)",
+    "k_times_x(k, x)~47758e",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -10777,6 +11209,9 @@
    ]
   },
   "rect_area_lw(l, w)": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "l": {
@@ -10816,6 +11251,7 @@
    ]
   },
   "rect_from_product(a, b)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "a": {
@@ -10851,6 +11287,9 @@
    ]
   },
   "rect_perimeter(l, w)#1": {
+   "case_uses": [
+    "sum(a, b)"
+   ],
    "contains": [],
    "givens": {
     "l": {
@@ -10890,6 +11329,7 @@
    ]
   },
   "related_mult_fact(eq)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "eq": {
@@ -10915,6 +11355,7 @@
    ]
   },
   "relation_ab(a, b)": {
+   "case_uses": [],
    "contains": [
     "digit_value(g, n)"
    ],
@@ -10965,6 +11406,7 @@
    ]
   },
   "repeat_nth(n, unit)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -11011,6 +11453,7 @@
    ]
   },
   "repeat_positions(item, k, unit)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "item": {
@@ -11068,6 +11511,7 @@
    ]
   },
   "round_preimage(t, u)": {
+   "case_uses": [],
    "contains": [
     "from_expanded(terms)"
    ],
@@ -11107,6 +11551,7 @@
    ]
   },
   "round_range_preimage(a, b, d, u)": {
+   "case_uses": [],
    "contains": [
     "difference(a, b)",
     "from_expanded(terms)",
@@ -11169,6 +11614,10 @@
    ]
   },
   "round_riddle(values)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "from_expanded(terms)"
+   ],
    "contains": [
     "frac_greatest(xs)",
     "measure_relation(a, b)#1"
@@ -11200,6 +11649,7 @@
    ]
   },
   "round_to_both(targets)": {
+   "case_uses": [],
    "contains": [
     "frac_greatest(xs)",
     "from_expanded(terms)",
@@ -11228,6 +11678,10 @@
    ]
   },
   "rounded_u(n, u)#1": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "k_times_x(k, x)~47758e"
+   ],
    "contains": [],
    "givens": {
     "n": {
@@ -11395,6 +11849,12 @@
    ]
   },
   "rounded_u(n, u)#2": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "from_expanded(terms)",
+    "k_times_x(k, x)~47758e",
+    "sum(a, b)"
+   ],
    "contains": [
     "measure_relation(a, b)#1"
    ],
@@ -11563,6 +12023,7 @@
    ]
   },
   "shape_angle_classify(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -11587,6 +12048,7 @@
    ]
   },
   "shape_is(of, shape)~9cf0b0": {
+   "case_uses": [],
    "contains": [
     "count_corners(shape)~a0271b"
    ],
@@ -11632,6 +12094,7 @@
    ]
   },
   "shape_is(of, shape)~ca5c44": {
+   "case_uses": [],
    "contains": [
     "count_corners(shape)~a0271b"
    ],
@@ -11671,6 +12134,7 @@
    ]
   },
   "shape_meeting_angle_counts(acute, obtuse, shapes)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "acute": {
@@ -11710,6 +12174,7 @@
    ]
   },
   "shape_possible(condition, shape)~c668b6": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "condition": {
@@ -11745,6 +12210,7 @@
    ]
   },
   "shapes_of_kind(of, shapes)~5a034e": {
+   "case_uses": [],
    "contains": [
     "count_corners(shape)~a0271b"
    ],
@@ -11798,6 +12264,7 @@
    ]
   },
   "shapes_with_attributes(of, shapes)~292f3c": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "of": {
@@ -11832,6 +12299,7 @@
    ]
   },
   "shapes_with_attributes(of, shapes)~53e3d2": {
+   "case_uses": [],
    "contains": [
     "count_corners(shape)~a0271b"
    ],
@@ -11869,6 +12337,7 @@
    ]
   },
   "shapes_with_attributes(of, shapes)~5e675f": {
+   "case_uses": [],
    "contains": [
     "symmetry_lines(figure)~7cdf84"
    ],
@@ -11911,6 +12380,9 @@
    ]
   },
   "shapes_with_attributes(of, shapes)~6c2669": {
+   "case_uses": [
+    "symmetry_lines(figure)~7cdf84"
+   ],
    "contains": [],
    "givens": {
     "of": {
@@ -11954,6 +12426,7 @@
    ]
   },
   "shapes_with_attributes(of, shapes)~a63804": {
+   "case_uses": [],
    "contains": [
     "count_corners(shape)~a0271b"
    ],
@@ -11989,6 +12462,11 @@
    ]
   },
   "side_from_perimeter_attributes(P, shape)~4511f5#1": {
+   "case_uses": [
+    "amount_difference(x, y)~27bc7b#1",
+    "amount_sum(xs)~eab550",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
@@ -12030,6 +12508,7 @@
    ]
   },
   "side_from_perimeter_attributes(P, shape)~4511f5#2": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "amount_sum(xs)~eab550",
@@ -12071,6 +12550,9 @@
    ]
   },
   "side_from_perimeter_attributes(P, shape)~7b75be": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "P": {
@@ -12104,6 +12586,7 @@
    ]
   },
   "sides_parallel(pair, shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "pair": {
@@ -12138,6 +12621,7 @@
    ]
   },
   "signs_to_make(target, xs)": {
+   "case_uses": [],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -12178,6 +12662,10 @@
    ]
   },
   "square_side_from_perimeter(P)": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "P": {
@@ -12205,6 +12693,9 @@
    ]
   },
   "subset_sum(k, sizes, t)~29a30e": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
@@ -12257,6 +12748,7 @@
    ]
   },
   "subset_sum_between(hi, lo, xs)": {
+   "case_uses": [],
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "in_unit(q, to, unit)~c7a2d3",
@@ -12305,6 +12797,10 @@
    ]
   },
   "sum(a, b)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "k_times_x(k, x)~47758e"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -12816,6 +13312,11 @@
    ]
   },
   "sum_vs(limit, xs)~7e7572": {
+   "case_uses": [
+    "k_times_x(k, x)~5f116d",
+    "product(a, b)#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -12856,6 +13357,7 @@
    ]
   },
   "symmetry_line_test(figure, line)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "figure": {
@@ -12888,6 +13390,7 @@
    ]
   },
   "symmetry_lines(figure)~4b541b": {
+   "case_uses": [],
    "contains": [
     "symmetry_lines(figure)~7cdf84"
    ],
@@ -12915,6 +13418,7 @@
    ]
   },
   "symmetry_lines(figure)~7cdf84": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "figure": {
@@ -12959,6 +13463,7 @@
    ]
   },
   "symmetry_lines_of_kind(shape)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "shape": {
@@ -12984,6 +13489,9 @@
    ]
   },
   "time_before(d, t)": {
+   "case_uses": [
+    "sum(a, b)"
+   ],
    "contains": [],
    "givens": {
     "d": {
@@ -13020,6 +13528,9 @@
    ]
   },
   "times_as_many_test(a, b, k)": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -13066,6 +13577,7 @@
    ]
   },
   "times_k(a, about, b)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3",
     "times_k(a, b)~f87c1d"
@@ -13113,6 +13625,9 @@
    ]
   },
   "times_k(a, b)~f87c1d": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -13158,6 +13673,9 @@
    ]
   },
   "times_larger(a, k)~9867d2": {
+   "case_uses": [
+    "product(a, b)#1"
+   ],
    "contains": [],
    "givens": {
     "a": {
@@ -13224,6 +13742,7 @@
    ]
   },
   "times_missing_frac(k, p)": {
+   "case_uses": [],
    "contains": [
     "quotient_ab(a, b)#3"
    ],
@@ -13267,6 +13786,9 @@
    ]
   },
   "times_missing_whole(p, x)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "p": {
@@ -13305,6 +13827,10 @@
    ]
   },
   "times_smaller(b, k)": {
+   "case_uses": [
+    "amount_difference(x, y)~6cebb9#1",
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "b": {
@@ -13353,6 +13879,7 @@
    ]
   },
   "to_decimal(x)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -13387,6 +13914,7 @@
    ]
   },
   "turn_fraction(d)": {
+   "case_uses": [],
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
@@ -13419,6 +13947,9 @@
    ]
   },
   "units_in(n, u)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [],
    "givens": {
     "n": {
@@ -13476,6 +14007,11 @@
    ]
   },
   "units_value(k, u)": {
+   "case_uses": [
+    "digit_value(g, n)",
+    "product(a, b)#1",
+    "product(a, b, known)"
+   ],
    "contains": [],
    "givens": {
     "k": {
@@ -13518,6 +14054,9 @@
    ]
   },
   "which_divide(n, sizes)": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "divides_test(k, n)"
    ],
@@ -13560,6 +14099,7 @@
    ]
   },
   "whole_times_unit(x)": {
+   "case_uses": [],
    "contains": [],
    "givens": {
     "x": {
@@ -13589,6 +14129,7 @@
    ]
   },
   "words_compare(n, words)": {
+   "case_uses": [],
    "contains": [
     "frac_greatest(xs)",
     "from_expanded(terms)",
@@ -13630,6 +14171,7 @@
    ]
   },
   "x_vs_b(b, x)~6e740e": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
@@ -13666,6 +14208,9 @@
    ]
   },
   "x_vs_b(b, x)~f5cc91#1": {
+   "case_uses": [
+    "quotient_ab(a, b)#3"
+   ],
    "contains": [
     "amount_sum(xs)~eab550",
     "measure_relation(a, b)#1",
@@ -13708,6 +14253,7 @@
    ]
   },
   "x_vs_b(b, x)~f5cc91#2": {
+   "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],

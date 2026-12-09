@@ -81,6 +81,7 @@ def build(subject):
             # a skill's own problems are those of its families; the rest of `problems` use it inside a larger one
             own = [i for i in forms[n["id"]]["problems"] if bank[i].get("family") in set(fs)]
             d.update(takes=n["takes"], produces=n["produces"], own_steps=n.get("own_rules", []),
+                     case_uses=n.get("case_uses", []),
                      givens=kinds(P, fams, bank, fs, own, n["takes"]),
                      sampled=sorted({digest(bank[i].get("givens") or {}) for i in forms[n["id"]]["problems"]}))
         skills[n["id"]] = d
