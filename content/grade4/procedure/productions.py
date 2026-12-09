@@ -2313,6 +2313,7 @@ CASES = {
     "unit_ratio(a,b) | product(a,b)": "inside",
     "units_in(n,u) | quotient(a,b)": "inside",
     "units_value(k,u) | digit_value(g,n)": "inside",
+    "units_value(k,u) | product(a,b)": "inside",
     "units_value(k,u) | product(a,b,known)": "inside",
     "units_value(k,u) | sum_many(xs)": "inside",
     "which_divide(n,sizes) | quotient(a,b)": "inside",
