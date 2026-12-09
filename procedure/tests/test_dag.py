@@ -259,3 +259,29 @@ class Refusals(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OneMoreProblem(unittest.TestCase):
+    """dag.build.classifier sorts a problem written later by the graph's own steps, without changing the graph."""
+
+    def setUp(self):
+        self.fams = [SUM, TOTAL]
+        self.items = dict([item("p", "sum", trace(("add", []))), item("q", "sum", trace(("add", []))),
+                           item("r", "total", trace(("add", [0]), ("add2", []), calls=((0, "sum", None),))),
+                           item("s", "total", trace(("add", [0]), ("add2", []), calls=((0, "sum", None),)))])
+        self.graph = dag.build({f["id"]: f for f in self.fams}, self.items, P, "fx")[0]
+        self.C = dag.build.classifier
+
+    def test_collected_problems_sort_onto_their_own_skills(self):
+        self.assertEqual(self.C.sort(SUM, self.items["p"]["traces"])[0]["skill"], "sum(a, b)")
+        r = self.C.sort(TOTAL, self.items["r"]["traces"])[0]
+        self.assertEqual((r["skill"], r["uses"], r["unknown"]), ("total(a, b, c)", ["sum(a, b)"], []))
+
+    def test_a_new_form_that_only_uses_skills_is_practice_of_them(self):
+        r = self.C.sort(fam("once", "once", ["a"]), [trace(("add", []))])[0]
+        self.assertEqual((r["skill"], r["uses"], r["practice"], r["unknown"]), (None, ["sum(a, b)"], True, []))
+
+    def test_own_steps_no_skill_has_are_reported(self):
+        r = self.C.sort(fam("once", "once", ["a"]), [trace(("add", []), ("halve", []))])[0]
+        self.assertEqual((r["skill"], r["practice"]), (None, False))
+        self.assertTrue(r["unknown"])

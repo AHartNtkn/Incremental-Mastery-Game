@@ -66,15 +66,18 @@ def _accepts(rule, vals, option):
         return False
 
 
-def free_choices(written):
+def free_choices(written, known=None):
     """Drop every method choice a learner cannot get wrong (note 140, generalized; P "how skills are found":
     a skill is "something a learner can fail on its own"). A pick among methods is written as a step by the
     taught method wherever two are taught; it is kept only where it can be wrong:
       - where every option on its menu is a method that works on its inputs, no option is wrong (note 140);
       - where the method it picks works at every menu, over the bank, that offers it, picking it is never
         wrong, whatever the other options.
-    The traces then part at their first differing step. `written`: [(problem, [(method, Trace)])]."""
-    picks = {}
+    The traces then part at their first differing step. `written`: [(problem, [(method, Trace)])]; `known`, the
+    menus' picks of problems finished earlier (free_choices.picks after their run), judged together with these.
+    """
+    picks = {o: list(v) for o, v in (known or {}).items()}
+    free_choices.picks = picks
     for _, ts in written:
         for _, t in ts:
             for st in t.steps:
@@ -116,11 +119,12 @@ def _value(t, ref):
     return v
 
 
-def no_rival(written):
+def no_rival(written, known=None):
     """Drop a where-step that no learner can get wrong: every way to take the step's inputs from the page (the
     givens and the results written before it, each whole and each part of one that has parts, of the sort
     each input takes: productions.PORTS, SORTS) that the operation applies to gives the result the method's
-    inputs give, as its checker judges it (productions.where_ok). A choice that cannot be failed is no choice (note 140; eleventh review:
+    inputs give, as its checker judges it (productions.where_ok). `known`: the choices some problem finished
+    earlier can get wrong (no_rival.failable after its run). A choice that cannot be failed is no choice (note 140; eleventh review:
     the one picture on the page, a digit that becomes 0 whichever is taken). Returns how many were dropped."""
     S, PORTS, R = teacher.P.SORTS, teacher.P.PORTS, getattr(teacher.P, "REFINE", {})
     key = lambda v: json.dumps(v, sort_keys=True, default=str)
@@ -143,7 +147,8 @@ def no_rival(written):
             if k < lo:
                 return None
         return out if i == len(vals) else None
-    n, occ, failable = 0, [], set()
+    n, occ, failable = 0, [], set(known or ())
+    no_rival.failable = failable
     for _, ts in written:
         for _, t in ts:
             seen = {}
@@ -259,13 +264,13 @@ def _remove(t, gone):
     t.answer = [ren(a) for a in t.answer]
 
 
-def main():
-    bank = PROC / "bank"
-    bank.mkdir(exist_ok=True)
-    for p in bank.glob("*.json"):
-        p.unlink()
+def solve_all(problems):
+    """Every problem's worked solutions, as the trace stage writes them: (families, written, failed, unsolved),
+    `written` [(problem, [(method, Trace)])] with each problem's family, its givens as its solution works on them
+    (its form's `prepare`) and every taught method. Each problem is {"id", "form", "asks", "givens"}, as
+    solve_these.json stores it."""
     fams, written, unsolved, notations, failed = {}, [], {}, {}, []
-    for q in COLLECTED:
+    for q in problems:
         if q["form"] not in collected.FORMS:
             unsolved[q["form"]] = unsolved.get(q["form"], 0) + 1
             continue
@@ -284,18 +289,28 @@ def main():
             continue
         for method, t in ts:
             if t.givens != g:
-                sys.exit(f"{q['id']}: the solver changed the givens")
+                raise ValueError(f"{q['id']}: the solver changed the givens")
         written.append(({"id": q["id"], "family": fid, "givens": g}, ts))
-    (PROC / "families.json").write_text(json.dumps(sorted(fams.values(), key=lambda f: f["id"]), indent=1, ensure_ascii=False) + "\n")
-    dropped = free_choices(written)
-    print(f"where-steps whose every order passes, not written (note 140): {free_order(written)}")
-    print(f"where-steps no learner can get wrong, not written (note 140): {no_rival(written)}")
-    n = 0
+    return fams, written, failed, unsolved
+
+
+def finish(written, known=None):
+    """The worked solutions as the bank stores them, after the choices no learner can get wrong are left out
+    (note 140): those are judged over every problem written together, so a problem solved apart is finished
+    together with the collected ones. Sets each problem's `traces` in place; returns (dropped method choices,
+    where-steps dropped because every order passes, where-steps dropped because none can be got wrong).
+    `known`: what problems finished earlier contribute to those judgements (finish.known after their run), so
+    one more problem can be finished as it would be among them."""
+    known = known or {}
+    dropped = free_choices(written, known.get("picks"))
+    n_order = free_order(written)
+    n_rival = no_rival(written, known.get("failable"))
+    finish.known = {"picks": free_choices.picks, "failable": no_rival.failable}
     for q, ts in written:
         traces = []
         for method, t in ts:
             if t.answer != [f"step:{t.steps[-1]['id']}"]:
-                sys.exit(f"{q['id']}: the trace does not end with the answer")
+                raise ValueError(f"{q['id']}: the trace does not end with the answer")
             if any(tr["steps"] == t.steps for tr in traces):
                 continue        # the same worked solution reached by choices that were not written (note 140)
             if any(tr["method"] == method for tr in traces):
@@ -304,8 +319,28 @@ def main():
             base_map.mark(tr, q["givens"])
             traces.append(tr)
         q["traces"] = traces
+    return dropped, n_order, n_rival
+
+
+def main():
+    bank = PROC / "bank"
+    bank.mkdir(exist_ok=True)
+    for p in bank.glob("*.json"):
+        p.unlink()
+    try:
+        fams, written, failed, unsolved = solve_all(COLLECTED)
+    except ValueError as e:
+        sys.exit(str(e))
+    (PROC / "families.json").write_text(json.dumps(sorted(fams.values(), key=lambda f: f["id"]), indent=1, ensure_ascii=False) + "\n")
+    try:
+        dropped, n_order, n_rival = finish(written)
+    except ValueError as e:
+        sys.exit(str(e))
+    print(f"where-steps whose every order passes, not written (note 140): {n_order}")
+    print(f"where-steps no learner can get wrong, not written (note 140): {n_rival}")
+    for q, _ in written:
         (bank / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
-        n += 1
+    n = len(written)
     if dropped:
         print("method choices no learner can get wrong, not written (note 140):",
               ", ".join(f"{r} {k}" for r, k in sorted(dropped.items())))

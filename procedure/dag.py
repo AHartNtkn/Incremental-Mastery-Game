@@ -367,6 +367,7 @@ def build(fams, items, P, subject="?"):
         if M in seen:
             return set()
         return set().union(*[resolve(u, seen + (M,)) for u in used[M]]) if used[M] else set()
+    reg_keys = list(merge)
     reg = sreg
     skills = sorted((M for M in sreg if M not in practice), key=lambda M: (M[0], M[1] != "first", M[1]))
 
@@ -521,6 +522,7 @@ def build(fams, items, P, subject="?"):
         for u in us:
             out |= spliced(pred[u], seen + (u,)) if u in dropped and u not in seen else ({u} if u not in dropped else set())
         return out
+    pred_whole = {v: set(p) for v, p in pred.items()}
     choices = {cid: spliced(xs) for cid, xs in choices.items()}
     pred = {v: spliced(p) - {v} for v, p in pred.items() if v not in dropped}
     together = {v: vs for v, vs in together.items() if v not in dropped}
@@ -546,8 +548,11 @@ def build(fams, items, P, subject="?"):
     nodes, forms_out = [], {}
     for v in topo:
         if v in choices:
+            F = inv[v][1]
             nodes.append({"id": v, "title": f"choose how to solve {v.split(':', 1)[1]}", "newUnit": v,
-                          "composite": False, "prereqs": reduced[v], "components": [v]})
+                          "composite": False, "prereqs": reduced[v], "components": [v], "takes": list(F[1]), "produces": F[0]})
+            # the choice's problems are its form's: one of them is solved by either way
+            forms_out[v] = {"families": ffam.get(F, []), "problems": sorted(ways[F])}
             continue
         k = key_of[v]
         ks = [key_of[w] for w in sorted(together[v])]
@@ -567,8 +572,110 @@ def build(fams, items, P, subject="?"):
              f"steps left out as one problem's quirk: {sorted(quirk)}",
              f"calls that are a form's whole solution: {sorted(by_call)}",
              f"rules that are a form's whole solution: {sorted(by_rule)}"]
+    # what sorting one more solved problem takes: the same steps, kept as data (Classifier)
+    node_forms = {v: list(x["families"]) for v, x in forms_out.items()}
+    build.classifier = Classifier(
+        base=base, by_call=dict(by_call), by_rule=dict(by_rule), size=dict(size), quirk=quirk, canon=canon,
+        merge=merge, method_label={k: method(k) for k in reg_keys}, cases_decl=dict(cases_decl), ffam=dict(ffam),
+        practice=practice, used=used, own={M: r["own"] for M, r in sreg.items()}, choice2=set(choice2), most=most,
+        ids=ids, rep=rep, rep2=rep2, dropped=dropped, pred_whole=pred_whole, nodes={n["id"] for n in nodes},
+        node_families=node_forms, choice_form={cid: inv[cid][1] for cid in choices})
     return {"schema": SCHEMA, "subject": subject, "build": "procedure/dag.py (P \"The procedure\", steps 3-4)",
             "base": sorted(base), "nodes": nodes, "notes": notes}, forms_out
+
+
+# ---------------------------------------------------------------- one more solved problem, sorted as the graph's were
+
+class Classifier:
+    """Sorts one more solved problem by the same steps that sorted the collected ones (build): for each of its
+    worked solutions, the skill it is a problem of and the skills it uses, by the graph built from the collected
+    problems alone, so a problem written later never changes the graph. Plain data, so it can be stored."""
+
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+    def fname(self, F):
+        return self.ffam[F][0] if self.ffam.get(F) else str(F[0])
+
+    def merged(self, k, label="first"):
+        """The skill key (form, method[, separate cases]) a solution key belongs to (build's `merge`)."""
+        if k in self.merge:
+            return self.merge[k]
+        sep = sorted(self.fname(X) for X in {u[1] if u[0] == "choose" else u[0] for u in k[1]}
+                     if self.cases_decl.get(f"{self.fname(k[0])} | {self.fname(X)}") == "separate")
+        return (k[0], label) + ((tuple(sep),) if sep else ())
+
+    def mapu(self, u):
+        F = u[1] if u[0] == "choose" else u[0]
+        if F in self.choice2:
+            return ("choose", F)
+        if u[0] == "choose":
+            return self.most.get(F)
+        return self.merged(u)
+
+    def resolve(self, M, seen=()):
+        if M is None:
+            return {None}
+        if M[0] == "choose" or M not in self.practice:
+            return {M}
+        if M in seen:
+            return set()
+        return set().union(*[self.resolve(u, seen + (M,)) for u in self.used.get(M, ())]) if self.used.get(M) else set()
+
+    def node(self, M):
+        """The graph's node a skill key ends in after the joins, or None where it is none (a way of solving the
+        collected problems never used, or a quirk left out)."""
+        v = self.ids.get(M)
+        if v is None:
+            return None
+        r = self.rep2.get(self.rep.get(v, v), self.rep.get(v, v))
+        return None if r in self.dropped else r
+
+    def spliced(self, us, seen=()):
+        out = set()
+        for u in us:
+            if u in self.dropped:
+                if u not in seen:
+                    out |= self.spliced(self.pred_whole.get(u, ()), seen + (u,))
+            else:
+                out.add(u)
+        return out
+
+    def sort(self, family, traces):
+        """[{"skill": node or None, "uses": [nodes], "practice": bool, "unknown": [what no skill covers]}] for
+        each worked solution of a problem of `family` (a family as families.json states one: checker, givens,
+        notation), in the order given."""
+        form = form_of(family)
+        out, first = [], None
+        for n, tr in enumerate(traces):
+            scratch = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
+            k = skill_of(form, tr["steps"], Tree(tr), None, self.by_call, self.by_rule, self.base, scratch, "new",
+                         self.size, self.quirk, self.canon)
+            own = skill_of.last_own
+            if first is None:
+                first, label = (k, own), "first"
+            elif k == first[0] or own == first[1]:
+                label = "first"
+            else:
+                label = tr.get("method", f"way {n + 1}")
+                label = label.split(" by ", 1)[1] if " by " in label else label
+            uses, unknown = set(), []
+            for u in k[1]:
+                for x in self.resolve(self.mapu(u)):
+                    y = self.node(x) if x is not None else None
+                    if y is None and (x is None or x not in self.ids or self.ids[x] not in self.dropped):
+                        unknown.append(f"a way of solving {(u[1] if u[0] == 'choose' else u[0])[0]} no collected problem uses")
+                    elif y is not None:
+                        uses.add(y)
+            uses = self.spliced(uses)
+            # a form and method is a skill or practice as a whole (build: its solutions' own steps summed)
+            M = self.merged(k, label)
+            skill = None if M in self.practice else self.node(M)
+            if skill is None and M not in self.practice and M not in self.ids and scratch[k]["own"]:
+                unknown.append("its own steps are a way of solving its form that no collected problem uses")
+            out.append({"skill": skill, "uses": sorted(uses - {skill}), "practice": skill is None and not unknown,
+                        "unknown": unknown, "form": form})
+        return out
 
 
 def run(subject):

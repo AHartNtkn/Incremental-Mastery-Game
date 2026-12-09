@@ -10,6 +10,22 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.unit_product"
    ],
@@ -25,6 +41,27 @@
   },
   "amount_difference(x, y)~27bc7b#1": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "mix.decide_keep",
@@ -66,6 +103,29 @@
    "contains": [
     "amount_difference(x, y)~27bc7b#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number",
+      "numbers"
+     ],
+     "written": [
+      "mixed",
+      "whole"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "mix.write"
@@ -110,6 +170,26 @@
   },
   "amount_difference(x, y)~292658": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same"
    ],
@@ -133,6 +213,26 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "mix.decide_keep"
    ],
@@ -148,6 +248,26 @@
   },
   "amount_difference(x, y)~3c9abd#2": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "mix.decide_keep"
    ],
@@ -162,6 +282,27 @@
   },
   "amount_difference(x, y)~6cebb9#1": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "mix.write"
@@ -187,6 +328,27 @@
   },
   "amount_left(x, y)~6cebb9#1": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "mix.write"
    ],
@@ -211,6 +373,27 @@
     "amount_difference(x, y)~27bc7b#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "mix.write"
    ],
@@ -237,6 +420,25 @@
   },
   "amount_left_many(x, ys)#1": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "ys": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same",
     "frac.whole_as"
@@ -257,6 +459,25 @@
    "contains": [
     "amount_difference(x, y)~27bc7b#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "ys": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same",
     "frac.whole_as"
@@ -279,6 +500,16 @@
     "amount_sum(xs)~eab550",
     "product(a, b)#1"
    ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -300,6 +531,16 @@
     "amount_difference(x, y)~6cebb9#1",
     "amount_sum(xs)~eab550"
    ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction or mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "pv.tenths_as_hundredths"
@@ -323,6 +564,16 @@
   },
   "amount_sum(xs)~eab550": {
    "contains": [],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same",
     "pv.tenths_as_hundredths"
@@ -365,6 +616,18 @@
   },
   "angle_kind_drawn(angle)~92373a": {
    "contains": [],
+   "givens": {
+    "angle": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of decimal or whole) or (list of whole)) or (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (list of (list of (list of decimal or whole)))",
+      "table of (list of (list of (list of decimal) or (list of decimal or whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.kind_seen"
    ],
@@ -382,6 +645,17 @@
   },
   "angle_kind_parts(parts)": {
    "contains": [],
+   "givens": {
+    "parts": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.kind"
    ],
@@ -398,6 +672,13 @@
   },
   "angle_measure_drawn(d)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.read_protractor"
    ],
@@ -414,6 +695,17 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn"
    ],
@@ -434,6 +726,33 @@
    "contains": [
     "angle_kind_drawn(angle)~92373a"
    ],
+   "givens": {
+    "angles": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of writing)) or (table of (list of whole))",
+      "table of (table of (list of whole)) or writing"
+     ]
+    },
+    "kind": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "test.same"
    ],
@@ -450,6 +769,17 @@
   },
   "angles_on_ray(d)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.sides_of_ray"
    ],
@@ -467,6 +797,22 @@
     "product(a, b)#1",
     "times_as_many_test(a, b, k)"
    ],
+   "givens": {
+    "claim": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "expr": {
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "test.at_least"
    ],
@@ -485,41 +831,253 @@
    "contains": [
     "amount_difference(x, y)~3c9abd#1",
     "amount_difference(x, y)~3c9abd#2"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "amount_difference",
+   "sampled": [
+    "359ac9517d07e2452c76b3a83f4b41665be8de9521f8f797af65472b790ffa48",
+    "ccb9c6354479c9e13087ce03c2e0885549af3bec72982de7ed754a408815ca5d"
+   ],
+   "takes": [
+    "x",
+    "y"
    ]
   },
   "choose:amount_sum(xs)~e84afa": {
    "contains": [
     "amount_sum(xs)~e84afa#1"
+   ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction or mixed"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "amount_sum",
+   "sampled": [
+    "4324f2f3fab95e502796507854f8893303317c82794d690b52ad0341e7153240",
+    "4d7a41950cf4ba3f5e2729f401836250f14d63f76c327060ed1f4677538518f9",
+    "50c074b9b646c03d2c86d89d13f5b93555eada3d0d382627bdbeba845b9caff0",
+    "6bd12a53d52d5719c1cb49f52c7f3fcc8d511672e07d1f4058f72162bb1f1af0",
+    "7bda80ce4d5c39c20ba85621384f2429d6eb578398c1ef044ba6d55efd1f6e10",
+    "9549c77679e10402d47a9ce90fdd01967c1a2cf4c6862b2de425268165c0a315",
+    "a7af0b14e097c1594115039e61b496540ce1156fa1e6ea336e864c3d759273d3",
+    "c822484dc8911adc0e697de3312a99c7b14c23c74d604e95847d8f6de6358910",
+    "c9e2f2074d56750790f4a36fc05fa8cee64b4b438084fb4dff648c26df8c2393",
+    "e03123acfa993c46528838f08187feeb2445a36df83f537c0e6d30e289a39fba"
+   ],
+   "takes": [
+    "xs"
    ]
   },
   "choose:clock_angle_compare(t1, t2)": {
    "contains": [
     "clock_angle_compare(t1, t2)#1",
     "clock_angle_compare(t1, t2)#2"
+   ],
+   "givens": {
+    "t1": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "t2": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "clock_angle_compare",
+   "sampled": [
+    "03004e7c4ff5db51580fa660e77da30bfd05c85e9002b8e4fa78d9b592574c98",
+    "2de8889996af29b3b747ba7d5e283ba7c3d41e02150a57d41108fab8d5c30616",
+    "6632c56c63a42488f976aa8947b036d0d50318360d200eb97a6f9b5aab8bb179",
+    "ee1ba2c808aad43e11aa778fade0ed02a10e915002d02331067142cfd302e8f7"
+   ],
+   "takes": [
+    "t1",
+    "t2"
    ]
   },
   "choose:dec_equal_test(x, y)~30c756": {
    "contains": [
     "dec_equal_test(x, y)~30c756#1",
     "dec_equal_test(x, y)~30c756#2"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "dec_equal_test",
+   "sampled": [
+    "3200515ac77fadc5962d9272f21129655b37d200080bc979336cc666c9b5ea49",
+    "4b76567263e719e9eb676fa798cb5ab296cc8322815ee93e4bda610ad35ca054",
+    "87163625ccca2444b3aaa279d29c94747b1b90561d65de5ddf91fca7720f4a63",
+    "a59ef962aede23c288589a29edce5f9b253c49eb03de433af245d442116a7841",
+    "b2b5d84bf793a890282b54fcbceeff971d2f602599ef84d232779a463311521a",
+    "b2ce76daa558a784107f67b577758e0273746ca80141d80095721cec2f499753",
+    "badfc37122ae2c05e1666c556bea473fc2d69e74dfdeb84436c0ee5e5c918fe6",
+    "dc7e6ab7dbd034fcc4eb3e003b42a925a589ef831d647ac9d799f9382c877929",
+    "e00c38d2a7ffeaa61ac9064e3a802b6b32bdeb779b72088fa1b9037558de8871"
+   ],
+   "takes": [
+    "x",
+    "y"
    ]
   },
   "choose:dec_ordered(order, xs)": {
    "contains": [
     "dec_ordered(order, xs)#1",
     "dec_ordered(order, xs)#2"
+   ],
+   "givens": {
+    "order": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "dec_ordered",
+   "sampled": [
+    "2035068051eb48a86c75610c91a6bfbf0849e02f954d6975fb81b5d996ac92ad",
+    "3127ba5ba937c16de50c32217b0c986fb099cc41b0971d2b6c6a442d53dc5c21",
+    "483db89a4a2b6785758566909161b2f076002fff6f75a341143f40d3fed72ede",
+    "6e38ddaf9569003cc9c5046e704a314b4b0f74de0ba7bd26ab2b484c1e726b77",
+    "dd6c889f0482c80b7b837144ccf8421e932b27cfbf14c886fb1ff01affa44536"
+   ],
+   "takes": [
+    "order",
+    "xs"
    ]
   },
   "choose:expr_among_equal(exprs, x)~0bc9bb": {
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
+   ],
+   "givens": {
+    "exprs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_among_equal",
+   "sampled": [
+    "5d68f1159cfacefd59c392be4b932a5ef7675242a92328ca58a8bf4b508b585c",
+    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
+    "edb5a0225f64e3152cfa3892e8f3fe2d9ea83fa4e83057a9ffd56349bf7e730d"
+   ],
+   "takes": [
+    "exprs",
+    "x"
    ]
   },
   "choose:expr_equal_test(left, right)~5b4e01": {
    "contains": [
     "expr_equal_test(left, right)~5b4e01#2",
     "expr_equal_test(left, right)~ddc5bb#1"
+   ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_equal_test",
+   "sampled": [
+    "a1749cd6d6d91a28b6e5b3a8bc2842818792c003cab7ec2f11e5fae8603b7408",
+    "dd915bdbf6b33e1e146b1c3e44245b80be3112582b5074e211633fd54eb9c03d"
+   ],
+   "takes": [
+    "left",
+    "right"
    ]
   },
   "choose:expr_equal_test(left, right)~830812": {
@@ -528,24 +1086,167 @@
     "expr_equal_test(left, right)~830812#1",
     "expr_equal_test(left, right)~830812#2",
     "k_times_x(k, x)~5f116d"
+   ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_equal_test",
+   "sampled": [
+    "11e188b5c4bebdcf28a3961a9ca0feb715abb39e79b75d5b12540ef3c2104958",
+    "13d79ffdc027c5f4302edfb650718134e264fc6f95896d265cdf0e3404f46b84",
+    "1646c7f9ccc0bedf9d22942889cd675e55a11cb84b1d8a09c6094ebd88704692",
+    "26a320ea5b17bd7c48de9813ac1c35f43170e34d104bca9fa0dae594d199bb09",
+    "2c8adcab46bce8b7e181e12483b33b0155503f439a4780737a946f3f4b1d314d",
+    "335252177d424823cd750999ba1a9c1d52f120c0ef9528f195ffdca68035f915",
+    "38e307d9d4433579f3647ff37a766a3c84ac40856b9cec81a5ad579884c0e973",
+    "4c7ac87e93761cea6b64c01cdad1fefa9dcbd62477d1de33b581b82ece7f7bf2",
+    "5a2a049d830120709cd95bebda21af7ad5e8c03c1b986d29d715646346c29f91",
+    "5d7218343b980718bc87f29be0b3ffe759a9dea850306a76d8296faa114644e3",
+    "65807172d66025010942fc6c29ec853cfa586b70ff36e42b5baf7cebbb94a367",
+    "66b42aa0a9f081009b9cade477166dfad0b4e36bc1045c6055d91a611a796da7",
+    "754ed7bedf3ff3118612cfa6e035ef5c7caf2d6aba391efecc6ca5a64475b7ec",
+    "8c38be930bb02973ad1f6a2bc08a377309006e05ce9a426b0e6e1873c1b63b99",
+    "92f44e1b8868f0037858fab5c0a901130031720493fe8c2e708da93095a51a35",
+    "9892aeb81a81a74e0ad36fc66b6b8a9f81a923598742273f12321b73f87968b1",
+    "a8a66d2211847db58a7ff8d044f09560a0bf92a16ab1202e5536157166659cda",
+    "ab001358576739b09ea2a18214ddf9aaac6b5967f1e62acf803ea2370ba1878e",
+    "ac6d71b44ddb308dad8a2119209ad1c3f57b193fe9de18a7edcddfe3c3f875d2",
+    "c7082adb5a4636644db736764be9d618c8cf98e6a89064e9f2403480acfcaa10",
+    "cd370d66630ecfdf70efe9a0346a356cce36d5a13b7a7f7f6e7f2df3b2a5c5ef",
+    "dfeb5a8f9e2a652410261db048c4fa3a0e38d8301c735504c02883859755dfed"
+   ],
+   "takes": [
+    "left",
+    "right"
    ]
   },
   "choose:expr_equal_test(left, right)~ddc5bb": {
    "contains": [
     "expr_equal_test(left, right)~5b4e01#2",
     "expr_equal_test(left, right)~ddc5bb#1"
+   ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_equal_test",
+   "sampled": [
+    "0bc4565fe885df625ee8608721a19347c102e0d465fa74dadb76ec7475c9d2b8",
+    "1215e0f5ae532d5357e7c357929cb807330fcfe6a97da760c44d057e4660e2f0",
+    "40cbf5e74ce823c047cd2e1ceb027ade40b715d0def46023d6ecad0bcfd68d9e",
+    "564270b649629759880cda14c125cfb4c3b612b95ccc3ddce0955b0484b7c4e3",
+    "5dd9d431611f9fd29d5fc8c90ce3a22e8f646f29e53303675191a92f63d3ba95",
+    "967305aa05d8efacfe6eaea4d075b9f74960cb5114f6008d1f0d058f0c765fef",
+    "bca6a40db911f0213369a97d6db5688a591855bcc4017f936b99489ec11be9eb",
+    "c27c96e6027fccdc05125d095605dc37ac0fa3bf756255c3d16ae1fc3cb27fa0",
+    "e273f12e3bf5038ccdf5deaf82467be9b68feee79d903eb21cd4859f7a4a3a74"
+   ],
+   "takes": [
+    "left",
+    "right"
    ]
   },
   "choose:expr_relation_ab(a, b)~0b1167": {
    "contains": [
     "expr_relation_ab(a, b)~0b1167#1",
     "frac_xy_relation(x, y)#6"
+   ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_relation_ab",
+   "sampled": [
+    "250430494f7a0ca9b2fcfeb13baf112d9a4346fef7b14294c8f3ef1a181cbeb6",
+    "5d52a74ae0f8414a232d4d09c2402730401852387e6ddd0022b4f0b484be9812",
+    "fa8b3c3d4bbc311133c2cdc8793c499ece25f60c2ad87d79093b839714d6dba2"
+   ],
+   "takes": [
+    "a",
+    "b"
    ]
   },
   "choose:expr_relation_ab(a, b)~1f6d82": {
    "contains": [
     "choose:frac_xy_relation(x, y)",
     "expr_relation_ab(a, b)~0b1167#1"
+   ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "expr_relation_ab",
+   "sampled": [
+    "16057e1344aa0cf3e81a9d11010a1d093c5d536357a79b5152cbd760ded78435",
+    "7c055f11683912d78d755e7f477e88ff3825d2a8bc925fd8f5a55e094363640b"
+   ],
+   "takes": [
+    "a",
+    "b"
    ]
   },
   "choose:frac_xy_relation(x, y)": {
@@ -558,24 +1259,172 @@
     "frac_xy_relation(x, y)#6",
     "frac_xy_relation(x, y)#7",
     "frac_xy_relation(x, y)#8"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "0dc87a7d1d48387c577610ce4f6895003aac99534f687f6973d64d3ccb4c1247",
+    "1254f52912ab075fbe0dae471cae4a2bad0a0d30661cb7c55b5f9390b6d06115",
+    "12a85a20861178a0a73c670cd1cbe717dff48cd60f7afdf5abca35c44bda9326",
+    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
+    "1693a959d9dbc9a585bdbcc07770cff07e466462e1d9947165030c614054142a",
+    "1fc18f360be58a46835a6b25a0c3b677cac2ad1d8fc0755e93c79e12cdac72a9",
+    "235926125dc318710cc51ba77cc487859ac38c288e90a9664545be4a59d84e55",
+    "2c1fcb8f64d8c34c47ba1560c8518b36f5e1db3c1ebad58a1e27efd0f2d1c2d1",
+    "31d9dd2b9fadb9ab127156a551b5af6b00d706117ebf06cff2cd81e3e0db28ad",
+    "329e9d8253c5cef08bd3ed53051fcf6f9cbf92043553f76df073b641ad3d1194",
+    "36ce8fb19ee3079c120982a96e8a03d6c36af7ffdfe6df48f5bf91972a2b56f6",
+    "436ddfbe3227e60a58cc6464735af824698f566129fe5de16fbe636ed95207d5",
+    "44e92f894893d866a2b192113e24e2d2d7682d24648d75789aeb9f3e32f55793",
+    "48278afb91c0c52a2484336071712ab784fb06b03be0f586869f1a9f0c9a2b1d",
+    "499aaf370d3cc24a6cabd1bcb263f39308b8ddcd94723bcce1126106afcecbff",
+    "4a7bca6efd11c45bfd4e4ec989d965e8d0101ab30e1c05290867fcf9efc6caae",
+    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
+    "4b743c3d68e04e434e008dd43d30628a0226c7a16450677a5e6a2f0b6b973516",
+    "5092ef7c30e693698954da1402f4a1963a28d4ec897e699bb8296e882c7f0b44",
+    "52b83dda43e7329375427e6607004312232034eef05a1c88424373295b79b3dc",
+    "544b45089acbd0b5ff5680922561f417013c2e9e6370b6b89ede86ef24cef82b",
+    "55053062456be1a45db41713275254400b5ebd93de619feb5bef3ae55e9fd568",
+    "58c7e1b8c0d973b165ac4ebb1a4c52ca428829aa55430a5be2d4ee1fb38e6e0e",
+    "5939acf55e85538ea69422eb85776c8327573cd158242fea7f6b0de406dd965e",
+    "6051f111a903d131d96752aa01c5229907e1b7b83e760f4777ec838d39e64f58",
+    "616cce582bcce3ed465cd722fcfc3860f2dae3c37fea780265cb2c9e1e3b2089",
+    "64276cd1499cfa4021f479828b3816c98996f321c6796c77552570a020a3039b",
+    "65df917d9f2af1e2f5a2a6ffac608066e080e139bf69990708ad65fe1540be0b",
+    "667645cf7b54b5a965e07537d84dd55aaab9c468c7fd056d5a0dca9ef447bed8",
+    "6713430c03ea9f3125ec1de1f1e329292dfce746ad547e14cf0c7c57f161d329",
+    "6cb0aea826176226b0f4f3342b510e4ded58c3df3322d41288374ca29d18a8c5",
+    "6d2f6cfd34411c94603e332bf437c7959586cef61314bdb1e365daf76abbc3db",
+    "73210b5b29b88562737dc486ea5a2d0346c5caf86512265196b5757d07d27557",
+    "746ef17e23f06e5b2a1fa23b85c783e16a05ebaee3d433b7efd42a19ccc52d9f",
+    "76d4192caa45bd53c5d17bd25d6946853da47b1ee61d36b63548cfa94ec17c34",
+    "7a818e17485632e7c6a87d32b5655689afe7313b6f9b83b62787255d6afefd96",
+    "83ecea9cd11e35c4b132eac517ebc5e5453266cbd268dfa2da76996d59dc4b0e",
+    "89cbdb9c688fdb5e603f51a792452d8d866b487e440d01990d2111a9160495d2",
+    "8fc96ed212b165e10a5fa990907b2f0e86c1330854771bcec5863b4126cd88d5",
+    "98ddaef3ab72f9c67f9c512eb7b30f30a6552a4b9a89aff5d61f27a3a41d0322",
+    "9e5a062ff4c5c2eca2a48e0501785f6aa2256c7b7f206a75f0c9c6700be5caec",
+    "a403d27190626006d768f802e3550d9909e8596e325c568a4b068341de0bb279",
+    "a450dc741930161ca7c4ef975aa789c2fdeac6bda0988693fe185462d17f7064",
+    "a9afe4f70dec5733931804e2bcb94a12f83e88ea7099e2765d273bde1a3a1c92",
+    "add0c76e2fc8e814d40c7a3db4c7cecc4360eea469906ce0c0efb4573d692d9b",
+    "af34c9ec07956fdb1a108f44885e18cabb88671c944fe952ad75c5f0de812642",
+    "b655eb40130b6b8d8a95b90474d9cfbd227ecaae0200a60b152d3fac1fee311e",
+    "bc04c4d1709653cdaa3d8fb34afa1a1951d5dc2a7f69f50daaf4867973795896",
+    "bf85d7803d5ed63cf1e2f660702ee6c4b84d5239edec97f9871a719f0c5f5777",
+    "bf9b443188c8aa68524b2e1796894e502b0bb03205b68dcb4182ab90b98637e9",
+    "c42aa4bec528789910c8b1458c3c1dd0dd8edb6ea6dfcaa2893f77e787c1704e",
+    "cacf0b3998eb7717549560a83e75974e4cc3d5bedfd5f55d48cb9372ecd568ff",
+    "d52558ae065a2bf784f4426b98ef2e8b892ec1d0bf62eb35b88dc9cbdae21261",
+    "d55ef87b29473365b4276b26ec457d7ab591723d57decedc66693a07b2e3a4c3",
+    "d65f948372ab9076749bb40dedf55bdc72f6e6900c2f5d5767be59c1aa88bda9",
+    "e06eb4e0bedab48ee7ec94307e72bf3359eeda0d3baca622c791b68f7d471e9c",
+    "e28f077ea3a739aab26d81d1f77cc340899a2282e5cc0983cb2d77ac9ed8eff4",
+    "e4b0576ecf77ebb396b47baffdb5835932e230f42a32c6e519eae48f1991fab1",
+    "e5bb615252cc8095c94da38a3336f1f7b0d2ca3accac35615e52c26fc20d6116",
+    "ecaa1af7cbcbfe677f76f648684e395068c3190449eaffcd14efc6ad41e1a95d",
+    "ee514651d7fa4f3cae677f28fae296ef9a54dfc51daa74d887f0de8a6c4be4a7",
+    "f2113749487af67bfa0767f8c434cfd26d73ac53aa82da989b1bbff5b0588061",
+    "f7511426aa331b062ba4d1667f44a5b66d39b2c6ccd01ba89ff3d9efd1556475",
+    "f7774578d1ed393a9fffaea21b31bfdfa403f98d4f2f0738b5a7efa08ed598c6",
+    "f9c35910d3840a84093d89c54a442c54001b6b19c9bbfdeed38c5e1745e3a992",
+    "fb202e98d2c64b6f8719ff9f07674c0041d4e995e8cff77e8b6e5b1337ab9be7",
+    "fc30547505e88640380cf9a81a6655c14d58f7a25b992c1f4856819868ce03c8",
+    "fec7863f4ecdec98ce8d5f0d747d951e1967a788878f463e25cce85d740ce9ae",
+    "ff3716de4be2a87c9f26df7c5ac177e16cfe229f2d2c709454bb2b8a0e5de554",
+    "ff6daba4ce7f6d776e171b476d2de60b576db2d2db50b29ff022835fcdb242ff"
+   ],
+   "takes": [
+    "x",
+    "y"
    ]
   },
   "choose:model_of_dec(x)": {
    "contains": [
     "amount_difference(x, y)~27bc7b#1",
     "model_of_dec(x)#1"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "model_of_dec",
+   "sampled": [
+    "2f41210abf12379a8e9b21e495d8b90ff46e261ce4ffbc4e697366079f43ac9b",
+    "9dc65f30a1f4067b2c04427eb8c8967b713227c6067f215d72d28a6649e7267a",
+    "c908ae42279e96c60e0d22552a773fb5a76da49ff3b4cb140b9faf8c8b3c9742"
+   ],
+   "takes": [
+    "x"
    ]
   },
   "choose:perimeter_from_attributes(shape)~067feb": {
    "contains": [
     "perimeter_from_attributes(shape)~067feb#1",
     "perimeter_from_attributes(shape)~067feb#2"
+   ],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed or whole) or whole or writing"
+     ]
+    }
+   },
+   "own_steps": [],
+   "produces": "perimeter_from_attributes",
+   "sampled": [
+    "524e614357e3b84ae19ea2eb714ba95b36ccb9fb8ca2fec076ad1f4ca18b5767",
+    "5515baee28b903b58a16b5a677c81ca67164cb4d11895d94a06a520293a4088d",
+    "b9e71261de5dd7cc5d43a8246ffb651f3bdf9cc4b589ff6bc91c768ff620a042"
+   ],
+   "takes": [
+    "shape"
    ]
   },
   "clock_angle(t)": {
    "contains": [
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "t": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.hours_in_turn",
@@ -601,6 +1450,24 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "t1": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "t2": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.hours_in_turn",
@@ -626,6 +1493,24 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "t1": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "t2": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.hours_in_turn",
@@ -650,6 +1535,41 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "among": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of writing) or writing",
+      "table of writing"
+     ]
+    },
+    "names": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "relations": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "sel.choose"
    ],
@@ -671,6 +1591,24 @@
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of fraction or whole)"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of fraction or whole)"
+     ]
+    }
+   },
    "own_steps": [
     "pv.tenths_as_hundredths"
    ],
@@ -690,6 +1628,16 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of fraction or whole)"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same"
    ],
@@ -707,6 +1655,25 @@
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "limit": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of fraction or whole)"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "pv.tenths_as_hundredths"
@@ -727,6 +1694,16 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "sets": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of writing)"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "frac.cmp_like",
@@ -743,6 +1720,35 @@
   },
   "comparison_to_equation(a, b, k)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "eq.write_product"
    ],
@@ -759,6 +1765,20 @@
   },
   "complete_symmetric(half)~f955f3": {
    "contains": [],
+   "givens": {
+    "half": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole)) or (list of (list of decimal) or (list of decimal or whole))",
+      "table of (list of (list of decimal or whole) or (list of whole)) or (list of (list of decimal))",
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole)) or (list of (list of decimal) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole))",
+      "table of (list of (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "draw.reflect"
    ],
@@ -780,6 +1800,25 @@
   },
   "complete_to_symmetry(k, segments)": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "segments": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "draw.complete_symmetry"
    ],
@@ -800,6 +1839,25 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "units": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "pv.tenths_as_hundredths"
    ],
@@ -817,6 +1875,24 @@
    "contains": [
     "angle_kind_drawn(angle)~92373a"
    ],
+   "givens": {
+    "kind": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed",
     "test.same"
@@ -834,6 +1910,18 @@
   },
   "count_corners(shape)~a0271b": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole))"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.corners"
    ],
@@ -850,6 +1938,16 @@
   },
   "count_right_angles(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "list of (list of decimal or whole) or (list of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed"
@@ -867,6 +1965,25 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "data": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of mixed"
+     ]
+    },
+    "v": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed"
    ],
@@ -883,6 +2000,25 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "data": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of mixed",
+      "list of mixed or whole"
+     ]
+    },
+    "which": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "sel.extreme"
    ],
@@ -899,6 +2035,16 @@
   },
   "data_mode(data)": {
    "contains": [],
+   "givens": {
+    "data": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of mixed"
+     ]
+    }
+   },
    "own_steps": [
     "plot.mark",
     "plot.tallest"
@@ -916,6 +2062,16 @@
    "contains": [
     "amount_difference(x, y)~6cebb9#1"
    ],
+   "givens": {
+    "plot": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "plot.ends"
    ],
@@ -934,6 +2090,16 @@
     "amount_difference(x, y)~6cebb9#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "plot": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "plot.ends"
    ],
@@ -951,6 +2117,24 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -966,6 +2150,28 @@
   },
   "dec_equal_among(x, xs)~9c7029": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal",
+      "list of decimal or whole"
+     ]
+    }
+   },
    "own_steps": [
     "dec.pad",
     "test.same"
@@ -985,6 +2191,30 @@
     "choose:expr_equal_test(left, right)~830812",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "frac.cmp_like"
@@ -1010,6 +2240,30 @@
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "frac.cmp_like",
@@ -1045,6 +2299,24 @@
     "frac_greatest(xs)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "which": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "pv.tenths_as_hundredths"
@@ -1068,6 +2340,24 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "order": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "pv.tenths_as_hundredths"
@@ -1090,6 +2380,24 @@
    "contains": [
     "frac_ascending_xs(xs)#1"
    ],
+   "givens": {
+    "order": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "pv.tenths_as_hundredths"
@@ -1107,6 +2415,16 @@
   },
   "dec_words(x)": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "name.parts",
@@ -1127,6 +2445,24 @@
     "amount_sum(xs)~eab550",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "frac.cmp_like",
@@ -1161,6 +2497,16 @@
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -1176,6 +2522,26 @@
   },
   "digit_value(g, n)": {
    "contains": [],
+   "givens": {
+    "g": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.split"
    ],
@@ -1212,6 +2578,28 @@
     "from_expanded(terms)",
     "k_times_x(k, x)~47758e#1"
    ],
+   "givens": {
+    "digits": {
+     "written": [
+      "list of whole"
+     ]
+    },
+    "t": {
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "written": [
+      "whole"
+     ]
+    },
+    "which": {
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "card.decide_binds",
     "card.decide_fits_high",
@@ -1235,6 +2623,26 @@
   },
   "divides_test(k, n)": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "test.divides",
     "test.ends_0",
@@ -1344,6 +2752,17 @@
   },
   "draw_angle(d)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "draw.angle"
    ],
@@ -1367,6 +2786,16 @@
   },
   "draw_perpendicular(line)": {
    "contains": [],
+   "givens": {
+    "line": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of flag"
+     ]
+    }
+   },
    "own_steps": [
     "draw.perpendicular"
    ],
@@ -1380,6 +2809,16 @@
   },
   "draw_shape(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "draw.shape_of_kind"
    ],
@@ -1398,6 +2837,16 @@
   },
   "draw_shape_with_attributes(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "draw.shape_with"
    ],
@@ -1417,6 +2866,26 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "test.rel_equal"
    ],
@@ -1452,6 +2921,25 @@
    "contains": [
     "times_as_many_test(a, b, k)"
    ],
+   "givens": {
+    "eq": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "eq.as_product"
    ],
@@ -1471,6 +2959,16 @@
   },
   "equation_to_comparison(eq)": {
    "contains": [],
+   "givens": {
+    "eq": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "mcmp.from_equation"
    ],
@@ -1487,6 +2985,34 @@
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
+   "givens": {
+    "equations": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "eq.put_value"
    ],
@@ -1506,6 +3032,24 @@
     "quotient_ab(a, b)#3",
     "times_smaller(b, k)"
    ],
+   "givens": {
+    "eqs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    },
+    "relation": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole or writing"
+     ]
+    }
+   },
    "own_steps": [
     "eq.put_value"
    ],
@@ -1524,6 +3068,24 @@
     "choose:expr_equal_test(left, right)~830812",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "sets": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of writing)"
+     ]
+    },
+    "situation": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole or writing"
+     ]
+    }
+   },
    "own_steps": [
     "eq.put_value"
    ],
@@ -1538,6 +3100,17 @@
   },
   "equiv_other(x)": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.pick_scale"
    ],
@@ -1559,6 +3132,26 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.of_parts"
    ],
@@ -1585,6 +3178,26 @@
   },
   "equiv_with_denominator(d, x)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.none_with_denominator",
     "frac.of_parts"
@@ -1615,6 +3228,26 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.of_parts"
    ],
@@ -1632,6 +3265,35 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "m": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cmp.decide_more_places",
     "cmp.decide_next_place"
@@ -1651,6 +3313,25 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "test.rel_equal"
    ],
@@ -1669,6 +3350,30 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "amount",
+      "number",
+      "table"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "fraction",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -1684,6 +3389,27 @@
   },
   "expr_equal_test(left, right)~830812#1": {
    "contains": [],
+   "givens": {
+    "left": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "number",
+      "table"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "test.rel_equal"
@@ -1736,6 +3462,25 @@
     "measure_relation(a, b)#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "test.rel_equal"
@@ -1754,6 +3499,30 @@
    "contains": [
     "choose:expr_equal_test(left, right)~830812"
    ],
+   "givens": {
+    "left": {
+     "sorts": [
+      "amount",
+      "number",
+      "table"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    },
+    "right": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "fraction",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -1781,6 +3550,27 @@
     "measure_relation(a, b)#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "fraction",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "frac.cmp_like",
     "frac.decide_scale_first"
@@ -1800,6 +3590,16 @@
   },
   "expr_value(expr)": {
    "contains": [],
+   "givens": {
+    "expr": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same",
     "pv.tenths_as_hundredths",
@@ -1830,6 +3630,17 @@
   },
   "factor_of(n)": {
    "contains": [],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "fac.decide_go_on",
     "fac.decide_stop",
@@ -1879,6 +3690,17 @@
    "contains": [
     "factor_of(n)"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed"
    ],
@@ -1906,6 +3728,17 @@
    "contains": [
     "divides_test(k, n)"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "fac.decide_go_on",
     "fac.decide_stop",
@@ -1933,6 +3766,16 @@
     "product(a, b)#1",
     "times_as_many_test(a, b, k)"
    ],
+   "givens": {
+    "pairs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of writing)"
+     ]
+    }
+   },
    "own_steps": [
     "name.periods",
     "name.read",
@@ -1951,6 +3794,26 @@
     "divides_test(k, n)",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "ways": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "fac.decide_go_on",
     "fac.decide_stop",
@@ -1974,6 +3837,17 @@
    "contains": [
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "numbers"
+     ],
+     "written": [
+      "list of fraction",
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "ins.decide_here",
     "ord.place"
@@ -2004,6 +3878,16 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "ins.decide_here",
@@ -2026,6 +3910,16 @@
   },
   "frac_greatest(xs)": {
    "contains": [],
+   "givens": {
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "sel.extreme"
    ],
@@ -2051,6 +3945,25 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "below": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "test.rel_matches"
@@ -2077,6 +3990,26 @@
   },
   "frac_xy_relation(x, y)#1": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.cmp_like",
     "frac.via_gap",
@@ -2151,6 +4084,26 @@
     "measure_relation(a, b)#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.cmp_like"
    ],
@@ -2224,6 +4177,26 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.cmp_like",
     "frac.decide_scale_first"
@@ -2341,6 +4314,26 @@
    "contains": [
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.via_benchmark",
     "mul.double"
@@ -2484,6 +4477,26 @@
   },
   "frac_xy_relation(x, y)#5": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_num_same",
     "frac.via_benchmark",
@@ -2537,6 +4550,26 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_num_same",
     "frac.via_numerators"
@@ -2625,6 +4658,26 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_num_same",
     "frac.via_numerators"
@@ -2665,6 +4718,26 @@
   },
   "frac_xy_relation(x, y)#8": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.via_gap",
     "frac.via_numerators"
@@ -2698,6 +4771,24 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "model": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.parts",
     "cnt.shaded"
@@ -2713,6 +4804,16 @@
   },
   "from_expanded(terms)": {
    "contains": [],
+   "givens": {
+    "terms": {
+     "sorts": [
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.combine"
    ],
@@ -2729,6 +4830,16 @@
    "contains": [
     "from_expanded(terms)"
    ],
+   "givens": {
+    "words": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "name.periods",
     "name.read",
@@ -2748,6 +4859,26 @@
   },
   "groups_model_of(k, x)": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "draw.groups"
    ],
@@ -2770,6 +4901,16 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "model": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of fraction or whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.groups"
    ],
@@ -2784,6 +4925,16 @@
   },
   "has_parallel(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "geo.parallel_pairs",
     "test.positive"
@@ -2798,6 +4949,20 @@
   },
   "has_perpendicular(shape)~a0271b": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal or whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole))",
+      "table of (list of (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "geo.perpendicular_pairs",
     "test.positive"
@@ -2821,6 +4986,25 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "q": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing",
+      "writing"
+     ]
+    },
+    "to": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "unit.factor"
    ],
@@ -2844,6 +5028,33 @@
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
    ],
+   "givens": {
+    "q": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "to": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "unit.smaller"
    ],
@@ -2866,6 +5077,33 @@
   },
   "in_unit(q, to, unit)~c7a2d3": {
    "contains": [],
+   "givens": {
+    "q": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "to": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "unit.factor",
     "unit.smaller"
@@ -2930,6 +5168,21 @@
   },
   "is_angle(figure)~2b86fe": {
    "contains": [],
+   "givens": {
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of decimal or whole) or (list of whole)) or (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (list of (list of (list of decimal or whole) or (list of whole))) or (list of (list of (list of decimal) or (list of decimal or whole) or (list of whole)))",
+      "table of (list of (list of (list of decimal or whole)) or (list of (list of decimal or whole) or (list of whole)))",
+      "table of (list of (list of (list of decimal)) or (list of (list of decimal) or (list of whole)))",
+      "table of (list of (list of (list of whole)))",
+      "table of (list of (list of decimal) or (list of decimal or whole))"
+     ]
+    }
+   },
    "own_steps": [
     "geo.is_angle"
    ],
@@ -2948,6 +5201,22 @@
   },
   "k_times_x(k, x)~195d77": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "mul.one"
    ],
@@ -2965,6 +5234,26 @@
   },
   "k_times_x(k, x)~47758e#1": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.compose"
    ],
@@ -2984,6 +5273,26 @@
   },
   "k_times_x(k, x)~47758e#2": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.unit_product"
    ],
@@ -3007,6 +5316,26 @@
   },
   "k_times_x(k, x)~5f116d": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.of_parts"
    ],
@@ -3102,6 +5431,35 @@
     "line_value(line)~aeb231",
     "product(a, b)#1"
    ],
+   "givens": {
+    "between": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    },
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of decimal or whole) or whole",
+      "table of (table of whole) or whole"
+     ]
+    },
+    "nearer": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "pv.tenths_as_hundredths"
@@ -3124,6 +5482,25 @@
     "k_times_x(k, x)~5f116d",
     "line_value(line)~aeb231"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of whole) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -3141,6 +5518,16 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of whole) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "line.gaps"
    ],
@@ -3162,6 +5549,30 @@
     "line_value(line)~aeb231",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of decimal or whole) or whole",
+      "table of (table of whole) or whole",
+      "table of decimal or whole",
+      "table of whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "decimal",
+      "numbers"
+     ],
+     "written": [
+      "decimal",
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "frac.whole_as",
@@ -3198,6 +5609,20 @@
   },
   "line_plot_make(data)~2c0004": {
    "contains": [],
+   "givens": {
+    "data": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of decimal or mixed",
+      "list of fraction or mixed or whole",
+      "list of mixed",
+      "list of mixed or whole",
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "plot.mark"
    ],
@@ -3223,6 +5648,16 @@
     "quotient_ab(a, b)#3",
     "to_decimal(x)"
    ],
+   "givens": {
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of decimal or whole) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -3236,6 +5671,17 @@
   },
   "line_value(line)~aeb231": {
    "contains": [],
+   "givens": {
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of fraction or whole) or whole",
+      "table of (table of whole) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "line.gaps"
    ],
@@ -3292,6 +5738,42 @@
     "k_times_x(k, x)~5f116d",
     "line_value(line)~aeb231"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    },
+    "between": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    },
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of decimal or whole) or whole"
+     ]
+    },
+    "nearer": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -3311,6 +5793,28 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "number",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "whole"
+     ]
+    },
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of fraction or whole) or whole",
+      "table of (table of whole) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "line.gaps"
    ],
@@ -3328,6 +5832,25 @@
   },
   "lines_relation(figure, lines)~e4ae99": {
    "contains": [],
+   "givens": {
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of writing)) or (table of (list of whole))",
+      "table of (table of (list of whole)) or writing"
+     ]
+    },
+    "lines": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "geo.relation"
    ],
@@ -3352,6 +5875,44 @@
     "k_times_x(k, x)~47758e#1",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "digits": {
+     "sorts": [
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    },
+    "hi": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "flag",
+      "whole"
+     ]
+    },
+    "lo": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.next",
     "sel.choose"
@@ -3373,6 +5934,28 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "units": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "number",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed",
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "sel.extreme"
    ],
@@ -3399,6 +5982,24 @@
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
    ],
+   "givens": {
+    "order": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "unit.smaller"
    ],
@@ -3419,6 +6020,25 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "quantity",
+      "words"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "quantity"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "unit.smaller"
@@ -3440,6 +6060,31 @@
   },
   "measure_relation(a, b)#1": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number",
+      "quantity"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number",
+      "quantity",
+      "table"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "cmp.decide_more_places",
     "cmp.decide_next_place"
@@ -3983,6 +6628,26 @@
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "quantity",
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "quantity",
+      "table"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "cmp.decide_more_places",
     "cmp.decide_next_place",
@@ -4014,6 +6679,24 @@
     "in_unit(q, to, unit)~c7a2d3",
     "product(a, b)#1"
    ],
+   "givens": {
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read",
     "unit.smaller"
@@ -4031,6 +6714,34 @@
   },
   "measure_with_ruler(length, marks, unit)": {
    "contains": [],
+   "givens": {
+    "length": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    },
+    "marks": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ruler.read"
    ],
@@ -4049,6 +6760,25 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "amount": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.minutes_in_turn",
@@ -4077,6 +6807,17 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.minutes_in_turn"
@@ -4093,6 +6834,25 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "start": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn",
     "clock.minutes_in_turn",
@@ -4113,6 +6873,30 @@
     "amount_difference(x, y)~27bc7b#1",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "fraction",
+      "writing"
+     ]
+    },
+    "s": {
+     "sorts": [
+      "amount",
+      "number",
+      "numbers"
+     ],
+     "written": [
+      "mixed",
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -4131,6 +6915,28 @@
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "fraction",
+      "writing"
+     ]
+    },
+    "s": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -4146,6 +6952,26 @@
   },
   "missing_addend_amount(a, s)~53c4b3#1": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    },
+    "s": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "mix.decide_no_trade"
@@ -4166,6 +6992,26 @@
     "amount_difference(x, y)~27bc7b#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    },
+    "s": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -4184,6 +7030,26 @@
     "amount_sum(xs)~eab550",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "s": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "pv.tenths_as_hundredths"
    ],
@@ -4206,6 +7072,24 @@
   },
   "missing_digit_compare(a, b)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "cmp.blank_cases",
     "cmp.blank_values",
@@ -4240,6 +7124,25 @@
     "frac_ascending_xs(xs)#1",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "order": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of decimal or fraction",
+      "list of decimal or mixed"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -4259,6 +7162,24 @@
     "model_value(model)#1",
     "to_decimal(x)"
    ],
+   "givens": {
+    "model": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.pad",
     "test.same"
@@ -4278,6 +7199,16 @@
     "k_times_x(k, x)~5f116d",
     "product(a, b)#1"
    ],
+   "givens": {
+    "model": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.parts",
     "cnt.shaded"
@@ -4295,6 +7226,26 @@
   },
   "model_of(d, n)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "draw.frac_model"
    ],
@@ -4329,6 +7280,16 @@
    "contains": [
     "model_of(d, n)"
    ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -4344,6 +7305,16 @@
   },
   "model_value(model)#1": {
    "contains": [],
+   "givens": {
+    "model": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.parts",
     "cnt.shaded",
@@ -4396,6 +7367,16 @@
    "contains": [
     "to_decimal(x)"
    ],
+   "givens": {
+    "model": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read_model"
    ],
@@ -4424,6 +7405,26 @@
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "hundredths": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "tenths": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.tenths_as_hundredths"
    ],
@@ -4441,6 +7442,27 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "models": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (table of whole)",
+      "table of (table of whole)"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "mixed"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.parts",
     "cnt.shaded"
@@ -4460,6 +7482,16 @@
    "contains": [
     "amount_sum(xs)~eab550"
    ],
+   "givens": {
+    "models": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (table of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.parts",
     "cnt.shaded"
@@ -4479,6 +7511,17 @@
     "factor_of(n)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed"
    ],
@@ -4495,6 +7538,17 @@
    "contains": [
     "units_in(n, u)"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "name.join",
     "name.write"
@@ -4523,6 +7577,26 @@
     "factor_of(n)",
     "times_as_many_test(a, b, k)"
    ],
+   "givens": {
+    "c": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed"
    ],
@@ -4538,6 +7612,26 @@
   },
   "packages_needed(k, n)": {
    "contains": [],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "rem.groups_to_hold"
    ],
@@ -4565,6 +7659,25 @@
     "choose:frac_xy_relation(x, y)",
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "condition": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (list of fraction or writing)",
+      "table of (list of whole or writing)"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "test.same"
@@ -4581,6 +7694,34 @@
   },
   "pattern_has_parity(parity, start, step)": {
    "contains": [],
+   "givens": {
+    "parity": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "start": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "step": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pat.has_parity"
    ],
@@ -4599,6 +7740,25 @@
    "contains": [
     "product(a, b)#1"
    ],
+   "givens": {
+    "each": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    },
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same"
    ],
@@ -4613,6 +7773,17 @@
   },
   "perimeter_from_attributes(shape)~067feb#1": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed or whole) or whole or writing",
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.length_unknown",
     "geo.opposite_equal"
@@ -4634,6 +7805,17 @@
     "amount_sum(xs)~eab550",
     "product(a, b)#1"
    ],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of decimal) or (list of decimal or whole))) or (list of whole) or (table of (table of mixed or whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed or whole) or whole or writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed",
@@ -4657,6 +7839,16 @@
     "product(a, b)#1",
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole)) or (table of mixed) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.opposite_equal"
    ],
@@ -4677,6 +7869,16 @@
     "quotient_ab(a, b)#3",
     "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole)) or (table of mixed or whole) or whole or writing"
+     ]
+    }
+   },
    "own_steps": [
     "geo.stated_symmetry"
    ],
@@ -4695,6 +7897,24 @@
     "amount_sum(xs)~eab550",
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of decimal) or (list of decimal or whole))) or (list of whole) or (table of (table of mixed or whole))"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed",
@@ -4712,6 +7932,25 @@
   },
   "perimeter_of_kind(shape, side)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "side": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.equal_sides_of"
    ],
@@ -4728,6 +7967,17 @@
    "contains": [
     "factor_of(n)"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "fac.is_prime"
    ],
@@ -4758,6 +8008,26 @@
   },
   "product(a, b)#1": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.times_pow10",
     "pv.unit_product"
@@ -5691,6 +8961,34 @@
   },
   "product(a, b, known)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "known": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "pv.term"
    ],
@@ -5706,6 +9004,19 @@
   },
   "protractor_read(rays)~a135ae": {
    "contains": [],
+   "givens": {
+    "rays": {
+     "sorts": [
+      "amount",
+      "numbers",
+      "table"
+     ],
+     "written": [
+      "list of (list of whole)",
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.read_scale"
    ],
@@ -5732,6 +9043,26 @@
   },
   "quotient_ab(a, b)#1": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "div.decide_divide"
    ],
@@ -5966,6 +9297,26 @@
   },
   "quotient_ab(a, b)#2": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "div.decide_divide"
    ],
@@ -6137,6 +9488,26 @@
   },
   "quotient_ab(a, b)#3": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "div.decide_divide",
     "pv.div10",
@@ -6541,6 +9912,26 @@
   },
   "quotient_remainder(a, b)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "div.qdigit_2"
    ],
@@ -6569,6 +9960,26 @@
   },
   "rect_area_lw(l, w)": {
    "contains": [],
+   "givens": {
+    "l": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "w": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.area_factors"
    ],
@@ -6588,6 +9999,26 @@
   },
   "rect_from_product(a, b)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "draw.rect"
    ],
@@ -6603,6 +10034,26 @@
   },
   "rect_perimeter(l, w)#1": {
    "contains": [],
+   "givens": {
+    "l": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "w": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.rect_sides_from"
    ],
@@ -6622,6 +10073,16 @@
   },
   "related_mult_fact(eq)": {
    "contains": [],
+   "givens": {
+    "eq": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "eq.related_product"
    ],
@@ -6639,6 +10100,26 @@
    "contains": [
     "digit_value(g, n)"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cmp.decide_more_places",
     "cmp.decide_next_place"
@@ -6669,6 +10150,25 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.items",
     "seq.item_at"
@@ -6694,6 +10194,34 @@
   },
   "repeat_positions(item, k, unit)": {
    "contains": [],
+   "givens": {
+    "item": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "flag",
+      "whole"
+     ]
+    },
+    "unit": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.items",
     "seq.places_of"
@@ -6725,6 +10253,26 @@
    "contains": [
     "from_expanded(terms)"
    ],
+   "givens": {
+    "t": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.prev",
     "pv.half_unit"
@@ -6745,6 +10293,44 @@
     "from_expanded(terms)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.prev",
     "pv.half_unit",
@@ -6768,6 +10354,17 @@
     "frac_greatest(xs)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "values": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.prev",
     "pv.half_unit",
@@ -6789,6 +10386,16 @@
     "from_expanded(terms)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "targets": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.prev",
     "pv.half_unit"
@@ -6803,6 +10410,26 @@
   },
   "rounded_u(n, u)#1": {
    "contains": [],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.next_digit",
     "pv.place_of_unit",
@@ -6951,6 +10578,26 @@
    "contains": [
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "pv.half_unit",
     "pv.place_of_unit",
@@ -7097,6 +10744,16 @@
   },
   "shape_angle_classify(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "geo.angle_of_kind"
    ],
@@ -7113,6 +10770,26 @@
    "contains": [
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole))",
+      "table of (list of (list of decimal) or (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed",
@@ -7138,6 +10815,24 @@
    "contains": [
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "geo.equal_sides",
@@ -7157,6 +10852,26 @@
   },
   "shape_meeting_angle_counts(acute, obtuse, shapes)": {
    "contains": [],
+   "givens": {
+    "acute": {
+     "written": [
+      "whole"
+     ]
+    },
+    "obtuse": {
+     "written": [
+      "whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal) or (list of decimal or whole))) or (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_acute",
     "ang.is_obtuse",
@@ -7176,6 +10891,25 @@
   },
   "shape_possible(condition, shape)~c668b6": {
    "contains": [],
+   "givens": {
+    "condition": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of whole or writing)",
+      "table of whole"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "geo.can_have"
    ],
@@ -7194,6 +10928,27 @@
    "contains": [
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal or whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (table of (list of (list of decimal or whole))) or (table of (list of (list of whole)))",
+      "table of (table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed",
@@ -7224,6 +10979,24 @@
   },
   "shapes_with_attributes(of, shapes)~292f3c": {
    "contains": [],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal or whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_acute",
     "cnt.listed",
@@ -7242,6 +11015,24 @@
    "contains": [
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (list of whole or writing) or whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_right",
     "cnt.listed",
@@ -7261,6 +11052,28 @@
    "contains": [
     "symmetry_lines(figure)~7cdf84"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (list of whole or writing)",
+      "table of whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of (list of decimal) or (list of decimal or whole) or (list of whole)))) or (table of (list of (list of whole)))",
+      "table of (table of (list of (list of (list of decimal) or (list of whole))) or (list of (list of (list of whole)))) or (table of (list of (list of whole))) or (table of (table of whole))",
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (table of (list of (list of decimal) or (list of decimal or whole))) or (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "cnt.listed",
     "test.meets"
@@ -7279,6 +11092,26 @@
   },
   "shapes_with_attributes(of, shapes)~6c2669": {
    "contains": [],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (list of whole or writing)"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal or whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal) or (list of decimal or whole))) or (table of (list of (list of whole)))",
+      "table of (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "ang.is_obtuse",
     "cnt.listed",
@@ -7304,6 +11137,24 @@
    "contains": [
     "count_corners(shape)~a0271b"
    ],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (list of whole or writing) or whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of whole)))"
+     ]
+    }
+   },
    "own_steps": [
     "geo.perpendicular_pairs",
     "test.meets"
@@ -7321,6 +11172,28 @@
    "contains": [
     "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
+   "givens": {
+    "P": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole)) or (table of mixed or writing) or whole",
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole)) or (table of whole or writing) or whole",
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed or whole or writing) or whole",
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of writing) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.stated_symmetry"
    ],
@@ -7344,6 +11217,26 @@
     "quotient_ab(a, b)#3",
     "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
+   "givens": {
+    "P": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole)) or (table of mixed or writing) or whole",
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed or whole or writing) or whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.stated_symmetry"
    ],
@@ -7359,6 +11252,25 @@
   },
   "side_from_perimeter_attributes(P, shape)~7b75be": {
    "contains": [],
+   "givens": {
+    "P": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of whole or writing)"
+     ]
+    }
+   },
    "own_steps": [
     "geo.mirror_sides"
    ],
@@ -7373,6 +11285,25 @@
   },
   "sides_parallel(pair, shape)": {
    "contains": [],
+   "givens": {
+    "pair": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    },
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole)) or (list of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "geo.are_parallel"
    ],
@@ -7391,6 +11322,25 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "target": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "eq.with_signs",
     "frac.whole_as",
@@ -7409,6 +11359,17 @@
   },
   "square_side_from_perimeter(P)": {
    "contains": [],
+   "givens": {
+    "P": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "geo.side_count"
    ],
@@ -7428,6 +11389,38 @@
     "choose:expr_equal_test(left, right)~830812",
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "flag",
+      "whole"
+     ]
+    },
+    "sizes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction",
+      "list of fraction or mixed"
+     ]
+    },
+    "t": {
+     "sorts": [
+      "amount",
+      "number",
+      "numbers"
+     ],
+     "written": [
+      "fraction",
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as",
     "sel.choose"
@@ -7451,6 +11444,32 @@
     "measure_relation(a, b)#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "hi": {
+     "sorts": [
+      "quantity"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "lo": {
+     "sorts": [
+      "quantity"
+     ],
+     "written": [
+      "writing"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing"
+     ]
+    }
+   },
    "own_steps": [
     "dec.read"
    ],
@@ -7469,6 +11488,25 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "limit": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.decide_same",
     "frac.whole_as",
@@ -7488,6 +11526,24 @@
   },
   "symmetry_line_test(figure, line)": {
    "contains": [],
+   "givens": {
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole))"
+     ]
+    },
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "geo.folds_on"
    ],
@@ -7504,6 +11560,17 @@
    "contains": [
     "symmetry_lines(figure)~7cdf84"
    ],
+   "givens": {
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal or whole) or (list of whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole) or (list of whole))"
+     ]
+    }
+   },
    "own_steps": [
     "sel.none"
    ],
@@ -7518,6 +11585,22 @@
   },
   "symmetry_lines(figure)~7cdf84": {
    "contains": [],
+   "givens": {
+    "figure": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of (list of decimal) or (list of decimal or whole) or (list of whole)))",
+      "table of (list of (list of (list of decimal) or (list of decimal or whole)))",
+      "table of (list of (list of (list of decimal)) or (list of (list of decimal) or (list of decimal or whole) or (list of whole)))",
+      "table of (list of (list of decimal or whole))",
+      "table of (list of (list of decimal) or (list of decimal or whole))",
+      "table of (list of (list of whole))",
+      "table of (list of (list of whole)) or (list of whole) or (table of whole)"
+     ]
+    }
+   },
    "own_steps": [
     "geo.symmetry_lines",
     "sel.none"
@@ -7546,6 +11629,16 @@
   },
   "symmetry_lines_of_kind(shape)": {
    "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "geo.symmetry_of_kind"
    ],
@@ -7561,6 +11654,25 @@
   },
   "time_before(d, t)": {
    "contains": [],
+   "givens": {
+    "d": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of writing",
+      "writing"
+     ]
+    },
+    "t": {
+     "sorts": [
+      "word"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "clock.read",
     "clock.write"
@@ -7578,6 +11690,35 @@
   },
   "times_as_many_test(a, b, k)": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "test.equal"
    ],
@@ -7598,6 +11739,34 @@
     "quotient_ab(a, b)#3",
     "times_k(a, b)~f87c1d"
    ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "about": {
+     "sorts": [
+      "truth"
+     ],
+     "written": [
+      "flag"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "rnd.nearest_quotient"
    ],
@@ -7614,6 +11783,30 @@
   },
   "times_k(a, b)~f87c1d": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number",
+      "quantity"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "amount",
+      "number",
+      "quantity"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "mcmp.find_times"
    ],
@@ -7635,6 +11828,29 @@
   },
   "times_larger(a, k)~9867d2": {
    "contains": [],
+   "givens": {
+    "a": {
+     "sorts": [
+      "amount",
+      "number",
+      "quantity",
+      "table"
+     ],
+     "written": [
+      "whole",
+      "writing"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "mcmp.find_larger"
    ],
@@ -7680,6 +11896,26 @@
    "contains": [
     "quotient_ab(a, b)#3"
    ],
+   "givens": {
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "p": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.of_parts"
    ],
@@ -7701,6 +11937,26 @@
   },
   "times_missing_whole(p, x)": {
    "contains": [],
+   "givens": {
+    "p": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "div.one"
    ],
@@ -7719,6 +11975,26 @@
   },
   "times_smaller(b, k)": {
    "contains": [],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "mcmp.find_smaller"
    ],
@@ -7747,6 +12023,17 @@
   },
   "to_decimal(x)": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "dec.write"
    ],
@@ -7772,6 +12059,17 @@
    "contains": [
     "k_times_x(k, x)~5f116d"
    ],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "ang.full_turn"
    ],
@@ -7791,6 +12089,26 @@
   },
   "units_in(n, u)": {
    "contains": [],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "u": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
    "own_steps": [
     "div.self",
     "pv.count_units",
@@ -7830,6 +12148,26 @@
    "contains": [
     "divides_test(k, n)"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "sizes": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "list of whole"
+     ]
+    }
+   },
    "own_steps": [
     "sel.none"
    ],
@@ -7850,6 +12188,17 @@
   },
   "whole_times_unit(x)": {
    "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.as_unit_times"
    ],
@@ -7872,6 +12221,25 @@
     "from_expanded(terms)",
     "measure_relation(a, b)#1"
    ],
+   "givens": {
+    "n": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "words": {
+     "sorts": [
+      "words"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
    "own_steps": [
     "name.periods",
     "name.read",
@@ -7892,6 +12260,26 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.whole_as"
    ],
@@ -7910,6 +12298,26 @@
     "measure_relation(a, b)#1",
     "product(a, b)#1"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "frac.cmp_like",
     "frac.decide_scale_first"
@@ -7930,6 +12338,26 @@
    "contains": [
     "choose:frac_xy_relation(x, y)"
    ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
    "own_steps": [
     "mul.double"
    ],

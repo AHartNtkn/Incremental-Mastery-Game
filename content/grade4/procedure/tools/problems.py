@@ -1,82 +1,66 @@
-"""Each skill's problems: the finite set the game poses for one DAG node (P, "A skill's problems").
+"""Each skill's problems (P, "A skill's problems"), and the handoff that solves a problem writer's own givens.
 
-    python3 tools/problems.py [node ...]     (from content/grade4/procedure; writes solved/<node>.json)
+    python3 tools/problems.py solve <node> '<givens as JSON>'     one problem: what the writer may see of it
+    python3 tools/problems.py [node ...]                          the problems stage: writes solved/<node>.json
+
+(from content/grade4/procedure). The skill side runs both; the making side (procedure/tasks.md, job 5) calls
+them and reads only what they print and solved/. This tool reads the skill side's solver (tools/collected*.py)
+and its sorting of the collected problems (procedure/dag.py), and prints of them only what crosses the wall
+(procedure/tasks.md, "What crosses between them"): the worked solutions of the writer's own givens, the
+problem's needs, and whether its givens match a collected problem, yes or no. It never prints a family, a
+form's name, a collected value or a collected problem's wording.
 
 A skill's problems are written for it in problems/<node>.json:
 
-    {"node": "<node id>", "problems": [{"inputs": [...], "why": "..."}, ...]}
+    {"node": "<node id>", "problems": [{"givens": {...}, "why": "..."}, ...]}
 
-for a node that is one step posed alone (the step's inputs, or for a problem that asks several steps of the
-skill at once its `page` and `steps`, as solve_steps reads them; `result` too where the step's production
-has no `run` that computes it, and the production's check then accepts it; `options` and `feature` where
-the step's definition leaves them to each problem, skills.json), and
+`givens` are the problem's givens as a page writes them, one per name the skill takes (skills.json `takes`),
+each written as skills.json `givens[name].written` says (a fraction as "3/4", a mixed number as "2 1/4", a
+whole number as 1250 or "1,250"). `why` says what the problem is for: the case it shows, the wrong method it
+is there to catch.
 
-    {"node": "aux:<key>", "problems": [{"kind": "...", "host": {...}, "method": "...", "at": 0, "why": "..."}, ...]}
+For each problem the tool works the skill's taught method on the givens, as the trace stage works a collected
+problem (tools/build.py: the form's solution, every step step-checked as it is written, and the choices no
+learner can get wrong left out as they are among the collected problems), sorts the worked solutions by the
+graph's own rules (procedure/dag.py Classifier), and checks the problem against "A skill's problems":
 
-for a where-step (a host problem the writer made up, tools/writer_hosts.py, the taught method worked on it,
-and which of the method's choices is posed). `why` says what the problem
-is for: the case it shows, the wrong method it is there to catch.
-
-This tool writes nothing a writer types. For every problem it builds the worked solutions by the taught
-methods (tools/teacher.py, every step step-checked as it is written) and checks the problem against the
-locked section, refusing it loudly with the reason, for the writer to rewrite:
-
-  - Made for this skill: each problem has its own prerequisite skills, the node's own and any others its
-    worked solutions use (procedure/prereqs.py needs_of computes them and they are stored with the problem
-    as `needs`, the skills beyond the node's own prerequisites; the game poses it only once all are
-    learned), and it is not already a problem of a skill in that set.
-  - It must take the skill to pass: no well-known wrong method of the skill (wrong.py, each with its
-    source) reaches a passing answer on it.
-  - The checker accepts the worked answer and refuses some perturbation of it.
+  - Made for this skill: a worked solution of it uses this skill's method (for a choice between methods: it
+    is a problem of the form the choice is made for). Its own prerequisites are the skills its worked
+    solutions use beyond the skill's own (procedure/prereqs.py needs_of), stored as `needs`; the game poses
+    it only once all are learned. A problem one of whose prerequisites contains the skill is refused.
+  - It must take the skill to pass: the skill's checker accepts the worked answer and refuses some change of
+    it, and no well-known wrong method of the skill listed in wrong.py passes it more often than guessing may
+    (MAX_GUESS).
+  - It is not a sampled problem: its givens, as its solution works on them, are compared by digest with every
+    skill's `sampled` (procedure/definitions.py), so the collected problems are never read.
   - No problem repeats another of the set.
 
-Over the set it reports, without refusing:
+Over the set the stage reports, without refusing, the skill's cases no problem shows (how its givens are
+written together with the skills its solutions use, and each outcome of each of its own decisions, as the
+collected problems show them), and SHORT by n where a player who has just opened the lesson and learns
+nothing more can be posed fewer than POOL_PROBLEMS problems (procedure/prereqs.py floor; theory/129). Seed 1,
+the worked example, is the problem that shows the most of the skill among those the lesson can open on.
 
-  - the cases of the skill no problem shows (every unit the skill contains, every option of every
-    decision in it, every taught method), and
-  - SHORT by n where a player who has just opened the lesson and learns nothing more can be posed fewer than
-    POOL_PROBLEMS problems, at the fewest (procedure/prereqs.py floor; theory/129): where some problem needs
-    nothing beyond the node's own prerequisites, those that need nothing.
-
-The worked example (seed 1) is a problem the lesson can open on (procedure/prereqs.py least), since it is
-shown when the lesson opens.
-
-solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n.
+What the skill side computes once (the collected problems worked and sorted) is kept in .cache/, under a
+digest of everything it is computed from.
 """
-import json, math, pathlib, re, sys
+import hashlib, json, pathlib, pickle, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
+ROOT = PROC.parents[2]
 sys.path.insert(0, str(PROC))
 sys.path.insert(0, str(HERE))
-import productions as P      # noqa: E402
-import writer_hosts as WH     # noqa: E402
-import wrong as W            # noqa: E402
-sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+sys.path.insert(0, str(ROOT / "procedure"))
 import prereqs as PR         # noqa: E402
 import construct as K        # noqa: E402
+from definitions import digest  # noqa: E402
 
 SRC = PROC / "problems"
-# the skill side's handoff (procedure/definitions.py): each step posed alone
-DEFS = json.loads((PROC.parent / "skills.json").read_text())
 OUT = PROC / "solved"
-# the player-facing words for each step type (../names.json, chosen inputs written by hand): one step posed
-# alone states its goal in them, since a posing of one step has no family whose statement could say it
-NAMES = json.loads((PROC.parent / "names.json").read_text())
-
-
-def goal_of(rule):
-    """The prompt of one step posed alone: its type's name as a sentence; a where-step's, its title (the words
-    names.json gives the choice, as the dag stage writes them)."""
-    if rule.startswith("aux:"):
-        w = json.loads((PROC.parent / "dag.json").read_text())
-        w = next(n["title"] for n in w["nodes"] if n["id"] == rule)
-        return w[0].upper() + w[1:] + "."
-    w = NAMES["types"].get(rule)
-    if not w:
-        raise SystemExit(f"names.json has no words for {rule}: write its name there")
-    return w[0].upper() + w[1:] + "."
-_CONST = (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()
+CACHE = PROC / ".cache" / "handoff.pickle"
+SKILLS = json.loads((PROC.parent / "skills.json").read_text())
+_CONST = (ROOT / "game/src/core/constants.generated.ts").read_text()
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);", _CONST).group(1))
 MAX_GUESS = float(re.search(r"export const MAX_GUESS = ([\d.]+);", _CONST).group(1))
 
@@ -85,21 +69,89 @@ class Refused(Exception):
     pass
 
 
+def key(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
+
+
 def dag():
     d = json.loads((PROC.parent / "dag.json").read_text())
     return {n["id"]: n for n in d["nodes"]}, set(d["base"])
 
 
-def key(x):
-    return json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
+# ---- the skill side, computed once
+
+def _inputs_digest():
+    h = hashlib.sha256()
+    files = sorted(HERE.glob("*.py")) + [PROC / "productions.py", PROC / "checkers.py", PROC / "families.json",
+                                         PROC / "domain/collect/solve_these.json", PROC / "domain/collect/base.json",
+                                         PROC.parent / "dag.json", ROOT / "procedure/dag.py", ROOT / "procedure/construct.py"]
+    for f in files + sorted((PROC / "bank").glob("*.json")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()
 
 
-def _accepts(chk, g, w):
-    try:
-        return bool(chk(g, {}, w))
-    except Exception:
-        return False
+def _compute():
+    """What sorting one more problem needs: the collected problems worked and finished (build.finish.known, what
+    they contribute to leaving out the choices no learner can get wrong), the graph's sorting of them
+    (dag.build.classifier), and per skill the cases and decision outcomes its collected problems show."""
+    import build as B
+    import dag as D
+    fams_w, written, failed, _ = B.solve_all(B.COLLECTED)
+    B.finish(written)
+    known = B.finish.known
+    P = K.signature(PROC)
+    fams, items = D.load(PROC)
+    graph, _ = D.build(fams, items, P, "grade4")
+    C = D.build.classifier
+    stored = json.loads((PROC.parent / "dag.json").read_text())
+    if graph["nodes"] != stored["nodes"]:
+        raise SystemExit("dag.json is not the graph the collected problems give: rerun the dag stage first")
+    nodes = {n["id"]: n for n in graph["nodes"]}
+    cases, outcomes = {}, {}
+    for qid, q in items.items():
+        if not D.outside(q):
+            continue
+        fam = fams[q["family"]]
+        for r, tr in zip(C.sort(fam, q["traces"]), q["traces"]):
+            if r["skill"] is None:
+                continue
+            v = r["skill"]
+            cases.setdefault(v, set()).add((_written(fam), tuple(r["uses"])))
+            own = set(nodes[v].get("own_rules", []))
+            for s in tr["steps"]:
+                if s.get("kind") == "decision" and s["rule"] in own:
+                    outcomes.setdefault(v, set()).add((s["rule"], key(s["result"])))
+    return {"known": known, "classifier": C, "cases": cases, "outcomes": outcomes}
 
+
+def _written(fam):
+    from definitions import written_as
+    return tuple(sorted((g, written_as(n)) for g, n in (fam.get("notation") or {}).items()))
+
+
+_STATE = None
+
+
+def state():
+    global _STATE
+    if _STATE is None:
+        d = _inputs_digest()
+        if CACHE.exists():
+            try:
+                c = pickle.loads(CACHE.read_bytes())
+                if c.get("digest") == d:
+                    _STATE = c
+            except Exception:
+                pass
+        if _STATE is None:
+            _STATE = {"digest": d, **_compute()}
+            CACHE.parent.mkdir(exist_ok=True)
+            CACHE.write_bytes(pickle.dumps(_STATE))
+    return _STATE
+
+
+# ---- one problem
 
 def perturb(r):
     if isinstance(r, bool):
@@ -113,314 +165,247 @@ def perturb(r):
     return [None]
 
 
-# ---- one step posed alone
-
-def anchor_step(rule):
-    """The step as the skill's definition states it (its options and deciding feature), from skills.json."""
-    return DEFS["steps"][rule]["step"]
+def _answer(tr):
+    last = tr["answer"][5:]
+    return next(s["result"] for s in tr["steps"] if s["id"] == last)
 
 
-def solve_step(rule, prob):
-    from single_step import single_step
-    pr = P.PRODUCTIONS[rule]
-    ins = prob["inputs"]
-    if pr.get("arity") is not None and len(ins) != pr["arity"]:
-        raise Refused(f"{rule} takes {pr['arity']} inputs, not {len(ins)}")
-    if "in_bounds" in pr and not pr["in_bounds"](ins):
-        raise Refused(f"{rule} does not apply to {ins}")
-    if "run" in pr:
-        r = pr["run"](ins)
-        if "result" in prob and prob["result"] != r:
-            raise Refused(f"the written result {prob['result']!r} is not the step's {r!r}")
-    elif "result" in prob:
-        r = prob["result"]
-    elif pr.get("picks") is not None:
-        r = pr["picks"]
-    else:
-        raise Refused(f"{rule} has no run: write the result")
-    if "check" in pr and not pr["check"](ins, r):
-        raise Refused(f"{rule} refuses {r!r} on {ins}")
-    # what the definition leaves to each problem (an option set or deciding feature that differs between the
-    # step's occurrences, procedure/definitions.py) the problem states
-    defn = anchor_step(rule)
-    own = {k: prob[k] for k in ("options", "feature") if k in prob and k not in defn}
-    if defn.get("kind") == "decision" and "options" not in defn and "options" not in own:
-        raise Refused(f"{rule} is a decision whose options differ between its occurrences: write the problem's options")
-    if "options" in own and r not in own["options"]:
-        raise Refused(f"the step's result {r!r} is not one of the written options")
-    st = dict(defn, **own, id="s1", inputs=[f"given:in{i}" for i in range(len(ins))], result=r)
-    src = {"id": "x", "givens": {f"in{i}": v for i, v in enumerate(ins)},
-           "traces": [{"method": "taught", "steps": [st]}]}
-    w = single_step(("x", "taught"), st, [src])
-    g, traces = w["givens"], w["traces"]
-
-    def passes(a):
-        if "check" in pr and "run" not in pr:
-            try:
-                return bool(pr["check"](ins, a))
-            except Exception:
-                return False
-        return key(a) == key(r)
-    if all(passes(x) for x in perturb(r)) and st.get("kind") != "decision":
-        raise Refused(f"every perturbation of {r!r} is also right")
-    return g, traces, passes
+def _families_of(nid):
+    """The skill's families, read only to know which of the solver's forms to run (never printed)."""
+    C = state()["classifier"]
+    fams = {f["id"]: f for f in json.loads((PROC / "families.json").read_text())}
+    return [fams[f] for f in C.node_families.get(nid, []) if f in fams]
 
 
-def solve_steps(rule, prob):
-    """A problem that asks several steps of the skill at once (P, "The problem writer is free": getting it right
-    takes several correct decisions), scored as one result: right only when every step asked is right. `page`
-    is what the page shows, in its stated order; each of `steps` names its inputs by their places on the page
-    (and its `result` where the production has no `run`). Each step is worked as one step posed alone; an
-    answer is one result per step, in the order written."""
-    page, asked = prob.get("page"), prob.get("steps")
-    if not isinstance(page, list) or not isinstance(asked, list) or len(asked) < 2:
-        raise Refused("a problem of several steps writes its `page` and two or more `steps`")
-    if any(not isinstance(i, int) or not 0 <= i < len(page) for st in asked for i in st.get("inputs", [])):
-        raise Refused("a step's inputs name places on the page")
-    steps, checks = [], []
-    for k, st in enumerate(asked, 1):
-        one = {"inputs": [page[i] for i in st["inputs"]], **{x: st[x] for x in ("result", "options", "feature") if x in st}}
-        _, traces, passes = solve_step(rule, one)
-        s = dict(traces[0]["steps"][0], id=f"s{k}", inputs=[f"given:in{i}" for i in st["inputs"]])
-        steps.append(s)
-        checks.append(passes)
-    if len({key(sorted(st["inputs"])) for st in asked}) < len(asked):
-        raise Refused("two steps asked take the same inputs, so one answer would do for both")
-    g = {f"in{i}": v for i, v in enumerate(page)}
-    traces = [{"method": "taught", "answer": [f"step:{s['id']}" for s in steps], "steps": steps}]
-
-    def passes(a):
-        return isinstance(a, list) and len(a) == len(checks) and all(c(x) for c, x in zip(checks, a))
-    passes.each = checks
-    return g, traces, passes
-
-
-def wrong_rate(w, prob, passes):
-    """How often a wrong method passes a problem: 1 or 0 where it gives one answer, the share of its ways
-    that pass where it leaves a choice open (wrong.Any, each way equally likely). On a problem of several
-    steps it is applied to each step, reading the step's inputs first and then the rest of the page (the
-    statement it reads is the whole page), and passes the problem only where it passes every step: the
-    product of its rates."""
-    def one(arg, ok):
-        try:
-            a = w["answer"](arg)
-        except Exception:
-            return 0.0
-        if isinstance(a, W.Any):
-            return sum(1 for x in a.ways if ok(x)) / max(1, len(a.ways))
-        return float(a is not None and ok(a))
-    if "steps" not in prob:
-        return one(prob.get("inputs"), passes)
-    r = 1.0
-    for st, ok in zip(prob["steps"], passes.each):
-        rest = [v for i, v in enumerate(prob["page"]) if i not in st["inputs"]]
-        r *= one([prob["page"][i] for i in st["inputs"]] + rest, ok)
-    return r
-
-
-# ---- a where-step: choosing an operation's inputs among the work on the page (note 151 §5)
-
-def where_page(key, prob):
-    """A where-step's problem, written as a host problem, the taught method run on it and which of the
-    method's choices of `key` is posed (`at`, counted in the method's own order): the page is the host's
-    givens and every result the method wrote before the choice, each a carrier on the page (note 151 §5:
-    "every earlier step's result on the page as a given"); the posed steps are the one the choice is made
-    for, or, for a choice made for a call whose values gave the operation several steps, the call's steps up
-    to its result. Returns (page givens, posed steps, answer step id, the choice's binding)."""
-    kind, host, method, at = prob["kind"], prob["host"], prob.get("method", "taught"), prob.get("at", 0)
-    if kind not in WH.KINDS:
-        raise Refused(f"no host kind {kind!r} (tools/writer_hosts.py)")
-    try:
-        runs = dict(WH.run_all(WH.KINDS[kind][1], host))
-    except Exception as e:
-        raise Refused(f"the taught method fails on the host: {type(e).__name__}: {e}")
-    if method not in runs:
-        raise Refused(f"the host has no method {method!r} (it has {', '.join(runs)})")
-    t = runs[method]
-    hits = [(i, s) for i, s in enumerate(t.steps) if key in K.aux_keys(s)]
-    if at >= len(hits):
-        raise Refused(f"the method makes the choice {key} {len(hits)} times on this host, not {at + 1}")
-    i, st = hits[at]
-    b = next(a for a in (st["aux"] if isinstance(st["aux"], list) else [st["aux"]]) if K._aux_one(st, a) == key)
-    span = (b.get("call") or {}).get("span", 1)
-    posed = [dict(x) for x in t.steps[i:i + span]]
-    used = {k_ for x in posed for k_ in K.aux_keys(x)}
-    page = dict(t.givens)
-    for x in t.steps[:i]:
-        if x["id"] in page:
-            raise Refused(f"a given is named like the step {x['id']}")
-        page[x["id"]] = x["result"]
-    inside = {x["id"] for x in posed}
-    for x in posed:
-        x["inputs"] = [r if r.startswith(("given:", "place:")) or r.partition("#")[0][5:] in inside
-                       else "given:" + r[5:] for r in x["inputs"]]
-        x.pop("aux", None)
-        if "after" in x:
-            x["after"] = [a for a in x["after"] if a[5:] in inside]
-            if not x["after"]:
-                del x["after"]
-    out = (b.get("call") or {}).get("out")
-    ans_id = out[5:] if out and out.startswith("step:") and out.partition("#")[0][5:] in inside and "#" not in out else posed[-1]["id"]
-    return page, posed, ans_id, used, b
-
-
-def solve_where(key, prob):
-    page, posed, ans_id, used, b = where_page(key, prob)
-    r = next(x["result"] for x in posed if x["id"] == ans_id)
-    traces = [{"method": "taught", "answer": f"step:{ans_id}", "steps": posed, "choices": sorted(used)}]
-    # what the choice took and the operation it was for, for the writer's tools (not stored)
-    solve_where.last = {"op": b.get("op") or posed[0]["rule"],
-                        "inputs": [r if not r.startswith("step:") else "given:" + r[5:] for r in (b.get("call") or {}).get("inputs", posed[0]["inputs"])]
-                        if b.get("call") else posed[0]["inputs"]}
-
-    def passes(a):
-        return json.dumps(a, sort_keys=True, default=str) == json.dumps(r, sort_keys=True, default=str)
-    return page, traces, passes
-
-
-# ---- what the record needs over the set (P §7.18 rule 12: every per-template property the build needs is
-# computed over the problems the game poses)
-
-def runs(vals):
-    """A set of whole numbers as its maximal runs [[lo, hi], ...], ascending."""
-    out = []
-    for v in sorted(vals):
-        if out and v == out[-1][1] + 1:
-            out[-1][1] = v
-        else:
-            out.append([v, v])
-    return out
-
-
-def posed(nodes=None):
-    """Every problem the game poses, in the bank's format, from solved/: {id: <family>@<seed>, family, node,
-    givens, traces}, and for one step posed alone the step's anchor (its definition: which step it is and
-    where its product sits), never the anchor's inputs."""
-    out = []
-    for f in sorted(OUT.glob("*.json")) if OUT.exists() else []:
-        d = json.loads(f.read_text())
-        if nodes is not None and d["node"] not in nodes:
+def solve(nid, givens):
+    """The worked solutions of a writer's givens for skill `nid`, sorted and checked. Returns a record:
+    {"givens": as the solution works on them, "traces": the worked solutions of this skill, "needs",
+    "sampled": bool, "checker": name, "others": [other skills' methods that also solve it]}; raises Refused."""
+    import build as B
+    import collected
+    nodes, base = dag()
+    if nid not in nodes:
+        raise Refused(f"no skill {nid!r} in dag.json")
+    st = state()
+    C = st["classifier"]
+    if not isinstance(givens, dict):
+        raise Refused("givens are an object, one entry per name the skill takes")
+    takes = SKILLS["skills"][nid].get("takes")
+    fams = _families_of(nid)
+    want = sorted(takes) if takes else None
+    forms = sorted({f["id"].split("(")[0] for f in fams if sorted(f["givens"]) == sorted(givens)})
+    if not forms:
+        names = sorted({", ".join(sorted(f["givens"])) for f in fams})
+        raise Refused(f"the skill's problems give {' or '.join(f'({n})' for n in names) if names else want}, "
+                      f"not ({', '.join(sorted(givens))})")
+    tried, why = [], []
+    known_written = {_written(f) for f in fams}
+    for name in forms:
+        fam = B.family_of({"form": name, "givens": givens, "asks": None})[2]
+        if _written(fam) not in known_written:
+            exp = sorted({f"({', '.join(f'{g}: {w}' for g, w in wr)})" for wr in known_written})
+            why.append(f"its givens are written ({', '.join(f'{g}: {w}' for g, w in _written(fam))}), not as this "
+                       f"skill's problems write them: {' or '.join(exp)}")
             continue
-        extra = {"written_anchor": d["family"][5:]} if d["family"].startswith("step:") else {}
-        for s in d["seeds"]:
-            out.append({"id": f"{d['family']}@{s['seed']}", "family": d["family"], "node": d["node"],
-                        "givens": s["givens"], "traces": s["traces"], **extra})
+        try:
+            g = collected.FORMS[name].prepare(givens)
+            ts = list(collected.FORMS[name].solve_all(g))
+        except Exception as e:
+            why.append(f"the taught method cannot work these givens: {type(e).__name__}: {e}")
+            continue
+        q = {"id": "new", "givens": g}
+        try:
+            B.finish([(q, ts)], st["known"])
+        except ValueError as e:
+            why.append(str(e))
+            continue
+        tried.append((fam, q, C.sort(fam, q["traces"])))
+    if not tried:
+        raise Refused("; ".join(dict.fromkeys(why)))
+    choice = C.choice_form.get(nid)
+    for fam, q, sorted_ in tried:
+        unknown = sorted({u for r in sorted_ for u in r["unknown"]})
+        if choice is not None:
+            import dag as D
+            mine = [i for i in range(len(sorted_))] if D.form_of(fam) == choice else []
+        else:
+            mine = [i for i, r in enumerate(sorted_) if r["skill"] == nid]
+        if not mine:
+            continue
+        if unknown:
+            raise Refused("its worked solution goes beyond the graph: " + "; ".join(unknown))
+        used = {nid} | {u for i in mine for u in sorted_[i]["uses"]} | {sorted_[i]["skill"] for i in mine if sorted_[i]["skill"]}
+        try:
+            needs, inside = PR.needs_of(nodes, base, nid, used)
+        except PR.Refused as e:
+            raise Refused(str(e))
+        traces = [q["traces"][i] for i in mine]
+        return {"givens": q["givens"], "traces": traces, "needs": needs, "checker": fam["checker"],
+                "sampled": digest(q["givens"]) in _sampled(),
+                "others": sorted({r["skill"] for i, r in enumerate(sorted_) if i not in mine and r["skill"]}),
+                "written": _written(fam), "uses": sorted(used - {nid})}
+    # not this skill's: say what it is instead, in the graph's own names
+    got = sorted({r["skill"] for _, _, rs in tried for r in rs if r["skill"]})
+    if got:
+        raise Refused(f"its worked solutions are problems of {', '.join(got)}, not of {nid}")
+    raise Refused("its worked solutions only use other skills one after another (practice of them, "
+                  "P \"When a combination is its own skill\"), with nothing of this skill's own")
+
+
+_SAMPLED = None
+_LIB = None
+
+
+def _library():
+    global _LIB
+    if _LIB is None:
+        _LIB = K.signature(PROC)
+    return _LIB
+
+
+def _sampled():
+    global _SAMPLED
+    if _SAMPLED is None:
+        _SAMPLED = {d for v in SKILLS["skills"].values() for d in v.get("sampled", [])}
+    return _SAMPLED
+
+
+def checks(nid, givens, rec):
+    """The locked checks on one solved problem ("It must take the skill to pass"); raises Refused."""
+    import wrong as W
+    P = _library()
+    chk = P.CHECKERS.get(rec["checker"])
+    g = rec["givens"]
+
+    def passes(a):
+        try:
+            return bool(chk(g, {}, a))
+        except Exception:
+            return False
+    for tr in rec["traces"]:
+        a = _answer(tr)
+        if not passes(a):
+            raise Refused(f"the skill's checker refuses the worked answer of method {tr['method']!r}")
+        if all(passes(x) for x in perturb(a)):
+            raise Refused(f"every change tried of the answer {a!r} is also accepted, so it can be passed without the skill")
+    for w in W.WRONG.get(nid, []):
+        try:
+            a = w["answer"](givens)
+        except Exception:
+            continue
+        rate = (sum(1 for x in a.ways if passes(x)) / max(1, len(a.ways))) if isinstance(a, W.Any) else float(a is not None and passes(a))
+        if rate > MAX_GUESS:
+            raise Refused(f"the wrong method '{w['name']}' passes it" + (f" {rate:.3g} of the time, above {MAX_GUESS}" if rate < 1 else ""))
+
+
+def handoff(nid, givens):
+    """What the writer may see of one problem: the worked solutions of their givens, its needs, and whether it
+    matches a sampled problem; or why it is refused."""
+    try:
+        rec = solve(nid, givens)
+    except Refused as e:
+        return {"skill": nid, "ok": False, "refused": str(e)}
+    out = {"skill": nid, "ok": True, "needs": rec["needs"], "sampled": rec["sampled"],
+           "worked": {"givens": rec["givens"], "traces": rec["traces"]}}
+    if rec["others"]:
+        out["also_solved_by"] = rec["others"]
+    try:
+        checks(nid, givens, rec)
+    except Refused as e:
+        out["ok"], out["refused"] = False, str(e)
+    if rec["sampled"]:
+        out["ok"], out["refused"] = False, "it matches a sampled problem, which the game never poses"
     return out
 
 
 # ---- the set
 
-def cases_of(node, nodes, traces_by_seed):
-    """The skill's cases and the seeds that show each: every unit it contains, every option of every
-    decision in it, every taught method. A where-step's own choice is shown by every problem of it (each is
-    that choice made), and a choice's decision options are those of the step it is defined on."""
-    want = {}
-    units = set(node["components"]) | ({node["newUnit"]} if not node["composite"] else set())
-    rule_of = {}
-    for u in units:
-        want[f"unit {u}"] = []
-        d = anchor_step(u) if u in DEFS["steps"] else {}
-        rule_of[u] = d.get("rule", u)
-        for opt in d.get("options", []):
-            want[f"{u} → {opt}"] = []
-    for seed, traces in traces_by_seed.items():
-        for tr in traces:
-            want.setdefault(f"method {tr['method']}", []).append(seed)
-            shown = {s["rule"] for s in tr["steps"]} | set(tr.get("choices", []))
-            if node["newUnit"].startswith("aux:"):
-                shown.add(node["newUnit"])
-            for u in units:
-                if u in shown and seed not in want[f"unit {u}"]:
-                    want[f"unit {u}"].append(seed)
-            for s in tr["steps"]:
-                if s.get("kind") == "decision":
-                    for u in units:
-                        if rule_of[u] == s["rule"] and (u == s["rule"] or u in shown):
-                            k = f"{u} → {s['result']}"
-                            if k in want and seed not in want[k]:
-                                want[k].append(seed)
-    return want
-
-
-def build(nid, nodes, base):
-    node = nodes[nid]
+def build_set(nid, nodes):
     src = json.loads((SRC / f"{nid}.json").read_text())
     if src.get("node") != nid:
         raise SystemExit(f"problems/{nid}.json: names node {src.get('node')!r}")
-    fid = node["families"][0]
-    if node["composite"] or not fid.startswith("step:"):
-        raise SystemExit(f"{nid}: not one step posed alone; every grade 4 skill is one (dag.json)")
-    step = True
-    wrongs = W.WRONG.get(nid, [])
-    seeds, seen, refused = [], set(), []
+    seeds, seen, refused, shown = [], set(), [], []
     for i, p in enumerate(src["problems"], 1):
+        g = p.get("givens")
         try:
-            if node["newUnit"].startswith("aux:"):
-                g, traces, passes = solve_where(node["newUnit"], p)
-                k = key([p["kind"], p["host"], p.get("method", "taught"), p.get("at", 0)])
-            elif "steps" in p:
-                g, traces, passes = solve_steps(node["newUnit"], p)
-                k = key([p["page"], [st["inputs"] for st in p["steps"]]])
-            else:
-                g, traces, passes = solve_step(node["newUnit"], p)
-                k = key(p["inputs"])
+            rec = solve(nid, g)
+            checks(nid, g, rec)
+            if rec["sampled"]:
+                raise Refused("it matches a sampled problem, which the game never poses")
+            k = key(rec["givens"])
             if k in seen:
                 raise Refused("it repeats an earlier problem of the set")
-            # the problem's own prerequisites: every skill any of its worked solutions uses
-            try:
-                needs, inside = PR.needs_of(nodes, base, nid, {s["rule"] for tr in traces for s in tr["steps"]}
-                                            | {k_ for tr in traces for k_ in tr.get("choices", [])})
-            except PR.Refused as e:
-                raise Refused(str(e))
-            if node["composite"]:
-                for tr in traces:
-                    used = {s["rule"] for s in tr["steps"]}
-                    for y in (nodes[x] for x in sorted(inside) if nodes[x]["composite"]):
-                        if used <= set(y["components"]) | base:
-                            raise Refused(f"method {tr['method']!r} is a problem of {y['id']}, which is in the problem's prerequisites")
-            for w in wrongs:
-                hit = wrong_rate(w, p, passes)
-                # a wrong method passes as often as its ways that pass, and may do so no more often than
-                # guessing may (MAX_GUESS); one that gives one answer passes always or never
-                if hit > MAX_GUESS:
-                    raise Refused(f"the wrong method '{w['name']}' passes it" + (f" {hit:.3g} of the time, above {MAX_GUESS}" if hit < 1 else ""))
             seen.add(k)
-            seeds.append({"seed": len(seeds) + 1, "givens": g, "traces": traces, "why": p.get("why", ""),
-                          **({"posed": {"requested": goal_of(node["newUnit"])}} if step else {}), **({"needs": needs} if needs else {})})
+            seeds.append({"seed": len(seeds) + 1, "givens": rec["givens"], "traces": rec["traces"], "why": p.get("why", ""),
+                          **({"needs": rec["needs"]} if rec["needs"] else {})})
+            shown.append(rec)
         except Refused as e:
-            refused.append(f"problem {i} {json.dumps(p.get('inputs', p.get('page', p.get('givens'))), ensure_ascii=False)}: {e}")
-    # the worked example (seed 1) is the problem that shows the most of the skill: the most of its units and
-    # decision outcomes, among those the lesson can open on; the rest keep the order written
-    def shows(e):
-        return len({(st["rule"], st["result"] if st.get("kind") == "decision" else None) for tr in e["traces"] for st in tr["steps"]})
-    # the worked example is shown when the lesson opens, so it is one of the problems the lesson can open on
-    # (procedure/prereqs.py least): one that needs nothing beyond the skill's own prerequisites where any does
-    own = PR.least([e.get("needs") for e in seeds])
-    if own:
-        first = max(own, key=lambda i: (shows(seeds[i]), -i))
-        seeds = [seeds[first]] + seeds[:first] + seeds[first + 1:]
-        for k, e in enumerate(seeds, 1):
-            e["seed"] = k
-    cases = cases_of(node, nodes, {s["seed"]: s["traces"] for s in seeds})
-    return {"node": nid, "family": fid, "seeds": seeds,
-            "uncovered": sorted(c for c, v in cases.items() if not v),
-            "wrong": [w["name"] for w in wrongs],
-            **({"short": POOL_PROBLEMS - posable} if (posable := PR.floor([e.get("needs") for e in seeds])) < POOL_PROBLEMS else {})}, refused
+            refused.append(f"problem {i} {json.dumps(g, ensure_ascii=False)}: {e}")
+    own = set(nodes[nid].get("own_rules", []))
+
+    def shows(k):
+        r = shown[k]
+        return len({(s["rule"], key(s["result"]) if s.get("kind") == "decision" else None)
+                    for tr in r["traces"] for s in tr["steps"] if s["rule"] in own})
+    first = PR.least([e.get("needs") for e in seeds])
+    if first:
+        f = max(first, key=lambda i: (shows(i), -i))
+        order = [f] + [i for i in range(len(seeds)) if i != f]
+        seeds, shown = [seeds[i] for i in order], [shown[i] for i in order]
+        for n, e in enumerate(seeds, 1):
+            e["seed"] = n
+    st = state()
+    have_cases = {(r["written"], tuple(r["uses"])) for r in shown}
+    have_out = {(s["rule"], key(s["result"])) for r in shown for tr in r["traces"] for s in tr["steps"]
+                if s.get("kind") == "decision" and s["rule"] in own}
+    uncovered = sorted(f"givens written ({', '.join(f'{g}: {w}' for g, w in wr)}), using {', '.join(us) if us else 'no other skill'}"
+                       for wr, us in st["cases"].get(nid, set()) - have_cases)
+    uncovered += sorted(f"{r} → {json.loads(o)}" for r, o in st["outcomes"].get(nid, set()) - have_out)
+    posable = PR.floor([e.get("needs") for e in seeds])
+    return {"node": nid, "seeds": seeds, "uncovered": uncovered,
+            **({"short": POOL_PROBLEMS - posable} if posable < POOL_PROBLEMS else {})}, refused
+
+
+def posed(nodes=None):
+    """Every problem the game poses, from solved/: {id: <node>@<seed>, node, givens, traces}."""
+    out = []
+    for f in sorted(OUT.glob("*.json")) if OUT.exists() else []:
+        d = json.loads(f.read_text())
+        if nodes is not None and d["node"] not in nodes:
+            continue
+        for s in d["seeds"]:
+            out.append({"id": f"{d['node']}@{s['seed']}", "node": d["node"], "family": d["node"],
+                        "givens": s["givens"], "traces": s["traces"]})
+    return out
 
 
 def main(argv):
-    nodes, base = dag()
-    todo = argv or sorted(p.stem for p in SRC.glob("*.json"))
+    if argv[:1] == ["solve"]:
+        if len(argv) != 3:
+            sys.exit(__doc__)
+        try:
+            givens = json.loads(argv[2])
+        except json.JSONDecodeError as e:
+            sys.exit(f"the givens are not JSON: {e}")
+        out = handoff(argv[1], givens)
+        print(json.dumps(out, indent=1, ensure_ascii=False, default=str))
+        sys.exit(0 if out["ok"] else 1)
+    nodes, _ = dag()
+    files = {p.stem: p for p in SRC.glob("*.json")}
+    todo = argv or sorted(files)
+    stale = sorted(n for n in todo if n not in nodes)
+    for n in stale:
+        print(f"problems/{n}.json: no skill {n!r} in the graph; not built")
     OUT.mkdir(exist_ok=True)
     if not argv:
         for f in OUT.glob("*.json"):
-            if f.stem not in todo:
+            if f.stem not in files or f.stem not in nodes:
                 f.unlink()
-    bad = False
+    bad = bool(stale)
     for nid in todo:
-        if nid not in nodes:
-            raise SystemExit(f"problems/{nid}.json: no such node in the DAG")
-        rec, refused = build(nid, nodes, base)
+        if nid in stale:
+            continue
+        rec, refused = build_set(nid, nodes)
         for r in refused:
             print(f"{nid}: REFUSED {r}")
         bad |= bool(refused)
@@ -434,8 +419,8 @@ def main(argv):
             note.append(f"SHORT by {rec['short']} posable from the lesson")
         if rec["uncovered"]:
             note.append("cases no problem shows: " + "; ".join(rec["uncovered"]))
-        print(f"{nid:30} {len(rec['seeds']):>3} problems, {len(rec['wrong'])} wrong methods" + ("  " + "  ".join(note) if note else ""))
-    missing = sorted(set(nodes) - {p.stem for p in SRC.glob("*.json")})
+        print(f"{nid:30} {len(rec['seeds']):>3} problems" + ("  " + "  ".join(note) if note else ""))
+    missing = sorted(set(nodes) - set(files))
     if not argv and missing:
         print(f"{len(missing)} of {len(nodes)} skills have no problems yet")
     sys.exit(1 if bad else 0)

@@ -11,6 +11,12 @@ every number and every piece of wording from the collected problems. So for each
   contains   the skills its solutions use directly (its prerequisites in dag.json; the ones those contain follow
              from the graph)
   own_steps  the rules of the step library its solutions apply that are its own, not another skill's
+  givens     for each given it takes, what kind of value it is: `written`, how its problems write it (a whole
+             number, a fraction "n/d", a mixed number "w n/d", a decimal, other writing, a flag, or a list or
+             table of these), where the subject's families say so; and `sorts`, the step library's sorts
+             (productions.py SORTS) its values fall in once its problems' solutions work on them, where they work
+             on it under its own name. Kinds only,
+             gathered over the skill's collected problems; never a value or a key of one.
 
 and, per skill, `sampled`: the SHA-256 digest of each collected problem's givens, so a tool can answer yes or
 no to whether a new problem matches a collected one without the making side reading the collected problems.
@@ -22,6 +28,9 @@ import json
 import pathlib
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import construct  # noqa: E402
+
 
 def key(x):
     return json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
@@ -30,6 +39,27 @@ def key(x):
 def digest(givens):
     """The digest a collected problem's givens are compared by (a matching tool computes the same)."""
     return hashlib.sha256(key({k: v for k, v in givens.items() if k != "plan"}).encode()).hexdigest()
+
+
+def written_as(n):
+    """A notation (a family's record of how one given is written) in words: "whole", "list of fraction or whole"."""
+    if isinstance(n, str):
+        return n
+    if isinstance(n, list) and len(n) == 2 and n[0] in ("list", "table"):
+        inner = sorted({written_as(json.loads(x)) for x in n[1]})
+        return f"{n[0]} of " + (" or ".join(f"({x})" if " " in x else x for x in inner) if inner else "nothing")
+    return json.dumps(n)
+
+
+def kinds(P, fams, bank, families, problems, takes):
+    """What kind of value each given is, over the skill's families and collected problems (see `givens` above)."""
+    out = {}
+    for g in takes:
+        written = sorted({written_as(fams[f]["notation"][g]) for f in families if g in (fams[f].get("notation") or {})})
+        sorts = sorted({s for i in problems for v in [(bank[i].get("givens") or {}).get(g)] if v is not None
+                        for s, _ in construct.sorts_of(P, v)} - {"value"})
+        out[g] = {**({"written": written} if written else {}), **({"sorts": sorts} if sorts else {})}
+    return out
 
 
 def build(subject):
@@ -41,11 +71,17 @@ def build(subject):
     for f in sorted((proc / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         bank[q["id"]] = q
+    fams = {f["id"]: f for f in json.loads((proc / "families.json").read_text())} if (proc / "families.json").exists() else {}
+    P = construct.signature(proc)
     skills = {}
     for n in dag["nodes"]:
         d = {"contains": n["prereqs"]}
         if n["id"] in forms:
-            d.update(takes=n["takes"], produces=n["produces"], own_steps=n["own_rules"],
+            fs = [f for f in forms[n["id"]]["families"] if f in fams]
+            # a skill's own problems are those of its families; the rest of `problems` use it inside a larger one
+            own = [i for i in forms[n["id"]]["problems"] if bank[i].get("family") in set(fs)]
+            d.update(takes=n["takes"], produces=n["produces"], own_steps=n.get("own_rules", []),
+                     givens=kinds(P, fams, bank, fs, own, n["takes"]),
                      sampled=sorted({digest(bank[i].get("givens") or {}) for i in forms[n["id"]]["problems"]}))
         skills[n["id"]] = d
     return {"schema": "skill-definitions/2", "subject": dag["subject"],
