@@ -31,8 +31,7 @@ logarithm, and a course with many more skills carries many more puzzles.
 anything away: each one is something to think about between lessons (the purpose, 11-26 18:58), and adding one
 makes no other less outsized (note 95 §2). So the count is the bound.
 
-**Grade 4.** No count until its puzzles have solving minutes M_p (note 161 §6's end window is one day of income).
-Grade 4 has 10 stored puzzles, none playable on the current skill components.
+**Grade 4.** The count is reached by note 148 §8's stopping rule as puzzles are made, since it needs each puzzle's solving minutes M_p and the course's study minutes. Grade 4's skills have no components yet, so neither exists. Its 10 stored puzzles use skills the graph no longer has and are not playable.
 
 ## 4. What this changes, and what stays open
 

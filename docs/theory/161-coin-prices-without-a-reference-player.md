@@ -169,15 +169,9 @@ player studying m minutes a day, and
 the last puzzle's own days to a decent score, (1 + w_t)·M_P/m, set against one day. Unlike the other terms it
 depends on m: a player who studies less a day takes more days over the same puzzle and so needs a larger last
 bonus. A4 serves typical players from 15 minutes a day, so the bound is applied at m = 15. For a last puzzle of
-M_P = 30 minutes and w_t = 0.1 that is s_P = 0.69; the other puzzles share what is left of 1.
+M_P = 30 minutes and w_t = 0.38 that is s_P = 0.73; the other puzzles share what is left of 1.
 
-**w_t.** "Clearly longer" is longer by the Weber fraction of duration judgement. Measured fractions for intervals
-from 0.1 to 3 seconds are 0.05 to 0.12, mean about 0.1 (Haigh, Apthorp & Bizo, "The Role of Weber's Law in Human
-Time Perception"), and the fraction rises for longer intervals (Woodrow 1930, Grondin 2010, as reviewed there).
-No fraction is measured for waits of days. Why it applies: the player compares two durations, a wait and the
-time solving would take, and a wait longer by less than 0.1 is not "clearly longer" for anyone, since 0.1 is
-the finest such comparison measured. So w_t ≥ 0.1. Judgement of waits of days is likely coarser, which would
-make w_t larger and raise every s_p; until a fraction for such waits is found, 0.1 is used and that gap stands.
+**w_t.** "Clearly longer" is longer by the Weber fraction for judging durations of tens of minutes and longer: w_t = 0.38 (note 148 §7). The puzzle count this gives is note 148 §8's stopping rule.
 
 ## 7. Prices: open
 

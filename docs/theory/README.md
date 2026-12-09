@@ -132,7 +132,7 @@ Next free number: **170**.
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
 | [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most for which the leave-one-out wall holds (note 161 §6), a bound that grows with the course's study time; grade 4's count waits on puzzle solving minutes; replaces note 95 P2 |
-| [148](148-unreasonable-wait.md) | Claude's research | In progress | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |
+| [148](148-unreasonable-wait.md) | Claude's research | Method settled; days' fraction open | the leave-one-out wall's length, and through it the puzzle count (Q-PUZZLESET) and when coin buying ends |
 
 ## Coordinating the work
 
