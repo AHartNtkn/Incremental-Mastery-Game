@@ -20,7 +20,7 @@ else {
   const draw = () => root.render(
     <main id="ready" data-drops={drops}>
       <DraggableRenderer draggable={def.draggable} initialState={start}
-        width={Number(q.get("w") ?? 900)} height={Number(q.get("h") ?? 600)}
+        width={Number(q.get("w") ?? def.size?.w ?? 900)} height={Number(q.get("h") ?? def.size?.h ?? 600)}
         onDropState={(s: ComponentState) => { drops++; show(s); draw(); }} />
     </main>,
   );

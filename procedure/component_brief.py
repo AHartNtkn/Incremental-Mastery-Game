@@ -69,6 +69,8 @@ def definition(sid, d, names, P):
     lines += [
              f"- produces: a result judged by the checker `{d['produces']}`" if "produces" in d else "- produces: (none listed)",
              f"- contains: {', '.join(f'`{x}`' for x in d['contains']) or 'no other skill'}"]
+    if d.get("case_uses"):
+        lines.append(f"- some of its cases also use: {', '.join(f'`{x}`' for x in d['case_uses'])}")
     for r in d.get("own_steps", []):
         lines.append(f"- own step `{r}`: \"{names['types'].get(r, '(no words yet)')}\"; {signature(P, r)}")
     if sid.startswith("choose:"):
@@ -87,10 +89,12 @@ def brief(subject, sid):
     out += [f"- `{p}`: " + "; ".join(f"\"{t}\"" if not t.startswith(("§", "every")) else t for t in ts) for p, ts in GOVERNING]
     out += ["", "Never open: " + "; ".join(x.replace("<subject>", subject) for x in NEVER) + ".", "",
             "## The skill", "", definition(sid, d, names, P), ""]
-    if d["contains"]:
-        out += ["## The skills it contains", "",
-                "Use each one's component from the library inside yours (`call`, `drawCall`); never copy it.", ""]
-        for c in d["contains"]:
+    used = d["contains"] + [c for c in d.get("case_uses", []) if c not in d["contains"]]
+    if used:
+        out += ["## The skills it contains, and those some of its cases use", "",
+                "Use each one's component from the library inside yours (`call`, `drawCall`) wherever the method does that "
+                "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2).", ""]
+        for c in used:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
@@ -114,6 +118,25 @@ def brief(subject, sid):
     return "\n".join(out)
 
 
+def case_order(defs):
+    """The skills in an order where each comes after those it contains, and after those its cases use wherever
+    that closes no cycle; the cycles of case uses are reported on stderr."""
+    import graphlib
+    deps = {s: set(d["contains"]) for s, d in defs.items()}
+    later = []
+    for s, d in defs.items():
+        for c in d.get("case_uses", []):
+            deps[s].add(c)
+            try:
+                tuple(graphlib.TopologicalSorter(deps).static_order())
+            except graphlib.CycleError:
+                deps[s].discard(c)
+                later.append((s, c))
+    for s, c in later:
+        print(f"revisit {s} once {c} has its component (their case uses form a cycle)", file=sys.stderr)
+    return list(graphlib.TopologicalSorter(deps).static_order())
+
+
 def module_name(sid):
     """A file name for a skill id: its characters kept where a path allows them."""
     return re.sub(r"[^A-Za-z0-9_]+", "-", sid.replace("#", " m")).strip("-")
@@ -134,10 +157,10 @@ def main(argv):
     elif cmd == "todo" and not rest:
         skills, _, _ = load(subject)
         have = library_index(subject)
-        # a component uses those of the skills it contains, so they come first
-        import graphlib
-        order = graphlib.TopologicalSorter({s: d["contains"] for s, d in skills["skills"].items()}).static_order()
-        todo = [s for s in order if s not in have]
+        # a component uses those of the skills it contains, so they come first (contains is acyclic: it is the
+        # graph's edges). Skills some cases use come first too where that closes no cycle; a skill in a cycle of
+        # case uses is built without the later ones and revisited once they exist (note 169 §2).
+        todo = [s for s in case_order(skills["skills"]) if s not in have]
         print("\n".join(todo))
         print(f"{len(todo)} of {len(skills['skills'])} skills have no component", file=sys.stderr)
     else:

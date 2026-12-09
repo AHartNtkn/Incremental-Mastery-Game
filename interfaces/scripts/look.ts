@@ -24,7 +24,7 @@ try {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the preinstalled Playwright, not a dependency
   const { chromium } = createRequire(join(process.cwd(), "x.js"))("playwright") as { chromium: { launch(): Promise<any> } };
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 960, height: 660 } });
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1100 } });
   page.on("console", (m: { type(): string; text(): string }) => { if (m.type() === "error") { failed = true; console.error("console error:", m.text()); } });
   page.on("pageerror", (e: Error) => { failed = true; console.error("page error:", e.message); });
   const url = `${base}library.html?subject=${encodeURIComponent(subject)}&skill=${encodeURIComponent(skill)}&givens=${encodeURIComponent(givens)}`;
@@ -35,7 +35,7 @@ try {
     const box = await (await page.$("#ready svg")).boundingBox();
     const report = async (k: number) => {
       await page.waitForTimeout(400);
-      await page.screenshot({ path: join(out, `${k}.png`) });
+      await page.screenshot({ path: join(out, `${k}.png`), clip: { x: box.x, y: box.y, width: box.width, height: box.height } });
       const st = await page.evaluate(() => ({ state: (window as any).__STATE__, records: (window as any).__RECORDS__ }));
       console.log(JSON.stringify({ after: k, ...st }));
     };

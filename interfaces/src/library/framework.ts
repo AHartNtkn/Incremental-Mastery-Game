@@ -40,6 +40,9 @@ export interface ComponentDef<S extends ComponentState = ComponentState> {
   /** The piece that is the answer, once one has been made (interfaces/README.md: "the end state they reach
    *  is their answer"). */
   result(state: S): Value | undefined;
+  /** The canvas it is drawn on in its own interface, in pixels (900 by 600 if not given). A caller places and
+   *  scales a contained component itself, with a `<g transform>` around `drawCall`. */
+  size?: { w: number; h: number };
 }
 
 /** Any skill's component, whatever its own state's pieces (a caller holds it without knowing them). */

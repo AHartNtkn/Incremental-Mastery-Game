@@ -80,6 +80,17 @@ part of the caller's step that makes the call (P: a step that only decides what 
 to the skill whose solution contains it). It is recorded as a call record naming the contained skill and
 the values passed. When the call's own result is made, that piece is available to the caller.
 
+**A caller's layout doesn't depend on what a contained component holds.** Dragology previews each drop
+by drawing the states it could lead to and comparing where the dragged piece lands in each. If the caller
+moved or scaled a contained component by its result, a drop inside it would be previewed somewhere else
+and land nowhere. So the caller fixes where and how large the contained component is drawn, and it
+shows the call's result as a piece of its own.
+
+**A skill only some cases use is called in those cases.** A skill's cases may use a skill that its other
+cases don't (`case_uses` in skills.json). That skill isn't a prerequisite, because not every case uses it.
+Where a case does, its step is that skill's own step, so R1 of note 163 applies: the caller calls its
+component there, and never does the step itself.
+
 **A choice between methods is a component like any other.** A `choose:` skill contains the skills of the
 methods it chooses between. Its component offers each method's component, and the player's step is which
 one to call. This is the same call record, so the framework needs nothing extra for it.
@@ -103,7 +114,7 @@ In `interfaces/src/library/framework.ts`:
   order.
 - `StepRecord`: either `{kind: "own", rule, inputs, result}` or `{kind: "call", skill, at, givens}`. `at`
   is where in the state the contained component's state is held.
-- `ComponentDef<S>`: `{skill, start(givens): S, draggable: Draggable<S>, result(state): value | undefined}`.
+- `ComponentDef<S>`: `{skill, start(givens): S, draggable: Draggable<S>, result(state): value | undefined, size?}`.
 - `own(state, rule, inputs, result, next)`: the state a drop leads to, with the own-step record
   appended. A component's drag specs build their target states with it, so a drop can't change the state
   without recording the step.
