@@ -109,7 +109,10 @@
     "divides_test",
     "primes_upto"
    ],
-   "contains": [],
+   "contains": [
+    "divides_test",
+    "primes_upto"
+   ],
    "own_steps": [],
    "produces": "true or false; when false, a whole number for which it fails",
    "sampled": [
@@ -155,8 +158,12 @@
    "takes": "a drawn angle"
   },
   "angle_from_corners": {
-   "case_uses": [],
-   "contains": [],
+   "case_uses": [
+    "from_unit_counts"
+   ],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "the measure of the angle they fill",
    "sampled": [
@@ -169,9 +176,11 @@
   },
   "angle_measure_drawn": {
    "case_uses": [
-    "unit_add_sub"
+    "from_unit_counts"
    ],
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "its measure in degrees",
    "sampled": [
@@ -184,9 +193,12 @@
   },
   "angle_missing_part": {
    "case_uses": [
+    "divide",
+    "from_unit_counts"
+   ],
+   "contains": [
     "divide"
    ],
-   "contains": [],
    "own_steps": [],
    "produces": "the measure of one unknown part",
    "sampled": [
@@ -243,7 +255,7 @@
     "divide"
    ],
    "contains": [
-    "div_fact_remainder"
+    "divide"
    ],
    "own_steps": [],
    "produces": "the length of each part along the other side, and that whole side",
@@ -263,7 +275,9 @@
     "frac_add_like",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "frac_add_like"
+   ],
    "own_steps": [],
    "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
    "sampled": [
@@ -282,9 +296,7 @@
    "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
   },
   "as_whole_times_unit": {
-   "case_uses": [
-    "frac_decompose"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "the fraction as its numerator times the unit fraction of its denominator",
@@ -297,7 +309,6 @@
     "89ca37b7abc6f1a51be926968206b7b3bf15f1c0fe16f13388c8e21f5953a8f4",
     "a56d1a56b9fb2a858ce85db5511e16f353b9d56077834c7afb73972b689c8b00",
     "b6630cf2cc79da6f82084e6688067ddb768df391d3ccf417c735a696debcb448",
-    "ca05e234b0c28d1f0362c440004d46daa617b4f53b77f7726698b2a2f3847071",
     "e28b0705e1b7b65c50c63321b33f7a97f52f083bc5395aab3107a3227918fce8",
     "ef556a42ecb7569df770eac140d91c8c6a2aad8dd764e6f4b0a53a04df336a51"
    ],
@@ -318,7 +329,9 @@
    "case_uses": [
     "times_ten"
    ],
-   "contains": [],
+   "contains": [
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "a × b",
    "sampled": [
@@ -335,7 +348,6 @@
     "mixed_sub"
    ],
    "contains": [
-    "frac_sub_like",
     "frac_vs_benchmark"
    ],
    "own_steps": [],
@@ -348,16 +360,14 @@
   },
   "border_area": {
    "case_uses": [
-    "counts_units_in",
-    "factor_regroup",
+    "from_unit_counts",
     "mixed_add",
-    "product",
-    "product_partial",
-    "times_ten",
-    "unit_times_digit",
-    "whole_times_mixed"
+    "times_ten"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_add",
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "the area of the border left showing",
    "sampled": [
@@ -457,8 +467,7 @@
   "choose:frac_compare_as_mixed|frac_compare_common_denominator": {
    "case_uses": [],
    "contains": [
-    "frac_compare_as_mixed",
-    "frac_compare_common_denominator"
+    "frac_compare_as_mixed"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -501,8 +510,7 @@
   "choose:frac_compare_as_mixed|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_as_mixed",
-    "frac_compare_same_part"
+    "frac_compare_as_mixed"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -512,8 +520,7 @@
   "choose:frac_compare_benchmark|frac_compare_common_denominator": {
    "case_uses": [],
    "contains": [
-    "frac_compare_benchmark",
-    "frac_compare_common_denominator"
+    "frac_compare_benchmark"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -556,8 +563,7 @@
   "choose:frac_compare_benchmark|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_benchmark",
-    "frac_compare_same_part"
+    "frac_compare_benchmark"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -578,7 +584,6 @@
   "choose:frac_compare_common_denominator|frac_compare_number_line": {
    "case_uses": [],
    "contains": [
-    "frac_compare_common_denominator",
     "frac_compare_number_line"
    ],
    "own_steps": [],
@@ -589,8 +594,7 @@
   "choose:frac_compare_common_denominator|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_common_denominator",
-    "frac_compare_same_part"
+    "frac_compare_common_denominator"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -622,8 +626,7 @@
   "choose:frac_compare_common_numerator|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_common_numerator",
-    "frac_compare_same_part"
+    "frac_compare_common_numerator"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -633,8 +636,7 @@
   "choose:frac_compare_distance_to_one|frac_compare_same_part": {
    "case_uses": [],
    "contains": [
-    "frac_compare_distance_to_one",
-    "frac_compare_same_part"
+    "frac_compare_distance_to_one"
    ],
    "own_steps": [],
    "produces": "the method to use",
@@ -644,7 +646,6 @@
   "choose:mixed_add|mixed_add_make_one": {
    "case_uses": [],
    "contains": [
-    "mixed_add",
     "mixed_add_make_one"
    ],
    "own_steps": [],
@@ -677,7 +678,6 @@
   "choose:mixed_sub|mixed_sub_from_one": {
    "case_uses": [],
    "contains": [
-    "mixed_sub",
     "mixed_sub_from_one"
    ],
    "own_steps": [],
@@ -726,9 +726,7 @@
   "collections_compare": {
    "case_uses": [],
    "contains": [
-    "frac_compare_benchmark",
-    "to_mixed",
-    "whole_times_frac"
+    "frac_compare_benchmark"
    ],
    "own_steps": [],
    "produces": "which collection has the greater total size",
@@ -740,8 +738,7 @@
   "collections_total_vs": {
    "case_uses": [],
    "contains": [
-    "to_mixed",
-    "whole_times_frac"
+    "to_mixed"
    ],
    "own_steps": [],
    "produces": "whether its total size exceeds the limit",
@@ -767,7 +764,10 @@
     "frac_sub_like",
     "mixed_difference"
    ],
-   "contains": [],
+   "contains": [
+    "frac_sub_like",
+    "mixed_difference"
+   ],
    "own_steps": [],
    "produces": "how much the larger exceeds the smaller",
    "sampled": [
@@ -837,11 +837,13 @@
   "containers_needed": {
    "case_uses": [
     "divide",
-    "multiples_upto",
-    "product",
-    "product_partial"
+    "from_unit_counts",
+    "product"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "product"
+   ],
    "own_steps": [],
    "produces": "the least number of containers that holds every item",
    "sampled": [
@@ -883,15 +885,18 @@
   "convert": {
    "case_uses": [
     "div_fact_remainder",
+    "from_unit_counts",
     "product",
     "product_partial",
-    "times_as_many",
     "times_ten",
     "unit_ratio",
-    "unit_times_digit",
-    "unit_times_unit"
+    "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "div_fact_remainder",
+    "product_partial",
+    "unit_ratio"
+   ],
    "own_steps": [],
    "produces": "the amount in the smaller unit",
    "sampled": [
@@ -963,6 +968,7 @@
   },
   "convert+equiv_with_denominator": {
    "case_uses": [
+    "from_unit_counts",
     "product",
     "unit_ratio"
    ],
@@ -1012,10 +1018,13 @@
   "convert_compound": {
    "case_uses": [
     "convert",
+    "from_unit_counts",
     "product",
     "unit_ratio"
    ],
-   "contains": [],
+   "contains": [
+    "convert"
+   ],
    "own_steps": [],
    "produces": "the amount in the smaller unit alone",
    "sampled": [
@@ -1041,7 +1050,7 @@
     "convert"
    ],
    "contains": [
-    "unit_ratio"
+    "convert"
    ],
    "own_steps": [],
    "produces": "the amount as whole larger units with the remainder in the smaller unit",
@@ -1057,6 +1066,7 @@
     "divide"
    ],
    "contains": [
+    "divide",
     "unit_ratio"
    ],
    "own_steps": [],
@@ -1073,10 +1083,11 @@
   },
   "corner_by_fitting": {
    "case_uses": [
-    "angle_missing_part",
-    "draw_angle"
+    "angle_missing_part"
    ],
-   "contains": [],
+   "contains": [
+    "angle_missing_part"
+   ],
    "own_steps": [],
    "produces": "the measure of that corner",
    "sampled": [
@@ -1091,11 +1102,11 @@
   },
   "count_affordable": {
    "case_uses": [
-    "divide",
-    "multiples_upto",
-    "product"
+    "divide"
    ],
-   "contains": [],
+   "contains": [
+    "divide"
+   ],
    "own_steps": [],
    "produces": "the most items the money pays for",
    "sampled": [
@@ -1129,9 +1140,7 @@
    "takes": "a drawn polygon"
   },
   "counts_units_in": {
-   "case_uses": [
-    "times_ten"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [
     "whole_as_fraction"
@@ -1144,10 +1153,8 @@
     "636d61f903895306e1c8e9a88c24ef5d228776f809eb47953e32e16c1761f5b4",
     "72a2ff83affe3f642248a4a75bf7ab8b7f8c83c3fb61856f3c94ed5f33abf79a",
     "87de898de9ce92cd6293e49a15c9a67ab1feff33274fdc6ecd44bad92aaa4454",
-    "b1f6b6a3af3e89151f97cb2146213b54e8d7615d05f146e31d735948602c0fa0",
     "b552147c7df023108a86c8eb6dc85d80c6cd541fe5ea14c966c8960494e59724",
     "ca2dc541a7a10d8274e267c8decaf5d7a4cddd96e690c80ae99e411b25d71420",
-    "ce872aed5cfb2744aab7c42bb8cdebbe448f0fb32c178854abf37aa73d5fe4cf",
     "d038c9f307eb6369279189ac23a5589aeab1042bd1fbc66d86e0a95269cda256",
     "dbc9e1565842ce5dd7c01717aafd9be8cd7af01f3e641c30e53c429b0c021ff0",
     "df25b37c4fbeb0a4c250511e9cfcd10dc48b750e9819c2122c0151cd9d124e41",
@@ -1157,12 +1164,11 @@
   },
   "data_range": {
    "case_uses": [
-    "mixed_sub",
-    "mixed_sub_count_down",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "contains": [
-    "greatest_least"
+    "greatest_least",
+    "mixed_sub"
    ],
    "own_steps": [],
    "produces": "the largest minus the smallest",
@@ -1174,13 +1180,7 @@
    "takes": "a set of measurements"
   },
   "data_total": {
-   "case_uses": [
-    "frac_add_like",
-    "mixed_add",
-    "mixed_notation",
-    "mixed_to_fraction",
-    "to_mixed"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "their sum",
@@ -1194,7 +1194,10 @@
     "decimal_to_fraction",
     "equiv_with_denominator"
    ],
-   "contains": [],
+   "contains": [
+    "decimal_to_fraction",
+    "equiv_with_denominator"
+   ],
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -1221,7 +1224,10 @@
     "decimal_to_fraction",
     "equiv_scale"
    ],
-   "contains": [],
+   "contains": [
+    "decimal_to_fraction",
+    "equiv_scale"
+   ],
    "own_steps": [],
    "produces": "whether they are the same number",
    "sampled": [
@@ -1236,7 +1242,9 @@
    "case_uses": [
     "to_decimal"
    ],
-   "contains": [],
+   "contains": [
+    "to_decimal"
+   ],
    "own_steps": [],
    "produces": "the number as a sum of digits times place-value units, the units written as fractions, decimals or both",
    "sampled": [
@@ -1262,7 +1270,9 @@
    "case_uses": [
     "dec_compare"
    ],
-   "contains": [],
+   "contains": [
+    "dec_compare"
+   ],
    "own_steps": [],
    "produces": "the decimals in that order",
    "sampled": [
@@ -1273,37 +1283,30 @@
   },
   "dec_sum": {
    "case_uses": [
-    "decimal_to_fraction",
-    "equiv_reduce",
-    "equiv_scale",
-    "equiv_with_denominator",
-    "frac_add_like",
-    "frac_add_tenths_hundredths",
     "mixed_add",
     "mixed_add_make_one",
     "to_decimal"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_add_make_one",
+    "to_decimal"
+   ],
    "own_steps": [],
    "produces": "the total",
    "sampled": [
     "008d49411b96beab8683db28f8b7555ede410655a31e2c5fece22d2feaac93ce",
     "0e15f3a3c7184aee42a81b2aeb8446fc4fd4397ba1b5040f61f7082d4428ae25",
-    "13c37d1451ab781db269cc975944c4e62d5c8ec02f3e7b7afc897e330e39f036",
     "3712b5ca4ccb76fb274e26b110d99fcce2ca030450daac842c3250c41c34487e",
     "3cc81120c0af891c5cbe681bdde8b978c297b73d8737836c456f0048814b6577",
     "4de6c8cd47294152cabac933f23c8b73965f75d5de91978cd15afdb284083dc4",
     "5537d6927616a3b216fa40abf7bf434bb2d81484eb6a73836804a592dc354dd2",
-    "59a082803dacadcf46b3320ba19ff8bea6315a8761bba1719e880e8b4e084b93",
     "5fad2365ed208cc2fc8a6301ba8a08294db45a342098c025945a84fc3c9ce928",
-    "7c65cdd8b6efd35bf8c8b83d472a54602e0ebe602cdd21a53d805046babcc6cf",
     "8d1d5d3b3865a4e0865fc35b020b3a353ccad3ec96aaa2906ba2ce37d32288c4",
     "922e9d8ce41716bd59ab650ed6d845f98ea837c9c6d863f1ae17356495f17fb2",
     "a3cc42938f7ef4ad63d5251d0d5ca9aba683115fb461eebd87bd2cf77b294a8b",
     "a59db37cfb1e9c2464ada4a3c2d2882d2f121222add9a5bdcd7014d7ab0d4408",
     "b1156d4308ea8a494592d6529ff7a026d2223a9590956f4ccd3a1ef74d8a0628",
     "bdd48a5b964fa2a9590b336f8af2d8aa63cf8c87c01a8f58c992301262c127c9",
-    "c4fa134eb6cbd1b919f830d3631c776e5deed315b0e3dd5cd03650ed6f08e369",
     "c56393c0ee3b42b7532410729070032bf92f9c71c8b546673855c84739e78441",
     "d2531f7ecd9ebffe1c2c6d605ed86e40202294d712ce79634fda55003ac188b6",
     "d626e706c98ec764819dcc451aa861392a80761abd204f4eb9cc2d801ad6afb3",
@@ -1315,7 +1318,9 @@
    "case_uses": [
     "counts_units_in"
    ],
-   "contains": [],
+   "contains": [
+    "counts_units_in"
+   ],
    "own_steps": [],
    "produces": "how many of that unit the decimal is",
    "sampled": [
@@ -1390,7 +1395,10 @@
     "digit_value",
     "unit_times_unit"
    ],
-   "contains": [],
+   "contains": [
+    "digit_value",
+    "unit_times_unit"
+   ],
    "own_steps": [],
    "produces": "how many times its value in one is its value in the other",
    "sampled": [
@@ -1404,7 +1412,9 @@
    "case_uses": [
     "whole_compare"
    ],
-   "contains": [],
+   "contains": [
+    "whole_compare"
+   ],
    "own_steps": [],
    "produces": "a number built from the digits that rounds to the target at that unit",
    "sampled": [
@@ -1431,7 +1441,9 @@
     "from_unit_counts",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "unit_times_digit"
+   ],
    "own_steps": [],
    "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
    "sampled": [
@@ -1492,19 +1504,18 @@
   },
   "div_ten": {
    "case_uses": [
-    "counts_units_in",
-    "from_unit_counts"
+    "counts_units_in"
    ],
-   "contains": [],
+   "contains": [
+    "counts_units_in"
+   ],
    "own_steps": [],
    "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "sampled": [
-    "065c5c3f45d922292ec771b365e8232040cdfadd401c52fd7f54e99276ece8f3",
     "2cba4e2228216237fe69b3bfb3d89a5958ed3d7a2395d9f958a63a71f0476f69",
     "42106d3fe61b4647aeb4ae61815a08485bc884c5b315aab67d0d819d8032e746",
     "51f802a4f3e648be9b8f27016ab51b2ba341d70c1827967ae0f8af6dcea09b34",
-    "b8934471a48f6a34fc3b27b6645f480163083866efd3f5ef277235eabd3afcd0",
-    "c260a5577704a172f55bf4ae5fe0159c9e710824fafddfd74607a7a34e328b8e"
+    "b8934471a48f6a34fc3b27b6645f480163083866efd3f5ef277235eabd3afcd0"
    ],
    "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000"
   },
@@ -1609,7 +1620,9 @@
    "case_uses": [
     "div_fact_remainder"
    ],
-   "contains": [],
+   "contains": [
+    "div_fact_remainder"
+   ],
    "own_steps": [],
    "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
    "sampled": [
@@ -1624,7 +1637,10 @@
     "div_fact_remainder",
     "expanded"
    ],
-   "contains": [],
+   "contains": [
+    "div_fact_remainder",
+    "expanded"
+   ],
    "own_steps": [],
    "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
    "sampled": [
@@ -1647,7 +1663,6 @@
   "divide_nearby_multiple": {
    "case_uses": [],
    "contains": [
-    "counts_units_in",
     "unit_times_digit"
    ],
    "own_steps": [],
@@ -1660,11 +1675,15 @@
   },
   "divide_partial_quotients": {
    "case_uses": [
+    "from_unit_counts",
     "product",
     "times_ten",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "product",
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used",
    "sampled": [
@@ -1677,16 +1696,21 @@
   },
   "divides_test": {
    "case_uses": [
-    "div_fact_remainder",
     "divide",
     "divide_by_parts",
     "factor_regroup",
+    "from_unit_counts",
     "multiples_upto",
     "product_partial",
     "times_ten",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "divide_by_parts",
+    "multiples_upto",
+    "product_partial"
+   ],
    "own_steps": [],
    "produces": "whether the first is a factor of the second",
    "sampled": [
@@ -1764,12 +1788,9 @@
    "takes": "a line and a point on it"
   },
   "enough_for": {
-   "case_uses": [
-    "divide"
-   ],
+   "case_uses": [],
    "contains": [
-    "convert",
-    "product"
+    "convert"
    ],
    "own_steps": [],
    "produces": "whether the amount covers all of them",
@@ -1799,7 +1820,10 @@
     "mixed_to_fraction",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "mixed_to_fraction"
+   ],
    "own_steps": [],
    "produces": "whether it holds, and a right-hand side that would make it hold if not",
    "sampled": [
@@ -1858,9 +1882,7 @@
    "takes": "several fractions of which all but one are equal"
   },
   "equiv_reduce": {
-   "case_uses": [
-    "common_factor_among"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "the equal fraction with both divided by that number",
@@ -1875,7 +1897,6 @@
     "52b77ef41322919a0ccfa74787142ac1189ee919a58f1bd36984c486af8193fe",
     "5a957f5cda16bc9dca29acc2f3e3f6a273d34b9a13b34cf5727affc1e3f77540",
     "6714c50f25550b436678821953b24514171b779bad5ec11df1ed7b864ff6d72b",
-    "6787bd7ce086fa01b8a07044e112afe42cfbd61dc5d0d9d48588945adb2e2296",
     "725be92ab00b81ea3d4ea4944af60725f1c7146df3b392b493e643bff1edd6e0",
     "8f90b2ee67d67f939cbaf91b414f4bfd39f26e639f72a74a302d01ea2eff48e4",
     "99370d0d50b4812f9768a77aaf1daa186f720d8204acd1de9a3769c0c1514115",
@@ -1889,9 +1910,7 @@
    "takes": "a fraction and a number that divides both its numerator and denominator"
   },
   "equiv_scale": {
-   "case_uses": [
-    "times_ten"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "the equal fraction with numerator and denominator both multiplied by that number",
@@ -1902,7 +1921,6 @@
     "6c1d007b8a0c8869cede8764d8303365c7239404c3c0eb0e8e43cb3c217da8d7",
     "7f97401a00865515db89eb8e4b7314d76d10768115628b1a1443c1c25875fe05",
     "bd78c7b307d0e79a1e491593fa57e40d56c5d4726f9b698edbefece3f4e4816a",
-    "c05069bc65d08250de35ecb303b95ed2884c8fa962da39bf4b7968b801c5113c",
     "c38d94e76329d77adc8d584744a249fdf3510e29b6cc6482d205355c4511109b",
     "ceafd0b26d603445cfeee2a69661850ae5f353b6b96b86de982748a78a4ed25e",
     "d0d821f9ad674723fc7dde99f6a6e4ff38d859986c060e00379d51282009d93b",
@@ -1915,7 +1933,9 @@
    "case_uses": [
     "equiv_with_denominator"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_with_denominator"
+   ],
    "own_steps": [],
    "produces": "whether they are equal",
    "sampled": [
@@ -1929,21 +1949,18 @@
   },
   "equiv_with_denominator": {
    "case_uses": [
-    "as_whole_times_unit",
-    "convert",
     "div_ten",
     "equiv_reduce",
     "equiv_scale",
-    "frac_add_like",
-    "frac_decompose",
-    "mixed_notation",
-    "unit_ratio",
-    "whole_times_frac"
+    "mixed_notation"
    ],
-   "contains": [],
-   "own_steps": [
-    "whole_as_fraction"
+   "contains": [
+    "div_ten",
+    "equiv_reduce",
+    "equiv_scale",
+    "mixed_notation"
    ],
+   "own_steps": [],
    "produces": "the equal fraction with that denominator, or that none exists",
    "sampled": [
     "0246f4a382042d944986ad75146cfe4fc27b773a5d0bfef5bd38ebd5d6c5fda6",
@@ -1961,10 +1978,7 @@
     "b3626bd4b84cc5de26e91777e7fa5c15eb5286ad05ac5f2eb5fa8e1a80661198",
     "ba8f7cf27190de9c97a396e35deef5b9f52d991597ab8d7b235c8998060980e6",
     "bc0cb7a2e1ab0b5f1441195323bed4d6f958daf67f1528a9f1c9a49b5ee57a2c",
-    "c313dbe19cc01fe6ea658930b99e5a78d27e3cff20c4d21a599d0805c27fcb7b",
     "c68c01e5c3e2b3dd087b99ddc94631e94af9eec8136636fa04ee77759beb831b",
-    "c9a3472d6598add85c7b8cc8b878e6c4df6796bbad8fa49e8b4c3db7213be7e8",
-    "cf700650b46213302dcb08e48bec3e0495c9c8fedd7c30dcd51a03968cdef170",
     "dbcf7c51fbbfd848cc3b6e7e5e8ed23307bed98abdcb010285f8ab706d18797f",
     "e8b35eba6f79263c19d5f0c4cab415fd93dba12e3a154a36fedd76cb5080face"
    ],
@@ -1976,7 +1990,9 @@
     "times_ten"
    ],
    "contains": [
-    "round"
+    "div_fact_remainder",
+    "round",
+    "times_ten"
    ],
    "own_steps": [],
    "produces": "roughly how many times the second fits into the first",
@@ -2005,7 +2021,6 @@
   },
   "expr_compare": {
    "case_uses": [
-    "equiv_with_denominator",
     "factor_regroup",
     "frac_add_like",
     "frac_compare_common_denominator",
@@ -2013,7 +2028,10 @@
     "unit_add_sub",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "frac_compare_common_denominator",
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "whether they have the same value",
    "sampled": [
@@ -2030,7 +2048,9 @@
    "case_uses": [
     "divides_test"
    ],
-   "contains": [],
+   "contains": [
+    "divides_test"
+   ],
    "own_steps": [],
    "produces": "all pairs of whole numbers whose product is that number",
    "sampled": [
@@ -2045,25 +2065,17 @@
    "takes": "a whole number"
   },
   "factor_regroup": {
-   "case_uses": [
-    "divide",
-    "product",
-    "times_ten"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "the number regrouped as a product of three factors, showing more of its factors",
    "sampled": [
     "019d151ab179546e64b5cfed59fb3119df816f4940b1ec3f448fe04028e233fa",
     "2fb6ead28b456c58a174ef163543465fa3234d668a013bb4f1178f4a5374e05d",
-    "7b9654e9f372ca2c570a52973ffe4302ae21868dc8874fefb347ec8fd9b8fac3",
     "8d121572d51ae9c093260dff0b465e0c81745de108ee1bb9ee319fa52244189c",
     "9b4f1e14910b9da18dbd6fbdca1739cdb5a670c5d422670e81911e7537041cc8",
-    "9df83df69af4b92cbb1fccf36cba3ac87c7ab248ca53ece63062e5a5e2a4dd3e",
     "a1799b0a5838eae664b284081c2e3e88f69d1b215b9f89d5c1cf053ab0b20fee",
-    "acf391e04d36589feae4f4c3233cf24ef6b4796dafa3d6018ed9732cf9d818c5",
-    "bf6c5284c7c2704ce3561979ede5b0e2e37442d7b1d1d241e29797d6add604b4",
-    "dbd5b9c59f87cd416ceb5352637d6dd3dc4b850a47b66c2b56b4c4fd3fbaabd9"
+    "bf6c5284c7c2704ce3561979ede5b0e2e37442d7b1d1d241e29797d6add604b4"
    ],
    "takes": "a whole number written as a product, and a factor of one of its factors"
   },
@@ -2071,7 +2083,9 @@
    "case_uses": [
     "factor_pairs"
    ],
-   "contains": [],
+   "contains": [
+    "factor_pairs"
+   ],
    "own_steps": [],
    "produces": "all its factors",
    "sampled": [
@@ -2092,8 +2106,12 @@
    "takes": "a whole number"
   },
   "figure_angle": {
-   "case_uses": [],
-   "contains": [],
+   "case_uses": [
+    "from_unit_counts"
+   ],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "the measure of a named angle at that point",
    "sampled": [
@@ -2127,7 +2145,9 @@
     "from_expanded",
     "from_unit_counts"
    ],
-   "contains": [],
+   "contains": [
+    "from_expanded"
+   ],
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -2148,15 +2168,13 @@
   },
   "frac_add_like": {
    "case_uses": [
-    "dec_sum",
-    "equiv_reduce",
     "frac_decompose",
     "mixed_notation",
-    "to_decimal",
-    "to_mixed",
-    "whole_times_frac"
+    "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "to_mixed"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -2165,8 +2183,6 @@
     "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
     "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
     "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
-    "1b9f4a9f5c05fe93e0c7b062fc12ec281ed80b9c0292029c15484602c497ea12",
-    "24bd31b8e998e7c63303981b9973bb4abadbe290cae112b09b575e7a46802f08",
     "2a2d8b37144c2739dadae1b3290a4c937b534bdd3c9f141bed58e27557555a02",
     "305959cbbc7712a76707ad52933e2fddd454c6e4256ea0b83d645e471876e9f8",
     "3ec1ffa3170867445cf689f498ab4b36a074e7a82a400bac84b83eabcce268b5",
@@ -2178,7 +2194,6 @@
     "5dc460b4ce1f2b3b925a1e32e539d914220ea7818d5e6351b92ba9558790479c",
     "6864b207c7221e7c2cdd58c6c64075c950bb4dcb2735e93404b555fd09b9c3b6",
     "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
-    "6e30232bd10ebb05f58aee2f5fea19fdcb8a5f58a8e6169e436b091dc5f00ff0",
     "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
     "772dfc2f0fa0a4544d23299ec26ed38a77fbdcc0b8c057a7a5b9ac7790504f95",
     "91fa986e615026e032c1affb33db9567433f5c84b72cea0b641bcae35504dad6",
@@ -2199,12 +2214,15 @@
    "case_uses": [
     "frac_add_like",
     "frac_decompose",
+    "from_unit_counts",
     "mixed_notation",
     "to_decimal",
     "to_mixed"
    ],
    "contains": [
-    "equiv_with_denominator"
+    "equiv_with_denominator",
+    "frac_add_like",
+    "from_unit_counts"
    ],
    "own_steps": [],
    "produces": "their sum in hundredths, the tenths first renamed as hundredths",
@@ -2240,7 +2258,11 @@
     "ordered_factor_pairs",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "as_whole_times_unit",
+    "ordered_factor_pairs",
+    "whole_times_frac"
+   ],
    "own_steps": [],
    "produces": "ways to write it as a whole number times a fraction that is not a unit fraction",
    "sampled": [
@@ -2258,7 +2280,7 @@
     "frac_vs_benchmark"
    ],
    "contains": [
-    "to_mixed"
+    "frac_vs_benchmark"
    ],
    "own_steps": [],
    "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
@@ -2295,16 +2317,16 @@
   },
   "frac_compare_benchmark": {
    "case_uses": [
-    "benchmark_nearest",
     "equiv_reduce",
     "equiv_scale",
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "frac_sub_like",
     "frac_vs_benchmark",
     "mixed_notation"
    ],
-   "contains": [],
+   "contains": [
+    "frac_vs_benchmark"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -2319,7 +2341,6 @@
     "1eb9d01f9374a840693ce0943d757ffb22b8345b6ed96f2a957119b60880b4cf",
     "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "28f0605da4cc8d174ad22047ea4e998780688fb084399f51e67c0d92728183e3",
-    "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
     "40bf49c65625a17607862009995e8c99820c70d9b13e494daeeff1e9a27c0be0",
     "4a04b28e6cc9c0393432ed0ebcd9953c7a1d3ae0b6b248af7dbfd4cf8d9a710a",
     "4d321d6f13802a3247a2c2dac5ee976541f08acce472a36e3cb40078a7354318",
@@ -2329,7 +2350,6 @@
     "675a17ade46852243a991fffb72b4f6750f002a783b39d97d1b711521b04f268",
     "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
     "776c5bd105a6669bee428df8c32be3c0c6a2dbcead4246426ae5fd732b3ea984",
-    "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8",
     "8038c4fb4de3182b5d403bda9ed58033769ee885c9ee50931c7a7b10c05ca6c2",
     "8078fe7684629b8ac79c3e4d1da3ba0ba87a8f99b79967640d4d9f36177a5849",
     "81e376ffbfab4e439459680f70c1ec04fd19b9a5c590f356fa20ba8c4d7217d8",
@@ -2344,18 +2364,19 @@
     "c27c3896a7aef86f73f952324c984a2f8716dfb9b5d1b75f48d9bdd19c1536aa",
     "c6e7daf787dc25ec327ace172e66e774dbba529139d2d18afa3aeab4c113361e",
     "cde740c81972a9ba8fd164c24c1a5017ec5af086f61bdfe5dbfee1b4547bcc85",
+    "ce19cb65b3854df579c0fd3abde10927ddfdfd0543c77eb2be7c5ed0fcc657a1",
     "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
     "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
     "e2961c9a8c3bc16826e6411875b983a2084164e0efe9a3efa6e8ff424f4ef830",
-    "e46254ba7cdd1b36777df92daffcbea557d6c68fb0b30e6c32eb8487f8d12c2d",
     "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
     "e96f18a82609a2ff8720ba28297d480e0fe5054edb48d53da76641a78840fe31",
     "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "ee1ebbc8078ac5f11ed28bb326778371d2570bc2d36622aaebbc1b3ca1b8328b",
     "f426f0940f2148647389e5022e8628fd744c02f6143bdb8148ded4719769a81c",
     "f577fe26faafa1b56480c0fdec200ad3e3104a4e98b516142a996f560a01ed4e",
+    "fa7d068c3c90cfdee3d3dff514dfe26469c8563250d320fb2dfb4e1ed022faac",
+    "fb2b006742c78a08081044cb95ba2af667c6279f3f6b80bce8a23eac34981f01",
     "fbf7cbf445c434fa70a6753a6051ce41ac91f47b43d1627b3b7b68a740f98db3",
-    "fc6a11fa74d2cae66a959e308d4a3e77307bfb2a033f0c013ca53cd525cb3031",
     "ff6272093a5cfa8d2eb3ae9d7a7e70533fd7768d533ad366f2a527a3cbcbc7b1"
    ],
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
@@ -2370,7 +2391,12 @@
     "mixed_to_fraction",
     "product"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_with_denominator",
+    "mixed_sub",
+    "mixed_to_fraction",
+    "product"
+   ],
    "own_steps": [],
    "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
    "sampled": [
@@ -2429,11 +2455,12 @@
   "frac_compare_common_numerator": {
    "case_uses": [
     "equiv_scale",
-    "frac_add_like",
     "frac_compare_same_part",
     "mixed_sub"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sub"
+   ],
    "own_steps": [],
    "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
    "sampled": [
@@ -2458,6 +2485,8 @@
     "to_mixed"
    ],
    "contains": [
+    "equiv_with_denominator",
+    "frac_compare_same_part",
     "frac_sub_like"
    ],
    "own_steps": [],
@@ -2501,12 +2530,11 @@
   },
   "frac_decompose": {
    "case_uses": [
-    "equiv_scale",
-    "frac_add_like",
-    "mixed_notation",
-    "mixed_to_fraction"
+    "equiv_scale"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_scale"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -2524,7 +2552,6 @@
     "5c3ffbf406996ebf885676cd6e8b91aa34d7468ea9d7263f220b0ce92fc33fb1",
     "66a88f3cdcda0ab0009f882c9c76d689da0d027067599338ec77817e4d2bcb67",
     "6b0146e439af88f12e8cc644a6ce674638cb8220c48d63c6ad89c9d33124f6a9",
-    "9a460de64d107670b3fd0772e78f56caa2a58e6e5eda1b9b7e7201b2dc79ef97",
     "ad24131cf22e86c10037b862e00eb5e7552372ba6feef4f47feed0252470c34e",
     "b8f8785a2c13d32a53027d6528c57085dcac146dd1ba8ca86d3764473f06c52b",
     "c83f9d445f7354235b0f893f1e6818dfed894b8bde10143962bc588a26c981bb",
@@ -2543,7 +2570,10 @@
     "mixed_sub_count_up",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sub",
+    "mixed_sub_count_up"
+   ],
    "own_steps": [],
    "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
    "sampled": [
@@ -2561,10 +2591,15 @@
   "frac_estimate_sum": {
    "case_uses": [
     "equiv_reduce",
+    "from_unit_counts",
     "mixed_add",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_reduce",
+    "from_unit_counts",
+    "mixed_add"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -2587,7 +2622,9 @@
    "case_uses": [
     "equiv_with_denominator"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_with_denominator"
+   ],
    "own_steps": [],
    "produces": "the largest",
    "sampled": [
@@ -2611,7 +2648,9 @@
     "frac_add_like",
     "mixed_add"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_add"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -2645,7 +2684,9 @@
     "frac_add_like",
     "mixed_notation"
    ],
-   "contains": [],
+   "contains": [
+    "frac_add_like"
+   ],
    "own_steps": [],
    "produces": "the fraction shaded, taking each whole as 1",
    "sampled": [
@@ -2669,7 +2710,9 @@
     "frac_decompose",
     "mixed_sub"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sub"
+   ],
    "own_steps": [],
    "produces": "the fractions from least to greatest",
    "sampled": [
@@ -2683,10 +2726,13 @@
     "divide",
     "equiv_reduce",
     "frac_add_like",
-    "mixed_notation",
-    "to_mixed"
+    "mixed_notation"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "equiv_reduce",
+    "frac_add_like"
+   ],
    "own_steps": [],
    "produces": "the sum of every fraction with that denominator from zero up to one whole",
    "sampled": [
@@ -2706,7 +2752,9 @@
    "case_uses": [
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)",
    "sampled": [
@@ -2734,14 +2782,12 @@
   "frac_vs_benchmark": {
    "case_uses": [
     "equiv_reduce",
-    "equiv_with_denominator",
-    "frac_compare_benchmark",
     "frac_compare_common_denominator",
-    "frac_compare_same_part",
-    "to_mixed",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "frac_compare_common_denominator"
+   ],
    "own_steps": [],
    "produces": "whether the fraction is less than, equal to or greater than it",
    "sampled": [
@@ -2749,10 +2795,7 @@
     "44ed14bb397bb9d40f98f49e63f3932900d48492a3b466c5dbce59f6fea78c69",
     "6b15cef76bcdae009a94cbb856b3481ba11c41ddbeadf46dac4c1347acb8f84e",
     "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3",
-    "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd",
-    "ce19cb65b3854df579c0fd3abde10927ddfdfd0543c77eb2be7c5ed0fcc657a1",
-    "fa7d068c3c90cfdee3d3dff514dfe26469c8563250d320fb2dfb4e1ed022faac",
-    "fb2b006742c78a08081044cb95ba2af667c6279f3f6b80bce8a23eac34981f01"
+    "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd"
    ],
    "takes": "a fraction and either 1/2 or 1"
   },
@@ -2774,7 +2817,11 @@
     "to_decimal",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "compose_units",
+    "to_decimal",
+    "unit_add_sub"
+   ],
    "own_steps": [],
    "produces": "the number written with digits",
    "sampled": [
@@ -2798,8 +2845,7 @@
   "full_groups_of_total": {
    "case_uses": [],
    "contains": [
-    "convert_to_mixed",
-    "product"
+    "convert_to_mixed"
    ],
    "own_steps": [],
    "produces": "how many complete groups the combined amount makes",
@@ -2840,6 +2886,7 @@
     "divide"
    ],
    "contains": [
+    "divide",
     "product"
    ],
    "own_steps": [],
@@ -2854,18 +2901,22 @@
   },
   "groups_total": {
    "case_uses": [
-    "divide",
     "divide_by_parts",
     "frac_add_like",
+    "from_unit_counts",
     "mixed_add",
     "mixed_notation",
-    "mixed_to_fraction",
     "product",
     "product_partial",
     "to_mixed",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "divide_by_parts",
+    "mixed_add",
+    "product",
+    "product_partial"
+   ],
    "own_steps": [],
    "produces": "the total",
    "sampled": [
@@ -2911,7 +2962,9 @@
    "case_uses": [
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "unit_times_digit"
+   ],
    "own_steps": [],
    "produces": "how many degrees the hour hand turns from one to the other",
    "sampled": [
@@ -2930,7 +2983,12 @@
     "ratio_of",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "convert",
+    "divide",
+    "divide_nearby_multiple",
+    "ratio_of"
+   ],
    "own_steps": [],
    "produces": "how many pieces make the total",
    "sampled": [
@@ -2958,7 +3016,9 @@
     "from_unit_counts",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "expanded"
+   ],
    "own_steps": [],
    "produces": "the number that much smaller",
    "sampled": [
@@ -3013,7 +3073,9 @@
     "convert",
     "convert_to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "convert_to_mixed"
+   ],
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -3037,7 +3099,10 @@
     "convert_to_mixed",
     "expanded"
    ],
-   "contains": [],
+   "contains": [
+    "convert_compound",
+    "convert_to_mixed"
+   ],
    "own_steps": [],
    "produces": "the amounts in that order",
    "sampled": [
@@ -3048,7 +3113,9 @@
    "takes": "amounts of one kind in various units, and whether to go up or down"
   },
   "measure_relation_true": {
-   "case_uses": [],
+   "case_uses": [
+    "from_unit_counts"
+   ],
    "contains": [
     "convert"
    ],
@@ -3065,10 +3132,13 @@
    "case_uses": [
     "convert",
     "convert_compound",
+    "from_unit_counts",
     "mixed_sum",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sum"
+   ],
    "own_steps": [],
    "produces": "their total in that unit",
    "sampled": [
@@ -3093,10 +3163,11 @@
   },
   "measure_times": {
    "case_uses": [
-    "convert",
-    "ratio_of"
+    "convert"
    ],
-   "contains": [],
+   "contains": [
+    "convert"
+   ],
    "own_steps": [],
    "produces": "how many times the second the first is",
    "sampled": [
@@ -3133,7 +3204,9 @@
    "case_uses": [
     "divide_partial_quotients"
    ],
-   "contains": [],
+   "contains": [
+    "divide_partial_quotients"
+   ],
    "own_steps": [],
    "produces": "the unknown factor",
    "sampled": [
@@ -3145,7 +3218,6 @@
   },
   "missing_part": {
    "case_uses": [
-    "convert_compound",
     "decimal_to_fraction",
     "frac_missing_addend",
     "frac_sub_like",
@@ -3156,7 +3228,13 @@
     "to_decimal",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "decimal_to_fraction",
+    "frac_missing_addend",
+    "mixed_difference",
+    "mixed_sub",
+    "mixed_to_fraction"
+   ],
    "own_steps": [
     "mixed_rename"
    ],
@@ -3201,7 +3279,9 @@
     "mixed_notation",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "frac_add_like"
+   ],
    "own_steps": [],
    "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
    "sampled": [
@@ -3219,7 +3299,6 @@
     "ad9af0b9e9c2d40497cb1fe4ff0069ee07b708258ac94af195e56ba21f9b41e6",
     "b3c1a2ab2ee3cf659191f593e6d7470313c9725a9c43622eabc9caf0f8dbf661",
     "b7f38ec2b641b4fc14ac032af063385811a64d0e42d9f804a011d021114651c7",
-    "c0b65c2769a6c4339c2d846ddf2b7ab8c5875225082e54b6ce383cafd1b0e63b",
     "d272e8cb83555aacdc2f75e47cbee898c4cab8c9240e928ebe4db03c81bf3829",
     "ede1885369e3a93481d0a9a27730ad80243314d5e22adac37e4e2516bd614d4b",
     "f184d9cf967d4014566b89f93a3e191f812511ac9f17050c1dab05f61c1cf4ef",
@@ -3243,9 +3322,7 @@
    "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
    "sampled": [
     "30a8317dff0d548b7eb4f713f274ff170eb3dc95fbbf9988bee1ac77910c1c29",
-    "4d3d3ae1ecabaf8cf04e0f6a51a4116d67fa9256f813ea4c7fd6faf7ce4f2b9d",
     "515e71707add4974913b0bc115c352191fe12ad8bf58d58647a9f853da6737a7",
-    "6369c9ca2d78a871654c7e9af67898c7fa239777edc8812e0021cf6b0fb89bc7",
     "e95a703dc8baa16cf42b1c43365fc4ec95e969e46f48131883667e636026cb9c"
    ],
    "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
@@ -3259,7 +3336,8 @@
     "mixed_notation"
    ],
    "contains": [
-    "frac_decompose"
+    "equiv_with_denominator",
+    "mixed_add"
    ],
    "own_steps": [],
    "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
@@ -3282,7 +3360,6 @@
     "9f1d372e92fe252385a16a2b983774aa2db5c69a4bf86607da2017e3420dc5ba",
     "b0fcf7acd1247fe03713a9267be11017fe2c1d1927be5de963f982fb4c97eb6b",
     "c036bd6a5fd377eadef291c4312fdf93ef7e1f0c6ee4cf5aa8e2b9ab84539d33",
-    "c0b65c2769a6c4339c2d846ddf2b7ab8c5875225082e54b6ce383cafd1b0e63b",
     "c8afb10d6d0554b888defe62e6a9f429cb4f28ba4f7baa8945c4abcfd089600b",
     "e46659cf543ded63426414d3cb9980a5c3e4a1cf2e9359db1f2e8ce555482cd0",
     "f98ff332ef0bf8ec769146ec9b11fc5618d08fbb43bee80adcad54fc28a4d61f"
@@ -3291,13 +3368,14 @@
   },
   "mixed_difference": {
    "case_uses": [
-    "convert",
     "convert_compound",
-    "counts_units_in",
+    "from_unit_counts",
     "unit_add_sub",
     "unit_ratio"
    ],
-   "contains": [],
+   "contains": [
+    "convert_compound"
+   ],
    "own_steps": [],
    "produces": "the larger minus the smaller",
    "sampled": [
@@ -3374,7 +3452,11 @@
     "to_decimal",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "dec_order",
+    "to_decimal",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "the numbers in that order",
    "sampled": [
@@ -3397,7 +3479,11 @@
     "mixed_notation",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "frac_compare_same_part",
+    "frac_sub_like",
+    "mixed_add"
+   ],
    "own_steps": [],
    "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
@@ -3473,7 +3559,6 @@
   "mixed_sub+whole_as_fraction": {
    "case_uses": [],
    "contains": [
-    "frac_sub_like",
     "mixed_sub"
    ],
    "own_steps": [
@@ -3490,7 +3575,6 @@
   "mixed_sub_count_down": {
    "case_uses": [],
    "contains": [
-    "frac_decompose",
     "mixed_sub"
    ],
    "own_steps": [
@@ -3517,11 +3601,15 @@
   "mixed_sub_count_up": {
    "case_uses": [
     "frac_add_like",
+    "from_unit_counts",
     "mixed_add",
     "mixed_notation",
     "mixed_to_fraction"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_add",
+    "mixed_to_fraction"
+   ],
    "own_steps": [],
    "produces": "their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
    "sampled": [
@@ -3545,7 +3633,9 @@
     "mixed_notation",
     "mixed_sub"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sub"
+   ],
    "own_steps": [],
    "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
    "sampled": [
@@ -3574,9 +3664,12 @@
     "convert",
     "convert_compound",
     "convert_to_mixed",
-    "unit_add_sub"
+    "from_unit_counts"
    ],
-   "contains": [],
+   "contains": [
+    "convert_compound",
+    "convert_to_mixed"
+   ],
    "own_steps": [],
    "produces": "their total",
    "sampled": [
@@ -3637,10 +3730,13 @@
    "case_uses": [
     "as_whole_times_unit",
     "frac_add_like",
+    "from_unit_counts",
     "whole_times_frac"
    ],
    "contains": [
-    "mixed_notation"
+    "as_whole_times_unit",
+    "frac_add_like",
+    "from_unit_counts"
    ],
    "own_steps": [
     "whole_as_fraction"
@@ -3691,7 +3787,10 @@
     "coins_value_cents",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "coins_value_cents",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
    "sampled": [
@@ -3704,9 +3803,7 @@
    "takes": "numbers of pennies, dimes and quarters"
   },
   "money_missing_part": {
-   "case_uses": [
-    "counts_units_in"
-   ],
+   "case_uses": [],
    "contains": [
     "coins_value_cents"
    ],
@@ -3718,13 +3815,9 @@
    "takes": "a sum of money and a smaller one given as dollars and coins"
   },
   "money_short_of": {
-   "case_uses": [
-    "convert_compound",
-    "convert_to_mixed"
-   ],
+   "case_uses": [],
    "contains": [
-    "coins_value_cents",
-    "counts_units_in"
+    "coins_value_cents"
    ],
    "own_steps": [],
    "produces": "whether together they cover the price, and if not how much is still needed",
@@ -3736,12 +3829,14 @@
   "money_sum": {
    "case_uses": [
     "coins_value_cents",
-    "convert_to_mixed",
-    "dec_sum",
     "equiv_scale",
+    "from_unit_counts",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "coins_value_cents",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "their total in dollars, as a decimal or a fraction",
    "sampled": [
@@ -3763,7 +3858,9 @@
     "from_unit_counts",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "expanded"
+   ],
    "own_steps": [],
    "produces": "the number that much larger",
    "sampled": [
@@ -3800,7 +3897,8 @@
     "product"
    ],
    "contains": [
-    "multiples_upto"
+    "multiples_upto",
+    "product"
    ],
    "own_steps": [],
    "produces": "every digit that can be in the ones place of one of its multiples",
@@ -3864,7 +3962,12 @@
     "to_decimal",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "convert_compound",
+    "convert_to_mixed",
+    "convert_up",
+    "frac_vs_benchmark"
+   ],
    "own_steps": [],
    "produces": "where the number falls on the line",
    "sampled": [
@@ -3893,7 +3996,9 @@
     "frac_vs_benchmark",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "frac_vs_benchmark"
+   ],
    "own_steps": [],
    "produces": "each fraction placed on the line",
    "sampled": [
@@ -3923,7 +4028,10 @@
     "to_decimal",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "dec_compare",
+    "frac_add_tenths_hundredths"
+   ],
    "own_steps": [
     "mixed_rename"
    ],
@@ -3947,7 +4055,9 @@
     "expanded",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "expanded"
+   ],
    "own_steps": [],
    "produces": "the number written in words",
    "sampled": [
@@ -3977,7 +4087,10 @@
     "convert",
     "divide"
    ],
-   "contains": [],
+   "contains": [
+    "convert",
+    "divide"
+   ],
    "own_steps": [],
    "produces": "the fewest packages that hold at least that much",
    "sampled": [
@@ -4014,14 +4127,10 @@
    "takes": "a drawn polygon with labelled corners"
   },
   "part_plus_less": {
-   "case_uses": [
-    "convert_compound",
-    "convert_to_mixed",
-    "expanded",
-    "mixed_difference",
-    "unit_add_sub"
+   "case_uses": [],
+   "contains": [
+    "from_unit_counts"
    ],
-   "contains": [],
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
@@ -4035,13 +4144,14 @@
     "equiv_reduce",
     "groups_total",
     "mixed_add",
-    "mixed_add_make_one",
-    "mixed_sum",
     "product",
     "to_mixed",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "equiv_reduce",
+    "groups_total"
+   ],
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
@@ -4056,10 +4166,7 @@
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
   "pattern_contains": {
-   "case_uses": [
-    "divide",
-    "product"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "whether the number appears in the pattern, and where",
@@ -4075,7 +4182,10 @@
     "less_by",
     "more_by"
    ],
-   "contains": [],
+   "contains": [
+    "less_by",
+    "more_by"
+   ],
    "own_steps": [],
    "produces": "the missing terms",
    "sampled": [
@@ -4087,9 +4197,7 @@
    "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "pattern_next_from_terms": {
-   "case_uses": [
-    "unit_add_sub"
-   ],
+   "case_uses": [],
    "contains": [
     "less_by"
    ],
@@ -4113,9 +4221,7 @@
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a position"
   },
   "pattern_term_parity": {
-   "case_uses": [
-    "pattern_terms"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "whether the term at that position is even or odd",
@@ -4125,8 +4231,12 @@
    "takes": "the first terms of a pattern and a position"
   },
   "pattern_terms": {
-   "case_uses": [],
-   "contains": [],
+   "case_uses": [
+    "from_unit_counts"
+   ],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "that many terms of the pattern",
    "sampled": [
@@ -4145,7 +4255,9 @@
     "product",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "convert_to_mixed"
+   ],
    "own_steps": [],
    "produces": "the perimeter",
    "sampled": [
@@ -4198,7 +4310,10 @@
     "factors",
     "product"
    ],
-   "contains": [],
+   "contains": [
+    "factors",
+    "product"
+   ],
    "own_steps": [],
    "produces": "whether it is prime or composite",
    "sampled": [
@@ -4237,9 +4352,7 @@
    "takes": "several whole numbers"
   },
   "primes_upto": {
-   "case_uses": [
-    "greatest_multiple_below"
-   ],
+   "case_uses": [],
    "contains": [
     "multiples_upto"
    ],
@@ -4362,7 +4475,8 @@
     "whole_times_frac"
    ],
    "contains": [
-    "to_mixed"
+    "mixed_to_fraction",
+    "unit_times_digit"
    ],
    "own_steps": [],
    "produces": "the product as a whole number times a unit fraction, and its value",
@@ -4375,12 +4489,12 @@
   "product_partial": {
    "case_uses": [
     "expanded",
-    "from_expanded",
     "from_unit_counts",
     "times_ten"
    ],
    "contains": [
-    "unit_times_digit"
+    "expanded",
+    "times_ten"
    ],
    "own_steps": [],
    "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
@@ -4405,7 +4519,6 @@
     "7ef5e70919343b66a46a089593f9726e09f3ada15f2e69e35d3c70e5ca2332f0",
     "86194e0539b1c300200398a8e15980e010dee8a6c6f7ff92a91570160c840050",
     "8bba159346a7d5e4706ba7140418440fdc96ac597146953b41ccc1a2fd8894a4",
-    "926b3f717352154d1420563324eff63c1a73c5259e1ad1c60f3e32953a019ac8",
     "9a9205ccf546bd3e33ab38493d376825a76d255153885b815bebf3cfa7a99517",
     "9cd9d531cd8927a2a7a4142f2eb1980cc1c07c6bd99ed37ec834489b3b11bf9b",
     "a4c2b65319e5f4cf005b690a4ab3229f53c6a025c204845a96620d201fb70381",
@@ -4428,8 +4541,7 @@
     "unit_times_digit"
    ],
    "contains": [
-    "product_partial",
-    "unit_times_unit"
+    "product_partial"
    ],
    "own_steps": [
     "product_partial"
@@ -4476,7 +4588,9 @@
    "case_uses": [
     "times_ten"
    ],
-   "contains": [],
+   "contains": [
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "how many times the second the first is",
    "sampled": [
@@ -4487,10 +4601,11 @@
   },
   "rect_area_less_rects": {
    "case_uses": [
-    "product",
-    "product_partial"
+    "product"
    ],
-   "contains": [],
+   "contains": [
+    "product"
+   ],
    "own_steps": [],
    "produces": "the area not covered by them",
    "sampled": [
@@ -4506,7 +4621,10 @@
     "times_ten",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "product",
+    "product_partial"
+   ],
    "own_steps": [],
    "produces": "its area",
    "sampled": [
@@ -4538,7 +4656,9 @@
     "product_partial",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "product_partial"
+   ],
    "own_steps": [],
    "produces": "their combined area",
    "sampled": [
@@ -4551,11 +4671,14 @@
   "rect_perimeter": {
    "case_uses": [
     "convert_compound",
+    "from_unit_counts",
     "mixed_sum",
     "product",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_sum"
+   ],
    "own_steps": [],
    "produces": "its perimeter",
    "sampled": [
@@ -4598,7 +4721,10 @@
     "rect_area_lw",
     "rect_perimeter"
    ],
-   "contains": [],
+   "contains": [
+    "rect_area_lw",
+    "rect_perimeter"
+   ],
    "own_steps": [],
    "produces": "how many times the original measure the stretched one is",
    "sampled": [
@@ -4614,7 +4740,11 @@
     "divide_by_parts",
     "times_ten"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "divide_by_parts",
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "the other side",
    "sampled": [
@@ -4638,9 +4768,12 @@
   "rect_side_from_perimeter": {
    "case_uses": [
     "divide",
+    "from_unit_counts",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "divide"
+   ],
    "own_steps": [],
    "produces": "its width",
    "sampled": [
@@ -4665,11 +4798,7 @@
    "takes": "the area and perimeter of a rectangle with whole-number sides"
   },
   "rectilinear_area": {
-   "case_uses": [
-    "product",
-    "product_partial",
-    "unit_times_digit"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "its area",
@@ -4680,7 +4809,9 @@
   },
   "relation_total": {
    "case_uses": [],
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "the total of them all",
    "sampled": [
@@ -4697,17 +4828,15 @@
     "convert",
     "convert_compound",
     "convert_to_mixed",
-    "divide",
-    "equiv_with_denominator",
+    "from_unit_counts",
     "mixed_difference",
-    "mixed_sub_from_one",
     "mixed_sum",
-    "product",
-    "to_mixed",
-    "unit_times_digit",
-    "whole_times_mixed"
+    "product"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_difference",
+    "mixed_sum"
+   ],
    "own_steps": [],
    "produces": "the value of the expression in that unit",
    "sampled": [
@@ -4776,7 +4905,9 @@
     "from_unit_counts",
     "whole_compare"
    ],
-   "contains": [],
+   "contains": [
+    "whole_compare"
+   ],
    "own_steps": [],
    "produces": "the multiple of that unit nearest the number",
    "sampled": [
@@ -4904,10 +5035,11 @@
     "counts_units_in",
     "div_fact_remainder",
     "divide",
-    "divide_by_parts",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "divide"
+   ],
    "own_steps": [],
    "produces": "the size of each group and what is left over",
    "sampled": [
@@ -4932,9 +5064,12 @@
   "side_from_perimeter_attributes": {
    "case_uses": [
     "div_fact_remainder",
+    "divide",
+    "from_unit_counts"
+   ],
+   "contains": [
     "divide"
    ],
-   "contains": [],
    "own_steps": [],
    "produces": "the lengths of the sides not given",
    "sampled": [
@@ -4970,12 +5105,12 @@
   "square_side_from_perimeter": {
    "case_uses": [
     "convert",
-    "divide_by_parts",
-    "frac_add_tenths_hundredths",
-    "frac_decompose",
     "missing_factor"
    ],
-   "contains": [],
+   "contains": [
+    "convert",
+    "missing_factor"
+   ],
    "own_steps": [],
    "produces": "the length of a side",
    "sampled": [
@@ -4986,9 +5121,13 @@
   },
   "sum_vs": {
    "case_uses": [
+    "from_unit_counts",
     "mixed_add_make_one"
    ],
-   "contains": [],
+   "contains": [
+    "from_unit_counts",
+    "mixed_add_make_one"
+   ],
    "own_steps": [],
    "produces": "whether their total is below, at or above the limit",
    "sampled": [
@@ -5001,8 +5140,7 @@
    "case_uses": [],
    "contains": [
     "mixed_difference",
-    "mixed_sum",
-    "product"
+    "mixed_sum"
    ],
    "own_steps": [],
    "produces": "which list adds up to less, and by how much",
@@ -5048,21 +5186,23 @@
    "case_uses": [
     "convert",
     "convert_compound",
-    "equiv_reduce",
-    "expanded",
     "frac_add_like",
-    "frac_decompose",
     "frac_missing_addend",
     "frac_sub_like",
-    "missing_part",
+    "from_unit_counts",
     "mixed_difference",
     "mixed_notation",
     "mixed_sub",
     "mixed_sum",
-    "mixed_to_fraction",
-    "unit_add_sub"
+    "mixed_to_fraction"
    ],
-   "contains": [],
+   "contains": [
+    "frac_missing_addend",
+    "mixed_difference",
+    "mixed_sub",
+    "mixed_sum",
+    "mixed_to_fraction"
+   ],
    "own_steps": [],
    "produces": "what remains, or how far short it falls",
    "sampled": [
@@ -5093,9 +5233,12 @@
   },
   "take_away_many_estimate": {
    "case_uses": [
+    "from_unit_counts",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "an estimate of what remains, rounding every amount to that unit first",
    "sampled": [
@@ -5142,7 +5285,9 @@
     "frac_decompose",
     "to_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "frac_add_like"
+   ],
    "own_steps": [],
    "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
    "sampled": [
@@ -5159,7 +5304,9 @@
    "case_uses": [
     "mixed_difference"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_difference"
+   ],
    "own_steps": [],
    "produces": "the time that much earlier",
    "sampled": [
@@ -5170,7 +5317,6 @@
   },
   "times_as_many": {
    "case_uses": [
-    "mixed_add_make_one",
     "product",
     "product_partial",
     "times_ten",
@@ -5178,7 +5324,11 @@
     "whole_times_frac_mixed",
     "whole_times_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "product",
+    "whole_times_frac_mixed",
+    "whole_times_mixed"
+   ],
    "own_steps": [],
    "produces": "the amount that many times as large",
    "sampled": [
@@ -5211,10 +5361,11 @@
   },
   "times_as_many_find_k": {
    "case_uses": [
-    "multiples_upto",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "unit_times_digit"
+   ],
    "own_steps": [],
    "produces": "how many times the first the second is",
    "sampled": [
@@ -5232,13 +5383,12 @@
     "convert",
     "div_fact_remainder",
     "div_ten",
-    "divide",
-    "expanded",
-    "multiples_upto",
-    "times_ten",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "convert",
+    "div_ten"
+   ],
    "own_steps": [],
    "produces": "the unknown amount",
    "sampled": [
@@ -5278,11 +5428,12 @@
   },
   "times_as_many_more_than": {
    "case_uses": [
-    "mixed_sub",
     "product_partial",
     "whole_times_mixed"
    ],
-   "contains": [],
+   "contains": [
+    "whole_times_mixed"
+   ],
    "own_steps": [],
    "produces": "how much more than the amount that many times it is",
    "sampled": [
@@ -5325,7 +5476,10 @@
     "unit_times_digit",
     "unit_times_unit"
    ],
-   "contains": [],
+   "contains": [
+    "unit_times_digit",
+    "unit_times_unit"
+   ],
    "own_steps": [],
    "produces": "their product",
    "sampled": [
@@ -5365,29 +5519,18 @@
    "takes": "a whole number with more than one nonzero digit, and 10, 100 or 1,000"
   },
   "to_decimal": {
-   "case_uses": [
-    "dec_sum",
-    "mixed_notation",
-    "to_mixed"
-   ],
+   "case_uses": [],
    "contains": [],
    "own_steps": [],
    "produces": "the same number as a decimal",
    "sampled": [
     "09c3df491378a15bea1159661ca31404b810a2a0a8d3915969d1cecba5f51942",
     "10cee33bc28efaf9cfcca41f1d8cc01e1de433f5f3b5f78e77b60e98d5e773ad",
-    "1f493865234bb3fccd8fdbf28d1f54c82b887d3788fadd3cfa2c79eeada3b9d0",
     "3336a4d9bf59d170eda1ec00728f674e9f88a61010de79be91330af3c6cb8e57",
     "6123e4ac672ffac559c6104869edea4a801b7ddd48dd5b487c09d8cad0ee3633",
     "a0fbee2c02cabcca1dd2372cc7d9b2236f4c38a3c90a4f7aca1c62ac85789673",
     "ade688e6475651e3d2b4380a7145a87d454066b48dbc963eeb7d813a7c7eabea",
-    "afd9d68914b73afae3da1ba66fd6faf55ede7ab8fb5fd727f244419c1d423866",
-    "b0c56dba9c3298f2143e8295c7b337a92baaa4382ca3713985ff5d8659ac40ab",
-    "b4a01311b199da98dc99e019704d1cac0d6134cd3a202d42e7dad0ce74c0f40c",
-    "cd0ed752e452975f5b364a13d82e2999aac2034d8d6441fcbd4eb8270e26e604",
-    "ec41a2d814a4cfbbe8ea9ebdc4893dda688a8d987ebfd759ef0c09113666cb1f",
-    "efb23a5be7913407ddab548a20d94cb7f6cd869ce03626b1a1e16d64c9ef4d58",
-    "fd3466a0a097896e2af87a1e7b0e0922548a9a6c230cb6b3d737c466b4c1d0bf"
+    "cd0ed752e452975f5b364a13d82e2999aac2034d8d6441fcbd4eb8270e26e604"
    ],
    "takes": "a fraction over 10 or 100, or a mixed number with one"
   },
@@ -5397,7 +5540,8 @@
     "whole_times_frac"
    ],
    "contains": [
-    "mixed_notation"
+    "frac_decompose",
+    "whole_times_frac"
    ],
    "own_steps": [
     "whole_as_fraction"
@@ -5430,6 +5574,7 @@
   },
   "total_with_mores_estimate": {
    "case_uses": [
+    "from_unit_counts",
     "unit_add_sub"
    ],
    "contains": [
@@ -5451,7 +5596,9 @@
    "case_uses": [
     "angle_measure_drawn"
    ],
-   "contains": [],
+   "contains": [
+    "angle_measure_drawn"
+   ],
    "own_steps": [],
    "produces": "that turn in degrees",
    "sampled": [
@@ -5464,7 +5611,9 @@
    "case_uses": [
     "times_ten"
    ],
-   "contains": [],
+   "contains": [
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "the perimeter of the whole shape",
    "sampled": [
@@ -5475,21 +5624,14 @@
    "takes": "the sides of a triangle that is half of a shape folded along one of those sides"
   },
   "unit_add_sub": {
-   "case_uses": [
-    "compose_units",
-    "counts_units_in",
-    "from_unit_counts"
+   "case_uses": [],
+   "contains": [
+    "counts_units_in"
    ],
-   "contains": [],
    "own_steps": [],
    "produces": "their sum or difference, as a count of that unit and as a number",
    "sampled": [
-    "45a02c1e666a88fbda56f4ef647912362fdbda9591711db910c24d9fe6bbb36c",
-    "65e1d5b517a6dfb16d8288ac57df3ac42a7e6821141948aac7943a4411e896b6",
-    "73aa0f8431a0ded1f0485c71791442b4acdd1f825ba2be9721846566005bdfa3",
-    "c543f6991fd2f8514caaaa195d799d186fc1b7ea310837b1c17e3e2627e36063",
-    "cfcfe0ab8cf3be713d474021e1771a99ebabc7b51b4681a08e266145f4cc150c",
-    "e265add3b9888b63ae8bcb0120e7ad864591cb5babf83e145bd9788d5fa38e03"
+    "cfcfe0ab8cf3be713d474021e1771a99ebabc7b51b4681a08e266145f4cc150c"
    ],
    "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000"
   },
@@ -5519,40 +5661,39 @@
   },
   "unit_ratio": {
    "case_uses": [
-    "convert",
+    "from_unit_counts",
     "product"
    ],
-   "contains": [],
+   "contains": [
+    "product"
+   ],
    "own_steps": [],
    "produces": "how many of the smaller make one of the larger",
    "sampled": [
     "6de0c9d154fa2739f47aa7f05c9f512a6d8765e8efedce718bce44d60f16fdab",
-    "8806f562fda9ba599422531d63b1582115dec71f23ba5a1c0d602c8f2074bce0",
     "89409e0ab4885a88923eed4b2f4b3f9c605f4eca442b31fe8007f5b27901a35f",
     "8efe4d0b963935e3258a92a58cf01e40211f8f93de0411ef0c6d8c396e71460d",
-    "99ffa23a0322892cb1295fa827fe97b8b92e7d37be2856d52b1d6645115b6a2f",
     "b116d627d6e81a327627435884e6afbad013fe47cd435a81630bfea14fd3c655",
     "c99c3b65f549713aa7195b6bfdb68675dfc7723d2072ded4d6c81a00fe78a81b",
     "e82e4ee323abd54d563c064584553b7c2dc461c8c2aa1b18a4ee382d05d1d2c6",
     "f14dc3e95e1df307bd420ed42e8ab5259dcc79885c86c503f01a85a34493e354",
-    "f26b1e08a623163b2ced206b64089ac7a7bd22c99e4458c7b08ee7078c9af30d",
-    "f7f4dc92d1b4165fd1346a6232f04159a37ca602573cdac1984a7f5e02cbd24a"
+    "f26b1e08a623163b2ced206b64089ac7a7bd22c99e4458c7b08ee7078c9af30d"
    ],
    "takes": "two units measuring the same kind of thing"
   },
   "unit_times_digit": {
    "case_uses": [
     "factor_regroup",
-    "from_unit_counts",
-    "times_ten",
-    "unit_times_unit"
+    "from_unit_counts"
    ],
-   "contains": [],
+   "contains": [
+    "factor_regroup",
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "k × c of that unit, as a count of the unit and as a number",
    "sampled": [
     "05a86aa72d23d7fd853993ce5aae527a88baeb1b505d6eab0029d50cd1dd5a57",
-    "10442a46db42dc4bf64273d450b6a030fff2ef68be65e786d71f5e6c97728e55",
     "12dcee32fcc5a9bab6794063de68ae33cc48cea9e25bb5b0a0ccea0a9682f086",
     "32a5fc97549a91e7352fff2b557750ca287abbd9ac432a3889c134f6c9f2822e",
     "477b85a8e94137f35177ab43442734d5e64b5e69ae359a8c14ffcb442496336b",
@@ -5567,30 +5708,25 @@
     "885a7123ef9725a974e898cd5583b78348e838e1619319c67d5cfb4e9528b843",
     "88df83ca64493d2e12474abbfac1fc0db2f60fd1430ed35a7d9daa37bf82098d",
     "89f3e1fe5bb37f0f0c28c669bae70ab7341d4cb1833befdeceffd063e70b83ad",
-    "8a1cc32ed43e820ed1f8ee52119eaf476c91b7b4bfb2672ea905f6c36d287ce1",
-    "9700c43c54b9be3c74b81ba35af93b35b92b353618e1ba74fe128fbaa9a26cc3",
     "ad4d2af1e6bef33b8ed9cecd668f1412b50492532c3b3c86f1c6b7e33a93c95f",
     "afdb6a4e4095b669b23a835af2b16cc69ba99444cc489cdd6895b7a8165418d1",
     "b270aeac6d02c95aaa699b21f0c40a81140d412c54e8a69d2ec82764ec8906f2",
     "b4247b2df62da0090aa5db70c8ac33870f4391d294cbd92a11a470f87fea7ea2",
     "b46cfa17528b56d570aa24db84e34d22704cbf379bf77a1ce108c107972bfd11",
-    "b98dcb984e0ddd49d976299d01a73dec5615555978c50168f35338232564ca88",
     "c84f0a77706bf1ecd94016232cb80e70105ea6cface1fa237925dd95a951aa6d",
-    "da32b4fae97389ec0cbed2822f17492bb4db6b1d26d8ec7b6d63293f2c4615e7",
     "ed211247ae884a521828ba84427f6dc3d8faf5ead94a338eca93482fc0f73b3f",
     "f0cdcf3446463b12885b9fb381bae742d92861a760f84887f3f1816af6fdc06a",
-    "fa46d71b27525becadf4bb32fed512c758226088625a4a9ceb9f8a3f71b7d8d7",
-    "fb1e041426c8027a8c20be70b3213dafeaa96ec08ceb864e26835ae5a6ba1dc8"
+    "fa46d71b27525becadf4bb32fed512c758226088625a4a9ceb9f8a3f71b7d8d7"
    ],
    "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
   },
   "unit_times_unit": {
    "case_uses": [
-    "factor_regroup",
-    "from_unit_counts",
-    "unit_times_digit"
+    "from_unit_counts"
    ],
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
    "sampled": [
@@ -5601,21 +5737,18 @@
     "98013e638bee299c693baef0b53af40ba30ac8e1f682755ed35393f0f1c0d1e6",
     "9babeebe25caab4e03edf1c1e5c74b8358f0559963ba79c7786fc1bfbac7dd02",
     "9f62f2f61cc9434998a385c993f0d204ba61f55a6e37510dfbc0f1ddcaa4dd6d",
-    "a2240a4649fd63881fbace1d377e56766744ab9420deed99bf58ebfabf3c4483",
     "a8a434a1deaed4b9401090b475fd541b9d44cee2414419ef4bf619d90292acba",
     "c2aa7a992e7272eb67d249b2dc18f31b951314f7813a338532e024786ba7b6e7",
     "c5ab230ebcf1a4e1dd3c07cfc40f8f6d146e830d922618bae76372a3f78bb5c8",
     "e023df827d8158cd3008a7c5e7dd130f3806c7a2548820e6b944ca76749ed562",
-    "e11a319d4a29149334251d96d6905e8c228a7558f31ab08906c41ae0d510a77e",
-    "e376a90b698dd4acded3716e3e7ee04aa6a3c042421e52e278217f9941fce954"
+    "e11a319d4a29149334251d96d6905e8c228a7558f31ab08906c41ae0d510a77e"
    ],
    "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
   },
   "units_in": {
    "case_uses": [],
    "contains": [
-    "expanded",
-    "unit_add_sub"
+    "expanded"
    ],
    "own_steps": [],
    "produces": "how many of that unit are in the number",
@@ -5627,9 +5760,7 @@
   "units_value": {
    "case_uses": [],
    "contains": [
-    "compose_units",
-    "from_unit_counts",
-    "unit_add_sub"
+    "from_unit_counts"
    ],
    "own_steps": [],
    "produces": "what that many of the unit is worth",
@@ -5652,7 +5783,9 @@
    "case_uses": [
     "expanded"
    ],
-   "contains": [],
+   "contains": [
+    "expanded"
+   ],
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -5685,7 +5818,11 @@
     "times_ten",
     "unit_add_sub"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "product",
+    "times_ten"
+   ],
    "own_steps": [],
    "produces": "the sum of all whole numbers from the start up to it",
    "sampled": [
@@ -5697,12 +5834,11 @@
   },
   "whole_times_frac": {
    "case_uses": [
-    "equiv_reduce",
-    "mixed_notation",
-    "product",
-    "product_partial"
+    "mixed_notation"
    ],
-   "contains": [],
+   "contains": [
+    "mixed_notation"
+   ],
    "own_steps": [
     "whole_as_fraction"
    ],
@@ -5710,15 +5846,12 @@
    "sampled": [
     "0024f56331ee326d794c7eaa9328fcb8a105e8060e5d85a714a5a452d79af76a",
     "1613b6845341ce2a5888f95cf714963d009854765397ce655c32deab24c3d682",
-    "2253e54bcd4e28edc707d027f779611fed19f8e14890fe2173be9a71aaac0295",
     "343dce73fee2c6b633172af63baf98d01075cbe412b9b368d852b86ac37e549c",
     "371179cec5ed6ec89ec17bf29126d1ba3929d78c60162c3f77618efceea5040b",
     "3ee94cf064efe9a333b33ab3a240232f714647fe6da8e221bebd06b56df6f979",
     "485924f43cc5d6b112a646486fbec457eb27eeb444f5ddb1c296ac7188e04fad",
     "4db6cf3cb33903d461a690ddb79e26c915341028a4769b958ebd249389326795",
-    "4f7389b914b3b84cc05e643b89a7c42d104b98556a73bef9778a32bf6308f3b7",
     "502ec7dea1af8315dcb400f773d15cbc0e1b4feffc0074f048c3dee0a0f9323c",
-    "6a901a2142555184845be46128fefcbeed0f18791a4da520b646f32cf05300d6",
     "6fb29d28beb4ae66ca96a209aa15c96c3ca8232b6aafc0f7b7b355753daf6cb4",
     "7a40dd3be839e3244d0a3d0feca85dfb77dbd901f66cf439e91218a69fdb09e8",
     "7d6d5701064a4e7156625f9a444265d38e33255d7fe4835baa9dc7dc75a0d15d",
@@ -5737,13 +5870,15 @@
    "case_uses": [
     "div_fact_remainder",
     "divide",
-    "frac_add_like",
-    "product",
     "product_partial",
     "to_mixed",
     "unit_times_digit"
    ],
-   "contains": [],
+   "contains": [
+    "divide",
+    "product_partial",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "their product as a whole or mixed number",
    "sampled": [
@@ -5767,13 +5902,17 @@
   },
   "whole_times_mixed": {
    "case_uses": [
+    "from_unit_counts",
     "mixed_notation",
     "product_partial",
     "to_mixed",
     "unit_times_digit",
     "whole_times_frac"
    ],
-   "contains": [],
+   "contains": [
+    "product_partial",
+    "to_mixed"
+   ],
    "own_steps": [],
    "produces": "their product",
    "sampled": [
@@ -5799,7 +5938,9 @@
   },
   "words_number": {
    "case_uses": [],
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "own_steps": [],
    "produces": "the number written with digits",
    "sampled": [
