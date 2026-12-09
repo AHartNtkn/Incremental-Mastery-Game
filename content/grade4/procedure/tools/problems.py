@@ -107,7 +107,9 @@ def _compute():
     graph, _ = D.build(fams, items, P, "grade4")
     C = D.build.classifier
     stored = json.loads((PROC.parent / "dag.json").read_text())
-    if graph["nodes"] != stored["nodes"]:
+    # the durations stage writes each node's minutes into dag.json after the dag stage; they are not the graph's
+    bare = lambda ns: [{k: v for k, v in n.items() if k != "minutes"} for n in ns]
+    if bare(graph["nodes"]) != bare(stored["nodes"]):
         raise SystemExit("dag.json is not the graph the collected problems give: rerun the dag stage first")
     nodes = {n["id"]: n for n in graph["nodes"]}
     cases, outcomes, written = {}, {}, {}
