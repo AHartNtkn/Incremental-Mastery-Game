@@ -1,0 +1,79 @@
+{
+  "problem": "q00941adb87",
+  "solution": "s7c36cbd4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CN, the perpendicular from the centre C of the circle to the fixed line, N its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "the straight line QR, meeting CN at O and CP at H"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "PQ = PR",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "CP is perpendicular to QR at H (triangles PQR and CQR isosceles on the base QR, CQ = CR, on opposite sides of it)",
+      "answers": "q46bb4659ca"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "rectangle CH, CP = square on CQ",
+      "answers": "qa354be00f5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles CHO and CNP are equiangular (right angles at H and N, angle at C common), so rectangle CH, CP = rectangle CO, CN"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "rectangle CN, CO = square on CQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "CN is fixed (C and the line fixed) and CQ is the constant radius, so CO is fixed and O is a fixed point of CN through which QR passes for every P"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

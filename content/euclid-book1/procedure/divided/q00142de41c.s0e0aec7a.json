@@ -1,0 +1,52 @@
+{
+  "problem": "q00142de41c",
+  "solution": "s0e0aec7a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE drawn from A perpendicular to BC, E on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "any other straight line AD from A meeting BC at D, D not at E; triangle AED"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle AED, angles AED, ADE together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle AED is a right angle, so angle ADE is less than a right angle, so angle ADE < angle AED"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AE < AD, AE being opposite the greater angle AED in triangle AED",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

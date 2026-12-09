@@ -1,0 +1,58 @@
+{
+  "problem": "q822986e9b0",
+  "solution": "sd3d2204d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line from A perpendicular to AB",
+      "answers": "q086cf57115"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD cut off on that perpendicular equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "E, where the circle with centre D and radius BA meets the circle with centre B and radius BA, on the side of BD away from A: DE = BE = BA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EB and ED joined: ABED is a quadrilateral with all four sides equal to AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "all the angles of ABED are right, it having all its sides equal and the angle at A right",
+      "answers": "q6fab92b113"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "ABED, equilateral with all its angles right, is a square on AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

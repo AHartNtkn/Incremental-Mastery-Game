@@ -1,0 +1,63 @@
+{
+  "problem": "q3be9930c4f",
+  "solution": "s20d1a52a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B and C the centres of the given circles, A the centre of the touching circle, D and E its points of contact with them"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether the assigned contacts make AB and AC differ by a fixed length or add up to one",
+      "decides": [
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB - AC = BD - CE, the difference of the given radii: A is the vertex of a triangle on the fixed base BC with a fixed difference of sides"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g3"
+      ],
+      "produces": "the polar of A with respect to the circle with centre C always touches a fixed circle",
+      "answers": "q68d5f72dbd"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB + AC = BD + CE, the sum of the given radii: A is the vertex of a triangle on the fixed base BC with a fixed sum of sides"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g3"
+      ],
+      "produces": "the polar of A with respect to the circle with centre C always touches a fixed circle",
+      "answers": "qf85cbf5d46"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "problem": "q0c83c173d5",
+  "solution": "s352250df",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle APB is constant, being an angle in the segment on AB in which P lies",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle PAB + angle PBA is constant, being two right angles less angle APB",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle AQB is constant, being an angle in the segment on AB in which Q lies",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle QAB + angle QBA is constant, being two right angles less angle AQB",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle PAQ + angle PBQ is constant, being the difference of the constant sums angle PAB + angle PBA and angle QAB + angle QBA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s5"
+      ],
+      "produces": "angle RAQ + angle RBQ is constant, being half of angle PAQ + angle PBQ, AR and BR bisecting those angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angle RAB + angle RBA is constant, being the sum, or the difference as the figure falls, of the constant angle QAB + angle QBA and the constant angle RAQ + angle RBQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle ARB is constant, being two right angles less angle RAB + angle RBA",
+      "answers": "qd9571792ea"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

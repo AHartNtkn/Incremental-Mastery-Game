@@ -1,0 +1,148 @@
+{
+  "problem": "q52b7896890",
+  "solution": "s8de6877c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the circle, taken as existing, not constructed"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "with F the given point: whether the straight line through F passes through D or not",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "where the line passes through D: the two points of it, one on each side of D, at a distance from D equal to the radius are on the circle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "every point of the line between those two points is nearer D than the radius, so within the circle, and every point beyond them is farther, so without; so the line meets the circle at those two points and no more"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "where the line does not pass through D: DG drawn from D perpendicular to it, G on the line",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "DG is less than DF",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "DG is less than the radius, DF being less than the radius as F is within the circle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "a straight line whose square equals the square on the radius less the square on DG",
+      "answers": "q0376b71686"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "GA and GB cut off from the line on each side of G, each equal to that straight line",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "DA joined; the square on DA equals the squares on AG and GD, which together equal the square on the radius; so DA equals the radius and A is on the circle",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "DB joined; the square on DB equals the squares on BG and GD, which together equal the square on the radius; so DB equals the radius and B is on the circle",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s10",
+        "s11"
+      ],
+      "produces": "every point of the line between A and B is nearer D than A is, being nearer the foot G of the perpendicular, so it is within the circle",
+      "answers": "q3a051163f1"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s5",
+        "s10",
+        "s11"
+      ],
+      "produces": "every point of the line beyond A or B is farther from D than A is, being farther from the foot G of the perpendicular, so it is without the circle",
+      "answers": "q3a051163f1"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "the line meets the circle at A and B and at no other point; the points between them are within it and those beyond without"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s14"
+  ]
+}

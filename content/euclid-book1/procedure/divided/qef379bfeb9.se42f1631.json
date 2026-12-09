@@ -1,0 +1,72 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "se42f1631",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the centre of the circle about the quadrilateral ABCD",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FA, FC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AFC = 2 x angle ADC, the angles at the centre and at the circumference on the arc ABC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the reflex angle AFC = 2 x angle ABC, the angles at the centre and at the circumference on the arc ADC",
+      "answers": "q514ccee39a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ADC + angle ABC = 1/2 (angle AFC + the reflex angle AFC)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AFC + the reflex angle AFC = four right angles, the angles about the point F"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ADC + angle ABC = two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAD + angle BCD = two right angles, by steps s2 to s7 with FB, FD joined"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

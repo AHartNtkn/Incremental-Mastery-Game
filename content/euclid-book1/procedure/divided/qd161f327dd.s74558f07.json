@@ -1,0 +1,38 @@
+{
+  "problem": "qd161f327dd",
+  "solution": "s74558f07",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a side of the triangle produced at the vertex of the chosen angle, making the external angle there"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the external angle + the adjacent internal angle = two right angles, so the external angle is the supplement of the chosen angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the external angle is greater than either of the two internal opposite angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the supplement of the chosen angle is greater than either of the other two angles"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

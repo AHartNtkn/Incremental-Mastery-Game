@@ -1,0 +1,78 @@
+{
+  "problem": "qa61d269edd",
+  "solution": "s59399744",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "answers": "q45266554d3",
+      "produces": "AP joined; a rectangle on AP equal to the given rectangle, its other side a straight line X"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "AP produced beyond P to E with PE = X, so rectangle AP, PE = the given rectangle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "answers": "q940088e223",
+      "produces": "on PE a segment of a circle containing an angle equal to angle BAP, cutting AC at C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "CP joined and produced to meet AB at B: the straight line BPC through P"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle BCE = angle PCE = angle BAP = angle BAE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "qc3776af069",
+      "produces": "triangles BCE and BAE on base BE on the same side with equal vertical angles: A, B, E, C lie on one circle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4",
+        "s2"
+      ],
+      "answers": "qf995e6b819",
+      "produces": "chords BC and AE of that circle cut at P: rectangle BP, PC = rectangle AP, PE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "rectangle BP, PC = the given rectangle: BPC is the required straight line"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

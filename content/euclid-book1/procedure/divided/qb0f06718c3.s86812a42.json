@@ -1,0 +1,142 @@
+{
+  "problem": "qb0f06718c3",
+  "solution": "s86812a42",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABCD the quadrilateral, AB and CD meeting at O, X and Y the middle points of AC and BD: Q, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "R, the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "QY, QX, QO, RY, RX joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "QX parallel to AB, joining the middle points of CB and CA in triangle ABC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "QX produced bisects OC: in triangle CBO it passes through the middle point Q of CB parallel to BO",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle OXQ = triangle CXQ, on the same base XQ on opposite sides, the join OC of their vertices being bisected by XQ produced",
+      "answers": "q6580423d7b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle CXQ is a quarter of triangle ABC, cut off by the join of the middle points of CA and CB",
+      "answers": "q4898ecf42b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle OXQ = a quarter of triangle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "QY parallel to CD, joining the middle points of BC and BD in triangle BCD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "QY produced bisects OB: in triangle BCO it passes through the middle point Q of BC parallel to CO",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "triangle OYQ = triangle BYQ, on the same base YQ on opposite sides, the join OB of their vertices being bisected by YQ produced",
+      "answers": "q6580423d7b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "triangle BYQ is a quarter of triangle BCD, cut off by the join of the middle points of BC and BD",
+      "answers": "q4898ecf42b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "triangle OYQ = a quarter of triangle BCD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the parallelogram XQYR equals half the difference of triangles ABD and ABC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "triangle QXY = half the parallelogram XQYR = a quarter of ABD less a quarter of ABC, the diagonal XY bisecting it",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s8",
+        "s13",
+        "s15"
+      ],
+      "produces": "triangle OXY = OXQ + OYQ + QXY = a quarter of (ABC + BCD + ABD - ABC) = a quarter of (BCD + ABD) = a quarter of the quadrilateral ABCD: ABCD is four times triangle OXY"
+    }
+  ],
+  "answer": [
+    "s16"
+  ]
+}

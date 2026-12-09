@@ -1,0 +1,134 @@
+{
+  "problem": "q4c5bf38c8a",
+  "solution": "s83d37be9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; the perpendiculars BM on AC and CN on AB meet at O; AO joined and produced to meet BC at L"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "RAQ drawn through A parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "RBP drawn through B parallel to AC, meeting RAQ at R",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "PCQ drawn through C parallel to AB, meeting RBP at P and RAQ at Q",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "ABPC is a parallelogram, so BP = AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "ARBC is a parallelogram, so RB = AC and RA = BC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "RB = BP: B is the middle point of RP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "ABCQ is a parallelogram, so AQ = BC and CQ = AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "RA = AQ: A is the middle point of RQ"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "PC = AB (ABPC a parallelogram) = CQ: C is the middle point of PQ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BM, perpendicular to AC, is perpendicular to its parallel PR",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "CN, perpendicular to AB, is perpendicular to its parallel PQ",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s10",
+        "s11",
+        "s12",
+        "s9"
+      ],
+      "produces": "O lies on the perpendiculars to PR and PQ from their middle points B and C, so the perpendicular to RQ from its middle point A passes through O: AO is perpendicular to RQ",
+      "answers": "q4acb0372e5"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s2",
+        "s1"
+      ],
+      "produces": "AO, perpendicular to RQ, is perpendicular to its parallel BC: AL is the third perpendicular, and the three meet at O",
+      "answers": "q2cf572611c"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

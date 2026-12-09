@@ -1,0 +1,40 @@
+{
+  "problem": "q5ae6a16417",
+  "solution": "s8c124b51",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "concentric circles do not cut one another (two circles that cut have not the same centre)",
+      "answers": "qdf19178af4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "every point of the circumference of the circle with the less radius is at the less radius from the common centre, so nearer the centre than the greater radius"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "every point of the circumference of the less circle is within the greater circle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the circles have no common point: they neither touch nor cut"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s3",
+    "s4"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "q0fececf667",
+  "solution": "s098b330e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "the circle through P and Q, with centre O', cuts the given circle at S and T; OS and O'S joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "rectangle OP, OQ = the square on the radius = the square on OS"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OS touches the circle through P and Q at S, the rectangle OP, OQ under the cutting line OPQ being equal to the square on OS",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle OSO' is a right angle, O'S being the radius to the point of contact",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the circles cut at right angles at S, and in the same way at T"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

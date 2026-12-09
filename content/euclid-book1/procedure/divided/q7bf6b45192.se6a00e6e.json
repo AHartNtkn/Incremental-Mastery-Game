@@ -1,0 +1,41 @@
+{
+  "problem": "q7bf6b45192",
+  "solution": "se6a00e6e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle CAB = angle DAB: triangles CAB, DAB have CA = DA, AB common and BC = BD",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD joined, meeting AB at E (C and D being on opposite sides of AB)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AEC = angle AED: triangles CAE, DAE have CA = DA, AE common and the angles CAE, DAE between them equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AEC and AED are equal adjacent angles that CE makes with AB, so each is a right angle: CD is perpendicular to AB"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

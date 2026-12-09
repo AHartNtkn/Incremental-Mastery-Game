@@ -1,0 +1,56 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "sbc27182e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABCDE the figure: a point O within it joined to each of its angles, dividing it into as many triangles as it has sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of each triangle OAB, OBC, ... together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "all the angles of the triangles together equal twice as many right angles as there are triangles, that is as the figure has sides"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all the angles of the triangles = the interior angles of the figure + the angles at O"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles at O, made by the straight lines meeting there, together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the interior angles of the figure + four right angles = twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

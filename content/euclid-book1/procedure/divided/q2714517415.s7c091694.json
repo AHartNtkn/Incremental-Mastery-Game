@@ -1,0 +1,137 @@
+{
+  "problem": "q2714517415",
+  "solution": "s7c091694",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC the triangle: D, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "supposing BGHL the parallelogram sought, with angle B, G on BA, L on BC and H on AC produced: the parallelograms of the figure completed by the parallels to the sides through D, E, F and H"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "CX = CY, complements about the diagonal through C",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "DG = CZ, parallelograms on the equal bases BD and DC between the same parallels",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "DG = CX"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "parallelogram LG = the gnomon YLM, the parallelogram LY being added to the equals DG and CX"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "DM = DF = half the triangle ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the parallelogram AT exceeds the given area by half the triangle ABC: its area is known"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a triangle similar to ABC whose double equals the given area together with half the triangle ABC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s11"
+      ],
+      "produces": "EH, taken from E along AC produced, equal to the side of that triangle corresponding to AC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "HL parallel to AB, meeting BC produced at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "HG parallel to BC, meeting BA produced at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the parallelogram on EH with sides parallel to BA and BC is double the similar triangle on EH, so equals the given area together with half ABC; BGHL, being less than it by half ABC as in s4-s10, equals the given area: BGHL is the parallelogram sought"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

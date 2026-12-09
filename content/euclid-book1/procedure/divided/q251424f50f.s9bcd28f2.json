@@ -1,0 +1,95 @@
+{
+  "problem": "q251424f50f",
+  "solution": "s9bcd28f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD and CE, the diameters of the circles ADC and BCE through the point of contact C; AD and BE joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "when the circles touch externally, D, C, E lie in one straight line, the line of centres passing through C",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "when the circles touch internally, C, D, E lie in one straight line, the line of centres produced passing through C",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "angle ACD = angle BCE when the circles touch externally, the vertically opposite angles made by the straight lines ACB and DCE",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "angle ACD = angle BCE when the circles touch internally, CA and CB lying along one ray from C and CD and CE along one ray from C, so that they are the same angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle DAC is a right angle, the angle in the semicircle on CD",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CBE is a right angle, the angle in the semicircle on CE",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle ADC = angle CEB, the triangles ACD and BCE having two angles of the one equal to two angles of the other",
+      "answers": "q6b8ae2bb1f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the segments ADC on AC and CEB on CB are similar, the angles ADC and CEB in them being equal"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the other segments on AC and CB are also similar",
+      "answers": "q82f68e9c43"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "problem": "qe960da6d29",
+  "solution": "se6a58a2e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with ABC the triangle and AC the base: BK, the perpendicular from B to AC produced to meet the side of the square on AC opposite AC at K, dividing that square into the parallelograms AK and KC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "parallelogram KC = parallelogram CF, CF being cut off between the perpendicular ADF and the side of the square on BC from C: the rectangle under CA and its segment next C made by BK equals the rectangle under CB and CD",
+      "answers": "q4007637422"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "parallelogram AK = parallelogram AG, AG being cut off between the perpendicular CEG and the side of the square on AB from A: the rectangle under AC and its segment next A made by BK equals the rectangle under AB and AE",
+      "answers": "q4007637422"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "square on AC = AK + KC = AG + CF"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

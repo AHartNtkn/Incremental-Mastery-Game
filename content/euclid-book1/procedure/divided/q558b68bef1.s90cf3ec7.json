@@ -1,0 +1,118 @@
+{
+  "problem": "q558b68bef1",
+  "solution": "s90cf3ec7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ABDC on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CA produced to F, with EF equal to EB",
+      "answers": "q88972a89a3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square AFGH on AF, on the side of AF towards AB, its corner H in AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "GH produced to K in CD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "AC bisected at E and produced to F: the rectangle CF, FA together with the square on AE equals the square on EF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "EF being equal to EB: the rectangle CF, FA together with the square on AE equals the square on EB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the angle EAB being right: the square on EB equals the squares on AE, AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "taking away the common square on AE: the rectangle CF, FA equals the square on AB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s10"
+      ],
+      "produces": "FK is the rectangle CF, FA, FG being equal to FA; AD is the square on AB; so FK equals AD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "taking away the common part AK: FH equals HD"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s5",
+        "s12"
+      ],
+      "produces": "HD is the rectangle AB, BH, BD being equal to AB, and FH is the square on AH: the rectangle AB, BH equals the square on AH, AB divided at H"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

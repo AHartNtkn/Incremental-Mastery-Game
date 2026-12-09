@@ -1,0 +1,77 @@
+{
+  "problem": "q7d3ff05ba3",
+  "solution": "s09aca7f1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q65da70e994",
+      "produces": "a, b, c the sides BC, CA, AB; P the point where the escribed circle touching AB (and BC produced beyond B) touches BC produced: CP = half the perimeter = (a + b + c)/2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "PD = CP - CD = (a + b + c)/2 - a/2 = (b + c)/2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "answers": "qd2ddb239e0",
+      "produces": "BG produced meets CA produced at H; triangles AGB and AGH (angle BAG = angle HAG, AG common, right angles at G): AH = AB and BG = GH"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "answers": "q83501fa2ec",
+      "produces": "in triangle BCH, D and G the middle points of BC and BH: DG = CH/2 = (AB + AC)/2 = (b + c)/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "DP = DG: the circle with centre D and radius DG passes through P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "answers": "qb44959bf86",
+      "produces": "the tangent to the circle with centre D at P is at right angles to its radius DP"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "the tangent to the escribed circle at P is BC, along DP, so the two tangents at P are at right angles: the circle with centre D cuts that escribed circle at right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "likewise for the escribed circle touching AC and BC produced beyond C, at Q: BQ = (a + b + c)/2, DQ = (b + c)/2 = DG, and it too is cut at right angles"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

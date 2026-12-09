@@ -1,0 +1,41 @@
+{
+  "problem": "qd36468c993",
+  "solution": "s7c19e21f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "A, B the points; C the point of the convex circumference at which AC, BC make equal angles with the tangent CE at C; D any other point of the convex circumference, with AD, BD joined; AD meeting the tangent at E, and EB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC + CB < AE + EB: A and B on the same side of the tangent, and AC, CB making equal angles with it",
+      "answers": "q57d72e64e4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE + EB < AD + DB, E lying on AD between A and D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AC + CB < AD + DB, for every point D of the convex circumference other than C"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

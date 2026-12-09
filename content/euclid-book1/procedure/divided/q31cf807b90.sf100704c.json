@@ -1,0 +1,42 @@
+{
+  "problem": "q31cf807b90",
+  "solution": "sf100704c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the two given lines produced to meet at A, making the angle BAC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE bisecting the angle BAC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "DE drawn from the given point D perpendicular to the bisector AE, and produced both ways to meet the given lines at F and G"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AEF, AEG: AE common, angle FAE = angle GAE, angle AEF = angle AEG (each right), so angle AFE = angle AGE"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

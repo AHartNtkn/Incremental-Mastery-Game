@@ -1,0 +1,86 @@
+{
+  "problem": "q90390f1ffb",
+  "solution": "scd4c647a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the joins XB, ZB, XA"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "XB = BZ (radii of the circle about XYZ), so angle BXZ = angle XZB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle XBZ = twice angle XYZ, at the centre and at the circumference on the same arc",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle XBZ + angle BXZ + angle XZB = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "twice angle Y + twice angle BXZ = two right angles, so angle BXZ = a right angle - angle Y"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "XA bisects angle X: angle AXZ = half angle X",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle BXA = angle AXZ - angle BXZ = half angle X - (a right angle - angle Y)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a right angle = half of (angle X + angle Y + angle Z)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BXA = half angle Y - half angle Z, half the difference of the angles at the base YZ"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "problem": "q4393db07d0",
+  "solution": "sf7980fd0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a point C' on the line BC, other than C, with AC' = AC, so a second triangle ABC' on the same line as base"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D, the middle point of BC'",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "which of three places D falls in: between B and C, between C and C', or at C",
+      "decides": [
+        "s4",
+        "s7"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the straight line AD to BC, with AB² + AC'² = 2BD² + 2AD²",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AB² + AC² = 2BD² + 2AD², by AC = AC'"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "D lies on BC with AB² + AC² = 2BD² + 2AD², yet D is not the middle point of BC (BD = DC' and DC' differs from DC)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "D', the middle point of BC, lying in BC'",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the straight line AD' to BC, with AB² + AC² = 2BD'² + 2AD'²",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "AB² + AC'² = 2BD'² + 2AD'², by AC = AC'"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "in triangle ABC', D' lies on BC' with AB² + AC'² = 2BD'² + 2AD'², yet D' is not the middle point of BC'"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

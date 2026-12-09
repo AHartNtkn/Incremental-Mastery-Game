@@ -1,0 +1,71 @@
+{
+  "problem": "qccbc7b648f",
+  "solution": "s7d84f268",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC taken equal to the given base"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "at B, the angle CBD made equal to the given angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "BD cut off equal to the given difference of the sides"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "CD joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "at C, the angle DCA made equal to the supplement of the angle BDC, that is to the angle ADC on BD produced; CA meeting BD produced at A"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AC = AD, the angles ACD and ADC being equal"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "BA - AC = BD = the given difference"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "ABC is the triangle: base BC, the angle ABC equal to the given angle, and the difference of AB, AC equal to the given difference"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

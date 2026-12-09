@@ -1,0 +1,40 @@
+{
+  "problem": "q76023b6360",
+  "solution": "sc17cf8a4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on AB = the squares on AC, CB + twice the rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the squares on AB, BC = twice the square on BC + twice the rectangle AC, CB + the square on AC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle AB, BC = rectangle AC, CB + the square on BC",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the squares on AB, BC = twice the rectangle AB, BC + the square on AC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

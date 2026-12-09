@@ -1,0 +1,133 @@
+{
+  "problem": "qa4fdaff14f",
+  "solution": "s96e6e6a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square CKMB on CB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diagonal KB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "through D, DL parallel to CK, cutting KB at G and KM at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "through G, HGF parallel to AB, meeting CK at F and MB at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "through A, AE parallel to CK, meeting HF produced at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5"
+      ],
+      "produces": "the rectangle AF equals the rectangle CH, being on the equal bases AC and CB between the same parallels AB and EH",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle CG equals the rectangle GM, being the complements about the diagonal KB of the square CKMB",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the rectangle AG, being AF and CG together, equals CH and GM together, the gnomon CHL"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "the rectangle AG together with the figure FL equals the square CKMB, the gnomon CHL and FL making up that square"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "DBHG and FGLK are squares, being parallelograms about the diagonal KB of the square CKMB",
+      "answers": "q3c51818626"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "the rectangle AG is the rectangle AD, DB, its side DG being equal to DB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "FG equals CD, being opposite sides of the parallelogram CDGF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12"
+      ],
+      "produces": "the square FL is the square on CD, its side FG being equal to CD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s11",
+        "s13"
+      ],
+      "produces": "the rectangle AD, DB together with the square on CD equals the square on CB"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

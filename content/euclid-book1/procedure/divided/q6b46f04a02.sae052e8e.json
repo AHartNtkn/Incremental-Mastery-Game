@@ -1,0 +1,94 @@
+{
+  "problem": "q6b46f04a02",
+  "solution": "sae052e8e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ABCD on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "M, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BC produced to K with MK = MA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square BKGX on BK, its side BX lying along BA, so X is on BA produced beyond A, with BX = BK and AX = BX - AB = BK - BC = KC",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "F, where DC produced meets XG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "rectangle BK, KC + square on BM = square on MK",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "square on MA = square on AB + square on BM (angle ABM right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "rectangle BK, KC = square on AB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "rectangle CG (sides KC, KG with KG = BK) = square AC on AB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s5",
+        "s9"
+      ],
+      "produces": "adding rectangle BF to each: square BG on BX = square on AB together with rectangle AB, BX; so, as BX = AB + AX, rectangle BX, AX = square on AB: AB produced to X as asked"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

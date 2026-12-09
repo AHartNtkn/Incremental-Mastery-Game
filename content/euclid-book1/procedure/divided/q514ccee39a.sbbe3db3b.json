@@ -1,0 +1,51 @@
+{
+  "problem": "q514ccee39a",
+  "solution": "sbbe3db3b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF and CF joined, and FE joined and produced to meet the circumference at A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle BEA = 2 x angle BFA, the angle at the centre and the angle at the circumference on the arc BA",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle CEA = 2 x angle CFA, the angle at the centre and the angle at the circumference on the arc CA",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle BEA + angle CEA = 2 x (angle BFA + angle CFA) = 2 x angle BFC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "angle BEA + angle CEA, greater than two right angles, is the re-entrant angle BEC; so the re-entrant angle BEC = 2 x angle BFC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

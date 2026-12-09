@@ -1,0 +1,61 @@
+{
+  "problem": "q3b8a4d0d72",
+  "solution": "s51f2aca8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD, DE two adjacent unequal sides of the polygon; CE joined; through D a straight line parallel to CE",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "L the middle point of CE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "from L a straight line at right angles to CE, meeting the parallel through D at K; triangle CKE isosceles, K other than D since CD, DE are unequal",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle CKE equals triangle CDE: same base CE, between the same parallels",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "CK, KE together less than CD, DE together: of the triangles on CE between the same parallels the isosceles one has the least sum of sides",
+      "answers": "q7548948f62"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5"
+      ],
+      "produces": "the polygon with triangle CDE removed and triangle CKE applied: as many sides, equal area, less perimeter"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

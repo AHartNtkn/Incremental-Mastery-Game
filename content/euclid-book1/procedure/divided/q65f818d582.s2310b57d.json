@@ -1,0 +1,50 @@
+{
+  "problem": "q65f818d582",
+  "solution": "s2310b57d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with XYNM the square: its diagonal YM"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle MYN = half a right angle, YM bisecting the right angle of the square at Y",
+      "answers": "q1f5947d6d9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "NP through N parallel to YM, meeting XM produced at P",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "MYNP is a parallelogram, MP lying along XM, parallel to YN"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "parallelogram MYNP = square XYNM, on the same base YN between the same parallels YN and XP",
+      "answers": "qa4b229490f"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5"
+  ]
+}

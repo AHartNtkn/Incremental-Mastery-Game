@@ -1,0 +1,40 @@
+{
+  "problem": "q4b0302e833",
+  "solution": "s1941050c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the triangle named ABC and the angle BAC the one equal to the other two: a side, BA, produced beyond A to D, making the angle CAD adjacent to the angle BAC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle CAD equals the angles ABC and BCA together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the angle BAC equals the adjacent angle CAD, each being equal to the angles ABC and BCA together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the angle BAC is a right angle, as the adjacent angles BAC and CAD that CA makes with the straight line BD are equal"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

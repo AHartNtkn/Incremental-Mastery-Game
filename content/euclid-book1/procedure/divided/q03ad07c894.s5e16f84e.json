@@ -1,0 +1,79 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "s5e16f84e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4"
+      ],
+      "answers": "q11bbb6d263",
+      "produces": "triangle ABC, P the point of the circle, D, E, F the feet of the perpendiculars on BC, CA, AB; quadrilateral PBDF with right angles at D and F: a circle goes about PBDF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4"
+      ],
+      "answers": "q11bbb6d263",
+      "produces": "quadrilateral PFAE with right angles at F and E: a circle goes about PFAE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qef379bfeb9",
+      "produces": "angle PBD + angle PFD = two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "answers": "qef379bfeb9",
+      "produces": "quadrilateral PBCA in the circle about ABC: angle PBD + angle PAC = two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle PFD = angle PAC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "answers": "q111a76fea5",
+      "produces": "in the circle about PFAE: angle EFP = angle EAP"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "answers": "q94e0599ae3",
+      "produces": "angle PFD + angle PFE = angle PAC + angle PAE = two right angles (C, A, E in one straight line)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "answers": "qc24d8b26f6",
+      "produces": "FD and FE are in one straight line: D, F, E are collinear"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "problem": "q1519cf1901",
+  "solution": "sd9033681",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the middle point of the diagonal AC of the quadrilateral ABCD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the middle point of the diagonal BD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "PB, PD and PQ joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "square on AB + square on BC = 2 x square on BP + 2 x square on AP, BP joining B to the middle point of AC in triangle ABC",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "square on AD + square on CD = 2 x square on DP + 2 x square on AP, DP joining D to the middle point of AC in triangle ADC",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "squares on AB, BC, CD, DA = 2 (square on BP + square on DP) + 4 x square on AP"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "square on BP + square on DP = 2 x square on PQ + 2 x square on BQ, PQ joining P to the middle point of BD in triangle BPD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "squares on AB, BC, CD, DA = 4 x square on PQ + 4 x square on BQ + 4 x square on AP"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4 x square on BQ = square on BD, BQ being half BD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 x square on AP = square on AC, AP being half AC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "squares on AB, BC, CD, DA = square on AC + square on BD + 4 x square on PQ"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

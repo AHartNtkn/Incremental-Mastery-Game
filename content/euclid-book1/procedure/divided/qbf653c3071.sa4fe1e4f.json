@@ -1,0 +1,45 @@
+{
+  "problem": "qbf653c3071",
+  "solution": "sa4fe1e4f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the circumferences meet if a part of one circle is within the other and another part without it",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the sum of the radii FK, GK > FG, the radii and FG being the three given lines: a part of each circle is within the other"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "FG + GK > FK and FG + FK > GK: neither circle lies wholly within the other, so a part of each is without the other"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the circumferences cut each other in at least one point K"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "q37f8e21a09",
+  "solution": "s081dc8fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABP, ABQ any two of the triangles on the base AB, angle APB = angle AQB: the circle through A, B, P",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "supposing Q not on the arc APB: X, where the circle cuts AQ or AQ produced, and the straight line BX",
+      "decides": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AXB = angle APB, angles in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle AQB = angle AXB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "when X is in AQ: angle AQB < angle AXB, AXB being the exterior angle at X of triangle XQB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "when X is in AQ produced: angle AQB > angle AXB, AQB being the exterior angle at Q of triangle QXB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the supposition contradicts angle AQB = angle AXB in either case: Q is on the arc APB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "likewise for every two of the triangles: all the vertices lie on the arc APB of the segment on AB"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

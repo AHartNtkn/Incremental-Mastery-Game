@@ -1,0 +1,52 @@
+{
+  "problem": "qeb05eedd9b",
+  "solution": "s32445d4b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC bisected at O",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre O and radius OB = OC, through B and C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AP drawn from A touching the circle at P",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC - AO = OC = BO = AO - AB, so twice AO = AB + AC: AO is half the sum of AB, AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AP = rectangle AB, AC, ABC cutting the circle and AP touching it",
+      "answers": "qdc490f5a51"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

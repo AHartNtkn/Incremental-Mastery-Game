@@ -1,0 +1,100 @@
+{
+  "problem": "q5223db9b0d",
+  "solution": "sbb30d74f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the point without the circle, OX, OY the tangents touching it at X, Y; XY joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P, the centre of the circle",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "PX, PY joined; YP produced to meet the circle at Z, YZ the diameter through Y"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle PXO is a right angle, PX joining the centre to the point of contact of OX",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle PYO is a right angle, PY joining the centre to the point of contact of OY",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angles of the quadrilateral XPYO together = four right angles",
+      "answers": "q94fb4c4924"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angles XPY, XOY together = two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles PXY, XPY, PYX of triangle PXY together = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angles XPY, XOY together = angles PXY, XPY, PYX together, so angle XOY = angles PXY, PYX together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PX = PY, so angle PXY = angle PYX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle XOY = twice angle PYX = twice angle XYZ, the angle between the chord of contact XY and the diameter YZ"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

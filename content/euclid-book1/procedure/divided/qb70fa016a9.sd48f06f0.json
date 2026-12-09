@@ -1,0 +1,63 @@
+{
+  "problem": "qb70fa016a9",
+  "solution": "sd48f06f0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with CD the line and A, B the points: AE perpendicular from A to CD, meeting it at E",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE produced beyond CD to A' with EA' = EA: A' is symmetrical to A with respect to CD, on the other side of it from A and B"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "every point of CD is equally distant from A and A', CD bisecting AA' at right angles",
+      "answers": "q1b4697f341"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "for every point X of CD, XA + XB = XA' + XB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "P, where A'B meets CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "for every other point X of CD, XA' + XB is greater than A'B = PA' + PB, two sides of triangle A'XB being together greater than the third",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "PA + PB is less than XA + XB for every other point X of CD: P is the point required"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

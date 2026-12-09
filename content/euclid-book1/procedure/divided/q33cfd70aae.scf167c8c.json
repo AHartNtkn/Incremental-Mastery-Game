@@ -1,0 +1,105 @@
+{
+  "problem": "q33cfd70aae",
+  "solution": "scf167c8c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the given line BC bisected at O",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a semicircle on BC, centre O, radius OB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line from B at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "BD cut off on it equal to A, the side of the given square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "DE drawn from D at right angles to BD, meeting the semicircle at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "EF drawn from E perpendicular to BC, F on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "DE parallel to BF, both being perpendicular to BD",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "EF parallel to BD, both being perpendicular to BC",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "BDEF is a parallelogram, so EF = BD = A",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "rectangle BF, FC = the square on EF, EF being the perpendicular from a point of the semicircle to its diameter",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "rectangle BF, FC = the square on A: BC divided at F as required"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

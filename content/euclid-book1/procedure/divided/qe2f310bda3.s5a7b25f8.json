@@ -1,0 +1,33 @@
+{
+  "problem": "qe2f310bda3",
+  "solution": "s5a7b25f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the line AB, divided at X, bisected at M",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "rectangle AX, XB together with the square on MX = the square on BM, so rectangle AX, XB = square on BM - square on MX",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on BM is fixed, so rectangle AX, XB is greatest when the square on MX is least, that is when MX vanishes and X is at M, the line being bisected"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

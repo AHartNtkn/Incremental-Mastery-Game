@@ -1,0 +1,67 @@
+{
+  "problem": "qb751742567",
+  "solution": "sf60947da",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q03702d0ef3",
+      "produces": "ABCD the parallelogram, E in the diagonal AC, EB and ED joined; the diagonal BD cuts AC at F, and BF = FD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qc7052b119a",
+      "produces": "triangles BFA and DFA on equal bases BF, FD with the same vertex A: equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qc7052b119a",
+      "produces": "triangles BFE and DFE on equal bases BF, FD with the same vertex E: equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle BAE = triangle DAE (sum or difference of the equal triangles of s2 and s3, as E lies on the far or near side of F from A)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "triangle ABC = triangle ADC (the diagonal AC bisects the parallelogram)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "triangle BEC = triangle DEC (the remainders when the equal triangles BAE, DAE are taken from ABC, ADC)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "with E in AC produced, the same steps with the triangles of s4 added to ABC, ADC instead of taken from them give BEC = DEC and BAE = DAE again"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6",
+    "s7"
+  ]
+}

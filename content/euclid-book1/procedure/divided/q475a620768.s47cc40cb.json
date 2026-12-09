@@ -1,0 +1,80 @@
+{
+  "problem": "q475a620768",
+  "solution": "s47cc40cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a chord AB of the circle equal to the given length",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OE drawn from O perpendicular to AB, E on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the inner circle with centre O and radius OE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "with P the given point: the chord CD of the given circle drawn through P touching the inner circle at F",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "OF joined, perpendicular to CD",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "AB and CD are equally distant from the centre O, their perpendiculars OE and OF being radii of the inner circle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "produces": "CD equals AB, so CD is a chord through P of the given length",
+      "answers": "qe6fd96036a"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

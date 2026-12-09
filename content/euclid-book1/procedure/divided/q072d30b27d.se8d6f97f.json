@@ -1,0 +1,103 @@
+{
+  "problem": "q072d30b27d",
+  "solution": "se8d6f97f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; from A a straight line at right angles to AB",
+      "answers": "q086cf57115"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "that right angle bisected: AC making the angle BAC half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angle BAC bisected: an angle a quarter of a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "at B, with BA, the angle ABC equal to a quarter of a right angle, BC meeting AC at C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at C, with CB, the angle BCD equal to a quarter of a right angle, CD meeting AB at D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the exterior angle CDA of the triangle DCB equals the angles DCB, DBC together, that is twice DCB, half a right angle, which is the angle CAD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "the angles CAD, CDA each half a right angle: the remaining angle ACD of the triangle ACD is a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the angles CAD, CDA equal: CA equals CD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the angles DCB, DBC equal: CD equals DB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the angle ACD being right: the square on AD equals the squares on AC, CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the square on AD is twice the square on CD, that is twice the square on DB: AB divided at D as required"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

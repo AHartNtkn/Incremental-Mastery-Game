@@ -1,0 +1,94 @@
+{
+  "problem": "q6450a83eb7",
+  "solution": "sec5d4931",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BP bisecting the angle ABC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced to M, and CP bisecting the angle ACM, meeting BP at P",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the straight line through P parallel to BC, meeting AC at E and AB at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle DPB = angle PBC, alternate angles, DP being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle DPB = angle DBP, angle PBC being equal to angle PBD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "DP = DB, the sides opposite equal angles of triangle DBP",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle EPC = angle PCM, alternate angles, EP being parallel to CM",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "angle EPC = angle ECP, angle PCM being equal to angle PCE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "EP = EC, the sides opposite equal angles of triangle ECP",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s6",
+        "s9"
+      ],
+      "produces": "DE = DP - PE = BD - CE"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s10"
+  ]
+}

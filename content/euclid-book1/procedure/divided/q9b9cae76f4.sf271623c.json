@@ -1,0 +1,52 @@
+{
+  "problem": "q9b9cae76f4",
+  "solution": "sf271623c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with BC the line to be divided and A the other line: E, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a straight line D whose square equals the square on A together with the square on EC",
+      "answers": "q0638181b82"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "F on BC produced beyond C with EF equal to D (F lies beyond C, D being greater than EC)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "rectangle BF, FC together with the square on EC equals the square on EF, BC being bisected at E and produced to F",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "rectangle BF, FC equals the square on A, the square on EC being taken from the equal squares on EF and D: F divides BC externally as required"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

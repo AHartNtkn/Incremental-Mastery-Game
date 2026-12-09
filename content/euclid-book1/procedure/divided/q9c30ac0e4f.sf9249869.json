@@ -1,0 +1,44 @@
+{
+  "problem": "q9c30ac0e4f",
+  "solution": "sf9249869",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD, a straight line from A touching the circle at D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "rectangle BA, AE = square on AD",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "rectangle CA, AF = square on AD",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "rectangle BA, AE = rectangle CA, AF"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

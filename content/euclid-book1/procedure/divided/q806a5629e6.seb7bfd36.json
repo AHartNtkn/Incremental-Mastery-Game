@@ -1,0 +1,62 @@
+{
+  "problem": "q806a5629e6",
+  "solution": "seb7bfd36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the centre O of the circle (the middle point of AB) joined to D: the angle AOD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "at O, with OB, an angle BOP equal to the angle AOD, on the same side of AB as D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "at O, with OP, an angle POQ equal to the angle AOD, beyond OP from OB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "at O, with OQ, an angle QOE equal to the angle AOD, beyond OQ, E on the circumference: the angle BOE three times the angle AOD",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the arcs BP, PQ, QE each equal the arc AD, the angles on them at the centre being equal; so the arc BE is three times the arc AD",
+      "answers": "qa41f4529c0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s4",
+        "s5"
+      ],
+      "produces": "the chord DE, on one side of AB, with the arc BE between the chord and the diameter three times the arc AD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

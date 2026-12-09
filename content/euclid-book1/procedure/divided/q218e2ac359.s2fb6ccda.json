@@ -1,0 +1,53 @@
+{
+  "problem": "q218e2ac359",
+  "solution": "s2fb6ccda",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "X the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EX joined; EX equals AX and CX, X being the middle point of the hypotenuse AC of the triangle AEC, right-angled at E",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DX joined; DX equals AX and CX, X being the middle point of the hypotenuse AC of the triangle ADC, right-angled at D",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the circle with centre X and radius XA, passing through A, C, D and E"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s4"
+      ],
+      "produces": "the angle ADE equals the angle ACE, both standing on the arc AE of that circle",
+      "answers": "q111a76fea5"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

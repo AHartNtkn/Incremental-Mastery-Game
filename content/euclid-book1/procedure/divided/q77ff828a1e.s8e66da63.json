@@ -1,0 +1,60 @@
+{
+  "problem": "q77ff828a1e",
+  "solution": "s8e66da63",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "D the middle point of the base AB: AD = DB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qf1d9fb3b5f",
+      "produces": "a straight line from D at right angles to AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "DC on that line equal to X, the given length"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AC and BC joined: triangle ABC on AB with CD perpendicular to AB and CD = X"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "triangles ADC and BDC: AD = BD, DC common, angle ADC = angle BDC (both right), so AC = BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "ABC is an isosceles triangle on the base AB whose perpendicular from the vertex is X"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

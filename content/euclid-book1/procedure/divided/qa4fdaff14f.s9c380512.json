@@ -1,0 +1,129 @@
+{
+  "problem": "qa4fdaff14f",
+  "solution": "s9c380512",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q822986e9b0",
+      "produces": "the square CBKL on CB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "E in CL with CE = DB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "EL = CD (CL = CB, CE = DB, remainders equal)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "the straight line through E parallel to AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "given:g1"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "the straight line through D parallel to BK, meeting the line through E at F and LK at H"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s1",
+        "given:g1"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "the straight line through A parallel to BK, meeting the line through E at I"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "answers": "q52e831fc0d",
+      "produces": "ACEI, CDFE, DBKH, ADFI, EFHL are parallelograms each with a right angle, so all are rectangles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "opposite sides equal: AI = CE = DB, DF = CE = DB, EF = CD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s1",
+        "given:g1"
+      ],
+      "answers": "qbd98f5b661",
+      "produces": "rectangle ACEI = rectangle DBKH (AC = CB = BK, AI = DB, right angles)"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s7"
+      ],
+      "produces": "DBKH + CDFE = ACEI + CDFE = ADFI"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s8"
+      ],
+      "produces": "ADFI = rectangle AD, DB (since AI = DB)"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s8",
+        "s7"
+      ],
+      "produces": "EL = CD = EF, so the rectangle EFHL is the square on CD"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "DBKH, CDFE and EFHL make up the square CBKL: rectangle AD, DB + square on CD = square on CB"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

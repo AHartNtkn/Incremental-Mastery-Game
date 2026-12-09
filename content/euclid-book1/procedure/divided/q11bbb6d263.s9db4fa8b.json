@@ -1,0 +1,52 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "s9db4fa8b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle ABC described about the triangle ABC cut off by the diagonal AC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a point F on the arc of the circle ABC on the same side of AC as D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle ABC + angle AFC = two right angles, ABCF being a quadrilateral in the circle",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle AFC = angle ADC, each with angle ABC making two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "D lies on the arc AFC of the circle ABC, the triangles AFC, ADC being on the same base AC on the same side with equal vertical angles; so the circle ABC passes through A, B, C, D and is described about ABCD",
+      "answers": "q37f8e21a09"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

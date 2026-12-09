@@ -1,0 +1,78 @@
+{
+  "problem": "qf1f47143a6",
+  "solution": "s4721a8b1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC, DEF with AB = DE, AC = DF, angle ABC = angle DEF: either angle BAC = angle EDF or not",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "when angle BAC = angle EDF: triangles ABC, DEF equal in every respect, angle ACB = angle DFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "otherwise: ABC applied to DEF with B on E and BA along ED; A falls on D, BA being equal to ED"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BC falls along EF, angle ABC being equal to angle DEF; C falls at a point X of EF or EF produced, with DX = AC and angle DXE = angle ACB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "DF = AC = DX"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle DFX = angle DXF, in the isosceles triangle DFX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle DXF = two right angles less angle DXE = the supplement of angle ACB",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle DFE (= angle DFX) = the supplement of angle ACB: angles ACB, DFE are supplementary"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s8"
+  ]
+}

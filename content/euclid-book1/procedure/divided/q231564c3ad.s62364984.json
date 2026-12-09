@@ -1,0 +1,109 @@
+{
+  "problem": "q231564c3ad",
+  "solution": "s62364984",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "A the centre of a circle of the system; O where the line of centres (through F and F') meets the radical axis; the line through F meets the radical axis at C and the circle at D and E; DK, EL perpendicular to the radical axis; FO is perpendicular to it"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "CF equals the tangent from C to the circle, F being a limiting point and C on the radical axis"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "rectangle CD, CE = the square on CF, so CD : CF :: CF : CE",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD : CF :: DK : FO and CF : CE :: FO : EL, DK, FO, EL being parallel"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "DK : FO :: FO : EL"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "rectangle DK, EL = the square on FO, which is constant"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the line through F' meets the radical axis at R and the circle at G and H; GM, HN perpendicular to the radical axis"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s7"
+      ],
+      "produces": "RF' (= RF) equals the tangent from R to the circle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "rectangle RG, RH = the square on RF', so RG : RF' :: RF' : RH",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "RG : RF' :: GM : OF' and RF' : RH :: OF' : HN"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "GM : OF' :: OF' : HN"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "rectangle GM, HN = the square on OF' = the square on FO = rectangle DK, EL"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s12"
+  ]
+}

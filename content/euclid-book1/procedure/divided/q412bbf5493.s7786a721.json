@@ -1,0 +1,49 @@
+{
+  "problem": "q412bbf5493",
+  "solution": "s7786a721",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC the triangle and angle ACB = angle ABC + angle CAB: CD at C making angle BCD = angle CBD, meeting AB at D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD = CD: triangle BCD is isosceles",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ACD = angle ACB - angle BCD = angle ABC + angle CAB - angle CBD = angle CAD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AD = CD: triangle ACD is isosceles",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CD divides triangle ABC into the isosceles triangles BCD and ACD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

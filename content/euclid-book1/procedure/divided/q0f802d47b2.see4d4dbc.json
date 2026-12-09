@@ -1,0 +1,104 @@
+{
+  "problem": "q0f802d47b2",
+  "solution": "see4d4dbc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "if angle AGH were not equal to angle GHD, one would be the greater; the two cases are alike with the sides of EF exchanged, so take angle AGH > angle GHD",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle AGH + angle BGH > angle BGH + angle GHD, adding angle BGH to each of the unequal angles AGH, GHD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle AGH + angle BGH = two right angles, the angles GH makes with AB at G",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle BGH + angle GHD < two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "AB and CD, produced, would meet on the side of B and D",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "angle AGH = angle GHD, since AB and CD, being parallel, never meet"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle AGH = angle EGB, vertically opposite angles made by AB and EF at G",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle EGB = angle GHD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "angle EGB + angle BGH = angle BGH + angle GHD, adding angle BGH to each"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle EGB + angle BGH = two right angles, the angles GB makes with EF at G",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BGH + angle GHD = two right angles"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s8",
+    "s11"
+  ]
+}

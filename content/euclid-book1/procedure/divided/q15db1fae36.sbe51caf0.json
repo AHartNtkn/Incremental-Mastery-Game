@@ -1,0 +1,170 @@
+{
+  "problem": "q15db1fae36",
+  "solution": "sbe51caf0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AN, the perpendicular from A to XY, N on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "A', on AN produced through N with NA' = NA: the image of A in XY",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g3"
+      ],
+      "produces": "AP = A'P and angle APX = angle A'PX, from triangles ANP and A'NP (AN = A'N, NP common, the angles at N right)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "Q, any other point of XY, with QA, QB and QA' joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "AQ = A'Q, from triangles ANQ and A'NQ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g3"
+      ],
+      "produces": "case A, B on the same side of XY: angle A'PX = angle BPY"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "angle A'PX + angle A'PY = two right angles, A'P standing on XY",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle BPY + angle A'PY = two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "A'P and PB in one straight line, A' and B being on opposite sides of XY: A'B passes through P",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AQ + BQ = A'Q + BQ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "A'Q + QB > A'B, in triangle A'QB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "A'B = A'P + PB = AP + BP"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "AQ + BQ > AP + BP for every other point Q of XY: AP + BP is least"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "given:g3"
+      ],
+      "produces": "case A, B on opposite sides of XY: angle A'PX = angle BPX, A' and B on the same side of XY"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "PA' and PB lie along one straight line from P: A' is on PB or PB produced"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the difference of QA and QB = the difference of QA' and QB"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s4",
+        "s15"
+      ],
+      "produces": "the difference of QA' and QB < BA', in triangle QA'B",
+      "answers": "q644ee892ef"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s3",
+        "s15"
+      ],
+      "produces": "BA' = the difference of BP and PA' = the difference of BP and AP"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "the difference of QA and QB < the difference of AP and BP for every other point Q of XY: that difference is greatest"
+    }
+  ],
+  "answer": [
+    "s13",
+    "s19"
+  ]
+}

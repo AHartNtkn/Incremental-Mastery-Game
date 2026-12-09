@@ -1,0 +1,84 @@
+{
+  "problem": "qf977bab175",
+  "solution": "s1571f3e8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE, one of the lines, produced to F with EF equal to the other line"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether BE = EF",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BE = EF: the square on BE equals the rectangle BE, EF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BE and EF unequal: G the middle point of BF",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the semicircle on BF with centre G and radius GF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "EH drawn from E at right angles to BF, meeting the semicircle at H, and GH joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "rectangle BE, EF + the square on GE = the square on GF, BF being bisected at G and cut unequally at E",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "rectangle BE, EF + the square on GE = the square on GH = the square on GE + the square on EH, GH being equal to GF and the angle GEH right"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "rectangle BE, EF = the square on EH: the square on EH is the square required"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

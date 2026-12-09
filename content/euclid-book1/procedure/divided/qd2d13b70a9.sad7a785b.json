@@ -1,0 +1,114 @@
+{
+  "problem": "qd2d13b70a9",
+  "solution": "sad7a785b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "which of three cases holds: neither AB nor AB produced cuts the circle; AB cuts it; AB produced cuts it",
+      "decides": [
+        "s2",
+        "s4",
+        "s8"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the two circles through A and B touching the given circle, one externally at E and one internally at F",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AEB is the greatest and angle AFB the least angle AB subtends at a point of the circumference",
+      "answers": "qb70340ac8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the two circles through A and B touching the given circle, both touching it internally, one at a contact point on each side of AB",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "every other point of the circumference on the same side of AB as a contact point lies within the touching circle through that contact point"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "on each side of AB, the angle AB subtends at the contact point is less than at any other point of the circumference on that side: the least angles are at the contact points",
+      "answers": "q555691ce86"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the greatest angle is at the points where AB cuts the circle, and there it equals two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the two circles through A and B touching the given circle, both touching it externally, one at a contact point on each side of AB",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "every other point of the circumference on the same side of AB as a contact point lies outside the touching circle through that contact point"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "on each side of AB, the angle AB subtends at the contact point is greater than at any other point of the circumference on that side: the greatest angles are at the contact points",
+      "answers": "q555691ce86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the least angle is at the points where AB produced cuts the circle, and there it is zero"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6",
+    "s7",
+    "s10",
+    "s11"
+  ]
+}

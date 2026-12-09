@@ -1,0 +1,91 @@
+{
+  "problem": "qfb2e6eeeac",
+  "solution": "s704a7971",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC inscribed in X with its sides touching Y at A' (on BC), B' (on CA), C' (on AB); O' the centre of Y; O'A joined, cutting B'C' at D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB' = AC', the tangents from A to Y",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "O'A bisects B'C' at right angles at D: AB'C' and O'B'C' (O'B' = O'C', radii of Y) are isosceles triangles on opposite sides of the base B'C'; D is the middle point of B'C'",
+      "answers": "q46bb4659ca"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle O'B'A is a right angle, O'B' being the radius to the point of contact of AB'",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "rectangle O'D, O'A = square on O'B', the square on the radius of Y (right triangle O'B'A, B'D perpendicular on the hypotenuse O'A)",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "D, on O'A with rectangle O'D, O'A equal to the square on the radius, is the inverse of A with respect to Y, and is the middle point of B'C'"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the same way, the inverses of B and C with respect to Y are E and F, the middle points of C'A' and A'B'"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the inverse of X with respect to Y is a circle (O', within triangle ABC, is not on X)",
+      "answers": "q3983a93807"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the inverse of X passes through D, E, F, the inverses of A, B, C on X: it is the circle through the middle points of B'C', C'A', A'B'"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "that circle is the nine-points circle of A'B'C'"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

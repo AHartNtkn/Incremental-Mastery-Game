@@ -1,0 +1,51 @@
+{
+  "problem": "q6686ee6451",
+  "solution": "sa1b4595e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a line twice the side of the given square; the square on it is four times the given square",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a right-angled triangle with the given line and that double side about the right angle: its hypotenuse AB, the square on AB equal to the square on the given line together with four times the given square",
+      "answers": "q84032fffc3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "from AB as their sum and the given line CD as their difference, the two lines: the greater, half of AB and CD together, and the less, half of AB less CD",
+      "answers": "qbf4963c353"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "for the two lines: four times the rectangle under them together with the square on their difference CD equals the square on their sum AB",
+      "answers": "q3095972ec7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "four times the rectangle under the two lines equals four times the given square; so the rectangle with the two lines as adjacent sides equals the given square, and the difference of those sides is the given line"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

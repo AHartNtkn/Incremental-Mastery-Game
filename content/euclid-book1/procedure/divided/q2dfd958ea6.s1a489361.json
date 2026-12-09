@@ -1,0 +1,121 @@
+{
+  "problem": "q2dfd958ea6",
+  "solution": "s1a489361",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADC = 1/2 triangle ABC, CD joining C to the middle point D of AB",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangle EDC = 1/2 triangle ADC = 1/4 triangle ABC, DE joining D to the middle point E of AC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "triangle EFC + triangle EFD = triangle EDC = 1/4 triangle ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABE = 1/2 triangle ABC, BE joining B to the middle point E of AC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "triangle DEB = 1/2 triangle ABE = 1/4 triangle ABC, ED joining E to the middle point D of AB",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s5"
+      ],
+      "produces": "triangle DFB + triangle EFD = triangle DEB = 1/4 triangle ABC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle EFC + triangle DFB + 2 x triangle EFD = 1/2 triangle ABC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangle EFC = triangle AFE, FE joining F to the middle point E of AC in triangle AFC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangle DFB = triangle AFD, FD joining F to the middle point D of AB in triangle AFB",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangle AFE + triangle AFD + 2 x triangle EFD = 1/2 triangle ABC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g3",
+        "s10"
+      ],
+      "produces": "triangle AFE + triangle AFD = triangle ADE + triangle EFD, both being the quadrilateral ADFE; so triangle ADE + 3 x triangle EFD = 1/2 triangle ABC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangle ADE = 1/2 triangle ADC = 1/4 triangle ABC, DE joining D to the middle point E of AC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "3 x triangle EFD = 1/4 triangle ABC = triangle ADE"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

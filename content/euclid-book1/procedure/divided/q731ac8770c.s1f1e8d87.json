@@ -1,0 +1,41 @@
+{
+  "problem": "q731ac8770c",
+  "solution": "s1f1e8d87",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two circles cannot meet in more than two points",
+      "answers": "q905a8a30b3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "if the circles cut, their line of centres bisects the common chord at right angles",
+      "answers": "q2d8598c31f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "if the circles cut in two points, their line of centres meets the line of those points only at the middle point between them, so passes through neither point"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "the circles meet at a point on their line of centres, so they do not cut; they touch at that point"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

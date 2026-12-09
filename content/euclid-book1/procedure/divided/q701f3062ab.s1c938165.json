@@ -1,0 +1,88 @@
+{
+  "problem": "q701f3062ab",
+  "solution": "s1c938165",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre of the circle about ABC; OA = OC (radii)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "qe1d9187530",
+      "produces": "angle OAC = angle OCA, i.e. angle OAE = angle OCA (E on AC)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "answers": "qd9571792ea",
+      "produces": "in triangle AOC: angle AOC + twice angle OAE = two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q76098dfd25",
+      "produces": "angle AOC (at the centre) = twice angle ABC (at the circumference, on the same arc AC)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC + angle OAE = one right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "qc3776af069",
+      "produces": "angles BFC and BEC both right, on base BC on the same side: B, F, E, C lie on one circle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "answers": "q7e717caa6a",
+      "produces": "in the quadrilateral BFEC in that circle, exterior angle AEF = interior opposite angle FBC = angle ABC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angle AEF + angle OAE = one right angle; K the meet of OA and EF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "answers": "qd9571792ea",
+      "produces": "in triangle AKE the remaining angle AKE = one right angle: OA at right angles to EF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "likewise, with D the foot of the perpendicular from A, OB at right angles to FD and OC at right angles to DE: each line from a corner to the centre is at right angles to a side of the triangle DEF"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

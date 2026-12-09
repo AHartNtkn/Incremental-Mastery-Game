@@ -1,0 +1,66 @@
+{
+  "problem": "qb73d8a03d8",
+  "solution": "sc294a9af",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "naming the line AB and its given end B: the equilateral triangle ABC on AB",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AC, the side through the other end A, produced beyond C to D with CD equal to CB (circle centre C radius CB), so CD = CA = CB = AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle CBD = angle CDB, CB being equal to CD in triangle CBD",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CAB = angle CBA, CA being equal to CB in triangle CAB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles DAB, ABD, BDA of triangle ABD together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ABD = angle CBA + angle CBD = angle DAB + angle BDA, so twice angle ABD is two right angles: angle ABD is right and DB is perpendicular to AB at B, AB not produced"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

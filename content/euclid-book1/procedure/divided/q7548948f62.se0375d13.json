@@ -1,0 +1,58 @@
+{
+  "problem": "q7548948f62",
+  "solution": "se0375d13",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the common base named AB, the isosceles triangle ABC with AC equal to BC, and ADB any other of the triangles: C and D lie on the straight line ECD parallel to AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle ECA equals the alternate angle CAB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle DCB equals the alternate angle CBA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle CAB equals the angle CBA, AC being equal to BC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the angle ECA equals the angle DCB: AC and BC make equal angles with the line ECD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AC and CB together are less than AD and DB together, A and B being on the same side of ECD",
+      "answers": "q57d72e64e4"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

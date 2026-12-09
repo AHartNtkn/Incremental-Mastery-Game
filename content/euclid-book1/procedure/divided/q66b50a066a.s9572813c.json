@@ -1,0 +1,49 @@
+{
+  "problem": "q66b50a066a",
+  "solution": "s9572813c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on AB with twice rectangle AC, CE = squares on AC, BC (angle C acute, BE perpendicular on AC)",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on AC with twice rectangle AB, BF = squares on AB, BC (angle B acute, CF perpendicular on AB)",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "adding: squares on AB, AC with twice the rectangles AC, CE and AB, BF = squares on AB, AC with twice the square on BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "twice the rectangles AC, CE and AB, BF together = twice the square on BC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "rectangle AB, BF with rectangle AC, CE = square on BC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

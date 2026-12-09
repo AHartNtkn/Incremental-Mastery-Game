@@ -1,0 +1,80 @@
+{
+  "problem": "q0cb9e55f1f",
+  "solution": "s0a10bd1e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of the four conditions holds: one angle opposite the other pair right; the given equal angles right or obtuse; the included angles both right or both obtuse; the sides opposite the angles not given equal less than the other given sides",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the angles opposite the other pair of equal sides are either equal or supplementary",
+      "answers": "qf1f47143a6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "first condition: one of the angles opposite the other pair is right, so the other, equal or supplementary to it, is right too, a right angle being its own supplement"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "second condition: the given equal angles being right or obtuse, the angles opposite the other pair are both acute, any two angles of a triangle together being less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "third condition: the included angles being both right or both obtuse, the angles opposite the other pair are both acute, any two angles of a triangle together being less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "fourth condition: in each triangle the angle opposite the other given side is less than the given angle, its opposite side being the less",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "fourth condition: the angles opposite the other pair are both acute, each being less than an angle that together with it is less than two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "produces": "the angles opposite the other pair are both right or both acute, so the triangles are equal in every respect",
+      "answers": "q121e2dd4d8"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

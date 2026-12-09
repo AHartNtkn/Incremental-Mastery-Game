@@ -1,0 +1,48 @@
+{
+  "problem": "qf4f13f71f0",
+  "solution": "sdc76c7ae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposed: straight lines ABC and ABD with the common part AB, parting at B"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE at right angles to AB at B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle EBC = angle EBA, ABC being one straight line"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle EBD = angle EBA, ABD being one straight line"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle EBC = angle EBD, the less equal to the greater, which is impossible: two straight lines have no common part"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

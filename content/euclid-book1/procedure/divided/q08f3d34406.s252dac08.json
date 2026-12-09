@@ -1,0 +1,44 @@
+{
+  "problem": "q08f3d34406",
+  "solution": "s252dac08",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangles ABD and BAC: AD = BC, BD = AC, AB common, so angle ABD = angle BAC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangle AKB, angle KBA = angle KAB, so KA = KB: triangle AKB is isosceles",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangles DCA and CDB: AD = BC, AC = BD, DC common, so angle ACD = angle BDC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "in triangle DKC, angle KCD = angle KDC, so KD = KC: triangle DKC is isosceles",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

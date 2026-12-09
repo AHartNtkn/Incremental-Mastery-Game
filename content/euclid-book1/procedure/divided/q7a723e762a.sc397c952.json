@@ -1,0 +1,78 @@
+{
+  "problem": "q7a723e762a",
+  "solution": "sc397c952",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonals AC and BD of the quadrilateral ABCD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EH parallel to AC, E and H being the middle points of the sides DA, DC of the triangle ACD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "FG parallel to AC, F and G being the middle points of the sides BA, BC of the triangle ABC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "EH parallel to FG, each being parallel to AC",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EF parallel to BD, E and F being the middle points of the sides AD, AB of the triangle ABD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "HG parallel to BD, H and G being the middle points of the sides CD, CB of the triangle CBD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "EF parallel to HG, each being parallel to BD",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "EFGH is a parallelogram, both pairs of its opposite sides being parallel"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

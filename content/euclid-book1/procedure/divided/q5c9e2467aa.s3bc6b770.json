@@ -1,0 +1,93 @@
+{
+  "problem": "q5c9e2467aa",
+  "solution": "s3bc6b770",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABD with angle ABD two thirds of a right angle: AE perpendicular from A to BD (E on BD or BD produced)",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C on ED, or ED produced, with EC equal to BE; AC joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangles AEB, AEC (BE = EC, AE common, angles AEB, AEC right): AB = AC and angle ABE = angle ACE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle ACB (= angle ACE) = angle ABC = two thirds of a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles ABC, BCA, CAB of triangle ABC together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BAC = two right angles less twice two thirds of a right angle = two thirds of a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "BA = BC, angle BAC being equal to angle BCA",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s7"
+      ],
+      "produces": "AB = BC = BE + EC = 2 BE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "square on AD = squares on AB, BD less twice the rectangle BD, BE (angle ABD acute, AE perpendicular on BD)",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "square on AD = squares on AB, BD less the rectangle AB, BD (2 BE replaced by AB)"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

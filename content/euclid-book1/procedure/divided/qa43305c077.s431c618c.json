@@ -1,0 +1,76 @@
+{
+  "problem": "qa43305c077",
+  "solution": "s431c618c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "chords AB and AC from a point A of the circumference"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE at right angles to AB at D",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "F, the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "FG at right angles to AC at F",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the centre is in DE, which bisects the chord AB at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "the centre is in FG, which bisects the chord AC at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "O, the point where DE and FG cut, is the centre"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

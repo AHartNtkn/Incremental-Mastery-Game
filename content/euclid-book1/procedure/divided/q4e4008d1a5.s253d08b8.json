@@ -1,0 +1,78 @@
+{
+  "problem": "q4e4008d1a5",
+  "solution": "s253d08b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "answers": "qa43305c077",
+      "produces": "O1 the centre of the given circle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "P any point of the circle, OP joined; Q the middle point of OP"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "O2 the middle point of OO1, a fixed point"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "answers": "q83501fa2ec",
+      "produces": "in triangle OO1P: O2Q parallel to O1P and O2Q = half O1P = half the radius"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "O2Q is constant and O2 fixed: every such Q lies on the circle with centre O2 and radius half the given radius"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "Q' any point of that circle; OQ' produced to P' with Q'P' = OQ', so Q' is the middle point of OP'"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "answers": "q83501fa2ec",
+      "produces": "in triangle OO1P': O1P' = twice O2Q' = the given radius, so P' is on the given circle and Q' is the middle point of a line from O to it"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "the locus is the circle with centre O2, the middle point of OO1, and radius half that of the given circle"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

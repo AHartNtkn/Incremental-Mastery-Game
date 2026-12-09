@@ -1,0 +1,52 @@
+{
+  "problem": "q45266554d3",
+  "solution": "s46db74ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "with A the given line and BCDEFG... the figure: BD, BE, BF, ... joined, dividing the figure into the triangles BCD, BDE, BEF, ..."
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a rectangle LP, with a side LM equal to A, equal to the triangle BCD",
+      "answers": "q9b7aadc5fe"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a rectangle equal to the triangle BDE applied to the side of LP opposite LM, which is equal to A",
+      "answers": "q9b7aadc5fe"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in turn, for each remaining triangle BEF, BFG, ..., a rectangle equal to it applied to the side, equal to A, of the rectangle last made, until the figure is used up",
+      "answers": "q9b7aadc5fe"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangles together are one rectangle with a side equal to A, their sides meeting at two right angles and so lying in straight lines, and it equals the triangles together, that is the figure"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

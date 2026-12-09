@@ -1,0 +1,158 @@
+{
+  "problem": "q7310106076",
+  "solution": "s52ba74b8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the semicircle on AB, centre C, radius CA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CD drawn from C at right angles to AB, meeting the arc at D; CD is a radius",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at any point X in AB or AB produced, a straight line from X at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "XY cut off on it equal to K",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1",
+        "s2"
+      ],
+      "produces": "YZ drawn through Y parallel to AB, meeting the arc at P",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "PM drawn from P perpendicular to AB, M on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "PM parallel to XY, both being perpendicular to AB",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "XYPM is a parallelogram, so PM = XY = K",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "rectangle AM, MB = the square on PM, PM being the perpendicular from a point of the semicircle to its diameter",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "rectangle AM, MB = the square on K: AB divided at M as required"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s6"
+      ],
+      "produces": "K compared with the radius CD: YZ, at distance K from AB, meets the arc at two points, touches it at D, or misses it, as K is less than, equal to or greater than CD",
+      "decides": [
+        "s13",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s11"
+      ],
+      "produces": "K less than CD (half AB): YZ meets the arc at two points P, P', so AB can be divided at two points M, M' as required: two solutions"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s11",
+        "s3"
+      ],
+      "produces": "K equal to CD: YZ touches the semicircle at D, so the one point of division is C: one solution"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "K greater than CD: YZ does not meet the semicircle, and no division is possible"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15",
+        "s3"
+      ],
+      "produces": "the greatest K for which the division is possible is CD, so rectangle AM, MB is greatest when it equals the square on CD, that is when PM coincides with DC and M is C, the middle point of AB"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s13",
+    "s14",
+    "s15",
+    "s16"
+  ]
+}

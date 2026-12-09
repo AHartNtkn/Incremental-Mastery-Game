@@ -1,0 +1,93 @@
+{
+  "problem": "q1e867b0c1d",
+  "solution": "see41cb72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "half the given difference of the base angles, by bisecting that difference",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "with the given base named BC: at C on CB, the angle BCE made equal to half the given difference of the base angles",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "the circle with centre B and radius equal to the given difference of the sides, cutting CE at D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BD joined and produced beyond D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at C on CD, the angle DCA made equal to the angle CDA, CA meeting BD produced at A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AD equals AC, the angles ACD and ADC being equal",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "AB exceeds AC by BD, which equals the given difference of the sides"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the exterior angle ADC of the triangle BDC equals the angles DBC and DCB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the angle ACB, being ACD and DCB together, equals ADC and DCB together, so equals ABC with twice DCB: the angle DCB is half the difference of the base angles ACB and ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s7",
+        "s9"
+      ],
+      "produces": "the triangle ABC has the given base BC, the given difference of the sides and the given difference of the base angles"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

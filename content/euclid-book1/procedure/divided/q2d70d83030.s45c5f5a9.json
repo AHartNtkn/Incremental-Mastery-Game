@@ -1,0 +1,53 @@
+{
+  "problem": "q2d70d83030",
+  "solution": "s45c5f5a9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "with A, B, C, D, ... the points, L the line, AL, BL, ... the perpendiculars and G the middle point of AB: AL + BL = 2·GL",
+      "answers": "qf3f6726978"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "with H on GC, HG one and HC two of three equal parts: 2·GL + CL = 3·HL",
+      "answers": "qf3f6726978"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AL + BL + CL = 3·HL"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "in turn for each further point: with K on HD, KH one and KD three of four equal parts, 3·HL + DL = 4·KL, so AL + BL + CL + DL = 4·KL, and so on to the last point",
+      "answers": "qf3f6726978"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "the sum of the perpendiculars from the n points on L is n times the perpendicular from the centre of mean position, the last point so found"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

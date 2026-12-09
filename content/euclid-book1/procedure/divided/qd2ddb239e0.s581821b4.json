@@ -1,0 +1,49 @@
+{
+  "problem": "qd2ddb239e0",
+  "solution": "s581821b4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "triangle ABC applied to triangle DEF, B on E and BC along EF: C falls on F, BC being equal to EF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BA falls along ED, the angle ABC being equal to the angle DEF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "CA falls along FD, the angle BCA being equal to the angle EFD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "A, lying on both ED and FD, falls on D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BA coincides with ED and equals it; CA coincides with FD and equals it; the angle BAC coincides with the angle EDF and equals it"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

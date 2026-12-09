@@ -1,0 +1,70 @@
+{
+  "problem": "q74f1946b4c",
+  "solution": "sd9f67c3d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "through E, the middle point of AD, the straight line FEG parallel to BC, meeting DC produced at G and BA produced at F; BFGC is a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle FAE = angle EDG, alternate angles made by AD cutting the parallels BF, CG",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AEF = angle DEG, vertically opposite angles at E",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle AEF = triangle DEG, having angle FAE = angle EDG, angle AEF = angle DEG and AE = ED",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "parallelogram BFGC = trapezium ABCD, each being the part common to both together with one of the equal triangles AEF, DEG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "triangle BEC = half the parallelogram BFGC, being on the same base BC and between the same parallels BC, FG",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle BEC = half the trapezium ABCD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

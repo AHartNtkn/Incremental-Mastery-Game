@@ -1,0 +1,61 @@
+{
+  "problem": "q39dd96c59c",
+  "solution": "sd7bbcb38",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABCD, EFGH the parallelograms and angle A = angle E: angles A and B together equal two right angles, AD being parallel to BC and AB meeting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles E and F together equal two right angles, EH being parallel to FG and EF meeting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angle B = angle F, the equal angles A, E being taken from equal sums"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle C = angle A and angle D = angle B, the opposite angles of the parallelogram ABCD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle G = angle E and angle H = angle F, the opposite angles of the parallelogram EFGH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle C = angle G and angle D = angle H"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

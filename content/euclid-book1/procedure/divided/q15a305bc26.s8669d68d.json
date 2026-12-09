@@ -1,0 +1,172 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s8669d68d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ADEB on AB, on the side of AB away from C, so that D lies on CA produced beyond A",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "DF cut off from DA equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square FGHD on DF, on the side of AD away from the square ADEB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "EK cut off from ED equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "CG, BK, GK joined; GK cuts AD at L"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angles FDH, FDK are right angles, so HD and DK are in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC = DF; adding AF to each, CF = AD = AB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "GF = FD = AC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle GFC = angle HDF = angle CAB, each a right angle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles GFC and CAB equal in every respect: GC = BC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangles GHK and CAB: GH = DF = AC, HK = HD + DK = AC + (AB - AC) = AB, angle GHK = angle CAB, each right; so they are equal in every respect: GK = BC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangles KEB and CAB: KE = AC, EB = AB, angle KEB = angle CAB, each right; so they are equal in every respect: KB = BC and angle KBE = angle CBA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "CG, GK, KB, BC all equal: CGKB is equilateral"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s1"
+      ],
+      "produces": "adding angle ABK to the equal angles CBA, KBE: angle CBK = angle ABE, a right angle"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "CGKB is a square, the square on BC"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s5",
+        "s3",
+        "s1"
+      ],
+      "produces": "the square on BC = triangle CAB + triangle GFC + triangle GFL + figure ALKB"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "= triangle KEB + triangle GHK + triangle GFL + figure ALKB, the four triangles CAB, GFC, GHK, KEB being equal"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s3",
+        "s1"
+      ],
+      "produces": "= the square GHDF + the square ADEB = the squares on HD, AB = the squares on CA, AB, since HD = DF = AC"
+    }
+  ],
+  "answer": [
+    "s18"
+  ]
+}

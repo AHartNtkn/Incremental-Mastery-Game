@@ -1,0 +1,94 @@
+{
+  "problem": "q822986e9b0",
+  "solution": "sb8d2d1ad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC drawn from A at right angles to AB",
+      "answers": "q086cf57115"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD cut off from AC equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "DE drawn through D parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "BE drawn through B parallel to AD, meeting DE at E; ADEB a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AB = DE, AD = BE, angle ABE = angle ADE and angle BED = angle BAD, opposite sides and angles of the parallelogram ADEB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "BA = AD = DE = EB: ADEB is equilateral"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle BAD + angle ADE = two right angles, AD meeting the parallels AB, DE"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "angle ADE is a right angle, angle BAD being a right angle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8",
+        "s1"
+      ],
+      "produces": "angles ABE and BED are right angles: ADEB is rectangular"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "ADEB is a square on AB"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

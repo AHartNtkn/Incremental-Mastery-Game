@@ -1,0 +1,76 @@
+{
+  "problem": "q262746c846",
+  "solution": "s66059999",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with A and B the circles, named by their centres: any third circle C cutting both"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FH, the common chord of A and C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "EK, the common chord of B and C, meeting FH at D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FD, the common chord produced, is the radical axis of A and C",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "ED is the radical axis of B and C",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "D, where two of the radical axes of A, B, C meet, is their radical centre and lies on the radical axis of A and B",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "DG, the perpendicular from D to AB, the line of centres",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "DG is the radical axis of A and B, that axis being the straight line at right angles to AB through any one of its points",
+      "answers": "q212b3bfc43"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

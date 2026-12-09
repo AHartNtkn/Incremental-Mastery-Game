@@ -1,0 +1,97 @@
+{
+  "problem": "qc65ab25006",
+  "solution": "s48048f62",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the diameter AB, the chord CD parallel to it with C nearer A, the point E in OB; O, the centre, the middle point of AB; OC, OD joined, OC = OD = OA"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF drawn from C perpendicular to AB, F on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DG drawn from D perpendicular to AB, G on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle COE, obtuse at O: the square on CE = the squares on OC, OE + twice rectangle OE, OF",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in triangle DOE, acute at O: the square on DE = the squares on OD, OE - twice rectangle OE, OG",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CF = DG, perpendiculars between the parallels CD, AB",
+      "answers": "q1322a0a378"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "right-angled triangles OFC, OGD have hypotenuses OC = OD and CF = DG, so OF = OG",
+      "answers": "qdb6a501601"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s7",
+        "s1"
+      ],
+      "produces": "the squares on CE, DE together = twice the square on OA + twice the square on OE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB bisected at O and divided unequally at E: the squares on AE, EB together = twice the squares on AO, OE",
+      "answers": "qdd959f187d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the squares on CE, DE together = the squares on AE, EB, the segments of the diameter"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

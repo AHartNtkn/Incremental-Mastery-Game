@@ -1,0 +1,65 @@
+{
+  "problem": "q8bda9da4ad",
+  "solution": "s0d20c101",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "answers": "q4b2497d82f",
+      "produces": "base MN; the vertex A of every triangle of the given area on MN (on one side of MN) lies on one straight line XY through A parallel to MN"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "perimeter of AMN = MN + AM + AN with MN fixed, so the perimeter is least exactly when AM + AN is least"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q57d72e64e4",
+      "produces": "M, N on the same side of XY, A on XY: AM + AN is least when angle XAM = angle YAN"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "answers": "q0f802d47b2",
+      "produces": "XY parallel to MN cut by AM and by AN: angle XAM = angle AMN, angle YAN = angle ANM"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "for the least AM + AN: angle AMN = angle ANM"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "answers": "q2077d69be2",
+      "produces": "AM = AN"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "produces": "the triangle AMN of least perimeter is the one with AM = AN, the isosceles one"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

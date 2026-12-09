@@ -1,0 +1,60 @@
+{
+  "problem": "q4b52ea9262",
+  "solution": "sc216e28b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the given circle",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "P a point of the locus (within or without the circle); a line through P cuts the circle at A and B; OA, OB joined; OA = OB, so triangle AOB is isosceles with P on its base AB or AB produced"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "rectangle PA, PB = the difference of the squares on PO and AO",
+      "answers": "q4f8bf7c2e3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "rectangle PA, PB and the square on AO are both given, so the square on PO is given and PO is of a given length"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "every point of the locus lies on the circle with centre O and radius PO, concentric with the given circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "conversely, for any point P of that concentric circle and any line through P cutting the given circle at A and B, rectangle PA, PB = the difference of the squares on PO and AO, which is the same for every such line and point; so every point of the concentric circle is in the locus",
+      "answers": "q4f8bf7c2e3"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

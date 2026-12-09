@@ -1,0 +1,68 @@
+{
+  "problem": "q38f9d474e2",
+  "solution": "s1b5cc506",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "BH joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BY the perpendicular from B on AC, Y on AC, passing through O on AD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "the angle HBC equals the angle HAC, both standing on the arc HC of the circle about ABC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the angle DAC together with the angle ACD equals a right angle, ADC being right-angled at D",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angle YBC together with the angle BCY equals a right angle, BYC being right-angled at Y",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the angle HBD equals the angle OBD: HBC equals HAC, which equals YBC, both being what ACB wants of a right angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s6"
+      ],
+      "produces": "DO equals DH, the triangles BDO and BDH having the right angles at D equal, the angles OBD and HBD equal and BD common",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

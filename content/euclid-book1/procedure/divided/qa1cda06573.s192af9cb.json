@@ -1,0 +1,93 @@
+{
+  "problem": "qa1cda06573",
+  "solution": "s192af9cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given straight line; AE drawn from A, of unlimited length, making an acute angle with AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "answers": "q3bb437485e",
+      "produces": "D any point of AE; DF, FG, GH, HK marked off along AE, each equal to AD: as many equal parts AD, DF, FG, GH, HK as the given number (the text takes 5)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "BK joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "through D, F, G, H straight lines parallel to BK, meeting AB at J, L, M, N"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4",
+        "s3"
+      ],
+      "answers": "qb54cd93a38",
+      "produces": "GPQ through G parallel to AB, meeting HN at P and BK at Q"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "answers": "q0bcdcc4c93",
+      "produces": "in triangle GKQ, H the middle point of GK and HP parallel to KQ: GP = PQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "answers": "q0b302a528b",
+      "produces": "GMNP and PNBQ are parallelograms: MN = GP and NB = PQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "MN = NB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "in the same way, through each of the other points of AE a parallel to AB, each pair of neighbouring parts shown equal: AJ = JL = LM = MN"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "AB is divided at J, L, M, N into the given number of equal parts"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

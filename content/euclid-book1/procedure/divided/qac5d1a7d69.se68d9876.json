@@ -1,0 +1,57 @@
+{
+  "problem": "qac5d1a7d69",
+  "solution": "se68d9876",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D a point on the side of AB on which C is not"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle with centre C and radius CD, cutting AB at two points X and Y"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CX and CY joined: CX = CY (radii)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "q1b4feb2b96",
+      "produces": "CQ bisecting the angle XCY, meeting AB at Q"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "answers": "q937ccc267d",
+      "produces": "triangles CQX and CQY: CX = CY, CQ common, angle XCQ = angle YCQ, so angle CQX = angle CQY"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the equal angles CQX and CQY are adjacent, so each is a right angle: CQ is perpendicular to AB"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

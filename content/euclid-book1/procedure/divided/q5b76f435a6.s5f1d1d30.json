@@ -1,0 +1,41 @@
+{
+  "problem": "q5b76f435a6",
+  "solution": "s5f1d1d30",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the radius ZP of the circle with centre Z drawn parallel to the given line XY"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PQ drawn from P perpendicular to XY, meeting it at Q"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle ZPQ = angle PQX (alternate angles, ZP parallel to XY) = a right angle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PQ touches the circle at P, being at right angles to the radius ZP at its end"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

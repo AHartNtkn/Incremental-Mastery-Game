@@ -1,0 +1,110 @@
+{
+  "problem": "qcf1d5041d9",
+  "solution": "s020dae34",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on AB, described on the side away from C",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on BC, described on the side away from A",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on CA, described on the side away from B",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BF, the perpendicular from B to AC produced, falling beyond C, produced across the square on CA to its far side at F",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CG, the perpendicular from C to AB, produced across the square on AB to its far side at G",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "AD produced across the square on BC to its far side at E: AE perpendicular to BC, beyond C"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the square on AB equals rectangle BE together with rectangle AF, where rectangle BE lies between B's side of the square on BC and AE (sides BD and BC), and rectangle AF lies between A's side of the square on CA and BF (as BG = BE and AG = AF)",
+      "answers": "qe960da6d29"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "rectangle CE (sides BC and CD) equals rectangle CF (sides CA and the part of CA produced between C and the foot of BF)",
+      "answers": "q01b11068cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "rectangle BE is the square on BC together with rectangle CE; rectangle AF is the square on CA together with rectangle CF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "the square on AB equals the squares on AC, CB together with twice rectangle CE"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:g2"
+      ],
+      "produces": "rectangle CE is the rectangle BC, CD; so the square on AB exceeds the squares on AC, CB by twice the rectangle BC, CD"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

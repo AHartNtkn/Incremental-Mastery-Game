@@ -1,0 +1,48 @@
+{
+  "problem": "qa970ede353",
+  "solution": "s93399b36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonals AD and BC of the rhombus ABDC drawn, meeting at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE = ED and BE = EC: the diagonals of the rhombus, a parallelogram, bisect each other",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangles AEB, BED, DEC, CEA have their three sides equal each to each, the four sides of the rhombus being equal"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the four angles AEB, BED, DEC, CEA at E are equal"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "each angle at E is a right angle, so the diagonals bisect each other at right angles"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5"
+  ]
+}

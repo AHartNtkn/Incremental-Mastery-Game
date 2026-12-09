@@ -1,0 +1,35 @@
+{
+  "problem": "qfa9cb41d57",
+  "solution": "scf4077c9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on AC = square on AD + square on DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on BC = square on DB + square on DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "square on AC - square on BC = square on AD - square on DB"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

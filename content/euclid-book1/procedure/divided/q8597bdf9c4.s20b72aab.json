@@ -1,0 +1,80 @@
+{
+  "problem": "q8597bdf9c4",
+  "solution": "s20b72aab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposed: the circles ABC, BDC touch, internally or externally, at two points B and C; BC joined",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AD at right angles to BC at E, bisecting BC at right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC is a chord of both circles, B and C being on both circumferences"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AD passes through the centres of both circles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "when they touch internally: the line through the centres, AD, passes through the points of contact B and C",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "when they touch externally: the line through the centres, AD, passes through the points of contact B and C",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "AD, at right angles to BC at its middle point E, cannot pass through B or C, which is impossible: the circles touch at one point only"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

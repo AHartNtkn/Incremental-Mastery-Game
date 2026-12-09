@@ -1,0 +1,72 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "s26222a47",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE drawn from the vertex A perpendicular to the base BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BE = EC: the perpendicular AE bisects the base BC",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle ADC with AE perpendicular to DC or DC produced: the difference of the squares on AD and AC = the difference of the squares on DE and CE",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether D lies in the base BC or in BC produced",
+      "decides": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "D in BC: BC bisected at E and cut unequally at D, so the square on CE - the square on DE = rectangle BD, DC",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "D in BC produced: BC bisected at E and produced to D, so the square on DE - the square on CE = rectangle BD, DC",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "the difference of the squares on AD and on the side AC = rectangle BD, DC"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

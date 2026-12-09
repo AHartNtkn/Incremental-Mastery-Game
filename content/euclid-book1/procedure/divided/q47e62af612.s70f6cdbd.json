@@ -1,0 +1,59 @@
+{
+  "problem": "q47e62af612",
+  "solution": "s70f6cdbd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing AD not parallel to BF: AG through A parallel to BF, meeting ED, or ED produced, at G other than D; GF joined",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangle ABC = triangle GEF, being on equal bases BC, EF and between the same parallels BF, AG",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "triangle DEF = triangle GEF, each being equal to triangle ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "impossible, one of the triangles DEF, GEF being a part of the other: so AG, and likewise any straight line through A other than AD, is not parallel to BF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AD parallel to BF, the straight line through A parallel to BF being AD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

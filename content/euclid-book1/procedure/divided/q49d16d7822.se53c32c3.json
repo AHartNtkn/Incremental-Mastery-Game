@@ -1,0 +1,63 @@
+{
+  "problem": "q49d16d7822",
+  "solution": "se53c32c3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABD with base BD produced to C beyond B and to E beyond D; exterior angles ABC, ADE; vertical angle BAD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle ABC = angle BAD + angle ADB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle ADE = angle BAD + angle ABD",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ABC + angle ADE = 2 angle BAD + angle ADB + angle ABD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle ABC + angle ADE - angle BAD = angle BAD + angle ADB + angle ABD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAD + angle ADB + angle ABD = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ABC + angle ADE - angle BAD = two right angles"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

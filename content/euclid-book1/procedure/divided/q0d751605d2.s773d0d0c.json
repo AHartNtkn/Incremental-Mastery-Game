@@ -1,0 +1,98 @@
+{
+  "problem": "q0d751605d2",
+  "solution": "s773d0d0c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD, the square on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E, the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "G, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "H, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "F, the middle point of DC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "EG parallel to AB, AE and BG being equal and parallel, so the lines EG and AB joining their ends are parallel",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "HF parallel to AD, AH and DF being equal and parallel, so the lines HF and AD joining their ends are parallel; EG and HF meet at O",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "AHOE, HBGO, OGCF and EOFD are parallelograms"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "produces": "each of the four parallelograms has a right angle at a corner of ABCD and the two sides about it each equal to half AB: each is the square on half AB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "the square on AB, made up of the four squares on half AB, is four times the square on half AB"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

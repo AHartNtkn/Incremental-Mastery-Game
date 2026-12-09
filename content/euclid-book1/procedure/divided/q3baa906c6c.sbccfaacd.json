@@ -1,0 +1,120 @@
+{
+  "problem": "q3baa906c6c",
+  "solution": "sbccfaacd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "PE, PF the perpendiculars on the opposite sides AB, CD, PG, PH those on the diagonals AC, BD; the joins EG, FH, PA, PD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "A, E, G, P lie on one circle (angles PEA and PGA right, on PA)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D, F, H, P lie on one circle (angles PFD and PHD right, on PD)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle PEG = angle PAG = angle PAC, in one segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle PHF = angle PDF, in one segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle PAC + angle PDC = two right angles, PACD being inscribed in the circle",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle PDF + angle PDC = two right angles, so angle PAC = angle PDF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "produces": "angle PEG = angle PHF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle EGP = angle EAP and angle PFH = angle PDH = angle PDB, in one segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle EAP = angle PDB, the exterior angle at A of the inscribed quadrilateral with corners P, A, B, D equal to the interior angle at D opposite it",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle EGP = angle PFH"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s11"
+      ],
+      "produces": "triangles PEG and PHF are equiangular, so rectangle PE, PF = rectangle PG, PH",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the same steps with B and D exchanged (the other pair of opposite sides AD, BC, the diagonals unchanged): rectangle of the perpendiculars on AD and BC = rectangle PG, PH"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s13"
+  ]
+}

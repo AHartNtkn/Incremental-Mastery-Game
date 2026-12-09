@@ -1,0 +1,61 @@
+{
+  "problem": "qc090c449ca",
+  "solution": "sbfb4a19d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "any straight line through P, meeting cd at a point 2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "P2 bisected, so that it is two equal parts",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a point 3 on 2P produced beyond P, with P3 equal to three of those parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "the straight line through 3 parallel to cd, meeting ab at Q",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "QP joined and produced to meet cd at T"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles PT2 and PQ3 are similar (vertical angles at P, alternate angles at 2 and 3), so P2 : PT = P3 : PQ, and PT : PQ = P2 : P3 = 2 : 3: QT is the line asked"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

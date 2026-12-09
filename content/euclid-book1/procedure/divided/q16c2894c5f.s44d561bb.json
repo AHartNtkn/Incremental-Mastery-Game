@@ -1,0 +1,98 @@
+{
+  "problem": "q16c2894c5f",
+  "solution": "s44d561bb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CM perpendicular to XY from the centre C, M on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ON perpendicular to XY from the centre O, N on XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OR perpendicular to CM, R on CM",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PX = 2 PM, CM from the centre being at right angles to the chord PX and so bisecting it",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "PY = 2 PN, ON from the centre being at right angles to the chord PY and so bisecting it",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "XY = PX + PY = 2 PM + 2 PN = 2 MN"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "MNOR is a parallelogram: CM and ON, both at right angles to XY, are parallel, and RO and MN, both at right angles to CM, are parallel"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "RO = MN, opposite sides of the parallelogram MNOR",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "RO < CO, CO being the hypotenuse of the triangle CRO right-angled at R, unless RO coincides with CO",
+      "answers": "q430c0951aa"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "XY = 2 RO < 2 CO, except when RO coincides with CO, that is when XY is parallel to CO; then XY = 2 CO: the greatest XY is the one parallel to CO, and it is 2 CO"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

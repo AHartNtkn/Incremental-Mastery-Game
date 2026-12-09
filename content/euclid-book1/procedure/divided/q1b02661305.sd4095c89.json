@@ -1,0 +1,81 @@
+{
+  "problem": "q1b02661305",
+  "solution": "sd4095c89",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "triangle DEF placed so that EF falls on BC, E on B and F on C, and D on the side of BC opposite to A; D now denotes the placed vertex, with BD = ED, CD = FD and angle BDC = angle EDF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "which of three cases holds: AD crosses BC between B and C, AD passes outside BC, or AD passes through C",
+      "decides": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "BA = BD, so in triangle BAD angle BAD = angle BDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "CA = CD, so in triangle CAD angle CAD = angle CDA (AD not through C)",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AD crossing BC: angle BAC = angle BAD + angle CAD = angle BDA + angle CDA = angle BDC, so angle BAC = angle EDF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AD outside BC: angle BAC = difference of angles BAD, CAD = difference of angles BDA, CDA = angle BDC, so angle BAC = angle EDF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AD through C: angle BAC is angle BAD and angle BDC is angle BDA, so angle BAC = angle BDC = angle EDF"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7",
+    "s8"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "problem": "q8f101b120f",
+  "solution": "s88356279",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "on AB, a segment of a circle containing a given angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the points of CD at which AB subtends the given angle are where the arc of that segment meets CD: two points if it cuts CD, none if it does not meet it"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the greatest angle is looked for at the limiting position, where the arc touches CD",
+      "decides": [
+        "s4"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a circle through A and B touching CD at P",
+      "answers": "q73048d268a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "Q any other point of CD on the same side of AB as P, AQ and QB joined; Q is without the circle, being a point of the touching line other than the point of contact"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "BQ (or AQ) meets the arc APB at K; AK joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angle AKB = angle APB, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle AKB > angle AQB, the exterior angle of triangle AKQ being greater than the interior opposite angle",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle APB > angle AQB for every such Q: at P, AB subtends the greatest angle of all points of CD on that side of AB"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

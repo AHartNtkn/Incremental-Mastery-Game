@@ -1,0 +1,91 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "sbe7d5295",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "whether the sides AB and AD are equal",
+      "decides": [
+        "s2",
+        "s5"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AC is perpendicular to BD: angles ACB and ACD are right",
+      "answers": "q97e33f9efa"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "square on AB = square on AC + square on CB, and square on AD = square on AC + square on CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "square on AB + square on AD = twice square on AC + twice square on CB (CD = CB)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "taking AB the greater side: angle ACB is greater than angle ACD (AC common, CB = CD), and the two make two right angles, so ACB is obtuse and ACD acute"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "AF, the perpendicular from A to BD produced, F beyond C on the side of D",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "square on AB = square on AC + square on CB + twice rectangle BC, CF",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "square on AD = square on AC + square on CD - twice rectangle CD, CF",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "as BC = CD, square on AB exceeds square on AC + square on CB by as much as square on AC + square on CB exceeds square on AD: square on AB + square on AD = twice square on AC + twice square on CB"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s9"
+  ]
+}

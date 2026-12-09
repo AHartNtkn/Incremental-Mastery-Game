@@ -1,0 +1,149 @@
+{
+  "problem": "q17ff0b5e7a",
+  "solution": "s16686de9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the segment named ABC on the base AC: D the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DB drawn from D at right angles to AC, meeting the arc of the segment at B",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AB joined, making the angles ABD and BAD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "whether the angles ABD and BAD are equal or not",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "where the angles ABD and BAD are equal: DB equals DA",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "DB equals DC, both being equal to DA"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "D is the centre of the circle of which ABC is a segment, the three straight lines DA, DB, DC to its arc being equal",
+      "answers": "qebce66f8e0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the circle with centre D and radius DA, passing through B and C: the circle of which ABC is a segment"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "where the angles ABD and BAD are not equal: at A on AB, the angle BAE made equal to the angle ABD",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "BD produced, if necessary, to meet AE at E, and EC joined"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "EA equals EB, as the angle BAE equals the angle ABE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2",
+        "s10"
+      ],
+      "produces": "EA equals EC, the triangles ADE and CDE having AD equal to CD, DE common and the right angles ADE and CDE equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "EB equals EC, both being equal to EA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s11",
+        "s13"
+      ],
+      "produces": "E is the centre of the circle of which ABC is a segment, the three straight lines EA, EB, EC to its arc being equal",
+      "answers": "qebce66f8e0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "the circle with centre E and radius EA, passing through B and C: the circle of which ABC is a segment"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s15"
+  ]
+}

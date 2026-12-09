@@ -1,0 +1,56 @@
+{
+  "problem": "qdd959f187d",
+  "solution": "s8affbbe1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on AD = squares on AC, CD + twice rectangle AC, CD, AD being divided into AC and CD at C",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "square on AD = squares on AC, CD + twice rectangle BC, CD, since AC = CB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "squares on BC, CD = twice rectangle BC, CD + square on BD, BC being divided into BD and DC at D",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "squares on AD, DB + twice rectangle BC, CD = squares on AC, BC + twice square on CD + twice rectangle BC, CD, adding equals to equals"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "squares on AD, DB = squares on AC, BC + twice square on CD, taking away twice rectangle BC, CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "squares on AD, DB = twice squares on AC, CD, since AC = BC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

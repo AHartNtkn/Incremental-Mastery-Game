@@ -1,0 +1,86 @@
+{
+  "problem": "q173768479a",
+  "solution": "sc32b3ccb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given base; X its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "from X a straight line at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "XH cut off from it equal to the given sum K",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AH joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at A, with AH, the angle HAC equal to the angle AHX, AC meeting XH at C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "CB joined: the triangle ACB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6"
+      ],
+      "produces": "triangles AXC, BXC: AX equal to XB, XC common, the angles at X right; so AC equals BC and the triangle is isosceles",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in the triangle AHC the angles HAC, AHC are equal: HC equals AC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s7",
+        "s8"
+      ],
+      "produces": "AC and CX together equal HC and CX together, that is HX, which is K: the isosceles triangle ACB on the base AB with one equal side and the perpendicular CX from the vertex together equal to K"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

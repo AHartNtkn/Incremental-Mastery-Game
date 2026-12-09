@@ -1,0 +1,103 @@
+{
+  "problem": "q7237b80817",
+  "solution": "sc05a93be",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3",
+        "given:g5",
+        "given:g6"
+      ],
+      "produces": "BE² = BD² + DE², as angle BDE is right (E on the perpendicular DC, B on AB)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g5"
+      ],
+      "produces": "BE² + CL² = BD² + DL² + LC², adding CL² to both sides and putting DL for DE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "angle CLD is right, CL being the radius to the point of contact of the tangent DL",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DL² + LC² = DC²",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "BE² + CL² = BD² + DC²"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "given:g6"
+      ],
+      "produces": "BD² + DC² = BC², as angle BDC is right",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g7"
+      ],
+      "produces": "angle CGB is right, CG being the radius to the point of contact of the tangent BG",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "BC² = BG² + GC²",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "BE² + CL² = BG² + GC²"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g1"
+      ],
+      "produces": "BE² = BG², taking away the equal squares on the radii CL and CG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "BE = BG, their squares being equal",
+      "answers": "q19cb1e0a87"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

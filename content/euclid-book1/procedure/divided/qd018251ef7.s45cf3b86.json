@@ -1,0 +1,144 @@
+{
+  "problem": "qd018251ef7",
+  "solution": "s45cf3b86",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC bisected at E",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BE joined and produced to F, with EF = EB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FC joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AEB = angle CEF, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangles AEB, CEF: AE = CE, EB = EF, angle AEB = angle CEF, so angle BAE = angle ECF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "angle ECD is greater than its part angle ECF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ACD is greater than angle BAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC bisected at H; AC produced beyond C to G",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "AH joined and produced to K, with HK = HA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "KC joined"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle BHA = angle CHK, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "in triangles BHA, CHK: BH = CH, HA = HK, angle BHA = angle CHK, so angle ABH = angle HCK",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s8"
+      ],
+      "produces": "angle BCG is greater than its part angle BCK"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "angle BCG is greater than angle ABC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8",
+        "given:g2"
+      ],
+      "produces": "angle BCG = angle ACD, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "angle ACD is greater than angle CBA"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s16"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "problem": "q22178a3d49",
+  "solution": "s1e49ce6d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with D the point and DE, DB the tangents touching at E and B: a straight line from D cutting the circle at C and A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "square on DE = rectangle AD, DC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "square on DB = rectangle AD, DC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "square on DE = square on DB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DE = DB",
+      "answers": "q09e3ab3da1"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

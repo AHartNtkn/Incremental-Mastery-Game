@@ -1,0 +1,89 @@
+{
+  "problem": "q4c5bf38c8a",
+  "solution": "s1d7979e9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with AF, BE the perpendiculars from A, B to BC, CA meeting at G: CG joined and produced to meet AB at D, and EF joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a circle passes through C, E, G, F, the angles of CEGF at E and F being right angles",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle GEF = angle GCF, angles in the same segment on GF",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a circle on AB passes through E and F, the angles AEB and AFB being right angles",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle BEF (= angle GEF) = angle BAF, angles in the same segment on BF",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "angle GAD = angle GCF, each being equal to angle GEF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AGD = angle CGF, vertically opposite angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AGD and CGF have two angles equal each to each, so angle ADG = angle CFG",
+      "answers": "q6b8ae2bb1f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "angle ADG is a right angle, angle CFG being right: CD is perpendicular to AB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s1"
+      ],
+      "produces": "the perpendicular from C to AB is CD, which passes through G: the three perpendiculars meet in G"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

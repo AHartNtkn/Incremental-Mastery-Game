@@ -1,0 +1,43 @@
+{
+  "problem": "q1b4feb2b96",
+  "solution": "s7d861eb8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a point D taken anywhere in AB; from AC, AE cut off equal to AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE joined; on DE, on the side away from A, the equilateral triangle DEF",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AF joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DAF, EAF: DA = EA, AF common, DF = EF; so the angle DAF equals the angle EAF, and AF bisects the angle BAC",
+      "answers": "q1b02661305"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

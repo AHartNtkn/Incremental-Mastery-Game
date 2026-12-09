@@ -1,0 +1,42 @@
+{
+  "problem": "q0036a660b9",
+  "solution": "s72c7f9be",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on the base AB, a segment of a circle containing an angle equal to the given vertical angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "C, where the circle with centre D and radius equal to the given median line cuts the arc of the segment"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the triangle ACB on the given base, with angle ACB equal to the given angle (an angle in the segment) and CD equal to the given median"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

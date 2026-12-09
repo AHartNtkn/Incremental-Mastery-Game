@@ -1,0 +1,172 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s897a059a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square BCFG on BC, drawn on the same side of BC as A (G next to B, F next to C)",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square BAHK on BA, drawn on the same side of BA as C (K next to B, H next to A)",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square CADE on CA, drawn on the same side of CA as B (E next to C, D next to A)",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AG and CK joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "OL through A parallel to BG, meeting BC at O and GF at L, dividing BCFG into the rectangles BOLG and COLF",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angle ABG = angle CBK, each being a right angle less the angle CBA"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "triangle ABG = triangle KBC: AB = BK, BG = BC and the angles ABG, KBC between them equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "rectangle BOLG = twice triangle ABG, on the same base BG between the parallels BG, OL",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "C lies on the line AH: AH and AC both make right angles with AB at A on the same side of it"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "square BAHK = twice triangle KBC, on the same base BK between the parallels BK, AH",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "produces": "rectangle BOLG = square BAHK, the doubles of equal triangles"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AF and BE joined"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "angle ACF = angle ECB, each being a right angle less the angle BCA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "triangle ACF = triangle BCE: AC = CE, CF = CB and the angles ACF, ECB between them equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s5",
+        "s12"
+      ],
+      "produces": "rectangle COLF = twice triangle ACF, on the same base CF between the parallels CF, OL",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "B lies on the line AD: AD and AB both make right angles with AC at A on the same side of it"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12",
+        "s16"
+      ],
+      "produces": "square CADE = twice triangle BCE, on the same base CE between the parallels CE, AD",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14",
+        "s15",
+        "s17"
+      ],
+      "produces": "rectangle COLF = square CADE, the doubles of equal triangles"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s11",
+        "s18"
+      ],
+      "produces": "square BCFG = rectangle BOLG + rectangle COLF = square BAHK + square CADE: the square on BC equals the squares on BA and AC"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

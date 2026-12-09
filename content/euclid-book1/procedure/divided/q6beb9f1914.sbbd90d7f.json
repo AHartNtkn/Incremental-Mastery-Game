@@ -1,0 +1,117 @@
+{
+  "problem": "q6beb9f1914",
+  "solution": "sbbd90d7f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PX drawn from P perpendicular to AB, X on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PX produced beyond X to P1, XP1 being made equal to PX: P1 the image of P in AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "P1Y drawn from P1 perpendicular to AC, Y on AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "P1Y produced beyond Y to P2, YP2 being made equal to P1Y: P2 the image of P1 in AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "P2Q joined, cutting AC at m"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "mP1 joined, cutting AB at n"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "nP joined: the path P, n, m, Q"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "Pn and P1n make equal angles with AB, the triangles PXn and P1Xn having PX equal to P1X, Xn common and the right angles at X equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "nm, being P1n produced, makes with AB an angle equal to the angle Pn makes with it on the other side of n",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "P1m and P2m make equal angles with AC, the triangles P1Ym and P2Ym having P1Y equal to P2Y, Ym common and the right angles at Y equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "mQ, being P2m produced, makes with AC an angle equal to the angle mn makes with it on the other side of m",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s9",
+        "s11"
+      ],
+      "produces": "the path P, n, m, Q meets AB at n and then AC at m, making equal angles with each line where it meets it"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

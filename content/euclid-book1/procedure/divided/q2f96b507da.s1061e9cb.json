@@ -1,0 +1,68 @@
+{
+  "problem": "q2f96b507da",
+  "solution": "s1061e9cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "X, Z, Y, the feet of the perpendiculars from A, C, B on PQ: XZ and ZY are the projections of AC and CB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the straight line through A parallel to PQ, meeting CZ and BY (produced if need be) at H and K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AX, CZ, BY are parallel, being perpendicular to PQ",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "XH and HY are parallelograms"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AH = XZ and HK = ZY, opposite sides of the parallelograms",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle ABK, CH is drawn through the middle point C of AB parallel to BK, so bisects AK: AH = HK",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "XZ = ZY"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

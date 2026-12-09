@@ -1,0 +1,53 @@
+{
+  "problem": "q1bf2de1e5b",
+  "solution": "s902c3585",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "X the centre of the circle; B any point of the circumference; A the middle point of OB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "P the middle point of XO; PA joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "PA = half of XB, the radius, A and P being the middle points of OB and OX",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "PA has the constant length half the radius from the fixed point P: A lies on the circle with centre P and radius half the given radius"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "conversely, every point of that circle is the middle point of a straight line from O to the circumference"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

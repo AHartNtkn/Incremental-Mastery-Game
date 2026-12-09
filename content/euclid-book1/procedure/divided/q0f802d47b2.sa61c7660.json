@@ -1,0 +1,71 @@
+{
+  "problem": "q0f802d47b2",
+  "solution": "sa61c7660",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "supposing angle AGH not equal to angle GHD: GP at G making angle HGP = angle GHD, alternate to it",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "PG parallel to CD, the alternate angles HGP and GHD being equal",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AG and PG, two straight lines meeting at G, cannot both be parallel to CD: the supposition fails, and angle AGH = angle GHD",
+      "answers": "qef2d0b2278"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle EGB = angle AGH, vertically opposite",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle EGB = angle GHD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle AGH + angle BGH = two right angles, GH standing on AB",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "angle BGH + angle GHD = two right angles"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s7"
+  ]
+}

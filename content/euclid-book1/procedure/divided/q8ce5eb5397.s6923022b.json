@@ -1,0 +1,199 @@
+{
+  "problem": "q8ce5eb5397",
+  "solution": "s6923022b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQRS is a parallelogram, its corners being the middle points of the sides of ABCD",
+      "answers": "q7a723e762a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "O is the middle point of PR and of QS, the diagonals of the parallelogram PQRS",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g4"
+      ],
+      "produces": "EO = OF, where BD, passing through O, meets QR at E and PS at F, EF being a straight line through the middle point of a diagonal of PQRS ending in its opposite sides",
+      "answers": "q9eb7756e85"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s3"
+      ],
+      "produces": "BE = EO, QE being drawn through the middle point Q of AB in the triangle ABO parallel to AO (QR parallel to AC)",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s3"
+      ],
+      "produces": "OF = FD, PF being drawn through the middle point P of AD in the triangle ADO parallel to AO (PS parallel to AC)",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "BO = OD, each being double of EO = OF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g4"
+      ],
+      "produces": "GO = OH, where AC, passing through O, meets PQ at G and RS at H, GH being a straight line through the middle point of a diagonal of PQRS ending in its opposite sides",
+      "answers": "q9eb7756e85"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s7"
+      ],
+      "produces": "AG = GO, QG being drawn through the middle point Q of AB in the triangle BAO parallel to BO (PQ parallel to BD)",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s7"
+      ],
+      "produces": "OH = HC, SH being drawn through the middle point S of CD in the triangle DCO parallel to DO (RS parallel to BD)",
+      "answers": "q0bcdcc4c93"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "AO = OC, each being double of GO = OH"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "ABCD is a parallelogram, its diagonals AC and BD bisecting each other at O",
+      "answers": "qcc320fcffe"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PQ = half BD, P and Q being the middle points of AD and AB in the triangle ABD",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QR = half AC, Q and R being the middle points of BA and BC in the triangle ABC",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "if PQRS is a rhombus, PQ = QR, so BD = AC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "if PQRS is a rhombus, ABCD is a rectangle, being a parallelogram with equal diagonals",
+      "answers": "q2f08207dd5"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PQ parallel to BD, P and Q being the middle points of AD and AB in the triangle ABD",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "QR parallel to AC, Q and R being the middle points of BA and BC in the triangle ABC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17"
+      ],
+      "produces": "if PQRS is a rectangle, the angle PQR is right, so BD and AC, parallel to PQ and QR, are at right angles at O"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s6",
+        "s10",
+        "s18"
+      ],
+      "produces": "if PQRS is a rectangle, AB = AD, the triangles AOB and AOD having AO common, BO = OD and the right angles at O equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "AB = CD and AD = BC, opposite sides of the parallelogram ABCD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "if PQRS is a rectangle, AB = BC = CD = DA: ABCD is a rhombus"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s15",
+    "s21"
+  ]
+}

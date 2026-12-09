@@ -1,0 +1,52 @@
+{
+  "problem": "qfbb1d080fc",
+  "solution": "s0dec832d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "D the middle point of BC; the median AD passes through H, and DH is half of HA",
+      "answers": "q17829f0851"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "GD, the perpendicular to BC at its middle point D, and AI, the perpendicular from A to BC, are parallel"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g4"
+      ],
+      "produces": "triangles GHD, IHA are equiangular: the angles at H vertically opposite, the angles HDG, HAI alternate"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the rectangle GH, HA equals the rectangle IH, HD",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "HA being twice HD, twice GH equals HI: GH is half of HI"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

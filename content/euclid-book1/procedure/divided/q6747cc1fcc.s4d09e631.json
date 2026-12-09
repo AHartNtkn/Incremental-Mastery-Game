@@ -1,0 +1,76 @@
+{
+  "problem": "q6747cc1fcc",
+  "solution": "s4d09e631",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "answers": "qa43305c077",
+      "produces": "O the centre of the circle PMN"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "answers": "qac5d1a7d69",
+      "produces": "OZ perpendicular to XY, Z its foot"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "ZO produced meets the circumference of PMN at P"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "answers": "q56f9d57619",
+      "produces": "S the middle point of PZ: SZ = SP"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the circle PQZ with centre S and radius SZ, passing through Z and P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "answers": "qb44959bf86",
+      "produces": "angle SZY right: XY, at right angles to the radius SZ at its end, touches the circle PQZ at Z"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s3",
+        "s1"
+      ],
+      "answers": "q731ac8770c",
+      "produces": "the circles PQZ and PMN meet at P, which is on the line OS of their centres: they touch at P"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle PQZ touches both the given straight line and the given circle"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

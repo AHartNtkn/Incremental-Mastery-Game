@@ -1,0 +1,90 @@
+{
+  "problem": "qdf25c7027c",
+  "solution": "s812c8a54",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangle FGH applied to LMN, FG on LM and the angle FGH on the equal angle LMN, so that GH falls along MN"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether H falls on N, or on another point K of MN or MN produced",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "where H falls on N: the triangles coincide, and the angle GHF equals the angle MNL"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "where H falls on K: the triangles FGH and LMK coincide, so the angle LKM equals the angle GHF and LK equals FH"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "LK equals LN, both being equal to FH"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the angle LKN equals the angle LNK, LK being equal to LN",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the angles LNK and LNM together equal two right angles, LN standing on the straight line MK",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "the angles LKM and LNM together equal two right angles: where K is on MN produced, LKM is LKN, which equals LNK; where K is on MN, LNM is LNK, which equals LKN, and LKN with LKM makes two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "the angles GHF and MNL together equal two right angles"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

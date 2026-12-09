@@ -1,0 +1,80 @@
+{
+  "problem": "q00042cc848",
+  "solution": "s2dfc99fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; D its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a square equal to the given rectangle",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "internal division, when the given rectangle is not greater than the square on DB: a square equal to the square on DB less the square equal to the given rectangle; its side the known line for CD",
+      "answers": "qfd6228a09f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "C found by cutting off DC from DB equal to that side",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AB bisected at D and divided unequally at C: the rectangle AC, CB together with the square on CD equals the square on DB; so the rectangle AC, CB equals the given rectangle",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "external division: a square equal to the square on DB together with the square equal to the given rectangle; its side the known line for CD",
+      "answers": "q0638181b82"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "C found by producing DB to C with DC equal to that side",
+      "answers": "q88972a89a3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "AB bisected at D and produced to C: the rectangle AC, CB together with the square on DB equals the square on DC; so the rectangle AC, CB equals the given rectangle",
+      "answers": "q49d9d2f47e"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8"
+  ]
+}

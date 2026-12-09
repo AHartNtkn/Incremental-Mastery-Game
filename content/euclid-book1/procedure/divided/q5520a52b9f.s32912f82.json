@@ -1,0 +1,49 @@
+{
+  "problem": "q5520a52b9f",
+  "solution": "s32912f82",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with the triangles named ABC and DEF, the angles at A and B equal to those at D and E: the angles at A and B together equal the angles at D and E together"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the three angles of ABC together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the three angles of DEF together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the three angles of ABC together equal the three angles of DEF together, both being equal to two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the angle at C equals the angle at F, the equal sums of the angles at A, B and at D, E being taken from equal totals"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

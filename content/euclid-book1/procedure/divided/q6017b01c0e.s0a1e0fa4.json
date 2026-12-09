@@ -1,0 +1,137 @@
+{
+  "problem": "q6017b01c0e",
+  "solution": "s0a1e0fa4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DF through D parallel to AM, meeting AN at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3",
+        "given:g1"
+      ],
+      "produces": "parallelogram AFGK on AF equal to the given figure, in the angle FAK = angle NAM, K on AM and G on FD produced",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "a straight line from K at right angles to AM",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "KL cut off on it equal to FD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "the circle with centre L and radius equal to DG, cutting AM at M; LM = DG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2",
+        "given:g1",
+        "s2"
+      ],
+      "produces": "MD joined and produced to meet AN at N, and KG at H"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "triangles FDN and GDH are similar, with FD and DG homologous sides (angles at D vertically opposite, FN parallel to GH)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle FDN : triangle HDG = the square on FD : the square on DG"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "triangles KMH and GDH are similar, with KM and DG homologous sides (angles at H vertically opposite, KM parallel to DG)"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "triangle KMH : triangle HDG = the square on KM : the square on DG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "triangles FDN, KMH together : triangle HDG = the squares on FD, KM together : the square on DG"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s4",
+        "s5"
+      ],
+      "produces": "= the squares on KL, KM together : the square on LM, since KL = FD and LM = DG"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "in triangle LKM, right-angled at K, the square on LM = the squares on KL, KM together",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "triangles FDN, KMH together = triangle HDG"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s2",
+        "s6"
+      ],
+      "produces": "adding the figure AFDHK to both: triangle AMN = parallelogram AFGK = the given figure; MDN is the line required"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

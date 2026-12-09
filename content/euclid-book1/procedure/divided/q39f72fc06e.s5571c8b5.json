@@ -1,0 +1,47 @@
+{
+  "problem": "q39f72fc06e",
+  "solution": "s5571c8b5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the greater line equals the less together with their difference; so their sum equals twice the less together with the difference"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the sum divided into two parts, the difference and twice the less: the rectangle under the sum and the difference equals the square on the difference together with the rectangle under twice the less and the difference",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the rectangle under twice the less and the difference is twice the rectangle under the less and the difference; so the rectangle under the sum and the difference equals the square on the difference together with twice the rectangle under the less and the difference"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the difference of the squares on the two lines equals the rectangle under their sum and their difference",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the difference of the squares exceeds the square on the difference by twice the rectangle under the less and the difference"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

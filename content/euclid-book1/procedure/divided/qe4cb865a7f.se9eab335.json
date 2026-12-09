@@ -1,0 +1,68 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "se9eab335",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AP equal to X, the greater of the two lines X and Y",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AP produced to B with PB equal to AP, that is to X: AB bisected at P",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "PQ cut off from PB equal to Y",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AQ = AP + PQ = the sum of X and Y"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "QB = PB - PQ = the difference of X and Y"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "rectangle AQ, QB + square on PQ = square on PB, AB being bisected at P and divided unequally at Q",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "square on PB - square on PQ = rectangle AQ, QB: the difference of the squares on X and Y = the rectangle contained by the sum and the difference of X and Y"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

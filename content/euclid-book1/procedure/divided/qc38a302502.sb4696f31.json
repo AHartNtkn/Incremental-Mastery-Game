@@ -1,0 +1,104 @@
+{
+  "problem": "qc38a302502",
+  "solution": "sb4696f31",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC, DEF the triangles, angle A = angle D and rectangle AB, EF = rectangle BC, DE: whether angle ABC = angle DEF or not",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "case angle ABC = angle DEF: angle ACB = angle DFE",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "case angle ABC > angle DEF (the triangles named so): BG making angle ABG = angle DEF, G on AC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "triangles ABG and DEF equiangular, angle AGB = angle DFE, AB and BG corresponding to DE and EF",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "rectangle AB, EF = rectangle BG, DE",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "rectangle BG, DE = rectangle BC, DE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "BG = BC, the rectangles having the side DE in common"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "angle BGC = angle BCG, the base angles of the isosceles triangle BGC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle AGB + angle BGC = two right angles, BG standing on AC",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "angle AGB + angle BCA = two right angles"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "angle ACB + angle DFE = two right angles: the angles are supplementary"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s11"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "problem": "q9c30ac0e4f",
+  "solution": "sbc77cef8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "answers": "q36dd9e88a9",
+      "produces": "AQ a straight line from A touching the circle at Q"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "answers": "qdc490f5a51",
+      "produces": "rectangle BA, AE = square on AQ"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "answers": "qdc490f5a51",
+      "produces": "rectangle CA, AF = square on AQ"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "rectangle BA, AE = rectangle CA, AF"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

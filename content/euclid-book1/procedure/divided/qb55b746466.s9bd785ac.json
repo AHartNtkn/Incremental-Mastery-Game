@@ -1,0 +1,229 @@
+{
+  "problem": "qb55b746466",
+  "solution": "s9bd785ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the two circles cut one another",
+      "decides": [
+        "s2",
+        "s13"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "case 1, the circles ABC, DBC cutting at B, C: P any point of the common chord BC produced"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PA touching the circle ABC at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PD touching the circle DBC at D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle PB, PC equals the square on PA",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the rectangle PB, PC equals the square on PD",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the square on PA equals the square on PD: PA equals PD, for every point P of BC produced"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "conversely, P a point outside both circles with its tangents PA to ABC and PD to DBC equal; PB joined, meeting the circle ABC again at X and the circle DBC again at Y"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the rectangle PB, PX equals the square on PA",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the rectangle PB, PY equals the square on PD",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "PA equal to PD gives PX equal to PY, so X and Y are one point, common to both circles and other than B, that is C: P lies on BC produced"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "when the circles cut, the locus is the common chord produced"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "case 2, the circles not cutting: O the centre of the first circle",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the centre of the second circle; OQ joined",
+      "answers": "qa43305c077"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "N in OQ dividing it so that the difference of the squares on ON, QN equals the difference of the squares on the radii",
+      "answers": "q532c907b6d"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "NP drawn at right angles to OQ",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "P any point in NP; PA touching the first circle at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "PD touching the second circle at D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s13",
+        "s17"
+      ],
+      "produces": "OP, OA joined: OA perpendicular to PA",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s14",
+        "s18"
+      ],
+      "produces": "QP, QD joined: QD perpendicular to PD",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s16"
+      ],
+      "produces": "the square on PA equals the square on OP less the square on OA, that is the squares on PN, ON less the square on OA (right angles at A and N)"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s20",
+        "s16"
+      ],
+      "produces": "the square on PD equals the square on QP less the square on QD, that is the squares on PN, QN less the square on QD (right angles at D and N)"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s15",
+        "s21",
+        "s22"
+      ],
+      "produces": "the square on ON less the square on OA equals the square on QN less the square on QD; so the square on PA equals the square on PD, and PA equals PD for every point P of NP"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "conversely, P any point with equal tangents PA, PD: the squares on OP less OA and on QP less QD are equal (right angles at the points of contact), so the square on OP exceeds the square on QP by the difference of the squares on the radii, which is the difference of the squares on ON, QN"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24",
+        "s16"
+      ],
+      "produces": "the points whose squared distances from O and Q differ by that amount lie on a straight line at right angles to OQ, which passes through N: P lies on NP",
+      "answers": "q677bd1be34"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s23",
+        "s25"
+      ],
+      "produces": "when the circles do not cut, the locus is the straight line NP"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s26"
+  ]
+}

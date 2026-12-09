@@ -1,0 +1,79 @@
+{
+  "problem": "qa95e8910a8",
+  "solution": "s97191d46",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a square inscribed in the circle: the circumference divided into 4 equal parts",
+      "answers": "qb5af404127"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a regular hexagon inscribed in the circle: the circumference divided into 6 equal parts",
+      "answers": "q43919a41ee"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "an equilateral triangle inscribed in the circle, its corners alternate corners of the hexagon: the circumference divided into 3 equal parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a regular pentagon inscribed in the circle: the circumference divided into 5 equal parts",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a regular quindecagon inscribed in the circle: the circumference divided into 15 equal parts",
+      "answers": "qcb39f77841"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "from each inscribed regular polygon of n sides, by bisecting every arc its sides cut off, the inscribed regular polygon of 2n sides, and so on repeatedly: inscribed regular polygons of 6, 12, 24, ...; 8, 16, 32, ...; 10, 20, 40, ...; 30, 60, 120, ... sides",
+      "answers": "q70080ebbe6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3",
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "for each inscribed regular polygon, a regular polygon of the same number of sides described about the circle",
+      "answers": "q20d33f4906"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "problem": "qcd0ed21fba",
+  "solution": "s19ef8298",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given side; at A, angle CAB equal to one of the given angles",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "at B, angle DBA equal to the other given angle, BD on the same side of AB as AC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC and BD produced meet at E, the two angles being together less than two right angles: ABE is the triangle with the side AB and the given angles at its ends"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "problem": "qcfb6aba144",
+  "solution": "s34c88615",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the quadrilateral DFEG, its diagonals ED, GF meeting at A; the triangle ABC described there with AB along ED equal to ED and AC along GF equal to GF, the angle BAC being the angle between the diagonals"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BG and BF joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC equal to GF, AF common: CF equal to AG"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle CBF equals triangle ABG: equal bases CF, AG in one straight line, common vertex B",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABG equals triangle EGD: equal bases AB, ED in one straight line, common vertex G",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABF equals triangle EDF: equal bases AB, ED in one straight line, common vertex F",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle ABC, which is ABF and CBF together, equals EDF and EGD together, the quadrilateral DFEG"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}
