@@ -156,7 +156,7 @@ def blind_id(problem_id):
 def solution_id(place):
     """A solution's id: fixed by the place that prints it, so it stays the same when other solutions come or go,
     and says nothing of where that is."""
-    return "s" + hashlib.sha256(place.encode()).hexdigest()[:8]
+    return "s" + hashlib.sha256(("solution " + place).encode()).hexdigest()[:8]
 
 
 def main():
