@@ -108,18 +108,45 @@ def mark(trace, givens):
         if b:
             assert b in BASE, b
             c["base"] = b
-    res = {}
+    res, rule, place = {}, {}, {}
     for s in trace["steps"]:
+        place[s["id"]] = _place(s, rule, place)
+        rule[s["id"]] = s["rule"]
         inside = next((calls[c]["base"] for c in s.get("in") or [] if calls[c].get("base")), None)
         if inside:
             s["base"] = inside
         else:
             vals = [_value(r, givens, res) for r in s["inputs"]]
             b = step_base(s, vals)
+            # a column's digits stand for that many of its place: the base adds and subtracts whole numbers up
+            # to 1,000, so a column step is base only where what it works on, at its place, is within that
+            if b == "add_sub_within_1000" and place[s["id"]]:
+                big = _ints(vals + ([s["result"]] if not isinstance(s["result"], (str, bool)) else [])) or []
+                if max(big, default=0) * 10 ** place[s["id"]] > 1000:
+                    b = None
             if b:
                 assert b in BASE, b
                 s["base"] = b
         res[s["id"]] = s["result"]
+
+
+def _place(s, rule, place):
+    """The place-value chart place a step works in (0 for ones), from the chart cells it reads: a cell of a
+    chart written by pv.split is at its index, what a carry passes on is one place up, and any other step's
+    result is at the place of what it worked on."""
+    out = 0
+    for ref in s.get("inputs") or []:
+        r, _, comp = ref.partition("#")
+        kind, _, sid = r.partition(":")
+        if kind != "step" or sid not in rule:
+            continue
+        if rule[sid] == "pv.split" and comp.isdigit():
+            out = max(out, int(comp))
+        elif rule[sid] == "add.carry" and comp == "1":
+            out = max(out, place[sid] + 1)
+        else:
+            out = max(out, place[sid])
+    return out
 
 
 def _value(ref, givens, res):

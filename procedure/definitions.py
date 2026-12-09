@@ -86,7 +86,7 @@ def build(subject):
         skills[n["id"]] = d
     return {"schema": "skill-definitions/2", "subject": dag["subject"],
             "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
-            "base": dag["base"], "skills": skills}
+            "base": dag["base"], "assumed": dag.get("assumed", []), "skills": skills}
 
 
 def main(argv):

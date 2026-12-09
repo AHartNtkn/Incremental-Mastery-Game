@@ -503,8 +503,8 @@ def build(fams, items, P, subject="?"):
     pred = {r: {rep2[u] for v in t2[r] if v in together for u in pred[v]} - {r} for r in t2}
     together = t2
     choices = {cid: {rep2[rep[x]] for x in xs} for cid, xs in choices.items()}
-    # one problem's quirk (P "A skill isn't one problem's quirk"): a skill only one collected problem has needs its
-    # own steps for that one problem alone, so they are a skill of the subject only where the material teaches that
+    # one problem's quirk (P "A skill isn't one problem's quirk"): a skill only one collected problem has, and no
+    # other skill uses, needs its own steps for that one problem alone, so they are a skill of the subject only where the material teaches that
     # kind of problem in its own right. The material's verdict per skill, "own" or "quirk", is declared in
     # productions.py (QUIRKS) by a reader of the sources; a skill still awaiting one is listed in quirks.json and
     # stays. A quirk's own steps are left out, and what used it uses the skills it used.
@@ -512,7 +512,10 @@ def build(fams, items, P, subject="?"):
 
     def qname(k):
         return fname(k[0]) + ("" if k[1] == "first" else f" by {k[1]}")
-    lone = {v: sid[v] for v, vs in together.items() if v in sid and len(set().union(*[reg[sid[w]]["where"] for w in vs])) == 1}
+    # a skill other skills use has its steps needed by their problems too, so only an unused one can be a quirk
+    used_by_others = set().union(*pred.values(), *choices.values())
+    lone = {v: sid[v] for v, vs in together.items() if v in sid and v not in used_by_others
+            and len(set().union(*[reg[sid[w]]["where"] for w in vs])) == 1}
     dropped = {v for v, k in lone.items() if quirks_decl.get(qname(k)) == "quirk"}
     build.quirks = [{"skill": qname(k), "families": ffam.get(k[0], []), "problem": sorted(reg[k]["where"])[0]}
                     for v, k in sorted(lone.items()) if qname(k) not in quirks_decl]
@@ -686,6 +689,11 @@ def run(subject):
     P = construct.signature(proc)
     fams, items = load(proc)
     dag, forms = build(fams, items, P, subject.resolve().name)
+    # what the subject assumes every player can already do (P "Where the graph starts"), by name: the collected
+    # base list, which the skill side may read (procedure/tasks.md)
+    listed = proc / "domain" / "collect" / "base.json"
+    if listed.exists():
+        dag["assumed"] = [b["id"] for b in json.loads(listed.read_text())]
     (subject / "dag.json").write_text(json.dumps(dag, indent=1, ensure_ascii=False) + "\n")
     # which collected families and problems each skill was found from: the skill side's own record, never
     # read by the making side (procedure/tasks.md)
