@@ -479,17 +479,6 @@
   "skill": "mixed_sum",
   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units"
  },
- "case:1764adebf353": {
-  "extra_step": {
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "skill": "mixed_sub",
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
-  },
-  "kind": "case",
-  "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
-  "skill": "mixed_sub_by_frac_compare_same_part",
-  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
- },
  "case:17cecb4c84ed": {
   "extra_step": {
    "produces": "the amount in the smaller unit alone",
@@ -1106,17 +1095,6 @@
   "skill": "difference",
   "takes": "whole numbers a and b, a more than 1,000 and b at most a"
  },
- "case:39009629e82b": {
-  "extra_step": {
-   "produces": "the other part",
-   "skill": "missing_part",
-   "takes": "a whole and one of its two parts"
-  },
-  "kind": "case",
-  "produces": "the other part, by a method that also finds the unknown addend",
-  "skill": "missing_part_by_frac_missing_addend",
-  "takes": "a whole and one of its two parts"
- },
  "case:3908b3461108": {
   "extra_step": {
    "produces": "the same number as a single fraction over its denominator",
@@ -1160,17 +1138,6 @@
   "produces": "the other part, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
   "skill": "missing_part_by_mixed_sub",
   "takes": "a whole and one of its two parts"
- },
- "case:3a7bdda90143": {
-  "extra_step": {
-   "produces": "the same number as a whole number and a fraction less than 1",
-   "skill": "to_mixed",
-   "takes": "a fraction greater than 1"
-  },
-  "kind": "case",
-  "produces": "the same number as a whole number and a fraction less than 1, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-  "skill": "to_mixed_by_frac_decompose",
-  "takes": "a fraction greater than 1"
  },
  "case:3b8acba67966": {
   "extra_step": {
@@ -2349,17 +2316,6 @@
   "skill": "whole_run_sum",
   "takes": "a whole number, and whether to start from 0 or 1"
  },
- "case:74546373bcce": {
-  "extra_step": {
-   "produces": "the missing terms",
-   "skill": "pattern_fill",
-   "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
-  },
-  "kind": "case",
-  "produces": "the missing terms, by a method that also finds the number that much larger",
-  "skill": "pattern_fill_by_more_by",
-  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
- },
  "case:748d2ae5c05d": {
   "extra_step": {
    "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
@@ -2865,28 +2821,6 @@
   "produces": "their product as a fraction",
   "skill": "whole_times_frac",
   "takes": "a whole number and a fraction"
- },
- "case:8d83150355ad": {
-  "extra_step": {
-   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
-   "skill": "frac_add_tenths_hundredths_as_decimals",
-   "takes": "fractions with denominators 10 and 100"
-  },
-  "kind": "case",
-  "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-  "skill": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
-  "takes": "fractions with denominators 10 and 100"
- },
- "case:8e3146897fee": {
-  "extra_step": {
-   "produces": "which is greater, by comparing each with the benchmark",
-   "skill": "frac_compare_benchmark",
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
-  },
-  "kind": "case",
-  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
-  "skill": "frac_compare_benchmark_by_frac_vs_benchmark",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
  },
  "case:8ec421035107": {
   "extra_step": {
@@ -4538,17 +4472,6 @@
   "skill": "product_partial",
   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten"
  },
- "case:de73197ba0ef": {
-  "extra_step": {
-   "produces": "k × c of that unit, as a count of the unit and as a number",
-   "skill": "unit_times_digit",
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
-  },
-  "kind": "case",
-  "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
-  "skill": "unit_times_digit_by_factor_regroup",
-  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
- },
  "case:de9414675c70": {
   "extra_step": {
    "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
@@ -5132,6 +5055,12 @@
   "skill": "whole_times_frac",
   "takes": "a whole number and a fraction"
  },
+ "own_right:016b0b64a386": {
+  "kind": "own_right",
+  "produces": "which is greater, by comparing how far each is from 1",
+  "skill": "frac_compare_distance_to_one",
+  "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)"
+ },
  "own_right:0405762e87e7": {
   "kind": "own_right",
   "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
@@ -5221,6 +5150,12 @@
   "produces": "which of the numbers round to the target at that unit",
   "skill": "round_among",
   "takes": "several whole numbers, a place-value unit and a target"
+ },
+ "own_right:15ad88dc1fb7": {
+  "kind": "own_right",
+  "produces": "the fewest packages that hold at least that much",
+  "skill": "packages_for_amount",
+  "takes": "how much one package holds and how much is needed, perhaps in different units"
  },
  "own_right:172b04822aab": {
   "kind": "own_right",
@@ -5438,6 +5373,12 @@
   "skill": "product_compensation",
   "takes": "whole numbers a and b, one of them 9, 99 or 999 (one less than a power of ten)"
  },
+ "own_right:51272cc4f7ef": {
+  "kind": "own_right",
+  "produces": "the fractions from least to greatest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "frac_order_by_mixed_sub",
+  "takes": "several fractions"
+ },
  "own_right:537f611d8ab9": {
   "kind": "own_right",
   "produces": "the labels whose amounts are equal",
@@ -5527,6 +5468,12 @@
   "produces": "the area of the larger rectangle not covered by the smaller",
   "skill": "rect_area_left",
   "takes": "a rectangle's width w and a whole number k (its length is k times w), and a smaller rectangle's length and width"
+ },
+ "own_right:630846e1bf72": {
+  "kind": "own_right",
+  "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds their product as a fraction",
+  "skill": "frac_as_whole_times_by_whole_times_frac",
+  "takes": "a fraction"
  },
  "own_right:636f04242152": {
   "kind": "own_right",
@@ -5834,6 +5781,12 @@
   "skill": "repeat_nth",
   "takes": "a repeating pattern and a position"
  },
+ "own_right:9f06ac7c3b3b": {
+  "kind": "own_right",
+  "produces": "the fraction shaded, taking each whole as 1",
+  "skill": "frac_model_read",
+  "takes": "a picture of wholes cut into equal parts, some shaded"
+ },
  "own_right:9f6c66bbe886": {
   "kind": "own_right",
   "produces": "roughly how many times the second fits into the first, by a method that also finds their product",
@@ -5851,6 +5804,18 @@
   "produces": "how many complete groups the combined amount makes",
   "skill": "full_groups_of_total",
   "takes": "amounts to combine and a group size"
+ },
+ "own_right:a011fcd7703f": {
+  "kind": "own_right",
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
+  "skill": "divide_bracket",
+  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
+ },
+ "own_right:a1955492f2db": {
+  "kind": "own_right",
+  "produces": "true or false; when false, a whole number for which it fails",
+  "skill": "all_claim_test",
+  "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
  },
  "own_right:a2b1fc2b6447": {
   "kind": "own_right",
@@ -5924,11 +5889,23 @@
   "skill": "times_plus_then_part_plus_times",
   "takes": "an amount a, whole numbers k1 and k2 and an amount d: b is k1 times a, c is d more than b, and e is k2 times c"
  },
+ "own_right:b1667dc1be3d": {
+  "kind": "own_right",
+  "produces": "that turn in degrees",
+  "skill": "turn_fraction_angle",
+  "takes": "a fraction of a full turn"
+ },
  "own_right:b65a46c1dfaf": {
   "kind": "own_right",
   "produces": "how many times the original measure the stretched one is, by a method that also finds its area",
   "skill": "rect_scaled_ratio_by_rect_area_lw",
   "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
+ },
+ "own_right:b6bd7ee8ec4e": {
+  "kind": "own_right",
+  "produces": "the missing terms",
+  "skill": "pattern_fill",
+  "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
  },
  "own_right:b792966f79d8": {
   "kind": "own_right",
@@ -6001,6 +5978,12 @@
   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
   "skill": "frac_decompose_by_frac_add_like",
   "takes": "a fraction or mixed number"
+ },
+ "own_right:c041932f16da": {
+  "kind": "own_right",
+  "produces": "whether they have the same value",
+  "skill": "expr_compare",
+  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
  },
  "own_right:c2ab2af6c80c": {
   "kind": "own_right",
@@ -6181,6 +6164,12 @@
   "produces": "which collection has the greater total size",
   "skill": "collections_compare",
   "takes": "two collections, each given as how many items of each size"
+ },
+ "own_right:dd8e9ca12232": {
+  "kind": "own_right",
+  "produces": "how many times the original measure the stretched one is",
+  "skill": "rect_scaled_ratio",
+  "takes": "a rectangle, a whole number by which both sides are stretched, and either perimeter or area"
  },
  "own_right:e0b4c108d42d": {
   "kind": "own_right",

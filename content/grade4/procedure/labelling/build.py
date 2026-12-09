@@ -29,14 +29,10 @@ _new,VERDICTS=methods.verdicts(meth,res,_text,_gsig)
 VIA={}
 for k,m in _new.items():
     if m!=meth[k]: VIA[m]=(meth[k],sorted(x for x,vs in VERDICTS[meth[k]].items() if '.'.join(k) in vs.get('method',{}).get('solutions',[])))
+for k in meth:  # a solution's own steps belong to its method as split off
+    if _new[k]!=meth[k]:
+        res[k]={st:(_new[k] if l==meth[k] else l) for st,l in res[k].items()}
 meth=_new
-# a step that uses a skill all of whose solutions are now methods of their own uses its most common method
-_bymeth=collections.Counter(meth.values())
-for k,r in res.items():
-    for st,l in r.items():
-        if l!='base' and l not in _bymeth:
-            ms=[m for m in _bymeth if m.startswith(l+'_by_')]
-            if ms: r[st]=max(ms,key=lambda m:(_bymeth[m],m))
 json.dump(VERDICTS,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'verdicts.json'),'w'),indent=1,ensure_ascii=False,sort_keys=True)
 BASE={b['id']:b for b in json.load(open(P+'domain/collect/base.json'))}
 DEFS=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json'))) if __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json')) else {}
@@ -103,6 +99,18 @@ def question(m):
     if m.startswith('frac_compare_'): return 'frac_compare'
     return SPLIT_FROM.get(m,m)
 labels['method_of']={m:question(m) for m in sorted(set(meth.values()))}
+# P step 4: a step that uses a result several methods produce names the question, and dag.py picks the method;
+# a step inside a method of that same question names the method it uses
+_qs=collections.Counter(labels['method_of'].values())
+_steps_q={}
+for m,q in labels['method_of'].items(): _steps_q.setdefault(q,set()).add(m)
+for k,r in res.items():
+    own_q=question(meth[k])
+    for st,l in r.items():
+        if l=='base': continue
+        q=question(l)
+        if q and len(_steps_q.get(q,()))>1 and q!=own_q:
+            labels['steps'][f'{k[0]}.{k[1]}.{st}']=q
 for pid,p in c.items():
     labels['forms'][pid]=p['form']+'|'+','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items()))
 # solvable: every method skill that can solve the problem
