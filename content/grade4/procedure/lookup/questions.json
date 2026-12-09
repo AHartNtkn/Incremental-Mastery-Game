@@ -1,0 +1,1109 @@
+{
+ "asked:04980c3338bd": {
+  "kind": "asked",
+  "produces": "what fraction of a full turn it is",
+  "skill": "angle_turn_fraction",
+  "takes": "a measure d in degrees"
+ },
+ "asked:0be3656560a9": {
+  "kind": "asked",
+  "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
+  "skill": "whole_as_fraction",
+  "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
+ },
+ "asked:48b243240319": {
+  "kind": "asked",
+  "produces": "x in words",
+  "skill": "dec_words",
+  "takes": "a decimal x"
+ },
+ "asked:49766a2af863": {
+  "kind": "asked",
+  "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
+  "skill": "mixed_rename",
+  "takes": "a mixed number or whole number and a denominator d"
+ },
+ "asked:583f12b86f72": {
+  "kind": "asked",
+  "produces": "it written as a fraction in tenths or hundredths",
+  "skill": "decimal_to_fraction",
+  "takes": "a decimal x"
+ },
+ "asked:7d04bff88a46": {
+  "kind": "asked",
+  "produces": "their difference as a decimal",
+  "skill": "dec_difference",
+  "takes": "two numbers written as decimals, the first at least the second"
+ },
+ "asked:81769d7c1846": {
+  "kind": "asked",
+  "produces": "the decimal the shaded parts show",
+  "skill": "model_decimal",
+  "takes": "a shaded model of tenths or hundredths (hundredths grids)"
+ },
+ "asked:9edd0c7c7fec": {
+  "kind": "asked",
+  "produces": "the item at position n",
+  "skill": "repeat_nth",
+  "takes": "a repeating unit and a position n"
+ },
+ "asked:a9ebd2e992bf": {
+  "kind": "asked",
+  "produces": "the measure of the smaller angle between the clock's hands",
+  "skill": "clock_angle",
+  "takes": "a time"
+ },
+ "asked:b91ac53ad411": {
+  "kind": "asked",
+  "produces": "the value of k units of u",
+  "skill": "units_value",
+  "takes": "a count k and a unit u (10, 100, ...)"
+ },
+ "asked:bd956a8368e6": {
+  "kind": "asked",
+  "produces": "the number at the point",
+  "skill": "nl_read",
+  "takes": "a number line with a point"
+ },
+ "asked:c2ab2af6c80c": {
+  "kind": "asked",
+  "produces": "the fraction ?",
+  "skill": "times_missing_frac",
+  "takes": "an equation k × ? = n/d"
+ },
+ "asked:ea5cb720b8ca": {
+  "kind": "asked",
+  "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
+  "skill": "mixed_notation",
+  "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
+ },
+ "asked:f034d13ede31": {
+  "kind": "asked",
+  "produces": "how many u are in n",
+  "skill": "units_in",
+  "takes": "a whole number n and a unit u (10, 100, 1,000, ...)"
+ },
+ "case:09bd2e7d4fec": {
+  "extra_step": {
+   "produces": "the number in standard form",
+   "skill": "from_unit_counts",
+   "takes": "counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "k × c of that unit, as a count of the unit and as a number",
+  "skill": "unit_times_digit",
+  "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)"
+ },
+ "case:10420ffcc99c": {
+  "extra_step": {
+   "produces": "how many u they make",
+   "skill": "counts_units_in",
+   "takes": "counts of place-value units and a smaller unit u"
+  },
+  "kind": "case",
+  "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "divide",
+  "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
+ },
+ "case:2fb2f11841b2": {
+  "extra_step": {
+   "produces": "a pair of fractions equal to x and y with one denominator",
+   "skill": "common_denominator_pair",
+   "takes": "fractions x and y"
+  },
+  "kind": "case",
+  "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
+  "skill": "frac_compare_common_denominator",
+  "takes": "two fractions or mixed numbers with different denominators and different numerators"
+ },
+ "case:36de285e5726": {
+  "extra_step": {
+   "produces": "the fraction with denominator d equal to x, or that there is none",
+   "skill": "equiv_with_denominator",
+   "takes": "a fraction x and a denominator d"
+  },
+  "kind": "case",
+  "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
+  "skill": "mixed_add_make_one",
+  "takes": "two or more numbers, at least one a mixed number, whose fractional parts add to 1 or more"
+ },
+ "case:37e43913bca9": {
+  "extra_step": {
+   "produces": "how many u they make",
+   "skill": "counts_units_in",
+   "takes": "counts of place-value units and a smaller unit u"
+  },
+  "kind": "case",
+  "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "difference",
+  "takes": "whole numbers a and b, a more than 1,000 and b at most a"
+ },
+ "case:51187fb72fef": {
+  "extra_step": {
+   "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
+   "skill": "unit_times_unit",
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+  },
+  "kind": "case",
+  "produces": "a × b as the sum of partial products: each place-value part of one factor times each place-value part of the other",
+  "skill": "product_partial",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
+ "case:5c390c6c569f": {
+  "extra_step": {
+   "produces": "n/d as a whole number and a fraction (a mixed number)",
+   "skill": "to_mixed",
+   "takes": "a fraction n/d more than 1"
+  },
+  "kind": "case",
+  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+  "skill": "mixed_add",
+  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
+ },
+ "case:5e7bf99bf06f": {
+  "extra_step": {
+   "produces": "n/d as a whole number and a fraction (a mixed number)",
+   "skill": "to_mixed",
+   "takes": "a fraction n/d more than 1"
+  },
+  "kind": "case",
+  "produces": "their sum in hundredths, the tenths first renamed as hundredths",
+  "skill": "frac_add_tenths_hundredths",
+  "takes": "fractions with denominators 10 and 100"
+ },
+ "case:7e678fe45820": {
+  "extra_step": {
+   "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
+   "skill": "unit_times_unit",
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+  },
+  "kind": "case",
+  "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+  "skill": "product",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
+ "case:7f2e5b267e2b": {
+  "extra_step": {
+   "produces": "the fraction with denominator d equal to x, or that there is none",
+   "skill": "equiv_with_denominator",
+   "takes": "a fraction x and a denominator d"
+  },
+  "kind": "case",
+  "produces": "q in the smaller unit",
+  "skill": "convert",
+  "takes": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind"
+ },
+ "case:847746cad7a4": {
+  "extra_step": {
+   "produces": "the number in standard form",
+   "skill": "from_unit_counts",
+   "takes": "counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "a × b as the sum of partial products: each place-value part of one factor times each place-value part of the other",
+  "skill": "product_partial",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
+ "case:8b7b777e4d23": {
+  "extra_step": {
+   "produces": "n/d as a whole number and a fraction (a mixed number)",
+   "skill": "to_mixed",
+   "takes": "a fraction n/d more than 1"
+  },
+  "kind": "case",
+  "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+  "skill": "frac_add_like",
+  "takes": "two or more fractions with the same denominator"
+ },
+ "case:939f36edae0c": {
+  "extra_step": {
+   "produces": "the same amount as a count of the next larger unit and a count of u less than 10",
+   "skill": "compose_units",
+   "takes": "a count c of a place-value unit u"
+  },
+  "kind": "case",
+  "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+  "skill": "product",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
+ "case:9ccdd5280739": {
+  "extra_step": {
+   "produces": "the number in standard form",
+   "skill": "from_unit_counts",
+   "takes": "counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "divide",
+  "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
+ },
+ "case:9ff15ad8d3b1": {
+  "extra_step": {
+   "produces": "the number in standard form",
+   "skill": "from_unit_counts",
+   "takes": "counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
+  "skill": "unit_times_unit",
+  "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)"
+ },
+ "case:af42ce2c219a": {
+  "extra_step": {
+   "produces": "the fraction with denominator d equal to x, or that there is none",
+   "skill": "equiv_with_denominator",
+   "takes": "a fraction x and a denominator d"
+  },
+  "kind": "case",
+  "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+  "skill": "mixed_add",
+  "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)"
+ },
+ "case:b9dd50f534c6": {
+  "extra_step": {
+   "produces": "the number in standard form",
+   "skill": "from_unit_counts",
+   "takes": "counts of place-value units"
+  },
+  "kind": "case",
+  "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+  "skill": "product",
+  "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten"
+ },
+ "case:c5f1c8214395": {
+  "extra_step": {
+   "produces": "n/d as a whole number and a fraction (a mixed number)",
+   "skill": "to_mixed",
+   "takes": "a fraction n/d more than 1"
+  },
+  "kind": "case",
+  "produces": "its value",
+  "skill": "whole_times_mixed",
+  "takes": "an expression k × m (or m × k), k whole, m a mixed number"
+ },
+ "case:ebe808dda809": {
+  "extra_step": {
+   "produces": "the amount as a whole count of the larger unit and the rest in the smaller",
+   "skill": "convert_to_mixed",
+   "takes": "an amount in a unit and a larger unit of the same kind"
+  },
+  "kind": "case",
+  "produces": "their total",
+  "skill": "mixed_sum",
+  "takes": "amounts of the same kind, each in one unit or two, and how the answer is asked: `unit` 'any' (no unit named) or 'mixed' (a count of the larger unit and the rest in the smaller)"
+ },
+ "case:edf7f8c0eaa0": {
+  "extra_step": {
+   "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
+   "skill": "mixed_rename",
+   "takes": "a mixed number or whole number and a denominator d"
+  },
+  "kind": "case",
+  "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "skill": "mixed_sub",
+  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
+ },
+ "case:f0e83ff24b77": {
+  "extra_step": {
+   "produces": "the same amount as a count of the next larger unit and a count of u less than 10",
+   "skill": "compose_units",
+   "takes": "a count c of a place-value unit u"
+  },
+  "kind": "case",
+  "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+  "skill": "sum",
+  "takes": "two or more whole numbers whose sum is more than 1,000"
+ },
+ "own_right:04980c3338bd": {
+  "kind": "own_right",
+  "produces": "what fraction of a full turn it is",
+  "skill": "angle_turn_fraction",
+  "takes": "a measure d in degrees"
+ },
+ "own_right:0758324e08ae": {
+  "kind": "own_right",
+  "produces": "the total in m of the groups, and how many are left over",
+  "skill": "share_then_take",
+  "takes": "a total t shared equally into n groups, as many as possible in each, and a count m"
+ },
+ "own_right:0840c55a7416": {
+  "kind": "own_right",
+  "produces": "its sides as segments and its angles, named",
+  "skill": "name_parts",
+  "takes": "a drawn polygon with its vertices labelled"
+ },
+ "own_right:0aeef3f05e71": {
+  "kind": "own_right",
+  "produces": "k times a, in the smaller unit",
+  "skill": "times_as_many_in_unit",
+  "takes": "an amount a in a unit, a whole number k, and how many of a smaller unit make one of that unit"
+ },
+ "own_right:0cd9f2053fb5": {
+  "kind": "own_right",
+  "produces": "which list's total is less, and by how much",
+  "skill": "sums_compare",
+  "takes": "two lists of amounts"
+ },
+ "own_right:1167e28828eb": {
+  "kind": "own_right",
+  "produces": "how many pairs of perpendicular sides it has",
+  "skill": "count_perpendicular_pairs",
+  "takes": "a drawn polygon"
+ },
+ "own_right:11f193c84268": {
+  "kind": "own_right",
+  "produces": "three of them that don't make a triangle when joined by segments, and why",
+  "skill": "non_triangle_points",
+  "takes": "named points on a grid"
+ },
+ "own_right:1463e4f85eba": {
+  "kind": "own_right",
+  "produces": "whether the total size is more than the limit",
+  "skill": "collections_total_vs",
+  "takes": "a list of (count, size) pairs and a limit"
+ },
+ "own_right:1464b3dde60b": {
+  "kind": "own_right",
+  "produces": "the numbers in the list that round to t at the nearest u",
+  "skill": "round_among",
+  "takes": "a list of whole numbers, a unit u and a target t"
+ },
+ "own_right:1a8b2a3e75c5": {
+  "kind": "own_right",
+  "produces": "the fewest containers that hold all k groups",
+  "skill": "containers_for_groups",
+  "takes": "k equal groups of size x and a container size c"
+ },
+ "own_right:1b0286e8acc8": {
+  "kind": "own_right",
+  "produces": "their total",
+  "skill": "data_total",
+  "takes": "a list of measurements (or a line plot)"
+ },
+ "own_right:1b9996e92751": {
+  "kind": "own_right",
+  "produces": "how much is left",
+  "skill": "groups_total_less_many",
+  "takes": "k equal groups of size x, and amounts taken away from their total"
+ },
+ "own_right:2197625d6a8a": {
+  "kind": "own_right",
+  "produces": "whether the n-th term is even or odd",
+  "skill": "pattern_term_parity",
+  "takes": "a pattern's first terms and a position n"
+ },
+ "own_right:2337f59dbfc1": {
+  "kind": "own_right",
+  "produces": "the two amounts together",
+  "skill": "array_part_plus_times",
+  "takes": "r rows of c, and a whole number k: a second amount is k times r × c"
+ },
+ "own_right:24091ec7070c": {
+  "kind": "own_right",
+  "produces": "the least amount that added to it makes a whole number of the larger unit, in that unit",
+  "skill": "to_whole_larger_unit",
+  "takes": "an amount in a larger unit and a smaller unit, and a unit to answer in"
+ },
+ "own_right:243fc6dac140": {
+  "kind": "own_right",
+  "produces": "how many groups, and how much is left over",
+  "skill": "groups_of_size_units",
+  "takes": "an amount in a unit, a group size in a smaller unit, and how many of the smaller unit make one of the larger"
+ },
+ "own_right:25109c581449": {
+  "kind": "own_right",
+  "produces": "how many pieces of size s make the whole amount",
+  "skill": "pieces_from_part",
+  "takes": "an amount p that is 1/k of a whole amount, and a piece size s"
+ },
+ "own_right:261d72c68470": {
+  "kind": "own_right",
+  "produces": "the label whose amount is k times a",
+  "skill": "labelled_times",
+  "takes": "a table of labelled amounts, an amount a and a whole number k"
+ },
+ "own_right:2786bc418b47": {
+  "kind": "own_right",
+  "produces": "it in standard form",
+  "skill": "words_number",
+  "takes": "a whole number in words"
+ },
+ "own_right:280db7523b33": {
+  "kind": "own_right",
+  "produces": "the rectangle's other side",
+  "skill": "rect_side_from_area_times",
+  "takes": "an area A, a whole number k (A is k times a rectangle's area) and one side of that rectangle"
+ },
+ "own_right:2926a8b69f6e": {
+  "kind": "own_right",
+  "produces": "which estimate is closer to its value",
+  "skill": "estimate_closer",
+  "takes": "an expression x − y (or x + y) in mixed numbers and two estimates of it"
+ },
+ "own_right:302d7c61835b": {
+  "kind": "own_right",
+  "produces": "the cost of both amounts",
+  "skill": "part_plus_times_priced",
+  "takes": "an amount a, a whole number k (a second amount is k times a) and a price per unit"
+ },
+ "own_right:30cc8e70f75c": {
+  "kind": "own_right",
+  "produces": "how x of one whole can be more than y of another whole",
+  "skill": "frac_of_unequal_wholes",
+  "takes": "fractions x < y"
+ },
+ "own_right:3244121c60a8": {
+  "kind": "own_right",
+  "produces": "the time that long after it",
+  "skill": "time_after",
+  "takes": "a time and a duration"
+ },
+ "own_right:362377e7aaa7": {
+  "kind": "own_right",
+  "produces": "whether together they make the price, and if not how much more is needed",
+  "skill": "money_short_of",
+  "takes": "amounts of money, each given as counts of dollars and coins, and a price"
+ },
+ "own_right:37ff5c6241ba": {
+  "kind": "own_right",
+  "produces": "whether the 4 pieces are fourths of it (equal in area)",
+  "skill": "diagonal_quarters",
+  "takes": "a rectangle that is not a square, cut along both its diagonals"
+ },
+ "own_right:3c68cfd57b83": {
+  "kind": "own_right",
+  "produces": "the line through the point perpendicular to it",
+  "skill": "draw_perpendicular",
+  "takes": "a line and a point on it"
+ },
+ "own_right:3cab9cdde60f": {
+  "kind": "own_right",
+  "produces": "its lines of symmetry",
+  "skill": "symmetry_lines",
+  "takes": "a drawn figure"
+ },
+ "own_right:3e6d4ed4503c": {
+  "kind": "own_right",
+  "produces": "a line on which 1/d can be marked by cutting each part equally",
+  "skill": "nl_choose_line",
+  "takes": "number lines from 0 to 1, each cut into its own number of equal parts, and a fraction 1/d"
+ },
+ "own_right:4026f58d6136": {
+  "kind": "own_right",
+  "produces": "how much more the first is than the second, as a decimal number of dollars",
+  "skill": "money_missing_part",
+  "takes": "an amount of money, and a second, smaller amount given as counts of dollars and coins"
+ },
+ "own_right:445c35cb674b": {
+  "kind": "own_right",
+  "produces": "a, b and c together",
+  "skill": "times_as_many_chain_total",
+  "takes": "an amount a and whole numbers k1, k2: b is k1 times a, c is k2 times b"
+ },
+ "own_right:448355a9ddf1": {
+  "kind": "own_right",
+  "produces": "the two amounts together, estimated by rounding a and d to the nearest u first",
+  "skill": "part_plus_less_estimate",
+  "takes": "an amount a, an amount d (a second amount is d less than a), and a unit u"
+ },
+ "own_right:46c5079d38c9": {
+  "kind": "own_right",
+  "produces": "a and the second amount compared with >, < or =",
+  "skill": "compare_with_more",
+  "takes": "an amount a and an amount d: a second amount is d more than a"
+ },
+ "own_right:48b243240319": {
+  "kind": "own_right",
+  "produces": "x in words",
+  "skill": "dec_words",
+  "takes": "a decimal x"
+ },
+ "own_right:537f611d8ab9": {
+  "kind": "own_right",
+  "produces": "the labels whose amounts are equal",
+  "skill": "equal_amounts_among",
+  "takes": "a table of labelled amounts"
+ },
+ "own_right:544ffb838cee": {
+  "kind": "own_right",
+  "produces": "how many places are left empty in the least number of packages holding n",
+  "skill": "packages_spare",
+  "takes": "a package size k and a needed count n"
+ },
+ "own_right:57767cea21a3": {
+  "kind": "own_right",
+  "produces": "the sides of a rectangle k_l times as long and k_w times as wide",
+  "skill": "rect_scaled_sides",
+  "takes": "a rectangle's length and width, and whole numbers k_l and k_w"
+ },
+ "own_right:59f87c62c093": {
+  "kind": "own_right",
+  "produces": "whether they are all equal",
+  "skill": "equiv_all",
+  "takes": "a list of fractions"
+ },
+ "own_right:5ae8a0a8700f": {
+  "kind": "own_right",
+  "produces": "the amounts in the list that can be added to a without going over L",
+  "skill": "fits_under",
+  "takes": "an amount a, a limit L and a list of amounts"
+ },
+ "own_right:5c158f30745d": {
+  "kind": "own_right",
+  "produces": "how much greater the second's perimeter is than the first's",
+  "skill": "rect_perimeters_difference",
+  "takes": "two rectangles' lengths and widths"
+ },
+ "own_right:5d0f215421dd": {
+  "kind": "own_right",
+  "produces": "the perimeter of a rectangle whose length and width are each k times as long",
+  "skill": "rect_scaled_perimeter",
+  "takes": "a rectangle's length and perimeter, and a whole number k"
+ },
+ "own_right:5deb1fe8520a": {
+  "kind": "own_right",
+  "produces": "the least",
+  "skill": "measure_least",
+  "takes": "amounts of the same kind in different units"
+ },
+ "own_right:5eb4a15b6dd0": {
+  "kind": "own_right",
+  "produces": "the other part",
+  "skill": "missing_part_via_rate",
+  "takes": "a whole in one unit, how much of a second unit one of the first is, and one part in the second unit"
+ },
+ "own_right:602691ee2148": {
+  "kind": "own_right",
+  "produces": "the attributes that tell them apart",
+  "skill": "kinds_differ",
+  "takes": "two kinds of shape (named), neither a special case of the other"
+ },
+ "own_right:603a5bbebf99": {
+  "kind": "own_right",
+  "produces": "a diagram comparing a with k times as many",
+  "skill": "times_as_many_model",
+  "takes": "an amount a and a whole number k"
+ },
+ "own_right:61e2207842ca": {
+  "kind": "own_right",
+  "produces": "the area of the larger rectangle not covered by the smaller",
+  "skill": "rect_area_left",
+  "takes": "a rectangle's width w and a whole number k (its length is k times w), and a smaller rectangle's length and width"
+ },
+ "own_right:692209a68a26": {
+  "kind": "own_right",
+  "produces": "the list in that order",
+  "skill": "whole_order",
+  "takes": "a list of whole numbers and a direction"
+ },
+ "own_right:6bdc803ffdda": {
+  "kind": "own_right",
+  "produces": "whether n rounded to the nearest u is at least n, and if not, how many short",
+  "skill": "rounded_enough",
+  "takes": "a whole number n and a unit u"
+ },
+ "own_right:6cae6605f1ef": {
+  "kind": "own_right",
+  "produces": "whether that fraction of each is the same amount",
+  "skill": "same_fraction_different_wholes",
+  "takes": "a fraction and two wholes of different sizes"
+ },
+ "own_right:703d26f0030a": {
+  "kind": "own_right",
+  "produces": "whether the claim is right, and if not, what is wrong and the right quotient and remainder",
+  "skill": "division_claim_check",
+  "takes": "a division a ÷ b and a claimed quotient and remainder"
+ },
+ "own_right:70df4d161aa8": {
+  "kind": "own_right",
+  "produces": "the one unknown part",
+  "skill": "missing_part_groups",
+  "takes": "a total t, k equal parts of size x, and other known parts"
+ },
+ "own_right:71402813691a": {
+  "kind": "own_right",
+  "produces": "the two amounts together",
+  "skill": "part_plus_more",
+  "takes": "an amount a and an amount d: a second amount is d more than a"
+ },
+ "own_right:7349b4d653f8": {
+  "kind": "own_right",
+  "produces": "how much is left",
+  "skill": "left_after_groups",
+  "takes": "a start amount and k equal groups of size x taken from it"
+ },
+ "own_right:7851062cbac1": {
+  "kind": "own_right",
+  "produces": "how many are left over",
+  "skill": "share_left_over",
+  "takes": "a total t shared equally into k groups, as many as possible in each"
+ },
+ "own_right:799363be9c80": {
+  "kind": "own_right",
+  "produces": "a fraction less than b",
+  "skill": "frac_less_than",
+  "takes": "a fraction b"
+ },
+ "own_right:7d04bff88a46": {
+  "kind": "own_right",
+  "produces": "their difference as a decimal",
+  "skill": "dec_difference",
+  "takes": "two numbers written as decimals, the first at least the second"
+ },
+ "own_right:7dcd42831ec8": {
+  "kind": "own_right",
+  "produces": "how many multiples of k there are from 1 to n",
+  "skill": "count_multiples_upto",
+  "takes": "a whole number k and a limit n"
+ },
+ "own_right:7e4bff42e96b": {
+  "kind": "own_right",
+  "produces": "the decimals in the list greater than x",
+  "skill": "dec_greater_among",
+  "takes": "a decimal x and a list of decimals"
+ },
+ "own_right:7fa3e6d82be5": {
+  "kind": "own_right",
+  "produces": "which of a and b is nearer n",
+  "skill": "closer_to",
+  "takes": "a whole number n and two numbers a < n < b"
+ },
+ "own_right:8064eebba42c": {
+  "kind": "own_right",
+  "produces": "its perimeter",
+  "skill": "rect_perimeter_from_area_side",
+  "takes": "a rectangle's area and one side length"
+ },
+ "own_right:81769d7c1846": {
+  "kind": "own_right",
+  "produces": "the decimal the shaded parts show",
+  "skill": "model_decimal",
+  "takes": "a shaded model of tenths or hundredths (hundredths grids)"
+ },
+ "own_right:81c3b397d500": {
+  "kind": "own_right",
+  "produces": "how many each gets",
+  "skill": "share_of_groups",
+  "takes": "g groups of size x, shared equally among k"
+ },
+ "own_right:8348b7190e20": {
+  "kind": "own_right",
+  "produces": "the start amount",
+  "skill": "start_from_losses",
+  "takes": "an end amount, the amounts lost on the way to it, and the unit asked"
+ },
+ "own_right:857b4b001884": {
+  "kind": "own_right",
+  "produces": "the length of that side",
+  "skill": "last_side_from_perimeter",
+  "takes": "a polygon's perimeter and the total length of all its sides but one"
+ },
+ "own_right:8ae138593554": {
+  "kind": "own_right",
+  "produces": "n/d written as d × 1/d plus a whole number times 1/d",
+  "skill": "one_plus_products",
+  "takes": "a fraction n/d greater than 1"
+ },
+ "own_right:8b324561e039": {
+  "kind": "own_right",
+  "produces": "the three amounts together",
+  "skill": "total_with_less_and_more",
+  "takes": "an amount b, an amount d1 and an amount d2: a second amount is d1 less than b, a third is d2 more than b"
+ },
+ "own_right:8bb42558a934": {
+  "kind": "own_right",
+  "produces": "the cost of both counts together",
+  "skill": "count_times_total_cost",
+  "takes": "a price p, a count n, and a whole number k (a second count is k times n)"
+ },
+ "own_right:8c6ae2d9f6d6": {
+  "kind": "own_right",
+  "produces": "how much more makes the total reach the next whole number of groups",
+  "skill": "to_next_group",
+  "takes": "amounts to put together and a group size"
+ },
+ "own_right:9070b5dcd87c": {
+  "kind": "own_right",
+  "produces": "the shapes of that kind",
+  "skill": "shapes_of_kind",
+  "takes": "drawn shapes and a kind of shape (named)"
+ },
+ "own_right:9134579b0b19": {
+  "kind": "own_right",
+  "produces": "the amount that is d less than their total",
+  "skill": "total_less_by",
+  "takes": "amounts (two or more) and an amount d"
+ },
+ "own_right:91ff54db308e": {
+  "kind": "own_right",
+  "produces": "the start amount",
+  "skill": "change_start",
+  "takes": "an end amount and how much it grew"
+ },
+ "own_right:93b4f59ea318": {
+  "kind": "own_right",
+  "produces": "how many u make x",
+  "skill": "mixed_units_in",
+  "takes": "a mixed number x and a unit u (tenths or hundredths)"
+ },
+ "own_right:9790ba1af029": {
+  "kind": "own_right",
+  "produces": "the last amount",
+  "skill": "less_by_chain",
+  "takes": "an amount a and amounts d1, d2, ...: the second amount is d1 less than a, the third d2 less than the second, and so on"
+ },
+ "own_right:990d7b570a4d": {
+  "kind": "own_right",
+  "produces": "whether one of its numbers is k times another, as the equation relates them",
+  "skill": "equation_shows_times",
+  "takes": "an equation (a product or quotient) and a whole number k"
+ },
+ "own_right:9ab134d42e81": {
+  "kind": "own_right",
+  "produces": "how the values of the d's compare (how many times one is another)",
+  "skill": "digit_values_compare",
+  "takes": "a whole number n and a digit d that appears in it more than once"
+ },
+ "own_right:9ca3cd9c9a73": {
+  "kind": "own_right",
+  "produces": "an area model of them and an expression for the total area",
+  "skill": "groups_area_expression",
+  "takes": "k equal rectangles, each r by c, joined along their sides of length c"
+ },
+ "own_right:9cd59b1bcda8": {
+  "kind": "own_right",
+  "produces": "a rectangle with R1's perimeter and less area than R2",
+  "skill": "rect_same_perimeter_less_area",
+  "takes": "a rectangle R1 and a rectangle R2"
+ },
+ "own_right:9da3cf27d73c": {
+  "kind": "own_right",
+  "produces": "whether a ten has to be changed for ones to divide it equally",
+  "skill": "division_needs_regroup",
+  "takes": "a division a ÷ b of a two-digit whole number"
+ },
+ "own_right:9e2102299576": {
+  "kind": "own_right",
+  "produces": "it written with commas between its groups of three places",
+  "skill": "place_commas",
+  "takes": "a whole number written without commas"
+ },
+ "own_right:9e62db97207c": {
+  "kind": "own_right",
+  "produces": "which is greater, by placing both on a number line",
+  "skill": "frac_compare_number_line",
+  "takes": "two fractions or mixed numbers"
+ },
+ "own_right:9e97ad38ea7c": {
+  "kind": "own_right",
+  "produces": "the unit n was rounded to, to give t",
+  "skill": "rounding_unit",
+  "takes": "a whole number n and a rounded value t of it"
+ },
+ "own_right:9edd0c7c7fec": {
+  "kind": "own_right",
+  "produces": "the item at position n",
+  "skill": "repeat_nth",
+  "takes": "a repeating unit and a position n"
+ },
+ "own_right:9ff764dd6bff": {
+  "kind": "own_right",
+  "produces": "how many full groups the total makes",
+  "skill": "full_groups_of_total",
+  "takes": "amounts to put together and a group size"
+ },
+ "own_right:a3b17924eab7": {
+  "kind": "own_right",
+  "produces": "it written as (k × w) + (k × f)",
+  "skill": "distribute_over_mixed",
+  "takes": "an expression k × m, k whole, m = w + f a mixed number"
+ },
+ "own_right:a6caa04705f6": {
+  "kind": "own_right",
+  "produces": "how long it is from the start to the end, in that unit",
+  "skill": "elapsed_time",
+  "takes": "a start time and an end time, and a unit of time"
+ },
+ "own_right:a9ebd2e992bf": {
+  "kind": "own_right",
+  "produces": "the measure of the smaller angle between the clock's hands",
+  "skill": "clock_angle",
+  "takes": "a time"
+ },
+ "own_right:acc501e67193": {
+  "kind": "own_right",
+  "produces": "a, b and c together",
+  "skill": "times_as_many_then_less_total",
+  "takes": "an amount a, a whole number k and an amount d: b is k times a, c is d less than b"
+ },
+ "own_right:acdef01984fb": {
+  "kind": "own_right",
+  "produces": "its area",
+  "skill": "rectilinear_area",
+  "takes": "a polygon whose sides meet at right angles, with its side lengths given or implied"
+ },
+ "own_right:af5d223c2092": {
+  "kind": "own_right",
+  "produces": "how much more k2 times a is than k1 times a",
+  "skill": "times_as_many_difference",
+  "takes": "an amount a and whole numbers k1 < k2"
+ },
+ "own_right:b004c3e5e927": {
+  "kind": "own_right",
+  "produces": "c and e together",
+  "skill": "times_plus_then_part_plus_times",
+  "takes": "an amount a, whole numbers k1 and k2 and an amount d: b is k1 times a, c is d more than b, and e is k2 times c"
+ },
+ "own_right:b792966f79d8": {
+  "kind": "own_right",
+  "produces": "the fraction of the whole that j of the groups are",
+  "skill": "part_of_groups",
+  "takes": "k equal groups and a count j ≤ k"
+ },
+ "own_right:b8a1ea11dbe2": {
+  "kind": "own_right",
+  "produces": "how much longer L is than the second length",
+  "skill": "cut_then_times_compare",
+  "takes": "a length L, a piece c cut off it, and a whole number k: what is left is k times a second length"
+ },
+ "own_right:b91ac53ad411": {
+  "kind": "own_right",
+  "produces": "the value of k units of u",
+  "skill": "units_value",
+  "takes": "a count k and a unit u (10, 100, ...)"
+ },
+ "own_right:ba4acc24d81b": {
+  "kind": "own_right",
+  "produces": "how many pieces of size s make the k amounts together",
+  "skill": "groups_pieces",
+  "takes": "a count k and an amount x (k amounts of x in all), and a piece size s"
+ },
+ "own_right:bab1226bc5f4": {
+  "kind": "own_right",
+  "produces": "the length of the two joined",
+  "skill": "part_plus_times_overlap",
+  "takes": "an amount a, a whole number k (a second amount is k times a) and an amount d taken from each when they are joined"
+ },
+ "own_right:bd956a8368e6": {
+  "kind": "own_right",
+  "produces": "the number at the point",
+  "skill": "nl_read",
+  "takes": "a number line with a point"
+ },
+ "own_right:c2ab2af6c80c": {
+  "kind": "own_right",
+  "produces": "the fraction ?",
+  "skill": "times_missing_frac",
+  "takes": "an equation k × ? = n/d"
+ },
+ "own_right:c2eaacc0b099": {
+  "kind": "own_right",
+  "produces": "the rest of the whole, as a fraction with denominator d",
+  "skill": "rest_in_unit",
+  "takes": "a fraction x of a whole and a denominator d"
+ },
+ "own_right:c50d93486fc2": {
+  "kind": "own_right",
+  "produces": "a − b with each first rounded to its own largest place",
+  "skill": "rounded_difference_largest",
+  "takes": "whole numbers a ≥ b"
+ },
+ "own_right:c5a318a8f085": {
+  "kind": "own_right",
+  "produces": "how much of t the full groups of x use, and how much is left",
+  "skill": "groups_of_size_used",
+  "takes": "a total t and a group size x"
+ },
+ "own_right:c634bdff2938": {
+  "kind": "own_right",
+  "produces": "which is greater, whatever the digits",
+  "skill": "unknown_digits_compare",
+  "takes": "two whole numbers, each with one unknown digit (the two digits may differ)"
+ },
+ "own_right:c6626d3256cd": {
+  "kind": "own_right",
+  "produces": "the next term",
+  "skill": "pattern_next_from_terms",
+  "takes": "the first terms of a pattern made by one rule"
+ },
+ "own_right:c6d92fcd33fa": {
+  "kind": "own_right",
+  "produces": "which lines are parallel, and why",
+  "skill": "parallel_from_construction",
+  "takes": "lines given by how they are drawn: each through a named point, perpendicular to a named line"
+ },
+ "own_right:c77acf95475e": {
+  "kind": "own_right",
+  "produces": "whether k times a's amount in the smaller unit gives k × a in the smaller unit, and why",
+  "skill": "conversion_scale_claim",
+  "takes": "an amount a in a unit, a whole number k, and a smaller unit"
+ },
+ "own_right:ca28ed918cc1": {
+  "kind": "own_right",
+  "produces": "an amount in that unit between them",
+  "skill": "measure_between",
+  "takes": "two amounts of the same kind in different units, and a unit"
+ },
+ "own_right:cbecb38afbbd": {
+  "kind": "own_right",
+  "produces": "their total as counts of those units",
+  "skill": "sum_in_units",
+  "takes": "amounts, each given as counts of place-value units, and a list of units"
+ },
+ "own_right:cfdc322955a7": {
+  "kind": "own_right",
+  "produces": "how much more a is than the least of the others",
+  "skill": "more_than_least",
+  "takes": "an amount a and other amounts of the same kind, each in one unit or two"
+ },
+ "own_right:d0ce638c5458": {
+  "kind": "own_right",
+  "produces": "the fraction each shows, and the next model in the sequence with its fraction",
+  "skill": "equiv_model_next",
+  "takes": "area models of equal rectangles showing equal fractions, each cut into 2 more equal parts than the last with 1 more part shaded"
+ },
+ "own_right:d1c176ee749b": {
+  "kind": "own_right",
+  "produces": "its area",
+  "skill": "rect_area_from_perimeter_ratio",
+  "takes": "a rectangle's perimeter P and a whole number k (its length is k times its width)"
+ },
+ "own_right:d35228909032": {
+  "kind": "own_right",
+  "produces": "a tape diagram of it: equal parts of 1/d, with brackets for the total and for each addend",
+  "skill": "tape_from_sentence",
+  "takes": "a number sentence x = y1 + y2 + ... in fractions with one denominator d"
+ },
+ "own_right:d3fac9f02285": {
+  "kind": "own_right",
+  "produces": "how much a must pass to b for the two to be equal",
+  "skill": "equalize_transfer",
+  "takes": "two amounts a and b, a greater than b"
+ },
+ "own_right:d837f83ad65f": {
+  "kind": "own_right",
+  "produces": "a line parallel to it",
+  "skill": "draw_parallel",
+  "takes": "a line"
+ },
+ "own_right:da7c6ea3278c": {
+  "kind": "own_right",
+  "produces": "a pair of its sides and whether they are parallel, perpendicular or neither",
+  "skill": "side_pair_describe",
+  "takes": "a drawn polygon with named vertices"
+ },
+ "own_right:db3201ab0f4d": {
+  "kind": "own_right",
+  "produces": "every digit that makes the number round to t at the nearest u",
+  "skill": "missing_digit_round",
+  "takes": "a whole number with one unknown digit, a unit u and a target t"
+ },
+ "own_right:dd360b67f126": {
+  "kind": "own_right",
+  "produces": "which collection's total size is greater",
+  "skill": "collections_compare",
+  "takes": "two collections, each a list of (count, size) pairs"
+ },
+ "own_right:e1f6f83e928f": {
+  "kind": "own_right",
+  "produces": "how many d° angles fit around one point without gaps or overlaps",
+  "skill": "angles_fill_turn",
+  "takes": "a measure d"
+ },
+ "own_right:e71d30d39b49": {
+  "kind": "own_right",
+  "produces": "how that can be",
+  "skill": "same_decimal_more",
+  "takes": "a decimal x, and that x of one whole is more than x of another"
+ },
+ "own_right:e8d0d2c2fc14": {
+  "kind": "own_right",
+  "produces": "whether t is a rounding of n",
+  "skill": "rounding_test",
+  "takes": "a whole number n and a value t claimed to be n rounded"
+ },
+ "own_right:e8d2502ab7bd": {
+  "kind": "own_right",
+  "produces": "whether the solution is right, and which partial products are wrong and why",
+  "skill": "partial_products_check",
+  "takes": "a product a × b and a worked solution of it: the partial products written and their sum"
+ },
+ "own_right:ea98c757c78d": {
+  "kind": "own_right",
+  "produces": "whether the clock's hands make a d° angle at that time, and why",
+  "skill": "clock_angle_is",
+  "takes": "a time and a measure d"
+ },
+ "own_right:eb0f7c2a6257": {
+  "kind": "own_right",
+  "produces": "the second amount lost",
+  "skill": "gain_losses_missing",
+  "takes": "a start amount, an amount gained, a first amount lost, and the end amount"
+ },
+ "own_right:eb44e59fe5ac": {
+  "kind": "own_right",
+  "produces": "whether the claim is right, and why",
+  "skill": "protractor_claim",
+  "takes": "a drawn angle, how a protractor is placed on it, and the reading claimed as its measure"
+ },
+ "own_right:ef23f8e9dc7d": {
+  "kind": "own_right",
+  "produces": "which of the names are correct",
+  "skill": "names_correct",
+  "takes": "a whole number n and names for it (in words, or as a count of a unit)"
+ },
+ "own_right:f034d13ede31": {
+  "kind": "own_right",
+  "produces": "how many u are in n",
+  "skill": "units_in",
+  "takes": "a whole number n and a unit u (10, 100, 1,000, ...)"
+ },
+ "own_right:f27118dfacc4": {
+  "kind": "own_right",
+  "produces": "a + b + c",
+  "skill": "chain_more_total",
+  "takes": "an amount a and amounts d1, d2: b is d1 more than a, and c is d2 more than b"
+ },
+ "own_right:f2c3592d08d5": {
+  "kind": "own_right",
+  "produces": "the digits that place could hold so that b divides n with no remainder",
+  "skill": "digit_for_no_remainder",
+  "takes": "a whole number n, a place in it and a divisor b"
+ },
+ "own_right:f511ca9d3a93": {
+  "kind": "own_right",
+  "produces": "the prime numbers in the list",
+  "skill": "primes_among",
+  "takes": "a list of whole numbers"
+ },
+ "own_right:f5366a318882": {
+  "kind": "own_right",
+  "produces": "a number of each unit that together make x (or every such combination)",
+  "skill": "make_with_units",
+  "takes": "an amount x and a list of unit amounts (each may be used any number of times, or a list of which must each be used)"
+ },
+ "own_right:f5db1b1dcbb3": {
+  "kind": "own_right",
+  "produces": "side lengths that fit together, and the figure's area",
+  "skill": "notched_rect_design_area",
+  "takes": "a figure drawn with no lengths, its shape described"
+ },
+ "own_right:f82732bbfe37": {
+  "kind": "own_right",
+  "produces": "the total of k_g times as many groups, each k_x times as large",
+  "skill": "groups_scaled_total",
+  "takes": "a count of groups g and a group size x, and whole numbers k_g and k_x"
+ },
+ "own_right:fc7220bcf940": {
+  "kind": "own_right",
+  "produces": "how many items of the fewer kind",
+  "skill": "two_kinds_from_parts",
+  "takes": "a total count T of parts, each item having p parts, and items of two kinds, one kind k times as many as the other"
+ },
+ "own_right:ffe569e5c75c": {
+  "kind": "own_right",
+  "produces": "which multiple of b v is (v = k × b; k)",
+  "skill": "multiple_index",
+  "takes": "a whole number b and a multiple v of it"
+ }
+}
