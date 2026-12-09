@@ -988,9 +988,11 @@ PRODUCTIONS = {
     "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 9_999_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
-    # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
-    "pv.unit_product": dict(role="infer", arity=2, run=lambda v: 10 ** (_zeros(v[0]) + _zeros(v[1])),
-                            in_bounds=lambda v: _int(*v) and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v)),
+    # a product of two terms of single nonzero digits, written as their digits' fact in the place their places make:
+    # tens × tens make hundreds, so 6 is 6 hundreds (inputs: the fact, the two terms, e.g. 6, 20 and 30)
+    "pv.place_product": dict(role="execute", arity=3, run=lambda v: v[0] * 10 ** (_zeros(v[1]) + _zeros(v[2])),
+                             in_bounds=lambda v: _int(*v) and 0 <= v[0] <= 81 and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v[1:])
+                             and v[0] == int(str(v[1]).rstrip("0")) * int(str(v[2]).rstrip("0"))),
     # numbers whose nonzero digits are in different places, added by writing each digit in its place
     "pv.combine": dict(role="execute", arity=None, run=lambda v: sum(v),
                        in_bounds=lambda v: len(v) >= 2 and _int(*v) and all(x >= 0 for x in v) and sum(v) <= 9_999_999 and _disjoint(v)),
@@ -1850,7 +1852,7 @@ PORTS = {
     'pv.times_pow10': [["number", "number"]],
     'pv.term': [["number", "number"]],
     'name.thousand': [["number"]],
-    'pv.unit_product': [["number", "number"]],
+    'pv.place_product': [["number", "number", "number"]],
     'pv.units_in': [["number", "number"]],
     'pv.zero_out': [["number"]],
     'rnd.decide_down': [["number"]],

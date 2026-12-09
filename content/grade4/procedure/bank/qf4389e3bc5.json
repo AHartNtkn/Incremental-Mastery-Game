@@ -62,7 +62,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s145",
+   "answer": "step:s144",
    "steps": [
     {
      "id": "s1",
@@ -102,8 +102,8 @@
          "given:x#1",
          "step:s1"
         ],
-        "out": "step:s18",
-        "span": 17
+        "out": "step:s17",
+        "span": 16
        }
       }
      ],
@@ -200,17 +200,18 @@
     },
     {
      "id": "s7",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s4",
       "step:s5",
       "step:s6"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 1200,
+     "reason": "tens times tens make hundreds, so 12 hundreds: 20 × 60 = 1,200",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -220,26 +221,6 @@
     },
     {
      "id": "s8",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s4",
-      "step:s7"
-     ],
-     "result": 1200,
-     "reason": "12 hundreds: 20 × 60 = 1,200",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
@@ -261,7 +242,7 @@
          "step:s2#0",
          "step:s3#1"
         ],
-        "out": "step:s9",
+        "out": "step:s8",
         "span": 1
        }
       }
@@ -269,10 +250,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "pv.term",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "place:1"
      ],
      "result": 240,
@@ -284,10 +265,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       0,
@@ -305,10 +286,10 @@
      ]
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       0,
@@ -326,11 +307,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s11#0",
-      "step:s12#0"
+      "step:s10#0",
+      "step:s11#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -350,11 +331,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s12#1",
-      "step:s11#1"
+      "step:s11#1",
+      "step:s10#1"
      ],
      "result": 4,
      "reason": "4 and a 0 in the tens: bring the 4 down",
@@ -374,11 +355,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#2",
-      "step:s12#2"
+      "step:s10#2",
+      "step:s11#2"
      ],
      "result": 4,
      "reason": "add the hundreds digits: 2 + 2",
@@ -398,10 +379,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the hundreds",
@@ -421,15 +402,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "copy",
      "inputs": [
-      "step:s11#3"
+      "step:s10#3"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s16"
+      "step:s15"
      ],
      "aux": [
       {
@@ -446,13 +427,13 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
-      "step:s15",
+      "step:s16",
       "step:s14",
-      "step:s13"
+      "step:s13",
+      "step:s12"
      ],
      "result": 1440,
      "reason": "read the sum off the chart: 1440",
@@ -471,7 +452,7 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#0#2",
@@ -486,10 +467,10 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "mul.one",
      "inputs": [
-      "step:s19",
+      "step:s18",
       "given:ys#0#1"
      ],
      "result": 60,
@@ -503,9 +484,9 @@
        "call": {
         "inputs": [
          "given:ys#0#1",
-         "step:s19"
+         "step:s18"
         ],
-        "out": "step:s20",
+        "out": "step:s19",
         "span": 1
        }
       }
@@ -513,7 +494,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#1#2",
@@ -528,10 +509,10 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "mul.one",
      "inputs": [
-      "step:s21",
+      "step:s20",
       "given:ys#1#1#0"
      ],
      "result": 60,
@@ -545,9 +526,9 @@
        "call": {
         "inputs": [
          "given:ys#1#1#0",
-         "step:s21"
+         "step:s20"
         ],
-        "out": "step:s22",
+        "out": "step:s21",
         "span": 1
        }
       }
@@ -555,10 +536,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "result": "make a whole",
@@ -574,10 +555,10 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "pv.split",
      "inputs": [
-      "step:s22"
+      "step:s21"
      ],
      "result": [
       0,
@@ -585,7 +566,7 @@
      ],
      "reason": "write the parts, 60, in the place-value chart, one digit per place",
      "after": [
-      "step:s23"
+      "step:s22"
      ],
      "aux": [
       {
@@ -600,10 +581,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s24#1",
+      "step:s23#1",
       "given:ys#1#1#1"
      ],
      "result": "divide",
@@ -626,16 +607,16 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "div.fact",
      "inputs": [
-      "step:s24#1",
+      "step:s23#1",
       "given:ys#1#1#1"
      ],
      "result": 3,
      "reason": "how many 2s fit in 6 tens? 3, so 3 in the tens of the quotient",
      "after": [
-      "step:s25"
+      "step:s24"
      ],
      "aux": [
       {
@@ -650,10 +631,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "given:ys#1#1#1"
      ],
      "result": 6,
@@ -669,10 +650,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s26",
+         "step:s25",
          "given:ys#1#1#1"
         ],
-        "out": "step:s27",
+        "out": "step:s26",
         "span": 1
        }
       }
@@ -680,11 +661,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "sub.self",
      "inputs": [
-      "step:s24#1",
-      "step:s27"
+      "step:s23#1",
+      "step:s26"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
@@ -699,10 +680,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s24#1",
-         "step:s27"
+         "step:s23#1",
+         "step:s26"
         ],
-        "out": "step:s28",
+        "out": "step:s27",
         "span": 1
        }
       }
@@ -710,11 +691,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "pv.compose",
      "inputs": [
-      "step:s28",
-      "step:s24#0"
+      "step:s27",
+      "step:s23#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -731,10 +712,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "div.zero",
      "inputs": [
-      "step:s29",
+      "step:s28",
       "given:ys#1#1#1"
      ],
      "result": 0,
@@ -752,11 +733,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "pv.compose",
      "inputs": [
-      "step:s26",
-      "step:s30"
+      "step:s25",
+      "step:s29"
      ],
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30",
@@ -773,7 +754,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#2#2",
@@ -788,10 +769,10 @@
      ]
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.split",
      "inputs": [
-      "step:s32"
+      "step:s31"
      ],
      "result": [
       0,
@@ -808,9 +789,9 @@
        "call": {
         "inputs": [
          "given:ys#2#1",
-         "step:s32"
+         "step:s31"
         ],
-        "out": "step:s35",
+        "out": "step:s34",
         "span": 3
        }
       }
@@ -818,10 +799,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "mul.fact",
      "inputs": [
-      "step:s33#1",
+      "step:s32#1",
       "given:ys#2#1"
      ],
      "result": 48,
@@ -837,10 +818,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s33#1",
+         "step:s32#1",
          "given:ys#2#1"
         ],
-        "out": "step:s34",
+        "out": "step:s33",
         "span": 1
        }
       }
@@ -848,10 +829,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "pv.term",
      "inputs": [
-      "step:s34",
+      "step:s33",
       "place:1"
      ],
      "result": 480,
@@ -863,7 +844,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#3#2",
@@ -878,10 +859,10 @@
      ]
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "pv.split",
      "inputs": [
-      "step:s36"
+      "step:s35"
      ],
      "result": [
       0,
@@ -898,9 +879,9 @@
        "call": {
         "inputs": [
          "given:ys#3#1#0",
-         "step:s36"
+         "step:s35"
         ],
-        "out": "step:s39",
+        "out": "step:s38",
         "span": 3
        }
       }
@@ -908,10 +889,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "mul.fact",
      "inputs": [
-      "step:s37#1",
+      "step:s36#1",
       "given:ys#3#1#0"
      ],
      "result": 18,
@@ -927,10 +908,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s37#1",
+         "step:s36#1",
          "given:ys#3#1#0"
         ],
-        "out": "step:s38",
+        "out": "step:s37",
         "span": 1
        }
       }
@@ -938,10 +919,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "pv.term",
      "inputs": [
-      "step:s38",
+      "step:s37",
       "place:1"
      ],
      "result": 180,
@@ -953,10 +934,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "result": "make a whole",
@@ -972,10 +953,10 @@
      ]
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "pv.split",
      "inputs": [
-      "step:s39"
+      "step:s38"
      ],
      "result": [
       0,
@@ -984,7 +965,7 @@
      ],
      "reason": "write the parts, 180, in the place-value chart, one digit per place",
      "after": [
-      "step:s40"
+      "step:s39"
      ],
      "aux": [
       {
@@ -999,10 +980,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s42",
+     "id": "s41",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s41#2",
+      "step:s40#2",
       "given:ys#3#1#1"
      ],
      "result": "zero in this place",
@@ -1025,16 +1006,16 @@
      ]
     },
     {
-     "id": "s43",
+     "id": "s42",
      "rule": "pv.compose",
      "inputs": [
-      "step:s41#2",
-      "step:s41#1"
+      "step:s40#2",
+      "step:s40#1"
      ],
      "result": 18,
      "reason": "1 hundred left and 8 tens make 18 tens",
      "after": [
-      "step:s42"
+      "step:s41"
      ],
      "aux": [
       {
@@ -1049,10 +1030,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s44",
+     "id": "s43",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s43",
+      "step:s42",
       "given:ys#3#1#1"
      ],
      "result": "divide",
@@ -1075,16 +1056,16 @@
      ]
     },
     {
-     "id": "s45",
+     "id": "s44",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s43",
+      "step:s42",
       "given:ys#3#1#1"
      ],
      "result": 4,
      "reason": "how many 4s fit in 18 tens? 4, so 4 in the tens of the quotient",
      "after": [
-      "step:s44"
+      "step:s43"
      ],
      "aux": [
       {
@@ -1098,10 +1079,10 @@
      ]
     },
     {
-     "id": "s46",
+     "id": "s45",
      "rule": "mul.fact",
      "inputs": [
-      "step:s45",
+      "step:s44",
       "given:ys#3#1#1"
      ],
      "result": 16,
@@ -1117,10 +1098,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s45",
+         "step:s44",
          "given:ys#3#1#1"
         ],
-        "out": "step:s46",
+        "out": "step:s45",
         "span": 1
        }
       }
@@ -1128,10 +1109,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s47",
+     "id": "s46",
      "rule": "pv.split",
      "inputs": [
-      "step:s46"
+      "step:s45"
      ],
      "result": [
       6,
@@ -1150,10 +1131,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s43",
-         "step:s46"
+         "step:s42",
+         "step:s45"
         ],
-        "out": "step:s49",
+        "out": "step:s48",
         "span": 5
        }
       }
@@ -1161,11 +1142,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s48",
+     "id": "s47",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "result": "no regroup",
      "reason": "8 is at least 6, so subtract the tens as they are",
@@ -1190,16 +1171,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s49",
+     "id": "s48",
      "rule": "sub.fact",
      "inputs": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "result": 2,
      "reason": "subtract the tens digits: 8 − 6",
      "after": [
-      "step:s48"
+      "step:s47"
      ],
      "in": [
       19,
@@ -1214,10 +1195,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s41#1",
-         "step:s47#0"
+         "step:s40#1",
+         "step:s46#0"
         ],
-        "out": "step:s49",
+        "out": "step:s48",
         "span": 1
        }
       }
@@ -1225,11 +1206,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s50",
+     "id": "s49",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "result": "no regroup",
      "reason": "1 is at least 1, so subtract the hundreds as they are",
@@ -1254,16 +1235,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s51",
+     "id": "s50",
      "rule": "sub.self",
      "inputs": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 1 − 1: nothing is left",
      "after": [
-      "step:s50"
+      "step:s49"
      ],
      "in": [
       19,
@@ -1278,10 +1259,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s41#2",
-         "step:s47#1"
+         "step:s40#2",
+         "step:s46#1"
         ],
-        "out": "step:s51",
+        "out": "step:s50",
         "span": 1
        }
       }
@@ -1289,11 +1270,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s52",
+     "id": "s51",
      "rule": "pv.compose",
      "inputs": [
-      "step:s49",
-      "step:s41#0"
+      "step:s48",
+      "step:s40#0"
      ],
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
@@ -1310,10 +1291,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s53",
+     "id": "s52",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s52",
+      "step:s51",
       "given:ys#3#1#1"
      ],
      "result": "divide",
@@ -1336,16 +1317,16 @@
      ]
     },
     {
-     "id": "s54",
+     "id": "s53",
      "rule": "div.fact",
      "inputs": [
-      "step:s52",
+      "step:s51",
       "given:ys#3#1#1"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s53"
+      "step:s52"
      ],
      "aux": [
       {
@@ -1360,10 +1341,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s55",
+     "id": "s54",
      "rule": "mul.fact",
      "inputs": [
-      "step:s54",
+      "step:s53",
       "given:ys#3#1#1"
      ],
      "result": 20,
@@ -1379,10 +1360,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s54",
+         "step:s53",
          "given:ys#3#1#1"
         ],
-        "out": "step:s55",
+        "out": "step:s54",
         "span": 1
        }
       }
@@ -1390,11 +1371,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s56",
+     "id": "s55",
      "rule": "sub.self",
      "inputs": [
-      "step:s52",
-      "step:s55"
+      "step:s51",
+      "step:s54"
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
@@ -1409,10 +1390,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s52",
-         "step:s55"
+         "step:s51",
+         "step:s54"
         ],
-        "out": "step:s56",
+        "out": "step:s55",
         "span": 1
        }
       }
@@ -1420,11 +1401,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s57",
+     "id": "s56",
      "rule": "pv.compose",
      "inputs": [
-      "step:s45",
-      "step:s54"
+      "step:s44",
+      "step:s53"
      ],
      "result": 45,
      "reason": "read the quotient: the groups from each place off the chart: 45",
@@ -1441,7 +1422,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s58",
+     "id": "s57",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#4#2",
@@ -1456,7 +1437,7 @@
      ]
     },
     {
-     "id": "s59",
+     "id": "s58",
      "rule": "frac.whole_as",
      "inputs": [
       "given:ys#4#1#2"
@@ -1478,10 +1459,10 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": "s60",
+     "id": "s59",
      "rule": "add.fact",
      "inputs": [
-      "step:s59#0",
+      "step:s58#0",
       "given:ys#4#1#1"
      ],
      "result": 3,
@@ -1496,10 +1477,10 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s59#0",
+         "step:s58#0",
          "given:ys#4#1#1"
         ],
-        "out": "step:s60",
+        "out": "step:s59",
         "span": 1
        }
       }
@@ -1507,10 +1488,10 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": "s61",
+     "id": "s60",
      "rule": "pv.split",
      "inputs": [
-      "step:s58"
+      "step:s57"
      ],
      "result": [
       0,
@@ -1526,10 +1507,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s60",
-         "step:s58"
+         "step:s59",
+         "step:s57"
         ],
-        "out": "step:s63",
+        "out": "step:s62",
         "span": 3
        }
       }
@@ -1537,11 +1518,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s62",
+     "id": "s61",
      "rule": "mul.fact",
      "inputs": [
-      "step:s61#1",
-      "step:s60"
+      "step:s60#1",
+      "step:s59"
      ],
      "result": 18,
      "reason": "the tens digit of the smaller units in one times the ones digit of the parts: 6 × 3 = 18",
@@ -1556,10 +1537,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s61#1",
-         "step:s60"
+         "step:s60#1",
+         "step:s59"
         ],
-        "out": "step:s62",
+        "out": "step:s61",
         "span": 1
        }
       }
@@ -1567,10 +1548,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s63",
+     "id": "s62",
      "rule": "pv.term",
      "inputs": [
-      "step:s62",
+      "step:s61",
       "place:1"
      ],
      "result": 180,
@@ -1582,10 +1563,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s64",
+     "id": "s63",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "result": "make a whole",
@@ -1601,10 +1582,10 @@
      ]
     },
     {
-     "id": "s65",
+     "id": "s64",
      "rule": "pv.split",
      "inputs": [
-      "step:s63"
+      "step:s62"
      ],
      "result": [
       0,
@@ -1613,7 +1594,7 @@
      ],
      "reason": "write the parts, 180, in the place-value chart, one digit per place",
      "after": [
-      "step:s64"
+      "step:s63"
      ],
      "aux": [
       {
@@ -1628,10 +1609,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s66",
+     "id": "s65",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s65#2",
+      "step:s64#2",
       "given:ys#4#1#2"
      ],
      "result": "zero in this place",
@@ -1654,16 +1635,16 @@
      ]
     },
     {
-     "id": "s67",
+     "id": "s66",
      "rule": "pv.compose",
      "inputs": [
-      "step:s65#2",
-      "step:s65#1"
+      "step:s64#2",
+      "step:s64#1"
      ],
      "result": 18,
      "reason": "1 hundred left and 8 tens make 18 tens",
      "after": [
-      "step:s66"
+      "step:s65"
      ],
      "aux": [
       {
@@ -1678,10 +1659,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s68",
+     "id": "s67",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s67",
+      "step:s66",
       "given:ys#4#1#2"
      ],
      "result": "divide",
@@ -1704,16 +1685,16 @@
      ]
     },
     {
-     "id": "s69",
+     "id": "s68",
      "rule": "div.fact",
      "inputs": [
-      "step:s67",
+      "step:s66",
       "given:ys#4#1#2"
      ],
      "result": 9,
      "reason": "how many 2s fit in 18 tens? 9, so 9 in the tens of the quotient",
      "after": [
-      "step:s68"
+      "step:s67"
      ],
      "aux": [
       {
@@ -1728,10 +1709,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s70",
+     "id": "s69",
      "rule": "mul.fact",
      "inputs": [
-      "step:s69",
+      "step:s68",
       "given:ys#4#1#2"
      ],
      "result": 18,
@@ -1747,10 +1728,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s69",
+         "step:s68",
          "given:ys#4#1#2"
         ],
-        "out": "step:s70",
+        "out": "step:s69",
         "span": 1
        }
       }
@@ -1758,11 +1739,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s71",
+     "id": "s70",
      "rule": "sub.self",
      "inputs": [
-      "step:s67",
-      "step:s70"
+      "step:s66",
+      "step:s69"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 18 − 18: nothing is left",
@@ -1777,10 +1758,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s67",
-         "step:s70"
+         "step:s66",
+         "step:s69"
         ],
-        "out": "step:s71",
+        "out": "step:s70",
         "span": 1
        }
       }
@@ -1788,11 +1769,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s72",
+     "id": "s71",
      "rule": "pv.compose",
      "inputs": [
-      "step:s71",
-      "step:s65#0"
+      "step:s70",
+      "step:s64#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -1809,10 +1790,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s73",
+     "id": "s72",
      "rule": "div.zero",
      "inputs": [
-      "step:s72",
+      "step:s71",
       "given:ys#4#1#2"
      ],
      "result": 0,
@@ -1830,11 +1811,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s74",
+     "id": "s73",
      "rule": "pv.compose",
      "inputs": [
-      "step:s69",
-      "step:s73"
+      "step:s68",
+      "step:s72"
      ],
      "result": 90,
      "reason": "read the quotient: the groups from each place off the chart: 90",
@@ -1851,7 +1832,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s75",
+     "id": "s74",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#5#2",
@@ -1866,10 +1847,10 @@
      ]
     },
     {
-     "id": "s76",
+     "id": "s75",
      "rule": "pv.split",
      "inputs": [
-      "step:s75"
+      "step:s74"
      ],
      "result": [
       0,
@@ -1886,9 +1867,9 @@
        "call": {
         "inputs": [
          "given:ys#5#1",
-         "step:s75"
+         "step:s74"
         ],
-        "out": "step:s78",
+        "out": "step:s77",
         "span": 3
        }
       }
@@ -1896,10 +1877,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s77",
+     "id": "s76",
      "rule": "mul.fact",
      "inputs": [
-      "step:s76#1",
+      "step:s75#1",
       "given:ys#5#1"
      ],
      "result": 12,
@@ -1915,10 +1896,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s76#1",
+         "step:s75#1",
          "given:ys#5#1"
         ],
-        "out": "step:s77",
+        "out": "step:s76",
         "span": 1
        }
       }
@@ -1926,10 +1907,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s78",
+     "id": "s77",
      "rule": "pv.term",
      "inputs": [
-      "step:s77",
+      "step:s76",
       "place:1"
      ],
      "result": 120,
@@ -1941,7 +1922,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s79",
+     "id": "s78",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#6#2",
@@ -1956,10 +1937,10 @@
      ]
     },
     {
-     "id": "s80",
+     "id": "s79",
      "rule": "mul.one",
      "inputs": [
-      "step:s79",
+      "step:s78",
       "given:ys#6#1#0"
      ],
      "result": 60,
@@ -1973,9 +1954,9 @@
        "call": {
         "inputs": [
          "given:ys#6#1#0",
-         "step:s79"
+         "step:s78"
         ],
-        "out": "step:s80",
+        "out": "step:s79",
         "span": 1
        }
       }
@@ -1983,10 +1964,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s81",
+     "id": "s80",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "result": "make a whole",
@@ -2002,10 +1983,10 @@
      ]
     },
     {
-     "id": "s82",
+     "id": "s81",
      "rule": "pv.split",
      "inputs": [
-      "step:s80"
+      "step:s79"
      ],
      "result": [
       0,
@@ -2013,7 +1994,7 @@
      ],
      "reason": "write the parts, 60, in the place-value chart, one digit per place",
      "after": [
-      "step:s81"
+      "step:s80"
      ],
      "aux": [
       {
@@ -2028,10 +2009,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s83",
+     "id": "s82",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s82#1",
+      "step:s81#1",
       "given:ys#6#1#1"
      ],
      "result": "divide",
@@ -2054,16 +2035,16 @@
      ]
     },
     {
-     "id": "s84",
+     "id": "s83",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s82#1",
+      "step:s81#1",
       "given:ys#6#1#1"
      ],
      "result": 1,
      "reason": "how many 4s fit in 6 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s83"
+      "step:s82"
      ],
      "aux": [
       {
@@ -2077,11 +2058,11 @@
      ]
     },
     {
-     "id": "s85",
+     "id": "s84",
      "rule": "mul.one",
      "inputs": [
       "given:ys#6#1#1",
-      "step:s84"
+      "step:s83"
      ],
      "result": 4,
      "reason": "1 × 4 is 4 tens used",
@@ -2096,10 +2077,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s84",
+         "step:s83",
          "given:ys#6#1#1"
         ],
-        "out": "step:s85",
+        "out": "step:s84",
         "span": 1
        }
       }
@@ -2107,11 +2088,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s86",
+     "id": "s85",
      "rule": "sub.fact",
      "inputs": [
-      "step:s82#1",
-      "step:s85"
+      "step:s81#1",
+      "step:s84"
      ],
      "result": 2,
      "reason": "take the tens used from the tens there are: 6 − 4",
@@ -2126,10 +2107,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s82#1",
-         "step:s85"
+         "step:s81#1",
+         "step:s84"
         ],
-        "out": "step:s86",
+        "out": "step:s85",
         "span": 1
        }
       }
@@ -2137,11 +2118,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s87",
+     "id": "s86",
      "rule": "pv.compose",
      "inputs": [
-      "step:s86",
-      "step:s82#0"
+      "step:s85",
+      "step:s81#0"
      ],
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
@@ -2158,10 +2139,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s88",
+     "id": "s87",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s87",
+      "step:s86",
       "given:ys#6#1#1"
      ],
      "result": "divide",
@@ -2184,16 +2165,16 @@
      ]
     },
     {
-     "id": "s89",
+     "id": "s88",
      "rule": "div.fact",
      "inputs": [
-      "step:s87",
+      "step:s86",
       "given:ys#6#1#1"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s88"
+      "step:s87"
      ],
      "aux": [
       {
@@ -2208,10 +2189,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s90",
+     "id": "s89",
      "rule": "mul.fact",
      "inputs": [
-      "step:s89",
+      "step:s88",
       "given:ys#6#1#1"
      ],
      "result": 20,
@@ -2227,10 +2208,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s89",
+         "step:s88",
          "given:ys#6#1#1"
         ],
-        "out": "step:s90",
+        "out": "step:s89",
         "span": 1
        }
       }
@@ -2238,11 +2219,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s91",
+     "id": "s90",
      "rule": "sub.self",
      "inputs": [
-      "step:s87",
-      "step:s90"
+      "step:s86",
+      "step:s89"
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
@@ -2257,10 +2238,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s87",
-         "step:s90"
+         "step:s86",
+         "step:s89"
         ],
-        "out": "step:s91",
+        "out": "step:s90",
         "span": 1
        }
       }
@@ -2268,11 +2249,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s92",
+     "id": "s91",
      "rule": "pv.compose",
      "inputs": [
-      "step:s84",
-      "step:s89"
+      "step:s83",
+      "step:s88"
      ],
      "result": 15,
      "reason": "read the quotient: the groups from each place off the chart: 15",
@@ -2289,10 +2270,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s93",
+     "id": "s92",
      "rule": "pv.split",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       0,
@@ -2313,11 +2294,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s94",
+     "id": "s93",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s13",
-      "step:s93#0"
+      "step:s12",
+      "step:s92#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -2335,11 +2316,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s95",
+     "id": "s94",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s14",
-      "step:s93#1"
+      "step:s13",
+      "step:s92#1"
      ],
      "result": "regroup",
      "reason": "4 is less than 6, so take a ten from the next place",
@@ -2363,10 +2344,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s96",
+     "id": "s95",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 4: take one here",
@@ -2377,7 +2358,7 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s95"
+      "step:s94"
      ],
      "aux": [
       {
@@ -2393,15 +2374,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s97",
+     "id": "s96",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": 3,
      "reason": "take one from the hundreds: 4 becomes 3",
      "after": [
-      "step:s96"
+      "step:s95"
      ],
      "aux": [
       {
@@ -2417,10 +2398,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s98",
+     "id": "s97",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": 14,
      "reason": "the ten you took joins the tens: 4 becomes 14",
@@ -2438,11 +2419,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s99",
+     "id": "s98",
      "rule": "sub.fact",
      "inputs": [
-      "step:s98",
-      "step:s93#1"
+      "step:s97",
+      "step:s92#1"
      ],
      "result": 8,
      "reason": "subtract the tens digits: 14 − 6",
@@ -2458,10 +2439,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s98",
-         "step:s93#1"
+         "step:s97",
+         "step:s92#1"
         ],
-        "out": "step:s99",
+        "out": "step:s98",
         "span": 1
        }
       }
@@ -2469,10 +2450,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s100",
+     "id": "s99",
      "rule": "copy",
      "inputs": [
-      "step:s97"
+      "step:s96"
      ],
      "result": 3,
      "reason": "nothing else in the hundreds: bring the 3 down",
@@ -2489,10 +2470,10 @@
      ]
     },
     {
-     "id": "s101",
+     "id": "s100",
      "rule": "copy",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
@@ -2509,11 +2490,11 @@
      ]
     },
     {
-     "id": "s102",
+     "id": "s101",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s94",
-      "step:s30"
+      "step:s93",
+      "step:s29"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -2531,11 +2512,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s103",
+     "id": "s102",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s99",
-      "step:s26"
+      "step:s98",
+      "step:s25"
      ],
      "result": "no regroup",
      "reason": "8 is at least 3, so subtract the tens as they are",
@@ -2559,16 +2540,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s104",
+     "id": "s103",
      "rule": "sub.fact",
      "inputs": [
-      "step:s99",
-      "step:s26"
+      "step:s98",
+      "step:s25"
      ],
      "result": 5,
      "reason": "subtract the tens digits: 8 − 3",
      "after": [
-      "step:s103"
+      "step:s102"
      ],
      "in": [
       47,
@@ -2582,10 +2563,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s99",
-         "step:s26"
+         "step:s98",
+         "step:s25"
         ],
-        "out": "step:s104",
+        "out": "step:s103",
         "span": 1
        }
       }
@@ -2593,10 +2574,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s105",
+     "id": "s104",
      "rule": "copy",
      "inputs": [
-      "step:s100"
+      "step:s99"
      ],
      "result": 3,
      "reason": "nothing else in the hundreds: bring the 3 down",
@@ -2608,10 +2589,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s106",
+     "id": "s105",
      "rule": "copy",
      "inputs": [
-      "step:s101"
+      "step:s100"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
@@ -2623,10 +2604,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s107",
+     "id": "s106",
      "rule": "pv.split",
      "inputs": [
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       0,
@@ -2642,11 +2623,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s108",
+     "id": "s107",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s102",
-      "step:s107#0"
+      "step:s101",
+      "step:s106#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -2664,11 +2645,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s109",
+     "id": "s108",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s104",
-      "step:s107#1"
+      "step:s103",
+      "step:s106#1"
      ],
      "result": "regroup",
      "reason": "5 is less than 8, so take a ten from the next place",
@@ -2692,10 +2673,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s110",
+     "id": "s109",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s105"
+      "step:s104"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 3: take one here",
@@ -2705,6 +2686,24 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "after": [
+      "step:s108"
+     ],
+     "in": [
+      47,
+      48,
+      53
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s110",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s104"
+     ],
+     "result": 2,
+     "reason": "take one from the hundreds: 3 becomes 2",
      "after": [
       "step:s109"
      ],
@@ -2717,27 +2716,9 @@
     },
     {
      "id": "s111",
-     "rule": "cnt.prev",
-     "inputs": [
-      "step:s105"
-     ],
-     "result": 2,
-     "reason": "take one from the hundreds: 3 becomes 2",
-     "after": [
-      "step:s110"
-     ],
-     "in": [
-      47,
-      48,
-      53
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s112",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s104"
+      "step:s103"
      ],
      "result": 15,
      "reason": "the ten you took joins the tens: 5 becomes 15",
@@ -2749,11 +2730,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s113",
+     "id": "s112",
      "rule": "sub.fact",
      "inputs": [
-      "step:s112",
-      "step:s107#1"
+      "step:s111",
+      "step:s106#1"
      ],
      "result": 7,
      "reason": "subtract the tens digits: 15 − 8",
@@ -2769,10 +2750,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s112",
-         "step:s107#1"
+         "step:s111",
+         "step:s106#1"
         ],
-        "out": "step:s113",
+        "out": "step:s112",
         "span": 1
        }
       }
@@ -2780,11 +2761,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s114",
+     "id": "s113",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s111",
-      "step:s107#2"
+      "step:s110",
+      "step:s106#2"
      ],
      "result": "regroup",
      "reason": "2 is less than 4, so take a ten from the next place",
@@ -2808,10 +2789,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s115",
+     "id": "s114",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s106"
+      "step:s105"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -2821,6 +2802,24 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "after": [
+      "step:s113"
+     ],
+     "in": [
+      47,
+      48,
+      53
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s115",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s105"
+     ],
+     "result": 0,
+     "reason": "take one from the thousands: 1 becomes 0",
      "after": [
       "step:s114"
      ],
@@ -2833,27 +2832,9 @@
     },
     {
      "id": "s116",
-     "rule": "cnt.prev",
-     "inputs": [
-      "step:s106"
-     ],
-     "result": 0,
-     "reason": "take one from the thousands: 1 becomes 0",
-     "after": [
-      "step:s115"
-     ],
-     "in": [
-      47,
-      48,
-      53
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s117",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s111"
+      "step:s110"
      ],
      "result": 12,
      "reason": "the ten you took joins the hundreds: 2 becomes 12",
@@ -2871,11 +2852,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s118",
+     "id": "s117",
      "rule": "sub.fact",
      "inputs": [
-      "step:s117",
-      "step:s107#2"
+      "step:s116",
+      "step:s106#2"
      ],
      "result": 8,
      "reason": "subtract the hundreds digits: 12 − 4",
@@ -2891,10 +2872,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s117",
-         "step:s107#2"
+         "step:s116",
+         "step:s106#2"
         ],
-        "out": "step:s118",
+        "out": "step:s117",
         "span": 1
        }
       }
@@ -2902,11 +2883,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s119",
+     "id": "s118",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s108",
-      "step:s54"
+      "step:s107",
+      "step:s53"
      ],
      "result": "regroup",
      "reason": "0 is less than 5, so take a ten from the next place",
@@ -2930,10 +2911,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s120",
+     "id": "s119",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s113"
+      "step:s112"
      ],
      "result": "take one here",
      "reason": "the tens hold 7: take one here",
@@ -2943,6 +2924,24 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "after": [
+      "step:s118"
+     ],
+     "in": [
+      47,
+      48,
+      56
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s120",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s112"
+     ],
+     "result": 6,
+     "reason": "take one from the tens: 7 becomes 6",
      "after": [
       "step:s119"
      ],
@@ -2955,27 +2954,9 @@
     },
     {
      "id": "s121",
-     "rule": "cnt.prev",
-     "inputs": [
-      "step:s113"
-     ],
-     "result": 6,
-     "reason": "take one from the tens: 7 becomes 6",
-     "after": [
-      "step:s120"
-     ],
-     "in": [
-      47,
-      48,
-      56
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s122",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s108"
+      "step:s107"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10",
@@ -2987,11 +2968,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s123",
+     "id": "s122",
      "rule": "sub.fact",
      "inputs": [
-      "step:s122",
-      "step:s54"
+      "step:s121",
+      "step:s53"
      ],
      "result": 5,
      "reason": "subtract the ones digits: 10 − 5",
@@ -3007,10 +2988,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s122",
-         "step:s54"
+         "step:s121",
+         "step:s53"
         ],
-        "out": "step:s123",
+        "out": "step:s122",
         "span": 1
        }
       }
@@ -3018,11 +2999,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s124",
+     "id": "s123",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s121",
-      "step:s45"
+      "step:s120",
+      "step:s44"
      ],
      "result": "no regroup",
      "reason": "6 is at least 4, so subtract the tens as they are",
@@ -3046,16 +3027,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s125",
+     "id": "s124",
      "rule": "sub.fact",
      "inputs": [
-      "step:s121",
-      "step:s45"
+      "step:s120",
+      "step:s44"
      ],
      "result": 2,
      "reason": "subtract the tens digits: 6 − 4",
      "after": [
-      "step:s124"
+      "step:s123"
      ],
      "in": [
       47,
@@ -3069,10 +3050,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s121",
-         "step:s45"
+         "step:s120",
+         "step:s44"
         ],
-        "out": "step:s125",
+        "out": "step:s124",
         "span": 1
        }
       }
@@ -3080,10 +3061,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s126",
+     "id": "s125",
      "rule": "copy",
      "inputs": [
-      "step:s118"
+      "step:s117"
      ],
      "result": 8,
      "reason": "nothing else in the hundreds: bring the 8 down",
@@ -3095,11 +3076,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s127",
+     "id": "s126",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s123",
-      "step:s73"
+      "step:s122",
+      "step:s72"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
@@ -3117,11 +3098,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s128",
+     "id": "s127",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s125",
-      "step:s69"
+      "step:s124",
+      "step:s68"
      ],
      "result": "regroup",
      "reason": "2 is less than 9, so take a ten from the next place",
@@ -3145,10 +3126,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s129",
+     "id": "s128",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s126"
+      "step:s125"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 8: take one here",
@@ -3158,6 +3139,24 @@
       "take one here"
      ],
      "feature": "the next place holds 0",
+     "after": [
+      "step:s127"
+     ],
+     "in": [
+      47,
+      48,
+      59
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s129",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s125"
+     ],
+     "result": 7,
+     "reason": "take one from the hundreds: 8 becomes 7",
      "after": [
       "step:s128"
      ],
@@ -3170,27 +3169,9 @@
     },
     {
      "id": "s130",
-     "rule": "cnt.prev",
-     "inputs": [
-      "step:s126"
-     ],
-     "result": 7,
-     "reason": "take one from the hundreds: 8 becomes 7",
-     "after": [
-      "step:s129"
-     ],
-     "in": [
-      47,
-      48,
-      59
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s131",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s125"
+      "step:s124"
      ],
      "result": 12,
      "reason": "the ten you took joins the tens: 2 becomes 12",
@@ -3202,11 +3183,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s132",
+     "id": "s131",
      "rule": "sub.fact",
      "inputs": [
-      "step:s131",
-      "step:s69"
+      "step:s130",
+      "step:s68"
      ],
      "result": 3,
      "reason": "subtract the tens digits: 12 − 9",
@@ -3222,10 +3203,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s131",
-         "step:s69"
+         "step:s130",
+         "step:s68"
         ],
-        "out": "step:s132",
+        "out": "step:s131",
         "span": 1
        }
       }
@@ -3233,10 +3214,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s133",
+     "id": "s132",
      "rule": "copy",
      "inputs": [
-      "step:s130"
+      "step:s129"
      ],
      "result": 7,
      "reason": "nothing else in the hundreds: bring the 7 down",
@@ -3254,10 +3235,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s134",
+     "id": "s133",
      "rule": "pv.split",
      "inputs": [
-      "step:s78"
+      "step:s77"
      ],
      "result": [
       0,
@@ -3273,11 +3254,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s135",
+     "id": "s134",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s127",
-      "step:s134#0"
+      "step:s126",
+      "step:s133#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down",
@@ -3295,11 +3276,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s136",
+     "id": "s135",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s132",
-      "step:s134#1"
+      "step:s131",
+      "step:s133#1"
      ],
      "result": "no regroup",
      "reason": "3 is at least 2, so subtract the tens as they are",
@@ -3323,16 +3304,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s137",
+     "id": "s136",
      "rule": "sub.fact",
      "inputs": [
-      "step:s132",
-      "step:s134#1"
+      "step:s131",
+      "step:s133#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 3 − 2",
      "after": [
-      "step:s136"
+      "step:s135"
      ],
      "in": [
       47,
@@ -3346,10 +3327,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s132",
-         "step:s134#1"
+         "step:s131",
+         "step:s133#1"
         ],
-        "out": "step:s137",
+        "out": "step:s136",
         "span": 1
        }
       }
@@ -3357,11 +3338,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s138",
+     "id": "s137",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s133",
-      "step:s134#2"
+      "step:s132",
+      "step:s133#2"
      ],
      "result": "no regroup",
      "reason": "7 is at least 1, so subtract the hundreds as they are",
@@ -3385,16 +3366,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s139",
+     "id": "s138",
      "rule": "sub.fact",
      "inputs": [
-      "step:s133",
-      "step:s134#2"
+      "step:s132",
+      "step:s133#2"
      ],
      "result": 6,
      "reason": "subtract the hundreds digits: 7 − 1",
      "after": [
-      "step:s138"
+      "step:s137"
      ],
      "in": [
       47,
@@ -3408,10 +3389,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s133",
-         "step:s134#2"
+         "step:s132",
+         "step:s133#2"
         ],
-        "out": "step:s139",
+        "out": "step:s138",
         "span": 1
        }
       }
@@ -3419,11 +3400,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s140",
+     "id": "s139",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s135",
-      "step:s89"
+      "step:s134",
+      "step:s88"
      ],
      "result": "no regroup",
      "reason": "5 is at least 5, so subtract the ones as they are",
@@ -3447,16 +3428,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s141",
+     "id": "s140",
      "rule": "sub.self",
      "inputs": [
-      "step:s135",
-      "step:s89"
+      "step:s134",
+      "step:s88"
      ],
      "result": 0,
      "reason": "subtract the ones digits: 5 − 5: nothing is left",
      "after": [
-      "step:s140"
+      "step:s139"
      ],
      "in": [
       47,
@@ -3470,10 +3451,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s135",
-         "step:s89"
+         "step:s134",
+         "step:s88"
         ],
-        "out": "step:s141",
+        "out": "step:s140",
         "span": 1
        }
       }
@@ -3481,11 +3462,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s142",
+     "id": "s141",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s137",
-      "step:s84"
+      "step:s136",
+      "step:s83"
      ],
      "result": "no regroup",
      "reason": "1 is at least 1, so subtract the tens as they are",
@@ -3509,16 +3490,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s143",
+     "id": "s142",
      "rule": "sub.self",
      "inputs": [
-      "step:s137",
-      "step:s84"
+      "step:s136",
+      "step:s83"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 1 − 1: nothing is left",
      "after": [
-      "step:s142"
+      "step:s141"
      ],
      "in": [
       47,
@@ -3532,10 +3513,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s137",
-         "step:s84"
+         "step:s136",
+         "step:s83"
         ],
-        "out": "step:s143",
+        "out": "step:s142",
         "span": 1
        }
       }
@@ -3543,10 +3524,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s144",
+     "id": "s143",
      "rule": "copy",
      "inputs": [
-      "step:s139"
+      "step:s138"
      ],
      "result": 6,
      "reason": "nothing else in the hundreds: bring the 6 down",
@@ -3558,12 +3539,12 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s145",
+     "id": "s144",
      "rule": "pv.compose",
      "inputs": [
-      "step:s144",
       "step:s143",
-      "step:s141"
+      "step:s142",
+      "step:s140"
      ],
      "result": 600,
      "reason": "read what is left off the chart: 600",
@@ -3652,8 +3633,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -3668,8 +3649,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -3684,8 +3665,8 @@
      "name": "column_add_many",
      "parent": 5,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -3701,7 +3682,7 @@
      "parent": null,
      "params": [
       "given:ys#0#1",
-      "step:s19"
+      "step:s18"
      ],
      "values": [
       1,
@@ -3718,7 +3699,7 @@
      "parent": null,
      "params": [
       "given:ys#1#1#0",
-      "step:s21"
+      "step:s20"
      ],
      "values": [
       1,
@@ -3734,7 +3715,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -3751,7 +3732,7 @@
      "name": "divide",
      "parent": 9,
      "params": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -3768,7 +3749,7 @@
      "name": "fact_or_one",
      "parent": 10,
      "params": [
-      "step:s26",
+      "step:s25",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -3785,8 +3766,8 @@
      "name": "sub_any",
      "parent": 10,
      "params": [
-      "step:s24#1",
-      "step:s27"
+      "step:s23#1",
+      "step:s26"
      ],
      "values": [
       6,
@@ -3803,7 +3784,7 @@
      "parent": null,
      "params": [
       "given:ys#2#1",
-      "step:s32"
+      "step:s31"
      ],
      "values": [
       8,
@@ -3818,7 +3799,7 @@
      "name": "partial_products",
      "parent": 13,
      "params": [
-      "step:s32",
+      "step:s31",
       "given:ys#2#1"
      ],
      "values": [
@@ -3834,7 +3815,7 @@
      "name": "fact_or_one",
      "parent": 14,
      "params": [
-      "step:s33#1",
+      "step:s32#1",
       "given:ys#2#1"
      ],
      "values": [
@@ -3852,7 +3833,7 @@
      "parent": null,
      "params": [
       "given:ys#3#1#0",
-      "step:s36"
+      "step:s35"
      ],
      "values": [
       3,
@@ -3867,7 +3848,7 @@
      "name": "partial_products",
      "parent": 16,
      "params": [
-      "step:s36",
+      "step:s35",
       "given:ys#3#1#0"
      ],
      "values": [
@@ -3883,7 +3864,7 @@
      "name": "fact_or_one",
      "parent": 17,
      "params": [
-      "step:s37#1",
+      "step:s36#1",
       "given:ys#3#1#0"
      ],
      "values": [
@@ -3900,7 +3881,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -3917,7 +3898,7 @@
      "name": "divide",
      "parent": 19,
      "params": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -3934,7 +3915,7 @@
      "name": "fact_or_one",
      "parent": 20,
      "params": [
-      "step:s45",
+      "step:s44",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -3951,8 +3932,8 @@
      "name": "sub_any",
      "parent": 20,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s42",
+      "step:s45"
      ],
      "values": [
       18,
@@ -3968,8 +3949,8 @@
      "name": "column_sub",
      "parent": 22,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s42",
+      "step:s45"
      ],
      "values": [
       18,
@@ -3985,8 +3966,8 @@
      "name": "sub_digits",
      "parent": 23,
      "params": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "values": [
       8,
@@ -4002,8 +3983,8 @@
      "name": "sub_digits",
      "parent": 23,
      "params": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "values": [
       1,
@@ -4019,7 +4000,7 @@
      "name": "fact_or_one",
      "parent": 20,
      "params": [
-      "step:s54",
+      "step:s53",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -4036,8 +4017,8 @@
      "name": "sub_any",
      "parent": 20,
      "params": [
-      "step:s52",
-      "step:s55"
+      "step:s51",
+      "step:s54"
      ],
      "values": [
       20,
@@ -4072,7 +4053,7 @@
      "name": "add_any",
      "parent": 28,
      "params": [
-      "step:s59#0",
+      "step:s58#0",
       "given:ys#4#1#1"
      ],
      "values": [
@@ -4089,8 +4070,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "step:s60",
-      "step:s58"
+      "step:s59",
+      "step:s57"
      ],
      "values": [
       3,
@@ -4105,8 +4086,8 @@
      "name": "partial_products",
      "parent": 30,
      "params": [
-      "step:s58",
-      "step:s60"
+      "step:s57",
+      "step:s59"
      ],
      "values": [
       60,
@@ -4121,8 +4102,8 @@
      "name": "fact_or_one",
      "parent": 31,
      "params": [
-      "step:s61#1",
-      "step:s60"
+      "step:s60#1",
+      "step:s59"
      ],
      "values": [
       6,
@@ -4138,7 +4119,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -4155,7 +4136,7 @@
      "name": "divide",
      "parent": 33,
      "params": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -4172,7 +4153,7 @@
      "name": "fact_or_one",
      "parent": 34,
      "params": [
-      "step:s69",
+      "step:s68",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -4189,8 +4170,8 @@
      "name": "sub_any",
      "parent": 34,
      "params": [
-      "step:s67",
-      "step:s70"
+      "step:s66",
+      "step:s69"
      ],
      "values": [
       18,
@@ -4207,7 +4188,7 @@
      "parent": null,
      "params": [
       "given:ys#5#1",
-      "step:s75"
+      "step:s74"
      ],
      "values": [
       2,
@@ -4222,7 +4203,7 @@
      "name": "partial_products",
      "parent": 37,
      "params": [
-      "step:s75",
+      "step:s74",
       "given:ys#5#1"
      ],
      "values": [
@@ -4238,7 +4219,7 @@
      "name": "fact_or_one",
      "parent": 38,
      "params": [
-      "step:s76#1",
+      "step:s75#1",
       "given:ys#5#1"
      ],
      "values": [
@@ -4256,7 +4237,7 @@
      "parent": null,
      "params": [
       "given:ys#6#1#0",
-      "step:s79"
+      "step:s78"
      ],
      "values": [
       1,
@@ -4272,7 +4253,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -4289,7 +4270,7 @@
      "name": "divide",
      "parent": 41,
      "params": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -4306,7 +4287,7 @@
      "name": "fact_or_one",
      "parent": 42,
      "params": [
-      "step:s84",
+      "step:s83",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -4323,8 +4304,8 @@
      "name": "sub_any",
      "parent": 42,
      "params": [
-      "step:s82#1",
-      "step:s85"
+      "step:s81#1",
+      "step:s84"
      ],
      "values": [
       6,
@@ -4340,7 +4321,7 @@
      "name": "fact_or_one",
      "parent": 42,
      "params": [
-      "step:s89",
+      "step:s88",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -4357,8 +4338,8 @@
      "name": "sub_any",
      "parent": 42,
      "params": [
-      "step:s87",
-      "step:s90"
+      "step:s86",
+      "step:s89"
      ],
      "values": [
       20,
@@ -4374,14 +4355,14 @@
      "name": "missing_part_of",
      "parent": null,
      "params": [
-      "step:s18",
-      "step:s20",
-      "step:s31",
-      "step:s35",
-      "step:s57",
-      "step:s74",
-      "step:s78",
-      "step:s92"
+      "step:s17",
+      "step:s19",
+      "step:s30",
+      "step:s34",
+      "step:s56",
+      "step:s73",
+      "step:s77",
+      "step:s91"
      ],
      "values": [
       1440,
@@ -4402,14 +4383,14 @@
      "name": "sub_many",
      "parent": 47,
      "params": [
-      "step:s18",
-      "step:s20",
-      "step:s31",
-      "step:s35",
-      "step:s57",
-      "step:s74",
-      "step:s78",
-      "step:s92"
+      "step:s17",
+      "step:s19",
+      "step:s30",
+      "step:s34",
+      "step:s56",
+      "step:s73",
+      "step:s77",
+      "step:s91"
      ],
      "values": [
       1440,
@@ -4430,8 +4411,8 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s18",
-      "step:s20"
+      "step:s17",
+      "step:s19"
      ],
      "values": [
       1440,
@@ -4449,8 +4430,8 @@
      "name": "sub_digits",
      "parent": 49,
      "params": [
-      "step:s99",
-      "step:s94#1"
+      "step:s98",
+      "step:s93#1"
      ],
      "values": [
       14,
@@ -4466,11 +4447,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s95",
+      "step:s94",
+      "step:s99",
       "step:s100",
       "step:s101",
-      "step:s102",
-      "step:s31"
+      "step:s30"
      ],
      "values": [
       0,
@@ -4492,8 +4473,8 @@
      "name": "sub_digits",
      "parent": 51,
      "params": [
-      "step:s100",
-      "step:s26"
+      "step:s99",
+      "step:s25"
      ],
      "values": [
       8,
@@ -4509,11 +4490,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s103",
+      "step:s102",
+      "step:s104",
       "step:s105",
       "step:s106",
-      "step:s107",
-      "step:s35"
+      "step:s34"
      ],
      "values": [
       0,
@@ -4535,8 +4516,8 @@
      "name": "sub_digits",
      "parent": 53,
      "params": [
-      "step:s113",
-      "step:s108#1"
+      "step:s112",
+      "step:s107#1"
      ],
      "values": [
       15,
@@ -4552,8 +4533,8 @@
      "name": "sub_digits",
      "parent": 53,
      "params": [
-      "step:s118",
-      "step:s108#2"
+      "step:s117",
+      "step:s107#2"
      ],
      "values": [
       12,
@@ -4569,11 +4550,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s109",
-      "step:s114",
-      "step:s119",
-      "step:s117",
-      "step:s57"
+      "step:s108",
+      "step:s113",
+      "step:s118",
+      "step:s116",
+      "step:s56"
      ],
      "values": [
       0,
@@ -4595,8 +4576,8 @@
      "name": "sub_digits",
      "parent": 56,
      "params": [
-      "step:s123",
-      "step:s54"
+      "step:s122",
+      "step:s53"
      ],
      "values": [
       10,
@@ -4612,8 +4593,8 @@
      "name": "sub_digits",
      "parent": 56,
      "params": [
-      "step:s122",
-      "step:s45"
+      "step:s121",
+      "step:s44"
      ],
      "values": [
       6,
@@ -4629,11 +4610,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s124",
+      "step:s123",
+      "step:s125",
       "step:s126",
-      "step:s127",
-      "step:s117",
-      "step:s74"
+      "step:s116",
+      "step:s73"
      ],
      "values": [
       5,
@@ -4655,8 +4636,8 @@
      "name": "sub_digits",
      "parent": 59,
      "params": [
-      "step:s132",
-      "step:s69"
+      "step:s131",
+      "step:s68"
      ],
      "values": [
       12,
@@ -4672,11 +4653,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s128",
+      "step:s127",
+      "step:s132",
       "step:s133",
-      "step:s134",
-      "step:s117",
-      "step:s78"
+      "step:s116",
+      "step:s77"
      ],
      "values": [
       5,
@@ -4698,8 +4679,8 @@
      "name": "sub_digits",
      "parent": 61,
      "params": [
-      "step:s133",
-      "step:s135#1"
+      "step:s132",
+      "step:s134#1"
      ],
      "values": [
       3,
@@ -4715,8 +4696,8 @@
      "name": "sub_digits",
      "parent": 61,
      "params": [
-      "step:s134",
-      "step:s135#2"
+      "step:s133",
+      "step:s134#2"
      ],
      "values": [
       7,
@@ -4732,11 +4713,11 @@
      "name": "column_sub",
      "parent": 48,
      "params": [
-      "step:s136",
-      "step:s138",
-      "step:s140",
-      "step:s117",
-      "step:s92"
+      "step:s135",
+      "step:s137",
+      "step:s139",
+      "step:s116",
+      "step:s91"
      ],
      "values": [
       5,
@@ -4758,8 +4739,8 @@
      "name": "sub_digits",
      "parent": 64,
      "params": [
-      "step:s136",
-      "step:s89"
+      "step:s135",
+      "step:s88"
      ],
      "values": [
       5,
@@ -4775,8 +4756,8 @@
      "name": "sub_digits",
      "parent": 64,
      "params": [
-      "step:s138",
-      "step:s84"
+      "step:s137",
+      "step:s83"
      ],
      "values": [
       1,
@@ -4791,7 +4772,7 @@
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s118",
+   "answer": "step:s117",
    "steps": [
     {
      "id": "s1",
@@ -4831,8 +4812,8 @@
          "given:x#1",
          "step:s1"
         ],
-        "out": "step:s18",
-        "span": 17
+        "out": "step:s17",
+        "span": 16
        }
       }
      ],
@@ -4929,17 +4910,18 @@
     },
     {
      "id": "s7",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s4",
       "step:s5",
       "step:s6"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 1200,
+     "reason": "tens times tens make hundreds, so 12 hundreds: 20 × 60 = 1,200",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -4949,26 +4931,6 @@
     },
     {
      "id": "s8",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s4",
-      "step:s7"
-     ],
-     "result": 1200,
-     "reason": "12 hundreds: 20 × 60 = 1,200",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
@@ -4990,7 +4952,7 @@
          "step:s2#0",
          "step:s3#1"
         ],
-        "out": "step:s9",
+        "out": "step:s8",
         "span": 1
        }
       }
@@ -4998,10 +4960,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "pv.term",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "place:1"
      ],
      "result": 240,
@@ -5013,10 +4975,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       0,
@@ -5034,10 +4996,10 @@
      ]
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       0,
@@ -5055,11 +5017,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s11#0",
-      "step:s12#0"
+      "step:s10#0",
+      "step:s11#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -5079,11 +5041,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s12#1",
-      "step:s11#1"
+      "step:s11#1",
+      "step:s10#1"
      ],
      "result": 4,
      "reason": "4 and a 0 in the tens: bring the 4 down",
@@ -5103,11 +5065,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#2",
-      "step:s12#2"
+      "step:s10#2",
+      "step:s11#2"
      ],
      "result": 4,
      "reason": "add the hundreds digits: 2 + 2",
@@ -5127,10 +5089,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the hundreds",
@@ -5150,15 +5112,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "copy",
      "inputs": [
-      "step:s11#3"
+      "step:s10#3"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s16"
+      "step:s15"
      ],
      "aux": [
       {
@@ -5175,13 +5137,13 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
-      "step:s15",
+      "step:s16",
       "step:s14",
-      "step:s13"
+      "step:s13",
+      "step:s12"
      ],
      "result": 1440,
      "reason": "read the sum off the chart: 1440",
@@ -5200,7 +5162,7 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#0#2",
@@ -5215,10 +5177,10 @@
      ]
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "mul.one",
      "inputs": [
-      "step:s19",
+      "step:s18",
       "given:ys#0#1"
      ],
      "result": 60,
@@ -5232,9 +5194,9 @@
        "call": {
         "inputs": [
          "given:ys#0#1",
-         "step:s19"
+         "step:s18"
         ],
-        "out": "step:s20",
+        "out": "step:s19",
         "span": 1
        }
       }
@@ -5242,7 +5204,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#1#2",
@@ -5257,10 +5219,10 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "mul.one",
      "inputs": [
-      "step:s21",
+      "step:s20",
       "given:ys#1#1#0"
      ],
      "result": 60,
@@ -5274,9 +5236,9 @@
        "call": {
         "inputs": [
          "given:ys#1#1#0",
-         "step:s21"
+         "step:s20"
         ],
-        "out": "step:s22",
+        "out": "step:s21",
         "span": 1
        }
       }
@@ -5284,10 +5246,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "result": "make a whole",
@@ -5303,10 +5265,10 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "pv.split",
      "inputs": [
-      "step:s22"
+      "step:s21"
      ],
      "result": [
       0,
@@ -5314,7 +5276,7 @@
      ],
      "reason": "write the parts, 60, in the place-value chart, one digit per place",
      "after": [
-      "step:s23"
+      "step:s22"
      ],
      "aux": [
       {
@@ -5329,10 +5291,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s24#1",
+      "step:s23#1",
       "given:ys#1#1#1"
      ],
      "result": "divide",
@@ -5355,16 +5317,16 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "div.fact",
      "inputs": [
-      "step:s24#1",
+      "step:s23#1",
       "given:ys#1#1#1"
      ],
      "result": 3,
      "reason": "how many 2s fit in 6 tens? 3, so 3 in the tens of the quotient",
      "after": [
-      "step:s25"
+      "step:s24"
      ],
      "aux": [
       {
@@ -5379,10 +5341,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "given:ys#1#1#1"
      ],
      "result": 6,
@@ -5398,10 +5360,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s26",
+         "step:s25",
          "given:ys#1#1#1"
         ],
-        "out": "step:s27",
+        "out": "step:s26",
         "span": 1
        }
       }
@@ -5409,11 +5371,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "sub.self",
      "inputs": [
-      "step:s24#1",
-      "step:s27"
+      "step:s23#1",
+      "step:s26"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 6 − 6: nothing is left",
@@ -5428,10 +5390,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s24#1",
-         "step:s27"
+         "step:s23#1",
+         "step:s26"
         ],
-        "out": "step:s28",
+        "out": "step:s27",
         "span": 1
        }
       }
@@ -5439,11 +5401,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "pv.compose",
      "inputs": [
-      "step:s28",
-      "step:s24#0"
+      "step:s27",
+      "step:s23#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -5460,10 +5422,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "div.zero",
      "inputs": [
-      "step:s29",
+      "step:s28",
       "given:ys#1#1#1"
      ],
      "result": 0,
@@ -5481,11 +5443,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "pv.compose",
      "inputs": [
-      "step:s26",
-      "step:s30"
+      "step:s25",
+      "step:s29"
      ],
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30",
@@ -5502,7 +5464,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#2#2",
@@ -5517,10 +5479,10 @@
      ]
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.split",
      "inputs": [
-      "step:s32"
+      "step:s31"
      ],
      "result": [
       0,
@@ -5537,9 +5499,9 @@
        "call": {
         "inputs": [
          "given:ys#2#1",
-         "step:s32"
+         "step:s31"
         ],
-        "out": "step:s35",
+        "out": "step:s34",
         "span": 3
        }
       }
@@ -5547,10 +5509,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "mul.fact",
      "inputs": [
-      "step:s33#1",
+      "step:s32#1",
       "given:ys#2#1"
      ],
      "result": 48,
@@ -5566,10 +5528,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s33#1",
+         "step:s32#1",
          "given:ys#2#1"
         ],
-        "out": "step:s34",
+        "out": "step:s33",
         "span": 1
        }
       }
@@ -5577,10 +5539,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "pv.term",
      "inputs": [
-      "step:s34",
+      "step:s33",
       "place:1"
      ],
      "result": 480,
@@ -5592,7 +5554,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#3#2",
@@ -5607,10 +5569,10 @@
      ]
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "pv.split",
      "inputs": [
-      "step:s36"
+      "step:s35"
      ],
      "result": [
       0,
@@ -5627,9 +5589,9 @@
        "call": {
         "inputs": [
          "given:ys#3#1#0",
-         "step:s36"
+         "step:s35"
         ],
-        "out": "step:s39",
+        "out": "step:s38",
         "span": 3
        }
       }
@@ -5637,10 +5599,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "mul.fact",
      "inputs": [
-      "step:s37#1",
+      "step:s36#1",
       "given:ys#3#1#0"
      ],
      "result": 18,
@@ -5656,10 +5618,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s37#1",
+         "step:s36#1",
          "given:ys#3#1#0"
         ],
-        "out": "step:s38",
+        "out": "step:s37",
         "span": 1
        }
       }
@@ -5667,10 +5629,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "pv.term",
      "inputs": [
-      "step:s38",
+      "step:s37",
       "place:1"
      ],
      "result": 180,
@@ -5682,10 +5644,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "result": "make a whole",
@@ -5701,10 +5663,10 @@
      ]
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "pv.split",
      "inputs": [
-      "step:s39"
+      "step:s38"
      ],
      "result": [
       0,
@@ -5713,7 +5675,7 @@
      ],
      "reason": "write the parts, 180, in the place-value chart, one digit per place",
      "after": [
-      "step:s40"
+      "step:s39"
      ],
      "aux": [
       {
@@ -5728,10 +5690,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s42",
+     "id": "s41",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s41#2",
+      "step:s40#2",
       "given:ys#3#1#1"
      ],
      "result": "zero in this place",
@@ -5754,16 +5716,16 @@
      ]
     },
     {
-     "id": "s43",
+     "id": "s42",
      "rule": "pv.compose",
      "inputs": [
-      "step:s41#2",
-      "step:s41#1"
+      "step:s40#2",
+      "step:s40#1"
      ],
      "result": 18,
      "reason": "1 hundred left and 8 tens make 18 tens",
      "after": [
-      "step:s42"
+      "step:s41"
      ],
      "aux": [
       {
@@ -5778,10 +5740,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s44",
+     "id": "s43",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s43",
+      "step:s42",
       "given:ys#3#1#1"
      ],
      "result": "divide",
@@ -5804,16 +5766,16 @@
      ]
     },
     {
-     "id": "s45",
+     "id": "s44",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s43",
+      "step:s42",
       "given:ys#3#1#1"
      ],
      "result": 4,
      "reason": "how many 4s fit in 18 tens? 4, so 4 in the tens of the quotient",
      "after": [
-      "step:s44"
+      "step:s43"
      ],
      "aux": [
       {
@@ -5827,10 +5789,10 @@
      ]
     },
     {
-     "id": "s46",
+     "id": "s45",
      "rule": "mul.fact",
      "inputs": [
-      "step:s45",
+      "step:s44",
       "given:ys#3#1#1"
      ],
      "result": 16,
@@ -5846,10 +5808,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s45",
+         "step:s44",
          "given:ys#3#1#1"
         ],
-        "out": "step:s46",
+        "out": "step:s45",
         "span": 1
        }
       }
@@ -5857,10 +5819,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s47",
+     "id": "s46",
      "rule": "pv.split",
      "inputs": [
-      "step:s46"
+      "step:s45"
      ],
      "result": [
       6,
@@ -5879,10 +5841,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s43",
-         "step:s46"
+         "step:s42",
+         "step:s45"
         ],
-        "out": "step:s49",
+        "out": "step:s48",
         "span": 5
        }
       }
@@ -5890,11 +5852,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s48",
+     "id": "s47",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "result": "no regroup",
      "reason": "8 is at least 6, so subtract the tens as they are",
@@ -5919,16 +5881,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s49",
+     "id": "s48",
      "rule": "sub.fact",
      "inputs": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "result": 2,
      "reason": "subtract the tens digits: 8 − 6",
      "after": [
-      "step:s48"
+      "step:s47"
      ],
      "in": [
       19,
@@ -5943,10 +5905,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s41#1",
-         "step:s47#0"
+         "step:s40#1",
+         "step:s46#0"
         ],
-        "out": "step:s49",
+        "out": "step:s48",
         "span": 1
        }
       }
@@ -5954,11 +5916,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s50",
+     "id": "s49",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "result": "no regroup",
      "reason": "1 is at least 1, so subtract the hundreds as they are",
@@ -5983,16 +5945,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s51",
+     "id": "s50",
      "rule": "sub.self",
      "inputs": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 1 − 1: nothing is left",
      "after": [
-      "step:s50"
+      "step:s49"
      ],
      "in": [
       19,
@@ -6007,10 +5969,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s41#2",
-         "step:s47#1"
+         "step:s40#2",
+         "step:s46#1"
         ],
-        "out": "step:s51",
+        "out": "step:s50",
         "span": 1
        }
       }
@@ -6018,11 +5980,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s52",
+     "id": "s51",
      "rule": "pv.compose",
      "inputs": [
-      "step:s49",
-      "step:s41#0"
+      "step:s48",
+      "step:s40#0"
      ],
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
@@ -6039,10 +6001,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s53",
+     "id": "s52",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s52",
+      "step:s51",
       "given:ys#3#1#1"
      ],
      "result": "divide",
@@ -6065,16 +6027,16 @@
      ]
     },
     {
-     "id": "s54",
+     "id": "s53",
      "rule": "div.fact",
      "inputs": [
-      "step:s52",
+      "step:s51",
       "given:ys#3#1#1"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s53"
+      "step:s52"
      ],
      "aux": [
       {
@@ -6089,10 +6051,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s55",
+     "id": "s54",
      "rule": "mul.fact",
      "inputs": [
-      "step:s54",
+      "step:s53",
       "given:ys#3#1#1"
      ],
      "result": 20,
@@ -6108,10 +6070,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s54",
+         "step:s53",
          "given:ys#3#1#1"
         ],
-        "out": "step:s55",
+        "out": "step:s54",
         "span": 1
        }
       }
@@ -6119,11 +6081,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s56",
+     "id": "s55",
      "rule": "sub.self",
      "inputs": [
-      "step:s52",
-      "step:s55"
+      "step:s51",
+      "step:s54"
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
@@ -6138,10 +6100,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s52",
-         "step:s55"
+         "step:s51",
+         "step:s54"
         ],
-        "out": "step:s56",
+        "out": "step:s55",
         "span": 1
        }
       }
@@ -6149,11 +6111,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s57",
+     "id": "s56",
      "rule": "pv.compose",
      "inputs": [
-      "step:s45",
-      "step:s54"
+      "step:s44",
+      "step:s53"
      ],
      "result": 45,
      "reason": "read the quotient: the groups from each place off the chart: 45",
@@ -6170,7 +6132,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s58",
+     "id": "s57",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#4#2",
@@ -6185,7 +6147,7 @@
      ]
     },
     {
-     "id": "s59",
+     "id": "s58",
      "rule": "frac.whole_as",
      "inputs": [
       "given:ys#4#1#2"
@@ -6207,10 +6169,10 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": "s60",
+     "id": "s59",
      "rule": "add.fact",
      "inputs": [
-      "step:s59#0",
+      "step:s58#0",
       "given:ys#4#1#1"
      ],
      "result": 3,
@@ -6225,10 +6187,10 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s59#0",
+         "step:s58#0",
          "given:ys#4#1#1"
         ],
-        "out": "step:s60",
+        "out": "step:s59",
         "span": 1
        }
       }
@@ -6236,10 +6198,10 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": "s61",
+     "id": "s60",
      "rule": "pv.split",
      "inputs": [
-      "step:s58"
+      "step:s57"
      ],
      "result": [
       0,
@@ -6255,10 +6217,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s60",
-         "step:s58"
+         "step:s59",
+         "step:s57"
         ],
-        "out": "step:s63",
+        "out": "step:s62",
         "span": 3
        }
       }
@@ -6266,11 +6228,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s62",
+     "id": "s61",
      "rule": "mul.fact",
      "inputs": [
-      "step:s61#1",
-      "step:s60"
+      "step:s60#1",
+      "step:s59"
      ],
      "result": 18,
      "reason": "the tens digit of the smaller units in one times the ones digit of the parts: 6 × 3 = 18",
@@ -6285,10 +6247,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s61#1",
-         "step:s60"
+         "step:s60#1",
+         "step:s59"
         ],
-        "out": "step:s62",
+        "out": "step:s61",
         "span": 1
        }
       }
@@ -6296,10 +6258,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s63",
+     "id": "s62",
      "rule": "pv.term",
      "inputs": [
-      "step:s62",
+      "step:s61",
       "place:1"
      ],
      "result": 180,
@@ -6311,10 +6273,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s64",
+     "id": "s63",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "result": "make a whole",
@@ -6330,10 +6292,10 @@
      ]
     },
     {
-     "id": "s65",
+     "id": "s64",
      "rule": "pv.split",
      "inputs": [
-      "step:s63"
+      "step:s62"
      ],
      "result": [
       0,
@@ -6342,7 +6304,7 @@
      ],
      "reason": "write the parts, 180, in the place-value chart, one digit per place",
      "after": [
-      "step:s64"
+      "step:s63"
      ],
      "aux": [
       {
@@ -6357,10 +6319,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s66",
+     "id": "s65",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s65#2",
+      "step:s64#2",
       "given:ys#4#1#2"
      ],
      "result": "zero in this place",
@@ -6383,16 +6345,16 @@
      ]
     },
     {
-     "id": "s67",
+     "id": "s66",
      "rule": "pv.compose",
      "inputs": [
-      "step:s65#2",
-      "step:s65#1"
+      "step:s64#2",
+      "step:s64#1"
      ],
      "result": 18,
      "reason": "1 hundred left and 8 tens make 18 tens",
      "after": [
-      "step:s66"
+      "step:s65"
      ],
      "aux": [
       {
@@ -6407,10 +6369,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s68",
+     "id": "s67",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s67",
+      "step:s66",
       "given:ys#4#1#2"
      ],
      "result": "divide",
@@ -6433,16 +6395,16 @@
      ]
     },
     {
-     "id": "s69",
+     "id": "s68",
      "rule": "div.fact",
      "inputs": [
-      "step:s67",
+      "step:s66",
       "given:ys#4#1#2"
      ],
      "result": 9,
      "reason": "how many 2s fit in 18 tens? 9, so 9 in the tens of the quotient",
      "after": [
-      "step:s68"
+      "step:s67"
      ],
      "aux": [
       {
@@ -6457,10 +6419,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s70",
+     "id": "s69",
      "rule": "mul.fact",
      "inputs": [
-      "step:s69",
+      "step:s68",
       "given:ys#4#1#2"
      ],
      "result": 18,
@@ -6476,10 +6438,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s69",
+         "step:s68",
          "given:ys#4#1#2"
         ],
-        "out": "step:s70",
+        "out": "step:s69",
         "span": 1
        }
       }
@@ -6487,11 +6449,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s71",
+     "id": "s70",
      "rule": "sub.self",
      "inputs": [
-      "step:s67",
-      "step:s70"
+      "step:s66",
+      "step:s69"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 18 − 18: nothing is left",
@@ -6506,10 +6468,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s67",
-         "step:s70"
+         "step:s66",
+         "step:s69"
         ],
-        "out": "step:s71",
+        "out": "step:s70",
         "span": 1
        }
       }
@@ -6517,11 +6479,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s72",
+     "id": "s71",
      "rule": "pv.compose",
      "inputs": [
-      "step:s71",
-      "step:s65#0"
+      "step:s70",
+      "step:s64#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -6538,10 +6500,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s73",
+     "id": "s72",
      "rule": "div.zero",
      "inputs": [
-      "step:s72",
+      "step:s71",
       "given:ys#4#1#2"
      ],
      "result": 0,
@@ -6559,11 +6521,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s74",
+     "id": "s73",
      "rule": "pv.compose",
      "inputs": [
-      "step:s69",
-      "step:s73"
+      "step:s68",
+      "step:s72"
      ],
      "result": 90,
      "reason": "read the quotient: the groups from each place off the chart: 90",
@@ -6580,7 +6542,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s75",
+     "id": "s74",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#5#2",
@@ -6595,10 +6557,10 @@
      ]
     },
     {
-     "id": "s76",
+     "id": "s75",
      "rule": "pv.split",
      "inputs": [
-      "step:s75"
+      "step:s74"
      ],
      "result": [
       0,
@@ -6615,9 +6577,9 @@
        "call": {
         "inputs": [
          "given:ys#5#1",
-         "step:s75"
+         "step:s74"
         ],
-        "out": "step:s78",
+        "out": "step:s77",
         "span": 3
        }
       }
@@ -6625,10 +6587,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s77",
+     "id": "s76",
      "rule": "mul.fact",
      "inputs": [
-      "step:s76#1",
+      "step:s75#1",
       "given:ys#5#1"
      ],
      "result": 12,
@@ -6644,10 +6606,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s76#1",
+         "step:s75#1",
          "given:ys#5#1"
         ],
-        "out": "step:s77",
+        "out": "step:s76",
         "span": 1
        }
       }
@@ -6655,10 +6617,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s78",
+     "id": "s77",
      "rule": "pv.term",
      "inputs": [
-      "step:s77",
+      "step:s76",
       "place:1"
      ],
      "result": 120,
@@ -6670,7 +6632,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s79",
+     "id": "s78",
      "rule": "unit.factor",
      "inputs": [
       "given:ys#6#2",
@@ -6685,10 +6647,10 @@
      ]
     },
     {
-     "id": "s80",
+     "id": "s79",
      "rule": "mul.one",
      "inputs": [
-      "step:s79",
+      "step:s78",
       "given:ys#6#1#0"
      ],
      "result": 60,
@@ -6702,9 +6664,9 @@
        "call": {
         "inputs": [
          "given:ys#6#1#0",
-         "step:s79"
+         "step:s78"
         ],
-        "out": "step:s80",
+        "out": "step:s79",
         "span": 1
        }
       }
@@ -6712,10 +6674,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s81",
+     "id": "s80",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "result": "make a whole",
@@ -6731,10 +6693,10 @@
      ]
     },
     {
-     "id": "s82",
+     "id": "s81",
      "rule": "pv.split",
      "inputs": [
-      "step:s80"
+      "step:s79"
      ],
      "result": [
       0,
@@ -6742,7 +6704,7 @@
      ],
      "reason": "write the parts, 60, in the place-value chart, one digit per place",
      "after": [
-      "step:s81"
+      "step:s80"
      ],
      "aux": [
       {
@@ -6757,10 +6719,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s83",
+     "id": "s82",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s82#1",
+      "step:s81#1",
       "given:ys#6#1#1"
      ],
      "result": "divide",
@@ -6783,16 +6745,16 @@
      ]
     },
     {
-     "id": "s84",
+     "id": "s83",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s82#1",
+      "step:s81#1",
       "given:ys#6#1#1"
      ],
      "result": 1,
      "reason": "how many 4s fit in 6 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s83"
+      "step:s82"
      ],
      "aux": [
       {
@@ -6806,11 +6768,11 @@
      ]
     },
     {
-     "id": "s85",
+     "id": "s84",
      "rule": "mul.one",
      "inputs": [
       "given:ys#6#1#1",
-      "step:s84"
+      "step:s83"
      ],
      "result": 4,
      "reason": "1 × 4 is 4 tens used",
@@ -6825,10 +6787,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s84",
+         "step:s83",
          "given:ys#6#1#1"
         ],
-        "out": "step:s85",
+        "out": "step:s84",
         "span": 1
        }
       }
@@ -6836,11 +6798,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s86",
+     "id": "s85",
      "rule": "sub.fact",
      "inputs": [
-      "step:s82#1",
-      "step:s85"
+      "step:s81#1",
+      "step:s84"
      ],
      "result": 2,
      "reason": "take the tens used from the tens there are: 6 − 4",
@@ -6855,10 +6817,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s82#1",
-         "step:s85"
+         "step:s81#1",
+         "step:s84"
         ],
-        "out": "step:s86",
+        "out": "step:s85",
         "span": 1
        }
       }
@@ -6866,11 +6828,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s87",
+     "id": "s86",
      "rule": "pv.compose",
      "inputs": [
-      "step:s86",
-      "step:s82#0"
+      "step:s85",
+      "step:s81#0"
      ],
      "result": 20,
      "reason": "2 tens left and 0 ones make 20 ones",
@@ -6887,10 +6849,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s88",
+     "id": "s87",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s87",
+      "step:s86",
       "given:ys#6#1#1"
      ],
      "result": "divide",
@@ -6913,16 +6875,16 @@
      ]
     },
     {
-     "id": "s89",
+     "id": "s88",
      "rule": "div.fact",
      "inputs": [
-      "step:s87",
+      "step:s86",
       "given:ys#6#1#1"
      ],
      "result": 5,
      "reason": "how many 4s fit in 20 ones? 5, so 5 in the ones of the quotient",
      "after": [
-      "step:s88"
+      "step:s87"
      ],
      "aux": [
       {
@@ -6937,10 +6899,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s90",
+     "id": "s89",
      "rule": "mul.fact",
      "inputs": [
-      "step:s89",
+      "step:s88",
       "given:ys#6#1#1"
      ],
      "result": 20,
@@ -6956,10 +6918,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s89",
+         "step:s88",
          "given:ys#6#1#1"
         ],
-        "out": "step:s90",
+        "out": "step:s89",
         "span": 1
        }
       }
@@ -6967,11 +6929,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s91",
+     "id": "s90",
      "rule": "sub.self",
      "inputs": [
-      "step:s87",
-      "step:s90"
+      "step:s86",
+      "step:s89"
      ],
      "result": 0,
      "reason": "take the ones used from the ones there are: 20 − 20: nothing is left",
@@ -6986,10 +6948,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s87",
-         "step:s90"
+         "step:s86",
+         "step:s89"
         ],
-        "out": "step:s91",
+        "out": "step:s90",
         "span": 1
        }
       }
@@ -6997,11 +6959,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s92",
+     "id": "s91",
      "rule": "pv.compose",
      "inputs": [
-      "step:s84",
-      "step:s89"
+      "step:s83",
+      "step:s88"
      ],
      "result": 15,
      "reason": "read the quotient: the groups from each place off the chart: 15",
@@ -7018,10 +6980,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s93",
+     "id": "s92",
      "rule": "pv.split",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       0,
@@ -7036,10 +6998,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s94",
+     "id": "s93",
      "rule": "pv.split",
      "inputs": [
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       0,
@@ -7055,10 +7017,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s95",
+     "id": "s94",
      "rule": "pv.split",
      "inputs": [
-      "step:s78"
+      "step:s77"
      ],
      "result": [
       0,
@@ -7074,11 +7036,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s96",
+     "id": "s95",
      "rule": "add.fact",
      "inputs": [
-      "step:s54",
-      "step:s89"
+      "step:s53",
+      "step:s88"
      ],
      "result": 10,
      "reason": "add the ones digits: 5 + 5",
@@ -7096,10 +7058,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s97",
+     "id": "s96",
      "rule": "add.carry",
      "inputs": [
-      "step:s96"
+      "step:s95"
      ],
      "result": [
       0,
@@ -7114,11 +7076,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s98",
+     "id": "s97",
      "rule": "add.fact",
      "inputs": [
-      "step:s93#1",
-      "step:s26"
+      "step:s92#1",
+      "step:s25"
      ],
      "result": 9,
      "reason": "add the tens digits: 6 + 3",
@@ -7136,14 +7098,36 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s99",
+     "id": "s98",
      "rule": "add.fact",
      "inputs": [
-      "step:s98",
-      "step:s94#1"
+      "step:s97",
+      "step:s93#1"
      ],
      "result": 17,
      "reason": "and the next tens digit: 9 + 8",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      47,
+      48,
+      49
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s99",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s98",
+      "step:s44"
+     ],
+     "result": 21,
+     "reason": "and the next tens digit: 17 + 4",
      "aux": [
       {
        "key": "columns:d,s_",
@@ -7162,29 +7146,7 @@
      "rule": "add.digit_on",
      "inputs": [
       "step:s99",
-      "step:s45"
-     ],
-     "result": 21,
-     "reason": "and the next tens digit: 17 + 4",
-     "aux": [
-      {
-       "key": "columns:d,s_",
-       "op": "add.fact"
-      }
-     ],
-     "in": [
-      47,
-      48,
-      49
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s101",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s100",
-      "step:s69"
+      "step:s68"
      ],
      "result": 30,
      "reason": "and the next tens digit: 21 + 9",
@@ -7202,14 +7164,36 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s102",
+     "id": "s101",
      "rule": "pv.combine",
      "inputs": [
-      "step:s101",
-      "step:s95#1"
+      "step:s100",
+      "step:s94#1"
      ],
      "result": 32,
      "reason": "and the next tens digit: 30 + 2",
+     "aux": [
+      {
+       "key": "columns:d,s_",
+       "op": "add.fact"
+      }
+     ],
+     "in": [
+      47,
+      48,
+      49
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s102",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s101",
+      "step:s83"
+     ],
+     "result": 33,
+     "reason": "and the next tens digit: 32 + 1",
      "aux": [
       {
        "key": "columns:d,s_",
@@ -7228,29 +7212,7 @@
      "rule": "add.digit_on",
      "inputs": [
       "step:s102",
-      "step:s84"
-     ],
-     "result": 33,
-     "reason": "and the next tens digit: 32 + 1",
-     "aux": [
-      {
-       "key": "columns:d,s_",
-       "op": "add.fact"
-      }
-     ],
-     "in": [
-      47,
-      48,
-      49
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s104",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s103",
-      "step:s97#1"
+      "step:s96#1"
      ],
      "result": 34,
      "reason": "and the 1 carried into the tens: 33 + 1",
@@ -7268,10 +7230,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s105",
+     "id": "s104",
      "rule": "add.carry",
      "inputs": [
-      "step:s104"
+      "step:s103"
      ],
      "result": [
       4,
@@ -7286,11 +7248,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s106",
+     "id": "s105",
      "rule": "add.fact",
      "inputs": [
-      "step:s94#2",
-      "step:s95#2"
+      "step:s93#2",
+      "step:s94#2"
      ],
      "result": 5,
      "reason": "add the hundreds digits: 4 + 1",
@@ -7308,11 +7270,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s107",
+     "id": "s106",
      "rule": "add.fact",
      "inputs": [
-      "step:s106",
-      "step:s105#1"
+      "step:s105",
+      "step:s104#1"
      ],
      "result": 8,
      "reason": "and the 3 carried into the hundreds: 5 + 3",
@@ -7330,10 +7292,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s108",
+     "id": "s107",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s107"
+      "step:s106"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the hundreds",
@@ -7351,17 +7313,17 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s109",
+     "id": "s108",
      "rule": "pv.compose",
      "inputs": [
-      "step:s107",
-      "step:s105#0",
-      "step:s97#0"
+      "step:s106",
+      "step:s104#0",
+      "step:s96#0"
      ],
      "result": 840,
      "reason": "read the sum off the chart: 840",
      "after": [
-      "step:s108"
+      "step:s107"
      ],
      "aux": [
       {
@@ -7377,11 +7339,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s110",
+     "id": "s109",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s13",
-      "step:s97#0"
+      "step:s12",
+      "step:s96#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -7391,10 +7353,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s18",
-         "step:s109"
+         "step:s17",
+         "step:s108"
         ],
-        "out": "step:s118",
+        "out": "step:s117",
         "span": 9
        }
       },
@@ -7411,11 +7373,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s111",
+     "id": "s110",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s14",
-      "step:s105#0"
+      "step:s13",
+      "step:s104#0"
      ],
      "result": "no regroup",
      "reason": "4 is at least 4, so subtract the tens as they are",
@@ -7439,16 +7401,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s112",
+     "id": "s111",
      "rule": "sub.self",
      "inputs": [
-      "step:s14",
-      "step:s105#0"
+      "step:s13",
+      "step:s104#0"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 4 − 4: nothing is left",
      "after": [
-      "step:s111"
+      "step:s110"
      ],
      "in": [
       47,
@@ -7462,10 +7424,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s14",
-         "step:s105#0"
+         "step:s13",
+         "step:s104#0"
         ],
-        "out": "step:s112",
+        "out": "step:s111",
         "span": 1
        }
       }
@@ -7473,11 +7435,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s113",
+     "id": "s112",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s15",
-      "step:s107"
+      "step:s14",
+      "step:s106"
      ],
      "result": "regroup",
      "reason": "4 is less than 8, so take a ten from the next place",
@@ -7500,10 +7462,10 @@
      ]
     },
     {
-     "id": "s114",
+     "id": "s113",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": "take one here",
      "reason": "the thousands hold 1: take one here",
@@ -7514,7 +7476,7 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s113"
+      "step:s112"
      ],
      "aux": [
       {
@@ -7530,15 +7492,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s115",
+     "id": "s114",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": 0,
      "reason": "take one from the thousands: 1 becomes 0",
      "after": [
-      "step:s114"
+      "step:s113"
      ],
      "aux": [
       {
@@ -7554,10 +7516,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s116",
+     "id": "s115",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": 14,
      "reason": "the ten you took joins the hundreds: 4 becomes 14",
@@ -7574,11 +7536,11 @@
      ]
     },
     {
-     "id": "s117",
+     "id": "s116",
      "rule": "sub.fact",
      "inputs": [
-      "step:s116",
-      "step:s107"
+      "step:s115",
+      "step:s106"
      ],
      "result": 6,
      "reason": "subtract the hundreds digits: 14 − 8",
@@ -7594,10 +7556,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s116",
-         "step:s107"
+         "step:s115",
+         "step:s106"
         ],
-        "out": "step:s117",
+        "out": "step:s116",
         "span": 1
        }
       }
@@ -7605,12 +7567,12 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s118",
+     "id": "s117",
      "rule": "pv.compose",
      "inputs": [
-      "step:s117",
-      "step:s112",
-      "step:s110"
+      "step:s116",
+      "step:s111",
+      "step:s109"
      ],
      "result": 600,
      "reason": "read the difference off the chart: 600",
@@ -7700,8 +7662,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -7716,8 +7678,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -7732,8 +7694,8 @@
      "name": "column_add_many",
      "parent": 5,
      "params": [
-      "step:s8",
-      "step:s10"
+      "step:s7",
+      "step:s9"
      ],
      "values": [
       1200,
@@ -7749,7 +7711,7 @@
      "parent": null,
      "params": [
       "given:ys#0#1",
-      "step:s19"
+      "step:s18"
      ],
      "values": [
       1,
@@ -7766,7 +7728,7 @@
      "parent": null,
      "params": [
       "given:ys#1#1#0",
-      "step:s21"
+      "step:s20"
      ],
      "values": [
       1,
@@ -7782,7 +7744,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -7799,7 +7761,7 @@
      "name": "divide",
      "parent": 9,
      "params": [
-      "step:s22",
+      "step:s21",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -7816,7 +7778,7 @@
      "name": "fact_or_one",
      "parent": 10,
      "params": [
-      "step:s26",
+      "step:s25",
       "given:ys#1#1#1"
      ],
      "values": [
@@ -7833,8 +7795,8 @@
      "name": "sub_any",
      "parent": 10,
      "params": [
-      "step:s24#1",
-      "step:s27"
+      "step:s23#1",
+      "step:s26"
      ],
      "values": [
       6,
@@ -7851,7 +7813,7 @@
      "parent": null,
      "params": [
       "given:ys#2#1",
-      "step:s32"
+      "step:s31"
      ],
      "values": [
       8,
@@ -7866,7 +7828,7 @@
      "name": "partial_products",
      "parent": 13,
      "params": [
-      "step:s32",
+      "step:s31",
       "given:ys#2#1"
      ],
      "values": [
@@ -7882,7 +7844,7 @@
      "name": "fact_or_one",
      "parent": 14,
      "params": [
-      "step:s33#1",
+      "step:s32#1",
       "given:ys#2#1"
      ],
      "values": [
@@ -7900,7 +7862,7 @@
      "parent": null,
      "params": [
       "given:ys#3#1#0",
-      "step:s36"
+      "step:s35"
      ],
      "values": [
       3,
@@ -7915,7 +7877,7 @@
      "name": "partial_products",
      "parent": 16,
      "params": [
-      "step:s36",
+      "step:s35",
       "given:ys#3#1#0"
      ],
      "values": [
@@ -7931,7 +7893,7 @@
      "name": "fact_or_one",
      "parent": 17,
      "params": [
-      "step:s37#1",
+      "step:s36#1",
       "given:ys#3#1#0"
      ],
      "values": [
@@ -7948,7 +7910,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -7965,7 +7927,7 @@
      "name": "divide",
      "parent": 19,
      "params": [
-      "step:s39",
+      "step:s38",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -7982,7 +7944,7 @@
      "name": "fact_or_one",
      "parent": 20,
      "params": [
-      "step:s45",
+      "step:s44",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -7999,8 +7961,8 @@
      "name": "sub_any",
      "parent": 20,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s42",
+      "step:s45"
      ],
      "values": [
       18,
@@ -8016,8 +7978,8 @@
      "name": "column_sub",
      "parent": 22,
      "params": [
-      "step:s43",
-      "step:s46"
+      "step:s42",
+      "step:s45"
      ],
      "values": [
       18,
@@ -8033,8 +7995,8 @@
      "name": "sub_digits",
      "parent": 23,
      "params": [
-      "step:s41#1",
-      "step:s47#0"
+      "step:s40#1",
+      "step:s46#0"
      ],
      "values": [
       8,
@@ -8050,8 +8012,8 @@
      "name": "sub_digits",
      "parent": 23,
      "params": [
-      "step:s41#2",
-      "step:s47#1"
+      "step:s40#2",
+      "step:s46#1"
      ],
      "values": [
       1,
@@ -8067,7 +8029,7 @@
      "name": "fact_or_one",
      "parent": 20,
      "params": [
-      "step:s54",
+      "step:s53",
       "given:ys#3#1#1"
      ],
      "values": [
@@ -8084,8 +8046,8 @@
      "name": "sub_any",
      "parent": 20,
      "params": [
-      "step:s52",
-      "step:s55"
+      "step:s51",
+      "step:s54"
      ],
      "values": [
       20,
@@ -8120,7 +8082,7 @@
      "name": "add_any",
      "parent": 28,
      "params": [
-      "step:s59#0",
+      "step:s58#0",
       "given:ys#4#1#1"
      ],
      "values": [
@@ -8137,8 +8099,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "step:s60",
-      "step:s58"
+      "step:s59",
+      "step:s57"
      ],
      "values": [
       3,
@@ -8153,8 +8115,8 @@
      "name": "partial_products",
      "parent": 30,
      "params": [
-      "step:s58",
-      "step:s60"
+      "step:s57",
+      "step:s59"
      ],
      "values": [
       60,
@@ -8169,8 +8131,8 @@
      "name": "fact_or_one",
      "parent": 31,
      "params": [
-      "step:s61#1",
-      "step:s60"
+      "step:s60#1",
+      "step:s59"
      ],
      "values": [
       6,
@@ -8186,7 +8148,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -8203,7 +8165,7 @@
      "name": "divide",
      "parent": 33,
      "params": [
-      "step:s63",
+      "step:s62",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -8220,7 +8182,7 @@
      "name": "fact_or_one",
      "parent": 34,
      "params": [
-      "step:s69",
+      "step:s68",
       "given:ys#4#1#2"
      ],
      "values": [
@@ -8237,8 +8199,8 @@
      "name": "sub_any",
      "parent": 34,
      "params": [
-      "step:s67",
-      "step:s70"
+      "step:s66",
+      "step:s69"
      ],
      "values": [
       18,
@@ -8255,7 +8217,7 @@
      "parent": null,
      "params": [
       "given:ys#5#1",
-      "step:s75"
+      "step:s74"
      ],
      "values": [
       2,
@@ -8270,7 +8232,7 @@
      "name": "partial_products",
      "parent": 37,
      "params": [
-      "step:s75",
+      "step:s74",
       "given:ys#5#1"
      ],
      "values": [
@@ -8286,7 +8248,7 @@
      "name": "fact_or_one",
      "parent": 38,
      "params": [
-      "step:s76#1",
+      "step:s75#1",
       "given:ys#5#1"
      ],
      "values": [
@@ -8304,7 +8266,7 @@
      "parent": null,
      "params": [
       "given:ys#6#1#0",
-      "step:s79"
+      "step:s78"
      ],
      "values": [
       1,
@@ -8320,7 +8282,7 @@
      "name": "make_wholes",
      "parent": null,
      "params": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -8337,7 +8299,7 @@
      "name": "divide",
      "parent": 41,
      "params": [
-      "step:s80",
+      "step:s79",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -8354,7 +8316,7 @@
      "name": "fact_or_one",
      "parent": 42,
      "params": [
-      "step:s84",
+      "step:s83",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -8371,8 +8333,8 @@
      "name": "sub_any",
      "parent": 42,
      "params": [
-      "step:s82#1",
-      "step:s85"
+      "step:s81#1",
+      "step:s84"
      ],
      "values": [
       6,
@@ -8388,7 +8350,7 @@
      "name": "fact_or_one",
      "parent": 42,
      "params": [
-      "step:s89",
+      "step:s88",
       "given:ys#6#1#1"
      ],
      "values": [
@@ -8405,8 +8367,8 @@
      "name": "sub_any",
      "parent": 42,
      "params": [
-      "step:s87",
-      "step:s90"
+      "step:s86",
+      "step:s89"
      ],
      "values": [
       20,
@@ -8422,14 +8384,14 @@
      "name": "missing_part_of",
      "parent": null,
      "params": [
-      "step:s18",
-      "step:s20",
-      "step:s31",
-      "step:s35",
-      "step:s57",
-      "step:s74",
-      "step:s78",
-      "step:s92"
+      "step:s17",
+      "step:s19",
+      "step:s30",
+      "step:s34",
+      "step:s56",
+      "step:s73",
+      "step:s77",
+      "step:s91"
      ],
      "values": [
       1440,
@@ -8450,13 +8412,13 @@
      "name": "add_many",
      "parent": 47,
      "params": [
-      "step:s20",
-      "step:s31",
-      "step:s35",
-      "step:s57",
-      "step:s74",
-      "step:s78",
-      "step:s92"
+      "step:s19",
+      "step:s30",
+      "step:s34",
+      "step:s56",
+      "step:s73",
+      "step:s77",
+      "step:s91"
      ],
      "values": [
       60,
@@ -8477,13 +8439,13 @@
      "name": "column_add_many",
      "parent": 48,
      "params": [
-      "step:s20",
-      "step:s31",
-      "step:s35",
-      "step:s57",
-      "step:s74",
-      "step:s78",
-      "step:s92"
+      "step:s19",
+      "step:s30",
+      "step:s34",
+      "step:s56",
+      "step:s73",
+      "step:s77",
+      "step:s91"
      ],
      "values": [
       60,
@@ -8504,8 +8466,8 @@
      "name": "sub_any",
      "parent": 47,
      "params": [
-      "step:s18",
-      "step:s110"
+      "step:s17",
+      "step:s109"
      ],
      "values": [
       1440,
@@ -8520,8 +8482,8 @@
      "name": "column_sub",
      "parent": 50,
      "params": [
-      "step:s18",
-      "step:s110"
+      "step:s17",
+      "step:s109"
      ],
      "values": [
       1440,
@@ -8536,8 +8498,8 @@
      "name": "sub_digits",
      "parent": 51,
      "params": [
-      "step:s14",
-      "step:s106#0"
+      "step:s13",
+      "step:s105#0"
      ],
      "values": [
       4,
@@ -8553,8 +8515,8 @@
      "name": "sub_digits",
      "parent": 51,
      "params": [
-      "step:s117",
-      "step:s108"
+      "step:s116",
+      "step:s107"
      ],
      "values": [
       14,

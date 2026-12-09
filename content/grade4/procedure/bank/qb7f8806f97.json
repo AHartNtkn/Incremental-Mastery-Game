@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -118,17 +118,18 @@
     },
     {
      "id": "s6",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s3",
       "step:s4",
       "step:s5"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 1200,
+     "reason": "tens times tens make hundreds, so 12 hundreds: 20 × 60 = 1,200",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -138,26 +139,6 @@
     },
     {
      "id": "s7",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s3",
-      "step:s6"
-     ],
-     "result": 1200,
-     "reason": "12 hundreds: 20 × 60 = 1,200",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#1",
@@ -179,7 +160,7 @@
          "step:s1#1",
          "step:s2#0"
         ],
-        "out": "step:s8",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -187,10 +168,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.term",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "place:1"
      ],
      "result": 40,
@@ -202,11 +183,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "pv.combine",
      "inputs": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "result": 1240,
      "reason": "add the first of the partial products and the second of the partial products: 1200 + 40",
@@ -290,8 +271,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       1200,
@@ -306,8 +287,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       1200,

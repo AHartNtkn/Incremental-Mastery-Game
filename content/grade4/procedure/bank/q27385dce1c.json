@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s26",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -78,8 +78,8 @@
          "given:a",
          "step:s3#0"
         ],
-        "out": "step:s25",
-        "span": 22
+        "out": "step:s24",
+        "span": 21
        }
       }
      ],
@@ -176,17 +176,18 @@
     },
     {
      "id": "s9",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s6",
       "step:s7",
       "step:s8"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 600,
+     "reason": "tens times tens make hundreds, so 6 hundreds: 30 × 20 = 600",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -196,26 +197,6 @@
     },
     {
      "id": "s10",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s6",
-      "step:s9"
-     ],
-     "result": 600,
-     "reason": "6 hundreds: 30 × 20 = 600",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
       "step:s4#1",
@@ -237,7 +218,7 @@
          "step:s4#1",
          "step:s5#0"
         ],
-        "out": "step:s11",
+        "out": "step:s10",
         "span": 1
        }
       }
@@ -245,10 +226,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.term",
      "inputs": [
-      "step:s11",
+      "step:s10",
       "place:1"
      ],
      "result": 150,
@@ -260,7 +241,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "mul.one",
      "inputs": [
       "step:s5#1",
@@ -282,7 +263,7 @@
          "step:s4#0",
          "step:s5#1"
         ],
-        "out": "step:s13",
+        "out": "step:s12",
         "span": 1
        }
       }
@@ -290,10 +271,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "pv.term",
      "inputs": [
-      "step:s13",
+      "step:s12",
       "place:1"
      ],
      "result": 20,
@@ -305,7 +286,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "mul.one",
      "inputs": [
       "step:s5#0",
@@ -327,7 +308,7 @@
          "step:s4#0",
          "step:s5#0"
         ],
-        "out": "step:s15",
+        "out": "step:s14",
         "span": 1
        }
       }
@@ -335,10 +316,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       0,
@@ -355,10 +336,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "pv.split",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
      "result": [
       0,
@@ -375,10 +356,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "pv.split",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": [
       0,
@@ -394,10 +375,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "pv.split",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": [
       5
@@ -412,13 +393,13 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s19#0",
+      "step:s18#0",
+      "step:s15#0",
       "step:s16#0",
-      "step:s17#0",
-      "step:s18#0"
+      "step:s17#0"
      ],
      "result": 5,
      "reason": "5 and only 0s in the ones: bring the 5 down",
@@ -437,11 +418,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "add.fact",
      "inputs": [
-      "step:s17#1",
-      "step:s18#1"
+      "step:s16#1",
+      "step:s17#1"
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2",
@@ -460,10 +441,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s21"
+      "step:s20"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -482,16 +463,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "add.fact",
      "inputs": [
-      "step:s16#2",
-      "step:s17#2"
+      "step:s15#2",
+      "step:s16#2"
      ],
      "result": 7,
      "reason": "add the hundreds digits: 6 + 1",
      "after": [
-      "step:s22"
+      "step:s21"
      ],
      "aux": [
       {
@@ -508,10 +489,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s23"
+      "step:s22"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the hundreds",
@@ -530,17 +511,17 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s23",
-      "step:s21",
-      "step:s20"
+      "step:s22",
+      "step:s20",
+      "step:s19"
      ],
      "result": 775,
      "reason": "read the sum off the chart: 775",
      "after": [
-      "step:s24"
+      "step:s23"
      ],
      "aux": [
       {
@@ -557,10 +538,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s25",
+      "step:s24",
       "step:s3#1"
      ],
      "result": [
@@ -681,10 +662,10 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s10",
-      "step:s12",
-      "step:s14",
-      "step:s15"
+      "step:s9",
+      "step:s11",
+      "step:s13",
+      "step:s14"
      ],
      "values": [
       600,
@@ -702,10 +683,10 @@
      "name": "column_add_many",
      "parent": 6,
      "params": [
-      "step:s10",
-      "step:s12",
-      "step:s14",
-      "step:s15"
+      "step:s9",
+      "step:s11",
+      "step:s13",
+      "step:s14"
      ],
      "values": [
       600,

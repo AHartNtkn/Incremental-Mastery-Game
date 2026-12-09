@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -118,37 +118,18 @@
     },
     {
      "id": "s6",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s3",
       "step:s4",
       "step:s5"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
-     "aux": [
-      {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s3",
-      "step:s6"
-     ],
      "result": 1200,
-     "reason": "12 hundreds: 20 × 60 = 1,200",
+     "reason": "tens times tens make hundreds, so 12 hundreds: 20 × 60 = 1,200",
      "aux": [
       {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [

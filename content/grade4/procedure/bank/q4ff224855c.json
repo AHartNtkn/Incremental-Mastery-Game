@@ -8,7 +8,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -119,17 +119,18 @@
     },
     {
      "id": "s6",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s3",
       "step:s4",
       "step:s5"
      ],
-     "result": 100000,
-     "reason": "tens times ten-thousands make hundred-thousands",
+     "result": 200000,
+     "reason": "tens times ten-thousands make hundred-thousands, so 2 hundred-thousands: 20 × 10,000 = 200,000",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -139,26 +140,6 @@
     },
     {
      "id": "s7",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s3",
-      "step:s6"
-     ],
-     "result": 200000,
-     "reason": "2 hundred-thousands: 20 × 10,000 = 200,000",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s8",
      "rule": "mul.one",
      "inputs": [
       "step:s2#4",
@@ -180,7 +161,7 @@
          "step:s1#0",
          "step:s2#4"
         ],
-        "out": "step:s8",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -188,10 +169,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.term",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "place:4"
      ],
      "result": 10000,
@@ -202,11 +183,11 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "pv.combine",
      "inputs": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "result": 210000,
      "reason": "add the first of the partial products and the second of the partial products: 200000 + 10000",
@@ -290,8 +271,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       200000,
@@ -306,8 +287,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       200000,

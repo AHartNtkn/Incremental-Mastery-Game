@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -36,8 +36,8 @@
          "given:k",
          "given:x#0"
         ],
-        "out": "step:s10",
-        "span": 10
+        "out": "step:s9",
+        "span": 9
        }
       }
      ],
@@ -134,17 +134,18 @@
     },
     {
      "id": "s6",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s3",
       "step:s4",
       "step:s5"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 300,
+     "reason": "tens times tens make hundreds, so 3 hundreds: 10 × 30 = 300",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -154,26 +155,6 @@
     },
     {
      "id": "s7",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s3",
-      "step:s6"
-     ],
-     "result": 300,
-     "reason": "3 hundreds: 10 × 30 = 300",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1
-     ]
-    },
-    {
-     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#0",
@@ -195,7 +176,7 @@
          "step:s1#0",
          "step:s2#1"
         ],
-        "out": "step:s8",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -203,10 +184,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.term",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "place:1"
      ],
      "result": 60,
@@ -218,11 +199,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "pv.combine",
      "inputs": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "result": 360,
      "reason": "add the first of the partial products and the second of the partial products: 300 + 60",
@@ -235,10 +216,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s10",
+      "step:s9",
       "given:x#1"
      ],
      "result": [
@@ -325,8 +306,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       300,
@@ -342,8 +323,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s7",
-      "step:s9"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
       300,

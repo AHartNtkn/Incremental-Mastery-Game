@@ -2946,7 +2946,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s113",
+   "answer": "step:s111",
    "steps": [
     {
      "id": "s1",
@@ -3075,8 +3075,8 @@
          "step:s2#0",
          "given:xs#0#0"
         ],
-        "out": "step:s38",
-        "span": 33
+        "out": "step:s36",
+        "span": 31
        }
       }
      ],
@@ -3181,17 +3181,18 @@
     },
     {
      "id": "s11",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s8",
       "step:s9",
       "step:s10"
      ],
      "result": 1000,
-     "reason": "hundreds times tens make thousands",
+     "reason": "hundreds times tens make thousands, so 1 thousand: 100 × 10 = 1,000",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -3203,28 +3204,6 @@
     },
     {
      "id": "s12",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s8",
-      "step:s11"
-     ],
-     "result": 1000,
-     "reason": "1 thousand: 100 × 10 = 1,000",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s13",
      "rule": "mul.one",
      "inputs": [
       "step:s7#0",
@@ -3248,7 +3227,7 @@
          "step:s6#2",
          "step:s7#0"
         ],
-        "out": "step:s13",
+        "out": "step:s12",
         "span": 1
        }
       }
@@ -3256,10 +3235,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "pv.term",
      "inputs": [
-      "step:s13",
+      "step:s12",
       "place:2"
      ],
      "result": 300,
@@ -3273,7 +3252,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "mul.one",
      "inputs": [
       "step:s6#1",
@@ -3297,7 +3276,7 @@
          "step:s6#1",
          "step:s7#1"
         ],
-        "out": "step:s15",
+        "out": "step:s14",
         "span": 1
        }
       }
@@ -3305,7 +3284,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "pv.term",
      "inputs": [
       "step:s6#1",
@@ -3328,40 +3307,19 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s17",
-     "rule": "pv.unit_product",
+     "id": "s16",
+     "rule": "pv.place_product",
      "inputs": [
-      "step:s16",
+      "step:s14",
+      "step:s15",
       "step:s10"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
-     "aux": [
-      {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
-      }
-     ],
-     "in": [
-      0,
-      1,
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s15",
-      "step:s17"
-     ],
      "result": 200,
-     "reason": "2 hundreds: 20 × 10 = 200",
+     "reason": "tens times tens make hundreds, so 2 hundreds: 20 × 10 = 200",
      "aux": [
       {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -3372,7 +3330,7 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "mul.fact",
      "inputs": [
       "step:s6#1",
@@ -3396,7 +3354,7 @@
          "step:s6#1",
          "step:s7#0"
         ],
-        "out": "step:s19",
+        "out": "step:s17",
         "span": 1
        }
       }
@@ -3404,10 +3362,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "pv.term",
      "inputs": [
-      "step:s19",
+      "step:s17",
       "place:1"
      ],
      "result": 60,
@@ -3421,7 +3379,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "mul.one",
      "inputs": [
       "step:s6#0",
@@ -3445,7 +3403,7 @@
          "step:s6#0",
          "step:s7#1"
         ],
-        "out": "step:s21",
+        "out": "step:s19",
         "span": 1
        }
       }
@@ -3453,10 +3411,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s22",
+     "id": "s20",
      "rule": "pv.term",
      "inputs": [
-      "step:s21",
+      "step:s19",
       "place:1"
      ],
      "result": 50,
@@ -3470,7 +3428,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "mul.fact",
      "inputs": [
       "step:s6#0",
@@ -3494,7 +3452,7 @@
          "step:s6#0",
          "step:s7#0"
         ],
-        "out": "step:s23",
+        "out": "step:s21",
         "span": 1
        }
       }
@@ -3502,10 +3460,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "pv.split",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
      "result": [
       0,
@@ -3524,10 +3482,10 @@
      ]
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "pv.split",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": [
       0,
@@ -3546,10 +3504,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "pv.split",
      "inputs": [
-      "step:s18"
+      "step:s16"
      ],
      "result": [
       0,
@@ -3568,10 +3526,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s27",
+     "id": "s25",
      "rule": "pv.split",
      "inputs": [
-      "step:s20"
+      "step:s18"
      ],
      "result": [
       0,
@@ -3589,10 +3547,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s28",
+     "id": "s26",
      "rule": "pv.split",
      "inputs": [
-      "step:s22"
+      "step:s20"
      ],
      "result": [
       0,
@@ -3610,10 +3568,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s29",
+     "id": "s27",
      "rule": "pv.split",
      "inputs": [
-      "step:s23"
+      "step:s21"
      ],
      "result": [
       5,
@@ -3631,15 +3589,15 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s30",
+     "id": "s28",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s29#0",
+      "step:s27#0",
+      "step:s22#0",
+      "step:s23#0",
       "step:s24#0",
       "step:s25#0",
-      "step:s26#0",
-      "step:s27#0",
-      "step:s28#0"
+      "step:s26#0"
      ],
      "result": 5,
      "reason": "5 and only 0s in the ones: bring the 5 down",
@@ -3660,11 +3618,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s31",
+     "id": "s29",
      "rule": "add.fact",
      "inputs": [
-      "step:s27#1",
-      "step:s28#1"
+      "step:s25#1",
+      "step:s26#1"
      ],
      "result": 11,
      "reason": "add the tens digits: 6 + 5",
@@ -3685,11 +3643,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s32",
+     "id": "s30",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s31",
-      "step:s29#1"
+      "step:s29",
+      "step:s27#1"
      ],
      "result": 12,
      "reason": "and the next tens digit: 11 + 1",
@@ -3710,10 +3668,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s33",
+     "id": "s31",
      "rule": "add.carry",
      "inputs": [
-      "step:s32"
+      "step:s30"
      ],
      "result": [
       2,
@@ -3731,11 +3689,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "add.fact",
      "inputs": [
-      "step:s25#2",
-      "step:s26#2"
+      "step:s23#2",
+      "step:s24#2"
      ],
      "result": 5,
      "reason": "add the hundreds digits: 3 + 2",
@@ -3756,11 +3714,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "add.fact",
      "inputs": [
-      "step:s34",
-      "step:s33#1"
+      "step:s32",
+      "step:s31#1"
      ],
      "result": 6,
      "reason": "and the 1 carried into the hundreds: 5 + 1",
@@ -3781,10 +3739,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s36",
+     "id": "s34",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s35"
+      "step:s33"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the hundreds",
@@ -3805,15 +3763,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s37",
+     "id": "s35",
      "rule": "copy",
      "inputs": [
-      "step:s24#3"
+      "step:s22#3"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s36"
+      "step:s34"
      ],
      "aux": [
       {
@@ -3831,13 +3789,13 @@
      ]
     },
     {
-     "id": "s38",
+     "id": "s36",
      "rule": "pv.compose",
      "inputs": [
-      "step:s37",
       "step:s35",
-      "step:s33#0",
-      "step:s30"
+      "step:s33",
+      "step:s31#0",
+      "step:s28"
      ],
      "result": 1625,
      "reason": "read the sum off the chart: 1625",
@@ -3857,7 +3815,7 @@
      ]
     },
     {
-     "id": "s39",
+     "id": "s37",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:xs#0#0",
@@ -3879,14 +3837,14 @@
          "step:s2#1",
          "given:xs#0#0"
         ],
-        "out": "step:s39",
+        "out": "step:s37",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s40",
+     "id": "s38",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s2#0",
@@ -3908,20 +3866,20 @@
          "given:xs#0#1",
          "step:s2#0"
         ],
-        "out": "step:s40",
+        "out": "step:s38",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s41",
+     "id": "s39",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s38",
-      "step:s39",
-      "step:s38",
-      "step:s40"
+      "step:s36",
+      "step:s37",
+      "step:s36",
+      "step:s38"
      ],
      "result": "<",
      "reason": "the same number of parts: parts of size 1/1300 are smaller than parts of size 1/1250, so 1625/1300 is less than 1625/1250",
@@ -3937,10 +3895,10 @@
      ]
     },
     {
-     "id": "s42",
+     "id": "s40",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s41"
+      "step:s39"
      ],
      "result": "go lower",
      "reason": "125/100 is less than 13/10: look lower",
@@ -3955,17 +3913,17 @@
      ]
     },
     {
-     "id": "s43",
+     "id": "s41",
      "rule": "ord.place",
      "inputs": [
       "step:s2",
       "given:xs#0",
-      "step:s41"
+      "step:s39"
      ],
      "result": 0,
      "reason": "place 125/100 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s42"
+      "step:s40"
      ],
      "aux": [
       {
@@ -3978,7 +3936,7 @@
      ]
     },
     {
-     "id": "s44",
+     "id": "s42",
      "rule": "frac.decide_same",
      "inputs": [
       "step:s4#1",
@@ -4006,7 +3964,7 @@
      ]
     },
     {
-     "id": "s45",
+     "id": "s43",
      "rule": "frac.decide_scale_first",
      "inputs": [
       "step:s4#1",
@@ -4021,7 +3979,7 @@
      ],
      "feature": "the first fraction is in the larger parts",
      "after": [
-      "step:s44"
+      "step:s42"
      ],
      "aux": [
       {
@@ -4036,7 +3994,7 @@
      ]
     },
     {
-     "id": "s46",
+     "id": "s44",
      "rule": "pv.units_in",
      "inputs": [
       "step:s4#1",
@@ -4045,7 +4003,7 @@
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
      "after": [
-      "step:s45"
+      "step:s43"
      ],
      "in": [
       0,
@@ -4062,18 +4020,18 @@
          "step:s4#1",
          "given:xs#0#1"
         ],
-        "out": "step:s46",
+        "out": "step:s44",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s47",
+     "id": "s45",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:xs#0#0",
-      "step:s46"
+      "step:s44"
      ],
      "result": 130,
      "reason": "13 × 10: each digit moves 1 place up",
@@ -4090,16 +4048,16 @@
        "call": {
         "inputs": [
          "given:xs#0#0",
-         "step:s46"
+         "step:s44"
         ],
-        "out": "step:s47",
+        "out": "step:s45",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s48",
+     "id": "s46",
      "rule": "pv.split",
      "inputs": [
       "step:s4#0"
@@ -4123,9 +4081,9 @@
        "call": {
         "inputs": [
          "step:s4#0",
-         "step:s47"
+         "step:s45"
         ],
-        "out": "step:s56",
+        "out": "step:s54",
         "span": 10
        }
       }
@@ -4133,10 +4091,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s49",
+     "id": "s47",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s48"
+      "step:s46"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -4149,10 +4107,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s50",
+     "id": "s48",
      "rule": "pv.split",
      "inputs": [
-      "step:s47"
+      "step:s45"
      ],
      "result": [
       0,
@@ -4169,10 +4127,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s51",
+     "id": "s49",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s50"
+      "step:s48"
      ],
      "result": 3,
      "reason": "count the places of the other number: 3",
@@ -4185,11 +4143,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s52",
+     "id": "s50",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s49",
-      "step:s51"
+      "step:s47",
+      "step:s49"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -4208,10 +4166,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s53",
+     "id": "s51",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s52"
+      "step:s50"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -4229,14 +4187,61 @@
      ]
     },
     {
-     "id": "s54",
+     "id": "s52",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s48#2",
-      "step:s50#2"
+      "step:s46#2",
+      "step:s48#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s51"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      14,
+      18,
+      19
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s53",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s52"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      14,
+      18,
+      19
+     ]
+    },
+    {
+     "id": "s54",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s46#1",
+      "step:s48#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 4 and 3",
      "after": [
       "step:s53"
      ],
@@ -4260,53 +4265,6 @@
      "inputs": [
       "step:s54"
      ],
-     "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      14,
-      18,
-      19
-     ]
-    },
-    {
-     "id": "s56",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s48#1",
-      "step:s50#1"
-     ],
-     "result": ">",
-     "reason": "compare the tens: 4 and 3",
-     "after": [
-      "step:s55"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      14,
-      18,
-      19
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s57",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s56"
-     ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
      "kind": "decision",
@@ -4323,17 +4281,17 @@
      ]
     },
     {
-     "id": "s58",
+     "id": "s56",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s56",
+      "step:s54",
       "step:s4#1",
       "step:s4#1"
      ],
      "result": ">",
      "reason": "same-size parts: 146 > 130, so the fractions compare the same way",
      "after": [
-      "step:s57"
+      "step:s55"
      ],
      "aux": [
       {
@@ -4347,10 +4305,10 @@
      ]
     },
     {
-     "id": "s59",
+     "id": "s57",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s58"
+      "step:s56"
      ],
      "result": "place it here",
      "reason": "146/100 is greater than 13/10: it goes just after it",
@@ -4365,18 +4323,18 @@
      ]
     },
     {
-     "id": "s60",
+     "id": "s58",
      "rule": "ord.place",
      "inputs": [
       "step:s4",
       "step:s2",
       "given:xs#0",
-      "step:s58"
+      "step:s56"
      ],
      "result": 2,
      "reason": "place 146/100 just after 13/10: gap 2 of the row from its start",
      "after": [
-      "step:s59"
+      "step:s57"
      ],
      "aux": [
       {
@@ -4389,7 +4347,7 @@
      ]
     },
     {
-     "id": "s61",
+     "id": "s59",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#3#1",
@@ -4417,7 +4375,7 @@
      ]
     },
     {
-     "id": "s62",
+     "id": "s60",
      "rule": "frac.decide_scale_first",
      "inputs": [
       "given:xs#3#1",
@@ -4432,7 +4390,7 @@
      ],
      "feature": "the first fraction is in the larger parts",
      "after": [
-      "step:s61"
+      "step:s59"
      ],
      "aux": [
       {
@@ -4447,7 +4405,7 @@
      ]
     },
     {
-     "id": "s63",
+     "id": "s61",
      "rule": "pv.split",
      "inputs": [
       "step:s4#1"
@@ -4459,7 +4417,7 @@
      ],
      "reason": "write the number being divided, 100, in the place-value chart, one digit per place",
      "after": [
-      "step:s62"
+      "step:s60"
      ],
      "aux": [
       {
@@ -4470,7 +4428,7 @@
          "step:s4#1",
          "given:xs#3#1"
         ],
-        "out": "step:s72",
+        "out": "step:s70",
         "span": 10
        }
       },
@@ -4489,10 +4447,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s64",
+     "id": "s62",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s63#2",
+      "step:s61#2",
       "given:xs#3#1"
      ],
      "result": "zero in this place",
@@ -4518,16 +4476,16 @@
      ]
     },
     {
-     "id": "s65",
+     "id": "s63",
      "rule": "pv.compose",
      "inputs": [
-      "step:s63#2",
-      "step:s63#1"
+      "step:s61#2",
+      "step:s61#1"
      ],
      "result": 10,
      "reason": "1 hundred left and 0 tens make 10 tens",
      "after": [
-      "step:s64"
+      "step:s62"
      ],
      "aux": [
       {
@@ -4545,10 +4503,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s66",
+     "id": "s64",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s65",
+      "step:s63",
       "given:xs#3#1"
      ],
      "result": "divide",
@@ -4574,16 +4532,16 @@
      ]
     },
     {
-     "id": "s67",
+     "id": "s65",
      "rule": "div.fact",
      "inputs": [
-      "step:s65",
+      "step:s63",
       "given:xs#3#1"
      ],
      "result": 2,
      "reason": "how many 5s fit in 10 tens? 2, so 2 in the tens of the quotient",
      "after": [
-      "step:s66"
+      "step:s64"
      ],
      "aux": [
       {
@@ -4601,10 +4559,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s68",
+     "id": "s66",
      "rule": "mul.fact",
      "inputs": [
-      "step:s67",
+      "step:s65",
       "given:xs#3#1"
      ],
      "result": 10,
@@ -4623,10 +4581,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s67",
+         "step:s65",
          "given:xs#3#1"
         ],
-        "out": "step:s68",
+        "out": "step:s66",
         "span": 1
        }
       }
@@ -4634,11 +4592,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s69",
+     "id": "s67",
      "rule": "sub.self",
      "inputs": [
-      "step:s65",
-      "step:s68"
+      "step:s63",
+      "step:s66"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 10 − 10: nothing is left",
@@ -4656,10 +4614,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s65",
-         "step:s68"
+         "step:s63",
+         "step:s66"
         ],
-        "out": "step:s69",
+        "out": "step:s67",
         "span": 1
        }
       }
@@ -4667,11 +4625,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s70",
+     "id": "s68",
      "rule": "pv.compose",
      "inputs": [
-      "step:s69",
-      "step:s63#0"
+      "step:s67",
+      "step:s61#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -4691,10 +4649,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s71",
+     "id": "s69",
      "rule": "div.zero",
      "inputs": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#1"
      ],
      "result": 0,
@@ -4715,11 +4673,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s72",
+     "id": "s70",
      "rule": "pv.compose",
      "inputs": [
-      "step:s67",
-      "step:s71"
+      "step:s65",
+      "step:s69"
      ],
      "result": 20,
      "reason": "read the quotient: the groups from each place off the chart: 20",
@@ -4739,10 +4697,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s73",
+     "id": "s71",
      "rule": "mul.fact",
      "inputs": [
-      "step:s67",
+      "step:s65",
       "given:xs#3#0"
      ],
      "result": 14,
@@ -4762,9 +4720,9 @@
        "call": {
         "inputs": [
          "given:xs#3#0",
-         "step:s72"
+         "step:s70"
         ],
-        "out": "step:s74",
+        "out": "step:s72",
         "span": 2
        }
       },
@@ -4773,10 +4731,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s67",
+         "step:s65",
          "given:xs#3#0"
         ],
-        "out": "step:s73",
+        "out": "step:s71",
         "span": 1
        }
       }
@@ -4784,10 +4742,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s74",
+     "id": "s72",
      "rule": "pv.term",
      "inputs": [
-      "step:s73",
+      "step:s71",
       "place:1"
      ],
      "result": 140,
@@ -4802,10 +4760,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s75",
+     "id": "s73",
      "rule": "pv.split",
      "inputs": [
-      "step:s74"
+      "step:s72"
      ],
      "result": [
       0,
@@ -4825,10 +4783,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s74",
+         "step:s72",
          "step:s4#0"
         ],
-        "out": "step:s83",
+        "out": "step:s81",
         "span": 9
        }
       }
@@ -4836,10 +4794,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s76",
+     "id": "s74",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s75"
+      "step:s73"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -4852,11 +4810,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s77",
+     "id": "s75",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s76",
-      "step:s49"
+      "step:s74",
+      "step:s47"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -4875,10 +4833,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s78",
+     "id": "s76",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s77"
+      "step:s75"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -4896,14 +4854,61 @@
      ]
     },
     {
-     "id": "s79",
+     "id": "s77",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s75#2",
-      "step:s48#2"
+      "step:s73#2",
+      "step:s46#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s76"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      20,
+      29,
+      30
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s78",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      20,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "s79",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s73#1",
+      "step:s46#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 4 and 4",
      "after": [
       "step:s78"
      ],
@@ -4928,7 +4933,7 @@
       "step:s79"
      ],
      "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
+     "reason": "the tens are equal: go to the next place",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -4946,11 +4951,11 @@
      "id": "s81",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s75#1",
-      "step:s48#1"
+      "step:s73#0",
+      "step:s46#0"
      ],
-     "result": "=",
-     "reason": "compare the tens: 4 and 4",
+     "result": "<",
+     "reason": "compare the ones: 0 and 6",
      "after": [
       "step:s80"
      ],
@@ -4970,56 +4975,9 @@
     },
     {
      "id": "s82",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s81"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      20,
-      29,
-      30
-     ]
-    },
-    {
-     "id": "s83",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s75#0",
-      "step:s48#0"
-     ],
-     "result": "<",
-     "reason": "compare the ones: 0 and 6",
-     "after": [
-      "step:s82"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      20,
-      29,
-      30
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s84",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s83",
+      "step:s81",
       "step:s4#1",
       "step:s4#1"
      ],
@@ -5037,10 +4995,10 @@
      ]
     },
     {
-     "id": "s85",
+     "id": "s83",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s84"
+      "step:s82"
      ],
      "result": "go lower",
      "reason": "7/5 is less than 146/100: look lower",
@@ -5055,7 +5013,7 @@
      ]
     },
     {
-     "id": "s86",
+     "id": "s84",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#3#1",
@@ -5071,7 +5029,7 @@
      ],
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "after": [
-      "step:s85"
+      "step:s83"
      ],
      "aux": [
       {
@@ -5086,7 +5044,7 @@
      ]
     },
     {
-     "id": "s87",
+     "id": "s85",
      "rule": "frac.decide_scale_first",
      "inputs": [
       "given:xs#3#1",
@@ -5101,7 +5059,7 @@
      ],
      "feature": "the first fraction is in the larger parts",
      "after": [
-      "step:s86"
+      "step:s84"
      ],
      "aux": [
       {
@@ -5116,7 +5074,7 @@
      ]
     },
     {
-     "id": "s88",
+     "id": "s86",
      "rule": "div.fact",
      "inputs": [
       "given:xs#0#1",
@@ -5125,7 +5083,7 @@
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
-      "step:s87"
+      "step:s85"
      ],
      "in": [
       0,
@@ -5142,7 +5100,7 @@
          "given:xs#0#1",
          "given:xs#3#1"
         ],
-        "out": "step:s88",
+        "out": "step:s86",
         "span": 1
        }
       }
@@ -5150,11 +5108,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s89",
+     "id": "s87",
      "rule": "mul.fact",
      "inputs": [
       "given:xs#3#0",
-      "step:s88"
+      "step:s86"
      ],
      "result": 14,
      "reason": "multiply the numerator by the scale: 7 × 2",
@@ -5171,9 +5129,9 @@
        "call": {
         "inputs": [
          "given:xs#3#0",
-         "step:s88"
+         "step:s86"
         ],
-        "out": "step:s89",
+        "out": "step:s87",
         "span": 1
        }
       }
@@ -5181,10 +5139,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s90",
+     "id": "s88",
      "rule": "pv.split",
      "inputs": [
-      "step:s89"
+      "step:s87"
      ],
      "result": [
       4,
@@ -5203,10 +5161,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s89",
+         "step:s87",
          "given:xs#0#0"
         ],
-        "out": "step:s97",
+        "out": "step:s95",
         "span": 8
        }
       }
@@ -5214,10 +5172,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s91",
+     "id": "s89",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s90"
+      "step:s88"
      ],
      "result": 2,
      "reason": "count the places of one number: 2",
@@ -5230,7 +5188,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s92",
+     "id": "s90",
      "rule": "pv.count_places",
      "inputs": [
       "step:s7"
@@ -5246,11 +5204,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s93",
+     "id": "s91",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s91",
-      "step:s92"
+      "step:s89",
+      "step:s90"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -5269,10 +5227,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s94",
+     "id": "s92",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s93"
+      "step:s91"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -5290,14 +5248,61 @@
      ]
     },
     {
-     "id": "s95",
+     "id": "s93",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s90#1",
+      "step:s88#1",
       "step:s7#1"
      ],
      "result": "=",
      "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s92"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      31,
+      35,
+      36
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s94",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s93"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      31,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "s95",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s88#0",
+      "step:s7#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 4 and 3",
      "after": [
       "step:s94"
      ],
@@ -5317,56 +5322,9 @@
     },
     {
      "id": "s96",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s95"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      31,
-      35,
-      36
-     ]
-    },
-    {
-     "id": "s97",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s90#0",
-      "step:s7#0"
-     ],
-     "result": ">",
-     "reason": "compare the ones: 4 and 3",
-     "after": [
-      "step:s96"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      31,
-      35,
-      36
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s98",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s97",
+      "step:s95",
       "given:xs#0#1",
       "given:xs#0#1"
      ],
@@ -5384,10 +5342,10 @@
      ]
     },
     {
-     "id": "s99",
+     "id": "s97",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s98"
+      "step:s96"
      ],
      "result": "place it here",
      "reason": "7/5 is greater than 13/10: it goes just after it",
@@ -5402,20 +5360,20 @@
      ]
     },
     {
-     "id": "s100",
+     "id": "s98",
      "rule": "ord.place",
      "inputs": [
       "given:xs#3",
       "step:s2",
       "given:xs#0",
       "step:s4",
-      "step:s84",
-      "step:s98"
+      "step:s82",
+      "step:s96"
      ],
      "result": 2,
      "reason": "place 7/5 just after 13/10: gap 2 of the row from its start",
      "after": [
-      "step:s99"
+      "step:s97"
      ],
      "aux": [
       {
@@ -5428,7 +5386,7 @@
      ]
     },
     {
-     "id": "s101",
+     "id": "s99",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#4#1",
@@ -5456,7 +5414,7 @@
      ]
     },
     {
-     "id": "s102",
+     "id": "s100",
      "rule": "pv.split",
      "inputs": [
       "given:xs#4#0"
@@ -5468,7 +5426,7 @@
      ],
      "reason": "write one number, 155, in the place-value chart, one digit per place",
      "after": [
-      "step:s101"
+      "step:s99"
      ],
      "in": [
       0,
@@ -5485,7 +5443,7 @@
          "given:xs#4#0",
          "step:s4#0"
         ],
-        "out": "step:s108",
+        "out": "step:s106",
         "span": 8
        }
       }
@@ -5493,10 +5451,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s103",
+     "id": "s101",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s102"
+      "step:s100"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -5509,11 +5467,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s104",
+     "id": "s102",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s103",
-      "step:s49"
+      "step:s101",
+      "step:s47"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -5532,10 +5490,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s105",
+     "id": "s103",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s104"
+      "step:s102"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -5553,14 +5511,61 @@
      ]
     },
     {
-     "id": "s106",
+     "id": "s104",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s102#2",
-      "step:s48#2"
+      "step:s100#2",
+      "step:s46#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s103"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      37,
+      39,
+      40
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s105",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s104"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      37,
+      39,
+      40
+     ]
+    },
+    {
+     "id": "s106",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s100#1",
+      "step:s46#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 5 and 4",
      "after": [
       "step:s105"
      ],
@@ -5584,53 +5589,6 @@
      "inputs": [
       "step:s106"
      ],
-     "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      37,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s108",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s102#1",
-      "step:s48#1"
-     ],
-     "result": ">",
-     "reason": "compare the tens: 5 and 4",
-     "after": [
-      "step:s107"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      37,
-      39,
-      40
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s109",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s108"
-     ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
      "kind": "decision",
@@ -5647,17 +5605,17 @@
      ]
     },
     {
-     "id": "s110",
+     "id": "s108",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s108",
+      "step:s106",
       "given:xs#4#1",
       "given:xs#4#1"
      ],
      "result": ">",
      "reason": "same-size parts: 155 > 146, so the fractions compare the same way",
      "after": [
-      "step:s109"
+      "step:s107"
      ],
      "aux": [
       {
@@ -5671,10 +5629,10 @@
      ]
     },
     {
-     "id": "s111",
+     "id": "s109",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s110"
+      "step:s108"
      ],
      "result": "place it here",
      "reason": "155/100 is greater than 146/100: it goes just after it",
@@ -5689,7 +5647,7 @@
      ]
     },
     {
-     "id": "s112",
+     "id": "s110",
      "rule": "ord.place",
      "inputs": [
       "given:xs#4",
@@ -5697,12 +5655,12 @@
       "given:xs#0",
       "given:xs#3",
       "step:s4",
-      "step:s110"
+      "step:s108"
      ],
      "result": 4,
      "reason": "place 155/100 just after 146/100: gap 4 of the row from its start",
      "after": [
-      "step:s111"
+      "step:s109"
      ],
      "aux": [
       {
@@ -5715,7 +5673,7 @@
      ]
     },
     {
-     "id": "s113",
+     "id": "s111",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -5747,10 +5705,10 @@
       }
      ],
      "after": [
-      "step:s43",
-      "step:s60",
-      "step:s100",
-      "step:s112"
+      "step:s41",
+      "step:s58",
+      "step:s98",
+      "step:s110"
      ]
     }
    ],
@@ -5970,12 +5928,12 @@
      "name": "add_many",
      "parent": 3,
      "params": [
-      "step:s13",
-      "step:s15",
+      "step:s12",
+      "step:s14",
+      "step:s17",
       "step:s19",
       "step:s21",
-      "step:s23",
-      "step:s24"
+      "step:s22"
      ],
      "values": [
       1000,
@@ -5994,12 +5952,12 @@
      "name": "column_add_many",
      "parent": 10,
      "params": [
-      "step:s13",
-      "step:s15",
+      "step:s12",
+      "step:s14",
+      "step:s17",
       "step:s19",
       "step:s21",
-      "step:s23",
-      "step:s24"
+      "step:s22"
      ],
      "values": [
       1000,
@@ -6109,7 +6067,7 @@
      "parent": 15,
      "params": [
       "given:xs#0#0",
-      "step:s48"
+      "step:s46"
      ],
      "values": [
       13,
@@ -6125,7 +6083,7 @@
      "parent": 14,
      "params": [
       "step:s4#0",
-      "step:s49"
+      "step:s47"
      ],
      "values": [
       146,
@@ -6141,7 +6099,7 @@
      "parent": 18,
      "params": [
       "step:s4#0",
-      "step:s49"
+      "step:s47"
      ],
      "values": [
       146,
@@ -6231,7 +6189,7 @@
      "name": "fact_or_one",
      "parent": 23,
      "params": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#1"
      ],
      "values": [
@@ -6248,8 +6206,8 @@
      "name": "sub_any",
      "parent": 23,
      "params": [
-      "step:s68",
-      "step:s71"
+      "step:s66",
+      "step:s69"
      ],
      "values": [
       10,
@@ -6266,7 +6224,7 @@
      "parent": 21,
      "params": [
       "given:xs#3#0",
-      "step:s75"
+      "step:s73"
      ],
      "values": [
       7,
@@ -6281,7 +6239,7 @@
      "name": "partial_products",
      "parent": 26,
      "params": [
-      "step:s75",
+      "step:s73",
       "given:xs#3#0"
      ],
      "values": [
@@ -6297,7 +6255,7 @@
      "name": "fact_or_one",
      "parent": 27,
      "params": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#0"
      ],
      "values": [
@@ -6314,7 +6272,7 @@
      "name": "compare",
      "parent": 20,
      "params": [
-      "step:s77",
+      "step:s75",
       "step:s4#0"
      ],
      "values": [
@@ -6330,7 +6288,7 @@
      "name": "compare_big",
      "parent": 29,
      "params": [
-      "step:s77",
+      "step:s75",
       "step:s4#0"
      ],
      "values": [
@@ -6406,7 +6364,7 @@
      "parent": 32,
      "params": [
       "given:xs#3#0",
-      "step:s92"
+      "step:s90"
      ],
      "values": [
       7,
@@ -6422,7 +6380,7 @@
      "name": "compare",
      "parent": 31,
      "params": [
-      "step:s93",
+      "step:s91",
       "given:xs#0#0"
      ],
      "values": [
@@ -6438,7 +6396,7 @@
      "name": "compare_big",
      "parent": 35,
      "params": [
-      "step:s93",
+      "step:s91",
       "given:xs#0#0"
      ],
      "values": [
@@ -6527,7 +6485,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts (2)",
-   "answer": "step:s114",
+   "answer": "step:s112",
    "steps": [
     {
      "id": "s1",
@@ -7066,8 +7024,8 @@
          "step:s4#0",
          "given:xs#0#0"
         ],
-        "out": "step:s55",
-        "span": 33
+        "out": "step:s53",
+        "span": 31
        }
       }
      ],
@@ -7172,17 +7130,18 @@
     },
     {
      "id": "s28",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s25",
       "step:s26",
       "step:s27"
      ],
      "result": 1000,
-     "reason": "hundreds times tens make thousands",
+     "reason": "hundreds times tens make thousands, so 1 thousand: 100 × 10 = 1,000",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -7194,28 +7153,6 @@
     },
     {
      "id": "s29",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s25",
-      "step:s28"
-     ],
-     "result": 1000,
-     "reason": "1 thousand: 100 × 10 = 1,000",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      0,
-      7,
-      8,
-      9
-     ]
-    },
-    {
-     "id": "s30",
      "rule": "mul.one",
      "inputs": [
       "step:s24#0",
@@ -7239,7 +7176,7 @@
          "step:s23#2",
          "step:s24#0"
         ],
-        "out": "step:s30",
+        "out": "step:s29",
         "span": 1
        }
       }
@@ -7247,10 +7184,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "pv.term",
      "inputs": [
-      "step:s30",
+      "step:s29",
       "place:2"
      ],
      "result": 300,
@@ -7264,7 +7201,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "mul.one",
      "inputs": [
       "step:s23#1",
@@ -7288,7 +7225,7 @@
          "step:s23#1",
          "step:s24#1"
         ],
-        "out": "step:s32",
+        "out": "step:s31",
         "span": 1
        }
       }
@@ -7296,7 +7233,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.term",
      "inputs": [
       "step:s23#1",
@@ -7319,40 +7256,19 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s34",
-     "rule": "pv.unit_product",
+     "id": "s33",
+     "rule": "pv.place_product",
      "inputs": [
-      "step:s33",
+      "step:s31",
+      "step:s32",
       "step:s27"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
-     "aux": [
-      {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
-      }
-     ],
-     "in": [
-      0,
-      7,
-      8,
-      9
-     ]
-    },
-    {
-     "id": "s35",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s32",
-      "step:s34"
-     ],
      "result": 400,
-     "reason": "4 hundreds: 40 × 10 = 400",
+     "reason": "tens times tens make hundreds, so 4 hundreds: 40 × 10 = 400",
      "aux": [
       {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -7363,7 +7279,7 @@
      ]
     },
     {
-     "id": "s36",
+     "id": "s34",
      "rule": "mul.fact",
      "inputs": [
       "step:s23#1",
@@ -7387,7 +7303,7 @@
          "step:s23#1",
          "step:s24#0"
         ],
-        "out": "step:s36",
+        "out": "step:s34",
         "span": 1
        }
       }
@@ -7395,10 +7311,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s37",
+     "id": "s35",
      "rule": "pv.term",
      "inputs": [
-      "step:s36",
+      "step:s34",
       "place:1"
      ],
      "result": 120,
@@ -7412,7 +7328,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s38",
+     "id": "s36",
      "rule": "mul.one",
      "inputs": [
       "step:s23#0",
@@ -7436,7 +7352,7 @@
          "step:s23#0",
          "step:s24#1"
         ],
-        "out": "step:s38",
+        "out": "step:s36",
         "span": 1
        }
       }
@@ -7444,10 +7360,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s39",
+     "id": "s37",
      "rule": "pv.term",
      "inputs": [
-      "step:s38",
+      "step:s36",
       "place:1"
      ],
      "result": 60,
@@ -7461,7 +7377,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s40",
+     "id": "s38",
      "rule": "mul.fact",
      "inputs": [
       "step:s23#0",
@@ -7485,7 +7401,7 @@
          "step:s23#0",
          "step:s24#0"
         ],
-        "out": "step:s40",
+        "out": "step:s38",
         "span": 1
        }
       }
@@ -7493,10 +7409,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s41",
+     "id": "s39",
      "rule": "pv.split",
      "inputs": [
-      "step:s29"
+      "step:s28"
      ],
      "result": [
       0,
@@ -7515,10 +7431,10 @@
      ]
     },
     {
-     "id": "s42",
+     "id": "s40",
      "rule": "pv.split",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": [
       0,
@@ -7537,10 +7453,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s43",
+     "id": "s41",
      "rule": "pv.split",
      "inputs": [
-      "step:s35"
+      "step:s33"
      ],
      "result": [
       0,
@@ -7559,10 +7475,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s44",
+     "id": "s42",
      "rule": "pv.split",
      "inputs": [
-      "step:s37"
+      "step:s35"
      ],
      "result": [
       0,
@@ -7581,10 +7497,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s45",
+     "id": "s43",
      "rule": "pv.split",
      "inputs": [
-      "step:s39"
+      "step:s37"
      ],
      "result": [
       0,
@@ -7602,10 +7518,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s46",
+     "id": "s44",
      "rule": "pv.split",
      "inputs": [
-      "step:s40"
+      "step:s38"
      ],
      "result": [
       8,
@@ -7623,15 +7539,15 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s47",
+     "id": "s45",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s46#0",
+      "step:s44#0",
+      "step:s39#0",
+      "step:s40#0",
       "step:s41#0",
       "step:s42#0",
-      "step:s43#0",
-      "step:s44#0",
-      "step:s45#0"
+      "step:s43#0"
      ],
      "result": 8,
      "reason": "8 and only 0s in the ones: bring the 8 down",
@@ -7652,11 +7568,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s48",
+     "id": "s46",
      "rule": "add.fact",
      "inputs": [
-      "step:s44#1",
-      "step:s45#1"
+      "step:s42#1",
+      "step:s43#1"
      ],
      "result": 8,
      "reason": "add the tens digits: 2 + 6",
@@ -7677,11 +7593,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s49",
+     "id": "s47",
      "rule": "add.fact",
      "inputs": [
-      "step:s48",
-      "step:s46#1"
+      "step:s46",
+      "step:s44#1"
      ],
      "result": 9,
      "reason": "and the next tens digit: 8 + 1",
@@ -7702,10 +7618,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s50",
+     "id": "s48",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s49"
+      "step:s47"
      ],
      "result": "no carry",
      "reason": "9 is less than 10: it stays in the tens",
@@ -7726,16 +7642,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s51",
+     "id": "s49",
      "rule": "add.fact",
      "inputs": [
-      "step:s42#2",
-      "step:s43#2"
+      "step:s40#2",
+      "step:s41#2"
      ],
      "result": 7,
      "reason": "add the hundreds digits: 3 + 4",
      "after": [
-      "step:s50"
+      "step:s48"
      ],
      "aux": [
       {
@@ -7754,11 +7670,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s52",
+     "id": "s50",
      "rule": "add.fact",
      "inputs": [
-      "step:s51",
-      "step:s44#2"
+      "step:s49",
+      "step:s42#2"
      ],
      "result": 8,
      "reason": "and the next hundreds digit: 7 + 1",
@@ -7779,10 +7695,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s53",
+     "id": "s51",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s52"
+      "step:s50"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the hundreds",
@@ -7803,15 +7719,15 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s54",
+     "id": "s52",
      "rule": "copy",
      "inputs": [
-      "step:s41#3"
+      "step:s39#3"
      ],
      "result": 1,
      "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s53"
+      "step:s51"
      ],
      "aux": [
       {
@@ -7829,13 +7745,13 @@
      ]
     },
     {
-     "id": "s55",
+     "id": "s53",
      "rule": "pv.compose",
      "inputs": [
-      "step:s54",
       "step:s52",
-      "step:s49",
-      "step:s47"
+      "step:s50",
+      "step:s47",
+      "step:s45"
      ],
      "result": 1898,
      "reason": "read the sum off the chart: 1898",
@@ -7855,7 +7771,7 @@
      ]
     },
     {
-     "id": "s56",
+     "id": "s54",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:xs#0#0",
@@ -7877,14 +7793,14 @@
          "step:s4#1",
          "given:xs#0#0"
         ],
-        "out": "step:s56",
+        "out": "step:s54",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s57",
+     "id": "s55",
      "rule": "pv.times_pow10",
      "inputs": [
       "step:s4#0",
@@ -7906,20 +7822,20 @@
          "given:xs#0#1",
          "step:s4#0"
         ],
-        "out": "step:s57",
+        "out": "step:s55",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s58",
+     "id": "s56",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s55",
-      "step:s56",
-      "step:s55",
-      "step:s57"
+      "step:s53",
+      "step:s54",
+      "step:s53",
+      "step:s55"
      ],
      "result": ">",
      "reason": "the same number of parts: parts of size 1/1300 are larger than parts of size 1/1460, so 1898/1300 is greater than 1898/1460",
@@ -7935,10 +7851,10 @@
      ]
     },
     {
-     "id": "s59",
+     "id": "s57",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s58"
+      "step:s56"
      ],
      "result": "place it here",
      "reason": "146/100 is greater than 13/10: it goes just after it",
@@ -7953,18 +7869,18 @@
      ]
     },
     {
-     "id": "s60",
+     "id": "s58",
      "rule": "ord.place",
      "inputs": [
       "step:s4",
       "step:s2",
       "given:xs#0",
-      "step:s58"
+      "step:s56"
      ],
      "result": 2,
      "reason": "place 146/100 just after 13/10: gap 2 of the row from its start",
      "after": [
-      "step:s59"
+      "step:s57"
      ],
      "aux": [
       {
@@ -7977,7 +7893,7 @@
      ]
     },
     {
-     "id": "s61",
+     "id": "s59",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#3#1",
@@ -8005,7 +7921,7 @@
      ]
     },
     {
-     "id": "s62",
+     "id": "s60",
      "rule": "frac.decide_scale_first",
      "inputs": [
       "given:xs#3#1",
@@ -8020,7 +7936,7 @@
      ],
      "feature": "the first fraction is in the larger parts",
      "after": [
-      "step:s61"
+      "step:s59"
      ],
      "aux": [
       {
@@ -8035,7 +7951,7 @@
      ]
     },
     {
-     "id": "s63",
+     "id": "s61",
      "rule": "pv.split",
      "inputs": [
       "step:s4#1"
@@ -8047,7 +7963,7 @@
      ],
      "reason": "write the number being divided, 100, in the place-value chart, one digit per place",
      "after": [
-      "step:s62"
+      "step:s60"
      ],
      "aux": [
       {
@@ -8058,7 +7974,7 @@
          "step:s4#1",
          "given:xs#3#1"
         ],
-        "out": "step:s72",
+        "out": "step:s70",
         "span": 10
        }
       },
@@ -8077,10 +7993,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s64",
+     "id": "s62",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s63#2",
+      "step:s61#2",
       "given:xs#3#1"
      ],
      "result": "zero in this place",
@@ -8106,16 +8022,16 @@
      ]
     },
     {
-     "id": "s65",
+     "id": "s63",
      "rule": "pv.compose",
      "inputs": [
-      "step:s63#2",
-      "step:s63#1"
+      "step:s61#2",
+      "step:s61#1"
      ],
      "result": 10,
      "reason": "1 hundred left and 0 tens make 10 tens",
      "after": [
-      "step:s64"
+      "step:s62"
      ],
      "aux": [
       {
@@ -8133,10 +8049,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s66",
+     "id": "s64",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s65",
+      "step:s63",
       "given:xs#3#1"
      ],
      "result": "divide",
@@ -8162,16 +8078,16 @@
      ]
     },
     {
-     "id": "s67",
+     "id": "s65",
      "rule": "div.fact",
      "inputs": [
-      "step:s65",
+      "step:s63",
       "given:xs#3#1"
      ],
      "result": 2,
      "reason": "how many 5s fit in 10 tens? 2, so 2 in the tens of the quotient",
      "after": [
-      "step:s66"
+      "step:s64"
      ],
      "aux": [
       {
@@ -8189,10 +8105,10 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s68",
+     "id": "s66",
      "rule": "mul.fact",
      "inputs": [
-      "step:s67",
+      "step:s65",
       "given:xs#3#1"
      ],
      "result": 10,
@@ -8211,10 +8127,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s67",
+         "step:s65",
          "given:xs#3#1"
         ],
-        "out": "step:s68",
+        "out": "step:s66",
         "span": 1
        }
       }
@@ -8222,11 +8138,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s69",
+     "id": "s67",
      "rule": "sub.self",
      "inputs": [
-      "step:s65",
-      "step:s68"
+      "step:s63",
+      "step:s66"
      ],
      "result": 0,
      "reason": "take the tens used from the tens there are: 10 − 10: nothing is left",
@@ -8244,10 +8160,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s65",
-         "step:s68"
+         "step:s63",
+         "step:s66"
         ],
-        "out": "step:s69",
+        "out": "step:s67",
         "span": 1
        }
       }
@@ -8255,11 +8171,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s70",
+     "id": "s68",
      "rule": "pv.compose",
      "inputs": [
-      "step:s69",
-      "step:s63#0"
+      "step:s67",
+      "step:s61#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones",
@@ -8279,10 +8195,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s71",
+     "id": "s69",
      "rule": "div.zero",
      "inputs": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#1"
      ],
      "result": 0,
@@ -8303,11 +8219,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s72",
+     "id": "s70",
      "rule": "pv.compose",
      "inputs": [
-      "step:s67",
-      "step:s71"
+      "step:s65",
+      "step:s69"
      ],
      "result": 20,
      "reason": "read the quotient: the groups from each place off the chart: 20",
@@ -8327,10 +8243,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s73",
+     "id": "s71",
      "rule": "mul.fact",
      "inputs": [
-      "step:s67",
+      "step:s65",
       "given:xs#3#0"
      ],
      "result": 14,
@@ -8350,9 +8266,9 @@
        "call": {
         "inputs": [
          "given:xs#3#0",
-         "step:s72"
+         "step:s70"
         ],
-        "out": "step:s74",
+        "out": "step:s72",
         "span": 2
        }
       },
@@ -8361,10 +8277,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s67",
+         "step:s65",
          "given:xs#3#0"
         ],
-        "out": "step:s73",
+        "out": "step:s71",
         "span": 1
        }
       }
@@ -8372,10 +8288,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s74",
+     "id": "s72",
      "rule": "pv.term",
      "inputs": [
-      "step:s73",
+      "step:s71",
       "place:1"
      ],
      "result": 140,
@@ -8390,10 +8306,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s75",
+     "id": "s73",
      "rule": "pv.split",
      "inputs": [
-      "step:s74"
+      "step:s72"
      ],
      "result": [
       0,
@@ -8413,10 +8329,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s74",
+         "step:s72",
          "step:s4#0"
         ],
-        "out": "step:s84",
+        "out": "step:s82",
         "span": 10
        }
       }
@@ -8424,10 +8340,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s76",
+     "id": "s74",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s75"
+      "step:s73"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -8440,7 +8356,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s77",
+     "id": "s75",
      "rule": "pv.count_places",
      "inputs": [
       "step:s23"
@@ -8456,11 +8372,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s78",
+     "id": "s76",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s76",
-      "step:s77"
+      "step:s74",
+      "step:s75"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -8479,10 +8395,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s79",
+     "id": "s77",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s78"
+      "step:s76"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -8500,14 +8416,61 @@
      ]
     },
     {
-     "id": "s80",
+     "id": "s78",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s75#2",
+      "step:s73#2",
       "step:s23#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s77"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      20,
+      29,
+      30
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s79",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s78"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      20,
+      29,
+      30
+     ]
+    },
+    {
+     "id": "s80",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s73#1",
+      "step:s23#1"
+     ],
+     "result": "=",
+     "reason": "compare the tens: 4 and 4",
      "after": [
       "step:s79"
      ],
@@ -8532,7 +8495,7 @@
       "step:s80"
      ],
      "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
+     "reason": "the tens are equal: go to the next place",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -8550,11 +8513,11 @@
      "id": "s82",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s75#1",
-      "step:s23#1"
+      "step:s73#0",
+      "step:s23#0"
      ],
-     "result": "=",
-     "reason": "compare the tens: 4 and 4",
+     "result": "<",
+     "reason": "compare the ones: 0 and 6",
      "after": [
       "step:s81"
      ],
@@ -8574,56 +8537,9 @@
     },
     {
      "id": "s83",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s82"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      20,
-      29,
-      30
-     ]
-    },
-    {
-     "id": "s84",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s75#0",
-      "step:s23#0"
-     ],
-     "result": "<",
-     "reason": "compare the ones: 0 and 6",
-     "after": [
-      "step:s83"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      20,
-      29,
-      30
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s85",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s84",
+      "step:s82",
       "step:s4#1",
       "step:s4#1"
      ],
@@ -8641,10 +8557,10 @@
      ]
     },
     {
-     "id": "s86",
+     "id": "s84",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s85"
+      "step:s83"
      ],
      "result": "go lower",
      "reason": "7/5 is less than 146/100: look lower",
@@ -8659,7 +8575,7 @@
      ]
     },
     {
-     "id": "s87",
+     "id": "s85",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#3#1",
@@ -8675,7 +8591,7 @@
      ],
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "after": [
-      "step:s86"
+      "step:s84"
      ],
      "aux": [
       {
@@ -8690,7 +8606,7 @@
      ]
     },
     {
-     "id": "s88",
+     "id": "s86",
      "rule": "frac.decide_scale_first",
      "inputs": [
       "given:xs#3#1",
@@ -8705,7 +8621,7 @@
      ],
      "feature": "the first fraction is in the larger parts",
      "after": [
-      "step:s87"
+      "step:s85"
      ],
      "aux": [
       {
@@ -8720,7 +8636,7 @@
      ]
     },
     {
-     "id": "s89",
+     "id": "s87",
      "rule": "div.fact",
      "inputs": [
       "given:xs#0#1",
@@ -8729,7 +8645,7 @@
      "result": 2,
      "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
-      "step:s88"
+      "step:s86"
      ],
      "in": [
       0,
@@ -8746,7 +8662,7 @@
          "given:xs#0#1",
          "given:xs#3#1"
         ],
-        "out": "step:s89",
+        "out": "step:s87",
         "span": 1
        }
       }
@@ -8754,11 +8670,11 @@
      "base": "fact_quotient"
     },
     {
-     "id": "s90",
+     "id": "s88",
      "rule": "mul.fact",
      "inputs": [
       "given:xs#3#0",
-      "step:s89"
+      "step:s87"
      ],
      "result": 14,
      "reason": "multiply the numerator by the scale: 7 × 2",
@@ -8775,9 +8691,9 @@
        "call": {
         "inputs": [
          "given:xs#3#0",
-         "step:s89"
+         "step:s87"
         ],
-        "out": "step:s90",
+        "out": "step:s88",
         "span": 1
        }
       }
@@ -8785,10 +8701,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s91",
+     "id": "s89",
      "rule": "pv.split",
      "inputs": [
-      "step:s90"
+      "step:s88"
      ],
      "result": [
       4,
@@ -8807,10 +8723,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s90",
+         "step:s88",
          "given:xs#0#0"
         ],
-        "out": "step:s98",
+        "out": "step:s96",
         "span": 8
        }
       }
@@ -8818,10 +8734,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s92",
+     "id": "s90",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s91"
+      "step:s89"
      ],
      "result": 2,
      "reason": "count the places of one number: 2",
@@ -8834,7 +8750,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s93",
+     "id": "s91",
      "rule": "pv.count_places",
      "inputs": [
       "step:s24"
@@ -8850,11 +8766,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s94",
+     "id": "s92",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s92",
-      "step:s93"
+      "step:s90",
+      "step:s91"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -8873,10 +8789,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s95",
+     "id": "s93",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s94"
+      "step:s92"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -8894,14 +8810,61 @@
      ]
     },
     {
-     "id": "s96",
+     "id": "s94",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s91#1",
+      "step:s89#1",
       "step:s24#1"
      ],
      "result": "=",
      "reason": "compare the tens: 1 and 1",
+     "after": [
+      "step:s93"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      31,
+      35,
+      36
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s95",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s94"
+     ],
+     "result": "compare the next place",
+     "reason": "the tens are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      31,
+      35,
+      36
+     ]
+    },
+    {
+     "id": "s96",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s89#0",
+      "step:s24#0"
+     ],
+     "result": ">",
+     "reason": "compare the ones: 4 and 3",
      "after": [
       "step:s95"
      ],
@@ -8921,56 +8884,9 @@
     },
     {
      "id": "s97",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s96"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      31,
-      35,
-      36
-     ]
-    },
-    {
-     "id": "s98",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s91#0",
-      "step:s24#0"
-     ],
-     "result": ">",
-     "reason": "compare the ones: 4 and 3",
-     "after": [
-      "step:s97"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      31,
-      35,
-      36
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s99",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s98",
+      "step:s96",
       "given:xs#0#1",
       "given:xs#0#1"
      ],
@@ -8988,10 +8904,10 @@
      ]
     },
     {
-     "id": "s100",
+     "id": "s98",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s99"
+      "step:s97"
      ],
      "result": "place it here",
      "reason": "7/5 is greater than 13/10: it goes just after it",
@@ -9006,20 +8922,20 @@
      ]
     },
     {
-     "id": "s101",
+     "id": "s99",
      "rule": "ord.place",
      "inputs": [
       "given:xs#3",
       "step:s2",
       "given:xs#0",
       "step:s4",
-      "step:s85",
-      "step:s99"
+      "step:s83",
+      "step:s97"
      ],
      "result": 2,
      "reason": "place 7/5 just after 13/10: gap 2 of the row from its start",
      "after": [
-      "step:s100"
+      "step:s98"
      ],
      "aux": [
       {
@@ -9032,7 +8948,7 @@
      ]
     },
     {
-     "id": "s102",
+     "id": "s100",
      "rule": "frac.decide_same",
      "inputs": [
       "given:xs#4#1",
@@ -9060,7 +8976,7 @@
      ]
     },
     {
-     "id": "s103",
+     "id": "s101",
      "rule": "pv.split",
      "inputs": [
       "given:xs#4#0"
@@ -9072,7 +8988,7 @@
      ],
      "reason": "write one number, 155, in the place-value chart, one digit per place",
      "after": [
-      "step:s102"
+      "step:s100"
      ],
      "in": [
       0,
@@ -9089,7 +9005,7 @@
          "given:xs#4#0",
          "step:s4#0"
         ],
-        "out": "step:s109",
+        "out": "step:s107",
         "span": 8
        }
       }
@@ -9097,10 +9013,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s104",
+     "id": "s102",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s103"
+      "step:s101"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -9113,11 +9029,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s105",
+     "id": "s103",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s104",
-      "step:s77"
+      "step:s102",
+      "step:s75"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -9136,10 +9052,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s106",
+     "id": "s104",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s105"
+      "step:s103"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -9157,14 +9073,61 @@
      ]
     },
     {
-     "id": "s107",
+     "id": "s105",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s103#2",
+      "step:s101#2",
       "step:s23#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 1 and 1",
+     "after": [
+      "step:s104"
+     ],
+     "aux": [
+      {
+       "key": "compare_big:A[k],B[k]",
+       "op": "cmp.digits"
+      }
+     ],
+     "in": [
+      0,
+      37,
+      39,
+      40
+     ],
+     "base": "compare_within_1000"
+    },
+    {
+     "id": "s106",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s105"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal",
+     "in": [
+      0,
+      37,
+      39,
+      40
+     ]
+    },
+    {
+     "id": "s107",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s101#1",
+      "step:s23#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 5 and 4",
      "after": [
       "step:s106"
      ],
@@ -9188,53 +9151,6 @@
      "inputs": [
       "step:s107"
      ],
-     "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal",
-     "in": [
-      0,
-      37,
-      39,
-      40
-     ]
-    },
-    {
-     "id": "s109",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s103#1",
-      "step:s23#1"
-     ],
-     "result": ">",
-     "reason": "compare the tens: 5 and 4",
-     "after": [
-      "step:s108"
-     ],
-     "aux": [
-      {
-       "key": "compare_big:A[k],B[k]",
-       "op": "cmp.digits"
-      }
-     ],
-     "in": [
-      0,
-      37,
-      39,
-      40
-     ],
-     "base": "compare_within_1000"
-    },
-    {
-     "id": "s110",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s109"
-     ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
      "kind": "decision",
@@ -9251,17 +9167,17 @@
      ]
     },
     {
-     "id": "s111",
+     "id": "s109",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s109",
+      "step:s107",
       "given:xs#4#1",
       "given:xs#4#1"
      ],
      "result": ">",
      "reason": "same-size parts: 155 > 146, so the fractions compare the same way",
      "after": [
-      "step:s110"
+      "step:s108"
      ],
      "aux": [
       {
@@ -9275,10 +9191,10 @@
      ]
     },
     {
-     "id": "s112",
+     "id": "s110",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s111"
+      "step:s109"
      ],
      "result": "place it here",
      "reason": "155/100 is greater than 146/100: it goes just after it",
@@ -9293,7 +9209,7 @@
      ]
     },
     {
-     "id": "s113",
+     "id": "s111",
      "rule": "ord.place",
      "inputs": [
       "given:xs#4",
@@ -9301,12 +9217,12 @@
       "given:xs#0",
       "given:xs#3",
       "step:s4",
-      "step:s111"
+      "step:s109"
      ],
      "result": 4,
      "reason": "place 155/100 just after 146/100: gap 4 of the row from its start",
      "after": [
-      "step:s112"
+      "step:s110"
      ],
      "aux": [
       {
@@ -9319,7 +9235,7 @@
      ]
     },
     {
-     "id": "s114",
+     "id": "s112",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -9352,9 +9268,9 @@
      ],
      "after": [
       "step:s21",
-      "step:s60",
-      "step:s101",
-      "step:s113"
+      "step:s58",
+      "step:s99",
+      "step:s111"
      ]
     }
    ],
@@ -9680,12 +9596,12 @@
      "name": "add_many",
      "parent": 9,
      "params": [
-      "step:s31",
-      "step:s33",
+      "step:s30",
+      "step:s32",
+      "step:s35",
       "step:s37",
       "step:s39",
-      "step:s41",
-      "step:s42"
+      "step:s40"
      ],
      "values": [
       1000,
@@ -9704,12 +9620,12 @@
      "name": "column_add_many",
      "parent": 16,
      "params": [
-      "step:s31",
-      "step:s33",
+      "step:s30",
+      "step:s32",
+      "step:s35",
       "step:s37",
       "step:s39",
-      "step:s41",
-      "step:s42"
+      "step:s40"
      ],
      "values": [
       1000,
@@ -9835,7 +9751,7 @@
      "name": "fact_or_one",
      "parent": 23,
      "params": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#1"
      ],
      "values": [
@@ -9852,8 +9768,8 @@
      "name": "sub_any",
      "parent": 23,
      "params": [
-      "step:s68",
-      "step:s71"
+      "step:s66",
+      "step:s69"
      ],
      "values": [
       10,
@@ -9870,7 +9786,7 @@
      "parent": 21,
      "params": [
       "given:xs#3#0",
-      "step:s75"
+      "step:s73"
      ],
      "values": [
       7,
@@ -9885,7 +9801,7 @@
      "name": "partial_products",
      "parent": 26,
      "params": [
-      "step:s75",
+      "step:s73",
       "given:xs#3#0"
      ],
      "values": [
@@ -9901,7 +9817,7 @@
      "name": "fact_or_one",
      "parent": 27,
      "params": [
-      "step:s70",
+      "step:s68",
       "given:xs#3#0"
      ],
      "values": [
@@ -9918,7 +9834,7 @@
      "name": "compare",
      "parent": 20,
      "params": [
-      "step:s77",
+      "step:s75",
       "step:s4#0"
      ],
      "values": [
@@ -9934,7 +9850,7 @@
      "name": "compare_big",
      "parent": 29,
      "params": [
-      "step:s77",
+      "step:s75",
       "step:s4#0"
      ],
      "values": [
@@ -10010,7 +9926,7 @@
      "parent": 32,
      "params": [
       "given:xs#3#0",
-      "step:s93"
+      "step:s91"
      ],
      "values": [
       7,
@@ -10026,7 +9942,7 @@
      "name": "compare",
      "parent": 31,
      "params": [
-      "step:s94",
+      "step:s92",
       "given:xs#0#0"
      ],
      "values": [
@@ -10042,7 +9958,7 @@
      "name": "compare_big",
      "parent": 35,
      "params": [
-      "step:s94",
+      "step:s92",
       "given:xs#0#0"
      ],
      "values": [

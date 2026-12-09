@@ -20,7 +20,7 @@ MUL = {"multiply", "partial_products", "fact_or_one", "times_one"}
 DIV = {"quotient", "divide"}
 CMP = {"compare", "compare_big"}
 ROUND = {"round_half", "round_digit"}
-PV_NOT = {"pv.tenths_as_hundredths", "pv.hundredths_as_tenths", "pv.wholes_and_rest", "pv.times_pow10", "pv.unit_product",
+PV_NOT = {"pv.tenths_as_hundredths", "pv.hundredths_as_tenths", "pv.wholes_and_rest", "pv.times_pow10", "pv.place_product",
           "pv.div10", "pv.units_in", "pv.place_ratio", "pv.tens_count"}
 
 

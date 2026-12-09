@@ -715,9 +715,10 @@ def partial_products(t, a, b, wa, wb):
             p = fact_or_one(t, da, db, f"the {PLACE[ka]} digit of {wa} times the {PLACE[kb]} digit of {wb}: {da.value} × {db.value} = {da.value * db.value}")
             if ka and kb:
                 va, vb = value(ka, da, "a"), value(kb, db, "b")
-                u = t.step("pv.unit_product", [va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}")
-                # a count of the place's units is its term key, with the place found as an input (LOG items 70, 74)
-                p = t.step("pv.times_pow10", [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
+                # the fact written in the place the two terms' places make: one step, since the place is never found
+                # without writing the product there (P "One step, however it is written")
+                p = t.step("pv.place_product", [p, va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}, so {p.value} {PLACE[ka + kb]}: "
+                           f"{va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
             elif ka or kb:
                 k = ka + kb
                 say = f"{da.value} {PLACE[k]} × {db.value}" if ka else f"{da.value} × {db.value} {PLACE[k]}"   # review 8 L-3

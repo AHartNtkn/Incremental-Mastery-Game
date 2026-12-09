@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s50",
+   "answer": "step:s49",
    "steps": [
     {
      "id": "s1",
@@ -435,8 +435,8 @@
          "step:s1#0",
          "step:s17"
         ],
-        "out": "step:s26",
-        "span": 9
+        "out": "step:s25",
+        "span": 8
        }
       }
      ],
@@ -516,17 +516,18 @@
     },
     {
      "id": "s22",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s19",
       "step:s20",
       "step:s21"
      ],
-     "result": 100,
-     "reason": "tens times tens make hundreds",
+     "result": 300,
+     "reason": "tens times tens make hundreds, so 3 hundreds: 10 × 30 = 300",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -536,26 +537,6 @@
     },
     {
      "id": "s23",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s19",
-      "step:s22"
-     ],
-     "result": 300,
-     "reason": "3 hundreds: 10 × 30 = 300",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      9,
-      10
-     ]
-    },
-    {
-     "id": "s24",
      "rule": "mul.one",
      "inputs": [
       "step:s8",
@@ -577,7 +558,7 @@
          "step:s18#0",
          "step:s8"
         ],
-        "out": "step:s24",
+        "out": "step:s23",
         "span": 1
        }
       }
@@ -585,10 +566,10 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "pv.term",
      "inputs": [
-      "step:s24",
+      "step:s23",
       "place:1"
      ],
      "result": 30,
@@ -600,11 +581,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "pv.combine",
      "inputs": [
-      "step:s23",
-      "step:s25"
+      "step:s22",
+      "step:s24"
      ],
      "result": 330,
      "reason": "add the first of the partial products and the second of the partial products: 300 + 30",
@@ -617,10 +598,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "pv.split",
      "inputs": [
-      "step:s26"
+      "step:s25"
      ],
      "result": [
       0,
@@ -635,10 +616,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s27"
+      "step:s26"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -649,7 +630,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "pv.split",
      "inputs": [
       "place:0"
@@ -665,10 +646,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s29"
+      "step:s28"
      ],
      "result": 1,
      "reason": "count the places of the other number: 1",
@@ -679,11 +660,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s28",
-      "step:s30"
+      "step:s27",
+      "step:s29"
      ],
      "result": ">",
      "reason": "3 places and 1 place",
@@ -700,10 +681,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -719,16 +700,16 @@
      ]
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "place:0"
      ],
      "result": 330,
      "reason": "take the number taken away from the first number: 330 − 0",
      "after": [
-      "step:s32"
+      "step:s31"
      ],
      "in": [
       17
@@ -738,10 +719,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s26",
+         "step:s25",
          "place:0"
         ],
-        "out": "step:s33",
+        "out": "step:s32",
         "span": 1
        }
       }
@@ -749,7 +730,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "ang.straight_is",
      "inputs": [
       "given:straight"
@@ -763,10 +744,10 @@
      ]
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "pv.split",
      "inputs": [
-      "step:s33"
+      "step:s32"
      ],
      "result": [
       0,
@@ -783,10 +764,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s33",
-         "step:s34"
+         "step:s32",
+         "step:s33"
         ],
-        "out": "step:s41",
+        "out": "step:s40",
         "span": 8
        }
       }
@@ -794,10 +775,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s35"
+      "step:s34"
      ],
      "result": 3,
      "reason": "count the places of one number: 3",
@@ -808,10 +789,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "pv.split",
      "inputs": [
-      "step:s34"
+      "step:s33"
      ],
      "result": [
       0,
@@ -826,10 +807,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s37"
+      "step:s36"
      ],
      "result": 3,
      "reason": "count the places of the other number: 3",
@@ -840,11 +821,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s36",
-      "step:s38"
+      "step:s35",
+      "step:s37"
      ],
      "result": "=",
      "reason": "3 places and 3 places",
@@ -861,10 +842,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s39"
+      "step:s38"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -880,16 +861,16 @@
      ]
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s35#2",
-      "step:s37#2"
+      "step:s34#2",
+      "step:s36#2"
      ],
      "result": ">",
      "reason": "compare the hundreds: 3 and 1",
      "after": [
-      "step:s40"
+      "step:s39"
      ],
      "aux": [
       {
@@ -904,10 +885,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s42",
+     "id": "s41",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s41"
+      "step:s40"
      ],
      "result": "settled",
      "reason": "the hundreds differ, so that settles it",
@@ -923,7 +904,7 @@
      ]
     },
     {
-     "id": "s43",
+     "id": "s42",
      "rule": "ang.full_turn",
      "inputs": [
       "given:turn"
@@ -931,14 +912,14 @@
      "result": 360,
      "reason": "a full turn is 360°",
      "after": [
-      "step:s42"
+      "step:s41"
      ]
     },
     {
-     "id": "s44",
+     "id": "s43",
      "rule": "pv.split",
      "inputs": [
-      "step:s43"
+      "step:s42"
      ],
      "result": [
       0,
@@ -955,10 +936,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s43",
-         "step:s33"
+         "step:s42",
+         "step:s32"
         ],
-        "out": "step:s50",
+        "out": "step:s49",
         "span": 7
        }
       }
@@ -966,11 +947,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s45",
+     "id": "s44",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s44#0",
-      "step:s35#0"
+      "step:s43#0",
+      "step:s34#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0",
@@ -987,11 +968,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s46",
+     "id": "s45",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s44#1",
-      "step:s35#1"
+      "step:s43#1",
+      "step:s34#1"
      ],
      "result": "no regroup",
      "reason": "6 is at least 3, so subtract the tens as they are",
@@ -1014,16 +995,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s47",
+     "id": "s46",
      "rule": "sub.fact",
      "inputs": [
-      "step:s44#1",
-      "step:s35#1"
+      "step:s43#1",
+      "step:s34#1"
      ],
      "result": 3,
      "reason": "subtract the tens digits: 6 − 3",
      "after": [
-      "step:s46"
+      "step:s45"
      ],
      "in": [
       20,
@@ -1036,10 +1017,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s44#1",
-         "step:s35#1"
+         "step:s43#1",
+         "step:s34#1"
         ],
-        "out": "step:s47",
+        "out": "step:s46",
         "span": 1
        }
       }
@@ -1047,11 +1028,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s48",
+     "id": "s47",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s44#2",
-      "step:s35#2"
+      "step:s43#2",
+      "step:s34#2"
      ],
      "result": "no regroup",
      "reason": "3 is at least 3, so subtract the hundreds as they are",
@@ -1074,16 +1055,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s49",
+     "id": "s48",
      "rule": "sub.self",
      "inputs": [
-      "step:s44#2",
-      "step:s35#2"
+      "step:s43#2",
+      "step:s34#2"
      ],
      "result": 0,
      "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
      "after": [
-      "step:s48"
+      "step:s47"
      ],
      "in": [
       20,
@@ -1096,10 +1077,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s44#2",
-         "step:s35#2"
+         "step:s43#2",
+         "step:s34#2"
         ],
-        "out": "step:s49",
+        "out": "step:s48",
         "span": 1
        }
       }
@@ -1107,11 +1088,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s50",
+     "id": "s49",
      "rule": "pv.compose",
      "inputs": [
-      "step:s47",
-      "step:s45"
+      "step:s46",
+      "step:s44"
      ],
      "result": 30,
      "reason": "read the difference off the chart: 30",
@@ -1352,8 +1333,8 @@
      "name": "add_many",
      "parent": 10,
      "params": [
-      "step:s23",
-      "step:s25"
+      "step:s22",
+      "step:s24"
      ],
      "values": [
       300,
@@ -1369,8 +1350,8 @@
      "name": "add_any",
      "parent": 13,
      "params": [
-      "step:s23",
-      "step:s25"
+      "step:s22",
+      "step:s24"
      ],
      "values": [
       300,
@@ -1386,7 +1367,7 @@
      "name": "compare",
      "parent": null,
      "params": [
-      "step:s26",
+      "step:s25",
       "place:0"
      ],
      "values": [
@@ -1402,7 +1383,7 @@
      "name": "compare_big",
      "parent": 15,
      "params": [
-      "step:s26",
+      "step:s25",
       "place:0"
      ],
      "values": [
@@ -1418,7 +1399,7 @@
      "name": "sub_any",
      "parent": null,
      "params": [
-      "step:s26",
+      "step:s25",
       "place:0"
      ],
      "values": [
@@ -1435,8 +1416,8 @@
      "name": "compare",
      "parent": null,
      "params": [
-      "step:s33",
-      "step:s34"
+      "step:s32",
+      "step:s33"
      ],
      "values": [
       330,
@@ -1451,8 +1432,8 @@
      "name": "compare_big",
      "parent": 18,
      "params": [
-      "step:s33",
-      "step:s34"
+      "step:s32",
+      "step:s33"
      ],
      "values": [
       330,
@@ -1467,8 +1448,8 @@
      "name": "sub_any",
      "parent": null,
      "params": [
-      "step:s43",
-      "step:s33"
+      "step:s42",
+      "step:s32"
      ],
      "values": [
       360,
@@ -1484,8 +1465,8 @@
      "name": "column_sub",
      "parent": 20,
      "params": [
-      "step:s43",
-      "step:s33"
+      "step:s42",
+      "step:s32"
      ],
      "values": [
       360,
@@ -1501,8 +1482,8 @@
      "name": "sub_digits",
      "parent": 21,
      "params": [
-      "step:s44#1",
-      "step:s35#1"
+      "step:s43#1",
+      "step:s34#1"
      ],
      "values": [
       6,
@@ -1518,8 +1499,8 @@
      "name": "sub_digits",
      "parent": 21,
      "params": [
-      "step:s44#2",
-      "step:s35#2"
+      "step:s43#2",
+      "step:s34#2"
      ],
      "values": [
       3,

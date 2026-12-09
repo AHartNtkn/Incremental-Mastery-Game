@@ -29,7 +29,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s41",
+   "answer": "step:s40",
    "steps": [
     {
      "id": "s1",
@@ -168,8 +168,8 @@
          "step:s5",
          "step:s6"
         ],
-        "out": "step:s13",
-        "span": 7
+        "out": "step:s12",
+        "span": 6
        }
       }
      ]
@@ -265,17 +265,18 @@
     },
     {
      "id": "s12",
-     "rule": "pv.unit_product",
+     "rule": "pv.place_product",
      "inputs": [
+      "step:s9",
       "step:s10",
       "step:s11"
      ],
-     "result": 1000000,
-     "reason": "ten-thousands times hundreds make millions",
+     "result": 4000000,
+     "reason": "ten-thousands times hundreds make millions, so 4 millions: 40,000 × 100 = 4,000,000",
      "aux": [
       {
-       "key": "partial_products:va,vb",
-       "op": "pv.unit_product"
+       "key": "partial_products:p,va,vb",
+       "op": "pv.place_product"
       }
      ],
      "in": [
@@ -285,26 +286,6 @@
     },
     {
      "id": "s13",
-     "rule": "pv.times_pow10",
-     "inputs": [
-      "step:s9",
-      "step:s12"
-     ],
-     "result": 4000000,
-     "reason": "4 millions: 40,000 × 100 = 4,000,000",
-     "aux": [
-      {
-       "key": "partial_products:p,u",
-       "op": "pv.times_pow10"
-      }
-     ],
-     "in": [
-      2,
-      3
-     ]
-    },
-    {
-     "id": "s14",
      "rule": "unit.factor",
      "inputs": [
       "given:xs#3#2",
@@ -319,11 +300,11 @@
      ]
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:xs#3#1",
-      "step:s14"
+      "step:s13"
      ],
      "result": 50000,
      "reason": "500 × 100: each digit moves 2 places up",
@@ -336,16 +317,16 @@
        "call": {
         "inputs": [
          "given:xs#3#1",
-         "step:s14"
+         "step:s13"
         ],
-        "out": "step:s15",
+        "out": "step:s14",
         "span": 1
        }
       }
      ]
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
       "given:xs#1#1"
@@ -364,10 +345,10 @@
      ]
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s16"
+      "step:s15"
      ],
      "result": 4,
      "reason": "count the places of one number: 4",
@@ -379,7 +360,7 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "pv.split",
      "inputs": [
       "step:s2"
@@ -398,10 +379,10 @@
      ]
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s18"
+      "step:s17"
      ],
      "result": 4,
      "reason": "count the places of the other number: 4",
@@ -413,11 +394,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s17",
-      "step:s19"
+      "step:s16",
+      "step:s18"
      ],
      "result": "=",
      "reason": "4 places and 4 places",
@@ -435,10 +416,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -455,16 +436,16 @@
      ]
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s16#3",
-      "step:s18#3"
+      "step:s15#3",
+      "step:s17#3"
      ],
      "result": "<",
      "reason": "compare the thousands: 2 and 3",
      "after": [
-      "step:s21"
+      "step:s20"
      ],
      "aux": [
       {
@@ -480,10 +461,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s22"
+      "step:s21"
      ],
      "result": "settled",
      "reason": "the thousands differ, so that settles it",
@@ -500,10 +481,10 @@
      ]
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s22"
+      "step:s21"
      ],
      "result": "go lower",
      "reason": "2500 is less than 3000: look lower",
@@ -514,7 +495,7 @@
      ],
      "feature": "the new one is less than the one compared",
      "after": [
-      "step:s23"
+      "step:s22"
      ],
      "aux": [
       {
@@ -527,17 +508,17 @@
      ]
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ord.place",
      "inputs": [
       "given:xs#1#1",
       "step:s2",
-      "step:s22"
+      "step:s21"
      ],
      "result": 0,
      "reason": "place 2500 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s24"
+      "step:s23"
      ],
      "aux": [
       {
@@ -550,10 +531,10 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "pv.split",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": [
       0,
@@ -572,10 +553,10 @@
      ]
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s26"
+      "step:s25"
      ],
      "result": 7,
      "reason": "count the places of one number: 7",
@@ -587,11 +568,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s27",
-      "step:s19"
+      "step:s26",
+      "step:s18"
      ],
      "result": ">",
      "reason": "7 places and 4 places",
@@ -609,10 +590,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s28"
+      "step:s27"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -629,10 +610,10 @@
      ]
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s28"
+      "step:s27"
      ],
      "result": "place it here",
      "reason": "4000000 is greater than 3000: it goes just after it",
@@ -643,7 +624,7 @@
      ],
      "feature": "the new one is less than the one compared",
      "after": [
-      "step:s29"
+      "step:s28"
      ],
      "aux": [
       {
@@ -656,18 +637,18 @@
      ]
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "ord.place",
      "inputs": [
-      "step:s13",
+      "step:s12",
       "given:xs#1#1",
       "step:s2",
-      "step:s28"
+      "step:s27"
      ],
      "result": 2,
      "reason": "place 4000000 just after 3000: gap 2 of the row from its start",
      "after": [
-      "step:s30"
+      "step:s29"
      ],
      "aux": [
       {
@@ -680,10 +661,10 @@
      ]
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "pv.split",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": [
       0,
@@ -700,10 +681,10 @@
      ]
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s32"
+      "step:s31"
      ],
      "result": 5,
      "reason": "count the places of one number: 5",
@@ -715,11 +696,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s33",
-      "step:s27"
+      "step:s32",
+      "step:s26"
      ],
      "result": "<",
      "reason": "5 places and 7 places",
@@ -737,10 +718,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s34"
+      "step:s33"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -757,10 +738,10 @@
      ]
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s34"
+      "step:s33"
      ],
      "result": "go lower",
      "reason": "50000 is less than 4000000: look lower",
@@ -771,7 +752,7 @@
      ],
      "feature": "the new one is less than the one compared",
      "after": [
-      "step:s35"
+      "step:s34"
      ],
      "aux": [
       {
@@ -784,16 +765,16 @@
      ]
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s33",
-      "step:s19"
+      "step:s32",
+      "step:s18"
      ],
      "result": ">",
      "reason": "5 places and 4 places",
      "after": [
-      "step:s36"
+      "step:s35"
      ],
      "aux": [
       {
@@ -809,10 +790,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s37"
+      "step:s36"
      ],
      "result": "more places wins",
      "reason": "the number with more places is the larger",
@@ -829,10 +810,10 @@
      ]
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s37"
+      "step:s36"
      ],
      "result": "place it here",
      "reason": "50000 is greater than 3000: it goes just after it",
@@ -843,7 +824,7 @@
      ],
      "feature": "the new one is less than the one compared",
      "after": [
-      "step:s38"
+      "step:s37"
      ],
      "aux": [
       {
@@ -856,20 +837,20 @@
      ]
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "ord.place",
      "inputs": [
-      "step:s15",
+      "step:s14",
       "given:xs#1#1",
       "step:s2",
-      "step:s13",
-      "step:s34",
-      "step:s37"
+      "step:s12",
+      "step:s33",
+      "step:s36"
      ],
      "result": 2,
      "reason": "place 50000 just after 3000: gap 2 of the row from its start",
      "after": [
-      "step:s39"
+      "step:s38"
      ],
      "aux": [
       {
@@ -882,7 +863,7 @@
      ]
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "ans.state",
      "inputs": [
       "given:xs#1",
@@ -919,9 +900,9 @@
       }
      ],
      "after": [
-      "step:s25",
-      "step:s31",
-      "step:s40"
+      "step:s24",
+      "step:s30",
+      "step:s39"
      ]
     }
    ],
@@ -1013,7 +994,7 @@
      "parent": null,
      "params": [
       "given:xs#3#1",
-      "step:s14"
+      "step:s13"
      ],
      "values": [
       500,
@@ -1030,8 +1011,8 @@
      "params": [
       "step:s2",
       "given:xs#1#1",
-      "step:s13",
-      "step:s15"
+      "step:s12",
+      "step:s14"
      ],
      "values": [
       3000,
@@ -1083,7 +1064,7 @@
      "name": "compare",
      "parent": 6,
      "params": [
-      "step:s13",
+      "step:s12",
       "step:s2"
      ],
      "values": [
@@ -1099,7 +1080,7 @@
      "name": "compare_big",
      "parent": 9,
      "params": [
-      "step:s13",
+      "step:s12",
       "step:s2"
      ],
      "values": [
@@ -1115,8 +1096,8 @@
      "name": "compare",
      "parent": 6,
      "params": [
-      "step:s15",
-      "step:s13"
+      "step:s14",
+      "step:s12"
      ],
      "values": [
       50000,
@@ -1131,8 +1112,8 @@
      "name": "compare_big",
      "parent": 11,
      "params": [
-      "step:s15",
-      "step:s13"
+      "step:s14",
+      "step:s12"
      ],
      "values": [
       50000,
@@ -1147,7 +1128,7 @@
      "name": "compare",
      "parent": 6,
      "params": [
-      "step:s15",
+      "step:s14",
       "step:s2"
      ],
      "values": [
@@ -1163,7 +1144,7 @@
      "name": "compare_big",
      "parent": 13,
      "params": [
-      "step:s15",
+      "step:s14",
       "step:s2"
      ],
      "values": [
