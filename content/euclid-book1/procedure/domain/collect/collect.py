@@ -25,6 +25,11 @@ a problem already collected from another source, with the same gives and asks; i
 that problem and makes no new problem. The id may also be that of another "=" line, which stands for
 the problem that line names.
 
+Each place a problem was found records whether the source prints a full solution of it there
+("solved"): every place in a worked-example part does, and a place in another part does when
+sources.json gives that part "solutions" (where the source prints them, its words, and the numbers
+of any problems it leaves unsolved under "except").
+
 Each source in sources.json lists under "assumes" what it says the student already knows before
 starting, each with its line in the copy read and its words; a source that says nothing lists none.
 No source sets problems on earlier work only as review: everything a source sets is on its own
@@ -93,9 +98,20 @@ def build():
     problems, refs, alias = {}, [], {}
     for path in sorted((HERE / "found").glob("*.txt")):
         source, part, head, rows = read(path, sources, errs)
+        parts = {q["part"]: q for q in sources.get(source, {}).get("parts", [])}
+        if source in sources and part not in parts:
+            errs.append(f"{path.name}: part {part!r} is not one of {source}'s parts in sources.json")
+        q = parts.get(part, {})
+        sol = q.get("solutions")
+        if sol:
+            unknown = set(sol.get("except", [])) - {r[1] for r in rows}
+            if unknown:
+                errs.append(f"sources.json {source}.{part}: solutions except names no row: {sorted(unknown)}")
         for n, number, at, kind, gives, asks in rows:
             where = {"source": source, "doc": head.get("doc"), "line": at, "number": number,
-                     "kind": head.get("kind")}
+                     "kind": head.get("kind"),
+                     "solved": q.get("kind") == "worked example"
+                     or bool(sol and number not in sol.get("except", []))}
             if gives.startswith("="):
                 if asks:
                     where["shows"] = asks
@@ -160,6 +176,9 @@ def main():
         for w in p["found"]:
             by[w["source"]] = by.get(w["source"], 0) + 1
     print(f"{len(out)} problems; found in: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+    print(f"places printing a full solution: {sum(w['solved'] for p in out for w in p['found'])} of "
+          f"{sum(len(p['found']) for p in out)}; problems with at least one: "
+          f"{sum(any(w['solved'] for w in p['found']) for p in out)} of {len(out)}")
     print(f"base: {len(shared)} entries; {stating} of {len(sources)} sources state what they assume")
 
 
