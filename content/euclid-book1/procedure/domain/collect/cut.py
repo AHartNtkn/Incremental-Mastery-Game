@@ -115,7 +115,7 @@ def cut(lines, a, hard, n):
 
 
 # where a problem was set, cited in brackets after it, e.g. "(Cam. Ex. Pap. 1861)"
-CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\bPaper\b|Exam|\bUniv|Senate|Tripos|Matric)"
+CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\b[Pp]aper\b|Exam|\bUniv|Senate|Tripos|Matric)"
                    r"[^(){}\[\]]{0,200}?([)}\]]|$)")
 # a footnote sending the reader to a book or journal
 FOOTNOTE = re.compile(r"^\s*[*\u2020\u2021\u2666\u2022\u00bb'\"]+\s*.*\b(See|see|Vide|vide|Journal|Proc|Transactions|"
