@@ -4,11 +4,9 @@
  "stages": [
   {
    "id": "collect",
-   "governs": "procedure/P.md \"Step 1: collect problems\", \"Where the graph starts\", \"Sources are evidence, nothing more\", \"A source's story is presentation\"; procedure/tasks.md job 1",
-   "note": "Collected by the collecting thread from the sources (domain/collect/). domain/collect/collect.py writes solve_these.json, each collected problem's blind id, form and givens and nothing else, and base.json; the solving and sorting jobs read only those two files (procedure/tasks.md jobs 2 and 3).",
+   "governs": "procedure/P.md step 1 and the rules under it; procedure/tasks.md job 1",
    "outputs": [
-    "domain/collect/problems.json",
-    "domain/collect/solve_these.json",
+    "domain/collect/collected.json",
     "domain/collect/base.json"
    ],
    "run": [
@@ -19,36 +17,56 @@
    ]
   },
   {
-   "id": "trace",
-   "governs": "procedure/P.md step 2",
+   "id": "divide",
+   "governs": "procedure/P.md step 2 and the rules under it; procedure/tasks.md job 2",
    "run": [
     [
      "python3",
-     "tools/build.py"
-    ]
-   ],
-   "outputs": [
-    "families.json",
-    "families.md",
-    "bank/*.json"
-   ],
-   "note": "Reads domain/collect/solve_these.json only (procedure/tasks.md job 2). tools/collected.py holds each form's worked solution."
-  },
-  {
-   "id": "check",
-   "governs": "procedure/check.py: steps 1-4 must pass before step 5",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/check.py",
+     "../../../procedure/solutions.py",
      "../../grade4"
     ]
    ],
-   "outputs": []
+   "outputs": [
+    "divided/*.json"
+   ],
+   "note": "Job 2 divides each solution in collected.json into divided/<problem>.<solution>.json; the command checks the files (format in procedure/solutions.py)."
+  },
+  {
+   "id": "label",
+   "governs": "procedure/P.md step 3 and the rules under it; procedure/tasks.md job 3",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/lookup.py",
+     "questions",
+     "../../grade4"
+    ]
+   ],
+   "outputs": [
+    "labels.json",
+    "lookup/questions.json"
+   ],
+   "note": "Job 3 writes labels.json; the command writes the questions the sources must answer (procedure/lookup.py)."
+  },
+  {
+   "id": "lookup",
+   "governs": "procedure/tasks.md job 3 (the yes/no tool)",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/lookup.py",
+     "check",
+     "../../grade4"
+    ]
+   ],
+   "outputs": [
+    "lookup/answers.json"
+   ],
+   "note": "The collecting side answers each question in lookup/answers.json, yes or no only; the command refuses anything else."
   },
   {
    "id": "dag",
-   "governs": "procedure/P.md \"Find skills by solving problems\", \"Where the graph starts\", \"The graph\", \"A skill isn't one problem's quirk\", \"When a combination is its own skill\", steps 3 and 4; procedure/guard.py; procedure/tasks.md \"What crosses between them\" (skills.json)",
+   "governs": "procedure/P.md steps 3 and 4; procedure/tasks.md \"What crosses between them\"",
    "run": [
     [
      "python3",
@@ -63,65 +81,8 @@
    ],
    "outputs": [
     "/content/grade4/dag.json",
-    "skill_forms.json",
-    "/content/grade4/skills.json",
-    "cases.json",
-    "quirks.json"
-   ]
-  },
-  {
-   "id": "problems",
-   "governs": "procedure/P.md \"A skill's problems\" (locked); P §7.18 rule 12",
-   "run": [
-    [
-     "python3",
-     "tools/problems.py"
-    ],
-    [
-     "python3",
-     "tools/gate_work.py"
-    ]
-   ],
-   "note": "Each skill's problems are written for it in problems/<node>.json (each problem's givens as a page writes them; a writer solves one first with `tools/problems.py solve <node> '<givens>'`) and its well-known wrong methods in wrong.py, each with its source. The tool works the skill's taught method on each problem with the skill side's solver, sorts the worked solutions by the graph's rules (procedure/dag.py Classifier), computes each problem's own prerequisites (procedure/prereqs.py), refuses a problem that is not this skill's, that is a sampled one, that a listed wrong method passes, or that repeats one, and reports the skill's cases no problem shows and a set short of POOL_PROBLEMS. It prints nothing of the skill side but the worked solutions of the writer's own givens. tools/gate_work.py then publishes each skill's most drags over its problems (gate_work.json), the only thing the puzzle task reads of the skills' problems.",
-   "outputs": [
-    "solved/*.json",
-    "gate_work.json"
-   ]
-  },
-  {
-   "id": "interfaces",
-   "governs": "procedure/P.md \"A skill's problems\", \"It must take the skill to pass\", \"How rarely guessing can pass\" (locked); P step 5; docs/theory/169 (how components fit inside each other); docs/theory/170 (how a skill's problems are posed on its component)",
-   "run": [
-    [
-     "npm",
-     "--prefix",
-     "../../../interfaces",
-     "run",
-     "-s",
-     "package-library",
-     "--",
-     "grade4"
-    ]
-   ],
-   "note": "One item per skill (scripts/package_library.ts): the skill's problems (solved/) posed on its component in the library (interfaces/src/library/grade4/, made one per skill by procedure/tasks.md job 4). Each problem's first worked solution is replayed on the component, one drop per step, and the replay is the worked example's script. A problem the component can't replay, an own step the component works out itself (note 163 test 2), and a skill whose posing a player without it passes more than MAX_GUESS of the time (engine/skillfree.ts) are listed in items.json findings.",
-   "outputs": [
-    "/interfaces/src/grade4/items.json"
-   ]
-  },
-  {
-   "id": "durations",
-   "governs": "note 166 (the typical player, in expectation); note 170 (a run's drags are its replay's drops); design.md A5 (the lesson, which problem comes up, when a review is due); each node's lesson and review minutes written into dag.json, rerun after the dag stage",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/durations.py",
-     "../../grade4"
-    ]
-   ],
-   "note": "durations.json (`klm`: the standard drag, Done and reading speed, each with its source) is a chosen input. Each skill's lesson and review minutes are the typical player's expected time over its item (procedure/durations.py); durations.out.json also holds each item's par for the game's pace rating.",
-   "outputs": [
-    "durations.out.json",
-    "/content/grade4/dag.json"
+    "skill_problems.json",
+    "/content/grade4/skills.json"
    ]
   }
  ]
