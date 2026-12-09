@@ -1,0 +1,59 @@
+{
+  "problem": "q42077cfa6b",
+  "solution": "s29bc42ae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADC right-angled at D: the square on AC equals the squares on AD and DC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADB right-angled at D: the square on AB equals the squares on AD and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the squares on AC and AB together equal twice the square on AD with the squares on DC and BD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC divided at D: the square on BC equals the squares on BD and DC together with twice the rectangle BD, DC",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the squares on BD and DC equal the square on BC less twice the rectangle BD, DC, so the squares on AC and AB together equal twice the square on AD with the square on BC less twice the rectangle BD, DC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the squares on AC and AB together with twice the rectangle BD, DC equal the square on BC together with twice the square on AD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

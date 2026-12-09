@@ -1,0 +1,77 @@
+{
+  "problem": "q482c2ee998",
+  "solution": "s88e053f6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "G, the middle point of the base BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a parallelogram on BG equal to the given area, on one side of BC",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "A, any point of the side of that parallelogram opposite BG, produced if need be; triangle ABC = the parallelogram = the given area, on the base BC double of BG between the same parallels",
+      "answers": "q01712a831b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "on A's side of BC the locus of the vertices of triangles on BC equal to triangle ABC is EF, drawn through A parallel to BC",
+      "answers": "q7829ffc294"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a parallelogram on BG equal to the given area, on the other side of BC",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "A', any point of the side of that parallelogram opposite BG, produced if need be; triangle A'BC = the given area",
+      "answers": "q01712a831b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "on the other side of BC the locus is E'F', drawn through A' parallel to BC",
+      "answers": "q7829ffc294"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "the locus of the vertex is the two straight lines EF and E'F' parallel to BC, one on each side of it"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "problem": "q6cc216354f",
+  "solution": "s65e88e55",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle HEF with FE produced to D, the exterior angle HED greater than the interior opposite angle EHF",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angle EHF equal to angle DHE, HE bisecting angle H: angle HED greater than angle DHE"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle HDE the angle at E greater than the angle at H: HD greater than DE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle HED with DE produced to F, the exterior angle HEF greater than the interior opposite angle DHE",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "angle DHE equal to angle EHF: angle HEF greater than angle EHF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle HFE the angle at E greater than the angle at H: HF greater than EF",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "problem": "q1171f9c275",
+  "solution": "s66016313",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the parallelogram lettered FECG; CE produced to B with EB equal to CE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "at B, with BC, angle CBA equal to the given angle D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "BA meeting GF produced at A; AC and AE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles AEC and AEB on the equal bases CE and EB between the parallels CB and GA: triangle AEC equal to triangle AEB",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle ABC double of triangle AEC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "parallelogram FECG and triangle AEC on the same base EC between the parallels EC and GA: FECG double of triangle AEC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle ABC equal to parallelogram FECG, with angle CBA equal to D"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s7"
+  ]
+}

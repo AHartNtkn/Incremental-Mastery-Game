@@ -1,0 +1,119 @@
+{
+  "problem": "q913ad7bde9",
+  "solution": "s9968a4b3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at D",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "the given square being the square on C: whether AD equals C or AD is greater than C",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "AD equal to C: the rectangle AD, DB, deficient by the square on DB, is the square on AD, equal to the square on C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "AD greater than C: DE drawn from D at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "DE made equal to C",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "ED produced to F with EF equal to DB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "the arc from the centre E at the distance EF meeting AB at G; EG joined, equal to EF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "the square GK described on GB and the rectangle AH completed, contained by AG and GH equal to GB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "AB bisected at D and divided unequally at G: the rectangle AG, GB with the square on DG equal to the square on DB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "angle EDG right: the square on EG equal to the squares on ED, DG",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10",
+        "s6",
+        "s7",
+        "s5"
+      ],
+      "produces": "the square on DB equal to the square on EF, that is on EG: the rectangle AG, GB with the square on DG equal to the squares on ED, DG; the square on DG taken from each: the rectangle AG, GB equal to the square on ED, that is on C"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s11"
+      ],
+      "produces": "the rectangle AH, which is the rectangle AG, GB, applied to AB deficient by the square GK and equal to the square on C"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s12"
+  ]
+}

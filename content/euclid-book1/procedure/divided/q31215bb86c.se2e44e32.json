@@ -1,0 +1,155 @@
+{
+  "problem": "q31215bb86c",
+  "solution": "se2e44e32",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "if EF is not equal to GH, either GH is greater or EF is greater",
+      "decides": [
+        "s2",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GH greater than EF: GK cut off from GH equal to EF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AK, KB, KD and AF joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AGK and AEF on the equal bases GK and EF, between the parallels EH and the one through A: triangle AGK equals triangle AEF",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DGK and CEF on the equal bases GK and EF, between the parallels EH and CD: triangle DGK equals triangle CEF",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles ABK and ABF on the base AB, between AB and EH: triangle ABK equals triangle ABF",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the quadrilateral ABKD, made of ABK, AGK and DGK, equals triangle ABC, made of ABF, AEF and CEF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC and ABD on the base AB between the same parallels: triangle ABC equals triangle ABD",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s2"
+      ],
+      "produces": "the quadrilateral ABKD equals triangle ABD, of which it is a part, K lying within it: impossible; GH is not greater than EF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EF greater than GH: EL cut off from EF equal to GH",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "AL, LB, LC and AH joined"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "triangles AEL and AGH on the equal bases EL and GH, between the parallels EH and the one through A: triangle AEL equals triangle AGH",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "triangles CEL and DGH on the equal bases EL and GH, between the parallels EH and CD: triangle CEL equals triangle DGH",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangles ABL and ABH on the base AB, between AB and EH: triangle ABL equals triangle ABH",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the quadrilateral ABLC, made of ABL, AEL and CEL, equals triangle ABD, made of ABH, AGH and DGH"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s8",
+        "s10"
+      ],
+      "produces": "the quadrilateral ABLC equals triangle ABC, of which it is a part, L lying within it: impossible; EF is not greater than GH"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s9",
+        "s16"
+      ],
+      "produces": "EF equals GH"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

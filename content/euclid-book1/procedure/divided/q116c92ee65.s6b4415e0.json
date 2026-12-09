@@ -1,0 +1,45 @@
+{
+  "problem": "q116c92ee65",
+  "solution": "s6b4415e0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "through P, EF parallel to AD or BC, meeting AB at E and DC at F: AEFD and EBCF parallelograms making up ABCD",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PA, PD joined; parallelogram AEFD and triangle APD on the same base AD, between the same parallels AD and EF: triangle APD half of AEFD",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PB, PC joined; parallelogram EBCF and triangle BPC on the same base BC, between the same parallels BC and EF: triangle BPC half of EBCF",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles APD and BPC together half of AEFD and EBCF together, that is half of ABCD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

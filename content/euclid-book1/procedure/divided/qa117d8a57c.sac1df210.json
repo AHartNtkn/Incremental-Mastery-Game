@@ -1,0 +1,33 @@
+{
+  "problem": "qa117d8a57c",
+  "solution": "sac1df210",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle EAB, EB is less than EA, AB together",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EF equals EB, so EF is less than EA, AB together; AF, EF less EA, is less than AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AH equals AF, sides of the square AFGH; so AH is less than AB, and H, taken in AB from A, lies between A and B"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

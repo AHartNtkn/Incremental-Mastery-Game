@@ -1,0 +1,41 @@
+{
+  "problem": "q3b8a4d0d72",
+  "solution": "sfd68741f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD... the polygon; its sides not all equal, so two adjacent sides AB, BC are unequal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC joined; the isosceles triangle ADC on AC, on the side of B, equal to triangle ABC",
+      "answers": "q19a5edc923"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ADC and ABC equal on the base AC, ADC isosceles and ABC not: AD, DC together less than AB, BC",
+      "answers": "q8bda9da4ad"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "ADC put in place of ABC: a polygon with as many sides, of equal area to ABCD..., with a less perimeter"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

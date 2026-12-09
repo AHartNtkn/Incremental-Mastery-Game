@@ -1,0 +1,49 @@
+{
+  "problem": "q49d9d2f47e",
+  "solution": "scffbeda7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on CD = rectangles CD, DB and DC, CB together (CD divided at B)",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangle DC, CB = rectangle CB, BD together with the square on CB (DC divided at B)",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC = CB, so rectangle CB, DB = rectangle AC, DB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "square on CD = rectangles CD, DB and AC, DB together with the square on CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "rectangles CD, DB and AC, DB together = rectangle AD, DB (AD divided at C), so the square on CD = rectangle AD, DB together with the square on CB",
+      "answers": "qe810ceb805"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

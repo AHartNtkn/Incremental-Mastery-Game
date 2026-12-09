@@ -1,0 +1,51 @@
+{
+  "problem": "qfc5c22ebd8",
+  "solution": "s9a2ed965",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the parallelogram lettered ABCD; the circle with centre B and radius BA meeting DC produced at E; BE joined, BE equal to AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AF through A parallel to BE, meeting DC produced at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABEF a parallelogram: AF equal to BE and EF equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AB, BE, EF, FA all equal: ABEF a rhombus"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "parallelograms ABEF and ABCD on the same base AB between the parallels AB and DE: ABEF equal to ABCD",
+      "answers": "qa4b229490f"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "problem": "q3e52425848",
+  "solution": "se8b15c0b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle ABCD",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BO joined and produced to meet the circle at A: BA a diameter, A in the segment BAD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "AD joined and produced to meet EBF at F"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g3"
+      ],
+      "produces": "angle BAD, an angle in the segment BAD, equal to angle FBD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangles ABF and BDF, angle BAF equal to angle DBF and angle BFD common: the third angles ABF and BDF equal",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ADB, in the semicircle on BA, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "angles ADB and BDF together equal to two right angles, AF being a straight line; so BDF a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angle ABF a right angle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "EBF at right angles to the diameter BA at its end B: EBF touches the circle at B",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

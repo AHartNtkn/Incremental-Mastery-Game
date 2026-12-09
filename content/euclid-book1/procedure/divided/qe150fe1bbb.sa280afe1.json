@@ -1,0 +1,62 @@
+{
+  "problem": "qe150fe1bbb",
+  "solution": "sa280afe1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AF drawn from A perpendicular to CD, F on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AF produced through F to G with FG equal to AF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "GB joined, meeting CD at E; AE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AFE and GFE with AF equal to GF, FE common, the angles at F right: angle AEF equal to angle GEF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "GEB one straight line cutting CD at E: angle BED equal to angle GEF (F on the side of C)",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AEC equal to angle BED: AE and EB equally inclined to CD"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

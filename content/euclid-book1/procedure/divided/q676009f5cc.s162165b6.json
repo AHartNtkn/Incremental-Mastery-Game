@@ -1,0 +1,21 @@
+{
+  "problem": "q676009f5cc",
+  "solution": "s162165b6",
+  "steps": [
+    {"id": "t1", "works_on": [],
+     "produces": "a triangle ABC in which neither angle BAC nor angle BCA is a right angle, and angle BAC is less than angle BCA"},
+    {"id": "t2", "works_on": ["t1"],
+     "produces": "the circle with centre B and radius BC"},
+    {"id": "t3", "works_on": ["t1", "t2"],
+     "produces": "the point D, other than C, where the circle cuts AC, lying between A and C"},
+    {"id": "t4", "works_on": ["t3"],
+     "produces": "the straight line BD; the triangle ABD"},
+    {"id": "t5", "works_on": ["t2", "t3", "t4"],
+     "produces": "BD equal to BC, both being radii of the circle"},
+    {"id": "t6", "works_on": ["given:g1", "t1", "t4", "t5"],
+     "produces": "triangles ABC and ABD with side AB common, BC equal to BD, and angle BAC common, opposite BC in the one and BD in the other: two sides and an angle opposite one pair of them equal"},
+    {"id": "t7", "works_on": ["t3", "t4"],
+     "produces": "triangle ABD is a part of triangle ABC (AD less than AC), so the two triangles are not equal"}
+  ],
+  "answer": ["t6", "t7"]
+}

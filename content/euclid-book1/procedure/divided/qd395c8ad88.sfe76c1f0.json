@@ -1,0 +1,122 @@
+{
+  "problem": "qd395c8ad88",
+  "solution": "sfe76c1f0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC any triangle on the given base BC with AB exceeding AC by the given difference"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC bisected at D, a fixed point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AH bisecting the vertical angle BAC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "CG perpendicular from C to AH, produced to meet AB at E",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BR perpendicular from B to AH, produced to meet AC produced at F",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AGE and AGC, AG common, the angles at A equal and the angles at G right: EG equal to GC and AE equal to AC",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "BE, the excess of AB over AE, equal to the given difference"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangles ARB and ARF, AR common, the angles at A equal and the angles at R right: BR equal to RF and AF equal to AB",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "CF, the excess of AF over AC, equal to the given difference"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "in triangle BCE, DG joins the middle points of CB and CE: DG parallel to BE and half of it, half the given difference",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s8",
+        "s9"
+      ],
+      "produces": "in triangle CBF, DR joins the middle points of BC and BF: DR parallel to CF and half of it, half the given difference",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s10",
+        "s11"
+      ],
+      "produces": "G and R lie on the circle with centre D, the middle point of the base, and radius half the given difference"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s12"
+      ],
+      "produces": "conversely, from a point G of that circle, CG produced to E with GE equal to CG gives BE equal to twice DG, the given difference; the perpendicular to CG at G meets BE produced at A with AE equal to AC, so AB less AC is the given difference and G is the foot for triangle ABC, wherever that construction gives a triangle (and likewise for R)"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s13"
+  ]
+}

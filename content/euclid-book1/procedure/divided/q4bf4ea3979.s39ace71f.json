@@ -1,0 +1,86 @@
+{
+  "problem": "q4bf4ea3979",
+  "solution": "s39ace71f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "P, where the tangents PS and PT meet, S and T their points of contact; PS = PT",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OS, OT, OP joined; angle SPO = angle TPO, triangles OSP and OTP having PS = PT, OP common and OS = OT, radii",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "ST joined, cutting OP at Q; angle PSQ = angle PTQ, the base angles of triangle PST with PS = PT",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle SQP = angle TQP, the third angles of triangles SPQ and TPQ",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "SQP and TQP are equal adjacent angles, so each is right: ST is at right angles to OP"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle OSP is a right angle, PS touching the circle at S",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "OQ.OP = square on OS, SQ being the perpendicular from the right angle on the hypotenuse OP of triangle OSP",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s6",
+        "s8"
+      ],
+      "produces": "Q, on OP on the same side of O as P with OQ.OP = square on the radius, is the inverse of P, and ST is at right angles to the diameter through P at Q: ST is the polar of P, so P and ST are pole and polar"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

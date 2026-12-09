@@ -1,0 +1,145 @@
+{
+  "problem": "q46ee97294d",
+  "solution": "sb49267da",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the circle DEF",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "FG cut off from the radius DF equal to the radius AC: DG the difference of the radii",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the circle DGH with centre D and radius DG"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AH from A touching the circle DGH at H",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5",
+        "given:g1"
+      ],
+      "produces": "DH joined and produced to E on the circle DEF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "AB from A parallel to DE, towards the same parts, meeting the circle ABC at B",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "EB joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle DHA a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "angle EHA a right angle, DHE being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "HE equal to AB: HE is DE less DH, that is DF less DG, that is FG, equal to AC, equal to AB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s8",
+        "s11"
+      ],
+      "produces": "ABEH a parallelogram: AB and HE equal and parallel, so BE equal and parallel to AH",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12"
+      ],
+      "produces": "all the angles of ABEH right angles",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s6",
+        "s13"
+      ],
+      "produces": "EB at right angles to the radius DE at E, so it touches the circle DEF",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s7",
+        "s13"
+      ],
+      "produces": "EB at right angles to the radius AB at B, so it touches the circle ABC",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s14",
+    "s15"
+  ]
+}

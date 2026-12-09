@@ -1,0 +1,58 @@
+{
+  "problem": "q53832865d5",
+  "solution": "s44b1440e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the isosceles triangle lettered ABC with AB equal to AC: angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ABC and ACB together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle ACB, equal to ABC, less than a right angle: acute"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "BE the perpendicular from B on AC: the square on AB together with twice the rectangle AC, CE equal to the squares on BC and AC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to AC: the square on AB equal to the square on AC",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the rectangle AC, CE equal to the square on BC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

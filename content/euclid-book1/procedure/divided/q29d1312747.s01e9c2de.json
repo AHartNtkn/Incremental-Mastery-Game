@@ -1,0 +1,210 @@
+{
+  "problem": "q29d1312747",
+  "solution": "s01e9c2de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC any triangle on the given base BC with AB, AC together equal to the given sum; D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BA produced beyond A; HG through A bisecting the exterior vertical angle between AC and BA produced, G on the side of C",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CG perpendicular from C to HG, produced to meet BA produced at E: angle CAG equal to angle GAE",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles CAG and EAG with AG common, angle CAG equal to angle EAG and the angles at G right: CA equal to AE and CG equal to GE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BE, made of BA and AE, equal to BA and AC together: BE equal to the given sum"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle CBE with D and G the middle points of CB and CE: DG half of BE, half the given sum",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BH perpendicular from B to HG, produced to meet CA produced at F",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BE and HG cutting at A: angle BAH equal to angle GAE",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "CF and HG cutting at A: angle FAH equal to angle CAG",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s2"
+      ],
+      "produces": "triangles BAH and FAH with AH common, angle BAH equal to angle FAH and the angles at H right: BA equal to AF and BH equal to HF",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "CF, made of CA and AF, equal to CA and AB together: CF equal to the given sum"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s10",
+        "s11"
+      ],
+      "produces": "triangle BCF with D and H the middle points of BC and BF: DH half of CF, half the given sum",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s12"
+      ],
+      "produces": "every foot G or H lies on the circle with centre D, the middle point of the base, and radius half the given sum"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "G any point of that circle; CG produced to E with GE equal to CG",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s1"
+      ],
+      "produces": "triangle CBE with D and G the middle points of CB and CE: DG half of BE, so BE equal to the given sum",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "from G a straight line at right angles to CE, meeting BE at A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s16"
+      ],
+      "produces": "triangles CGA and EGA with CG, GA equal to EG, GA and the angles at G right: AC equal to AE and angle CAG equal to angle EAG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s15",
+        "s17"
+      ],
+      "produces": "AB, AC together equal to BE, the given sum: ABC a triangle on the base with the given sum, AG bisecting its exterior vertical angle CAE and CG perpendicular to AG: G is a foot from C"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "H any point of that circle; BH produced to F with HF equal to BH",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s19",
+        "s1"
+      ],
+      "produces": "triangle BCF with D and H the middle points of BC and BF: DH half of CF, so CF equal to the given sum",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "from H a straight line at right angles to BF, meeting CF at A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19",
+        "s21"
+      ],
+      "produces": "triangles BHA and FHA with BH, HA equal to FH, HA and the angles at H right: AB equal to AF and angle BAH equal to angle FAH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s20",
+        "s22"
+      ],
+      "produces": "AB, AC together equal to CF, the given sum: ABC a triangle on the base with the given sum, AH bisecting its exterior vertical angle BAF and BH perpendicular to AH: H is a foot from B"
+    }
+  ],
+  "answer": [
+    "s13",
+    "s18",
+    "s23"
+  ]
+}

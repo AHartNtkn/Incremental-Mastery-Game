@@ -1,0 +1,106 @@
+{
+  "problem": "q365a4640e4",
+  "solution": "s858037e1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "if angle BGC is not equal to angle EHF, which of them is the greater",
+      "decides": [
+        "s2",
+        "s5"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BGC supposed the greater: at G with GB the angle BGK equal to angle EHF, K on the arc BC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "equal angles BGK, EHF at the centres of equal circles: arc BK equal to arc EF",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "arc BK equal to arc BC (arc EF being equal to arc BC), the less to the greater: impossible, so BGC is not greater than EHF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EHF supposed the greater: at H with HE the angle EHL equal to angle BGC, L on the arc EF",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "equal angles EHL, BGC at the centres of equal circles: arc EL equal to arc BC",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "arc EL equal to arc EF, the less to the greater: impossible, so EHF is not greater than BGC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "angle BGC equal to angle EHF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle BAC half of angle BGC, on the same arc BC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle EDF half of angle EHF, on the same arc EF",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BAC equal to angle EDF, halves of equal angles"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s11"
+  ]
+}

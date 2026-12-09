@@ -1,0 +1,103 @@
+{
+  "problem": "q852c492412",
+  "solution": "s48d5c71f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "the inscribed equilateral triangle lettered ABD; BC joined and produced to meet the circumference at E; AE, AC and DC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the equal chords AB, BD, DA cut off equal arcs: the arc AED one third of the circumference",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABC and DBC with AB equal to DB, BC common and CA equal to CD: angle ABE equal to angle DBE",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the equal angles ABE and DBE at the circumference stand on equal arcs AE and ED: the arc AE one sixth of the circumference",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "the arc AE equal to the arc cut off by a side of the inscribed hexagon: AE equal to the side of the hexagon",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "the side of the inscribed hexagon equal to the radius: AE equal to EC",
+      "answers": "q5a3aa2a16a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "BE double of EC, so of AE: the square on BE four times the square on AE",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle BAE, in the semicircle on BE, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the square on BE equal to the squares on AB and AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10",
+        "s6"
+      ],
+      "produces": "taking the square on AE from both: the square on AB, the side of the triangle, three times the square on AE, the side of the hexagon"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

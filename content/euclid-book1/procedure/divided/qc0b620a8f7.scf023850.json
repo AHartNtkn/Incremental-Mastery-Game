@@ -1,0 +1,21 @@
+{
+  "problem": "qc0b620a8f7",
+  "solution": "scf023850",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "qac5d1a7d69",
+     "produces": "BE perpendicular to CD, E its foot"},
+    {"id": "t2", "works_on": ["t1"],
+     "produces": "BE produced to F with EF equal to BE"},
+    {"id": "t3", "works_on": ["given:g1", "given:g2", "t2"],
+     "produces": "the straight line AF, meeting CD at P"},
+    {"id": "t4", "works_on": ["t3", "given:g2"],
+     "produces": "the straight line BP"},
+    {"id": "t5", "works_on": ["t1", "t2", "t3", "t4"], "answers": "q937ccc267d",
+     "produces": "in triangles BEP and FEP (BE equal to FE, EP common, the right angles BEP and FEP equal): angle BPE equal to angle FPE"},
+    {"id": "t6", "works_on": ["t3"], "answers": "q6f8c3b3ad0",
+     "produces": "AF and CD cutting at P: angle APC equal to the vertically opposite angle FPD"},
+    {"id": "t7", "works_on": ["t5", "t6"],
+     "produces": "angle APC equal to angle BPD: AP and BP make equal angles with CD"}
+  ],
+  "answer": ["t3", "t7"]
+}

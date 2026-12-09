@@ -1,0 +1,71 @@
+{
+  "problem": "q6b65b69dda",
+  "solution": "s7adc2013",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EF meeting KL at G and CD at H, angles KGH and GHC together less than two right angles; KL and CD either parallel, or meeting towards L and D, or meeting towards K and C",
+      "decides": [
+        "s2",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "if KL and CD were parallel, angles KGH and GHC would together equal two right angles: not so, so they are not parallel",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles KGH and HGL together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles CHG and GHD together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "the four angles together equal four right angles, and KGH, CHG together less than two: HGL and GHD together greater than two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "if KL and CD met towards L and D, angles LGH and GHD would be two angles of a triangle, so together less than two right angles: not so, so they do not meet towards L and D",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "KL and CD, produced, meet towards K and C, on the side of the angles less than two right angles"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

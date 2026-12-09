@@ -1,0 +1,62 @@
+{
+  "problem": "q212e18c27b",
+  "solution": "se6890b51",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the given lines AB and AC meeting at A; CA produced to F; angle BAF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AG bisecting angle BAF: angle FAG equal to angle GAB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "through the given point P a straight line parallel to AG, meeting AB at B and AC at C",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "exterior angle FAG equal to interior opposite angle ACP",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "alternate angles GAB and ABC equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ACP equal to angle ABC: the line through P equally inclined to AB and AC"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

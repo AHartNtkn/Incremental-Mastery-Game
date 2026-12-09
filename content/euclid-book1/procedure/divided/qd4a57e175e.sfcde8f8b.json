@@ -1,0 +1,52 @@
+{
+  "problem": "qd4a57e175e",
+  "solution": "sfcde8f8b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD bisecting angle BAC, meeting BC at D",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE cut off from AC equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE joined: triangles BAD, EAD with BA equal to EA, AD common, angle BAD equal to angle EAD, so angle ABD equal to angle AED",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle EDC, the exterior angle AED greater than the interior opposite angle ECD, that is ACB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC (ABD) greater than angle ACB"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

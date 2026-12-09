@@ -1,0 +1,48 @@
+{
+  "problem": "q376f2ef28d",
+  "solution": "s7fd61172",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQRSXY the figure, of six sides, inscribed in the circle; RY joined: the quadrilaterals PQRY and RSXY inscribed in the circle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in PQRY: angles YPQ, YRQ together two right angles, equal to angles PQR, PYR together",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in RSXY: angles YRS, YXS together two right angles, equal to angles RSX, RYX together",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "by addition, angle R being YRQ with YRS and angle Y being PYR with RYX: angles P, R, X together four right angles, equal to angles Q, S, Y together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "for any even number of sides, 2n: the last corner joined to the third, fifth, and so on up to the (2n-3)th corner, cutting the figure into n-1 inscribed quadrilaterals; by the same addition the first, third, fifth and so on angles together 2(n-1) right angles, equal to the second, fourth, sixth and so on together"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

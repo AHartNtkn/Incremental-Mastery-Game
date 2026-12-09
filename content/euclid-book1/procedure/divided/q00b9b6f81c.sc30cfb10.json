@@ -1,0 +1,64 @@
+{
+  "problem": "q00b9b6f81c",
+  "solution": "sc30cfb10",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "O the centre of the circle about the triangle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "X the middle point of PO'",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "N the middle point of OO'",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "N is the centre of the circle through the middle points of the sides and the feet of the perpendiculars; its radius is half the radius of the circle about the triangle",
+      "answers": "q4d8da1ac02"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle O'OP, NX (joining the middle points of O'O and O'P) is parallel to OP and half of it",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "given:g3"
+      ],
+      "produces": "OP is the radius of the circle about the triangle, P being on it; so NX equals half that radius, the radius of the circle with centre N; so X lies on that circle"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

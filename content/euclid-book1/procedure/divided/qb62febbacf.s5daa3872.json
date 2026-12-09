@@ -1,0 +1,52 @@
+{
+  "problem": "qb62febbacf",
+  "solution": "s5daa3872",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE drawn through A parallel to DC, meeting BC produced at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "DE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles EDC and ADC, on the same base DC and between the same parallels DC and AE, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "adding triangle DBC to each: triangle DBE equals triangle ABC"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s7c33e0d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F any point within the figure, joined to each of its angular points: the figure divided into as many triangles as it has sides, each with vertex F and a side of the figure as base"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of one of these triangles together equal to two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of each other triangle together equal to two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "all the angles of the triangles together equal to twice as many right angles as the figure has sides"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles at F, made by the straight lines meeting there, together equal to four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the angles of the triangles are the interior angles of the figure together with the angles at F: the interior angles together with four right angles equal to twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

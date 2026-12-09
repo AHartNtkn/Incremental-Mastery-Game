@@ -1,0 +1,110 @@
+{
+  "problem": "qdfc2eed51e",
+  "solution": "se07d1ac5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB joined; D its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "DC joined and produced if need be, P the point where it meets the circumference on the same side of C as D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "Q any other point of the circumference; AQ, BQ, DQ, AP, BP joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle APB with PD to the middle point of AB: the squares on AP, BP equal twice the square on AD with twice the square on DP",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangle AQB with QD to the middle point of AB: the squares on AQ, BQ equal twice the square on AD with twice the square on DQ",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "whether D is without the circle or within it",
+      "decides": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s3",
+        "s4"
+      ],
+      "produces": "D without the circle: DP, the part outside the circle of the line from D through the centre, less than DQ",
+      "answers": "q27e68c6f0b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s3",
+        "s4"
+      ],
+      "produces": "D within the circle: DP, the remaining part of the diameter through D, less than DQ",
+      "answers": "q99328315b7"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the square on DP less than the square on DQ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s10"
+      ],
+      "produces": "the squares on AP, BP together less than the squares on AQ, BQ, for any other point Q: P is the point asked"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s11"
+  ]
+}

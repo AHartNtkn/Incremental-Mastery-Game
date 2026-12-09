@@ -1,0 +1,19 @@
+{
+  "problem": "q4acb0372e5",
+  "solution": "scbc11cb8",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "qc6026cae6b",
+     "produces": "the perpendiculars to AB and AC from their middle points Z and Y meeting at O"},
+    {"id": "t2", "works_on": ["given:g2", "t1"], "answers": "q937ccc267d",
+     "produces": "OA, OC joined; triangles OYA and OYC with YA equal to YC, OY common, the right angles at Y equal: OA equal to OC"},
+    {"id": "t3", "works_on": ["given:g2", "t1"], "answers": "q937ccc267d",
+     "produces": "OB joined; triangles OZA and OZB with ZA equal to ZB, OZ common, the right angles at Z equal: OA equal to OB"},
+    {"id": "t4", "works_on": ["t2", "t3"],
+     "produces": "OB equal to OC"},
+    {"id": "t5", "works_on": ["given:g2", "t1", "t4"], "answers": "q1b02661305",
+     "produces": "OX joined, X the middle point of BC; triangles OXB and OXC with BX equal to CX, XO common, OB equal to OC: angle OXB equal to angle OXC"},
+    {"id": "t6", "works_on": ["t5"],
+     "produces": "the equal adjacent angles OXB and OXC right angles: OX the perpendicular to BC from its middle point, so the three perpendiculars meet at O"}
+  ],
+  "answer": ["t6"]
+}

@@ -1,0 +1,160 @@
+{
+  "problem": "q23466a5d32",
+  "solution": "sba2b82c6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "X the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "XO perpendicular from X to PQ, O its foot: the point claimed",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "the two tangents from O to the circle, OS one of them, S its point of contact",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "M any other point of PQ; the two tangents from M, MY one of them, Y its point of contact",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "XS joined: XS perpendicular to OS",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "XY joined: XY perpendicular to MY",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "XM joined; triangle XOM right-angled at O: square on XM equal to squares on XO, OM",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle XYM right-angled at Y: square on XM equal to squares on XY, YM",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle XSO right-angled at S: square on XO equal to squares on XS, SO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "XS equal to XY, radii: square on MY equal to squares on OS, OM, so MY greater than OS"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s10"
+      ],
+      "produces": "YZ cut off from YM equal to OS; XZ joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s6",
+        "s11"
+      ],
+      "produces": "triangles XSO and XYZ with XS equal to XY, SO equal to YZ, the angles at S and Y right: angle SOX equal to angle YZX",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "triangle XZM with MZ produced to Y: exterior angle YZX greater than angle ZMX",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "angle SOX greater than angle YMX"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "XO bisects the angle between the tangents from O: that angle twice angle SOX",
+      "answers": "qaeb03f0b24"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "XM bisects the angle between the tangents from M: that angle twice angle YMX",
+      "answers": "qaeb03f0b24"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "the tangents from O contain a greater angle than those from any other point M of PQ: O the point required"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

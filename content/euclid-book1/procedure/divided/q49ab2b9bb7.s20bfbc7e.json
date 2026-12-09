@@ -1,0 +1,96 @@
+{
+  "problem": "q49ab2b9bb7",
+  "solution": "s20bfbc7e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the centre of the circle of the arc through C",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the centre of the circle of the arc through B",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the segments equal, on the same chord XY: the two circles equal, PC equal to QB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "the circles cut at X and Y: PQ bisects XY at right angles, so passes through its middle point A",
+      "answers": "q2d8598c31f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles PAX and QAX right-angled at A, PX equal to QX, AX common: PA equal to QA",
+      "answers": "q9b5c254425"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "PQ and BC cutting at A: angle PAC equal to angle QAB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "PA at right angles to XY, C on the other side of XY from P: angle PAC obtuse"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in triangle PAC the angles at A and C together less than two right angles: angle PCA acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle QAB, equal to PAC, obtuse: in triangle QAB angle QBA acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles PAC and QAB: PA equal to QA, PC equal to QB, the angles at A equal, the angles at C and B both acute: AC equal to AB",
+      "answers": "q70957cc76d"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

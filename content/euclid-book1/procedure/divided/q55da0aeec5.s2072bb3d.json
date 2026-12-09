@@ -1,0 +1,76 @@
+{
+  "problem": "q55da0aeec5",
+  "solution": "s2072bb3d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of the base BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD joined, A the vertex of any triangle ABC of the kind given"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the squares on AB and AC together equal twice the square on BD with twice the square on AD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BD, half the given base, is of fixed length, so twice the square on BD is fixed"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "twice the square on DA equals the given sum less twice the square on BD, so is fixed, and DA is of fixed length"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "D is a fixed point and DA a fixed length: A lies on the circle with centre D and radius DA"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4",
+        "s6"
+      ],
+      "produces": "for any point A' of that circle, the squares on A'B and A'C together equal twice the square on BD with twice the square on DA', which is the given sum",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the locus of the vertex is the circle with centre D, the middle point of the base, and radius DA"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

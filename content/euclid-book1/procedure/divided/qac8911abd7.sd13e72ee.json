@@ -1,0 +1,166 @@
+{
+  "problem": "qac8911abd7",
+  "solution": "sd13e72ee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AB a diameter: a straight line through O ending both ways in the circumference"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "CD a second diameter, through O, other than AB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the straight line at A at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the straight line at B at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the straight line at C at right angles to CD",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the straight line at D at right angles to CD",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the line at A touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the line at B touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "the line at C touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "the line at D touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "P, Q, R, S the points where the four lines meet: quadrilateral PQRS with PQ through A, RS through B, PS through C, QR through D"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5",
+        "s12"
+      ],
+      "produces": "PQ parallel to RS, the angles they make with AB at A and B together equal to two right angles",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7",
+        "s12"
+      ],
+      "produces": "PS parallel to QR, the angles they make with CD at C and D together equal to two right angles",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "PQRS described about the circle: PQ and RS together equal to QR and SP together",
+      "answers": "qa92464565b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "PQRS a parallelogram: PQ equal to RS, QR equal to SP",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "PQ, QR, RS, SP all equal: PQRS a rhombus"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s17"
+  ]
+}

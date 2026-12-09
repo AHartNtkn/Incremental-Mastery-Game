@@ -1,0 +1,19 @@
+{
+  "problem": "q5ac8c5c05a",
+  "solution": "s59047519",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "ABC the triangle; the circle described about it", "answers": "qbeb466fa00"},
+    {"id": "s2", "works_on": ["given:g2", "s1"], "produces": "AD the bisector of angle BAC meeting BC at D, produced to meet the circle at E"},
+    {"id": "s3", "works_on": ["s1"], "produces": "AF cut off from AB equal to AC", "answers": "q3bb437485e"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "triangles AFD and ACD: AF equal to AC, AD common, angle FAD equal to angle CAD: angle AFD equal to angle ACD", "answers": "q937ccc267d"},
+    {"id": "s5", "works_on": ["s1", "s2"], "produces": "angle ACB equal to angle AEB, in the same segment ACEB", "answers": "q111a76fea5"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "angle AFD equal to angle AEB"},
+    {"id": "s7", "works_on": ["s3", "s6"], "produces": "quadrilateral FBED with its exterior angle AFD at F equal to its interior opposite angle BED: a circle passes through F, B, E, D"},
+    {"id": "s8", "works_on": ["s2", "s3", "s7"], "produces": "A without that circle, AFB and ADE cutting it: rectangle BA, AF equal to rectangle EA, AD", "answers": "q9c30ac0e4f"},
+    {"id": "s9", "works_on": ["s3", "s8"], "produces": "rectangle BA, AF equal to rectangle AB, AC"},
+    {"id": "s10", "works_on": ["s2"], "produces": "EA divided at D: rectangle EA, AD equal to the square on AD together with rectangle AD, DE", "answers": "qae21c05108"},
+    {"id": "s11", "works_on": ["s1", "s2"], "produces": "chords AE and BC of the circle about ABC cutting at D: rectangle AD, DE equal to rectangle BD, DC", "answers": "qf995e6b819"},
+    {"id": "s12", "works_on": ["s8", "s9", "s10", "s11"], "produces": "rectangle AB, AC equal to the square on AD together with rectangle BD, DC"}
+  ],
+  "answer": ["s12"]
+}

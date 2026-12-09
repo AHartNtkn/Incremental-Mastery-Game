@@ -1,0 +1,183 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s495b9558",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square ABFG on AB, on the side of AB away from C",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CA and AG in one straight line (angles CAB and BAG both right)",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FD cut off from FG equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "GK cut off from GA equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "square GKEH on GK",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "HG and GF in one straight line (angles HGK and KGF both right)",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "CK equal to AG (CA equal to KG, AK added to each)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "DH equal to GF (DF equal to GH, GD added to each)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8"
+      ],
+      "produces": "BA, CK, DH, BF all equal"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle CKE a right angle (adjacent to the right angle EKG, C, K, G in one straight line)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s9",
+        "s10"
+      ],
+      "produces": "CE joined: triangles BAC, CKE with BA equal to CK, AC equal to KE, right angles BAC, CKE: equal in all respects, BC equal to CE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s6",
+        "s9"
+      ],
+      "produces": "ED joined: triangles BAC, DHE with BA equal to DH, AC equal to HE, right angles BAC, DHE: equal in all respects, BC equal to ED",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3",
+        "s9"
+      ],
+      "produces": "DB joined: triangles BAC, BFD with BA equal to BF, AC equal to FD, right angles BAC, BFD: equal in all respects, BC equal to DB, angle CBA equal to angle DBF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "BC, CE, ED, DB all equal: CEDB equilateral"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s13"
+      ],
+      "produces": "angle CBD equal to angle ABF (angle ABD added to the equal angles CBA, DBF), a right angle"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "CEDB, its opposite sides equal, a parallelogram",
+      "answers": "q5ac67f79bc"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "CEDB a parallelogram with a right angle and all sides equal: all its angles right, the square on BC",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s17"
+      ],
+      "produces": "square CEDB made up of triangles BAC, CKE and figure AKEDB, so equal to triangles DFB, EHD with figure AKEDB"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s1",
+        "s5",
+        "s18"
+      ],
+      "produces": "triangles EHD, DFB with figure AKEDB make up squares EHGK and AGFB: square on BC equal to squares on AC and AB"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

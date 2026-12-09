@@ -1,0 +1,92 @@
+{
+  "problem": "qe9583868b2",
+  "solution": "s3e3a55c9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the figure ABCDE; DB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CG through C parallel to DB, meeting AB produced at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DG joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "EF through E parallel to AD, meeting BA produced at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "DF joined: the triangle FDG"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DGB and DCB on the same base DB between the parallels DB and GC: triangle DGB equals triangle DCB",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles AFD and AED on the same base AD between the parallels AD and FE: triangle AFD equals triangle AED",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles AFD and BGD together equal triangles AED and BCD together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s3",
+        "s6"
+      ],
+      "produces": "adding triangle ADB to both: triangle FDG equals the figure ABCDE"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "problem": "q4baa3c49e9",
+  "solution": "sfdce2ef7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "supposition, to be refuted: the first straight line, meeting the circle at its point, does not touch the circle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "a straight line through the point of meeting touching the circle, different from the first line",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "angle between the touching line and the cutting line equal to the angle in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g3"
+      ],
+      "produces": "the touching line and the first line pass through the same point and make equal angles, on the same side, with the cutting line"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "two different straight lines cannot do so (one angle would be part of the other and equal to it), so the supposition fails: the first straight line touches the circle"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

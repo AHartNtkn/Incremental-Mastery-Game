@@ -1,0 +1,29 @@
+{
+  "problem": "q6bb06ef787",
+  "solution": "s7bedba8c",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g2"], "answers": "q1b4feb2b96",
+     "produces": "half the given difference of the base angles"},
+    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "qde226eb266",
+     "produces": "BC the given base; CE drawn with angle BCE equal to half the given difference"},
+    {"id": "t3", "works_on": ["t2"], "answers": "qf1d9fb3b5f",
+     "produces": "CF perpendicular to CE at C"},
+    {"id": "t4", "works_on": ["given:g1", "given:g3", "t3"], "answers": "q438a39e33b",
+     "produces": "BF from B to CF equal to the given sum of the sides"},
+    {"id": "t5", "works_on": ["t2", "t4"],
+     "produces": "D, the point where BF meets CE"},
+    {"id": "t6", "works_on": ["t4", "t5"], "answers": "q56f9d57619",
+     "produces": "A the middle point of DF; AC joined; the triangle ABC on the base BC"},
+    {"id": "t7", "works_on": ["t3", "t6"], "answers": "q696f23aee7",
+     "produces": "in triangle DCF, right-angled at C, AD, AC, AF equal"},
+    {"id": "t8", "works_on": ["given:g3", "t4", "t7"],
+     "produces": "AB and AC together equal to AB and AF together, that is BF, the given sum"},
+    {"id": "t9", "works_on": ["t7"], "answers": "qe1d9187530",
+     "produces": "angle ACD equal to angle ADC"},
+    {"id": "t10", "works_on": ["t5"], "answers": "qeee1e1bdd8",
+     "produces": "in triangle DBC, the exterior angle ADC equal to angles DBC and DCB together, that is angle ABC with angle BCE"},
+    {"id": "t11", "works_on": ["t2", "t9", "t10"],
+     "produces": "angle ACB, made of angles ACD and DCB, equal to angle ABC with twice angle BCE: angle ACB exceeds angle ABC by the given difference"}
+  ],
+  "answer": ["t6", "t8", "t11"]
+}

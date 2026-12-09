@@ -1,0 +1,136 @@
+{
+  "problem": "q111a76fea5",
+  "solution": "s76fa7cb3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle ABGD; F its centre",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "BAD and BED the angles in the segment BAED; whether the segment is greater than a semicircle",
+      "decides": [
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "segment greater than a semicircle: BF and DF joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BFD at the centre and angle BAD at the circumference on the arc BGD: angle BFD double of angle BAD",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BFD at the centre and angle BED at the circumference on the arc BGD: angle BFD double of angle BED",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BAD equals angle BED"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "segment not greater than a semicircle: AF joined and produced to meet the circumference at C; CE joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the segments BAEC and CAED each greater than a semicircle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "BF joined: angle BFC at the centre and angle BAC at the circumference on the arc BC: angle BFC double of angle BAC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BFC at the centre and angle BEC at the circumference on the arc BC: angle BFC double of angle BEC",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BAC equals angle BEC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "DF joined: angle CFD at the centre and angle CAD at the circumference on the arc CD: angle CFD double of angle CAD",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle CFD at the centre and angle CED at the circumference on the arc CD: angle CFD double of angle CED",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "angle CAD equals angle CED"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "the whole angle BAD equals the whole angle BED"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s15"
+  ]
+}

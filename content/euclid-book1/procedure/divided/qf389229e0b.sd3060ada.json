@@ -1,0 +1,96 @@
+{
+  "problem": "qf389229e0b",
+  "solution": "sd3060ada",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the point bisecting AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE drawn from the end B at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "C the side of the given square; BE cut off equal to C",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "ED joined; the circle with centre D and radius DE meets AB produced at G: DG equal to DE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square BGHK described on BG: GH equal to GB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "through A a straight line parallel to GH meeting HK produced at L: the rectangle AGHL (AH) on AG, applied to AB and exceeding the rectangle on AB by the square BGHK",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AB bisected at D and produced to G: the rectangle AG, GB together with the square on DB equal to the square on DG",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangle DBE, right-angled at B: the square on DE equal to the squares on EB and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "the square on DG equal to the square on DE; taking the square on DB from each side: the rectangle AG, GB equal to the square on EB, that is the square on C"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s6",
+        "s9"
+      ],
+      "produces": "GH equal to GB, so the rectangle AG, GB is the rectangle AH: AH, applied to AB and exceeding by the square BGHK, equal to the given square"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "problem": "q176ec30075",
+  "solution": "s87c06e70",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the centre of the greater circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B the centre of the less circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "from a radius of the greater circle a part cut off equal to a radius of the less; with centre A and the remainder, the difference of the radii, as radius, a circle described",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the given circles being external to one another or cutting, AB is greater than the difference of the radii: B lies outside the circle of s3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "two straight lines BC and BC' drawn from B touching the circle of s3 at C and C'",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "from the tangent BC, a direct common tangent DE of the two circles",
+      "answers": "q7fece7ccbc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "from the tangent BC', a second direct common tangent D'E'",
+      "answers": "q7fece7ccbc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "whether the given circles are external to one another without cutting, so that AB is greater than the sum of the radii: if so the transverse common tangents can be drawn (s9 onwards)",
+      "decides": [
+        "s9"
+      ]
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "a radius AK of the greater circle produced beyond K, and KL cut off equal to a radius of the less; with centre A and radius AL, the sum of the radii, a circle described",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "AB greater than the sum of the radii: B lies outside the circle of s9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "two straight lines BF and BF' drawn from B touching the circle of s9 at F and F'",
+      "answers": "qd662dc27c8"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s1"
+      ],
+      "produces": "AF joined, cutting the greater circle at G"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s2"
+      ],
+      "produces": "BH the radius of the less circle drawn parallel to AG, in the direction opposite to AG",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "GH joined"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "AF equals AG together with BH, so FG equals BH; FG and BH are parallel and point the same way"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "GH and FB, joining the ends of the equal and parallel FG and BH towards the same parts, are equal and parallel",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "BF touching the circle of s9 at F: angle AFB is a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s12",
+        "s16",
+        "s17"
+      ],
+      "produces": "GH parallel to FB and AF cutting both: angle AGH equals angle AFB, a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s13",
+        "s16",
+        "s18"
+      ],
+      "produces": "GH cutting the parallels FG and BH: angles FGH and GHB together equal two right angles, so angle GHB is a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "GH, at right angles to the radius AG at its end, touches the greater circle at G",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "GH, at right angles to the radius BH at its end, touches the less circle at H: GH is a transverse common tangent",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s11",
+        "s1"
+      ],
+      "produces": "AF' joined, cutting the greater circle at G'"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22",
+        "s2"
+      ],
+      "produces": "BH' the radius of the less circle drawn parallel to AG', in the direction opposite to AG'",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s22",
+        "s23"
+      ],
+      "produces": "G'H' joined"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s22",
+        "s23"
+      ],
+      "produces": "AF' equals AG' together with BH', so F'G' equals BH'; F'G' and BH' are parallel and point the same way"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s24",
+        "s25"
+      ],
+      "produces": "G'H' and F'B, joining the ends of the equal and parallel F'G' and BH' towards the same parts, are equal and parallel",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "BF' touching the circle of s9 at F': angle AF'B is a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s22",
+        "s26",
+        "s27"
+      ],
+      "produces": "G'H' parallel to F'B and AF' cutting both: angle AG'H' equals angle AF'B, a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s23",
+        "s26",
+        "s28"
+      ],
+      "produces": "G'H' cutting the parallels F'G' and BH': angles F'G'H' and G'H'B together equal two right angles, so angle G'H'B is a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s28"
+      ],
+      "produces": "G'H', at right angles to the radius AG' at its end, touches the greater circle at G'",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s29",
+        "s30"
+      ],
+      "produces": "G'H', at right angles to the radius BH' at its end, touches the less circle at H': G'H' is a transverse common tangent",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s6",
+        "s7",
+        "s21",
+        "s31"
+      ],
+      "produces": "in general, when the circles are external to one another, four common tangents can be drawn: DE, D'E', GH, G'H'"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s32"
+  ]
+}

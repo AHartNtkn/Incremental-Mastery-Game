@@ -1,0 +1,97 @@
+{
+  "problem": "q9fba30c76a",
+  "solution": "se2b740ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the squares on AP, AQ, AX, AY together equal to the square on the diameter",
+      "answers": "qbc39dbf531"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the diameter double of the radius: its square four times the square on the radius, so the squares on AP, AQ, AX, AY together four times the square on the radius",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PQ divided at A: the square on PQ equal to the squares on AP, AQ with twice the rectangle AP, AQ",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "XY divided at A: the square on XY equal to the squares on AX, AY with twice the rectangle AX, AY",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the squares on PQ, XY with four times the square on AB equal to four times the square on the radius, with twice the square on AB and twice the rectangle AP, AQ, with twice the square on AB and twice the rectangle AX, AY"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EF the diameter through A, with centre B: EF bisected at B and divided unequally at A; the rectangle EA, AF with the square on AB equal to the square on BF, the radius",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "chords PQ and EF cutting at A: the rectangle AP, AQ equal to the rectangle EA, AF",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "chords XY and EF cutting at A: the rectangle AX, AY equal to the rectangle EA, AF",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the square on AB with the rectangle AP, AQ equal to the square on the radius; the square on AB with the rectangle AX, AY equal to the square on the radius"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "the squares on PQ, XY with four times the square on AB equal to four, two and two times the square on the radius: eight times the square on the radius"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s10"
+  ]
+}

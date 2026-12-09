@@ -1,0 +1,51 @@
+{
+  "problem": "q572f9010ea",
+  "solution": "s1c136c38",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the right angles as PX standing on AB with angle PXA equal to the adjacent angle PXB, and QY standing on CD with angle QYC equal to the adjacent angle QYD; the second applied to the first with Y on X and CD along AB, C on the side of A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "if XP does not fall along YQ, whether it falls within angle QYC or within angle QYD",
+      "decides": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XP within angle QYC: angle PXA less than angle QYC and angle PXB greater than angle QYD; so angle PXB, equal to PXA, is less than QYC, equal to QYD, which is less than PXB: absurd"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XP within angle QYD: angle PXB less than angle QYD and angle PXA greater than angle QYC; so angle PXA, equal to PXB, is less than QYD, equal to QYC, which is less than PXA: absurd"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "XP falls along YQ: angle PXA coincides with and equals angle QYC, angle PXB with QYD; the two right angles are equal"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

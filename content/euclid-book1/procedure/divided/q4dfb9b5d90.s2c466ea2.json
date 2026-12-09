@@ -1,0 +1,157 @@
+{
+  "problem": "q4dfb9b5d90",
+  "solution": "s2c466ea2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a radius OR, and OS at right angles to OR at O meeting the circle at S",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "OP bisecting angle ROS, meeting the circle at P",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "OX bisecting angle ROP, meeting the circle at X",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle ROX a quarter of a right angle, one sixteenth of four right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "sixteen angles at O each equal to ROX fill the four right angles about O and stand on equal arcs: arc RX one sixteenth of the circumference",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the circumference divided into sixteen arcs equal to arc RX; their chords all equal to RX",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "each angle of the sixteen-sided figure stands on fourteen of the equal arcs, so all its angles are equal: RX the side of an inscribed regular polygon of 16 sides",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "SA a side of an equilateral and equiangular pentagon inscribed in the circle",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the five equal sides of the pentagon cut off five equal arcs",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "OS, OA and O joined to the other corners: the five angles at O stand on equal arcs, so they are equal",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the five angles at O together equal four right angles, so angle SOA is one fifth of four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "OB bisecting angle SOA, meeting the circle at B",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "OC bisecting angle SOB, meeting the circle at C",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "angle SOC a quarter of angle SOA, one twentieth of four right angles"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "twenty angles at O each equal to SOC fill the four right angles about O and stand on equal arcs: arc SC one twentieth of the circumference",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16"
+      ],
+      "produces": "the circumference divided into twenty arcs equal to arc SC; their chords all equal to SC",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "each angle of the twenty-sided figure stands on eighteen of the equal arcs, so all its angles are equal: SC the side of an inscribed regular polygon of 20 sides",
+      "answers": "q365a4640e4"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s18"
+  ]
+}

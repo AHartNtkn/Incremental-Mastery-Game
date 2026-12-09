@@ -1,0 +1,78 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "s1e7dec91",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE perpendicular from A to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angle ADE (that is ADC) acute, triangle ADE having a right angle at E (E on the side of D towards C, as in the text's figure)",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle ADB obtuse, angles ADB and ADC together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in triangle ABD obtuse at D: the square on AB equals the squares on AD, DB with twice the rectangle BD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle ADC acute at D: the square on AC equals the squares on AD, DC less twice the rectangle CD, DE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the rectangle BD, DE equal to the rectangle CD, DE, BD being equal to CD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on DC equal to the square on DB",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the squares on AB, AC together equal twice the square on AD with twice the square on DB"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "problem": "q945ea9505e",
+  "solution": "sfdb1e456",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BC a diameter of the circle ABC, through its centre"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "BC equal to D, or BC greater than D",
+      "decides": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BC equal to D: BC is a straight line in the circle equal to D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "BC greater than D: CE cut off from CB equal to D",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "the circle with centre C and radius CE, meeting the circle ABC at A; CA joined: CA equal to CE, so to D"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

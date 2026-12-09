@@ -1,0 +1,139 @@
+{
+  "problem": "q8597bdf9c4",
+  "solution": "sf9154800",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the circles touch on the inside or on the outside",
+      "decides": [
+        "s2",
+        "s11"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing circle EBF touches circle ABC on the inside at two points B and D: BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "G, the point bisecting BD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "GH at right angles to BD at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BD falls within circle ABC",
+      "answers": "q0b5f9bc2f0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BD falls within circle EBF",
+      "answers": "q0b5f9bc2f0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the centre of circle ABC is in GH",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the centre of circle EBF is in GH",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s2"
+      ],
+      "produces": "GH, through both centres, passes through a point of contact",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s4",
+        "s2"
+      ],
+      "produces": "B and D are not in GH, which meets BD only at G: absurd, so circles touching on the inside touch at one point only"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing circle ACK touches circle ABC on the outside at two points A and C: AC joined"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "AC falls within circle ACK",
+      "answers": "q0b5f9bc2f0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s11"
+      ],
+      "produces": "circle ACK is without circle ABC, so AC is without circle ABC"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "AC falls within circle ABC",
+      "answers": "q0b5f9bc2f0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "AC both within and without circle ABC: absurd, so circles touching on the outside touch at one point only"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s15"
+  ]
+}

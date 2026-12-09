@@ -1,0 +1,137 @@
+{
+  "problem": "q19fc5d3cc0",
+  "solution": "sfe93e1fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the polars of O, P and Q are PQ, OQ and OP, O being the meet of AB and CD, P of AD and BC, Q of AC and BD",
+      "answers": "qbd3588084b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "K, the meet of the tangents at A and B: AB is the polar of K",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "O lies on AB, the polar of K, so the polar of O, which is PQ, passes through K",
+      "answers": "qcba8fd0e18"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "L, the meet of the tangents at C and D: CD is the polar of L",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s4"
+      ],
+      "produces": "O lies on CD, the polar of L, so PQ passes through L",
+      "answers": "qcba8fd0e18"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "M, the meet of the tangents at A and D: AD is the polar of M",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s6"
+      ],
+      "produces": "P lies on AD, the polar of M, so the polar of P, which is OQ, passes through M",
+      "answers": "qcba8fd0e18"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "N, the meet of the tangents at B and C: BC is the polar of N",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s8"
+      ],
+      "produces": "P lies on BC, the polar of N, so OQ passes through N",
+      "answers": "qcba8fd0e18"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "R, the meet of the tangents at A and C: AC is the polar of R",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s10"
+      ],
+      "produces": "Q lies on AC, the polar of R, so the polar of Q, which is OP, passes through R",
+      "answers": "qcba8fd0e18"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "S, the meet of the tangents at B and D: BD is the polar of S",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s12"
+      ],
+      "produces": "Q lies on BD, the polar of S, so OP passes through S",
+      "answers": "qcba8fd0e18"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s7",
+    "s9",
+    "s11",
+    "s13"
+  ]
+}

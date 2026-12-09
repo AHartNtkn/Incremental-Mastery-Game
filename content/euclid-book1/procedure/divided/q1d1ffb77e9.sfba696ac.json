@@ -1,0 +1,60 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "sfba696ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC the triangle, A the vertex: AE perpendicular from A to BC, E falling on the side of D toward C",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "with D the middle point of BC: angles ADB and ADC together equal two right angles; ADC is acute, AE being perpendicular on DC, so ADB is obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABD obtuse-angled at D with AE perpendicular to BD produced: the square on AB equals the squares on AD, DB together with twice the rectangle BD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ADC acute-angled at D with AE perpendicular to DC: the square on AC together with twice the rectangle CD, DE equals the squares on AD, DC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "adding: the squares on AB, AC with twice the rectangle CD, DE equal the squares on AD, DB, AD, DC together with twice the rectangle BD, DE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "BD equals DC, so the rectangles CD, DE and BD, DE are equal and the squares on DB, DC are equal: the squares on AB, AC together equal twice the square on BD with twice the square on AD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

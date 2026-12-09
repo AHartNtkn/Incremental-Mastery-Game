@@ -1,0 +1,126 @@
+{
+  "problem": "q3196f8495b",
+  "solution": "sba41745a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "CD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "where D lies: each vertex without the other triangle, D within triangle ACB, or D on a side of it",
+      "decides": [
+        "s3",
+        "s8",
+        "s14"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "supposing AC = AD: in triangle ACD, angle ACD = angle ADC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle ACD greater than its part BCD, so angle ADC greater than angle BCD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle BDC greater than its part ADC, so angle BDC greater than angle BCD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "supposing BC = BD: in triangle BCD, angle BDC = angle BCD",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle BDC both equal to and greater than angle BCD: impossible, so not both AC = AD and CB = DB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "D within triangle ACB: AC and AD produced to E and F"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "supposing AC = AD: in triangle ACD, the angles ECD, FDC under the base CD are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle ECD greater than its part BCD, so angle FDC greater than angle BCD"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angle BDC greater than its part FDC, so angle BDC greater than angle BCD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "supposing BC = BD: in triangle BCD, angle BDC = angle BCD",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angle BDC both equal to and greater than angle BCD: impossible, so not both AC = AD and CB = DB"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "D on a side of triangle ACB, say CB: DB is a part of CB and less than it, so not both AC = AD and CB = DB"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s13",
+    "s14"
+  ]
+}

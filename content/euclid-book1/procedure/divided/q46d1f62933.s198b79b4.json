@@ -1,0 +1,80 @@
+{
+  "problem": "q46d1f62933",
+  "solution": "s198b79b4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AB a chord of the given circle equal to the given line",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "OE joined: OE at right angles to AB",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle with centre O and radius OE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "PCD from the point P touching the circle OE at F and cutting the given circle at C and D",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "OF joined: OF at right angles to CD",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "produces": "CD and AB equally distant from O, since OF equals OE: CD equal to AB, the given line",
+      "answers": "qe6fd96036a"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s8"
+  ]
+}

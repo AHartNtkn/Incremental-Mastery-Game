@@ -1,0 +1,41 @@
+{
+  "problem": "q50034a5106",
+  "solution": "sc250b23c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the given arc AB (A, B its ends) completed into its circle: the remaining arc AEB",
+      "answers": "q17ff0b5e7a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "any point E on the remaining arc; AE, EB joined; angle AEB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "ED bisecting angle AEB, meeting the given arc at D: angle AED equal to angle BED",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "arc AD equal to arc BD: the given arc bisected at D",
+      "answers": "qedb6b71d3f"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

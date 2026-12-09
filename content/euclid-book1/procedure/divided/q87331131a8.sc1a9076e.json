@@ -1,0 +1,78 @@
+{
+  "problem": "q87331131a8",
+  "solution": "sc1a9076e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DF drawn from D at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "EF drawn from E at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the perpendiculars at the middle points of AB and BC, produced, meet at F",
+      "answers": "qc6026cae6b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "FA, FB joined; triangles FDA and FDB with DA equal to DB, DF common and the angles at D right: FA equal to FB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "FC joined; triangles FEB and FEC with EB equal to EC, EF common and the angles at E right: FB equal to FC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "FA equal to FB equal to FC: F equally distant from A, B and C"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "problem": "q1345f3b2c7",
+  "solution": "s37ad8bb6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD and EBCF the equal parallelograms on the base BC, on the same side of it; supposing AD, or AD produced, not in one straight line with EF, it cuts BE and CF, or these produced, at G and H"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "GH lies along AD, parallel to BC, and BG, CH lie along BE, CF, which are parallel: GBCH is a parallelogram"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "GBCH and ABCD, parallelograms on the same base BC between the same parallels BC and AH, are equal",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "GBCH equal to EBCF, both being equal to ABCD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether G and H fall within BE and CF or on them produced",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "G, H within BE, CF: GBCH is a part of EBCF and equal to it, which is impossible"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "G, H on BE, CF produced: EBCF is a part of GBCH and equal to it, which is impossible"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "AD lies in one straight line with EF: ABCD and EBCF are between the same parallels"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

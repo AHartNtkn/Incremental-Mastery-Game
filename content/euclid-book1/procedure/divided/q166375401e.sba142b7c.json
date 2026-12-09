@@ -1,0 +1,83 @@
+{
+  "problem": "q166375401e",
+  "solution": "sba142b7c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB produced beyond B to E with BE equal to DC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DB produced beyond B to F with BF equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle FBE equal to angle DBA",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle BDC, angles BDC, DCB, CBD together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "angle DBA equal to angle BCD (each with angle DBC makes a right angle, ABC and BDC being right)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "FE joined: triangles FBE and BCD with FB equal to BC, BE equal to CD, angle FBE equal to angle BCD, so equal in every respect: angle BEF equal to angle CDB, a right angle",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "AF joined: triangle ABF obtuse-angled at B with AD perpendicular on FB produced and FE perpendicular on AB produced, so rectangle AB, BE equal to rectangle FB, BD",
+      "answers": "q01b11068cc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "rectangle AB, DC equal to rectangle BC, BD"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "problem": "q1b4ffdf9db",
+  "solution": "sbb5e034e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "QE through D, Q in CA and E in CB (produced if need be), bisected at D",
+      "answers": "qc12f159980"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles ABC and CQE have the same angle at C and bases through D, QE bisected at D and AB not: triangle ABC greater than triangle CQE",
+      "answers": "q516a8369fe"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "the parallelogram at P, drawn from the middle point P of AB, half of triangle ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "the parallelogram at D, drawn from the middle point D of QE parallel to CQ and CE, half of triangle CQE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the parallelogram at P greater than the parallelogram at D"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

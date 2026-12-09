@@ -1,0 +1,105 @@
+{
+  "problem": "qa0beb8e236",
+  "solution": "se3d1ef7a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABCD the square, AC joined; angle DAC = angle DCA, AD = DC in triangle ADC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle DAC + angle DCA = a right angle, the angle ADC being right; so each is half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE drawn at A at right angles to AC, meeting CD produced at E",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AEC = half a right angle = angle ACE, the angles of triangle ACE making two right angles with angle CAE right",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AC = AE, sides opposite the equal angles of triangle ACE: ACE is an isosceles right-angled triangle",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle ADE is a right angle, AD standing on CE beside the right angle ADC",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle DAE = right angle CAE - angle DAC = half a right angle = angle DAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles ADC and ADE with angle ADC = angle ADE, angle DAC = angle DAE and AD common: DC = DE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "triangle ADC = triangle ADE, AD common, DC = DE and the right angles at D",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "square ABCD = twice triangle ADC, the diameter AC bisecting it",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "square ABCD = triangle ADC + triangle ADE = triangle ACE"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s11"
+  ]
+}

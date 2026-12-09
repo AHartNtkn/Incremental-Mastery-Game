@@ -1,0 +1,75 @@
+{
+  "problem": "q4acb0372e5",
+  "solution": "s61b65a4e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the middle points of BC, CA, AB; the perpendiculars EO and DO meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "FO, OA, OB, OC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles AEO and CEO have AE, EO equal to CE, EO and the right angles at E equal: AO equal to OC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles BDO and CDO have BD, DO equal to CD, DO and the right angles at D equal: BO equal to OC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AO equal to BO"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles AOF and BOF have AO, OF, AF equal to BO, OF, BF: angle AFO equal to angle BFO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the adjacent angles AFO and BFO being equal, each is a right angle: FO is perpendicular to AB at its middle point"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "the three perpendiculars from the middle points of the sides meet at O"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

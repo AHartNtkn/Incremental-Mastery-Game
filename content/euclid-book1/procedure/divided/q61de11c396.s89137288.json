@@ -1,0 +1,65 @@
+{
+  "problem": "q61de11c396",
+  "solution": "s89137288",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the centre of circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "DE touching the circle at C; FG drawn from F perpendicular to DE, G in DE, FG meeting the circumference at B; supposing G not C",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle FGC, with angle FGC right, angle FCG acute (less than angle FGC)",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "FC greater than FG",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "FB equal to FC (radii), so FB greater than FG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "G, a point of DE other than C, lies outside the circle, so B lies between F and G and FB is less than FG"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "contradiction: G is C, so FC is perpendicular to DE"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "qefa2a77e22",
+  "solution": "se5d9cb62",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the quadrilateral in the circle ABC; EO, FO, GO, HO bisecting AB, BC, CD, DA at right angles, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EO bisects the chord AB at right angles: the centre is in EO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "FO bisects the chord BC at right angles: the centre is in FO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GO bisects the chord CD at right angles: the centre is in GO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "HO bisects the chord DA at right angles: the centre is in HO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the four lines meet at the centre of the circle: O is the centre, a fixed point"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

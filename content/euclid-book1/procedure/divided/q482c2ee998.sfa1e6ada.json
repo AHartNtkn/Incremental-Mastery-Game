@@ -1,0 +1,67 @@
+{
+  "problem": "q482c2ee998",
+  "solution": "sfa1e6ada",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a rectilineal figure double the given area"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ABCD a parallelogram on the given base AB equal to that figure",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DC produced indefinitely both ways"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "E any point of DC or DC produced; AE and BE joined: triangle AEB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle AEB half of parallelogram ABCD (same base AB, between the parallels AB and DC), so equal to the given area",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "F any vertex on the same side of AB with triangle AFB of the given area: triangle AFB equal to triangle AEB on the same base, so EF parallel to AB",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "EF and DC both through E parallel to AB, so they are one line and F lies on DC produced",
+      "answers": "qef2d0b2278"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s7"
+  ]
+}

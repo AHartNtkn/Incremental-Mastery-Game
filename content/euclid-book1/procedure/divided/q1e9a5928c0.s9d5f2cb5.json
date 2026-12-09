@@ -1,0 +1,142 @@
+{
+  "problem": "q1e9a5928c0",
+  "solution": "s9d5f2cb5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "MP joined and produced indefinitely both ways"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AA' the perpendicular from A on the line MP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BB' the perpendicular from B on the line MP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CC' the perpendicular from C on the line MP, and so on for each further point",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on AP equals the squares on AM and PM together with twice the rectangle A'M, MP, A'M counted negative when A' falls on the side of M towards P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square on BP equals the squares on BM and PM together with twice the rectangle B'M, MP, with the same sign rule"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on CP equals the squares on CM and PM together with twice the rectangle C'M, MP, with the same sign rule, and so on"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "multiplying by a, b, c, ... and adding: a times the square on AP with b times the square on BP and so on equals a times the square on AM with b times the square on BM and so on, together with the square on PM taken a + b + c + ... times, together with twice the rectangle contained by PM and a.A'M + b.B'M + c.C'M + ..."
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "ML drawn through M at right angles to MP",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s9"
+      ],
+      "produces": "the perpendiculars from A, B, C, ... on ML, taken a, b, c, ... times, on one side of ML together equal those on the other side",
+      "answers": "q189e7d4293"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s9",
+        "s10"
+      ],
+      "produces": "the perpendicular from A on ML and AA' bound with ML and MP a parallelogram whose opposite sides are equal: the perpendicular from A on ML equals A'M, on the same side of M",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s9",
+        "s10"
+      ],
+      "produces": "likewise the perpendicular from B on ML equals B'M, on the same side of M",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s9",
+        "s10"
+      ],
+      "produces": "likewise the perpendicular from C on ML equals C'M, on the same side of M, and so on",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "a.A'M + b.B'M + c.C'M + ... = 0, the lengths taken with their signs"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8",
+        "s14"
+      ],
+      "produces": "a times the square on AP with b times the square on BP and so on equals a times the square on AM with b times the square on BM and so on, together with the square on PM taken a + b + c + ... times"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

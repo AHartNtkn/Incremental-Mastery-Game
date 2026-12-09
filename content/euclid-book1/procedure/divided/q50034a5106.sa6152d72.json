@@ -1,0 +1,66 @@
+{
+  "problem": "q50034a5106",
+  "solution": "sa6152d72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ADB the given arc; its chord AB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C the point bisecting AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CD drawn from C at right angles to AB, meeting the arc at D",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AD, DB joined; in triangles ACD and BCD, AC equal to CB, CD common and the right angles ACD, BCD equal: AD equal to BD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DC, bisecting the chord AB at right angles, passes through the centre, so DC produced is a diameter",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "each of the arcs AD, DB less than a semicircumference"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the equal chords AD, DB cut off equal arcs, the less equal to the less: arc AD equal to arc DB, so the arc ADB bisected at D",
+      "answers": "q18e1ad4e2a"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

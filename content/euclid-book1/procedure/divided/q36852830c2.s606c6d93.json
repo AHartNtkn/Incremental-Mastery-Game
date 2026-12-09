@@ -1,0 +1,240 @@
+{
+  "problem": "q36852830c2",
+  "solution": "s606c6d93",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the middle point of the hypotenuse AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BP the perpendicular from B on AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ABC right: O, the middle point of the hypotenuse, equidistant from A, B and C: OB, OA, OC all equal",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle VCB of the equilateral triangle BVC two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle ACS of the equilateral triangle ASC two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BCS (angle BCA with angle ACS) equal to angle VCA (angle BCA with angle VCB)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "triangles BCS and VCA: BC equal to VC, CS equal to CA, the angles between equal: triangle BCS equal to triangle VCA",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles VCO and VAO on the equal bases CO and OA with vertex V: equal, so triangle VCA double of triangle VCO",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "triangles VBO and VCO: VB equal to VC, OB equal to OC, VO common: angle BVO equal to angle CVO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s9"
+      ],
+      "produces": "triangle VBO equal to triangle VCO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "triangle VCA equal to the figure VCOB, that is to triangles VCB and BOC together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "SO, from the vertex of the equilateral triangle ASC to the middle of its base: perpendicular to AC",
+      "answers": "q7375f51204"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s12"
+      ],
+      "produces": "BP and OS both at right angles to AC: BP parallel to OS",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "triangles BOS and POS on the same base OS between the parallels BP and OS: equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s2",
+        "s14"
+      ],
+      "produces": "triangle BCS, made of triangles BOC, COS and BOS, equals triangles BOC, COS and POS together, that is triangles BOC and PCS"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s7",
+        "s11",
+        "s15"
+      ],
+      "produces": "triangles VCB and BOC together equal triangles BOC and PCS: triangle BVC equal to triangle PCS"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle ZAB of the equilateral triangle ABZ two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle CAS of the equilateral triangle ASC two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17",
+        "s18"
+      ],
+      "produces": "angle BAS (angle BAC with angle CAS) equal to angle ZAC (angle BAC with angle ZAB)"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "given:g2",
+        "s19"
+      ],
+      "produces": "triangles BAS and ZAC: BA equal to ZA, AS equal to AC, the angles between equal: triangle BAS equal to triangle ZAC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangles ZAO and ZCO on the equal bases AO and OC with vertex Z: equal, so triangle ZAC double of triangle ZAO",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "triangles ZBO and ZAO: ZB equal to ZA, OB equal to OA, ZO common: angle BZO equal to angle AZO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "given:g2",
+        "s22"
+      ],
+      "produces": "triangle ZBO equal to triangle ZAO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s21",
+        "s23"
+      ],
+      "produces": "triangle ZAC equal to the figure ZAOB, that is to triangles ZAB and BOA together"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s1",
+        "s2",
+        "s14"
+      ],
+      "produces": "triangle BAS, made of triangles BOA, AOS and BOS, equals triangles BOA, AOS and POS together, that is triangles BOA and APS"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s20",
+        "s24",
+        "s25"
+      ],
+      "produces": "triangles ZAB and BOA together equal triangles BOA and APS: triangle BAZ equal to triangle APS"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s16",
+        "s26"
+      ],
+      "produces": "triangle ACS, made of triangles PCS and APS, equals triangles BVC and BAZ together"
+    }
+  ],
+  "answer": [
+    "s27"
+  ]
+}

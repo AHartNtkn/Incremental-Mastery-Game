@@ -1,0 +1,44 @@
+{
+  "problem": "q9c30ac0e4f",
+  "solution": "s698ee587",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AT drawn from A touching the circle at T",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "AB cutting the circle at B and E and AT touching it: the rectangle BA, AE equal to the square on AT",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "AC cutting the circle at C and F and AT touching it: the rectangle CA, AF equal to the square on AT",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle BA, AE equal to the rectangle CA, AF, each being equal to the square on AT"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

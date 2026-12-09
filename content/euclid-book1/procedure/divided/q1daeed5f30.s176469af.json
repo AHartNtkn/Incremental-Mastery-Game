@@ -1,0 +1,154 @@
+{
+  "problem": "q1daeed5f30",
+  "solution": "s176469af",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the centre of the given circle CDFE",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB joined; M its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "any circle ABDC through A, B cutting the given circle at C, D; CD joined; the centre of ABDC, equally distant from A and B, lies on the straight line bisecting AB at right angles",
+      "answers": "q1b4697f341"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "whether the straight line from the centre of the given circle to M is perpendicular to AB",
+      "decides": [
+        "s5",
+        "s7"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "it is: the straight line joining the centres of ABDC and the given circle, which is the line bisecting AB at right angles, bisects their common chord CD at right angles",
+      "answers": "q2d8598c31f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "CD and AB both at right angles to that line: CD parallel to AB; likewise the chord of every circle through A, B",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s1",
+        "s3"
+      ],
+      "produces": "it is not: the straight line joining the centres of ABDC and the given circle is at right angles to CD",
+      "answers": "q2d8598c31f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s3",
+        "s4"
+      ],
+      "produces": "that line passes through the centre of ABDC but is not the line bisecting AB at right angles, the only perpendicular to AB through that centre: it is not perpendicular to AB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "CD not parallel to AB, a line perpendicular to one of two parallels being perpendicular to the other: AB and CD produced meet at P",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3",
+        "s9"
+      ],
+      "produces": "any other circle ABFE through A, B cutting the given circle at E, F; PF joined; if possible PF produced meets the given circle at H and circle ABFE at G, different points"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "from circle ABDC: the rectangle AP, PB equal to the rectangle CP, PD",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2",
+        "s9",
+        "s10"
+      ],
+      "produces": "from the given circle: the rectangle CP, PD equal to the rectangle HP, PF",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "from circle ABFG: the rectangle AP, PB equal to the rectangle GP, PF",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "the rectangle HP, PF equal to the rectangle GP, PF"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "HP equal to GP"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s10"
+      ],
+      "produces": "HP equal to GP, the less to the greater, is impossible: PF produced passes through E, so every chord of intersection EF passes through the fixed point P on AB"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s16"
+  ]
+}

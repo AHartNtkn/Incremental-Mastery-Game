@@ -1,0 +1,100 @@
+{
+  "problem": "q381eb75115",
+  "solution": "s63681f7c",
+  "steps": [
+    {
+      "id": "a1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD to the middle point D of BC: the squares on AB and AC equal twice the squares on BD and AD; so twice the squares on AB, AC equal four times the squares on BD and AD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "a2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on BC four times the square on BD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "a3",
+      "works_on": [
+        "a1",
+        "a2"
+      ],
+      "produces": "2AB\u00b2 + 2AC\u00b2 = 4AD\u00b2 + BC\u00b2"
+    },
+    {
+      "id": "b1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE to the middle point E of AC: the squares on AB and BC equal twice the squares on AE and BE; so twice the squares on AB, BC equal four times the squares on AE and BE",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "b2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on AC four times the square on AE",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "b3",
+      "works_on": [
+        "b1",
+        "b2"
+      ],
+      "produces": "2AB\u00b2 + 2BC\u00b2 = 4BE\u00b2 + AC\u00b2"
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CF to the middle point F of AB: the squares on BC and AC equal twice the squares on AF and CF; so twice the squares on BC, AC equal four times the squares on AF and CF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on AB four times the square on AF",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "c1",
+        "c2"
+      ],
+      "produces": "2BC\u00b2 + 2AC\u00b2 = 4CF\u00b2 + AB\u00b2"
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "a3",
+        "b3",
+        "c3"
+      ],
+      "produces": "adding: 4(AB\u00b2 + BC\u00b2 + AC\u00b2) = 4(AD\u00b2 + BE\u00b2 + CF\u00b2) + AB\u00b2 + BC\u00b2 + AC\u00b2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "taking away the squares on the sides: 3(AB\u00b2 + BC\u00b2 + AC\u00b2) = 4(AD\u00b2 + BE\u00b2 + CF\u00b2)"
+    }
+  ],
+  "answer": [
+    "s2"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "problem": "qde226eb266",
+  "solution": "s35f8dcd0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "points E and D taken in CE and CD; DE joined: triangle DCE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangle PAH with AH on AB (produced if necessary), AH equal to CD, AP equal to CE, HP equal to DE",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles PAH and DCE with AP, AH equal to CE, CD and HP equal to DE: angle HAP equal to angle DCE, made at A with AB",
+      "answers": "q1b02661305"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

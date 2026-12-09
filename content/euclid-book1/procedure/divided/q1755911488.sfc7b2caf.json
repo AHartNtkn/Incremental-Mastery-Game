@@ -1,0 +1,60 @@
+{
+  "problem": "q1755911488",
+  "solution": "sfc7b2caf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P a common point, O1 the centre of the first circle: O1P at right angles to the tangent to the first circle at P",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O2 the centre of the second circle: O2P at right angles to the tangent to the second circle at P",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "the tangents at P at right angles: O1P lies along the tangent to the second circle and O2P along the tangent to the first, so O1P and O2P at right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle O1PO2 right-angled at P: the square on O1O2 equals the squares on O1P and O2P, the squares on the radii",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "O2P at right angles to the radius O1P at its end P: O2P touches the first circle, so the tangent from O2 to the first circle is O2P, the radius of the second",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "O1P at right angles to the radius O2P at its end P: O1P touches the second circle, so the tangent from O1 to the second circle is O1P, the radius of the first",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

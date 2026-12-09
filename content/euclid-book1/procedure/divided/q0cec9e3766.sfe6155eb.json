@@ -1,0 +1,101 @@
+{
+  "problem": "q0cec9e3766",
+  "solution": "sfe6155eb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ACG on AC, on the same side as B, with AG equal to DE, GC equal to EF, CA equal to FD",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BG joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "BC greater than CG, since CG equals EF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle BCG, angle BGC greater than angle GBC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle BGH made at G equal to angle GBH, GH falling within angle BGC and meeting BC at H",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AH joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle BGH, BH equal to GH",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AB equal to AG, both being equal to DE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles ABH and AGH have AB, AH equal to AG, AH and base BH equal to GH: angle BAH equal to angle GAH",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "triangles AGC and DEF have GA, AC equal to ED, DF and base GC equal to EF: angle GAC equal to angle EDF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BAC, the sum of angles BAH and HAC, equals angles GAH and HAC together, which are greater than angle GAC: angle BAC greater than angle GAC, that is than angle EDF"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

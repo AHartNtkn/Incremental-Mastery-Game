@@ -1,0 +1,202 @@
+{
+  "problem": "q5075d21fb4",
+  "solution": "sbf7017d8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "A the centre of the first given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "B the centre of the second given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "which case: the two circles neither meet (their radical axis without them), touch, or cut each other",
+      "decides": [
+        "a1",
+        "b1",
+        "c1"
+      ]
+    },
+    {
+      "id": "a1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the two circles not meeting: the two limiting points F and F' on the line of centres, through which every circle cutting both at right angles passes",
+      "answers": "q1144e6e242"
+    },
+    {
+      "id": "a2",
+      "works_on": [
+        "given:g1",
+        "a1"
+      ],
+      "produces": "the circle through P, F and F': the circle through P cutting both given circles at right angles",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "b1",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "the circles touching at T on AB: every circle cutting both at right angles touches AB at T"
+    },
+    {
+      "id": "b2",
+      "works_on": [
+        "given:g1",
+        "b1"
+      ],
+      "produces": "the circle through P touching AB at T: the circle through P cutting both given circles at right angles",
+      "answers": "q885ac3f7dd"
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the circles cutting at C and D: CD, produced, their radical axis, from each point of which the tangents to the two circles are equal",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "c1"
+      ],
+      "produces": "AC, a radius of circle A; the square on AC",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "c2"
+      ],
+      "produces": "G in AP with the square on AG exceeding the square on GP by the square on AC",
+      "answers": "q34d745ca8a"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "s1",
+        "c3"
+      ],
+      "produces": "GO at right angles to AP at G, meeting CD produced at O",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "c5",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "c4"
+      ],
+      "produces": "OE the tangent from O to circle A, touching it at E",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "c6",
+      "works_on": [
+        "c4",
+        "c5"
+      ],
+      "produces": "the circle with centre O and radius OE"
+    },
+    {
+      "id": "c7",
+      "works_on": [
+        "c1",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "produces": "O on the radical axis: the circle with centre O and radius OE cuts both given circles at right angles",
+      "answers": "q97f559399b"
+    },
+    {
+      "id": "c8",
+      "works_on": [
+        "s1",
+        "c3",
+        "c4"
+      ],
+      "produces": "triangle AOP with OG perpendicular to AP: the square on AO less the square on OP equals the square on AG less the square on GP",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "c9",
+      "works_on": [
+        "c2",
+        "c3",
+        "c5",
+        "c8"
+      ],
+      "produces": "AE equal to AC: the square on AO less the square on OP equals the square on AE"
+    },
+    {
+      "id": "c10",
+      "works_on": [
+        "s1",
+        "c5"
+      ],
+      "produces": "angle AEO a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "c11",
+      "works_on": [
+        "c10"
+      ],
+      "produces": "the square on AO equals the squares on AE and EO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "c12",
+      "works_on": [
+        "c9",
+        "c11"
+      ],
+      "produces": "the square on OP equals the square on OE"
+    },
+    {
+      "id": "c13",
+      "works_on": [
+        "c12"
+      ],
+      "produces": "OP equal to OE",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "c14",
+      "works_on": [
+        "c6",
+        "c7",
+        "c13"
+      ],
+      "produces": "the circle with centre O and radius OE passes through P and cuts both given circles at right angles"
+    }
+  ],
+  "answer": [
+    "a2",
+    "b2",
+    "c14"
+  ]
+}

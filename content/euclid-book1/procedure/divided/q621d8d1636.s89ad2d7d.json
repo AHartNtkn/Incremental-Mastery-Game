@@ -1,0 +1,129 @@
+{
+  "problem": "q621d8d1636",
+  "solution": "s89ad2d7d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB, the straight line whose square is the given sum of squares, bisected at its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "semicircle on AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "a right angle at A with AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "that right angle bisected: half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "segment of a circle on AB, on the same side as the semicircle, containing an angle equal to half a right angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "circle with centre A and radius X, the given sum, cutting the arc of that segment at P"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "AP joined, cutting the semicircle at Q; QB and PB joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "angle AQB a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s8"
+      ],
+      "produces": "squares on AQ, QB together equal to the square on AB, the given sum of squares",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "exterior angle AQB of triangle QBP equal to angles QPB, QBP together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle APB equal to half a right angle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s10",
+        "s11"
+      ],
+      "produces": "angle QBP equal to angle QPB, each half a right angle"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "QP equal to QB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s6",
+        "s7",
+        "s13"
+      ],
+      "produces": "AQ, QB together equal to AQ, QP together, that is AP, the given sum X"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s14"
+  ]
+}

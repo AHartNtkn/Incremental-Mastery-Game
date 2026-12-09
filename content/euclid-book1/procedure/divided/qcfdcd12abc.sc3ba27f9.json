@@ -1,0 +1,83 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "sc3ba27f9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle DEF applied to triangle ABC, D on A and DE along AB: E falls on B"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angle EDF less than angle BAC: DF falls between AB and AC, at AG; AG equal to AC, BG equal to EF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "whether G falls on BC or not",
+      "decides": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "G on BC, between B and C: BC greater than BG, that is than EF"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AK bisecting angle CAG, meeting BC at K; GK joined",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "s2",
+        "c2"
+      ],
+      "produces": "triangles GAK and CAK: GA equal to CA, AK common, angle GAK equal to angle CAK: GK equal to CK",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "s2",
+        "c2"
+      ],
+      "produces": "triangle BKG: BK and KG together greater than BG",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "c5",
+      "works_on": [
+        "c3",
+        "c4"
+      ],
+      "produces": "BK and KC, that is BC, greater than BG, that is than EF"
+    }
+  ],
+  "answer": [
+    "c1",
+    "c5"
+  ]
+}

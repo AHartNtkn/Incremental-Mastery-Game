@@ -1,0 +1,79 @@
+{
+  "problem": "q2c6b297fc7",
+  "solution": "s95489749",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on the base AB, the segment ACB of a circle containing an angle equal to the given vertical angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the semicircle ADB on AB, with centre E"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "AD, a chord of the semicircle from A equal to the given perpendicular",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BD drawn and produced to meet the arc of segment ACB at C; triangle ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle ACB = the given vertical angle, C being in the segment ACB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ADB is a right angle, in the semicircle, so AD is the perpendicular from A on BC",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle ABC has the given base AB, the given vertical angle at C and the given perpendicular AD from A on the opposite side"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

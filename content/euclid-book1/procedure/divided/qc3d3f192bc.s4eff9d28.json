@@ -1,0 +1,13 @@
+{
+  "problem": "qc3d3f192bc",
+  "solution": "s4eff9d28",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "C the centre of the given circle BED", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2", "s1"], "produces": "AB from the given point A touching circle BED at B", "answers": "q36dd9e88a9"},
+    {"id": "s3", "works_on": ["given:g2", "s2"], "produces": "circle BFD with centre A and radius AB, passing through B"},
+    {"id": "s4", "works_on": ["s1", "s2"], "produces": "CB joined; CB at right angles to AB", "answers": "q61de11c396"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "CB at right angles to the radius AB of circle BFD at its end B: CB touches circle BFD at B", "answers": "qb44959bf86"},
+    {"id": "s6", "works_on": ["s2", "s4", "s5"], "produces": "AB touching circle BED and CB touching circle BFD at their common point B, at right angles to each other: circle BFD cuts circle BED at right angles"}
+  ],
+  "answer": ["s3", "s6"]
+}

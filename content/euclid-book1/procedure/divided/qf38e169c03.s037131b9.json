@@ -1,0 +1,103 @@
+{
+  "problem": "qf38e169c03",
+  "solution": "s037131b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle of the quadrant completed; E any point of it on the side of AB away from D; EA and EB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ADBE a quadrilateral inscribed in the circle: angles AEB and ADB together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "AD stands on CB at D: angles ADB and ADC together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle AEB equals angle ADC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle AOB at the centre and angle AEB at the circumference on the arc ADB: angle AEB half of angle AOB",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "angle AOB, the angle of the quadrant, is right: angle ADC is half a right angle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle ACB, that is ACD, in the semicircle on AB: a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s1"
+      ],
+      "produces": "in triangle ACD the three angles together equal two right angles: angle CAD is half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "angle CAD equals angle CDA"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "in triangle ACD, angle CAD equal to angle CDA: CA equals CD",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "problem": "q73fee61d1b",
+  "solution": "s34705f2e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle, CD bisecting angle ACB and the base AB at D; CD produced beyond D and DE cut off equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB and CE cutting at D: angle ADE equal to angle BDC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles ADE and BDC with AD equal to BD, DE equal to DC, angle ADE equal to angle BDC: AE equal to BC, angle DEA equal to angle DCB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle DCB equal to angle ACD: angle AEC equal to angle ACE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle ACE with angle AEC equal to angle ACE: AC equal to AE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AC equal to BC: triangle ABC isosceles"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s33985d05",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "of DE and DF, DE taken as the one not greater than the other"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "at D, on DE, angle EDG equal to angle BAC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "G on DG with DG equal to AC, so DG equal to DF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "EG joined; triangles ABC and DEG with AB equal to DE, AC equal to DG and angle BAC equal to angle EDG: BC equal to EG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "GF joined; in triangle DGF, DG equal to DF: angle DFG equal to angle DGF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle EFG greater than angle DFG, so angle EFG greater than angle DGF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle DGF greater than angle EGF, so angle EFG greater than angle EGF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in triangle EFG, EG greater than EF",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s3d687e29",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "at D in DE, on the side of DE on which DF lies, angle EDG equal to angle BAC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "DG cut off equal to AC, that is to DF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "EG joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "DH bisecting angle FDG, meeting EG at H",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "FH joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles GHD and FHD with DG equal to DF, DH common and angle GDH equal to angle FDH: GH equals FH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "adding HE to each: EG equals FH and HE together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "in triangle FHE: FH and HE together greater than EF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "EG greater than EF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABC and DEG with AB equal to DE, AC equal to DG and angle BAC equal to angle EDG: BC equals EG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

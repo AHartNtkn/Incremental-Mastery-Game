@@ -1,0 +1,204 @@
+{
+  "problem": "qd09d1206f0",
+  "solution": "s3f5fc6b2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the feet of the perpendiculars AD, BE, CF, DEF the pedal triangle; the perpendiculars meet at O",
+      "answers": "q1e5d3a1da1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "quadrilateral ODCE with right angles at D and E: a circle passes through O, D, C, E",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "quadrilateral ODBF with right angles at D and F: a circle passes through O, D, B, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "quadrilateral OEAF with right angles at E and F: a circle passes through O, E, A, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle ODE equal to angle OCE, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle AFC, right-angled at F, angle FCA (OCE) the complement of angle A",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle EDC, the complement of ODE, equal to angle A"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle ODF equal to angle OBF, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle AEB, right-angled at E, angle EBA (OBF) the complement of angle A",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8",
+        "s9"
+      ],
+      "produces": "angle FDB, the complement of ODF, equal to angle A"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle OED equal to angle OCD, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BFC, right-angled at F, angle FCB (OCD) the complement of angle B",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s11",
+        "s12"
+      ],
+      "produces": "angle DEC, the complement of OED, equal to angle B"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle OEF equal to angle OAF, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ADB, right-angled at D, angle DAB (OAF) the complement of angle B",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s14",
+        "s15"
+      ],
+      "produces": "angle FEA, the complement of OEF, equal to angle B"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle OFD equal to angle OBD, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BEC, right-angled at E, angle EBC (OBD) the complement of angle C",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s1",
+        "s17",
+        "s18"
+      ],
+      "produces": "angle DFB, the complement of OFD, equal to angle C"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle OFE equal to angle OAE, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ADC, right-angled at D, angle DAC (OAE) the complement of angle C",
+      "answers": "q1580b95936"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s1",
+        "s20",
+        "s21"
+      ],
+      "produces": "angle EFA, the complement of OFE, equal to angle C"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s7",
+        "s10",
+        "s13",
+        "s16",
+        "s19",
+        "s22"
+      ],
+      "produces": "angles EDC and FDB equal to A, DEC and FEA equal to B, DFB and EFA equal to C: every two sides of the pedal triangle equally inclined to the side they meet on, at the opposite angle of ABC"
+    }
+  ],
+  "answer": [
+    "s23"
+  ]
+}

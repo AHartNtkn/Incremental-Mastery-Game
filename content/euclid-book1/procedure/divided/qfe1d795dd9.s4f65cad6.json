@@ -1,0 +1,171 @@
+{
+  "problem": "qfe1d795dd9",
+  "solution": "s4f65cad6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "YA bisecting angle XYZ",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ZA bisecting angle YZP, meeting YA at A",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE perpendicular from A to XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AF perpendicular from A to YZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AG perpendicular from A to ZP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "AE equal to AF (triangles AYE, AYF: right angles at E and F, angles at Y equal, AY common)",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "AF equal to AG (triangles AZF, AZG: right angles at F and G, angles at Z equal, AZ common)",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle with centre A and radius AE, passing through F and G"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "it touches XY at E",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "it touches YZ at F",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "it touches ZP at G",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "if XP does not touch it, XO from X touching the circle, meeting PZ or PZ produced at O",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s10",
+        "s12"
+      ],
+      "produces": "XYZO described about the circle: XY and ZO together equal to YZ and XO together",
+      "answers": "qa92464565b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s13"
+      ],
+      "produces": "taking this from the hypothesis XY and PZ together equal to XP and YZ together: the difference of PZ and ZO equal to the difference of XP and XO"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "O falls between Z and P, or beyond P",
+      "decides": [
+        "s16",
+        "s17"
+      ]
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "O between Z and P: PO equal to XP less XO, so XP equal to XO and OP together in triangle XOP, which is impossible",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "O beyond P: PO equal to XO less XP, so XO equal to XP and PO together in triangle XPO, which is impossible",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17"
+      ],
+      "produces": "XO falls on XP: XP touches the circle, which is inscribed in XYZP"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10",
+    "s11",
+    "s18"
+  ]
+}

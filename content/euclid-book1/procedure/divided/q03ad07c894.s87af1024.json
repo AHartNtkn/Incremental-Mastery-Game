@@ -1,0 +1,162 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "s87af1024",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "ABC the triangle, P on the arc cut off by AB on the side away from C; PACB a quadrilateral in the circle: angles PAC, PBC together two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "which figure: PAC obtuse (E on CA produced through A, D on BC); PBC obtuse (D on CB produced through B, E on CA); or both right (E at A, D at B)",
+      "decides": [
+        "s3",
+        "s10",
+        "s18"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "PAC obtuse: PEAF has right angles at E and F opposite each other: a circle goes round PEAF",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles PFE and PAE in the same segment: PFE equal to PAE",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PA standing on CE at A: PAE equals two right angles less PAC",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "PFE equals two right angles less PAC, that is PBC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "triangles PFB and PDB on the base PB, on the same side of it, with right angles at F and D: a circle goes round PFDB",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "PFDB in the circle: PFD equals two right angles less PBD, that is less PBC",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "PFD and PFE together two right angles, FD and FE on opposite sides of FP: EF and FD in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "PBC obtuse: PDBF has right angles at D and F opposite each other: a circle goes round PDBF",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angles PFD and PBD in the same segment: PFD equal to PBD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "PB standing on CD at B: PBD equals two right angles less PBC",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s11",
+        "s12"
+      ],
+      "produces": "PFD equals two right angles less PBC, that is PAC"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "triangles PFA and PEA on the base PA, on the same side of it, with right angles at F and E: a circle goes round PFEA",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "PFEA in the circle: PFE equals two right angles less PAE, that is less PAC",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s15"
+      ],
+      "produces": "PFD and PFE together two right angles, FD and FE on opposite sides of FP: EF and FD in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "both right: E at A and D at B, F on AB: D, E, F all in AB"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s17",
+    "s18"
+  ]
+}

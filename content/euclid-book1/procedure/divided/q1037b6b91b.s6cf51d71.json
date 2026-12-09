@@ -1,0 +1,214 @@
+{
+  "problem": "q1037b6b91b",
+  "solution": "s6cf51d71",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "AOB through the point of section O parallel to PQ, A on the first circle, B on the second",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "PM the perpendicular from P on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "QN the perpendicular from Q on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "PM through the centre at right angles to the chord AO: AO bisected at M, AO twice MO",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s5"
+      ],
+      "produces": "QN through the centre at right angles to the chord OB: OB bisected at N, OB twice ON",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "AB twice MN"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "PM and QN both at right angles to AB: PM parallel to QN",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "PMNQ a parallelogram: MN equal to PQ",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "AB twice PQ"
+    },
+    {
+      "id": "t1",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "COD any other of the lines, C on the first circle, D on the second; PZ the perpendicular from P on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "t2",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "QY the perpendicular from Q on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "t3",
+      "works_on": [
+        "s2",
+        "t1"
+      ],
+      "produces": "QE the perpendicular from Q on PZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "t4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "t1"
+      ],
+      "produces": "PZ through the centre at right angles to the chord CO: CO twice ZO",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "t5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "t2"
+      ],
+      "produces": "QY through the centre at right angles to the chord OD: OD twice OY",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "t6",
+      "works_on": [
+        "t4",
+        "t5"
+      ],
+      "produces": "CD twice ZY"
+    },
+    {
+      "id": "t7",
+      "works_on": [
+        "t1",
+        "t3"
+      ],
+      "produces": "QE and ZY both at right angles to PZ: QE parallel to ZY",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "t8",
+      "works_on": [
+        "t1",
+        "t2"
+      ],
+      "produces": "EZ and QY both at right angles to CD: EZ parallel to QY",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "t9",
+      "works_on": [
+        "t7",
+        "t8"
+      ],
+      "produces": "EZYQ a parallelogram: ZY equal to EQ",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "t10",
+      "works_on": [
+        "t6",
+        "t9"
+      ],
+      "produces": "CD twice EQ"
+    },
+    {
+      "id": "u1",
+      "works_on": [
+        "t3"
+      ],
+      "produces": "triangle PEQ right-angled at E: the hypotenuse PQ greater than EQ",
+      "answers": "q430c0951aa"
+    },
+    {
+      "id": "u2",
+      "works_on": [
+        "s11",
+        "t10",
+        "u1"
+      ],
+      "produces": "AB, twice PQ, greater than CD, twice EQ: the line parallel to PQ is the greatest"
+    }
+  ],
+  "answer": [
+    "u2"
+  ]
+}

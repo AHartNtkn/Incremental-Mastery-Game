@@ -1,0 +1,79 @@
+{
+  "problem": "q51fec801a0",
+  "solution": "s8c8a17db",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "at E with EC the angle CEF equal to angle D",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "through A the straight line AFG parallel to EC, meeting EF at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "through C the straight line CG parallel to EF, meeting AF at G; FECG a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "AE joined: triangles ABE, AEC on equal bases BE, EC between the parallels BC, AG are equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle ABC double of triangle AEC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "parallelogram FECG and triangle AEC on the same base EC between the parallels EC, AG: FECG double of triangle AEC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "s2"
+      ],
+      "produces": "parallelogram FECG equal to triangle ABC, with its angle CEF equal to angle D"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

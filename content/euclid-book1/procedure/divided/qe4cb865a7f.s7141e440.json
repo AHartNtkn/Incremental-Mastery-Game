@@ -1,0 +1,73 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "s7141e440",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the greater of the two lines; AC cut off from AB equal to the less; CB the remainder, the difference of the two lines",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB divided at C: the square on AB equals the rectangle AB, AC together with the rectangle AB, CB",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB divided at C: the rectangle AB, AC equals the square on AC together with the rectangle AC, CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AB equals the square on AC together with the rectangles AB, CB and AC, CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB produced beyond B and BD cut off from it equal to AC: AD the sum of the two lines, divided at B",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AD divided at B: the rectangle CB, AD equals the rectangles CB, AB and CB, BD together, BD being equal to AC",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the square on AB equals the square on AC together with the rectangle CB, AD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the rectangle AD, CB, contained by the sum and the difference, equals the square on AB less the square on AC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

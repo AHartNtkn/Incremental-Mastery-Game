@@ -1,0 +1,87 @@
+{
+  "problem": "q4e790717bc",
+  "solution": "s01a00e4e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given line, P the first point; PF perpendicular from P to AB, F its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "Q the second point; QG perpendicular from Q to AB, G its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle PAB: square on PA less square on PB equal to square on AF less square on FB",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle QAB: square on QA less square on QB equal to square on AG less square on GB",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "square on AF less square on FB equal to square on AG less square on GB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on AF less square on FB equal to the rectangle contained by AB (the sum AF, FB) and the difference of AF and FB",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "square on AG less square on GB equal to the rectangle contained by AB (the sum AG, GB) and the difference of AG and GB",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "difference of AF and FB equal to difference of AG and GB, both feet on the same side of the middle point of AB; with AF and FB, AG and GB each making up AB: AF equal to AG, so F and G are one point"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "PF and QG both at right angles to AB at the same point: they lie in one straight line, so PQ is perpendicular to AB"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

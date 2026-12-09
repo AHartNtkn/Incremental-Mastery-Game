@@ -1,0 +1,43 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "s150142f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two lines placed as AC and CD in one straight line, CD the greater: AD equal to their sum",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CB cut off from CD equal to AC: DB equal to the difference CD less AC, and AB bisected at C",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB bisected at C and produced to D: the rectangle AD, DB together with the square on CB equal to the square on CD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle contained by CD with AC and CD less AC, which is the rectangle AD, DB, equal to the square on CD less the square on CB, so to the square on CD less the square on AC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

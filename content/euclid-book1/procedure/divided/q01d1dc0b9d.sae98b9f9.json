@@ -1,0 +1,15 @@
+{
+  "problem": "q01d1dc0b9d",
+  "solution": "sae98b9f9",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1", "given:g2"], "answers": "q0f802d47b2",
+     "produces": "AE parallel to BC, BA produced to D: the exterior angle DAE equal to the interior opposite angle ABC"},
+    {"id": "t2", "works_on": ["given:g1", "given:g2"], "answers": "q0f802d47b2",
+     "produces": "AE parallel to BC, AC meeting them: angle EAC equal to the alternate angle ACB"},
+    {"id": "t3", "works_on": ["given:g2", "t1", "t2"],
+     "produces": "angle ABC equal to angle DAE, equal to angle EAC (AE bisecting DAC), equal to angle ACB"},
+    {"id": "t4", "works_on": ["given:g1", "t3"], "answers": "q2077d69be2",
+     "produces": "AB equal to AC: triangle ABC isosceles"}
+  ],
+  "answer": ["t4"]
+}

@@ -1,0 +1,225 @@
+{
+  "problem": "q3ab373c7dc",
+  "solution": "s8b6531e4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CF bisecting angle BCD",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DF bisecting angle CDE, meeting CF at F",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "FB and FE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "triangles BCF, DCF: BC = DC, CF common, angle BCF = angle DCF, so angle CBF = angle CDF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle CDF half of angle CDE, angle CDE = angle CBA, so angle CBF half of angle CBA: BF bisects angle ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles EDF, CDF: ED = CD, DF common, angle EDF = angle CDF, so angle DEF = angle DCF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle DCF half of angle BCD, angle BCD = angle AED, so angle DEF half of angle AED: EF bisects angle AED"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FG perpendicular from F to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FH perpendicular from F to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FK perpendicular from F to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FL perpendicular from F to DE",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FM perpendicular from F to EA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "triangles FHC, FKC: angle FCH = angle FCK, right angle FHC = right angle FKC, FC common, so FH = FK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles FGB, FHB: angle FBG = angle FBH, right angles at G and H, FB common, so FG = FH",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s10",
+        "s11"
+      ],
+      "produces": "triangles FKD, FLD: angle FDK = angle FDL, right angles at K and L, FD common, so FL = FK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s7",
+        "s11",
+        "s12"
+      ],
+      "produces": "triangles FLE, FME: angle FEL = angle FEM, right angles at L and M, FE common, so FM = FL",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "FG, FH, FK, FL, FM all equal: the circle with centre F and radius FH passes through G, H, K, L, M"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s8"
+      ],
+      "produces": "AB touches the circle at G (at right angles to the radius FG at its end)",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17",
+        "s9"
+      ],
+      "produces": "BC touches the circle at H",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s10"
+      ],
+      "produces": "CD touches the circle at K",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s17",
+        "s11"
+      ],
+      "produces": "DE touches the circle at L",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s17",
+        "s12"
+      ],
+      "produces": "EA touches the circle at M",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "produces": "the circle with centre F and radius FH touches AB, BC, CD, DE, EA: inscribed in the pentagon"
+    }
+  ],
+  "answer": [
+    "s23"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "problem": "qa691b2b57e",
+  "solution": "s1c799bbb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O, P, Q the vertices of the equilateral triangles on AB, BC, CD; OP and PQ the distances asked"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each angle of the equilateral triangle OAB, angle OBA among them, two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each angle of the equilateral triangle PBC, angles PBC and PCB among them, two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "each angle of the equilateral triangle QCD, angle QCD among them, two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle PCQ, that is angles PCD and DCQ together, equal to angles PCD and PCB together, that is angle BCD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s5"
+      ],
+      "produces": "in triangles PCQ and BCD, PC equal to BC, CQ equal to CD and the angles PCQ, BCD between them equal: PQ equal to BD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle OBP, that is angles OBA and ABP together, equal to angles PBC and ABP together, that is angle ABC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s7"
+      ],
+      "produces": "in triangles OBP and ABC, OB equal to AB, BP equal to BC and the angles OBP, ABC between them equal: OP equal to AC",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s8"
+  ]
+}

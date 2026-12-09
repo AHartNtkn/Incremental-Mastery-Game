@@ -1,0 +1,70 @@
+{
+  "problem": "q127ef05918",
+  "solution": "s55d68d3c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the given line lettered BC; any straight line OX from O meeting BC at X; P its middle point"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OF perpendicular from O to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "E the middle point of OF",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle OFX, E and P the middle points of OF and OX: EP parallel to FX; so P is on the straight line through E parallel to BC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "any point Q of the line through E parallel to BC; OQ joined and produced to meet BC at Y"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "in triangle OFY, EQ through E, the middle point of OF, parallel to FY: Q the middle point of OY",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the locus is the straight line through E, the middle point of the perpendicular from O to BC, parallel to BC"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

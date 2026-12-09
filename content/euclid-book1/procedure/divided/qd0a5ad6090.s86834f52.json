@@ -1,0 +1,74 @@
+{
+  "problem": "qd0a5ad6090",
+  "solution": "s86834f52",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the given point A outside the parallels FG and BH; AC drawn from A perpendicular to BH, meeting FG at D and BH at C: angle ACB right",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AC perpendicular to FG as well: angle ADE right",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "B in BH with CB equal to AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "E in FG with DE equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "AB, AE joined; in triangles ACB, EDA: AB equal to AE and angle CBA equal to angle DAE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in triangle ACB, angle C right, so angles BAC and ABC together equal one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle BAE (angles BAC and DAE together) equal to angles BAC and ABC together, a right angle"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "problem": "q2f69050fe3",
+  "solution": "s86f49eee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the parallelogram, O the common vertex; EF through O parallel to AB, meeting BC and AD (produced if need be) at E and F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AOB and parallelogram ABEF on the base AB between the parallels AB and EF: triangle AOB half of ABEF",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle COD and parallelogram DCEF on the base CD between the parallels CD and EF: triangle COD half of DCEF",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether O lies between the lines AB and CD or outside them",
+      "decides": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "O between AB and CD: ABEF and DCEF together make ABCD, so triangles AOB and COD together equal half of ABCD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "O outside AB and CD: ABEF and DCEF differ by ABCD, so the difference of triangles AOB and COD equals half of ABCD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonal BD: triangle BCD half of ABCD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g3",
+        "s5",
+        "s7"
+      ],
+      "produces": "O between AB and CD, the triangles on AB, BC and the diagonal BD having vertex O: triangles AOB and COD together equal to triangle BCD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g3",
+        "s8"
+      ],
+      "produces": "whether O lies within angle ABC (or its vertically opposite angle) or without",
+      "decides": [
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "O within: triangle BCD made of triangles BOC, COD, BOD; COD taken from both: triangle AOB equal to triangles BOC and BOD, so triangle BOD equal to the difference of AOB and BOC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "O without: triangle BOC added to both: triangles AOB, BOC, COD together equal to figure BOCD, made of triangles BOD and COD; COD taken from both: triangles AOB and BOC together equal to triangle BOD"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s10",
+    "s11"
+  ]
+}

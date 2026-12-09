@@ -1,0 +1,89 @@
+{
+  "problem": "q49ea251dd4",
+  "solution": "sa0e2a8a4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the points of contact on BC, CA, AB: the tangents AE and AF from A equal",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the tangents BD and BF from B equal",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the tangents CD and CE from C equal",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AE with BC, that is AE with BD and DC, equals AF with BF and CE, that is AB with CE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AE with BC is half the sum of the three sides: AE (and so AF) equals the half sum less BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "BF with CA, that is BF with CE and EA, equals BD with CD and AF, that is BC with AF"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "BF with CA is half the sum of the three sides: BF (and so BD) equals the half sum less CA"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CD with AB, that is CD with AF and FB, equals CE with AE and BD, that is CA with BD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "CD with AB is half the sum of the three sides: CD (and so CE) equals the half sum less AB"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s3",
+    "s5",
+    "s7",
+    "s9"
+  ]
+}

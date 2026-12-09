@@ -1,0 +1,99 @@
+{
+  "problem": "q360937e4d7",
+  "solution": "s981cdd94",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the square, A the corner; BC divided into three equal parts BM, MH, HC",
+      "answers": "qc7d985aa29"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD divided into three equal parts CK, KL, LD",
+      "answers": "qc7d985aa29"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "diagonal AC: triangles ABC and ACD each half the square",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AM, AH joined; triangles ABM and AMH on equal bases BM, MH between the parallels BC and AD: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "triangles AMH and AHC on equal bases MH, HC between the parallels BC and AD: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles ABM, AMH, AHC each a third of triangle ABC: a sixth of the square"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AK, AL joined; triangles ACK and AKL on equal bases CK, KL between the parallels CD and AB: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles AKL and ALD on equal bases KL, LD between the parallels CD and AB: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangles ACK, AKL, ALD each a third of triangle ACD: a sixth of the square"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "AH and AK: triangle ABH (ABM with AMH), quadrilateral AHCK (AHC with ACK) and triangle AKD (AKL with ALD) each a third of the square"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

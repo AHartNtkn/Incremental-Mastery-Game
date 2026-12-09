@@ -1,0 +1,144 @@
+{
+  "problem": "q0a9e0acc7b",
+  "solution": "scbb46669",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a circle through A and B touching the given line at D, on one side of C",
+      "answers": "q73048d268a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "E any other point of the line on that side of C, outside the circle since the line meets it only at D; EA and EB drawn: EB cuts the circumference ADB at F, or EA does",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EB cutting it at F: AF joined, angles AFB and ADB in the same segment equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle AFE with EF produced through F to B: angle AFB greater than angle AEB, so angle ADB greater than angle AEB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EA cutting it at F: BF joined, angles AFB and ADB in the same segment equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangle BFE with EF produced through F to A: angle AFB greater than angle AEB, so angle ADB greater than angle AEB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AB subtends at D a greater angle than at any other point of the line on that side of C: D is the point"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a circle through A and B touching the given line at D', on the other side of C",
+      "answers": "q73048d268a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "E' any other point of the line on that side of C, outside the circle; E'A and E'B drawn: E'B cuts the circumference AD'B at F', or E'A does",
+      "decides": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "E'B cutting it at F': AF' joined, angles AF'B and AD'B in the same segment equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "triangle AF'E' with E'F' produced through F' to B: angle AF'B greater than angle AE'B, so angle AD'B greater than angle AE'B",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "E'A cutting it at F': BF' joined, angles AF'B and AD'B in the same segment equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s12"
+      ],
+      "produces": "triangle BF'E' with E'F' produced through F' to A: angle AF'B greater than angle AE'B, so angle AD'B greater than angle AE'B",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s13"
+      ],
+      "produces": "AB subtends at D' a greater angle than at any other point of the line on that side of C: D' is the point"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s14"
+  ]
+}

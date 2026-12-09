@@ -1,0 +1,154 @@
+{
+  "problem": "q181124ca1f",
+  "solution": "sf62073ec",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "XY the length of each part: AO equal to n times XY and BO to m times XY, so m times AO equals mn times XY equals n times BO"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CN perpendicular from C on AB, or AB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "whether N falls on the side of O towards B, on the side towards A, or at O",
+      "decides": [
+        "s4",
+        "s9",
+        "s14"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "N towards B: in triangle CNO, right-angled at N, angle CON, that is COB, less than a right angle: acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angles COA and COB together equal to two right angles: COA obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in triangle AOC, obtuse at O, with CN perpendicular on AO produced: the square on AC equal to the squares on OC, AO with twice the rectangle AO, ON",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangle BOC, acute at O, with CN perpendicular on OB: the square on BC equal to the squares on OC, BO less twice the rectangle BO, ON",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "m times the first with n times the second, the rectangles cancelling since m times AO equals n times BO: m times the square on AC with n times the square on BC equal to m + n times the square on OC with m times the square on AO and n times the square on BO"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "N towards A: in triangle CNO, right-angled at N, angle CON, that is COA, acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angles COA and COB together equal to two right angles: COB obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "in triangle BOC, obtuse at O: the square on BC equal to the squares on OC, BO with twice the rectangle BO, ON",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "in triangle AOC, acute at O: the square on AC equal to the squares on OC, AO less twice the rectangle AO, ON",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s11",
+        "s12"
+      ],
+      "produces": "m times the second with n times the first, the rectangles cancelling: the same equality"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "N at O: angle COA right: the square on AC equal to the squares on OC, AO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "N at O: angle COB right: the square on BC equal to the squares on OC, BO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "m times the first with n times the second: the same equality"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s13",
+    "s16"
+  ]
+}

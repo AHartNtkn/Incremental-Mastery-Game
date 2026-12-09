@@ -1,0 +1,60 @@
+{
+  "problem": "qe32496cd8e",
+  "solution": "s808e1796",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD the line, A and B the points; AE drawn from A perpendicular to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE produced to F with EF equal to AE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "FB joined, meeting CD (produced if necessary) at G; AG joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AEG and FEG with AE equal to FE, EG common and the right angles at E equal: angle AGE equal to angle FGE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "FB and CD cutting at G: angle FGE equal to the vertically opposite angle BGD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AGE equal to angle BGD: AG and GB make equal angles with CD, G the point required"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

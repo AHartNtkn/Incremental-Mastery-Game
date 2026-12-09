@@ -1,0 +1,86 @@
+{
+  "problem": "q448bffe562",
+  "solution": "s91d58285",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral, AC and BD its diagonals; E in AC with angle ABE equal to angle DBC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle BAE equal to angle BDC, in the same segment BADC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABE and DBC, two angles equal each to each, so equiangular",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "rectangle AB, DC equal to rectangle AE, BD",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CBE equal to angle DBA (angle EBD added to the equal angles ABE, DBC)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle BCE equal to angle BDA, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles CBE and DBA, two angles equal each to each, so equiangular",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "rectangle CB, DA equal to rectangle CE, BD",
+      "answers": "q0945afda66"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4",
+        "s8"
+      ],
+      "produces": "rectangles AB, DC and CB, DA together equal to rectangles AE, BD and CE, BD together, which equal rectangle AC, BD",
+      "answers": "qe810ceb805"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

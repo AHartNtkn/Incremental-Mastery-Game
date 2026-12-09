@@ -1,0 +1,69 @@
+{
+  "problem": "qfd6228a09f",
+  "solution": "s955982cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on a straight line AB from its end A, AO equal to a side of the greater square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OB, in AB beyond O, equal to a side of the less square; OB is less than OA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle with centre O and radius OA, cutting AB at D beyond B; AD a diameter"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BC at right angles to AD from B, meeting the circle at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle OBC right-angled at B, the square on OC equals the squares on OB, BC; so the square on BC equals the square on OC less the square on OB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "OC equals OA, radii of one circle; so the square on BC equals the square on OA less the square on OB, the difference of the given squares"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "the square on BC, the square required",
+      "answers": "q822986e9b0"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "problem": "q767f49cceb",
+  "solution": "s7f1410f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with a and b the two lines: square on (a - b) + 2 rect a.b = square on a + square on b",
+      "answers": "q1b44292595"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on (a + b) = square on a + square on b + 2 rect a.b, so square on (a + b) - 2 rect a.b = square on a + square on b",
+      "answers": "q68746b8d36"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "square on (a + b) + square on (a - b) = 2 (square on a + square on b), adding the two equalities"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

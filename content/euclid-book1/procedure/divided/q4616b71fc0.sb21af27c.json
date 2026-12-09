@@ -1,0 +1,144 @@
+{
+  "problem": "q4616b71fc0",
+  "solution": "sb21af27c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "whether P is without the parallelogram or within it",
+      "decides": [
+        "s2",
+        "s9"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P without: through P, PO parallel to AD and BC, meeting AB at O",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "OC joined, PC cutting AB at H: triangles CBP and CBO, on the base CB between the parallels CB and PO, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "taking away the common part CBH: triangle PHB equals triangle CHO"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "DO joined: triangles DAP and DAO, on the base DA between the parallels DA and PO, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangles DAO and AOC, on the base AO between the parallels AB and DC, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle DAP equals AOC, so triangles PHB, DAP together equal CHO, AOC together, that is triangle ACH"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "adding triangle APH: triangles APH, PHB, DAP together equal APH, ACH together; that is triangles APB, APD together equal triangle APC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P within: through P, PO parallel to AD and BC, meeting AB at O",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s9"
+      ],
+      "produces": "OC joined, CP produced cutting AB at H between A and O: triangles CBP and CBO, on the base CB between the parallels CB and PO, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "triangle CBH equals CBP with PHB and also CBO with COH; so triangle PHB equals triangle COH"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s9"
+      ],
+      "produces": "DO joined: triangles DAP and DAO, on the base DA between the parallels DA and PO, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s9"
+      ],
+      "produces": "triangles DAO and AOC, on the base AO between the parallels AB and DC, are equal",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "triangle DAP equals AOC, which equals AHC with HOC, that is AHC with PHB"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "AHC equals AHP with APC, and PHB equals APB less APH; so DAP equals APC with APB: triangle APC equals the difference of triangles APD and APB"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s15"
+  ]
+}

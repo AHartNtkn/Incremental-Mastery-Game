@@ -1,0 +1,82 @@
+{
+  "problem": "q17ff0b5e7a",
+  "solution": "s7ce68322",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B, C, D points on the arc of the segment; chords AB and CD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF at right angles to AB at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "G the middle point of CD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "GH at right angles to CD at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EF bisects the chord AB at right angles: the centre of the circle of the segment is in EF",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "GH bisects the chord CD at right angles: the centre is in GH",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "O, the meeting point of EF and GH, the centre"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "the circle with centre O and radius OA: the circle of which the segment is a part"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

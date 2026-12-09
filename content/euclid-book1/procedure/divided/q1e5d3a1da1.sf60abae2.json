@@ -1,0 +1,82 @@
+{
+  "problem": "q1e5d3a1da1",
+  "solution": "sf60abae2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; AD and BE, the perpendiculars from A and B to BC and CA, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ABC with perpendicular AD: difference of squares on AC, AB equal to difference of squares on DC, DB",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle OBC with perpendicular OD: difference of squares on OC, OB equal to difference of squares on DC, DB",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "square on AC less square on AB equal to square on OC less square on OB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BCA with perpendicular BE: difference of squares on AB, BC equal to difference of squares on AE, EC",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle OCA with perpendicular OE: difference of squares on OA, OC equal to difference of squares on AE, EC",
+      "answers": "qfa9cb41d57"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "square on AB less square on BC equal to square on OA less square on OC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "square on AC less square on BC equal to square on OA less square on OB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "C and O on the one straight line perpendicular to AB: CO produced is the perpendicular from C to AB, so the three perpendiculars meet at O",
+      "answers": "q677bd1be34"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

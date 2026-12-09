@@ -1,0 +1,83 @@
+{
+  "problem": "q797b05eeba",
+  "solution": "s5e21e30c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AD and PD joined, P the given point in AC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AE through A parallel to PD, meeting BC at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "PE joined, cutting AD at F"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle APD equal to triangle EPD, on the same base PD between the parallels PD and AE",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the common triangle PFD taken from both: triangle AFP equal to triangle EFD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABD equal to triangle ADC, on the equal bases BD and DC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the equal triangles EFD and AFP taken from them: ABEF equal to PFDC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "ABEF with AFP, that is ABEP, equal to PFDC with FED, that is triangle PEC: PE bisects triangle ABC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

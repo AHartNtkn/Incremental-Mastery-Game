@@ -1,0 +1,101 @@
+{
+  "problem": "qd82f6e9d8a",
+  "solution": "s79bfc398",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BC a diameter through E; A a point of the circumference, AC dividing the circle into the segment ABC, greater than a semicircle, and ADC, less; D a point of the arc AC; BA, AD, DC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AE joined; EA equal to EB, so angle EAB equal to angle EBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EA equal to EC, so angle EAC equal to angle ECA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the whole angle BAC equal to angles ABC, ACB together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BA produced to F: the exterior angle FAC of triangle ABC equal to angles ABC, ACB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle BAC equal to its adjacent angle FAC, so each is a right angle: the angle in the semicircle BAC is right"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles ABC, BAC of triangle ABC together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle ABC, in the segment ABC greater than a semicircle, less than a right angle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "ABCD a quadrilateral in the circle: angles ABC, ADC together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle ADC, in the segment ADC less than a semicircle, greater than a right angle"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9",
+    "s11"
+  ]
+}

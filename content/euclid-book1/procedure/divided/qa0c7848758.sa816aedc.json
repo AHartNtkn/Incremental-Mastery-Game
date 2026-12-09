@@ -1,0 +1,103 @@
+{
+  "problem": "qa0c7848758",
+  "solution": "sa816aedc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB a straight line equal to the given side; on it a segment of a circle containing an angle equal to the given angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a square equal to the given rectangle",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "a straight line L whose square equals the square on CB together with the square equal to the given rectangle",
+      "answers": "q0638181b82"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "D on the arc of the segment with CD equal to L, so the square on CD less the square on CB equals the given rectangle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "AD and DB joined: triangle ADB on the given side AB, with angle ADB equal to the given angle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the circle on AB as diameter, centre C, cutting AD at E, and DC at G and F (G the nearer to D)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BE joined: angle AEB in a semicircle is right, so BE is perpendicular to AD and DE is the segment of the base AD adjacent to angle D",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "D outside the circle, DA and DF cutting it: the rectangle AD, DE equals the rectangle FD, DG",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "GF bisected at C and produced to D: the rectangle FD, DG together with the square on CG equals the square on CD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s9",
+        "s10"
+      ],
+      "produces": "CG equal to CB, so the rectangle AD, DE equals the square on CD less the square on CB, which is the given rectangle"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s8",
+    "s11"
+  ]
+}

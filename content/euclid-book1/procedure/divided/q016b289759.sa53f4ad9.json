@@ -1,0 +1,422 @@
+{
+  "problem": "q016b289759",
+  "solution": "sa53f4ad9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "S, the centre of the circle about triangle ABC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "QR, EF, RP, FD, SE, SF, SD, ST joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "H, the point bisecting ST",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "angles BRC and BQC both right, on BC on the same side: B, R, Q, C lie on a circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle AQR, exterior angle of quadrilateral BRQC in a circle, = angle ABC",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "EF parallel to BC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "angle AFE = angle ABC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle AQR = angle AFE; angle RQE, the adjacent angle to AQR, with angle EFR makes two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "quadrilateral FRQE, opposite angles at Q and F together two right angles: E, Q, R, F lie on a circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "angles ARC and APC both right, on AC on the same side: A, R, P, C lie on a circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angle BPR, exterior angle of quadrilateral ARPC in a circle, = angle BAC",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "FD parallel to AC",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "given:g1"
+      ],
+      "produces": "angle BFD = angle BAC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s13",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle BPR = angle BFD; angle RPD, the adjacent angle to BPR, with angle DFR makes two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "quadrilateral FRPD, opposite angles at P and F together two right angles: F, R, P, D lie on a circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "SE at right angles to CA (S the centre, E the middle point of the chord CA)",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "M, the point bisecting EQ",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "MX at right angles to CA at M",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "s18"
+      ],
+      "produces": "SE parallel to MX (both at right angles to CA)",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "MX parallel to TQ (both at right angles to CA)",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20",
+        "s17",
+        "s3"
+      ],
+      "produces": "the parallels SE, MX, TQ cut off equal parts EM, MQ of CA, so equal parts of ST: MX, the line bisecting EQ at right angles, passes through H",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "SF at right angles to AB (F the middle point of the chord AB)",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "N, the point bisecting FR",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s23"
+      ],
+      "produces": "NY at right angles to AB at N",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s22",
+        "s24"
+      ],
+      "produces": "SF parallel to NY",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s24",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "NY parallel to TR",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s25",
+        "s26",
+        "s23",
+        "s3"
+      ],
+      "produces": "the parallels SF, NY, TR cut off equal parts FN, NR of AB, so equal parts of ST: NY, the line bisecting FR at right angles, passes through H",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "SD at right angles to BC (D the middle point of the chord BC)",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "L, the point bisecting PD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s29"
+      ],
+      "produces": "LZ at right angles to BC at L",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s28",
+        "s30"
+      ],
+      "produces": "SD parallel to LZ",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s30",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "LZ parallel to TP",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s31",
+        "s32",
+        "s29",
+        "s3"
+      ],
+      "produces": "the parallels SD, LZ, TP cut off equal parts DL, LP of BC, so equal parts of ST: LZ, the line bisecting PD at right angles, passes through H",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s34",
+      "works_on": [
+        "s9",
+        "s21"
+      ],
+      "produces": "the centre of circle EQRF is in MX, the line bisecting the chord EQ at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s35",
+      "works_on": [
+        "s9",
+        "s27"
+      ],
+      "produces": "the centre of circle EQRF is in NY",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s36",
+      "works_on": [
+        "s34",
+        "s35",
+        "s21",
+        "s27"
+      ],
+      "produces": "the centre of circle EQRF is H, where MX and NY meet"
+    },
+    {
+      "id": "s37",
+      "works_on": [
+        "s15",
+        "s27"
+      ],
+      "produces": "the centre of circle FRPD is in NY",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s38",
+      "works_on": [
+        "s15",
+        "s33"
+      ],
+      "produces": "the centre of circle FRPD is in LZ",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s39",
+      "works_on": [
+        "s37",
+        "s38",
+        "s27",
+        "s33"
+      ],
+      "produces": "the centre of circle FRPD is H, where NY and LZ meet"
+    },
+    {
+      "id": "s40",
+      "works_on": [
+        "s36",
+        "s39",
+        "s9",
+        "s15"
+      ],
+      "produces": "circles EQRF and FRPD have the same centre H and both pass through F and R, so they are one circle: the circle through P, Q, R passes through D, E, F",
+      "answers": "qdf19178af4"
+    },
+    {
+      "id": "s41",
+      "works_on": [
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "P, Q, R are the feet of the perpendiculars of triangle ATB from its corners to the opposite sides"
+    },
+    {
+      "id": "s42",
+      "works_on": [
+        "s41",
+        "s40",
+        "given:g5"
+      ],
+      "produces": "the circle through P, Q, R passes through the middle points U, V of TA, TB"
+    },
+    {
+      "id": "s43",
+      "works_on": [
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "P, Q, R are the feet of the perpendiculars of triangle ATC from its corners to the opposite sides"
+    },
+    {
+      "id": "s44",
+      "works_on": [
+        "s43",
+        "s40",
+        "given:g5"
+      ],
+      "produces": "the circle through P, Q, R passes through the middle point W of TC"
+    },
+    {
+      "id": "s45",
+      "works_on": [
+        "s40",
+        "s42",
+        "s44"
+      ],
+      "produces": "one circle passes through D, E, F, P, Q, R, U, V, W"
+    }
+  ],
+  "answer": [
+    "s45"
+  ]
+}

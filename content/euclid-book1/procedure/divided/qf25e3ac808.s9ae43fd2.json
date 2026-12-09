@@ -1,0 +1,111 @@
+{
+  "problem": "qf25e3ac808",
+  "solution": "s9ae43fd2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of the given conditions holds: an angle opposite the other pair right; the given equal angles right or obtuse; the included angles both right or both obtuse; or the sides opposite the other pair of angles the lesser",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "given equal angles right or obtuse: in the first triangle the other two angles acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "given equal angles right or obtuse: in the second triangle the other two angles acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "included angles right or obtuse: in the first triangle the remaining angles acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "included angles right or obtuse: in the second triangle the remaining angles acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "sides opposite the other pair the lesser: in the first triangle the angle opposite the lesser side less than the given angle opposite the greater",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "sides opposite the other pair the lesser: in the second triangle the angle opposite the lesser side less than the given angle opposite the greater",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in the first triangle that angle and the given angle together less than two right angles, so that angle, the lesser, acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "in the second triangle that angle and the given angle together less than two right angles, so that angle, the lesser, acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s8",
+        "s9"
+      ],
+      "produces": "in every case the angles opposite the other pair of equal sides are both acute, or one of them right: the triangles are equal in all respects",
+      "answers": "q70957cc76d"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

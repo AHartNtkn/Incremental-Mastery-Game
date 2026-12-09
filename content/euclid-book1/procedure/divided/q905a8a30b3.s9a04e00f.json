@@ -1,0 +1,86 @@
+{
+  "problem": "q905a8a30b3",
+  "solution": "s9a04e00f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposition: the circle ABC cuts the circle EBD at more than two points, namely B, C and D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC joined and bisected at F",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CD joined and bisected at G",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FO at right angles to BC from F",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "GO at right angles to CD from G, meeting FO at O",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "BC a chord of both circles bisected at right angles by FO: the centre of each circle is in FO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "CD a chord of both circles bisected at right angles by GO: the centre of each circle is in GO",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the centre of each circle is the one point O common to FO and GO: O the centre of both circles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "two circles that cut cannot have the same centre: the supposition is impossible, so the circumferences do not cut at more than two points",
+      "answers": "qdf19178af4"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

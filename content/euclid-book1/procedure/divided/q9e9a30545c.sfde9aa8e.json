@@ -1,0 +1,74 @@
+{
+  "problem": "q9e9a30545c",
+  "solution": "sfde9aa8e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "with AB the diameter: AD at right angles to AB from its end A",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AD made equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "OD joined, cutting the circle at C; from C, CE at right angles to OD meeting BA produced at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles OAD and OCE, right angles at A and C, angle at O common, OA equal to OC (radii): AD equals CE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "CE equals AB, the diameter"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "CE, at right angles to the radius OC at its end C, touches the circle at C",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6",
+    "s7"
+  ]
+}

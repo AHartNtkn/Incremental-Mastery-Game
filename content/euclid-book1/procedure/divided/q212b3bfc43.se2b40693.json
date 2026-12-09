@@ -1,0 +1,264 @@
+{
+  "problem": "q212b3bfc43",
+  "solution": "se2b40693",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O1 the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O2 the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the circles cut, at P and Q, or not",
+      "decides": [
+        "s4",
+        "s9",
+        "s12",
+        "s13",
+        "s15"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "circles cutting at P and Q: T any point of PQ produced; TR touching the first circle at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "TS touching the second circle at S",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "TPQ cutting the first circle and TR touching it: the square on TR equal to the rectangle TP, TQ",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "TPQ cutting the second circle and TS touching it: the square on TS equal to the rectangle TP, TQ",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "TR equal to TS: every point of PQ produced is a point of the locus"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "circles cutting at P and Q, T a point with equal tangents TR, TS: TP joined, cutting the first circle again at Q1; the square on TR equal to the rectangle TP, TQ1",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:g2"
+      ],
+      "produces": "TP cutting the second circle again at Q2: the square on TS equal to the rectangle TP, TQ2",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10",
+        "given:g2"
+      ],
+      "produces": "the rectangles TP, TQ1 and TP, TQ2 equal, so TQ1 equal to TQ2: Q1 and Q2 one point of both circles other than P, that is Q; T lies on PQ produced: the locus is the common chord produced"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "O1P equal to O1Q: O1 on the straight line bisecting PQ at right angles",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "O2P equal to O2Q: O2 on the straight line bisecting PQ at right angles",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13",
+        "s11"
+      ],
+      "produces": "O1O2 the straight line bisecting PQ at right angles: the locus PQ produced is at right angles to the line of centres"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "circles not cutting: T any point outside both; TR touching the first circle at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "given:g1"
+      ],
+      "produces": "TS touching the second circle at S",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s15"
+      ],
+      "produces": "O1R at right angles to TR",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2",
+        "s16"
+      ],
+      "produces": "O2S at right angles to TS",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "the square on TO1 equal to the squares on TR, O1R",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "the square on TO2 equal to the squares on TS, O2S",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s1",
+        "s2",
+        "s15"
+      ],
+      "produces": "TO perpendicular from T to O1O2",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "the square on TO1 equal to the squares on TO, O1O",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s21"
+      ],
+      "produces": "the square on TO2 equal to the squares on TO, OO2",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s20",
+        "s22",
+        "s23"
+      ],
+      "produces": "the square on TO taken away: TR equal to TS exactly when the square on O1O less the square on OO2 equals the square on O1R less the square on O2S"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24",
+        "s21"
+      ],
+      "produces": "the square on O1O less the square on OO2 equal to the rectangle contained by O1O less OO2 and O1O with OO2",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s25",
+        "s24"
+      ],
+      "produces": "O1O with OO2 being O1O2: TR equal to TS exactly when O1O less OO2 equals the fixed line whose rectangle with O1O2 is the square on O1R less the square on O2S"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s26",
+        "s1",
+        "s2"
+      ],
+      "produces": "that holds for one point O of O1O2 only, the point whose distance from the middle point of O1O2 is half that fixed line",
+      "answers": "q4d08193d2e"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s21",
+        "s27",
+        "given:g2"
+      ],
+      "produces": "the points with equal tangents are the points of the straight line through that fixed O at right angles to O1O2: the locus a straight line at right angles to the line of centres"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s11",
+    "s14",
+    "s28"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "problem": "q2fa86f471e",
+  "solution": "s6a52fba7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB the given line; O its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the semicircle ADB on AB, centre O"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AC drawn from A at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AC cut off equal to a side of the given square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "CD through C parallel to AB, meeting the semicircle at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "DE the perpendicular from D on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AC and ED both at right angles to AB: AC parallel to ED",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "CD parallel to AE and AC parallel to ED: ACDE a parallelogram"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "ACDE a parallelogram: ED equal to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "DE the perpendicular from a point of the semicircle on its diameter: the rectangle AE, EB equals the square on ED",
+      "answers": "q95a89154b0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s9",
+        "s4"
+      ],
+      "produces": "the square on ED is the square on AC, the given square, and AE, EB together make AB: the rectangle with adjacent sides AE and EB is the rectangle required"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

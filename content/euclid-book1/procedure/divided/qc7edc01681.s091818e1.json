@@ -1,0 +1,157 @@
+{
+  "problem": "qc7edc01681",
+  "solution": "s091818e1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD the diameter of the circle CGD; AB at right angles to CD at E; GH any chord, met by AB at F"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "FO joined and produced, cutting the circle at I and K"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "whether AB is drawn without the circle (E and F without) or within it (E and F within)",
+      "decides": [
+        "s5",
+        "s11"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AB without: KI bisected at O and produced to F: the rectangle KF, FI together with the square on OI equals the square on OF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle OEF right-angled at E: the square on OF equals the squares on OE, EF",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "CD bisected at O and produced to E: the rectangle CE, ED together with the square on OD equals the square on OE",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the rectangle KF, FI together with the square on OI equals the rectangle CE, ED with the squares on OD and EF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s1",
+        "s4"
+      ],
+      "produces": "from F without the circle, FK and FH cutting it: the rectangle KF, FI equals the rectangle GF, FH",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "OI equal to OD: the rectangle GF, FH equals the rectangle CE, ED with the square on EF; the rectangle CE, ED is less than the rectangle GF, FH by the square on EF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AB within: KI bisected at O and divided unequally at F: the rectangle KF, FI together with the square on OF equals the square on OI",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle OEF right-angled at E: the square on OF equals the squares on OE, EF",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "CD bisected at O and divided unequally at E: the rectangle CE, ED together with the square on OE equals the square on OD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "OI equal to OD: the rectangle KF, FI with the squares on OE and EF equals the rectangle CE, ED with the square on OE, so the rectangle KF, FI with the square on EF equals the rectangle CE, ED"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s1",
+        "s4"
+      ],
+      "produces": "the chords KI and GH cutting at F within the circle: the rectangle KF, FI equals the rectangle GF, FH",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "the rectangle CE, ED is greater than the rectangle GF, FH by the square on EF"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s16"
+  ]
+}

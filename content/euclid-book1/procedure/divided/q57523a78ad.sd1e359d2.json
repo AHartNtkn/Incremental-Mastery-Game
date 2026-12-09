@@ -1,0 +1,19 @@
+{
+  "problem": "q57523a78ad",
+  "solution": "sd1e359d2",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "XYZ the triangle, right-angled at Z; P the middle point of the hypotenuse XY", "answers": "q56f9d57619"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "produces": "O the middle point of YZ, the centre of the circle on YZ as diameter", "answers": "q56f9d57619"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "PO joined; PO equal to half of XZ", "answers": "q83501fa2ec"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "PO produced meeting the circle on YZ at Q; OQ equal to half of YZ"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "PQ equal to PO and OQ together, equal to half the sum of XZ and YZ"},
+    {"id": "s6", "works_on": ["s1", "s5"], "produces": "the circle with centre P and radius PQ: its diameter equal to the sum of XZ and YZ"},
+    {"id": "s7", "works_on": ["s4", "s6"], "produces": "PO, the distance between the centres, equal to PQ less OQ, the difference of the radii: the circle with centre P touches the circle on YZ, at Q", "answers": "q4096c37af2"},
+    {"id": "s8", "works_on": ["given:g1", "given:g2"], "produces": "O' the middle point of XZ, the centre of the circle on XZ as diameter", "answers": "q56f9d57619"},
+    {"id": "s9", "works_on": ["s1", "s8"], "produces": "PO' joined; PO' equal to half of YZ", "answers": "q83501fa2ec"},
+    {"id": "s10", "works_on": ["s8", "s9"], "produces": "PO' produced meeting the circle on XZ at R; O'R equal to half of XZ"},
+    {"id": "s11", "works_on": ["s9", "s10", "s5"], "produces": "PR equal to PO' and O'R together, equal to half the sum of XZ and YZ, equal to PQ: R on the circle with centre P"},
+    {"id": "s12", "works_on": ["s6", "s10", "s11"], "produces": "PO', the distance between the centres, equal to PR less O'R, the difference of the radii: the circle with centre P touches the circle on XZ, at R", "answers": "q4096c37af2"}
+  ],
+  "answer": ["s7", "s12"]
+}

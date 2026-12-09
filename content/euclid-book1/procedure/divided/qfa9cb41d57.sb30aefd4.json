@@ -1,0 +1,35 @@
+{
+  "problem": "qfa9cb41d57",
+  "solution": "sb30aefd4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on AB = squares on AD, DB (angle ADB right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "square on BC = squares on BD, DC (angle BDC right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "difference of squares on AB, BC = difference of the squares on AD, DB together and on CD, DB together; taking away the common square on DB, = difference of squares on AD, DC"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

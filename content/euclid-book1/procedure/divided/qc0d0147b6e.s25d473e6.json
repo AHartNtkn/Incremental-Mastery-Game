@@ -1,0 +1,60 @@
+{
+  "problem": "qc0d0147b6e",
+  "solution": "s25d473e6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "CD, the straight line joining the given points C and D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "E the middle point of CD: CE equal to DE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF at right angles to CD at E: angles CEF and DEF right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "F, the point where EF meets the given line AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "CF and DF joined; triangles CEF and DEF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "CF equal to DF (triangles CEF, DEF: CE equal to DE, EF common, angles CEF and DEF equal)",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6"
+  ]
+}

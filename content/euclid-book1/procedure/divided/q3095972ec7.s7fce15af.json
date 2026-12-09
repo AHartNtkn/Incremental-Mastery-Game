@@ -1,0 +1,76 @@
+{
+  "problem": "q3095972ec7",
+  "solution": "s7fce15af",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced beyond B to D with BD equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced beyond A to E with AE equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EC bisected at A and produced to D: the rectangle ED, DC together with the square on AC equal to the square on AD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "ED, made of EA, AB, BD, that is of AC, AB, CB, equal to twice AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle ED, DC equal to twice the rectangle AB, DC: twice the rectangle AB, DC together with the square on AC equal to the square on AD",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DC, made of DB and BC, equal to twice BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the rectangle AB, DC equal to twice the rectangle AB, BC: four times the rectangle AB, BC together with the square on AC equal to the square on AD",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "AD, made of AB and BD, BD equal to BC, is the line made of AB and BC: four times the rectangle AB, BC with the square on AC equal to the square on it"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

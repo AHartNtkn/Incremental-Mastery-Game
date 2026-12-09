@@ -1,0 +1,72 @@
+{
+  "problem": "q104a83a5ef",
+  "solution": "s65d188b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, the common centre of the concentric circles",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "A', the centre of the cutting circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "for one concentric circle meeting the cutting circle at C and D: triangles ACA', ADA' with AC equal to AD, A'C equal to A'D, AA' common, so angle CAA' equal to angle DAA'",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "O where AA' cuts CD: triangles ACO, ADO with AC equal to AD, AO common, angle CAO equal to angle DAO, so angle AOC equal to angle AOD, each a right angle: AA' cuts CD at right angles",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "for any other concentric circle meeting the cutting circle at C' and D': triangles AC'A', AD'A' with AC' equal to AD', A'C' equal to A'D', AA' common, so angle C'AA' equal to angle D'AA'",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "O' where AA' cuts C'D': triangles AC'O', AD'O' equal, so angles AO'C' and AO'D' equal, each a right angle: AA' cuts C'D' at right angles",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "CD and C'D', both perpendicular to AA', parallel: every common chord parallel to every other",
+      "answers": "qe31ee85f79"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

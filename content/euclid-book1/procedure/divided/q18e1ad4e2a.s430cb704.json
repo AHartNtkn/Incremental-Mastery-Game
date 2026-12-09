@@ -1,0 +1,77 @@
+{
+  "problem": "q18e1ad4e2a",
+  "solution": "s430cb704",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "K, the centre of circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "L, the centre of circle DEF",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BK and KC joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "EL and LF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "BK = EL and KC = LF, radii of equal circles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "triangles BKC, ELF: BK = EL, KC = LF, BC = EF, so angle BKC = angle ELF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "arc BGC = arc EHF (equal angles at the centres of equal circles)",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "arc BAC = arc EDF, the remainders of the equal whole circumferences"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

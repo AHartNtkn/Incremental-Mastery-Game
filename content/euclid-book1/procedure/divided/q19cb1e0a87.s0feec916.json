@@ -1,0 +1,68 @@
+{
+  "problem": "q19cb1e0a87",
+  "solution": "s0feec916",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD and EFGH the two equal squares; the diagonal AC divides ABCD into two equal right-angled isosceles triangles, ABC being half of ABCD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonal EG divides EFGH into two equal right-angled isosceles triangles, EFG being half of EFGH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ABC equal to triangle EFG, halves of equal squares"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "if the sides are not equal, AB, BC the greater: BK cut off from BA equal to EF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "BL cut off from BC equal to FG",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "KL joined: triangles KBL and EFG have KB, BL equal to EF, FG and the right angles KBL, EFG equal, so triangle KBL equals triangle EFG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle KBL, a part of triangle ABC, equals triangle ABC, which is absurd; so AB is not greater than EF, and the sides of the squares are equal"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+ "problem": "q36852830c2",
+ "solution": "s6d49efa1",
+ "steps": [
+  {
+   "id": "t1",
+   "works_on": [
+    "given:g2"
+   ],
+   "answers": "qac5d1a7d69",
+   "produces": "FG perpendicular to AB, G in AB"
+  },
+  {
+   "id": "t2",
+   "works_on": [
+    "given:g2",
+    "t1"
+   ],
+   "answers": "q5c4a09d89a",
+   "produces": "in the equilateral triangle AFB, the perpendicular FG bisects AB: G the middle point of AB"
+  },
+  {
+   "id": "t3",
+   "works_on": [
+    "given:g1",
+    "t1"
+   ],
+   "answers": "qe31ee85f79",
+   "produces": "FG and AC, both perpendicular to AB, parallel"
+  },
+  {
+   "id": "t4",
+   "works_on": [
+    "t3"
+   ],
+   "answers": "qf75018d619",
+   "produces": "triangle FGC equal to triangle FGA, on the base FG between the parallels FG and AC"
+  },
+  {
+   "id": "t5",
+   "works_on": [
+    "t2"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle FGA equal to triangle FGB, on the equal bases AG and GB with the common vertex F: each half of triangle AFB"
+  },
+  {
+   "id": "t6",
+   "works_on": [
+    "t4",
+    "t5"
+   ],
+   "produces": "triangles FGC and FGB together equal to triangle AFB"
+  },
+  {
+   "id": "t7",
+   "works_on": [
+    "t2"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle BGC equal to triangle AGC, on the equal bases BG and GA with the common vertex C: triangle BGC half of triangle ABC"
+  },
+  {
+   "id": "t8",
+   "works_on": [
+    "t6",
+    "t7"
+   ],
+   "produces": "triangle BGC added to each: triangle FBC equal to triangle AFB with half of triangle ABC"
+  },
+  {
+   "id": "t9",
+   "works_on": [
+    "given:g1"
+   ],
+   "answers": "qac5d1a7d69",
+   "produces": "AH perpendicular to BC, H in BC"
+  },
+  {
+   "id": "t10",
+   "works_on": [
+    "given:g2"
+   ],
+   "answers": "qac5d1a7d69",
+   "produces": "DK perpendicular to BC, K in BC"
+  },
+  {
+   "id": "t11",
+   "works_on": [
+    "given:g2",
+    "t10"
+   ],
+   "answers": "q5c4a09d89a",
+   "produces": "in the equilateral triangle BDC, the perpendicular DK bisects BC: K the middle point of BC"
+  },
+  {
+   "id": "t12",
+   "works_on": [
+    "t9",
+    "t10"
+   ],
+   "answers": "qe31ee85f79",
+   "produces": "AH and DK, both perpendicular to BC, parallel"
+  },
+  {
+   "id": "t13",
+   "works_on": [
+    "t9",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "answers": "qf75018d619",
+   "produces": "AK, AD, HD joined: triangle AHD equal to triangle AHK, on the base AH between the parallels AH and DK"
+  },
+  {
+   "id": "t14",
+   "works_on": [
+    "t13"
+   ],
+   "produces": "triangle ABD, made of triangles ABH, AHD and BHD, equal to triangle BHD with triangle ABK"
+  },
+  {
+   "id": "t15",
+   "works_on": [
+    "t11"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle ABK equal to triangle AKC, on the equal bases BK and KC with the common vertex A: triangle ABK half of triangle ABC"
+  },
+  {
+   "id": "t16",
+   "works_on": [
+    "given:g2"
+   ],
+   "answers": "q937ccc267d",
+   "produces": "triangles FBC and ABD with FB equal to BA, BC equal to BD, angle FBC equal to angle ABD, each being angle ABC with an angle of an equilateral triangle: triangle FBC equal to triangle ABD"
+  },
+  {
+   "id": "t17",
+   "works_on": [
+    "t8",
+    "t14",
+    "t15",
+    "t16"
+   ],
+   "produces": "triangle AFB with half of triangle ABC equal to triangle BHD with half of triangle ABC: triangle AFB equal to triangle BHD"
+  },
+  {
+   "id": "t18",
+   "works_on": [
+    "given:g2"
+   ],
+   "answers": "qac5d1a7d69",
+   "produces": "EM perpendicular to AC, M in AC"
+  },
+  {
+   "id": "t19",
+   "works_on": [
+    "given:g2",
+    "t18"
+   ],
+   "answers": "q5c4a09d89a",
+   "produces": "in the equilateral triangle CEA, the perpendicular EM bisects AC: M the middle point of AC"
+  },
+  {
+   "id": "t20",
+   "works_on": [
+    "given:g1",
+    "t18"
+   ],
+   "answers": "qe31ee85f79",
+   "produces": "EM and AB, both perpendicular to AC, parallel"
+  },
+  {
+   "id": "t21",
+   "works_on": [
+    "t20"
+   ],
+   "answers": "qf75018d619",
+   "produces": "triangle EMB equal to triangle EMA, on the base EM between the parallels EM and AB"
+  },
+  {
+   "id": "t22",
+   "works_on": [
+    "t19"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle EMA equal to triangle EMC, on the equal bases AM and MC with the common vertex E: each half of triangle AEC"
+  },
+  {
+   "id": "t23",
+   "works_on": [
+    "t21",
+    "t22"
+   ],
+   "produces": "triangles EMB and EMC together equal to triangle AEC"
+  },
+  {
+   "id": "t24",
+   "works_on": [
+    "t19"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle CMB equal to triangle AMB, on the equal bases CM and MA with the common vertex B: triangle CMB half of triangle ABC"
+  },
+  {
+   "id": "t25",
+   "works_on": [
+    "t23",
+    "t24"
+   ],
+   "produces": "triangle CMB added to each: triangle ECB equal to triangle AEC with half of triangle ABC"
+  },
+  {
+   "id": "t26",
+   "works_on": [
+    "t13"
+   ],
+   "produces": "triangle ACD equal to triangle CHD with triangle ACK, triangles AHD and AHK being equal (taken with triangle ACH as the figure falls)"
+  },
+  {
+   "id": "t27",
+   "works_on": [
+    "t11"
+   ],
+   "answers": "qc7052b119a",
+   "produces": "triangle ACK equal to triangle AKB, on the equal bases CK and KB with the common vertex A: triangle ACK half of triangle ABC"
+  },
+  {
+   "id": "t28",
+   "works_on": [
+    "given:g2"
+   ],
+   "answers": "q937ccc267d",
+   "produces": "triangles ECB and ACD with EC equal to CA, CB equal to CD, angle ECB equal to angle ACD, each being angle ACB with an angle of an equilateral triangle: triangle ECB equal to triangle ACD"
+  },
+  {
+   "id": "t29",
+   "works_on": [
+    "t25",
+    "t26",
+    "t27",
+    "t28"
+   ],
+   "produces": "triangle AEC equal to triangle CHD"
+  },
+  {
+   "id": "t30",
+   "works_on": [
+    "t17",
+    "t29"
+   ],
+   "produces": "triangles AFB and AEC together equal to triangles BHD and CHD together, the whole triangle BDC"
+  }
+ ],
+ "answer": [
+  "t30"
+ ]
+}

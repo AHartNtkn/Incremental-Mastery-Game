@@ -1,0 +1,60 @@
+{
+  "problem": "q1f9e86c803",
+  "solution": "s441ab03a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ joined and produced to meet the line AB at R"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "R, Q, P in one straight line: the difference of RP and RQ is PQ"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "D any other point of AB, PD and QD joined: in triangle PQD, PQ and QD together greater than PD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle PQD, PQ and PD together greater than QD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "PQ greater than the difference of PD and QD, whichever is the greater"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the difference of the distances of R from P and Q is greater than that of any other point of AB: R is the point"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

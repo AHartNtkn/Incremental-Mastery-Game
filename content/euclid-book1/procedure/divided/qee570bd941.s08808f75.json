@@ -1,0 +1,108 @@
+{
+  "problem": "qee570bd941",
+  "solution": "s08808f75",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle, AB and AC produced to E and F; BI bisecting the angle CBE",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CI bisecting the angle BCF, meeting BI at I",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "IG perpendicular from I to AE",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "IH perpendicular from I to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "IK perpendicular from I to AF",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles IBG and IBH with angle IBG equal to angle IBH, the angles at G and H right and IB common: IG equal to IH",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles ICH and ICK with angle ICH equal to angle ICK, the angles at H and K right and IC common: IH equal to IK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle from the centre I with radius IG, passing through G, H and K"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "AE at right angles to the radius IG at its end G: AB produced touches the circle at G",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "BC at right angles to the radius IH at its end H: BC touches the circle at H",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "AF at right angles to the radius IK at its end K: AC produced touches the circle at K",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9",
+    "s10",
+    "s11"
+  ]
+}

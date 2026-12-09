@@ -1,0 +1,100 @@
+{
+  "problem": "q76f90ab3aa",
+  "solution": "sc2a29765",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC, AH equal to AB, radii of the circle with centre A; BC, BH, BK equal to BA, radii of the circle with centre B (K on AB produced beyond B): triangles ABC and ABH have their three sides equal"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABC has its three angles equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABH has its three angles equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angles of triangle ABC together equal two right angles, so angle CBA is a third of two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the angles of triangle ABH together equal two right angles, so angle HBA is a third of two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "CB standing on AK at B: angles CBA, CBK together equal two right angles, so angle CBK is two thirds of two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "HB standing on AK at B: angles HBA, HBK together equal two right angles, so angle HBK is two thirds of two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles CBK and HBK: BC equal to BH, BK common, angle CBK equal to angle HBK; so CK equal to HK",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "C and H on opposite sides of AB: angle CBH equals angles CBA and ABH together, two thirds of two right angles, so equal to angle CBK"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "triangles CBK and CBH: BK equal to BH, BC common, angle CBK equal to angle CBH; so CK equal to CH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "CK, HK and CH equal: triangle CHK equilateral"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

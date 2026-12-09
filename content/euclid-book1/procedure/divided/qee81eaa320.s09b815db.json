@@ -1,0 +1,113 @@
+{
+  "problem": "qee81eaa320",
+  "solution": "s09b815db",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B, C the three points; AB and AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "an equilateral triangle described on AB",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "its three angles are equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "each angle of the equilateral triangle is a third of two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "on AC, on the side away from B, a segment of a circle containing an angle equal to an angle of the equilateral triangle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "on AB, on the side away from C, a segment of a circle containing an angle equal to an angle of the equilateral triangle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "any straight line XAY through A, terminated at X by the arc on AB and at Y by the arc on AC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "XB and YC joined and produced to meet at Z"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle AXB, in the segment on AB, equals an angle of the equilateral triangle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angle AYC, in the segment on AC, equals an angle of the equilateral triangle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "in triangle XYZ, angles X and Y are each a third of two right angles, so the remaining angle Z is a third of two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "triangle XYZ has its three angles equal: it is equilateral, and its sides pass through A, B, C",
+      "answers": "q8e47e97ff7"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s12"
+  ]
+}

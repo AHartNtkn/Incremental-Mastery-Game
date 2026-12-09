@@ -1,0 +1,63 @@
+{
+  "problem": "q4d08193d2e",
+  "solution": "sf057cfae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line; M its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "whether the point divides AB internally at P in BM, internally at P in AM, or externally at Q, AB named so that Q lies beyond B",
+      "decides": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "P in BM: PM equal to PA less AM, that is PA less BM, that is PA less PB less PM: twice PM equal to PA less PB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "P in AM: PM equal to PB less BM, that is PB less AM, that is PB less PA less PM: twice PM equal to PB less PA"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "Q beyond B: QM equal to QB with BM, that is QB with AM, that is QB with QA less QM: twice QM equal to QA with QB, QM half the sum of the segments"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in either place PM half the difference of the segments PA, PB"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s5"
+  ]
+}

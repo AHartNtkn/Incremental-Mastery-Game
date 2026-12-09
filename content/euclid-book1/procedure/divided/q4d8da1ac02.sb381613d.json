@@ -1,0 +1,110 @@
+{
+  "problem": "q4d8da1ac02",
+  "solution": "sb381613d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "N, the centre of the nine-points circle, is the middle point of SO, S the circumscribed centre and O the orthocentre",
+      "answers": "q858ec4180b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the radius of the nine-points circle is half the radius SA of the circumscribed circle",
+      "answers": "qef1e19851d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the nine-points circle passes through X the middle point of BC, D the foot of the perpendicular from A, and a the middle point of AO",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle XDa a right angle with D on the circle, so Xa is a diameter of the nine-points circle and N its middle point",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "AX joined, meeting SO at G"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "ag drawn through a parallel to SO, meeting AX at g",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "in triangle AGO, ag through a the middle point of AO parallel to OG: g the middle point of AG",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "in triangle Xag, NG through N the middle point of Xa parallel to ag: G the middle point of Xg",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "Ag, gG, GX equal, so AG is two-thirds of AX"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s9"
+      ],
+      "produces": "AX the median from A; the medians meet at the point two-thirds of each from its corner, so G is the centroid",
+      "answers": "q17829f0851"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s5",
+        "s1"
+      ],
+      "produces": "the centroid G lies on SO, in one straight line with S, N and O"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s2",
+    "s11"
+  ]
+}

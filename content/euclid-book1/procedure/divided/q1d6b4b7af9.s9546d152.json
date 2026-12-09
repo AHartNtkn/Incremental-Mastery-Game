@@ -1,0 +1,50 @@
+{
+  "problem": "q1d6b4b7af9",
+  "solution": "s9546d152",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE and CD the chords; EC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AE parallel to CD cut by EC: angle AEC equal to angle ECD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "equal angles AEC and ECD at the circumference: arc AC equal to arc ED",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "conversely, arc AC equal to arc ED: angle ECD equal to angle AEC, the angles at the circumference standing on them"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AE and CD cut by EC with alternate angles AEC and ECD equal: AE parallel to CD",
+      "answers": "q3f29d19275"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

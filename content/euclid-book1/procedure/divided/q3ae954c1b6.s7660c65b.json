@@ -1,0 +1,108 @@
+{
+  "problem": "q3ae954c1b6",
+  "solution": "s7660c65b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB the fixed line, P any point on it: CD perpendicular from C to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "QR the polar of P, Q in CP with the rectangle PC, CQ equal to the square on the radius and QR at right angles to CP, meeting CD (or CD produced) at R"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "quadrilateral PDRQ with angles PDR and PQR right, together two right angles: P, D, R, Q on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "from C, CQP and CDR cutting that circle: the rectangle PC, CQ equals the rectangle DC, CR",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "the rectangle DC, CR equals the square on the radius, R in the perpendicular CD to AB: R is the pole of AB, so the polar of any point P of AB passes through the pole of AB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "P the fixed point, AB any line through it: CD perpendicular from C to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s7"
+      ],
+      "produces": "QR the polar of P, Q in CP with the rectangle PC, CQ equal to the square on the radius and QR at right angles to CP, meeting CD at R"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "quadrilateral PDRQ with angles PDR and PQR right, together two right angles: P, D, R, Q on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "from C, CQP and CDR cutting that circle: the rectangle PC, CQ equals the rectangle DC, CR",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8",
+        "s10"
+      ],
+      "produces": "the rectangle DC, CR equals the square on the radius, R in the perpendicular CD to AB: R is the pole of AB, and it lies on QR, the polar of P"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s11"
+  ]
+}

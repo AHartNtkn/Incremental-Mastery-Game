@@ -1,0 +1,71 @@
+{
+  "problem": "q026df068dd",
+  "solution": "sfdd4d36b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ the base; on PQ a segment of a circle containing an angle equal to the given vertical angle; the vertex lies on its arc",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "X in PQ with the square on PX exceeding the square on QX by the given square",
+      "answers": "q34d745ca8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "XR at right angles to PQ from X",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "R where XR meets the arc; triangle PQR on the base PQ with angle PRQ equal to the given vertical angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle PXR right: the square on PR equal to the squares on PX, XR",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle QXR right: the square on RQ equal to the squares on XQ, XR",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s2"
+      ],
+      "produces": "the square on PR less the square on QR equal to the square on PX less the square on QX, that is the given square"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s7"
+  ]
+}

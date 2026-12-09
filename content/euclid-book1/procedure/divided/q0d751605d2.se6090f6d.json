@@ -1,0 +1,146 @@
+{
+  "problem": "q0d751605d2",
+  "solution": "se6090f6d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD, the square on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "F, the middle point of AD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EG drawn through E parallel to AD, meeting DC at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "FH drawn through F parallel to AB, meeting BC at H and EG at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AE = EB = AF = FD, halves of the equal sides AB and AD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "EK = AF and KF = AE, opposite sides of parallelogram AEKF, so all its sides equal AE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "AEKF has the right angle at A, so all its angles are right: AEKF is the square on AE",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "BH = EK and KH = EB, opposite sides of parallelogram EBHK, so all its sides equal AE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "EBHK has the right angle at B, so all its angles are right: EBHK is the square on AE",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "DG = FK and KG = FD, opposite sides of parallelogram FKGD, so all its sides equal AE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s11"
+      ],
+      "produces": "FKGD has the right angle at D, so all its angles are right: FKGD is the square on AE",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s5",
+        "s9",
+        "s11"
+      ],
+      "produces": "GC = KH and HC = KG, opposite sides of parallelogram KHCG, so all its sides equal AE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s13"
+      ],
+      "produces": "KHCG has the right angle at C, so all its angles are right: KHCG is the square on AE",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8",
+        "s10",
+        "s12",
+        "s14"
+      ],
+      "produces": "square on AB = ABCD = AEKF + EBHK + FKGD + KHCG = 4 times the square on AE, AE being half AB"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

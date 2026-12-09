@@ -1,0 +1,200 @@
+{
+  "problem": "qfeb14a3b45",
+  "solution": "sb63a9dc3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether the chords AB, CD meet within the circle or without",
+      "decides": [
+        "s3",
+        "s13"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g2"
+      ],
+      "produces": "within: AB, CD cutting at right angles at E; the diameter AF through O; AC, AD, CF, DB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle ACF, in a semicircle, a right angle, equal to the right angle AED",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle ADC equal to angle AFC, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles ADE and AFC with angles AED, ADE equal to angles ACF, AFC: the third angle CAF equal to the third angle DAB",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "equal angles CAF, DAB at the circumference: the arc CF equal to the arc DB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the chord DB equal to the chord CF",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle AEC right: the squares on AE, EC equal to the square on AC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle DEB right: the squares on DE, EB equal to the square on DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle ACF right: the squares on AC, CF equal to the square on AF",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s8",
+        "s11"
+      ],
+      "produces": "the squares on AE, EC, DE, EB equal to the squares on AC, DB, that is on AC, CF, that is the square on the diameter AF"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g2"
+      ],
+      "produces": "without: AB, CD produced meeting at right angles at E, A the end of AB farther from E and C the end of CD nearer to E; the diameter AF through O; AC, AD, CF, DB joined"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angle ACF, in a semicircle, a right angle, equal to the right angle AED",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angle ADC equal to angle AFC, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15",
+        "s13"
+      ],
+      "produces": "triangles ADE and AFC, angle ADE being angle ADC since C lies between D and E, with angles AED, ADE equal to angles ACF, AFC: the third angle CAF equal to the third angle DAE, that is DAB since B lies between A and E",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s13"
+      ],
+      "produces": "equal angles CAF, DAB at the circumference: the arc CF equal to the arc DB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "the chord DB equal to the chord CF",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angle AEC right: the squares on AE, EC equal to the square on AC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angle DEB right: the squares on DE, EB equal to the square on DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "angle ACF right: the squares on AC, CF equal to the square on AF",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19",
+        "s20",
+        "s18",
+        "s21"
+      ],
+      "produces": "the squares on AE, EC, DE, EB equal to the squares on AC, DB, that is on AC, CF, that is the square on the diameter AF"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s22"
+  ]
+}

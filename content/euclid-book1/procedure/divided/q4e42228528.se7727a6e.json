@@ -1,0 +1,118 @@
+{
+  "problem": "q4e42228528",
+  "solution": "se7727a6e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line, C the point dividing it; O the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the circle on AB as diameter, centre O, radius OA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE at right angles to AB from its end B",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BE touches the circle at B",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a square equal to the rectangle AB, AC",
+      "answers": "q8589d426fd"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "BE cut off equal to the side of that square: square on BE equal to rectangle AB, AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "EO joined and produced, cutting the circle at D (nearer E) and F"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "AB produced beyond B; BG cut off from the produced part equal to ED",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "DF equal to AB, both diameters of the circle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "AG, made of AB and BG, equal to EF, made of DF and DE"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "rectangle AG, GB equal to rectangle FE, ED"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "from E, EF cutting the circle and EB touching it: rectangle FE, ED equal to square on EB",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s11",
+        "s12"
+      ],
+      "produces": "rectangle AG, GB equal to rectangle BA, AC"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

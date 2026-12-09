@@ -1,0 +1,62 @@
+{
+  "problem": "qd662dc27c8",
+  "solution": "sf385329b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "from O, two straight lines OAB and OCD cutting the circle at A, B and at C, D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC and BD joined, meeting at E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DA and CB produced, meeting at F"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "EF is the polar of O",
+      "answers": "q69f6b72e38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "EF cutting the circle at P and Q"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4",
+        "s5"
+      ],
+      "produces": "the chord of contact of the tangents from O is the polar of O, EF, so P and Q are the points of contact: OP and OQ joined are the two tangents",
+      "answers": "q32fdac9317"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

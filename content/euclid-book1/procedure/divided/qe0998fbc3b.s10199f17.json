@@ -1,0 +1,99 @@
+{
+  "problem": "qe0998fbc3b",
+  "solution": "s10199f17",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a point X not in the line AA'; the circle through A, A' and X (any circle through A and A')",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "any point P on the circle through A, A'; the circle through P, B and B'",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "Q the second point where the two circles meet; PQ joined and produced to meet the line AA' at O"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "whether O lies between P and Q (within both circles) or beyond them (without both circles)",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "O within: chords AA' and PQ of the first circle cut at O, so the rectangle OA, OA' equals the rectangle OP, OQ",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "O within: chords BB' and PQ of the second circle cut at O, so the rectangle OB, OB' equals the rectangle OP, OQ",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "O without: OAA' and OPQ cut the first circle from O, so the rectangle OA, OA' equals the rectangle OP, OQ",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "O without: OBB' and OPQ cut the second circle from O, so the rectangle OB, OB' equals the rectangle OP, OQ",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the rectangle OA, OA' equals the rectangle OB, OB': O is the point required"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

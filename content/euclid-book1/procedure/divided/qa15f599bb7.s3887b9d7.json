@@ -1,0 +1,136 @@
+{
+  "problem": "qa15f599bb7",
+  "solution": "s3887b9d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQR the equilateral triangle; C the centre of its inscribed circle, on the bisectors of the angles at P, Q and R",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the escribed circle touching QR (any side) and PQ, PR produced, on the bisectors of the exterior angles at Q and R",
+      "answers": "q83cb3c194c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PC produced meets QR at O; in triangles PQO and PRO, PQ equal to PR, PO common and the angles at P equal: QO equal to OR and the angles at O equal, so PO at right angles to QR at its middle point",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "QC produced meets PR at M; in triangles QPM and QRM, QP equal to QR, QM common and the angles at Q equal: PM equal to MR, so QM joins Q to the middle point of PR",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "C, the meeting point of PO and QM, is the meeting point of the straight lines from the corners to the middle points of the opposite sides, and cuts off a third of PO from QR: CO a third of PO, so CP double of CO",
+      "answers": "qd181ab1330"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "CO, the perpendicular from C to QR, the radius of the inscribed circle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CQR the angles CQR and CRQ, halves of equal angles, equal: CQ equal to CR",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CPQ the angles CPQ and CQP, halves of equal angles, equal: CP equal to CQ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "C equally distant from P, Q and R: C the centre of the circumscribed circle and CP its radius"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "D, equally distant from PQ and PR produced, lies on the bisector of the angle QPR, that is on PO produced; DO, the perpendicular from D to QR, the radius of the escribed circle"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "each angle of the equilateral triangle PQR, angle PQR among them, two thirds of a right angle",
+      "answers": "q970dbbfc75"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PQ produced beyond Q to X: angles PQR and RQX together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s11",
+        "s12"
+      ],
+      "produces": "the exterior angle RQX four thirds of a right angle, and DQR, its half, two thirds of a right angle: angle DQO equal to angle PQO"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s10",
+        "s13"
+      ],
+      "produces": "in triangles DOQ and POQ, angles DQO and PQO equal, the right angles DOQ and POQ equal, and QO common: DO equal to PO",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s5",
+        "s6",
+        "s9",
+        "s10",
+        "s14"
+      ],
+      "produces": "DO equal to PO, that is PC and CO, that is three times CO; so the radius CP of the circumscribed circle double, and the radius DO of the escribed circle treble, the radius CO of the inscribed circle"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

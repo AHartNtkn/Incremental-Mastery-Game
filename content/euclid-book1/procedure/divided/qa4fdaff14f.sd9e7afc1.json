@@ -1,0 +1,64 @@
+{
+  "problem": "qa4fdaff14f",
+  "solution": "sd9e7afc1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CB divided at D: rectangle CD, DB together with square on DB equal to rectangle CB, BD",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC equal to CB, so rectangle CB, BD equal to rectangle AC, DB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "adding rectangle CD, DB to each: twice rectangle CD, DB together with square on DB equal to rectangles AC, DB and CD, DB together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "rectangles AC, DB and CD, DB together equal to rectangle AD, DB",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "adding square on CD to each: squares on CD, DB with twice rectangle CD, DB equal to rectangle AD, DB with square on CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on CB equal to squares on CD, DB together with twice rectangle CD, DB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "rectangle AD, DB together with square on CD equal to square on CB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

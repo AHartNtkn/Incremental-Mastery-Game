@@ -1,0 +1,117 @@
+{
+  "problem": "q9d9e76a12d",
+  "solution": "s66f3a12f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "O the centre of the inscribed circle of triangle ABC, O1, O2, O3 the centres of the escribed circles opposite A, B, C: O is the meeting point of the perpendiculars O1A, O2B, O3C of triangle O1O2O3, and A, B, C are their feet",
+      "answers": "q3d5e6aaada"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle through the feet A, B, C, the circle about ABC, passes through the middle points of OO1, OO2, OO3 and of O1O2, O2O3, O3O1: it bisects the six joins",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles OBO1 and OCO1 right, BO and CO lying along the perpendiculars O2B and O3C"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "quadrilateral OBO1C, its opposite angles at B and C together two right angles: a circle passes through O, B, O1, C",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the right angle OBO1 stands in that circle, so OO1 is a diameter and the circle's centre is the middle point of OO1",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the centre of the circle through O, O1, B, C lies on the circle about ABC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles O3BO2 and O3CO2 right, O2B and O3C being perpendicular to O3O1 and O1O2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle about triangle O2BO3",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the right angle O3BO2 stands in it, so O2O3 is its diameter",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle about triangle O2CO3",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s10"
+      ],
+      "produces": "the right angle O3CO2 stands in it, so O2O3 is its diameter",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "the two circles, on the same diameter O2O3, are one: O3, B, C, O2 lie on a circle whose centre is the middle point of O2O3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s12"
+      ],
+      "produces": "that centre lies on the circle about ABC"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s6",
+    "s13"
+  ]
+}

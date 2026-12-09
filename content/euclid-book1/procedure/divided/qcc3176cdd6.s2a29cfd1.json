@@ -1,0 +1,144 @@
+{
+  "problem": "qcc3176cdd6",
+  "solution": "s2a29cfd1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "GBH touching the circle at any point B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "at any point G in BG, angle BGK equal to angle DEF of the triangle DEF",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "at any point H in BH, angle BHL equal to angle DFE",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "OK the perpendicular from O on GK, produced if necessary to cut the circumference at M",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "OL the perpendicular from O on HL, produced if necessary to cut the circumference at N",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the straight line touching the circle at M, at right angles to OM",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the straight line touching the circle at N, at right angles to ON",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s7",
+        "s8"
+      ],
+      "produces": "the touching lines at M and N meeting each other at P and GH at Q and R: the triangle PQR, its sides touching the circle at M, N and B"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "QP and GK both at right angles to OM: QP parallel to GK",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s3",
+        "s9"
+      ],
+      "produces": "GH falls on the parallels QP and GK: angle PQR equals angle BGK, that is angle DEF",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "RP and HL both at right angles to ON: RP parallel to HL",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s4",
+        "s9"
+      ],
+      "produces": "GH falls on the parallels RP and HL: angle PRQ equals angle BHL, that is angle DFE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s13",
+        "given:g2"
+      ],
+      "produces": "two angles of PQR equal two angles of DEF: angle QPR equals angle EDF",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s9",
+        "s11",
+        "s13",
+        "s14"
+      ],
+      "produces": "PQR described about the circle and equiangular to DEF"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

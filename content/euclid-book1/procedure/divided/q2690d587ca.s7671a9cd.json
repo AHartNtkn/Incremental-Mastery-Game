@@ -1,0 +1,61 @@
+{
+  "problem": "q2690d587ca",
+  "solution": "s7671a9cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, M the middle point of AB, CM the given line; CM produced to D with MD equal to CM",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB and CD cutting at M: angle AMC equals angle BMD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles AMC and BMD with AM equal to BM, CM equal to DM and angle AMC equal to angle BMD: AC equals BD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "in triangle BCD: DB and BC together greater than CD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s1"
+      ],
+      "produces": "AC and BC together greater than CD, which is twice CM"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

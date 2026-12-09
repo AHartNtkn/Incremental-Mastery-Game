@@ -1,0 +1,88 @@
+{
+  "problem": "q3e4e1dff6a",
+  "solution": "saafd6ef7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "on AB, the given bisecting line, a segment of a circle containing an angle equal to the given angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "on AB, on the side of the segment, a rectangle ABCD equal to the given area",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "E, a point where DC meets the arc of the segment"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "EA joined and produced to F with AF equal to AE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "FB, BE joined: triangle FEB, with BA from the angle B bisecting the opposite side EF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle BEF, the angle BEA in the segment, equal to the given angle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles BAE, BAF on the equal bases EA, AF with the same vertex B are equal: triangle BEF double of triangle BAE",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "rectangle ABCD and triangle BAE on the same base AB between the parallels AB, DC: ABCD double of triangle BAE",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "triangle BEF equal to rectangle ABCD, the given area"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s9"
+  ]
+}

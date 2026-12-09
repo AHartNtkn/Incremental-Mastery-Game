@@ -1,0 +1,42 @@
+{
+  "problem": "q7613d55d7a",
+  "solution": "scc728380",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XY the greater line produced beyond Y, and YZ cut off from it equal to the less: XZ = XY + YZ",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XS cut off from XY equal to YZ: SY = XY - YZ, the difference",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "SY + XZ = (XY - YZ) + (XY + YZ) = twice XY: the sum with the difference added is double the greater"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XZ - SY = (XY + YZ) - (XY - YZ) = twice YZ: the sum with the difference taken away is double the less"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

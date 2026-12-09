@@ -1,0 +1,58 @@
+{
+  "problem": "q70d31b6b18",
+  "solution": "s60daacf3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the four lines named so that AEC and FED are two of them and AF, CD the other two: triangles AFE and CDE, each made by three of the lines, sharing the lines AEC and FED"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle described about triangle AFE",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the circle described about triangle CDE, meeting the first again at P",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "P on the circle about AFE: the feet of the perpendiculars from P on AF, FE, EA lie in one straight line",
+      "answers": "q03ad07c894"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "P on the circle about CDE: the feet of the perpendiculars from P on CD, DE, EC lie in one straight line",
+      "answers": "q03ad07c894"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the two straight lines both pass through the feet on AEC and FED: they are one line, and the feet of the perpendiculars from P on the four lines lie in it"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "problem": "q37a399cd95",
+  "solution": "s3f1c6d0a",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1"],
+     "produces": "AD made of AC and CD"},
+    {"id": "t2", "works_on": ["given:g1", "t1"], "answers": "qe810ceb805",
+     "produces": "the rectangle BC, AD equal to the rectangles BC, AC and BC, CD together"},
+    {"id": "t3", "works_on": ["given:g1"], "answers": "qe810ceb805",
+     "produces": "AC made of AB and BC: the rectangles CD, AB and CD, BC together equal to the rectangle CD, AC"},
+    {"id": "t4", "works_on": ["t2", "t3"],
+     "produces": "the rectangles AB, CD and BC, AD together equal to the rectangles AC, CD and AC, BC together"},
+    {"id": "t5", "works_on": ["given:g1", "t4"], "answers": "qe810ceb805",
+     "produces": "BD made of BC and CD: the rectangles AC, BC and AC, CD together equal to the rectangle AC, BD; so the rectangles AB, CD and BC, AD together equal the rectangle AC, BD"}
+  ],
+  "answer": ["t5"]
+}

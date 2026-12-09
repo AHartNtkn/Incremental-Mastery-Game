@@ -1,0 +1,92 @@
+{
+  "problem": "qc12f159980",
+  "solution": "s1aa7dfdc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EK through E parallel to AC, meeting AB at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "KG cut off from AB, beyond K from A, equal to KA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "GE joined and produced to meet AC at H"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "KL through K parallel to EH, meeting AC at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EK parallel to AC, AB meeting them: angle GKE equal to angle KAL",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "KL parallel to GH, AB meeting them: angle KGE equal to angle AKL",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles AKL and KGE: AK equal to KG, the angles at its ends equal: KL equal to GE",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "KEHL a parallelogram: KL equal to EH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "GE equal to EH: GEH, with G in AB and H in AC, bisected at E"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

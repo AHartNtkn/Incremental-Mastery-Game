@@ -1,0 +1,187 @@
+{
+  "problem": "q1f4833e70c",
+  "solution": "sb4a770a0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AN drawn from A perpendicular to BC (or BC produced), N its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "DC double of BD, so the square on DC equals four times the square on BD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "which case: N falls on D (AD perpendicular to BC), or N falls elsewhere",
+      "decides": [
+        "s4",
+        "s17"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "angles ADB and ADC together equal two right angles; AD not perpendicular, so one of them is obtuse and the other acute",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DC double of BD, so the rectangle DC, DN equals twice the rectangle BD, DN",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "which of angles ADB, ADC is the obtuse one",
+      "decides": [
+        "s7",
+        "s12"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle ADB obtuse: in triangle ABD the square on AB equals the squares on BD, AD with twice the rectangle BD, DN",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "twice the square on AB equals twice the square on BD, twice the square on AD and twice the rectangle DC, DN"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle ADC acute: in triangle ADC the square on AC equals the squares on DC, AD less twice the rectangle DC, DN",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s2"
+      ],
+      "produces": "the square on AC equals four times the square on BD with the square on AD, less twice the rectangle DC, DN"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "twice the square on AB with the square on AC equals six times the square on BD with three times the square on AD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle ADC obtuse: in triangle ADC the square on AC equals the squares on DC, AD with twice the rectangle DC, DN",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle ADB acute: in triangle ABD the square on AB equals the squares on BD, AD less twice the rectangle BD, DN",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s5"
+      ],
+      "produces": "twice the square on AB equals twice the square on BD and twice the square on AD, less twice the rectangle DC, DN"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s2"
+      ],
+      "produces": "the square on AC equals four times the square on BD with the square on AD and twice the rectangle DC, DN"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "twice the square on AB with the square on AC equals six times the square on BD with three times the square on AD"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AD perpendicular to BC: the square on AB equals the squares on BD, AD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AD perpendicular to BC: the square on AC equals the squares on DC, AD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s2"
+      ],
+      "produces": "the square on AC equals four times the square on BD with the square on AD"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s17",
+        "s19"
+      ],
+      "produces": "twice the square on AB with the square on AC equals six times the square on BD with three times the square on AD"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s16",
+    "s20"
+  ]
+}

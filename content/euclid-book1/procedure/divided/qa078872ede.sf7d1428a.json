@@ -1,0 +1,60 @@
+{
+  "problem": "qa078872ede",
+  "solution": "sf7d1428a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "triangle AED with DE produced to C: exterior angle AEC equal to angles EDA and EAD together, that is angles CDA and BAD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle CDA at the circumference on arc AC equal to half the angle AOC at the centre on that arc",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle BAD at the circumference on arc BD equal to half the angle BOD at the centre on that arc",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AEC equal to half the sum of angles AOC and BOD: the angle at the centre O standing on half the sum of the arcs AC and BD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

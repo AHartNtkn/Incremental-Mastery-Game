@@ -1,0 +1,75 @@
+{
+  "problem": "q4acb0372e5",
+  "solution": "sd6ff0370",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the middle points of BC, CA, AB; the perpendiculars FG and EG to AB and AC meeting at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GD, AG, BG, CG joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles AFG and BFG have AF, FG equal to BF, FG and the right angles AFG, BFG equal: AG equal to GB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles AEG and CEG have AE, EG equal to CE, EG and the right angles AEG, CEG equal: AG equal to GC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "BG equal to GC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles BDG and CDG have BD, DG, BG equal to CD, DG, CG: angle BDG equal to angle CDG",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the adjacent angles BDG and CDG being equal, each is a right angle: GD is perpendicular to BC at its middle point"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "the three perpendiculars from the middle points of the sides meet at G"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

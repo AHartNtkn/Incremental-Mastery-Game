@@ -1,0 +1,42 @@
+{
+  "problem": "q8218f2083a",
+  "solution": "s4a01e74c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to CB: the square on AB equal to the square on CB; the squares on AB and BC together twice the square on CB",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "triangle CDB right-angled at D: the square on CB equals the squares on CD and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "triangle CDA right-angled at D: the square on AC equals the squares on CD and AD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the squares on AB, BC, AC together equal the square on AD with twice the square on BD and three times the square on CD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

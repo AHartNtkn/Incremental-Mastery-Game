@@ -1,0 +1,133 @@
+{
+  "problem": "q8f97eced48",
+  "solution": "s8430b000",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the common centre of the two circles",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "a radius OA of the lesser circle, produced beyond A"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "B on OA produced with AB equal to AO",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "M the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "the semicircle on AB with centre M, cutting the circumference of the greater circle at C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AC joined and produced to meet the greater circle again at E; F the second point where it meets the lesser circle; CB joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "OD perpendicular from O to the straight line EC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ACB, in the semicircle on AB, a right angle, so equal to the right angle ADO",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle OAD equal to angle BAC, vertically opposite at A",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles ADO and ACB with angle ADO equal to angle ACB, angle OAD equal to angle BAC and OA equal to AB: AD equal to AC",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "DC equal to twice AD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "OD from the centre perpendicular to the chord EC of the greater circle bisects it: DC half of EC",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "OD from the centre perpendicular to the chord AF of the lesser circle bisects it: AD half of AF",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "EC equal to twice AF: the part of the line within the greater circle is double the part within the less"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s14"
+  ]
+}

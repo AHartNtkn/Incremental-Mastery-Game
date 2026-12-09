@@ -1,0 +1,84 @@
+{
+  "problem": "q76098dfd25",
+  "solution": "s32e3b547",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE joined and produced to F"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EA equal to EB, so angle EAB equal to angle EBA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the exterior angle BEF of triangle ABE equal to angles EAB, EBA together: BEF double of angle EAB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EA equal to EC, so angle EAC equal to angle ECA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the exterior angle FEC of triangle ACE equal to angles EAC, ECA together: FEC double of angle EAC",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "whether the centre E is within the angle BAC or without it",
+      "decides": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3",
+        "s5"
+      ],
+      "produces": "E within angle BAC: the whole angle BEC, made of BEF and FEC, double of the whole angle BAC, made of BAF and FAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s3",
+        "s5"
+      ],
+      "produces": "E without angle BAC: FEB a part of FEC and FAB a part of FAC, so the remaining angle BEC double of the remaining angle BAC"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "problem": "qc47c1ec062",
+  "solution": "sd20f4d72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OA, OB, OC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle AZO right-angled at Z: the squares on AZ, ZO equal to the square on AO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle AYO right-angled at Y: the squares on AY, YO equal to the square on AO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle BXO right-angled at X: the squares on BX, XO equal to the square on BO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle BZO right-angled at Z: the squares on BZ, ZO equal to the square on BO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle CYO right-angled at Y: the squares on CY, YO equal to the square on CO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "in triangle CXO right-angled at X: the squares on CX, XO equal to the square on CO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the squares on AZ, ZO, BX, XO, CY, YO together equal to the squares on AY, YO, BZ, ZO, CX, XO together"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the squares on OX, OY, OZ taken from both: the squares on AZ, BX, CY together equal to the squares on AY, CX, BZ"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

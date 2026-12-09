@@ -1,0 +1,59 @@
+{
+  "problem": "qa681b119c7",
+  "solution": "s7548a9fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC the isosceles triangle on the base AC between the parallels AC and BD, ADC any other: the circle through A, B, C",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "chord AB equals chord CB, so arc AB equals arc CB: B is the middle point of the arc AC",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BD, through the middle point B of the arc parallel to the chord AC, touches the circle at B; D lies outside the circle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AD cutting the arc at E, EC joined: angle ABC equals angle AEC, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle AEC, an exterior angle of triangle ECD, is greater than the interior opposite angle EDC, that is ADC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle ABC is greater than angle ADC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

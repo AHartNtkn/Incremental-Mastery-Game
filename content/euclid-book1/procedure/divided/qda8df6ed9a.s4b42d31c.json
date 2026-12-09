@@ -1,0 +1,99 @@
+{
+  "problem": "qda8df6ed9a",
+  "solution": "s4b42d31c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle with vertex B and base AC: BD at right angles to AB from B",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BD cut off equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AD joined: triangle ABD right-angled at B, so the square on AD equals the squares on AB and BD, that is the squares on AB and BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "the square on AC less than, equal to, or greater than the squares on AB and BC, that is the square on AD",
+      "decides": [
+        "s5",
+        "s7",
+        "s9"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on AC less than the square on AD: AC less than AD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles ABC and ABD: AB common, BC equal to BD, AC less than AD: angle ABC less than angle ABD, a right angle",
+      "answers": "q0cec9e3766"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on AC equal to the square on AD: AC equal to AD",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles ABC and ABD: AB common, BC equal to BD, AC equal to AD: angle ABC equal to angle ABD, a right angle",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square on AC greater than the square on AD: AC greater than AD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "triangles ABD and ABC: AB common, BD equal to BC, AC greater than AD: angle ABC greater than angle ABD, a right angle",
+      "answers": "q0cec9e3766"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s8",
+    "s10"
+  ]
+}

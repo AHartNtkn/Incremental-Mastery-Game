@@ -1,0 +1,60 @@
+{
+  "problem": "q1cc999e2eb",
+  "solution": "s7e8402aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the isosceles triangle with AB equal to BC on the base AC; QAC the other triangle of equal area on AC, on the same side; BQ joined and parallel to AC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAC equal to angle BCA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle AB makes with BQ, on the side of A, equal to the alternate angle BAC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angle CB makes with BQ, on the side of C, equal to the alternate angle BCA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "AB and CB make equal angles with BQ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "A and C on the same side of BQ and B the point of BQ where AB, BC make equal angles with it: AB and BC together less than AQ and QC; so the perimeter of ABC less than that of QAC",
+      "answers": "q6e7fe4e746"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

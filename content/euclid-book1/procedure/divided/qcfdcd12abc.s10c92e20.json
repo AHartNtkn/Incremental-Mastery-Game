@@ -1,0 +1,103 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s10c92e20",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "which of DE, DF is not greater than the other: DE taken as that side, the angle to be made on DE",
+      "decides": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "at D on DE, angle EDG made equal to angle BAC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "DG made equal to AC, that is to DF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EG and GF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles BAC and EDG have BA, AC equal to ED, DG and the angles BAC, EDG equal: BC equal to EG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangle DGF, DG equal to DF: angle DGF equal to angle DFG",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle DGF greater than angle EGF, its part"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle DFG greater than angle EGF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "angle EFG, of which DFG is a part, much more greater than angle EGF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "in triangle EFG the greater angle EFG is subtended by the greater side: EG greater than EF",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

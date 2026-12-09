@@ -1,0 +1,69 @@
+{
+  "problem": "qa8fb0f8a10",
+  "solution": "s3ec9ab53",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line; AC drawn from A at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC cut off equal to AB; CB joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the right-angled triangle CAB, the square on CB equal to the squares on CA and AB: twice the square on AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BD drawn from B at right angles to BC",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BD cut off equal to AB; CD joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "in the right-angled triangle CBD, the square on CD equal to the squares on CB and BD: three times the square on AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "for a greater number, a line at right angles to the last line found, at its end, cut off equal to AB and the ends joined, each time adding the square on AB, until the square is the given multiple of the square on AB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6",
+    "s7"
+  ]
+}

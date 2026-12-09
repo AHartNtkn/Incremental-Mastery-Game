@@ -1,0 +1,69 @@
+{
+  "problem": "q15c332281d",
+  "solution": "sd4e8361b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "YZ parallel to AB, DZ meeting them: angle XZD equal to the alternate angle ZDB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "DZ bisects angle BDC: angle ZDB equal to angle ZDX, so angle XZD equal to angle ZDX"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle XZD, angles at Z and D equal: ZX equal to DX",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "YZ parallel to AB, DY meeting them: angle XYD equal to the alternate angle YDA",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "DY bisects angle ADC: angle YDA equal to angle YDX, so angle XYD equal to angle YDX"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle XYD, angles at Y and D equal: YX equal to XD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "XY equal to XZ, each being equal to XD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

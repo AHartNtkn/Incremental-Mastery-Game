@@ -1,0 +1,114 @@
+{
+  "problem": "q2cf377035c",
+  "solution": "see12f841",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "X the point of section, ZXO the line, Z on the first circle and O on the second; ZY the tangent to the first circle at Z",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OY the tangent to the second circle at O, meeting ZY at Y",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the tangent to the first circle at X, meeting ZY at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the tangent to the second circle at X, meeting OY at S",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "RZ and RX tangents to the first circle from R: RZ equal to RX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "SO and SX tangents to the second circle from S: SO equal to SX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle RZX with RZ equal to RX: angle RZX equal to angle RXZ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle SXO with SX equal to SO: angle SXO equal to angle SOX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angles YZO and YOZ together, which are angles RZX and SOX, equal to angles RXZ and SXO together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle ZYO, angle ZYO with angles YZO and YOZ equal to two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at X on the straight line ZXO, angles RXZ, RXS and SXO together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "angle ZYO equal to angle RXS: the angle between the tangents at Z and O equals the angle between the tangents at X"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

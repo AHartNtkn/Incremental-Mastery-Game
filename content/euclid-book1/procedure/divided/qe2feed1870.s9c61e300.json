@@ -1,0 +1,93 @@
+{
+  "problem": "qe2feed1870",
+  "solution": "s9c61e300",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with BC the base, X the vertical angle, ABC any triangle on BC with angle A equal to X, I where the bisectors of B and C meet: in triangle BIC, angle BIC with half B and half C equals two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABC, A, B, C together equal two right angles; so half A, half B, half C together equal one right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "taking the difference: angle BIC equals one right angle with half A"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "A always equals X, so angle BIC always equals one right angle with half X"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the triangles BIC stand on the fixed base BC on one side with equal vertical angles, so I lies on the arc of the segment on BC containing an angle equal to one right angle with half X",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "conversely, for any point I of that arc: angle BIC equals one right angle with half X, angles in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "at B, angle IBA made on the other side of BI equal to angle IBC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "at C, angle ICA made on the other side of CI equal to angle ICB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angles IBC, ICB together equal two right angles less angle BIC, which is less than one right angle; so angles ABC, ACB, their doubles, are together less than two right angles, and BA, CA meet at A",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "in triangle ABC, angle A equals two right angles less twice the angles IBC, ICB together, which equals twice angle BIC less two right angles, which equals X; and BI, CI bisect the angles B, C: I is a point of the locus"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}

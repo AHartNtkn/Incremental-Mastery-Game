@@ -1,0 +1,59 @@
+{
+  "problem": "q2ad76df80d",
+  "solution": "se07915e7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DF and GH the parallel tangents touching at D and G, F and H on the same side of DG; DG joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DF and GH the tangents at the ends of the chord DG: angle FDG equals angle HGD",
+      "answers": "q96bec8314c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DG falls on the parallels DF and GH: angles FDG and HGD together equal two right angles",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles FDG and HGD each a right angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "DG drawn from the point of contact D at right angles to the tangent DF: the centre is in DG",
+      "answers": "q5be866a0a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "DG passes through the centre and ends at the circumference at D and G: DG a diameter, D and G its ends"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

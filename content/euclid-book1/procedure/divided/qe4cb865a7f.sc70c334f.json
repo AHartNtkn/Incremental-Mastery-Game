@@ -1,0 +1,52 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "sc70c334f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC the greater line, produced to B with CB equal to AC: AB bisected at C",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CD cut off from CB equal to the less line",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AD, made of AC and CD, is the sum of the two lines; DB, the excess of CB (equal to AC) over CD, is their difference"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB bisected at C and divided unequally at D: the rectangle AD, DB together with the square on CD equals the square on CB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "s1"
+      ],
+      "produces": "CB equal to AC: the rectangle under the sum and the difference together with the square on the less equals the square on the greater, so the rectangle equals the difference of the squares"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

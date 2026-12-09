@@ -1,0 +1,121 @@
+{
+  "problem": "q03ad07c894",
+  "solution": "sc05b48d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "OA, OB, DF, FE joined, O the point on the circle, D, E, F the feet of the perpendiculars on BC, CA, AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "a circle about ODCE, the angles at D and E being right",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "a circle about OEAF, the angles at E and F being right",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "a circle about OFDB, the angles at F and D being right",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "angle BOD equal to angle BFD, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle AOE equal to angle AFE, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles DOE and DCE together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angles BOA and BCA (that is DCE) together equal to two right angles, BOAC being inscribed in the given circle",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle DOE equal to angle BOA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle AOE equal to angle BOD, the common angle BOE taken from both"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s10"
+      ],
+      "produces": "angle AFE equal to angle BFD"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles AFE and EFB together equal to two right angles, BFA being a straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angles BFD and BFE together equal to two right angles, so DF and FE are in one straight line",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

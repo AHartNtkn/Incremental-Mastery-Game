@@ -1,0 +1,162 @@
+{
+  "problem": "qd3d1712f01",
+  "solution": "sc57abd37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangle lettered ABC with base BC; AP the perpendicular from A on BC, its altitude",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD through A parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced; EF taken in it equal to BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "ED at right angles to EF at E, meeting AD at D; DF joined: the triangle DEF right-angled at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the square EGHK inscribed in the triangle DEF with the right angle E in common, G in ED, H in DF, K in EF",
+      "answers": "qfbdc3db94c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "HG produced meeting AB at L and AC at M"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "LR perpendicular from L on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "MN perpendicular from M on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles ABC and DEF on the equal bases BC and EF between the parallels BF and AD, cut by LH parallel to the bases: the intercepts LM and GH equal",
+      "answers": "q1b4c5a643f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "MN and HK both perpendicular to BF: MN parallel to HK",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "MNKH a parallelogram: MN equal to HK",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s7",
+        "s8",
+        "s9",
+        "s11"
+      ],
+      "produces": "LMNR, with LR and MN perpendicular to BC and LM parallel to it, has LM equal to MN, each equal to the side of GK: LMNR a square inscribed in ABC with its side RN on the base, equal to the square GK"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AP and DE both perpendicular to BF: AP parallel to DE",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s13"
+      ],
+      "produces": "ADEP a parallelogram: AP equal to DE",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the rectangle under EK and the sum of DE and EF equal to twice the triangle DEF"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ABC and DEF on the equal bases BC and EF between the same parallels: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s3",
+        "s12",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "the rectangle under a side of the square LMNR and the sum of BC and AP equal to twice the triangle ABC"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s17"
+  ]
+}

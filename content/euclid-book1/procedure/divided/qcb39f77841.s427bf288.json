@@ -1,0 +1,100 @@
+{
+  "problem": "qcb39f77841",
+  "solution": "s427bf288",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "an equilateral triangle inscribed in the circle, AC one of its sides",
+      "answers": "q788cf4b87d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "an equilateral and equiangular pentagon inscribed in the circle with a corner at A, AB one of its sides, B on the arc AC",
+      "answers": "qcd87595548"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the triangle's three equal sides cut off equal arcs: arc ABC a third of the circumference, five fifteenths",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the pentagon's five equal sides cut off equal arcs: arc AB a fifth of the circumference, three fifteenths",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "arc BC, the difference, two fifteenths of the circumference"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "arc BC bisected at E",
+      "answers": "q50034a5106"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "arcs BE and EC each a fifteenth of the circumference"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s6"
+      ],
+      "produces": "BE and EC joined; straight lines equal to BE fitted in the circle one after another round it",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "each of these equal chords cuts off an arc equal to arc BE, a fifteenth, so fifteen of them go exactly round: an equilateral quindecagon inscribed",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "every angle of the quindecagon stands on thirteen of the fifteen equal arcs, so all its angles are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "an equilateral and equiangular quindecagon inscribed in the circle"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

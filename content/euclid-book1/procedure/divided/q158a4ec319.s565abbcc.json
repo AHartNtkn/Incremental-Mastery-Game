@@ -1,0 +1,88 @@
+{
+  "problem": "q158a4ec319",
+  "solution": "s565abbcc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "on the base AB, a segment of a circle containing an angle equal to the given vertical angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced through B; a straight line from B at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "BC cut off from it equal to the given perpendicular",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "CDE through C parallel to AB, meeting the arc of the segment at D (and E)",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "DA and DB joined: triangle DAB on the base AB, its angle ADB, in the segment, equal to the given vertical angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "DF the perpendicular from D on AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "angles DFB and CBF two right angles: DF parallel to CB",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "produces": "DFBC a parallelogram: DF equal to CB, that is to the given perpendicular",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "triangle DAB has the given base, vertical angle and perpendicular (EAB likewise, with E for D)"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

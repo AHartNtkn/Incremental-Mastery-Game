@@ -1,0 +1,83 @@
+{
+  "problem": "qb73d8a03d8",
+  "solution": "s53a2af17",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC an isosceles triangle on AB, CA equal to CB, its sides of any length chosen greater than half AB",
+      "answers": "q0cb97a488e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC produced to D, CD made equal to CA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CB equal to CD, both being equal to CA"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle CAB, angle CBA equal to angle CAB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangle CBD, angle CBD equal to angle CDB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ABD, the sum of angles CBA and CBD, equal to angles BAD and BDA together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle ABD, angles ABD, BAD, BDA together equal to two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle ABD equal to the other two angles together, so half of two right angles: a right angle, and BD is perpendicular to AB at B"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

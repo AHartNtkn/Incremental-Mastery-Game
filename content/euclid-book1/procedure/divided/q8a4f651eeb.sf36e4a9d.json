@@ -1,0 +1,77 @@
+{
+  "problem": "q8a4f651eeb",
+  "solution": "sf36e4a9d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the angles ADY and ABY right angles, opposite in the quadrilateral ADYB: D, Y, B, A on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles YAB and YDB in the same segment on YB: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "YDB the exterior angle at D of triangle DXB: equal to angles DXB and DBX together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the angles ACZ and ABZ right angles, opposite in the quadrilateral ACZB: A, C, Z, B on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angles ZAB and ZCB in the same segment on ZB: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "ZCB the exterior angle at C of triangle CXB: equal to angles BXC and CBX together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "adding: angle YAZ, made of YAB and ZAB, equal to angle YXZ, made of DXB and BXC, together with angle DBC, made of DBX and CBX"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

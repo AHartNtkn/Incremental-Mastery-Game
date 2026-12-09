@@ -1,0 +1,92 @@
+{
+  "problem": "q98309e8282",
+  "solution": "sb3192d68",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle CBF equal to angle CAF, angles in the same segment of the outer circle standing on the arc CF",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "angles IBE and EBF (EBF being angle CBF) together equal to two right angles, FBI being one straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g5"
+      ],
+      "produces": "angles HAD and DAF (DAF being angle CAF) together equal to two right angles, FAH being one straight line",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle IBE equal to angle HAD, the supplements of the equal angles CBF and CAF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "angle CEG equal to angle CDG, angles in the same segment of the inner circle standing on the arc CG",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "angle IEB equal to angle CEG, CB and GI cutting at E",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "given:g5"
+      ],
+      "produces": "angle HDA equal to angle CDG, CA and GH cutting at D",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle IEB equal to angle HDA"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "in triangles IEB and HDA two angles of the one equal to two of the other, so angle EIB equal to angle DHA",
+      "answers": "q5520a52b9f"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

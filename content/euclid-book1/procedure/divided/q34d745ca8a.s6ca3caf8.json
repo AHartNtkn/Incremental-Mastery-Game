@@ -1,0 +1,53 @@
+{
+  "problem": "q34d745ca8a",
+  "solution": "s6ca3caf8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a rectangle with one side AB equal to the given square; its other side AD, which is to be the difference of AC and CB",
+      "answers": "qdb275e2d83"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the two straight lines whose sum is AB and whose difference is AD",
+      "answers": "qbf4963c353"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "C found by cutting off from AB a part AC equal to the greater of the two lines; CB equal to the less",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the square on AC exceeds the square on CB by the rectangle contained by AC, CB together and AC less CB, that is by the rectangle AB, AD",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "the square on AC exceeds the square on CB by the given square"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

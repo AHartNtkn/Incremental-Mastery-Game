@@ -1,0 +1,112 @@
+{
+  "problem": "qff475432f0",
+  "solution": "sa96be058",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BO bisecting angle ABC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CO bisecting angle ACB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angles ABC, ACB together less than two right angles, so their halves OBC, OCB much less",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the bisectors, making with BC interior angles together less than two right angles, meet at O on the side of A",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "through O, DOE parallel to BC, D in AB, E in AC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle DOB equal to angle OBC (BO cutting the parallels DE and BC)",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "angle DOB equal to angle DBO"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "DB equal to DO",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle EOC equal to angle OCB (CO cutting the parallels DE and BC)",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "angle EOC equal to angle ECO"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "EC equal to EO",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s8",
+        "s11"
+      ],
+      "produces": "DE, made of DO and OE, equal to DB and EC together"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s12"
+  ]
+}

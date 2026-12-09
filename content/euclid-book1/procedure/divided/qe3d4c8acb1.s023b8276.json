@@ -1,0 +1,206 @@
+{
+  "problem": "qe3d4c8acb1",
+  "solution": "s023b8276",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether the triangles stand on the same base BC or on equal bases",
+      "decides": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "equal bases: the first triangle equals a triangle on BC of the same altitude, triangles on equal bases between the same parallels",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "equal bases: the greater-altitude one of the two equals a triangle on BC of the same altitude",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "equal bases: the other of the two equals a triangle on BC of the same altitude",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "whether the first's altitude is the sum or the difference of the other two's; PBC is the triangle on BC whose altitude is the sum of the other two's (the first in the sum case, the greater-altitude one of the two in the difference case), ABC and DBC the other two",
+      "decides": [
+        "s20",
+        "s21"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BM drawn at B at right angles to BC",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "AE drawn through A parallel to BC, meeting BM at E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "DF drawn through D parallel to BC, meeting BM at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BE = the altitude of triangle ABC, both perpendicular between the parallels AE and BC",
+      "answers": "q9990895b3e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "BF = the altitude of triangle DBC, both perpendicular between the parallels DF and BC",
+      "answers": "q9990895b3e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "EN cut off from EM equal to FB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "NB = BE + EN = BE + BF = the altitude of ABC + the altitude of DBC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "NC, EC, FC joined; triangle NEC = triangle FBC, on equal bases EN, FB in the straight line BM with the common vertex C",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle ABC = triangle EBC, on the base BC between the parallels AE, BC",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "triangle DBC = triangle FBC, on the base BC between the parallels DF, BC",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "triangle ABC + triangle DBC = triangle EBC + triangle NEC = triangle NBC"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "NH drawn through N parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s5",
+        "s12",
+        "s17"
+      ],
+      "produces": "P lies on NH, the altitude of PBC being NB, on the same side of BC"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "triangle PBC = triangle NBC, on the base BC between the parallels NH, BC",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s5",
+        "s16",
+        "s19"
+      ],
+      "produces": "sum case: the first, PBC = triangle ABC + triangle DBC"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s5",
+        "s16",
+        "s19"
+      ],
+      "produces": "difference case: the first, DBC = triangle PBC - triangle ABC"
+    }
+  ],
+  "answer": [
+    "s20",
+    "s21"
+  ]
+}

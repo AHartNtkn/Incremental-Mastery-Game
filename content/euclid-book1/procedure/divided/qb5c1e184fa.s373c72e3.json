@@ -1,0 +1,121 @@
+{
+  "problem": "qb5c1e184fa",
+  "solution": "s373c72e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O the centre of the circle about the triangle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "where O falls: within ABC, in a side, or outside beyond a side",
+      "decides": [
+        "s3",
+        "s5",
+        "s7",
+        "s9",
+        "s11"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "O within: O on the same side of BC as A, so the segment BAC is greater than a semicircle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BAC, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "O within: O on the same side of CA as B, so the segment CBA is greater than a semicircle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle ABC, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "O within: O on the same side of AB as C, so the segment ACB is greater than a semicircle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle ACB, in a segment greater than a semicircle, less than a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "O in the side BC: BC a diameter, the segment BAC a semicircle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angle BAC, opposite BC and in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "O outside beyond BC: O and A on opposite sides of BC, so the segment BAC is less than a semicircle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "angle BAC, opposite BC and in a segment less than a semicircle, greater than a right angle",
+      "answers": "qd82f6e9d8a"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6",
+    "s8",
+    "s10",
+    "s12"
+  ]
+}

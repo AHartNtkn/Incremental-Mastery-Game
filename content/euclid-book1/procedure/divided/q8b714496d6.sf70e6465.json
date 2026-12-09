@@ -1,0 +1,78 @@
+{
+  "problem": "q8b714496d6",
+  "solution": "sf70e6465",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AT the straight line touching the circles at A, a tangent to both",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AQ, AP, AR joined; AR cuts the inner circle at X; PX joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "in the outer circle, AT touching at A and AQ a chord: angle TAQ equal to angle ARQ, that is angle ARP",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the inner circle, AT touching at A and AP a chord: angle TAP equal to angle AXP",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle PAQ equal to angle TAP less angle TAQ, so equal to angle AXP less angle ARP"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in triangle XPR, the exterior angle AXP equal to angles XPR and XRP together: angle AXP less angle ARP equal to angle XPR, so angle PAQ equal to angle XPR",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "in the inner circle, PR touching at P and PX a chord: angle XPR equal to angle XAP, that is angle PAR",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle PAQ equal to angle PAR: PQ and PR subtend equal angles at A"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

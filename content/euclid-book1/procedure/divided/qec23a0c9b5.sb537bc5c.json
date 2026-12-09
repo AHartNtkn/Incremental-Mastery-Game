@@ -1,0 +1,41 @@
+{
+  "problem": "qec23a0c9b5",
+  "solution": "sb537bc5c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DA produced beyond A to E with AE equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EC equal to EA and AC together, equal to DB and BC together, equal to CD: ED bisected at C and divided unequally at A"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the squares on EA, AD together double of the squares on CD (the half) and CA",
+      "answers": "qdd959f187d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "AE equal to BD: the squares on AD, DB together double of the squares on AC, CD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

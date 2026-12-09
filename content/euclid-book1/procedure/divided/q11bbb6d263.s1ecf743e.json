@@ -1,0 +1,82 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "s1ecf743e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral, the angles at B and D together equal to two right angles; a circle described about triangle ADC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "supposing the circle does not pass through B, let it cut AB or AB produced at E; EC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AECD a quadrilateral in the circle: angles AEC and ADC together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angles ABC and ADC also together equal two right angles: angle AEC equal to angle ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "whether E falls within AB or on AB produced",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "E within AB: angle AEC, exterior to triangle EBC, is greater than the interior opposite angle EBC, that is ABC, against s4",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "E on AB produced: angle ABC, exterior to triangle BEC, is greater than the interior opposite angle BEC, that is AEC, against s4",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the circle described about ADC passes through B: a circle is described about ABCD"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s8"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "problem": "qb5c1e184fa",
+  "solution": "s05bbd94e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "F the centre of the circle described about the triangle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "whether F falls within ABC, in a side of it (say BC), or outside it beyond a side (say BC)",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F within: the segment cut off by BC in which A lies contains the centre, so is greater than a semicircle, and the angle BAC in it is acute",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F within: the segment cut off by CA in which B lies is greater than a semicircle, and the angle CBA in it is acute",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F within: the segment cut off by AB in which C lies is greater than a semicircle, and the angle ACB in it is acute",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F in BC: BC is a diameter, and the angle BAC, in a semicircle, is right",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F outside beyond BC: the segment cut off by BC in which A lies does not contain the centre, so is less than a semicircle, and the angle BAC in it is obtuse",
+      "answers": "qd82f6e9d8a"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "problem": "qa0be985714",
+  "solution": "s7a6a4f14",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; E, F the middle points of CA, AB; the lines BE and CF meeting at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AG joined and produced, meeting BC at D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CK through C parallel to EB, meeting AD produced at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BK joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangle ACK, E the middle of AC and EG parallel to CK: AG equals GK",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangle ABK, F the middle of AB and G the middle of AK: FG parallel to BK, so GC parallel to BK",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "BGCK has BG parallel to CK and GC parallel to BK: BGCK a parallelogram"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "the diagonals BC and GK of BGCK bisect each other at D: BD equals DC",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s2"
+      ],
+      "produces": "AD joins A to the middle point of BC and passes through G: the three lines from the corners to the middle points of the opposite sides meet at G"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

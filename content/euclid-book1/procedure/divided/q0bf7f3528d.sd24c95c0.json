@@ -1,0 +1,42 @@
+{
+  "problem": "q0bf7f3528d",
+  "solution": "sd24c95c0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B the given points, CD the given line: AB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "on AB, on the side towards CD, a segment of a circle containing an angle equal to the given angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "P where the arc of the segment meets CD (if it does not meet CD, the problem is impossible)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "PA, PB joined: angle APB is in the segment, so equal to the given angle, and PA, PB end in CD",
+      "answers": "q111a76fea5"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

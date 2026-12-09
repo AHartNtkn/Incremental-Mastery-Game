@@ -1,0 +1,70 @@
+{
+  "problem": "q0fdda77511",
+  "solution": "s8f6164e8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "which case: the two other lines meet, at A, forming with the first line BC a triangle ABC; or all three lines are parallel",
+      "decides": [
+        "s2",
+        "s7"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD bisecting angle BAC, meeting BC at D",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DE drawn from D perpendicular to AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DF drawn from D perpendicular to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AED and AFD: angle EAD equal to angle FAD, right angles at E and F, AD common opposite the right angles: DE equal to DF",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "D in BC equally distant from AB and AC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all three lines parallel: every point of the first is at the same two distances from the others, so no point exists unless those distances are equal"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s7"
+  ]
+}

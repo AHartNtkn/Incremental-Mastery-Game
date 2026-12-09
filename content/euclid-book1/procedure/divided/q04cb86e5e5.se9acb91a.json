@@ -1,0 +1,61 @@
+{
+  "problem": "q04cb86e5e5",
+  "solution": "se9acb91a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with ABC the triangle, AC equal to BC, AB the base: CE perpendicular from C to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CE bisects the base AB at E",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "with CD the line to D in the base: AB bisected at E and divided unequally at D, so the rectangle AD, DB together with the square on ED equals the square on EB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "triangle CED right-angled at E: the squares on ED, EC together equal the square on CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CEB right-angled at E: the squares on EB, EC together equal the square on BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "adding the square on EC to each side: the rectangle AD, DB together with the square on CD equals the square on BC; so the rectangle AD, DB equals the square on BC less the square on CD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

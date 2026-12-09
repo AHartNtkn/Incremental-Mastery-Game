@@ -1,0 +1,116 @@
+{
+  "problem": "qa0be985714",
+  "solution": "s26f756fe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D, E, F the middle points of BC, CA, AB; BE and CF cutting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO and DO joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ABE and CBE on equal bases AE, EC with common vertex B: equal, so triangle ABE half of ABC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ACF and BCF on equal bases AF, FB with common vertex C: equal, so triangle ACF half of ABC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle ABE equal to triangle ACF"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "common part AFOE taken away: triangle OBF equal to triangle OCE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles OBF and OAF on equal bases BF, FA with common vertex O: equal, so OBF half of triangle OBA",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles OCE and OAE on equal bases CE, EA with common vertex O: equal, so OCE half of triangle OCA",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "triangle OBA equal to triangle OCA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles OBD and OCD on equal bases BD, DC with common vertex O: equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "triangles OBA, OBD together equal to triangles OCA, OCD: the line AO, OD bisects triangle ABC"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ABD and ACD on equal bases BD, DC with common vertex A: equal, so AD bisects triangle ABC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "AO, OD and AD both bisect ABC from A to D: they coincide, so AD passes through O; AD, BE, CF meet at one point"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

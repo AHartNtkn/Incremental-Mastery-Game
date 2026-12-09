@@ -1,0 +1,298 @@
+{
+  "problem": "q3095972ec7",
+  "solution": "s6649de6b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced to D with BD equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square AEFD on AD",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the diameter DE of the square joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g1"
+      ],
+      "produces": "CH through C parallel to AE, meeting DE at P and EF at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "BL through B parallel to AE, meeting DE at K and EF at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "MGKN through K parallel to AD, meeting AE at M, CH at G and DF at N",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "XPRO through P parallel to AD, meeting AE at X, BL at R and DF at O",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "CBKG a parallelogram: GK equal to CB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "BDNK a parallelogram: KN equal to BD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s8",
+        "s9"
+      ],
+      "produces": "GK equal to KN"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "GKRP a parallelogram: PR equal to GK",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "KNOR a parallelogram: RO equal to KN",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "PR equal to RO"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6"
+      ],
+      "produces": "rectangles CK and BN on the equal bases CB and BD between the parallels AD and MN: CK equal to BN",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "rectangles GR and RN on the equal bases GK and KN between the parallels MN and XO: GR equal to RN",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "produces": "CK and RN the complements about the diameter PD of the parallelogram CO: CK equal to RN",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "produces": "the four rectangles CK, BN, GR, RN equal to one another; together four times CK"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "BDNK a parallelogram about the diameter of the square AEFD, so a square: BK equal to BD",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "CBKG a parallelogram: CG equal to BK",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s2",
+        "s3",
+        "s11"
+      ],
+      "produces": "GKRP a parallelogram about the diameter of the square AEFD, so a square: GP equal to GK",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s1",
+        "s8",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "produces": "CG equal to GP"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21",
+        "s4",
+        "s6"
+      ],
+      "produces": "rectangles AG and MP on the equal bases CG and GP between the parallels AE and CH: AG equal to MP",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s13",
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "produces": "rectangles PL and RF on the equal bases PR and RO between the parallels XO and EF: PL equal to RF",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "MP and PL the complements about the diameter EK of the parallelogram ML: MP equal to PL",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "produces": "the four rectangles AG, MP, PL, RF equal to one another; together four times AG"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s17",
+        "s25"
+      ],
+      "produces": "the eight rectangles making up the gnomon AOH together four times AK, AK being AG and CK together"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s1",
+        "s18",
+        "s26"
+      ],
+      "produces": "AK the rectangle AB, BK, that is the rectangle AB, BC, BK being equal to BC: four times the rectangle AB, BC equal to the gnomon AOH"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "ACPX a parallelogram: XP equal to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s2",
+        "s3",
+        "s7",
+        "s28"
+      ],
+      "produces": "XH a parallelogram about the diameter of the square AEFD, so a square: XH equal to the square on AC",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s27",
+        "s29",
+        "s2"
+      ],
+      "produces": "four times the rectangle AB, BC together with the square on AC equal to the gnomon AOH and the square XH, which make up the square AEFD on AD, the line made of AB and BC"
+    }
+  ],
+  "answer": [
+    "s30"
+  ]
+}

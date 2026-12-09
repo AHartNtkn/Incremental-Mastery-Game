@@ -1,0 +1,67 @@
+{
+  "problem": "q76a2f50fde",
+  "solution": "se89a20c8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C the foot of the perpendicular from O on PQ; OC produced meets the first circle again at D, beyond PQ, and the second at X and Y, X on the arc PXQ on O's side of PQ"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OPDQ a quadrilateral in the first circle: angle PDQ the supplement of angle POQ",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "equal circles, PQ a chord of both: the arc PQ cut off on D's side in the first equal to the arc PQ cut off on X's side in the second",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles PDQ and PXQ stand on equal arcs of equal circles: angle PDQ equal to angle PXQ",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle PXQ the supplement of angle POQ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "PQ subtends at the orthocentre of OPQ the supplement of angle POQ: the orthocentre lies on the arc PXQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6",
+        "given:g2"
+      ],
+      "produces": "the orthocentre lies also on the perpendicular OC, which meets the arc PXQ only at X: X is the orthocentre of OPQ"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

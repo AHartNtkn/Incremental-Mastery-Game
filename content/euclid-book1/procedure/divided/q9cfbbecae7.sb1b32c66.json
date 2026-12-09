@@ -1,0 +1,63 @@
+{
+  "problem": "q9cfbbecae7",
+  "solution": "sb1b32c66",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "EF, FG, GH, HE joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE, EB, BF, FC, CG, GD, DH, HA all equal, each half a side of the square"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles HAE and EBF: HA equal to EB, AE equal to BF, the right angles HAE and EBF equal: HE equal to EF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles EBF and FCG: EB equal to FC, BF equal to CG, the right angles at B and C equal: EF equal to FG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles FCG and GDH: FC equal to GD, CG equal to DH, the right angles at C and D equal: FG equal to GH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "HE, EF, FG, GH all equal: EFGH equilateral"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

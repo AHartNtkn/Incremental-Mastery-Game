@@ -1,0 +1,87 @@
+{
+  "problem": "qc417b70671",
+  "solution": "s3f8cb2df",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "circle about triangle YCA",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "circle about triangle ZAB",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "O, the second meeting point of these circles (both pass through A); AO, BO, CO joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in the quadrilateral YAOC inscribed in the first circle, angle AOC with angle Y equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in the quadrilateral ZBOA inscribed in the second circle, angle AOB with angle Z equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles AOC, AOB, BOC at O together equal to four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles X, Y, Z together equal to two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle BOC with angle X equal to two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "quadrilateral XBOC, two opposite angles together equal to two right angles: the circle about XBC passes through O, and the three circles meet in O",
+      "answers": "q11bbb6d263"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "problem": "qcf1d5041d9",
+  "solution": "s4fd6ff86",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BD divided at C: square on BD equal to squares on BC, CD with twice rectangle BC, CD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "squares on BD, DA equal to squares on BC, CD, DA with twice rectangle BC, CD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "square on BA equal to squares on BD, DA (angle ADB right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "square on CA equal to squares on CD, DA (angle ADC right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "square on AB equal to squares on BC, CA with twice rectangle BC, CD, so greater than them by twice rectangle BC, CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

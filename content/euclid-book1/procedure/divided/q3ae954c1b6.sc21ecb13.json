@@ -1,0 +1,20 @@
+{
+  "problem": "q3ae954c1b6",
+  "solution": "sc21ecb13",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "O the centre of the circle; r its radius", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g2", "s1"], "produces": "P the fixed point; Q its inverse on OP, the rectangle OQ, OP equal to the square on r; SQT the straight line at right angles to OP at Q, the polar of P"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "PA any straight line through P; OA perpendicular from O to PA, A its foot", "answers": "qac5d1a7d69"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "OA produced meeting SQT at B"},
+    {"id": "s5", "works_on": ["s2", "s3", "s4"], "produces": "angles BQP and PAB right, opposite angles of quadrilateral PQBA together equal to two right angles: a circle passes through P, Q, B, A", "answers": "q11bbb6d263"},
+    {"id": "s6", "works_on": ["s1", "s5"], "produces": "O without that circle, OQP and OAB cutting it: rectangle OB, OA equal to rectangle OQ, OP", "answers": "q9c30ac0e4f"},
+    {"id": "s7", "works_on": ["s2", "s6"], "produces": "rectangle OB, OA equal to the square on r"},
+    {"id": "s8", "works_on": ["given:g2", "s3", "s4", "s7"], "produces": "A the inverse of B, PA at right angles to OB at A: PA the polar of B, B the pole of PA; B on SQT"},
+    {"id": "s9", "works_on": ["s1", "s2"], "produces": "conversely, B any point on SQT, the polar of P; OB joined; PA perpendicular from P to OB, A its foot", "answers": "qac5d1a7d69"},
+    {"id": "s10", "works_on": ["s2", "s9"], "produces": "angles BQP and PAB right: a circle passes through P, Q, B, A", "answers": "q11bbb6d263"},
+    {"id": "s11", "works_on": ["s1", "s10"], "produces": "rectangle OB, OA equal to rectangle OQ, OP", "answers": "q9c30ac0e4f"},
+    {"id": "s12", "works_on": ["s2", "s11"], "produces": "rectangle OB, OA equal to the square on r"},
+    {"id": "s13", "works_on": ["given:g2", "s9", "s12"], "produces": "A the inverse of B, AP at right angles to OB at A: AP the polar of B, and it passes through P, the pole of SQT"}
+  ],
+  "answer": ["s8", "s13"]
+}

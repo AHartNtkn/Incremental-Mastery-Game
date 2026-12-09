@@ -1,0 +1,104 @@
+{
+  "problem": "qd6be52bd54",
+  "solution": "s578ac303",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "AB the chord through the fixed point P, the tangents at A and B meeting at D: DA equal to DB",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g4",
+        "s1",
+        "s2"
+      ],
+      "produces": "CA equal to CB and DA equal to DB, C and D on opposite sides of AB: CD bisects AB at right angles at E",
+      "answers": "q46bb4659ca"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angle DAC a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in right-angled triangle DAC with AE perpendicular on the hypotenuse, rectangle DC, CE equal to the square on CA",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "DP' perpendicular from D to CP (produced if need be), P' its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s3",
+        "s6"
+      ],
+      "produces": "quadrilateral DEPP' with right angles at E and P': D, E, P, P' on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "from C, the straight lines CED and CPP' cutting that circle: rectangle DC, CE equal to rectangle PC, CP'",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "rectangle PC, CP' equal to the square on the radius CA, P' on the same side of C as P: P' is the inverse of P and DP' the polar of P, so D lies on the polar of P"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s5",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "conversely, from any point D of the polar from which tangents can be drawn, the chord of contact AB meets CP at a point Q with rectangle QC, CP' equal to rectangle DC, CE, equal to the square on CA, so Q is P and the chord passes through P"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10"
+  ]
+}

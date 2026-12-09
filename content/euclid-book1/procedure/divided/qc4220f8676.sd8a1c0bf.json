@@ -1,0 +1,50 @@
+{
+  "problem": "qc4220f8676",
+  "solution": "sd8a1c0bf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the line AB bisected at C and divided unequally at D: rectangle AD, DB together with square on CD equal to square on CB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "rectangle AC, CB (the square on CB) greater than rectangle AD, DB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on AB equal to squares on AC, CB together with twice rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on AB equal to squares on AD, DB together with twice rectangle AD, DB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "squares on AC, CB together less than squares on AD, DB together"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5"
+  ]
+}

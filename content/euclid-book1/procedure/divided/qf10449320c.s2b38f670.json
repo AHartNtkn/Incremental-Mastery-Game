@@ -1,0 +1,79 @@
+{
+  "problem": "qf10449320c",
+  "solution": "s2b38f670",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "triangle ABC applied to DEF with B on E and BA along ED: A falls on D, since AB equals DE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "BC falls along EF, since angle ABC equals angle DEF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "supposition: C does not fall on F but at H, in EF or EF produced; DH joined, triangle DEH being ABC in its new place"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "s3"
+      ],
+      "produces": "angle DHE equal to angle ACB, which equals angle DFE: angle DHE equal to angle DFE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "H between E and F, or beyond F in EF produced",
+      "decides": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "H between E and F: in triangle DHF, with FH produced to E, angle DHE greater than angle DFH, contradicting s4",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "H beyond F: in triangle DFH, with HF produced to E, angle DFE greater than angle DHF, contradicting s4",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s6",
+        "s7"
+      ],
+      "produces": "C falls on F: the triangles coincide, so BC equal to EF, AC equal to DF, angle BAC equal to angle EDF"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

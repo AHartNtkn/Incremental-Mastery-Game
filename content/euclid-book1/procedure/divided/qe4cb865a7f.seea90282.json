@@ -1,0 +1,60 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "seea90282",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC and CD the two lines, AC the greater, CD set off along AC produced through C: on AC produced, CB cut off equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "D in CB with CD equal to the less line; AB bisected at C and divided unequally at D",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AD equals AC with CD, the sum of the lines"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DB equals CB less CD equals AC less CD, the difference of the lines"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the rectangle AD, DB together with the square on CD equals the square on CB; so the rectangle AD, DB equals the square on CB less the square on CD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "CB equals AC: the rectangle contained by AC with CD and AC less CD equals the square on AC less the square on CD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "problem": "q34449e790b",
+  "solution": "se739a66d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C, the point bisecting AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line from B at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "BD on it equal to a side of the given square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "CD joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AB produced to E with CE = CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "rectangle AE, EB together with the square on CB = the square on CE",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "square on CD = squares on CB, BD (angle CBD right)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s3"
+      ],
+      "produces": "CE = CD, so rectangle AE, EB with the square on CB = squares on CB, BD; taking away the square on CB, rectangle AE, EB = square on BD, the given square"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

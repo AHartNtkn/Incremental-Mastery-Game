@@ -1,0 +1,85 @@
+{
+  "problem": "q19f66b6e1c",
+  "solution": "sa20390a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD from B perpendicular to AC, meeting it at D",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE through B parallel to AC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CE through C parallel to BD, meeting BE at E; DBEC a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "DBEC, a parallelogram with the right angle BDC, has all its angles right: a rectangle",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BD, the perpendicular from the vertex of the isosceles triangle ABC, bisects AC: AD equal to DC",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "triangles ABD, BDC on equal bases AD, DC between the parallels AC, BE are equal: triangle ABC double of triangle BDC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "rectangle DBEC and triangle BDC on the same base DC between the parallels DC, BE: the rectangle double of triangle BDC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "rectangle DBEC equal to triangle ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "a square equal to rectangle DBEC, its side CG: the square asked",
+      "answers": "q8589d426fd"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

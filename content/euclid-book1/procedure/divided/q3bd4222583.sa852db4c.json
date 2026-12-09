@@ -1,0 +1,135 @@
+{
+  "problem": "q3bd4222583",
+  "solution": "sa852db4c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the centre of the circle about ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "AE a diameter of the circle about ABC, through its centre"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EA produced to F with AF equal to AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced to G with AG equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "EC joined: angle ACE, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ADC right-angled at D: angles DAC and DCA together equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle ACE, that is angles ACB and BCE together, equals angles DAC and DCA together: angle ECB equal to angle DAC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "BE joined: angles ECB and EAB in the same segment BACE equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "EF and BG cutting at A: angle EAB equal to angle FAG",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "triangles DAC and FAG: AD equal to AF, AC equal to AG, angle DAC equal to angle FAG: angle AFG equal to angle ADC, a right angle",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "angle EBA, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "FG joined: quadrilateral EBGF with angles EBG and GFE right, together two right angles: a circle passes through E, B, G, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s4",
+        "s12"
+      ],
+      "produces": "chords BG and EF of that circle cutting at A: the rectangle BA, AG equals the rectangle EA, AF",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s4",
+        "s13"
+      ],
+      "produces": "AG equal to AC and AF equal to AD: the rectangle BA, AC equals the rectangle EA, AD, the diameter and the perpendicular"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

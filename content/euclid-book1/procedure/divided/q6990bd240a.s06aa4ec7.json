@@ -1,0 +1,77 @@
+{
+  "problem": "q6990bd240a",
+  "solution": "s06aa4ec7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "an isosceles triangle each of whose base angles is double its vertical angle",
+      "answers": "qc74c90b36e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "its vertical angle is one fifth of two right angles, two fifths of a right angle",
+      "answers": "qd535dcf2b6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the right angle named ABC; BX drawn within it at B with BA making angle ABX equal to the vertical angle of that triangle",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BY bisecting angle ABX: angle ABY equal to angle YBX",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABX two fifths of a right angle, so angles ABY and YBX each one fifth of a right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "BZ drawn at B with BX making angle XBZ equal to angle XBY",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4"
+      ],
+      "produces": "BN drawn at B with BZ making angle ZBN equal to angle XBY",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "given:g1"
+      ],
+      "produces": "angle ABN four fifths of a right angle, so the remaining angle NBC one fifth of a right angle; ABC divided by BY, BX, BZ, BN into five angles each one fifth of a right angle"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

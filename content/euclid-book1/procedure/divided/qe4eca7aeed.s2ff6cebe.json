@@ -1,0 +1,116 @@
+{
+  "problem": "qe4eca7aeed",
+  "solution": "s2ff6cebe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "PQR the triangle, P the vertical angle: angles PQR, PRQ, QPR together two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "QX, RY with angle PQX equal to PQR and PRY equal to PRQ: angle XQR twice PQR and angle YRQ twice PRQ, so XQR with YRQ is twice PQR with PRQ"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "P acute: PQR with PRQ greater than a right angle, so XQR with YRQ greater than two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "QR standing on XQ produced beyond Q: the angle it makes with that produced part is two right angles less XQR",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "QR standing on YR produced beyond R: the angle it makes with that produced part is two right angles less YRQ",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "those two angles on the side of QR away from P together less than two right angles: XQ, YR produced meet on that side, at Z",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "QZ produced beyond Z to O"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle QZR with its sides produced in order: its exterior angles XQR, YRQ, RZO together four right angles",
+      "answers": "qf68fc983f7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "XQR, YRQ, RZO together equal twice PQR, PRQ, QPR together; XQR is twice PQR and YRQ twice PRQ: angle RZO twice angle QPR"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "P right: PQR with PRQ a right angle, so XQR with YRQ two right angles: QX parallel to RY",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "P obtuse: PQR with PRQ less than a right angle, so XQR with YRQ less than two right angles: XQ, YR meet on the same side of QR as P, at Z",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2",
+        "s11"
+      ],
+      "produces": "in triangle QZR the angles at Q and R are twice PQR and twice PRQ: twice angle P equals two right angles with angle QZR",
+      "answers": "qd9571792ea"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s10",
+    "s11",
+    "s12"
+  ]
+}

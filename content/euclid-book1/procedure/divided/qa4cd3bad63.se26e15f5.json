@@ -1,0 +1,65 @@
+{
+  "problem": "qa4cd3bad63",
+  "solution": "se26e15f5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line, divided at C with twice the rectangle AC, CB equal to the squares on AC, CB; D the middle point of AB, supposed other than C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on AB equal to the squares on AC, CB together with twice the rectangle AC, CB",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "the square on AB equal to four times the rectangle AC, CB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square on AB equal to four times the square on BD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the rectangle AC, CB equal to the square on BD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AB bisected at D and divided at C: the rectangle AC, CB together with the square on CD equal to the square on DB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the square on CD would be nothing, against D other than C; so no point other than C is the middle point of AB: C bisects AB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

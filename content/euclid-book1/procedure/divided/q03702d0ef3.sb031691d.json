@@ -1,0 +1,50 @@
+{
+  "problem": "q03702d0ef3",
+  "solution": "sb031691d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the parallelogram ABDC with AC parallel to BD and AB parallel to CD; its diagonals AD and BC meeting at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC equal to BD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD falls on the parallels AC and BD: angle CAE equals angle BDE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CB falls on the parallels AC and BD: angle ACE equals angle DBE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ACE and DBE with two angles and the side between them equal: CE equals BE and AE equals ED, so the diagonals bisect each other at E",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

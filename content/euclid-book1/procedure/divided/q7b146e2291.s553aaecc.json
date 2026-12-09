@@ -1,0 +1,50 @@
+{
+  "problem": "q7b146e2291",
+  "solution": "s553aaecc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the parallelogram, A the angle; DC produced to E with CE equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE joined; at A, with AE, angle EAF equal to angle AEF, AF meeting DC at F",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle FAE, angles at A and E equal: FA equal to FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF made up of EC and CF: EF equal to DC together with CF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AF equal to DC together with CF: AF the line required"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "problem": "q76893c8ef4",
+  "solution": "s525cc139",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line touching one circle at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "that line touches the other circle at A as well, and meets BC at O"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "OB equal to OA (tangents from O to the first circle)",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle OBA equal to angle OAB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "OC equal to OA (tangents from O to the second circle)",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle OCA equal to angle OAC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angle BAC (sum of angles OAB, OAC) equal to angles ABC and ACB together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle BAC a right angle",
+      "answers": "q4b0302e833"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

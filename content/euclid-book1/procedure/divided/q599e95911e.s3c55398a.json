@@ -1,0 +1,39 @@
+{
+  "problem": "q599e95911e",
+  "solution": "s3c55398a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle ABC with angle BAC equal to angles ABC and ACB together, CA produced to D: angle BAD adjacent to angle BAC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle BAD equal to the two interior opposite angles ABC and ACB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle BAC equal to the adjacent angle BAD, both equal to angles ABC and ACB together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "adjacent angles BAC and BAD equal: each a right angle, so BAC is right"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

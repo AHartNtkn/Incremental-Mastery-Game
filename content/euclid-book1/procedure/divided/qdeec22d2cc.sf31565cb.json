@@ -1,0 +1,137 @@
+{
+  "problem": "qdeec22d2cc",
+  "solution": "sf31565cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced to D, AD made equal to AC; DC joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD equals AC: angle ADC equals angle ACD",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angle BCD is greater than its part ACD, so greater than angle BDC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle BCD, the greater angle BCD is opposite the greater side: BD is greater than BC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "BD equals BA, AC together: BA, AC together are greater than BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced to E, BE made equal to BC; EC joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s6"
+      ],
+      "produces": "BE equals BC: angle BEC equals angle BCE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s6",
+        "s7"
+      ],
+      "produces": "angle ACE is greater than its part BCE, so greater than angle AEC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "in triangle ACE, the greater angle ACE is opposite the greater side: AE is greater than AC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "AE equals AB, BC together: AB, BC together are greater than AC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced to F, CF made equal to CA; FA joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s11"
+      ],
+      "produces": "CF equals CA: angle CFA equals angle CAF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s11",
+        "s12"
+      ],
+      "produces": "angle BAF is greater than its part CAF, so greater than angle BFA"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "in triangle BAF, the greater angle BAF is opposite the greater side: BF is greater than BA",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "BF equals BC, CA together: BC, CA together are greater than BA"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10",
+    "s15"
+  ]
+}

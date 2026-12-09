@@ -1,0 +1,68 @@
+{
+  "problem": "q22178a3d49",
+  "solution": "s0bdbc74c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "P, Q the points of contact of the tangents OP, OQ; CP, CQ, PQ joined; CP equal to CQ (radii)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle CPQ equal to angle CQP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "angle CPO a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "angle CQO a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "remaining angle OPQ equal to remaining angle OQP"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "OP equal to OQ",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

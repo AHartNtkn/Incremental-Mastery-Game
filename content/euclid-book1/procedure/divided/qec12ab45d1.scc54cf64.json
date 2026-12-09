@@ -1,0 +1,101 @@
+{
+  "problem": "qec12ab45d1",
+  "solution": "scc54cf64",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the segment BAED on BD; the angle BAD in it; where the vertex of the triangle on BD falls: without the segment (G), within it (F) or on its arc (E)",
+      "decides": [
+        "s2",
+        "s6",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "vertex G without the segment: GD cutting the arc at E; BE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles BED and BAD in the same segment: angle BED equals angle BAD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "GE produced to D in triangle BGE: the exterior angle BED greater than angle BGE, that is BGD",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle BGD less than angle BAD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "vertex F within the segment: BF produced to meet the arc at E; DE joined, F within triangle BED"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "F within triangle BED, FB and FD joined: angle BFD greater than angle BED",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angles BED and BAD in the same segment: angle BED equals angle BAD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BFD greater than angle BAD"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "vertex E on the arc: angles BED and BAD in the same segment: angle BED equals angle BAD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s9",
+        "s10"
+      ],
+      "produces": "the three positions are the only ones and give a less, a greater and an equal vertical angle: the vertex falls without, within or on the arc according as the vertical angle is less than, greater than or equal to angle BAD"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

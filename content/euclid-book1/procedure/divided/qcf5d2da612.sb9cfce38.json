@@ -1,0 +1,18 @@
+{
+  "problem": "qcf5d2da612",
+  "solution": "sb9cfce38",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the first given median divided into three equal parts: a line equal to two-thirds of it", "answers": "qa1cda06573"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "the second given median divided into three equal parts: a line equal to two-thirds of it", "answers": "qa1cda06573"},
+    {"id": "s3", "works_on": ["given:g1"], "produces": "the third given median divided into three equal parts: a line equal to two-thirds of it", "answers": "qa1cda06573"},
+    {"id": "s4", "works_on": ["s1", "s2", "s3"], "produces": "triangle HGC with HG two-thirds of the first median, CH two-thirds of the second, GC two-thirds of the third", "answers": "q7fcbd00328"},
+    {"id": "s5", "works_on": ["s4"], "produces": "D the middle point of HG", "answers": "q56f9d57619"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "CD joined and produced to B, DB equal to DC", "answers": "q3bb437485e"},
+    {"id": "s7", "works_on": ["s4"], "produces": "HG produced to A, GA equal to HG; AB, AC joined: triangle ABC", "answers": "q3bb437485e"},
+    {"id": "s8", "works_on": ["s5", "s6"], "produces": "BG joined; angle BDG equal to angle HDC, BC and HG cutting at D", "answers": "q6f8c3b3ad0"},
+    {"id": "s9", "works_on": ["s5", "s6", "s8"], "produces": "triangles BDG and CDH: BD equal to DC, DG equal to DH, angle BDG equal to angle CDH: BG equal to CH, two-thirds of the second median", "answers": "q937ccc267d"},
+    {"id": "s10", "works_on": ["s5", "s6", "s7"], "produces": "D the middle point of BC, AD a median of ABC; GD half of HG, half of AG: G on AD two-thirds of it from A, the point where the medians of ABC meet; BG and CG produced meet AC and AB at E and F, BE and CF the other medians; BG two-thirds of BE, CG two-thirds of CF", "answers": "qa24fe72f53"},
+    {"id": "s11", "works_on": ["s4", "s7", "s9", "s10"], "produces": "AG, BG, CG equal to two-thirds of the first, second and third given medians and two-thirds of AD, BE, CF: AD, BE, CF equal to the given medians; ABC the triangle required"}
+  ],
+  "answer": ["s7", "s11"]
+}

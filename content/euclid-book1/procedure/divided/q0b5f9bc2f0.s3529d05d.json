@@ -1,0 +1,65 @@
+{
+  "problem": "q0b5f9bc2f0",
+  "solution": "s3529d05d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "D any point of AB between A and B; CA, CD, CB joined; CA and CB radii, so equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle CDB with BD produced to A, the exterior angle ADC greater than the interior opposite angle DBC, that is angle ABC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle CAB with CA equal to CB, angle CBA equal to angle CAB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ADC greater than angle CAD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle CAD the angle at D greater than the angle at A: CA greater than CD",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "CD less than the radius, so D within the circle; D being any point between A and B, the straight line AB falls within the circle"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

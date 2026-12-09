@@ -1,0 +1,85 @@
+{
+  "problem": "q4e502c4793",
+  "solution": "s37f1f8de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CF drawn through C parallel to AB, meeting DE at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle MBD = angle MCF, BD and CF parallel, BC meeting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle BMD = angle CMF, vertically opposite at M",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DMB and FMC with angle MBD = angle MCF, angle BMD = angle CMF and BM = MC: BD = CF",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CFE = angle ADE, CF and AD parallel, DE meeting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle ADE = angle AED, AD = AE in triangle ADE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle CFE = angle CEF, angle CEF being angle AED"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "CF = CE, sides opposite the equal angles of triangle CFE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "BD = CF = CE"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "problem": "q07817f6340",
+  "solution": "s4b7b4bd0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "EC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "a circle described about triangle EPC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angles FEA and ECA, standing on the equal arcs AF and AE, are equal",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AE meets the circle EPC at E, and angle AEP (that is FEA) equals ECP (that is ECA), the angle in the alternate segment: AE touches the circle EPC",
+      "answers": "q4baa3c49e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "from A, AC cuts the circle EPC at P and C and AE touches it: the rectangle AP, AC equals the square on AE",
+      "answers": "qdc490f5a51"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

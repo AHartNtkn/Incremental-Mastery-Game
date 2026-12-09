@@ -1,0 +1,76 @@
+{
+  "problem": "q5ca914a995",
+  "solution": "s104965ee",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the parallelogram; CE through C parallel to the diagonal BD",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD produced meets CE at E"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in parallelogram ABCD: AD equal to BC, AB equal to DC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "DBCE a parallelogram (DE parallel to BC as part of AD produced; CE parallel to BD): DE equal to BC, CE equal to BD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "AD equal to DE: D the middle point of AE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in triangle ACE with DC to the middle point of AE: square on AC with square on CE equal to twice square on AD with twice square on DC",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "square on AC with square on BD equal to twice square on AD with twice square on DC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "square on AC with square on BD equal to squares on AB, BC, CD, DA together"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

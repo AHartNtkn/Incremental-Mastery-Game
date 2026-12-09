@@ -1,0 +1,44 @@
+{
+  "problem": "q00142de41c",
+  "solution": "sa46070e1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE drawn from A perpendicular to BC, E on BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "any other straight line AD from A to BC, D not at E; triangle AED"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AED a right angle, so angle ADE, which with it is less than two right angles, acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AE less than AD, AE being opposite the less angle ADE in triangle AED",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "problem": "q65017feb2f",
+  "solution": "sa6170a8f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OMP through O parallel to AX, cutting XB at M and XY at P",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AX parallel to BY, the angles AXY and BYX together being two right angles",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OMP parallel to BY, both being parallel to AX",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangle ABX, O the middle point of AB, OM parallel to AX: M the middle point of BX",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle XBY, M the middle point of XB, MP parallel to BY: P the middle point of XY, so XP equal to PY",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AX parallel to OP, XP meeting them: angles AXP and OPX together two right angles; AXP right, so angle XPO right",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "OP standing on XY: angle OPY right",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles OXP and OYP: XP equal to PY, OP common, angles XPO and YPO equal: OX equal to OY",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

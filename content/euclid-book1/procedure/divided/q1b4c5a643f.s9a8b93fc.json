@@ -1,0 +1,128 @@
+{
+  "problem": "q1b4c5a643f",
+  "solution": "s9a8b93fc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC, DEF on equal bases BC, EF between the parallels AD, BF; XY parallel to BF cutting AB, AC, DE, DF (or them produced) at P, Q, R, S: O taken on PQ (or PQ produced) with PO equal to RS",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BO, CO, AO, ES joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles POB and RSE on equal bases PO, RS between the parallels XY, BF: POB equal to RSE",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles APO and DRS on equal bases PO, RS between the parallels XY, AD: APO equal to DRS",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangles BOC and ESF on equal bases BC, EF between the parallels BF, XY: BOC equal to ESF",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangles ABC and DEF on equal bases between the same parallels: ABC equal to DEF",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "which case: XY between the parallels AD, BF; beyond AD; or beyond BF",
+      "decides": [
+        "s8",
+        "s10",
+        "s12"
+      ]
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "XY between the parallels: APO, POB, BOC together make the figure ABCO; DRS, RSE, ESF together make DEF; so the figure ABCO equals DEF, that is ABC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the figure ABCO equals ABC only when O coincides with Q: PQ equal to RS"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "XY beyond AD: BOC less POB with APO equals ESF less RSE with DRS, which is DEF, that is ABC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "BQC less PQB with APQ is ABC, and the expression changes as O moves along XY: O coincides with Q, PQ equal to RS"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "XY beyond BF: APO less POB and BOC equals DRS less RSE and ESF, which is DEF, that is ABC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "APQ less PQB and BQC is ABC, and the expression changes as O moves along XY: O coincides with Q, PQ equal to RS"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s11",
+    "s13"
+  ]
+}

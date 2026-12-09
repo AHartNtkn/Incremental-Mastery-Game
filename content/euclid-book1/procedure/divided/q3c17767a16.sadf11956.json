@@ -1,0 +1,142 @@
+{
+  "problem": "q3c17767a16",
+  "solution": "sadf11956",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the centre of the circle through Y",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "N the centre of the circle through Z",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "the line of centres MN passes through X, the point of contact",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "SXR drawn through X at right angles to MN",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "SXR, at right angles to the diameter through X of the circle with centre M, touches that circle at X",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "SXR, at right angles to the diameter through X of the circle with centre N, touches that circle at X",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "YS the tangent at Y, meeting SXR at S",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ZR the tangent at Z, meeting SXR at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "SY and SX the two tangents from S to the circle with centre M: SY equal to SX",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "RX and RZ the two tangents from R to the circle with centre N: RX equal to RZ",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "in triangle SYX, SY equal to SX: angle SYX equal to angle SXY",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "in triangle RXZ, RX equal to RZ: angle RXZ equal to angle RZX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "YXZ and SXR cutting at X: angle SXY equal to angle RXZ",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "angle SYX equal to angle RZX"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s7",
+        "s8",
+        "s14",
+        "given:g2"
+      ],
+      "produces": "YZ meeting YS and ZR makes the alternate angles SYX, RZX equal: YS parallel to ZR",
+      "answers": "q3f29d19275"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

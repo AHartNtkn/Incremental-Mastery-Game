@@ -1,0 +1,75 @@
+{
+  "problem": "q129b2da11f",
+  "solution": "s81745091",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the trapezium, A the given angle; the diagonals AC, BD joined; BD bisected at E",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE, CE joined; EG through E parallel to AC, meeting BC at G; AG joined, cutting CE at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE equal to EB: triangle AED equal to triangle AEB",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE equal to EB: triangle DEC equal to triangle BEC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the figure AECD equal to the figure AECB, each half the trapezium"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangles AEG and CEG on the same base EG between the parallels EG, AC: triangle AEG equal to triangle CEG",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "the common part EHG taken away: triangle AEH equal to triangle GHC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7",
+        "s2"
+      ],
+      "produces": "AGCD is AECD with GHC added and its equal AEH taken away, and ABG is AECB with AEH added and its equal GHC taken away: AGCD equal to ABG; AG bisects the trapezium"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

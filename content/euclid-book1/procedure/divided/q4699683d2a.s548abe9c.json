@@ -1,0 +1,89 @@
+{
+  "problem": "q4699683d2a",
+  "solution": "s548abe9c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B the pole with respect to X of the first given line, AI",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B' the pole with respect to X of the second given line, A'I",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "Q the pole with respect to X of AA'",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "A the intersection of AI and AA', whose poles are B and Q: BQ the polar of A",
+      "answers": "q840169fcef"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "A' the intersection of A'I and AA', whose poles are B' and Q: B'Q the polar of A'",
+      "answers": "q840169fcef"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the polar of A is at right angles to OA: OA perpendicular to BQ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "the polar of A' is at right angles to OA': OA' perpendicular to B'Q"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "given:g3"
+      ],
+      "produces": "BQ and B'Q perpendicular to OA and OA': angle BQB' the supplement of angle AOA', an angle of constant magnitude"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "B and B' fixed and angle BQB' given: the locus of Q is a circle through B and B'",
+      "answers": "q37f8e21a09"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

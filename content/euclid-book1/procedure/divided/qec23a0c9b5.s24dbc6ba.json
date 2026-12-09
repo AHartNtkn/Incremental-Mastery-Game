@@ -1,0 +1,49 @@
+{
+  "problem": "qec23a0c9b5",
+  "solution": "s24dbc6ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD divided at C: square on AD equal to squares on AC, CD together with twice rectangle AC, CD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CB equal to AC: square on AD equal to squares on CB, CD together with twice rectangle CB, CD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "square on DB added to both: squares on AD, DB equal to squares on CB, CD, DB together with twice rectangle CB, CD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DC divided at B: squares on DC, CB equal to twice rectangle DC, CB together with square on DB",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "squares on AD, DB equal to twice square on CB with twice square on CD; CB equal to AC: double of squares on AC, CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

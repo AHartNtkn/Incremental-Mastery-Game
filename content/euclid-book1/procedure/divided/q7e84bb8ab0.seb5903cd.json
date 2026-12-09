@@ -1,0 +1,147 @@
+{
+  "problem": "q7e84bb8ab0",
+  "solution": "seb5903cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "RB and SB joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angle PRB, in the semicircle on PB, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g4",
+        "s1"
+      ],
+      "produces": "angle BSQ, in the semicircle on QB, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle PAQ, in the semicircle on PQ, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g4"
+      ],
+      "produces": "angle ARB is a right angle (PRA a straight line, angle PRB right)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g4"
+      ],
+      "produces": "angle ASB is a right angle (QSA a straight line, angle BSQ right)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "quadrilateral ARBS, angles at R and S together two right angles: A, R, B, S lie on a circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle BRS = angle BAS, in the same segment of circle ARBS",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle APQ, angles APQ and AQP together equal a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "in triangle ABQ, right-angled at B, angles BAQ and AQB together equal a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angle BAS = angle BPR (each is a right angle less angle AQP)"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s11",
+        "given:g4"
+      ],
+      "produces": "angle BRS = angle BPR, the angle in the alternate segment of circle PRB: RS touches the circle on PB at R",
+      "answers": "q4baa3c49e9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle BSR = angle BAR, in the same segment of circle ARBS",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "in triangle ABP, right-angled at B, angles BAP and APB together equal a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s9",
+        "s14"
+      ],
+      "produces": "angle BAR = angle BQS (each is a right angle less angle APQ)"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s15",
+        "given:g4"
+      ],
+      "produces": "angle BSR = angle BQS, the angle in the alternate segment of circle BSQ: RS touches the circle on QB at S",
+      "answers": "q4baa3c49e9"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s16"
+  ]
+}

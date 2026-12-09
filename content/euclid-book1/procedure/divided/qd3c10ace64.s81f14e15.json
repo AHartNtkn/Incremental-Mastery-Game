@@ -1,0 +1,103 @@
+{
+  "problem": "qd3c10ace64",
+  "solution": "s81f14e15",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CX bisecting angle ACB, meeting AB at X",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angles BCX and XCA each half of angle ACB, so each equal to angle BAC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the circle about triangle AXC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BC meeting that circle at C and making angle BCX equal to angle XAC in the alternate segment: BC touches the circle at C",
+      "answers": "q4baa3c49e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "from B, BC touching and BA cutting the circle: the rectangle AB, BX equals the square on BC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle AXC with angle XAC equal to angle XCA: AX equal to XC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AX produced through X to B: angle BXC equal to angles XAC and XCA together, twice angle BAC, so equal to angle ABC",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle XBC with angle BXC equal to angle XBC: XC equal to BC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "AX equal to BC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AB divided at X: the square on AB equals the rectangles AB, BX and AB, AX together",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s9",
+        "s10"
+      ],
+      "produces": "the square on AB equals the square on BC together with the rectangle AB, BC"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

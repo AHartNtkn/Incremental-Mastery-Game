@@ -1,0 +1,39 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s1289434e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A a corner of the figure joined to every corner except its two neighbours: the figure divided into triangles, each side except the two at A in its own triangle, so the triangles are two fewer than the sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of each of the triangles together equal two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles of all the triangles together make up the interior angles of the figure"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the interior angles of the figure with four right angles, the angles of two more triangles, equal the angles of as many triangles as the figure has sides, that is twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

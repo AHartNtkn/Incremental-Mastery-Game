@@ -1,0 +1,207 @@
+{
+  "problem": "q26aad67bd1",
+  "solution": "s1d4ab152",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "MN the given base; the straight line through M at right angles to MN, produced both ways",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "MP cut off from it on one side of MN, equal to the given altitude A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "MP' cut off from it on the other side of MN, equal to A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "PQ through P parallel to MN",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "P'Q' through P' parallel to MN",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "a1",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "V any point of PQ, MV and NV joined; VR the perpendicular from V on MN",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "a2",
+      "works_on": [
+        "s1",
+        "a1"
+      ],
+      "produces": "VR and MP both at right angles to MN: VR parallel to MP",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "a3",
+      "works_on": [
+        "s2",
+        "s4",
+        "a2"
+      ],
+      "produces": "MPVR a parallelogram: VR equal to MP, that is to A; triangle MVN has the given base and altitude",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "b1",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "V' any point of P'Q', MV' and NV' joined; V'R' the perpendicular from V' on MN",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "b2",
+      "works_on": [
+        "s1",
+        "b1"
+      ],
+      "produces": "V'R' and MP' both at right angles to MN: V'R' parallel to MP'",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "b3",
+      "works_on": [
+        "s3",
+        "s5",
+        "b2"
+      ],
+      "produces": "MP'V'R' a parallelogram: V'R' equal to MP', that is to A; triangle MV'N has the given base and altitude",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "c0",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "W the vertex of any triangle MWN with altitude A: whether W is on the side of MN of P or of P'",
+      "decides": [
+        "c1",
+        "d1"
+      ]
+    },
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "c0"
+      ],
+      "produces": "W on P's side: WS the perpendicular from W on MN, equal to A",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "s1",
+        "c1"
+      ],
+      "produces": "WS and MP both at right angles to MN: WS parallel to MP",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "s2",
+        "c1",
+        "c2"
+      ],
+      "produces": "MP and SW equal and parallel, on the same side: PW parallel to MS, that is to MN",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "c4",
+      "works_on": [
+        "s4",
+        "c3"
+      ],
+      "produces": "PW and PQ both through P parallel to MN: they are one line, W on PQ",
+      "answers": "qef2d0b2278"
+    },
+    {
+      "id": "d1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "c0"
+      ],
+      "produces": "W on P''s side: WS the perpendicular from W on MN, equal to A",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "d2",
+      "works_on": [
+        "s1",
+        "d1"
+      ],
+      "produces": "WS and MP' both at right angles to MN: WS parallel to MP'",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "d3",
+      "works_on": [
+        "s3",
+        "d1",
+        "d2"
+      ],
+      "produces": "MP' and SW equal and parallel, on the same side: P'W parallel to MS, that is to MN",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "d4",
+      "works_on": [
+        "s5",
+        "d3"
+      ],
+      "produces": "P'W and P'Q' both through P' parallel to MN: they are one line, W on P'Q'",
+      "answers": "qef2d0b2278"
+    },
+    {
+      "id": "e1",
+      "works_on": [
+        "a3",
+        "b3",
+        "c4",
+        "d4"
+      ],
+      "produces": "the locus of the vertices: the two straight lines PQ and P'Q' parallel to MN at the distance A on either side"
+    }
+  ],
+  "answer": [
+    "e1"
+  ]
+}

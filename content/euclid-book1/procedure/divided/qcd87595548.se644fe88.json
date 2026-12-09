@@ -1,0 +1,234 @@
+{
+  "problem": "qcd87595548",
+  "solution": "se644fe88",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OQ a radius, divided at P with rectangle OQ, QP equal to the square on OP; chord QA equal to OP; OA joined: triangle OQA, OQ equal to OA, each of the angles OQA, OAQ double of angle AOQ",
+      "answers": "qc74c90b36e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "chord QB equal to OP on the other side of OQ; OB joined: triangle OQB, each of the angles OQB, OBQ double of angle BOQ",
+      "answers": "qc74c90b36e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AOQ one-fifth of two right angles",
+      "answers": "qd535dcf2b6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle BOQ one-fifth of two right angles",
+      "answers": "qd535dcf2b6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AOB, the sum of AOQ and BOQ, one-fifth of four right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "radius OC with angle BOC equal to angle AOB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "radius OD with angle COD equal to angle AOB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s6",
+        "s8"
+      ],
+      "produces": "radius OE with angle DOE equal to angle AOB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "the angles about O together four right angles: the remaining angle EOA equal to angle AOB",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angles BOC and AOB at the centre equal: arc BC equal to arc AB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "angles COD and AOB at the centre equal: arc CD equal to arc AB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "angles DOE and AOB at the centre equal: arc DE equal to arc AB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angles EOA and AOB at the centre equal: arc EA equal to arc AB",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "chord BC equal to chord AB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "chord CD equal to chord AB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "chord DE equal to chord AB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "chord EA equal to chord AB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "produces": "pentagon ABCDE inscribed in the circle, equilateral"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "arcs BCDE, CDEA, DEAB, EABC, ABCD, on which the angles at A, B, C, D, E of the pentagon stand, each three times arc AB: equal"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "angle ABC, on arc CDEA, equal to angle EAB, on arc BCDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "angle BCD, on arc DEAB, equal to angle EAB",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "angle CDE, on arc EABC, equal to angle EAB",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "angle DEA, on arc ABCD, equal to angle EAB",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s19",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "produces": "pentagon ABCDE inscribed in the circle, equilateral and equiangular"
+    }
+  ],
+  "answer": [
+    "s25"
+  ]
+}

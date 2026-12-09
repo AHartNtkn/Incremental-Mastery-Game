@@ -1,0 +1,19 @@
+{
+  "problem": "q9839c49da4",
+  "solution": "sc1e3491f",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1"], "decides": ["t2", "t3"],
+     "produces": "whether triangle ABC has an angle, A, that is obtuse or a right angle"},
+    {"id": "t2", "works_on": ["given:g1", "t1"],
+     "produces": "no angle obtuse or right: all three angles acute"},
+    {"id": "t3", "works_on": ["given:g1", "t1"], "answers": "q0ec7b6dbcf",
+     "produces": "angles A and B together less than two right angles"},
+    {"id": "t4", "works_on": ["t1", "t3"],
+     "produces": "angle B less than a right angle, A being not less than one"},
+    {"id": "t5", "works_on": ["given:g1", "t1"], "answers": "q0ec7b6dbcf",
+     "produces": "angles A and C together less than two right angles"},
+    {"id": "t6", "works_on": ["t1", "t5"],
+     "produces": "angle C less than a right angle"}
+  ],
+  "answer": ["t2", "t4", "t6"]
+}

@@ -1,0 +1,91 @@
+{
+  "problem": "q4a51521850",
+  "solution": "s947371ab",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "G the middle point of the arc BGC on the side of BC away from A",
+      "answers": "q50034a5106"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "F, where the external bisector DA meets the circle, the middle point of the other arc: FG the diameter bisecting BC at right angles at H; angle GHD right, D being where the bisector meets BC produced",
+      "answers": "q0de26b2019"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "FG a diameter: angle GAF, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "DAF one straight line: angle GAD a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "quadrilateral GHDA with the opposite angles at H and A together two right angles: a circle through G, H, D, A",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s5"
+      ],
+      "produces": "F outside that circle, FD and FG cutting it again at A and H: the rectangle DF, FA equals the rectangle GF, FH",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "FG a diameter: angle GBF, in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangle GBF right-angled at B, BH perpendicular to the hypotenuse GF: the square on FB equals the rectangle GF, FH",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "the square on FB equals the rectangle DF, FA"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

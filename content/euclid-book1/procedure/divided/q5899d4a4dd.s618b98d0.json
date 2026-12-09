@@ -1,0 +1,129 @@
+{
+  "problem": "q5899d4a4dd",
+  "solution": "s618b98d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "given:g6"
+      ],
+      "produces": "AA', BB', GG' the perpendiculars from A, B, G to the line; GX perpendicular from G to AA'",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BY perpendicular from B to AA'",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GX and the line both at right angles to AA': GX parallel to the line",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "GG' and AA' both at right angles to the line: GG' parallel to AA'",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "GXA'G' a parallelogram: XA' equal to GG', so AA' equals GG' with AX, and a times AA' equals a times GG' with a times AX",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BY and the line both at right angles to AA': BY parallel to the line",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BB' and AA' both at right angles to the line: BB' parallel to AA'",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BYA'B' a parallelogram: YA' equal to BB'; YA' being XA' less XY, BB' equals GG' less XY, and b times BB' equals b times GG' less b times XY",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "GX and BY both at right angles to AA': GX parallel to BY",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g3",
+        "s9"
+      ],
+      "produces": "parallels to BY through the points dividing AB into a + b equal parts, GX among them: they divide AY into a + b equal parts, AX containing b of them and XY containing a",
+      "answers": "q1a228335c0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g2",
+        "s10"
+      ],
+      "produces": "a times AX and b times XY each contain a times b of those parts: a times AX equals b times XY"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s8",
+        "s11"
+      ],
+      "produces": "a times AA' together with b times BB' equals a + b times GG'"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g4",
+        "s12"
+      ],
+      "produces": "H dividing GC with GH c of a + b + c parts, the result of s12 for G with a + b and C with c: a + b + c times HH' equals a + b times GG' with c times CC', that is a times AA' with b times BB' with c times CC'"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g5",
+        "s13"
+      ],
+      "produces": "the same for each further point in turn: a + b + c + ... times the perpendicular from the mean centre equals a times AA' with b times BB' with c times CC' and so on"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

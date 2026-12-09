@@ -1,0 +1,117 @@
+{
+  "problem": "qe7d98ffc14",
+  "solution": "sd6a3dde4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DM perpendicular from D to BC, meeting it at M",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EN perpendicular from E to BC, meeting it at N",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ABC equal to angle ACB, so angle DBM equal to angle ECN",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ABC and ACB together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ACB (and angle ABC) less than a right angle, so M and N fall within BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DM parallel to EN, the angles DMN and ENM together being two right angles",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "DMNE a parallelogram: DM equal to EN and DE equal to MN",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s7"
+      ],
+      "produces": "triangles DBM and ECN, right angles at M and N equal, angle DBM equal to angle ECN, DM equal to EN: BM equal to CN",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g3",
+        "s2",
+        "s5"
+      ],
+      "produces": "triangle BEC with acute angle at C and EN perpendicular to BC: the square on BE equals the squares on EC, BC less twice the rectangle BC, CN",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "BC divided at M and N: the square on BC equals the rectangles BC, BM; BC, MN; BC, NC together",
+      "answers": "qe810ceb805"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the rectangle BC, BM equal to the rectangle BC, CN, so the square on BC less twice the rectangle BC, CN equals the rectangle BC, MN: the square on BE equals the square on EC with the rectangle BC, MN"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "MN equal to DE: the square on BE equals the square on CE with the rectangle BC, DE"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

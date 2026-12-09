@@ -1,0 +1,81 @@
+{
+  "problem": "q1fea756f23",
+  "solution": "sc8d2fa27",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B the two points; X the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "P any point with AP equal to BP; PX joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles AXP and BXP with AX equal to BX, PX common and AP equal to BP: angle PXA equals angle PXB",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the equal angles PXA and PXB are adjacent: each is right, PX is at right angles to AB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "every point equidistant from A and B lies on the straight line bisecting AB at right angles at X"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XY drawn from X at right angles to AB: the straight line bisecting AB at right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "Q any point of XY; AQ and BQ joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AXQ and BXQ with AX equal to BX, XQ common and the right angles AXQ and BXQ equal: AQ equals BQ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the locus of the point equidistant from A and B is the straight line XY bisecting AB at right angles"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

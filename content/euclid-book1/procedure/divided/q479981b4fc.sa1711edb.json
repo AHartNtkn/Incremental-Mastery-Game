@@ -1,0 +1,57 @@
+{
+  "problem": "q479981b4fc",
+  "solution": "sa1711edb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, AH bisecting angle BAC, CL perpendicular to AH at L, produced to meet AB at K"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles AKL and ACL with angle KAL equal to angle CAL, angles ALK and ALC right, AL common: angle AKL equal to angle ACL",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle KBC with BK produced to A: exterior angle AKC equal to angles KBC and KCB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ACK equal to angles KBC and KCB together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "angle ACK added to both: twice angle ACK equal to angles ABC and ACB together; angles AKC and ACK each half the sum of the base angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angle KCB added to both: angle ACB equal to angle ABC with twice angle KCB; angle KCB half the difference of angles ACB and ABC"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

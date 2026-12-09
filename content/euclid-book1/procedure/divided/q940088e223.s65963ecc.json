@@ -1,0 +1,117 @@
+{
+  "problem": "q940088e223",
+  "solution": "s65963ecc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether the given angle C is a right angle or not",
+      "decides": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C right: AB the given line bisected at F",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "C right: the semicircle AHB described from the centre F at the distance FB; the angle AHB in it is a right angle, equal to C",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C not right: angle BAD made at A with AB equal to C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AE drawn from A at right angles to AD",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at F",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "FG drawn from F at right angles to AB, G where it meets AE; GB joined",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AFG and BFG with AF, FG equal to BF, FG and angle AFG equal to angle BFG, both right: AG equal to BG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle AHB from the centre G at the distance GA, passing through B; AE through G a diameter of it"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "AD at right angles to the diameter AE at its end A: AD touches the circle at A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s9"
+      ],
+      "produces": "AB drawn from the point of contact A: angle DAB equal to the angle in the alternate segment AHB",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s4"
+      ],
+      "produces": "the segment AHB on AB contains an angle equal to C"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s12"
+  ]
+}

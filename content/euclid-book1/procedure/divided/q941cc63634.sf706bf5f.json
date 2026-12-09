@@ -1,0 +1,77 @@
+{
+  "problem": "q941cc63634",
+  "solution": "sf706bf5f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BO produced to meet the circle at X; XB a diameter bisected at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "XB bisected at O and divided unequally at C: the rectangle XC, CB together with the square on OC equals the square on OB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "chords XB and AD cutting at C within the circle: the rectangle XC, CB equals the rectangle AC, CD",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the rectangle AC, CD together with the square on OC equals the square on OB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangle AOC right-angled at O: the square on AC equals the squares on AO, OC; AO equals OB, so the square on OC equals the square on AC less the square on OB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the rectangle AC, CD together with the square on AC equals twice the square on OB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "AD divided at C: the rectangle AD, AC equals the rectangle AC, CD together with the square on AC",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the rectangle AD, AC equals twice the square on OB"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

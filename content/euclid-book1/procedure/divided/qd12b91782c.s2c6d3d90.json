@@ -1,0 +1,153 @@
+{
+  "problem": "qd12b91782c",
+  "solution": "s2c6d3d90",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABDE the square on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AH cut off from AE equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "EG cut off from ED equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DF cut off from DB equal to CB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "EH equal to AC, the remainders of the equal lines AE, AB after equals AH, CB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "DG equal to AC, the remainders of the equal lines DE, AB after equals EG, CB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s4"
+      ],
+      "produces": "BF equal to AC, the remainders of the equal lines BD, AB after equals DF, CB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "triangles ACH and FBC: AC equal to FB, AH equal to BC, right angles at A and B: the triangles equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles FBC and GDF: FB equal to GD, BC equal to DF, right angles at B and D: the triangles equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangles GDF and HEG: GD equal to HE, DF equal to EG, right angles at D and E: the triangles equal",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "CF, FG, GH, HC joined: CFGH a square",
+      "answers": "q131f527058"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s2",
+        "s11"
+      ],
+      "produces": "triangle ACH right-angled at A: the square on CH, which is CFGH, equals the squares on AC and AH, that is the squares on AC and CB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ACH with altitude AH on base AC: it is half the rectangle AC, AH, that is half the rectangle AC, CB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10",
+        "s13"
+      ],
+      "produces": "the four triangles ACH, CBF, FDG, GEH together four times triangle ACH, that is twice the rectangle AC, CB"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s12",
+        "s14"
+      ],
+      "produces": "the square ABDE, made up of CFGH and the four triangles, equals the squares on AC, CB together with twice the rectangle AC, CB"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

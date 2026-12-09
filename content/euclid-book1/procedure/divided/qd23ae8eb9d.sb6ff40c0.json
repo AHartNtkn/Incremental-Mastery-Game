@@ -1,0 +1,19 @@
+{
+  "problem": "qd23ae8eb9d",
+  "solution": "sb6ff40c0",
+  "steps": [
+    {"id": "t1", "works_on": ["given:g1"], "answers": "q1b4697f341",
+     "produces": "O, with OQ equal to OR, on the straight line bisecting QR at right angles"},
+    {"id": "t2", "works_on": ["given:g1"], "answers": "q1b4697f341",
+     "produces": "P, with PQ equal to PR, on the straight line bisecting QR at right angles"},
+    {"id": "t3", "works_on": ["given:g1"], "answers": "q1b4697f341",
+     "produces": "P', with P'Q equal to P'R, on the straight line bisecting QR at right angles"},
+    {"id": "t4", "works_on": ["t1", "t2", "t3"],
+     "produces": "O, P, P' in one straight line, the perpendicular bisector of QR, however the rods move"},
+    {"id": "t5", "works_on": ["given:g1", "t4"], "answers": "q4f8bf7c2e3",
+     "produces": "the isosceles triangle QPP' with QP equal to QP', O in the base PP' or the base produced: the rectangle OP, OP' equal to the difference of the squares on OQ and PQ"},
+    {"id": "t6", "works_on": ["given:g1", "t5"],
+     "produces": "OQ and PQ rods of fixed length, so the rectangle OP, OP' constant"}
+  ],
+  "answer": ["t4", "t6"]
+}

@@ -1,0 +1,166 @@
+{
+  "problem": "qffb3b7c127",
+  "solution": "s77133529",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle; through A a straight line parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through B a straight line parallel to CA",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "through C a straight line parallel to AB; the three lines form triangle DEF, with FE through A, DF through B and ED through C",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AFBC a parallelogram: FA equal to BC, FB equal to AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "ABCE a parallelogram: AE equal to BC, CE equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "ABDC a parallelogram: BD equal to AC, CD equal to AB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "FA equal to AE: A the middle point of FE, and FE double of BC"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "CE equal to CD: C the middle point of ED, and ED double of AB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "BF equal to BD: B the middle point of DF, and DF double of AC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AG drawn from A at right angles to FE, meeting BC at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10",
+        "given:g2"
+      ],
+      "produces": "AG perpendicular to BC: the perpendicular from A to BC is the perpendicular to FE at its middle point A",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "a straight line from B at right angles to DF, meeting CA",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s12",
+        "given:g2"
+      ],
+      "produces": "it is perpendicular to CA: the perpendicular from B to CA is the perpendicular to DF at its middle point B",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "a straight line from C at right angles to ED, meeting AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s14",
+        "given:g2"
+      ],
+      "produces": "it is perpendicular to AB: the perpendicular from C to AB is the perpendicular to ED at its middle point C",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s13",
+        "s15"
+      ],
+      "produces": "the perpendiculars to the sides of DEF at their middle points meet in one point P, equally distant from D, E, F: the three perpendiculars from the corners of ABC meet in P",
+      "answers": "qb0f38d9bf9"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s11",
+        "s13",
+        "s15",
+        "s16",
+        "given:g3"
+      ],
+      "produces": "triangles DEF and ABC, the sides of DEF double those of ABC, P and the given point their equally distant points: PA, PB, PC, the perpendiculars from P on FE, DF, ED, are double of the perpendiculars from the given point on BC, CA, AB",
+      "answers": "qc004711491"
+    }
+  ],
+  "answer": [
+    "s16",
+    "s17"
+  ]
+}

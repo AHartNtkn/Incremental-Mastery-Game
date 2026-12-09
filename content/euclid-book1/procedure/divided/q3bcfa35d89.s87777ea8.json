@@ -1,0 +1,48 @@
+{
+  "problem": "q3bcfa35d89",
+  "solution": "s87777ea8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the point of contact; PB, PB' through P cut off similar segments: angle PAB, in the segment of the first circle on PB, equal to angle PA'B', in the segment of the second on PB'",
+      "answers": "q251424f50f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the circles touch externally or internally",
+      "decides": [
+        "e1",
+        "i1"
+      ]
+    },
+    {
+      "id": "e1",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "touching externally, A and A' on opposite sides of P: the alternate angles PAB and PA'B' equal, AB parallel to A'B'",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "i1",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "touching internally, A and A' on the same side of P: the exterior angle PA'B' equal to the interior opposite angle PAB, AB parallel to A'B'",
+      "answers": "qafae95e0b1"
+    }
+  ],
+  "answer": [
+    "e1",
+    "i1"
+  ]
+}

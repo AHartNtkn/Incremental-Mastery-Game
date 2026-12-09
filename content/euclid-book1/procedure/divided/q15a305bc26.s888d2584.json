@@ -1,0 +1,164 @@
+{
+  "problem": "q15a305bc26",
+  "solution": "s888d2584",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square BDEC on BC",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square BAGF on BA",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square ACKH on AC",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "through A, AL parallel to BD (or CE), meeting DE at L",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "CA and AG in one straight line (angles BAC and BAG both right)",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BA and AH in one straight line (angles CAB and CAH both right)",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle DBA equal to angle FBC (angle ABC added to the right angles DBC and FBA)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "produces": "AD and FC joined: triangles ABD and FBC with AB equal to FB, BD equal to BC, angle DBA equal to angle FBC, so triangle ABD equal to triangle FBC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s4",
+        "s8"
+      ],
+      "produces": "parallelogram BL double of triangle ABD, on the same base BD between the parallels BD, AL",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s5",
+        "s8"
+      ],
+      "produces": "square GB double of triangle FBC, on the same base FB between the parallels FB, GC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "parallelogram BL equal to square GB"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle ECA equal to angle BCK (angle ACB added to the right angles ECB and KCA)"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s3",
+        "s12"
+      ],
+      "produces": "AE and BK joined: triangles ACE and KCB with AC equal to KC, CE equal to CB, angle ECA equal to angle BCK, so triangle ACE equal to triangle KCB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s4",
+        "s13"
+      ],
+      "produces": "parallelogram CL double of triangle ACE, on the same base CE between the parallels CE, AL",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s6",
+        "s13"
+      ],
+      "produces": "square CH double of triangle KCB, on the same base CK between the parallels CK, BH",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "parallelogram CL equal to square CH"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s4",
+        "s11",
+        "s16"
+      ],
+      "produces": "square BDEC, made up of BL and CL, equal to squares GB and HC: the square on BC equal to the squares on BA and AC"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

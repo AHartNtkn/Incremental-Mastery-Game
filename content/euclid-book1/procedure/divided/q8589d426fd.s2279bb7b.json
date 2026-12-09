@@ -1,0 +1,93 @@
+{
+  "problem": "q8589d426fd",
+  "solution": "s2279bb7b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A the given figure: a parallelogram BCDE equal to A with a right angle, the rectangle BCDE",
+      "answers": "q235cb4b499"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE produced to F, EF cut off equal to ED",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "G the middle point of BF",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the semicircle with centre G and radius GF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "DE produced to meet the semicircle at H; GH joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "BF bisected at G and divided unequally at E: the rectangle BE, EF with the square on GE equals the square on GF",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle GEH right, DE being at right angles to BE: the square on GH equals the squares on GE, EH",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "GH equal to GF, radii: the rectangle BE, EF with the square on GE equals the squares on GE, EH; so the rectangle BE, EF equals the square on EH"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "EF equal to ED, so the rectangle BE, EF is the rectangle BCDE, equal to A: the square on EH equals A"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the square on EH, equal to the figure A",
+      "answers": "q822986e9b0"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

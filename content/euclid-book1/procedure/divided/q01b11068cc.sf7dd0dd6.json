@@ -1,0 +1,35 @@
+{
+  "problem": "q01b11068cc",
+  "solution": "sf7dd0dd6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC obtuse-angled at C with AD perpendicular to BC produced: the square on AB equals the squares on AC, CB together with twice the rectangle BC, CD",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC obtuse-angled at C with BE perpendicular to AC produced: the square on AB equals the squares on AC, CB together with twice the rectangle AC, CE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "twice the rectangle BC, CD equals twice the rectangle AC, CE, each being the excess of the square on AB over the squares on AC, CB; so the rectangle BC, CD equals the rectangle AC, CE"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}
