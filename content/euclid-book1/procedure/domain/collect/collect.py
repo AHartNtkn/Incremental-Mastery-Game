@@ -37,6 +37,13 @@ The base (P "Where the graph starts") is what every collected source treats as a
 is every "what" that every source in sources.json lists. A source that lists nothing leaves the base
 empty, and then every step of every solution belongs to a skill.
 
+Parts taught but solved by no problem (P step 1). Every chapter and section heading of every source's teaching
+parts, and of the parts of those sources not collected, was read; a section counts as taught where the source
+explains its subject there, not where it only sets exercises. Each such section has at least one problem on its
+subject that some source solves in full (a source's sections outside Book I's domain, DOMAIN.md, aside), so no
+problem of ours is needed and collected.json holds no solution with ours: true. A source added later is checked
+the same way.
+
 problems.json: every problem with every place it was found. collected.json: the problems some source solves in
 full, each with every source's solution, as job 2 reads them (procedure/solutions.py gives the format): no
 problem, given or solution says where it came from. A solution's id is fixed by the place that prints it, so ids
