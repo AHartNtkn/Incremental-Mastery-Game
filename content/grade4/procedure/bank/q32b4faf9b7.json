@@ -8,13 +8,26 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
+     "rule": "geo.area_factors",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": [
+      13,
+      6
+     ],
+     "reason": "the area of the rectangle is its length times its width"
+    },
+    {
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "given:l"
+      "step:s1#0"
      ],
      "result": [
       3,
@@ -25,14 +38,27 @@
       0,
       1
      ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s1#1"
+        ],
+        "out": "step:s11",
+        "span": 10
+       }
+      }
+     ],
      "base": "properties_within_100"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "given:w",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s2#1"
      ],
      "result": 6,
      "reason": "1 × 6 is 6",
@@ -47,10 +73,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s1#1",
-         "given:w"
+         "step:s2#1",
+         "step:s1#1"
         ],
-        "out": "step:s2",
+        "out": "step:s3",
         "span": 1
        }
       }
@@ -58,10 +84,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.term",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "place:1"
      ],
      "result": 60,
@@ -73,11 +99,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "given:w"
+      "step:s2#0",
+      "step:s1#1"
      ],
      "result": 18,
      "reason": "the ones digit of the length times the ones digit of the width: 3 × 6 = 18",
@@ -92,10 +118,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "step:s1#0",
-         "given:w"
+         "step:s2#0",
+         "step:s1#1"
         ],
-        "out": "step:s4",
+        "out": "step:s5",
         "span": 1
        }
       }
@@ -103,10 +129,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": [
       0,
@@ -123,10 +149,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       8,
@@ -143,11 +169,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s6#0",
-      "step:s5#0"
+      "step:s7#0",
+      "step:s6#0"
      ],
      "result": 8,
      "reason": "8 and a 0 in the ones: bring the 8 down",
@@ -167,11 +193,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#1",
-      "step:s6#1"
+      "step:s6#1",
+      "step:s7#1"
      ],
      "result": 7,
      "reason": "add the tens digits: 6 + 1",
@@ -191,10 +217,10 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s8"
+      "step:s9"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -214,16 +240,16 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "pv.compose",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s9",
+      "step:s8"
      ],
      "result": 78,
      "reason": "read the sum off the chart: 78",
      "after": [
-      "step:s9"
+      "step:s10"
      ],
      "aux": [
       {
@@ -247,8 +273,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:l",
-      "given:w"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       13,
@@ -264,8 +290,8 @@
      "name": "partial_products",
      "parent": 0,
      "params": [
-      "given:l",
-      "given:w"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       13,
@@ -281,8 +307,8 @@
      "name": "fact_or_one",
      "parent": 1,
      "params": [
-      "step:s1#1",
-      "given:w"
+      "step:s2#1",
+      "step:s1#1"
      ],
      "values": [
       1,
@@ -298,8 +324,8 @@
      "name": "fact_or_one",
      "parent": 1,
      "params": [
-      "step:s1#0",
-      "given:w"
+      "step:s2#0",
+      "step:s1#1"
      ],
      "values": [
       3,
@@ -315,8 +341,8 @@
      "name": "add_many",
      "parent": 1,
      "params": [
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5"
      ],
      "values": [
       60,
@@ -332,8 +358,8 @@
      "name": "add_any",
      "parent": 4,
      "params": [
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5"
      ],
      "values": [
       60,
@@ -349,8 +375,8 @@
      "name": "column_add_many",
      "parent": 5,
      "params": [
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5"
      ],
      "values": [
       60,

@@ -9,6 +9,12 @@ from collected_measure import parse_q, value_in, unit_ref
 PERIM = catalog.PERIM
 
 
+def area(t, l, w, what="the rectangle"):
+    """A rectangle's area: its length times its width."""
+    f = t.step("geo.area_factors", [l, w], f"the area of {what} is its length times its width")
+    return multiply(t, f[0], f[1], "the length", "the width")
+
+
 def perimeter(t, l, w, what="the rectangle"):
     """A rectangle's perimeter: its four sides are two lengths and two widths; by one of the taught methods."""
     m = t.pick(f"perimeter/{l.ref}", PERIM, "the perimeter")
@@ -47,8 +53,8 @@ def _rect_area_lw(t):
     from collected_measure import units_in, common_unit
     if units_in(t.givens["l"]) + units_in(t.givens["w"]):
         u = common_unit(t, ("l", "w"))
-        return ans(t, [multiply(t, value_in(t, t.g("l"), u), value_in(t, t.g("w"), u), "the length", "the width")])
-    return ans(t, [multiply(t, t.g("l"), t.g("w"), "the length", "the width")])
+        return ans(t, [area(t, value_in(t, t.g("l"), u), value_in(t, t.g("w"), u))])
+    return ans(t, [area(t, t.g("l"), t.g("w"))])
 
 
 @form("rect_area", "rect_area_rc")
@@ -116,11 +122,11 @@ def _rect_sides_for_perimeter(t):
 def _rect_same_perimeter_less_area(t):
     r1, r2 = t.g("r1"), t.g("r2")
     half = add_any(t, r1[0], r1[1], "the length", "the width")
-    target = multiply(t, r2[0], r2[1], "the length", "the width")
+    target = area(t, r2[0], r2[1])
     w = Ref("place:1", 1)
     while True:
         l = sub_any(t, half, w, "a length and a width", "the width")
-        a = multiply(t, l, w, "the length", "the width")
+        a = area(t, l, w)
         if compare(t, a, target, "is its area less?").value == "<":
             return ans(t, [l, w], "a length and width with that perimeter and less area")
         w = t.step("cnt.next", [w], f"try a width of {w.value + 1}")
@@ -132,7 +138,7 @@ def _rect_from_area_and_difference(t):
     w = Ref("place:10", 10)
     while True:
         l = add_any(t, w, d, "the width", "how much longer")
-        a = multiply(t, l, w, "the length", "the width")
+        a = area(t, l, w)
         r = compare(t, a, A, "against the area")
         if r.value == "=":
             return ans(t, [l, w, perimeter(t, l, w)], "the length, the width and the perimeter")
@@ -145,11 +151,11 @@ def _rect_from_area_and_difference(t):
 @form("rects_same_area_other_perimeter_among", "rects_same_area_other_perimeter", lambda g: {"r": g["r"], "rects": [[k, v] for k, v in g["rects"].items()]})
 def _rects_same_area_other_perimeter_among(t):
     r = t.g("r")
-    A = multiply(t, r[0], r[1], "the length", "the width")
+    A = area(t, r[0], r[1])
     P0 = perimeter(t, r[0], r[1])
     keep = []
     for x in items(t, "rects"):
-        a = multiply(t, x[1][0], x[1][1], "the length", "the width")
+        a = area(t, x[1][0], x[1][1])
         if t.step("test.equal", [a, A], f"rectangle {x.value[0]}: area {a.value}").value:
             p = perimeter(t, x[1][0], x[1][1], f"rectangle {x.value[0]}")
             if not t.step("test.equal", [p, P0], f"perimeter {p.value}").value:
@@ -250,7 +256,7 @@ def _area_from_attributes(t):
             tests.append(adj)
             if adj.value:
                 L = t.g("figure")["side_labels"]
-                return ans(t, [multiply(t, L[have[a]], L[have[b]], "the length", "the width")])
+                return ans(t, [area(t, L[have[a]], L[have[b]])])
     return ans(t, [t.step("ans.cannot", tests, "no two labelled sides meet at a corner: the length and the width are not both known")])
 
 

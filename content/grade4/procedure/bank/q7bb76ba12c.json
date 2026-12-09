@@ -40,14 +40,32 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s27",
+   "answer": "step:s32",
    "steps": [
     {
      "id": "s1",
-     "rule": "mul.fact",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:r#0",
       "given:r#1"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 12,
      "reason": "multiply the length by the width: 4 × 3",
@@ -59,10 +77,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:r#0",
-         "given:r#1"
+         "step:s1#0",
+         "step:s1#1"
         ],
-        "out": "step:s1",
+        "out": "step:s2",
         "span": 1
        }
       }
@@ -70,7 +88,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:r#0",
@@ -90,11 +108,11 @@
      ]
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s3#0",
+      "step:s3#1"
      ],
      "result": 7,
      "reason": "add the next of the sides: 4 + 3",
@@ -104,11 +122,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s3",
-      "step:s2#2"
+      "step:s4",
+      "step:s3#2"
      ],
      "result": 11,
      "reason": "add the next of the sides: 7 + 4",
@@ -124,11 +142,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "add.digit_on",
      "inputs": [
-      "step:s4",
-      "step:s2#3"
+      "step:s5",
+      "step:s3#3"
      ],
      "result": 14,
      "reason": "add the next of the sides: 11 + 3",
@@ -144,11 +162,29 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s6",
-     "rule": "mul.fact",
+     "id": "s7",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#0#1#0",
       "given:rects#0#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
      ],
      "result": 10,
      "reason": "multiply the length by the width: 5 × 2",
@@ -160,10 +196,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#0#1#0",
-         "given:rects#0#1#1"
+         "step:s7#0",
+         "step:s7#1"
         ],
-        "out": "step:s6",
+        "out": "step:s8",
         "span": 1
        }
       }
@@ -171,11 +207,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
-      "step:s1"
+      "step:s8",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle A: area 10",
@@ -186,11 +222,29 @@
      ]
     },
     {
-     "id": "s8",
-     "rule": "mul.one",
+     "id": "s10",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#1#1#0",
       "given:rects#1#1#1"
+     ],
+     "result": [
+      12,
+      1
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
      ],
      "result": 12,
      "reason": "12 × 1 is 12",
@@ -202,10 +256,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#1#1#0",
-         "given:rects#1#1#1"
+         "step:s10#0",
+         "step:s10#1"
         ],
-        "out": "step:s8",
+        "out": "step:s11",
         "span": 1
        }
       }
@@ -213,11 +267,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "test.equal",
      "inputs": [
-      "step:s8",
-      "step:s1"
+      "step:s11",
+      "step:s2"
      ],
      "result": true,
      "reason": "rectangle B: area 12",
@@ -228,7 +282,7 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:rects#1#1#0",
@@ -248,65 +302,16 @@
      ]
     },
     {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      4,
-      5
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#1"
-     ],
-     "result": [
-      1
-     ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
-     "in": [
-      4,
-      5
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#2"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      4,
-      5
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s10#3"
+      "step:s13#0"
      ],
      "result": [
+      2,
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
      "in": [
       4,
       5
@@ -315,10 +320,59 @@
     },
     {
      "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#1"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#2"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      4,
+      5
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#0",
-      "step:s12#0"
+      "step:s14#0",
+      "step:s15#0"
      ],
      "result": 3,
      "reason": "add the ones digits: 2 + 1",
@@ -335,11 +389,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
-      "step:s13#0"
+      "step:s18",
+      "step:s16#0"
      ],
      "result": 5,
      "reason": "and the next ones digit: 3 + 2",
@@ -356,11 +410,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "add.fact",
      "inputs": [
-      "step:s16",
-      "step:s14#0"
+      "step:s19",
+      "step:s17#0"
      ],
      "result": 6,
      "reason": "and the next ones digit: 5 + 1",
@@ -377,10 +431,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s17"
+      "step:s20"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the ones",
@@ -397,16 +451,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#1",
-      "step:s13#1"
+      "step:s14#1",
+      "step:s16#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "after": [
-      "step:s18"
+      "step:s21"
      ],
      "aux": [
       {
@@ -421,10 +475,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s19"
+      "step:s22"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -441,16 +495,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17"
+      "step:s22",
+      "step:s20"
      ],
      "result": 26,
      "reason": "read the sum off the chart: 26",
      "after": [
-      "step:s20"
+      "step:s23"
      ],
      "aux": [
       {
@@ -465,11 +519,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s22",
+     "id": "s25",
      "rule": "test.equal",
      "inputs": [
-      "step:s21",
-      "step:s5"
+      "step:s24",
+      "step:s6"
      ],
      "result": false,
      "reason": "perimeter 26",
@@ -480,11 +534,29 @@
      ]
     },
     {
-     "id": "s23",
-     "rule": "mul.fact",
+     "id": "s26",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#2#1#0",
       "given:rects#2#1#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s26#1"
      ],
      "result": 18,
      "reason": "multiply the length by the width: 6 × 3",
@@ -496,10 +568,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#2#1#0",
-         "given:rects#2#1#1"
+         "step:s26#0",
+         "step:s26#1"
         ],
-        "out": "step:s23",
+        "out": "step:s27",
         "span": 1
        }
       }
@@ -507,11 +579,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s24",
+     "id": "s28",
      "rule": "test.equal",
      "inputs": [
-      "step:s23",
-      "step:s1"
+      "step:s27",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle C: area 18",
@@ -522,11 +594,29 @@
      ]
     },
     {
-     "id": "s25",
-     "rule": "mul.fact",
+     "id": "s29",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#3#1#0",
       "given:rects#3#1#1"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s29#0",
+      "step:s29#1"
      ],
      "result": 14,
      "reason": "multiply the length by the width: 7 × 2",
@@ -538,10 +628,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#3#1#0",
-         "given:rects#3#1#1"
+         "step:s29#0",
+         "step:s29#1"
         ],
-        "out": "step:s25",
+        "out": "step:s30",
         "span": 1
        }
       }
@@ -549,11 +639,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s26",
+     "id": "s31",
      "rule": "test.equal",
      "inputs": [
-      "step:s25",
-      "step:s1"
+      "step:s30",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle D: area 14",
@@ -564,7 +654,7 @@
      ]
     },
     {
-     "id": "s27",
+     "id": "s32",
      "rule": "ans.state",
      "inputs": [
       "given:rects#1#0"
@@ -584,8 +674,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:r#0",
-      "given:r#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       4,
@@ -601,10 +691,10 @@
      "name": "add_many",
      "parent": null,
      "params": [
-      "step:s2#0",
-      "step:s2#1",
-      "step:s2#2",
-      "step:s2#3"
+      "step:s3#0",
+      "step:s3#1",
+      "step:s3#2",
+      "step:s3#3"
      ],
      "values": [
       4,
@@ -622,8 +712,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#0#1#0",
-      "given:rects#0#1#1"
+      "step:s8#0",
+      "step:s8#1"
      ],
      "values": [
       5,
@@ -639,8 +729,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#1#1#0",
-      "given:rects#1#1#1"
+      "step:s11#0",
+      "step:s11#1"
      ],
      "values": [
       12,
@@ -656,10 +746,10 @@
      "name": "add_many",
      "parent": null,
      "params": [
-      "step:s11#0",
-      "step:s11#1",
-      "step:s11#2",
-      "step:s11#3"
+      "step:s14#0",
+      "step:s14#1",
+      "step:s14#2",
+      "step:s14#3"
      ],
      "values": [
       12,
@@ -677,10 +767,10 @@
      "name": "column_add_many",
      "parent": 4,
      "params": [
-      "step:s11#0",
-      "step:s11#1",
-      "step:s11#2",
-      "step:s11#3"
+      "step:s14#0",
+      "step:s14#1",
+      "step:s14#2",
+      "step:s14#3"
      ],
      "values": [
       12,
@@ -698,8 +788,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#2#1#0",
-      "given:rects#2#1#1"
+      "step:s28#0",
+      "step:s28#1"
      ],
      "values": [
       6,
@@ -715,8 +805,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#3#1#0",
-      "given:rects#3#1#1"
+      "step:s31#0",
+      "step:s31#1"
      ],
      "values": [
       7,
@@ -731,14 +821,32 @@
   },
   {
    "method": "taught: the perimeter by double a length plus a width",
-   "answer": "step:s26",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
-     "rule": "mul.fact",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:r#0",
       "given:r#1"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 12,
      "reason": "multiply the length by the width: 4 × 3",
@@ -750,10 +858,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:r#0",
-         "given:r#1"
+         "step:s1#0",
+         "step:s1#1"
         ],
-        "out": "step:s1",
+        "out": "step:s2",
         "span": 1
        }
       }
@@ -761,7 +869,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:r#0",
@@ -781,11 +889,11 @@
      ]
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s3#0",
+      "step:s3#1"
      ],
      "result": 7,
      "reason": "add the length and the width: 4 + 3",
@@ -797,10 +905,10 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s2#0",
-         "step:s2#1"
+         "step:s3#0",
+         "step:s3#1"
         ],
-        "out": "step:s3",
+        "out": "step:s4",
         "span": 1
        }
       }
@@ -808,11 +916,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s3",
-      "step:s3"
+      "step:s4",
+      "step:s4"
      ],
      "result": 14,
      "reason": "add a length and a width and the same again: 7 + 7",
@@ -822,11 +930,29 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s5",
-     "rule": "mul.fact",
+     "id": "s6",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#0#1#0",
       "given:rects#0#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s6#1"
      ],
      "result": 10,
      "reason": "multiply the length by the width: 5 × 2",
@@ -838,10 +964,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#0#1#0",
-         "given:rects#0#1#1"
+         "step:s6#0",
+         "step:s6#1"
         ],
-        "out": "step:s5",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -849,11 +975,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
-      "step:s1"
+      "step:s7",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle A: area 10",
@@ -864,11 +990,29 @@
      ]
     },
     {
-     "id": "s7",
-     "rule": "mul.one",
+     "id": "s9",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#1#1#0",
       "given:rects#1#1#1"
+     ],
+     "result": [
+      12,
+      1
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s9#0",
+      "step:s9#1"
      ],
      "result": 12,
      "reason": "12 × 1 is 12",
@@ -880,10 +1024,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#1#1#0",
-         "given:rects#1#1#1"
+         "step:s9#0",
+         "step:s9#1"
         ],
-        "out": "step:s7",
+        "out": "step:s10",
         "span": 1
        }
       }
@@ -891,11 +1035,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "test.equal",
      "inputs": [
-      "step:s7",
-      "step:s1"
+      "step:s10",
+      "step:s2"
      ],
      "result": true,
      "reason": "rectangle B: area 12",
@@ -906,7 +1050,7 @@
      ]
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:rects#1#1#0",
@@ -926,65 +1070,16 @@
      ]
     },
     {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s9#0"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      5,
-      6
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": [
-      1
-     ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
-     "in": [
-      5,
-      6
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s9#2"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      5,
-      6
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": "s13",
      "rule": "pv.split",
      "inputs": [
-      "step:s9#3"
+      "step:s12#0"
      ],
      "result": [
+      2,
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
      "in": [
       5,
       6
@@ -993,10 +1088,59 @@
     },
     {
      "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      5,
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s10#0",
-      "step:s11#0"
+      "step:s13#0",
+      "step:s14#0"
      ],
      "result": 3,
      "reason": "add the ones digits: 2 + 1",
@@ -1013,11 +1157,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s14",
-      "step:s12#0"
+      "step:s17",
+      "step:s15#0"
      ],
      "result": 5,
      "reason": "and the next ones digit: 3 + 2",
@@ -1034,11 +1178,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
-      "step:s13#0"
+      "step:s18",
+      "step:s16#0"
      ],
      "result": 6,
      "reason": "and the next ones digit: 5 + 1",
@@ -1055,10 +1199,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s16"
+      "step:s19"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the ones",
@@ -1075,16 +1219,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "add.fact",
      "inputs": [
-      "step:s10#1",
-      "step:s12#1"
+      "step:s13#1",
+      "step:s15#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "after": [
-      "step:s17"
+      "step:s20"
      ],
      "aux": [
       {
@@ -1099,10 +1243,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s18"
+      "step:s21"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -1119,16 +1263,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s16"
+      "step:s21",
+      "step:s19"
      ],
      "result": 26,
      "reason": "read the sum off the chart: 26",
      "after": [
-      "step:s19"
+      "step:s22"
      ],
      "aux": [
       {
@@ -1143,11 +1287,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "test.equal",
      "inputs": [
-      "step:s20",
-      "step:s4"
+      "step:s23",
+      "step:s5"
      ],
      "result": false,
      "reason": "perimeter 26",
@@ -1158,11 +1302,29 @@
      ]
     },
     {
-     "id": "s22",
-     "rule": "mul.fact",
+     "id": "s25",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#2#1#0",
       "given:rects#2#1#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s25#0",
+      "step:s25#1"
      ],
      "result": 18,
      "reason": "multiply the length by the width: 6 × 3",
@@ -1174,10 +1336,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#2#1#0",
-         "given:rects#2#1#1"
+         "step:s25#0",
+         "step:s25#1"
         ],
-        "out": "step:s22",
+        "out": "step:s26",
         "span": 1
        }
       }
@@ -1185,11 +1347,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s23",
+     "id": "s27",
      "rule": "test.equal",
      "inputs": [
-      "step:s22",
-      "step:s1"
+      "step:s26",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle C: area 18",
@@ -1200,11 +1362,29 @@
      ]
     },
     {
-     "id": "s24",
-     "rule": "mul.fact",
+     "id": "s28",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#3#1#0",
       "given:rects#3#1#1"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s28#0",
+      "step:s28#1"
      ],
      "result": 14,
      "reason": "multiply the length by the width: 7 × 2",
@@ -1216,10 +1396,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#3#1#0",
-         "given:rects#3#1#1"
+         "step:s28#0",
+         "step:s28#1"
         ],
-        "out": "step:s24",
+        "out": "step:s29",
         "span": 1
        }
       }
@@ -1227,11 +1407,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s25",
+     "id": "s30",
      "rule": "test.equal",
      "inputs": [
-      "step:s24",
-      "step:s1"
+      "step:s29",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle D: area 14",
@@ -1242,7 +1422,7 @@
      ]
     },
     {
-     "id": "s26",
+     "id": "s31",
      "rule": "ans.state",
      "inputs": [
       "given:rects#1#0"
@@ -1262,8 +1442,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:r#0",
-      "given:r#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       4,
@@ -1279,8 +1459,8 @@
      "name": "add_any",
      "parent": null,
      "params": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s3#0",
+      "step:s3#1"
      ],
      "values": [
       4,
@@ -1296,8 +1476,8 @@
      "name": "add_any",
      "parent": null,
      "params": [
-      "step:s4",
-      "step:s4"
+      "step:s5",
+      "step:s5"
      ],
      "values": [
       7,
@@ -1313,8 +1493,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#0#1#0",
-      "given:rects#0#1#1"
+      "step:s7#0",
+      "step:s7#1"
      ],
      "values": [
       5,
@@ -1330,8 +1510,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#1#1#0",
-      "given:rects#1#1#1"
+      "step:s10#0",
+      "step:s10#1"
      ],
      "values": [
       12,
@@ -1347,10 +1527,10 @@
      "name": "add_many",
      "parent": null,
      "params": [
-      "step:s10#0",
-      "step:s10#1",
-      "step:s10#2",
-      "step:s10#3"
+      "step:s13#0",
+      "step:s13#1",
+      "step:s13#2",
+      "step:s13#3"
      ],
      "values": [
       12,
@@ -1368,10 +1548,10 @@
      "name": "column_add_many",
      "parent": 5,
      "params": [
-      "step:s10#0",
-      "step:s10#1",
-      "step:s10#2",
-      "step:s10#3"
+      "step:s13#0",
+      "step:s13#1",
+      "step:s13#2",
+      "step:s13#3"
      ],
      "values": [
       12,
@@ -1389,8 +1569,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#2#1#0",
-      "given:rects#2#1#1"
+      "step:s27#0",
+      "step:s27#1"
      ],
      "values": [
       6,
@@ -1406,8 +1586,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#3#1#0",
-      "given:rects#3#1#1"
+      "step:s30#0",
+      "step:s30#1"
      ],
      "values": [
       7,
@@ -1422,14 +1602,32 @@
   },
   {
    "method": "taught: the perimeter by double each side and add",
-   "answer": "step:s27",
+   "answer": "step:s32",
    "steps": [
     {
      "id": "s1",
-     "rule": "mul.fact",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:r#0",
       "given:r#1"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 12,
      "reason": "multiply the length by the width: 4 × 3",
@@ -1441,10 +1639,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:r#0",
-         "given:r#1"
+         "step:s1#0",
+         "step:s1#1"
         ],
-        "out": "step:s1",
+        "out": "step:s2",
         "span": 1
        }
       }
@@ -1452,7 +1650,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:r#0",
@@ -1472,11 +1670,11 @@
      ]
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#0"
+      "step:s3#0",
+      "step:s3#0"
      ],
      "result": 8,
      "reason": "add the length and the same again: 4 + 4",
@@ -1488,35 +1686,8 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s2#0",
-         "step:s2#0"
-        ],
-        "out": "step:s3",
-        "span": 1
-       }
-      }
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s4",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s2#1",
-      "step:s2#1"
-     ],
-     "result": 6,
-     "reason": "add the width and the same again: 3 + 3",
-     "in": [
-      2
-     ],
-     "aux": [
-      {
-       "op": "add.fact",
-       "call": {
-        "inputs": [
-         "step:s2#1",
-         "step:s2#1"
+         "step:s3#0",
+         "step:s3#0"
         ],
         "out": "step:s4",
         "span": 1
@@ -1529,8 +1700,35 @@
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s3#1",
+      "step:s3#1"
+     ],
+     "result": 6,
+     "reason": "add the width and the same again: 3 + 3",
+     "in": [
+      2
+     ],
+     "aux": [
+      {
+       "op": "add.fact",
+       "call": {
+        "inputs": [
+         "step:s3#1",
+         "step:s3#1"
+        ],
+        "out": "step:s5",
+        "span": 1
+       }
+      }
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4",
+      "step:s5"
      ],
      "result": 14,
      "reason": "add two lengths and two widths: 8 + 6",
@@ -1542,10 +1740,10 @@
        "op": "add.fact",
        "call": {
         "inputs": [
-         "step:s3",
-         "step:s4"
+         "step:s4",
+         "step:s5"
         ],
-        "out": "step:s5",
+        "out": "step:s6",
         "span": 1
        }
       }
@@ -1553,11 +1751,29 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s6",
-     "rule": "mul.fact",
+     "id": "s7",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#0#1#0",
       "given:rects#0#1#1"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
      ],
      "result": 10,
      "reason": "multiply the length by the width: 5 × 2",
@@ -1569,10 +1785,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#0#1#0",
-         "given:rects#0#1#1"
+         "step:s7#0",
+         "step:s7#1"
         ],
-        "out": "step:s6",
+        "out": "step:s8",
         "span": 1
        }
       }
@@ -1580,11 +1796,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
-      "step:s1"
+      "step:s8",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle A: area 10",
@@ -1595,11 +1811,29 @@
      ]
     },
     {
-     "id": "s8",
-     "rule": "mul.one",
+     "id": "s10",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#1#1#0",
       "given:rects#1#1#1"
+     ],
+     "result": [
+      12,
+      1
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
      ],
      "result": 12,
      "reason": "12 × 1 is 12",
@@ -1611,10 +1845,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#1#1#0",
-         "given:rects#1#1#1"
+         "step:s10#0",
+         "step:s10#1"
         ],
-        "out": "step:s8",
+        "out": "step:s11",
         "span": 1
        }
       }
@@ -1622,11 +1856,11 @@
      "base": "properties_within_100"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "test.equal",
      "inputs": [
-      "step:s8",
-      "step:s1"
+      "step:s11",
+      "step:s2"
      ],
      "result": true,
      "reason": "rectangle B: area 12",
@@ -1637,7 +1871,7 @@
      ]
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "geo.rect_sides_from",
      "inputs": [
       "given:rects#1#1#0",
@@ -1657,65 +1891,16 @@
      ]
     },
     {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      6,
-      7
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#1"
-     ],
-     "result": [
-      1
-     ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
-     "in": [
-      6,
-      7
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s10#2"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
-     "in": [
-      6,
-      7
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s10#3"
+      "step:s13#0"
      ],
      "result": [
+      2,
       1
      ],
-     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
      "in": [
       6,
       7
@@ -1724,10 +1909,59 @@
     },
     {
      "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#1"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#2"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#3"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place",
+     "in": [
+      6,
+      7
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#0",
-      "step:s12#0"
+      "step:s14#0",
+      "step:s15#0"
      ],
      "result": 3,
      "reason": "add the ones digits: 2 + 1",
@@ -1744,11 +1978,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
-      "step:s13#0"
+      "step:s18",
+      "step:s16#0"
      ],
      "result": 5,
      "reason": "and the next ones digit: 3 + 2",
@@ -1765,11 +1999,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "add.fact",
      "inputs": [
-      "step:s16",
-      "step:s14#0"
+      "step:s19",
+      "step:s17#0"
      ],
      "result": 6,
      "reason": "and the next ones digit: 5 + 1",
@@ -1786,10 +2020,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s17"
+      "step:s20"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the ones",
@@ -1806,16 +2040,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#1",
-      "step:s13#1"
+      "step:s14#1",
+      "step:s16#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1",
      "after": [
-      "step:s18"
+      "step:s21"
      ],
      "aux": [
       {
@@ -1830,10 +2064,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s19"
+      "step:s22"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -1850,16 +2084,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17"
+      "step:s22",
+      "step:s20"
      ],
      "result": 26,
      "reason": "read the sum off the chart: 26",
      "after": [
-      "step:s20"
+      "step:s23"
      ],
      "aux": [
       {
@@ -1874,11 +2108,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s22",
+     "id": "s25",
      "rule": "test.equal",
      "inputs": [
-      "step:s21",
-      "step:s5"
+      "step:s24",
+      "step:s6"
      ],
      "result": false,
      "reason": "perimeter 26",
@@ -1889,11 +2123,29 @@
      ]
     },
     {
-     "id": "s23",
-     "rule": "mul.fact",
+     "id": "s26",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#2#1#0",
       "given:rects#2#1#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s26#1"
      ],
      "result": 18,
      "reason": "multiply the length by the width: 6 × 3",
@@ -1905,10 +2157,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#2#1#0",
-         "given:rects#2#1#1"
+         "step:s26#0",
+         "step:s26#1"
         ],
-        "out": "step:s23",
+        "out": "step:s27",
         "span": 1
        }
       }
@@ -1916,11 +2168,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s24",
+     "id": "s28",
      "rule": "test.equal",
      "inputs": [
-      "step:s23",
-      "step:s1"
+      "step:s27",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle C: area 18",
@@ -1931,11 +2183,29 @@
      ]
     },
     {
-     "id": "s25",
-     "rule": "mul.fact",
+     "id": "s29",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:rects#3#1#0",
       "given:rects#3#1#1"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s29#0",
+      "step:s29#1"
      ],
      "result": 14,
      "reason": "multiply the length by the width: 7 × 2",
@@ -1947,10 +2217,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:rects#3#1#0",
-         "given:rects#3#1#1"
+         "step:s29#0",
+         "step:s29#1"
         ],
-        "out": "step:s25",
+        "out": "step:s30",
         "span": 1
        }
       }
@@ -1958,11 +2228,11 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s26",
+     "id": "s31",
      "rule": "test.equal",
      "inputs": [
-      "step:s25",
-      "step:s1"
+      "step:s30",
+      "step:s2"
      ],
      "result": false,
      "reason": "rectangle D: area 14",
@@ -1973,7 +2243,7 @@
      ]
     },
     {
-     "id": "s27",
+     "id": "s32",
      "rule": "ans.state",
      "inputs": [
       "given:rects#1#0"
@@ -1993,8 +2263,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:r#0",
-      "given:r#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       4,
@@ -2010,8 +2280,8 @@
      "name": "add_any",
      "parent": null,
      "params": [
-      "step:s2#0",
-      "step:s2#0"
+      "step:s3#0",
+      "step:s3#0"
      ],
      "values": [
       4,
@@ -2027,8 +2297,8 @@
      "name": "add_any",
      "parent": null,
      "params": [
-      "step:s2#1",
-      "step:s2#1"
+      "step:s3#1",
+      "step:s3#1"
      ],
      "values": [
       3,
@@ -2044,8 +2314,8 @@
      "name": "add_any",
      "parent": null,
      "params": [
-      "step:s4",
-      "step:s5"
+      "step:s5",
+      "step:s6"
      ],
      "values": [
       8,
@@ -2061,8 +2331,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#0#1#0",
-      "given:rects#0#1#1"
+      "step:s8#0",
+      "step:s8#1"
      ],
      "values": [
       5,
@@ -2078,8 +2348,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#1#1#0",
-      "given:rects#1#1#1"
+      "step:s11#0",
+      "step:s11#1"
      ],
      "values": [
       12,
@@ -2095,10 +2365,10 @@
      "name": "add_many",
      "parent": null,
      "params": [
-      "step:s11#0",
-      "step:s11#1",
-      "step:s11#2",
-      "step:s11#3"
+      "step:s14#0",
+      "step:s14#1",
+      "step:s14#2",
+      "step:s14#3"
      ],
      "values": [
       12,
@@ -2116,10 +2386,10 @@
      "name": "column_add_many",
      "parent": 6,
      "params": [
-      "step:s11#0",
-      "step:s11#1",
-      "step:s11#2",
-      "step:s11#3"
+      "step:s14#0",
+      "step:s14#1",
+      "step:s14#2",
+      "step:s14#3"
      ],
      "values": [
       12,
@@ -2137,8 +2407,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#2#1#0",
-      "given:rects#2#1#1"
+      "step:s28#0",
+      "step:s28#1"
      ],
      "values": [
       6,
@@ -2154,8 +2424,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:rects#3#1#0",
-      "given:rects#3#1#1"
+      "step:s31#0",
+      "step:s31#1"
      ],
      "values": [
       7,

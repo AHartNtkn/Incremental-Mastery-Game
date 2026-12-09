@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s18",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -45,10 +45,28 @@
     },
     {
      "id": "s2",
-     "rule": "mul.fact",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:r2#0",
       "given:r2#1"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "the area of the rectangle is its length times its width",
+     "aux": [
+      {
+       "op": "geo.area_factors"
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 32,
      "reason": "multiply the length by the width: 8 × 4",
@@ -60,10 +78,10 @@
        "op": "mul.fact",
        "call": {
         "inputs": [
-         "given:r2#0",
-         "given:r2#1"
+         "step:s2#0",
+         "step:s2#1"
         ],
-        "out": "step:s2",
+        "out": "step:s3",
         "span": 1
        }
       }
@@ -71,7 +89,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "step:s1"
@@ -89,7 +107,7 @@
          "step:s1",
          "place:1"
         ],
-        "out": "step:s8",
+        "out": "step:s9",
         "span": 6
        }
       },
@@ -105,7 +123,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "place:1"
@@ -121,11 +139,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s4#0",
+      "step:s5#0"
      ],
      "result": "no regroup",
      "reason": "2 is at least 1, so subtract the ones as they are",
@@ -148,16 +166,16 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s4#0",
+      "step:s5#0"
      ],
      "result": 1,
      "reason": "subtract the ones digits: 2 − 1",
      "after": [
-      "step:s5"
+      "step:s6"
      ],
      "in": [
       2,
@@ -170,10 +188,10 @@
        "op": "sub.fact",
        "call": {
         "inputs": [
-         "step:s3#0",
-         "step:s4#0"
+         "step:s4#0",
+         "step:s5#0"
         ],
-        "out": "step:s6",
+        "out": "step:s7",
         "span": 1
        }
       }
@@ -181,10 +199,10 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
-      "step:s3#1"
+      "step:s4#1"
      ],
      "result": 1,
      "reason": "nothing else in the tens: bring the 1 down",
@@ -201,11 +219,11 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.compose",
      "inputs": [
-      "step:s7",
-      "step:s6"
+      "step:s8",
+      "step:s7"
      ],
      "result": 11,
      "reason": "read the difference off the chart: 11",
@@ -222,24 +240,50 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": "s9",
+     "id": "s10",
+     "rule": "geo.area_factors",
+     "inputs": [
+      "step:s9",
+      "place:1"
+     ],
+     "result": [
+      11,
+      1
+     ],
+     "reason": "the area of the rectangle is its length times its width"
+    },
+    {
+     "id": "s11",
      "rule": "mul.one",
      "inputs": [
-      "step:s8",
-      "place:1"
+      "step:s10#0",
+      "step:s10#1"
      ],
      "result": 11,
      "reason": "11 × 1 is 11",
      "in": [
       5
      ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s10#0",
+         "step:s10#1"
+        ],
+        "out": "step:s11",
+        "span": 1
+       }
+      }
+     ],
      "base": "properties_within_100"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "step:s9"
+      "step:s11"
      ],
      "result": [
       1,
@@ -255,10 +299,10 @@
        "op": "cmp.digits",
        "call": {
         "inputs": [
-         "step:s9",
-         "step:s2"
+         "step:s11",
+         "step:s3"
         ],
-        "out": "step:s16",
+        "out": "step:s18",
         "span": 8
        }
       }
@@ -266,10 +310,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s10"
+      "step:s12"
      ],
      "result": 2,
      "reason": "count the places of one number: 2",
@@ -280,10 +324,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       2,
@@ -297,10 +341,10 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s12"
+      "step:s14"
      ],
      "result": 2,
      "reason": "count the places of the other number: 2",
@@ -311,11 +355,11 @@
      "base": "place_value_within_1000"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s11",
-      "step:s13"
+      "step:s13",
+      "step:s15"
      ],
      "result": "=",
      "reason": "2 places and 2 places",
@@ -332,10 +376,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s14"
+      "step:s16"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -351,16 +395,16 @@
      ]
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s10#1",
-      "step:s12#1"
+      "step:s12#1",
+      "step:s14#1"
      ],
      "result": "<",
      "reason": "compare the tens: 1 and 3",
      "after": [
-      "step:s15"
+      "step:s17"
      ],
      "aux": [
       {
@@ -375,10 +419,10 @@
      "base": "compare_within_1000"
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s16"
+      "step:s18"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -394,10 +438,10 @@
      ]
     },
     {
-     "id": "s18",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "place:1"
      ],
      "result": [
@@ -406,7 +450,7 @@
      ],
      "reason": "a length and width with that perimeter and less area",
      "after": [
-      "step:s17"
+      "step:s19"
      ],
      "aux": [
       {
@@ -438,8 +482,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:r2#0",
-      "given:r2#1"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "values": [
       8,
@@ -489,8 +533,8 @@
      "name": "sub_digits",
      "parent": 3,
      "params": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s4#0",
+      "step:s5#0"
      ],
      "values": [
       2,
@@ -506,8 +550,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "step:s8",
-      "place:1"
+      "step:s10#0",
+      "step:s10#1"
      ],
      "values": [
       11,
@@ -523,8 +567,8 @@
      "name": "compare",
      "parent": null,
      "params": [
-      "step:s9",
-      "step:s2"
+      "step:s11",
+      "step:s3"
      ],
      "values": [
       11,
@@ -539,8 +583,8 @@
      "name": "compare_big",
      "parent": 6,
      "params": [
-      "step:s9",
-      "step:s2"
+      "step:s11",
+      "step:s3"
      ],
      "values": [
       11,

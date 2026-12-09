@@ -116,6 +116,21 @@ class Uses(unittest.TestCase):
         self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)#1", "total(a, b, c)#2"])
         self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)#1", "total(a, b, c)#2")), [("sum(a, b)",), ("twice(a)",)])
 
+    def test_different_questions_answered_by_one_method_are_one_skill(self):
+        # total and big ask different questions, but both are solved by sum then z: one skill; other, solved by
+        # sum then w, is another
+        big, other = fam("big", "big", ["a", "b", "c", "d"]), fam("other", "other", ["a", "b", "c"])
+        n = nodes([SUM, TOTAL, big, other],
+                  item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
+                  item("q", "total", trace(("add", []), ("z", []))), item("q2", "total", trace(("add", []), ("z", []))),
+                  item("r", "big", trace(("add", []), ("z", []))), item("r2", "big", trace(("add", []), ("z", []))),
+                  item("s", "other", trace(("add", []), ("w", []))), item("s2", "other", trace(("add", []), ("w", []))))
+        joined = [k for k in n if k.startswith(("total(", "big("))]
+        self.assertEqual(len(joined), 1)
+        self.assertEqual(n[joined[0]]["problems"], 4)
+        self.assertEqual(n[joined[0]]["prereqs"], ["sum(a, b)"])
+        self.assertIn("other(a, b, c)", n)
+
     def test_a_form_with_no_step_of_its_own_is_practice(self):
         # total only uses sum's skill twice: practice of sum, no node; a form that uses total depends on sum
         fourth = fam("big", "big", ["a", "b", "c", "d"])

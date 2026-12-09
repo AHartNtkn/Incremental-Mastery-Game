@@ -2030,6 +2030,9 @@ def _shape_name(v):
 PRODUCTIONS["geo.name_shape"] = dict(role="infer", arity=None, run=_shape_name,
                                      in_bounds=lambda v: 2 <= len(v) <= 3 and _int(v[0], v[1]) and v[0] in (3, 4)
                                      and (len(v) == 3) == (v[0] == 4 and v[1] == 4) and (len(v) == 2 or isinstance(v[2], bool)))
+# a rectangle's area is its length times its width: the two to multiply (inputs: the length and the width)
+PRODUCTIONS["geo.area_factors"] = dict(role="recognize", arity=2, run=lambda v: [v[0], v[1]],
+                                       in_bounds=lambda v: all(_int(x) and x >= 1 or (isinstance(x, list) and len(x) in (2, 3)) for x in v))
 # whether two drawn sides look parallel (inputs: the two, each two points)
 PRODUCTIONS["geo.are_parallel"] = dict(role="recognize", arity=2, run=lambda v: _rel_seen(v[0], v[1]) == "parallel",
                                        in_bounds=lambda v: all(isinstance(x, list) and len(x) == 2 for x in v))
@@ -2308,6 +2311,7 @@ PORTS.update({f"geo.is_{k}": [["truth" if a == "equal" else "number" for a, _ in
               for k in KIND_DEF})
 PORTS['geo.name_shape'] = [["number", "number"], ["number", "number", "truth"]]
 PORTS['geo.are_parallel'] = [["table", "table"]]
+PORTS['geo.area_factors'] = [["amount", "amount"]]
 PORTS['sel.none'] = [["truth*"], ["numbers"]]
 PORTS['ans.cannot'] = [["truth*"]]
 PORTS['geo.length_unknown'] = [["value", "number"], ["value", "number", "value*"]]

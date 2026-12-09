@@ -8,19 +8,45 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s1",
+   "answer": "step:s2",
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.times_pow10",
+     "rule": "geo.area_factors",
      "inputs": [
       "given:l",
       "given:w"
+     ],
+     "result": [
+      12,
+      10
+     ],
+     "reason": "the area of the rectangle is its length times its width"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 120,
      "reason": "12 × 10: each digit moves 1 place up",
      "in": [
       0
+     ],
+     "aux": [
+      {
+       "op": "mul.fact",
+       "call": {
+        "inputs": [
+         "step:s1#0",
+         "step:s1#1"
+        ],
+        "out": "step:s2",
+        "span": 1
+       }
+      }
      ]
     }
    ],
@@ -30,8 +56,8 @@
      "name": "multiply",
      "parent": null,
      "params": [
-      "given:l",
-      "given:w"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "values": [
       12,

@@ -27,8 +27,13 @@ What P says, and how this file applies it:
   method are one skill, whatever steps what they give calls for: those are cases of the skill. A form and
   method whose solutions have no step of their own (every step uses another skill or is base) need nothing
   beyond those skills, so they are practice of them, not a skill (P "When a combination is its own skill").
-  Not yet applied: a case the sources teach separately, with exercises just for it, is a skill of its own;
-  that needs the material's verdict on each case, which the skill side cannot see.
+  A case the sources teach separately, with exercises just for it, is a skill of its own: the material's verdict
+  on each case is declared in productions.py (CASES) by a reader of the sources, and the cases still awaiting
+  one are written to procedure/cases.json.
+- One method, whatever the question (P "Find skills by solving problems"). Problems that ask different
+  questions or write their givens differently are one skill when the same method answers them: skills of
+  different forms whose solutions have the same own steps and use the same skills are joined. Ordering several
+  answers or picking one out is a skill of its own only when it has a step of its own beyond the skills it uses.
 - Choosing between methods (P "The graph"). Where one problem is solved by more than one method, choosing
   between them is a skill of its own only where another problem of the same form is solved with just one.
 - Edges (step 4). A comes before B when doing B always involves doing A: every case's solutions use A,
@@ -323,7 +328,8 @@ def build(fams, items, P, subject="?"):
     for m in merged.values():
         m["problems_without_it"] = sorted(m["problems_without_it"] - m["problems_with_the_step"])
         m["problems_with_the_step"] = sorted(m["problems_with_the_step"])
-    build.candidates = list(merged.values())
+    # a step every problem's solutions can use is no case: a case is a step some problems need and others don't
+    build.candidates = [m for m in merged.values() if m["problems_without_it"]]
     # choosing between methods (P "The graph"): a problem solved by more than one method, and another problem of
     # the same form solved by just one of them
     choice2 = {}
@@ -392,6 +398,31 @@ def build(fams, items, P, subject="?"):
         p.discard(k)
         pred[ids[k]] = {ids[u] for u in p}
 
+    # one method, whatever the question (P "Find skills by solving problems"): skills of different forms whose
+    # solutions have the same own steps and use the same skills are one skill. Worked out as the coarsest grouping
+    # where members agree on their own rules and on the groups of the skills they use.
+    sid = {ids[k]: k for k in skills}
+    cls = {v: (frozenset(reg[k]["rules"]),) for v, k in sid.items()}
+    cls.update({cid: ("choose", cid) for cid in choices})
+    while True:
+        nxt = {v: (c[0], frozenset(cls[u] for u in pred[v])) if v in sid else c for v, c in cls.items()}
+        if len(set(nxt.values())) == len(set(cls.values())):
+            break
+        cls = nxt
+    groups = collections.defaultdict(list)
+    for v in sorted(cls):
+        groups[cls[v]].append(v)
+    rep = {}
+    for g in groups.values():
+        r = sorted(g, key=lambda v: (v not in sid, -len(reg[sid[v]]["where"]) if v in sid else 0, v))[0]
+        for v in g:
+            rep[v] = r
+    together = collections.defaultdict(list)
+    for v, r in rep.items():
+        together[r].append(v)
+    pred = {r: {rep[u] for v in vs for u in pred[v]} - {r} for r, vs in together.items()}
+    choices = {cid: {rep[x] for x in xs} for cid, xs in choices.items()}
+
     try:
         topo = list(graphlib.TopologicalSorter({v: sorted(p) for v, p in pred.items()}).static_order())
     except graphlib.CycleError as e:
@@ -417,14 +448,18 @@ def build(fams, items, P, subject="?"):
                           "composite": False, "prereqs": reduced[v], "components": [v]})
             continue
         k = key_of[v]
+        ks = [key_of[w] for w in sorted(together[v])]
+        where = set().union(*[reg[x]["where"] for x in ks])
         nodes.append({"id": v, "title": title(k), "newUnit": v, "composite": False, "prereqs": reduced[v],
                       "components": [v], "takes": list(k[0][1]), "produces": k[0][0],
-                      "own_rules": sorted(reg[k]["rules"]), "problems": len(reg[k]["where"])})
-        forms_out[v] = {"families": form_fams.get(k[0], []), "problems": sorted(reg[k]["where"])}
+                      "own_rules": sorted(reg[k]["rules"]), "problems": len(where),
+                      **({"same_method_as": [w for w in sorted(together[v]) if w != v]} if len(ks) > 1 else {})})
+        forms_out[v] = {"families": sorted({f for x in ks for f in form_fams.get(x[0], [])}), "problems": sorted(where)}
     n_out = sum(outside(q) for q in items.values())
     notes = [f"{len(nodes)} skills from {n_out} collected problems of {len({form_of(fams[q['family']]) for q in items.values() if outside(q)})} forms; "
              f"{sum(len(pred[v]) for v in topo)} edges where a skill's solutions use another, "
              f"{sum(len(r) for r in reduced.values())} after transitive reduction (P steps 3-4)",
+             f"{sum(len(vs) - 1 for vs in together.values() if len(vs) > 1)} skills joined into others solved by the same method",
              f"{len(practice)} form-and-method pairs are practice of the skills they use, not skills",
              f"steps left out as one problem's quirk: {sorted(quirk)}",
              f"calls that are a form's whole solution: {sorted(by_call)}",
