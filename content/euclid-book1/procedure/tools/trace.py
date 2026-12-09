@@ -52,6 +52,15 @@ def proof(*rules):
         return f"{self.ref}={self.value}"
 
 
+def _replace(cur, new):
+    """Give a dict or list new contents, keeping the object."""
+    if isinstance(cur, dict):
+        cur.clear()
+        cur.update(new)
+    else:
+        cur[:] = new
+
+
 def book_order(rule):
     """Where a proposition stands in Book I: I.26.asa and c.I22 by their numbers; the lemmas after I.48."""
     m = re.match(r"^(?:c\.)?I\.?(\d+)", rule)
@@ -199,8 +208,15 @@ class Trace:
         near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
         if near:
             raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin" + (f" {[x for x in log if P.within_margin(x[1])][0][2]}" if __import__("os").environ.get("DBG") else ""))
-        if rule in PROOFS and decision is None:
-            return self._cite(rule, inputs, result, reason)
+        if rule.startswith("case.") and not any(self.calls[c]["name"] in PROOFS for c in self.open):
+            raise ValueError(f"{rule}: which case the figure is in is read only inside a proposition's proof")
+        if rule in PROOFS and (decision is None or rule.startswith("case.")):
+            ref = self._cite(rule, inputs, result, reason)
+            if ref is not None:
+                return ref
+            ref = self._record(rule, inputs, vals, result, reason, decision, free)
+            self.steps[-1]["cites"] = rule
+            return ref
         return self._record(rule, inputs, vals, result, reason, decision, free)
 
     @contextlib.contextmanager
@@ -225,14 +241,28 @@ class Trace:
         if outer is not None:
             if not book_order(rule) < book_order(outer):
                 raise ValueError(f"the proof of {outer} cites {rule}, which does not come before it")
+            # inside a proof, a cited proposition is one step: its own proof is written beneath its citations
+            # in solutions, once a level, so a solution's trace holds each proof it cites and nothing deeper.
+            # The production states the result and the figure checks it; the cited proof is checked wherever a
+            # solution cites it, and so on down Book I's order
+            return None
         cid = len(self.calls)
         self.calls.append({"id": cid, "name": rule, "parent": self.open[-1] if self.open else None,
                            "reason": reason})
         self.open.append(cid)
+        saved = self._enter_figure(inputs, result)
+        ok = False
         try:
             refs = PROOFS[rule](self, list(inputs), result)
+            ok = True
         finally:
             self.open.pop()
+            self._leave_figure(saved, result, ok)
+        self.pars += P.pars_of(result)
+        proved = [set(f[1]) for f in P.facts_of(result) if P.is_fact(f) and f[0] == "line"]
+        for L in P.step_lines(rule, [i.value for i in inputs], result):
+            if L not in proved:
+                P.add_line(self.lines, L)
         facts = P.facts_of(result)
         if P.is_point(result):
             # a construction: its point is marked inside the proof, and its facts follow it
@@ -258,6 +288,60 @@ class Trace:
         if len(refs) == 1:
             return refs[0]
         return Ref(None, result, parts=refs)
+
+    # ---- a cited proposition's figure
+    #
+    # A proof is written on the proposition's own figure: the points its inputs name, the straight lines drawn
+    # between them and what is known of them. What the proof constructs on the way (its points, its lines, the
+    # names it gives them) belongs to that figure and is gone when the proof ends, as Euclid's proof of I.5
+    # leaves no F and G in the rider that cites it; only a construction's result is kept. The steps stay where
+    # they are, beneath the citing step, each call's points named within its own figure.
+
+    def _enter_figure(self, inputs, result):
+        saved = (dict(self.coords), dict(self.points), dict(self.segs), list(self.objs),
+                 [set(L) for L in self.lines], list(self.pars))
+        names = set()
+
+        def walk(v):
+            if isinstance(v, dict):
+                if "pt" in v:
+                    names.add(v["pt"])
+                for x in v.values():
+                    walk(x)
+            elif isinstance(v, list):
+                for x in v:
+                    walk(x)
+            elif isinstance(v, str):
+                body = v.split(":", 1)[1] if re.match(r"^[A-Za-z]:", v) else v
+                names.update(c for c in body if c in self.coords)
+        for i in inputs:
+            walk(i.value)
+        keep = {k for k in names if k in self.coords}
+        # changed in place: a helper that holds t.coords or t.points sees the figure it is working in
+        _replace(self.coords, {k: v for k, v in self.coords.items() if k in keep})
+        _replace(self.points, {k: v for k, v in self.points.items() if k in keep})
+        _replace(self.objs, [o for o in self.objs if o[1] in keep and o[2] in keep])
+        _replace(self.segs, {k: v for k, v in self.segs.items() if all(c in keep for c in k)})
+        _replace(self.lines, [set(L) & keep for L in self.lines if len(set(L) & keep) >= 2])
+        _replace(self.pars, [x for x in self.pars if all(c in keep for c in "".join(x[1:]))])
+        # the construction's own result names are kept for it: no point of the proof takes them
+        mine = [p["pt"] for p in P.result_points(result)] + ([result["pt"]] if P.is_point(result) else [])
+        self.__dict__.setdefault("reserved", []).extend(mine)
+        return saved + (mine,)
+
+    def _leave_figure(self, saved, result, ok=True):
+        inner_coords, inner_points = dict(self.coords), dict(self.points)
+        mine = saved[-1]
+        for cur, old in zip((self.coords, self.points, self.segs, self.objs, self.lines, self.pars), saved[:-1]):
+            _replace(cur, old)
+        for n in mine:
+            self.reserved.remove(n)
+        if not ok:
+            return
+        for n in mine:
+            assert n in inner_points, f"the proof does not mark the point {n} it constructs"
+            self.coords[n] = inner_coords[n]
+            self.points[n] = inner_points[n]
 
     def _run(self, rule, prod, vals, result, out, side):
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
@@ -290,7 +374,11 @@ class Trace:
             st["in"] = list(self.open)
         if free is not None:
             st["free"] = free
-        if decision is not None:
+        if decision is not None and rule.startswith("case."):
+            # which case of a proposition's proof the figure is in: the first option is the case taken
+            options, feature = decision
+            st.update(kind="decision", options=list(options), feature=feature, taken=options[0])
+        elif decision is not None:
             options, feature = decision
             assert result in options
             st.update(kind="decision", options=list(options), feature=feature)

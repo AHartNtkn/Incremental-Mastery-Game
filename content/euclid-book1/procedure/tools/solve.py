@@ -633,12 +633,17 @@ def _par_refs(t):
             if P.is_fact(f) and f[0] == "par":
                 out.append(t.g(k) if P.is_fact(v) else pick(t.g(k), f))
     for st in t.steps:
+        # a step inside a proof that has ended belongs to that proof's figure, not to this one
+        inn = st.get("in") or []
+        if inn != list(t.open[:len(inn)]):
+            continue
         r = st["result"]
         for f in P.facts_of(r) if (P.is_fact(r) or isinstance(r, (list, dict))) else []:
             if P.is_fact(f) and f[0] == "par":
                 ref = Ref(f"step:{st['id']}", r)
                 out.append(ref if P.is_fact(r) else pick(ref, f))
-    return out
+    # only parallels between points of the figure being worked in (a cited proof's figure is its own)
+    return [x for x in out if all(c in t.coords for c in "".join(P.one_fact(x.value)[1:]))]
 
 
 def _known_line(t, names_):
@@ -930,7 +935,7 @@ def pick(ref, fact):
 
 def fresh_names(t, k, avoid=""):
     """k letters no point of the trace (or `avoid`) is named by, in order."""
-    used = set(t.points) | set(t.coords) | set(avoid)
+    used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(avoid)
     out = [c for c in "EFGHKLMNPQRSTUVWXYZ" if c not in used][:k]
     assert len(out) == k, "no letters left"
     return out

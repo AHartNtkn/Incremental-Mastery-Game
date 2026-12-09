@@ -15,7 +15,7 @@ eq, gt, seg, ang, tri = P.eq, P.gt, P.seg, P.ang, P.tri
 
 
 def fresh(t, k=1):
-    used = set(t.points) | set(t.coords) | set(t.givens)
+    used = set(t.points) | set(t.coords) | set(t.__dict__.get("reserved", ())) | {"R"} | set(t.givens)
     out = [c for c in "GHKLMNPQRSTUVWXYZEF" if c not in used][:k]
     assert len(out) == k, "no letters left"
     return out if k > 1 else out[0]

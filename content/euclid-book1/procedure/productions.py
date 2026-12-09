@@ -5756,3 +5756,25 @@ reg("cn.4.triangle", "infer", arity=3, run=_cn4_triangle)
 import pathlib as _pl  # noqa: E402
 for _mod in sorted(_pl.Path(__file__).resolve().parent.glob("productions_*.py")):
     exec(compile(_mod.read_text(), str(_mod), "exec"), globals())
+
+
+# ---------------------------------------------------------------- which case of a proposition the figure is
+
+def _equal_case(v):
+    """Inside a proposition's proof: the case its figure is in, where the proof argues each case apart and the
+    case is that two angles of the figure are equal (I.13: the straight line stands at right angles, the angles
+    it makes equal). The proposition is proved for both cases, so reading which one the citing figure is in
+    assumes nothing; the trace refuses it outside a proposition's proof. Inputs: X, V, Y, then X2, V2, Y2; the
+    angle XVY equals X2V2Y2, as the figure has it exactly."""
+    assert len(v) == 6 and all(is_point(p) for p in v)
+    a = [xy(p) for p in v]
+    n = names(v)
+
+    def angle(p, q, r):
+        u, w = sub(p, q), sub(r, q)
+        return math.atan2(abs(cross(u, w)), dot(u, w))
+    assert abs(angle(*a[:3]) - angle(*a[3:])) < 1e-7, "the angles are not equal: this is the other case"
+    return eq([ang(*n[:3])], [ang(*n[3:])])
+
+
+reg("case.equal", "choose", arity=6, run=_equal_case)

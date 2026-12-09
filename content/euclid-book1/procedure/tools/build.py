@@ -126,8 +126,24 @@ def canonical(kind, g):
     """The form of a problem: its statement under the lettering that writes it least, so two problems that
     differ only in their letters get one form. Letters are tried in the classes their uses tell apart."""
     pts, objs, facts, goal = statement(g)
-    letters = sorted(set(pts) | set(c for x in json.dumps([objs, facts, goal]) for c in x if c.isupper()) - {"R"})
-    letters = [c for c in letters if c in pts or any(c in json.dumps(z) for z in (objs, facts, goal))]
+    # the points a statement names: its given points and every letter of its terms and point names; a fact's
+    # kind (the first word of a fact), a term's kind ("S" of "S:AB") and "R" (the right angle) are no points
+    named = set(pts)
+
+    def walk(v, first=False):
+        if isinstance(v, str):
+            if first:
+                return
+            m = TERM.match(v)
+            named.update(c for c in (m.group(2) if m else v) if c != "R")
+        elif isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for k, x in enumerate(v):
+                walk(x, first=(k == 0 and isinstance(x, str) and x.islower() and len(x) > 1 or x in ("=", ">")))
+    walk([objs, facts, goal])
+    letters = sorted(named)
 
     def text(mp):
         return json.dumps([kind, sorted(json.dumps(relabel(o, mp), sort_keys=True) for o in objs),
@@ -213,7 +229,10 @@ def write(qid, q, ns):
     if errs:
         raise ValueError("; ".join(errs))
     for m, t in traces:
-        dead = t.dead_produces()
+        # a proof beneath a citation is checked where it is written (tools/props.py); here the solution's own
+        # steps: a straight line it produces and never uses beyond its end
+        own = {s["id"] for s in t.steps if not s.get("in")}
+        dead = [d for d in t.dead_produces() if d in own]
         if dead:
             raise ValueError(f"{m}: steps {dead} produce a line no later step uses beyond its end")
     form_text, mp = canonical(kind, g)
