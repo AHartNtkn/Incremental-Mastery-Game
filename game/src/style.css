@@ -89,6 +89,9 @@ input.wide { width: 14em; }
 .prompt { margin: 0; font-size: 18px; font-weight: 600; }
 .guide { margin: 0; color: var(--accent); font-weight: 600; }
 .guide .goal { color: var(--ink); }
+/* the piece the walk's next drop drags */
+.canvas .hint { animation: hint 1.4s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { filter: drop-shadow(0 0 2px var(--accent)); } 50% { filter: drop-shadow(0 0 7px var(--accent)); } }
 .stage { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
 .hint { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); } .hint i { flex: 1; height: 4px; border-radius: 2px; background: var(--well); overflow: hidden; } .hint i b { display: block; height: 100%; background: var(--accent); }
 .runner .say { color: var(--bad); }

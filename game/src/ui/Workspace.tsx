@@ -9,12 +9,13 @@
 //   (interfaces/README.md "The example uses the same tools", "After a failed problem"). Each drop of the walk made
 //   in the item's own component is spelled out by its worked step's reason, and only that drop is kept; drops
 //   inside a contained skill's component are the player's own, kept without instructions. Each step appears as
-//   soon as the one before is done. Done is offered once every step is.
+//   soon as the one before is done, and the piece its drop drags is marked (framework.ts `draggedPiece`). Done is
+//   offered once every step is.
 // - `play`: a puzzle. Any drop is kept, and Done is offered once the state is a solution.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DraggableRenderer } from "dragology";
-import { allMoves, type AnyDef, type ComponentState } from "../../../interfaces/src/library/framework";
+import { allMoves, draggedPiece, type AnyDef, type ComponentState } from "../../../interfaces/src/library/framework";
 import { dropped, instructed, sameAct, skillOf, type Library, type SkillItem, type WalkDrop } from "../../../interfaces/src/library/item";
 import type { TimedDrop } from "../core/pace";
 
@@ -55,9 +56,22 @@ export function Workspace(props: {
     const i = walk.drops.findIndex((d, k) => k >= at && instructed(walk.item, d.record));
     if (i < 0) return undefined;
     const d = walk.drops[i];
-    const offered = allMoves(def, state, lib).some((x) => { const r = dropped(state, x); return !!r && sameAct(r.record, d.record.record) && sameChain(r.chain, d.record.chain); });
-    return { i, d, offered };
+    const to = allMoves(def, state, lib).find((x) => { const r = dropped(state, x); return !!r && sameAct(r.record, d.record.record) && sameChain(r.chain, d.record.chain); });
+    return { i, d, offered: !!to, piece: to && draggedPiece(def, state, to, lib) };
   }, [walk, at, state, def, lib]);
+  // mark the piece the next spelled-out drop drags. A piece drawn inside a contained component carries the
+  // call places on its way down in its drawn id (dragology `embed`), so it is the element whose id ends with the
+  // piece's id and names each of those places.
+  const canvas = useRef<HTMLDivElement>(null);
+  const piece = next?.piece;
+  useEffect(() => {
+    const root = canvas.current;
+    if (!root || !piece) return;
+    const el = [...root.querySelectorAll<SVGElement>("[id]")].find((e) =>
+      piece.at.length === 0 ? e.id === piece.id : e.id.endsWith(piece.id) && piece.at.every((a) => e.id.includes(a)));
+    el?.classList.add("hint");
+    return () => el?.classList.remove("hint");
+  }, [piece?.id, piece?.at.join("/"), state, shown]);
   const walkDone = !!walk && !next && def.result(state) !== undefined;
 
   const onDrop = (after: ComponentState) => {
@@ -87,7 +101,7 @@ export function Workspace(props: {
   return (
     <div className="runner">
       {mode === "walk" && <p className="guide">{line ?? " "}</p>}
-      <div className="canvas" style={{ width: w, height: h }}>
+      <div className="canvas" ref={canvas} style={{ width: w, height: h }}>
         <DraggableRenderer key={shown} draggable={def.draggable} state={state} onDropState={onDrop} width={w} height={h} />
       </div>
       {msg && <p className="say">{msg}</p>}
